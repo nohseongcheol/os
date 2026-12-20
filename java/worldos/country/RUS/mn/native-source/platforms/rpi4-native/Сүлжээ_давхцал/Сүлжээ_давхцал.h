@@ -5,14 +5,14 @@
 void Бэлтгэх_Сүлжээ(void);
 void 통신망살피기(void);
 int 통신끝점만들기(int бичих_ангилал);
-int 망주소묶기(int файл_барих, uint32_t хаяг, unsigned 접속번호);
+int 망주소묶기(int файл_барих, uint32_t хаяг, unsigned Портын_дугаар);
 int 연결기다리기(int файл_барих);
 void 통신주소재사용(int файл_барих);
-int 망연결하기(int файл_барих, uint32_t хаяг, unsigned 접속번호);
+int 망연결하기(int файл_барих, uint32_t хаяг, unsigned Портын_дугаар);
 int 망연결받기(int файл_барих);
 int 통신읽기(int файл_барих, void *өгөгдөл, unsigned 개수);
 int 통신쓰기(int файл_барих, const void *өгөгдөл, unsigned 개수);
-int 전문보내기(int файл_барих, const void *өгөгдөл, unsigned 개수, uint32_t хаяг, unsigned 접속번호);
+int 전문보내기(int файл_барих, const void *өгөгдөл, unsigned 개수, uint32_t хаяг, unsigned Портын_дугаар);
 int 전문받기(int файл_барих, void *өгөгдөл, unsigned 개수);
 unsigned 통신접속번호(int файл_барих);
 unsigned 상대접속번호(int файл_барих);

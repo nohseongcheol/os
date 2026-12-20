@@ -9,7 +9,7 @@ from 사용자통신시험 import виртуалдык_машина
 Турган_жери = Path(__file__).resolve().parents[1]
 
 def аткаруу_буйрук():
-    결과 = {}
+    натыйжа = {}
     сервер_маани = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     сервер_маани.bind(('127.0.0.1', 0))
     сервер_маани.settimeout(0.1)
@@ -42,15 +42,15 @@ def аткаруу_буйрук():
                 машина.Команда('javac Hello.java', ['Exit: 0'])
                 машина.Команда('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 машина.Команда('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                결과[종류] = машина.жазуу_катар.decode('utf-8', 'replace')
+                натыйжа[종류] = машина.жазуу_катар.decode('utf-8', 'replace')
                 print('PASS:', 종류, 'POSIX Файл/공유 Турган_жери/삭제 수명/дарек коргоо_маани/UDP/표준 입력/기존 Java', flush=True)
             finally:
                 машина.Жабуу()
         assert b'posix-udp' in 받은자료 and b'truncate' in 받은자료 and b'' in 받은자료
     finally:
         끝냄.set(); 일꾼.join(timeout=2); сервер_маани.close()
-    결과['host_datagrams'] = [берилмелер.decode() for берилмелер in 받은자료]
-    (Турган_жери / 'build/규약시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))
+    натыйжа['host_datagrams'] = [берилмелер.decode() for берилмелер in 받은자료]
+    (Турган_жери / 'build/규약시험.json').write_text(json.dumps(натыйжа, ensure_ascii=False, indent=2))
 
 if __name__ == '__main__':
     аткаруу_буйрук()

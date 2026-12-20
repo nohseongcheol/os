@@ -34,15 +34,15 @@ def endesha():
                 except (SyntaxError, UnicodeError) as kosa:
                     ingizo_thamani['parse_error'] = str(kosa)
             batli_REKODI.append(ingizo_thamani)
-    결과 = {'scope': 'first-party Java/C/C++/Python, entire jkoros repository',
+    tokeo = {'scope': 'first-party Java/C/C++/Python, entire jkoros repository',
           'excluded_directory_names': sorted(제외), 'files': batli_REKODI,
           'file_count': len(batli_REKODI), 'ascii_filename_count': sum(ingizo_thamani['ascii_filename'] for ingizo_thamani in batli_REKODI),
           'python_files_with_ascii_declarations': sum(bool(ingizo_thamani.get('ascii_python_declarations')) for ingizo_thamani in batli_REKODI),
           'all_repository_identifiers_korean': False,
           'note': '표준 UNGANISHA 계약과 호환 진입점도 목록에 포함한다. ASCII가 곧 결함이라는 뜻은 아니다. C 의미 분석은 naming/report.json을 본다.'}
     fikio_thamani = 기준/'build/verification/naming'; fikio_thamani.mkdir(parents=True, exist_ok=True)
-    (fikio_thamani/'source-review.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2)+'\n')
-    print('chanzo', 결과['file_count'], '개; ASCII faili_jina_SMS', 결과['ascii_filename_count'],
-          '개; 영어 선언이 남은 Python faili', 결과['python_files_with_ascii_declarations'], '개')
+    (fikio_thamani/'source-review.json').write_text(json.dumps(tokeo, ensure_ascii=False, indent=2)+'\n')
+    print('chanzo', tokeo['file_count'], '개; ASCII faili_jina_SMS', tokeo['ascii_filename_count'],
+          '개; 영어 선언이 남은 Python faili', tokeo['python_files_with_ascii_declarations'], '개')
 
 if __name__ == '__main__': endesha()

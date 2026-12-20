@@ -58,7 +58,7 @@ def រត់():
         if និមិត្ត_សញ្ញា_តំលៃ.startswith('jstream_') or និមិត្ត_សញ្ញា_តំលៃ.startswith('jnet_') and និមិត្ត_សញ្ញា_តំលៃ not in ('jnet_put', 'jnet_get'):
             នាំចេញ_តារាង[និមិត្ត_សញ្ញា_តំលៃ.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = នាំចេញ_តារាង.pop(និមិត្ត_សញ្ញា_តំលៃ)
     예제들 = ['public final class បាច់ { public static void រៀបចំ() {']
-    for ផ្លូវ in sorted((បញ្ចាំង_ឬស / '예제').iterdir()):
+    for ផ្លូវ in sorted((បញ្ចាំង_ឬស / 'ឧទាហរណ៍').iterdir()):
         if ផ្លូវ.is_file():
             예제들.append('명령해석기.នឹង_ឯកសារ(%s, %s);' %
                 (json.dumps(ផ្លូវ.name), json.dumps(ផ្លូវ.read_text(encoding='utf-8'), ensure_ascii=True)))
@@ -68,7 +68,7 @@ def រត់():
         ថ្នាក់_ផ្លូវ = Path(작업경로)
         អនុវត្ត_ពាក្យបញ្ជា(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', ថ្នាក់_ផ្លូវ, '-sourcepath', ថ្នាក់_ផ្លូវ, '-d', ថ្នាក់_ផ្លូវ] + sorted((បញ្ចាំង_ឬស / 'ប្រភព').glob('*.java')) + [ចងក្រង_ផ្លូវ / 'បាច់.java', ចងក្រង_ផ្លូវ / '예제꾸러미.java'])
-        # ឯកសារ·셸·វីនដូ 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
+        # ឯកសារ·셸·វីនដូ 세션·통신과 Java អេក្រង់ 합성 배열을 모두 수용한다.
         អាគុយម៉ង់_អារេ = ['sh', ឃ្លាំង_ផ្ទុក_ឬស / 'compiler/미리번역.sh', '--entry', 'ខឺណេល.រត់', '--heap-words', '1048576', '-o', ចងក្រង_ផ្លូវ / 'kernel-java.c']
         for និមិត្ត_សញ្ញា_តំលៃ, វិធីសាស្រ្ត_ការបញ្ចូល in sorted(នាំចេញ_តារាង.items()):
             អាគុយម៉ង់_អារេ += ['--export', និមិត្ត_សញ្ញា_តំលៃ + '=' + វិធីសាស្រ្ត_ការបញ្ចូល]

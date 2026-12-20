@@ -3,7 +3,7 @@ package جۇڭگو.JChnOS.يادرو;
 
 import جۇڭگو.JChnOS.기억공간.ساقلىغۇچ_باشقۇرغۇچى;
 import جۇڭگو.JChnOS.기억공간.بەت_باشقۇرغۇچى;
-import جۇڭگو.JChnOS.입력.입력관리자;
+import جۇڭگو.JChnOS.كىرگۈز.입력관리자;
 import جۇڭگو.JChnOS.작업.جەريان_قىممىتى;
 import جۇڭگو.JChnOS.작업.پىلانلىغۇچى;
 import جۇڭگو.JChnOS.체계호출.체계호출;

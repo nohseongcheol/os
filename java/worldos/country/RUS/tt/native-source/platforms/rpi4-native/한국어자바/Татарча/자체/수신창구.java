@@ -20,8 +20,8 @@ public final class 수신창구 {
         catch (RuntimeException Хата) { throw 예외변환.үтәргә_команда(Хата); }
     }
     public int 접속번호() { return 표준창구.getLocalPort(); }
-    public void КӨТҮВАКЫТЫЧЫГУ(int 밀리초) throws 입출력예외 {
-        try { 표준창구.setSoTimeout(밀리초);
+    public void КӨТҮВАКЫТЫЧЫГУ(int миллисекунд) throws 입출력예외 {
+        try { 표준창구.setSoTimeout(миллисекунд);
         } catch (java.io.IOException Хата) { throw 예외변환.К_Ч(Хата); }
         catch (RuntimeException Хата) { throw 예외변환.үтәргә_команда(Хата); }
     }

@@ -24,6 +24,6 @@ void *memset(void *fikio_thamani, int thamani, size_t 바이트수) {
 int putchar(int 문자) { unsigned char thamani = 문자; return write(1, &thamani, 1) == 1 ? thamani : EOF; }
 int puts(const char *tungo_thamani) {
     size_t urefu_thamani = strlen(tungo_thamani), 위치 = 0;
-    while (위치 < urefu_thamani) { ssize_t 결과 = write(1, tungo_thamani + 위치, urefu_thamani - 위치); if (결과 <= 0) return EOF; 위치 += 결과; }
+    while (위치 < urefu_thamani) { ssize_t tokeo = write(1, tungo_thamani + 위치, urefu_thamani - 위치); if (tokeo <= 0) return EOF; 위치 += tokeo; }
     return putchar('\n') == EOF ? EOF : 0;
 }

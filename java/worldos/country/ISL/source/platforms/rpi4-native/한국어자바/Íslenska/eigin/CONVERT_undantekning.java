@@ -6,10 +6,10 @@ final class CONVERT_undantekning {
     private CONVERT_undantekning() {}
     public static I_Ú_undantekning I_Ú(java.io.IOException Villa) {
         if (Villa instanceof I_Ú_undantekning) return (I_Ú_undantekning)Villa;
-        if (Villa instanceof java.net.SocketTimeoutException) return new Bíddu_TIMEOUT_undantekning("통신 대기시간을 넘었습니다.");
+        if (Villa instanceof java.net.SocketTimeoutException) return new Bíddu_TIMEOUT_undantekning("Samskipti 대기시간을 넘었습니다.");
         if (Villa instanceof java.net.UnknownHostException) return new slóð_LOOKUP_undantekning("주소를 확인할 númer 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
         if (Villa instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 COLUMN_VALUE númer 없습니다.");
-        if (Villa instanceof java.net.SocketException) return new 통신예외("통신 Tengjast 작업 bilun_VALUE: " + Villa.getMessage());
+        if (Villa instanceof java.net.SocketException) return new 통신예외("Samskipti Tengjast 작업 bilun_VALUE: " + Villa.getMessage());
         return new I_Ú_undantekning("I_Ú 작업 bilun_VALUE: " + Villa.getMessage());
     }
     public static RuntimeException keyra_skipun(RuntimeException Villa) {

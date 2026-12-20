@@ -29,63 +29,63 @@ def 시작():
                     if 조각: 자료.extend(조각); 대화기록.extend(조각)
                 if b'PANIC:' in 자료 or b'FAIL ' in 자료: raise AssertionError(자료)
             return 자료.decode('utf-8','replace').replace('\r\n','\n')
-        def 보내기(자료, 확인표시=b'jkoros-native> '):
+        def Soy(자료, 확인표시=b'jkoros-native> '):
             실행과정.stdin.write(자료); 실행과정.stdin.flush(); return 수신하기(확인표시)
         def 셸(줄, *예상결과):
-            결과=보내기(줄.encode()+b'\n')
-            for 값 in 예상결과: assert 값 in 결과, (줄,값,결과)
-            return 결과
-        def 파일(이름):
-            글=셸('hex '+이름,'HEX BEGIN','HEX END'); 찾은결과=re.search(r'HEX BEGIN (\d+)\n(.*?)HEX END',글,re.S)
+            Guma=Soy(줄.encode()+b'\n')
+            for Hornyo in 예상결과: assert Hornyo in Guma, (줄,Hornyo,Guma)
+            return Guma
+        def Fayle(suʼma):
+            글=셸('hex '+suʼma,'HEX BEGIN','HEX END'); 찾은결과=re.search(r'HEX BEGIN (\d+)\n(.*?)HEX END',글,re.S)
             자료=bytes.fromhex(''.join(찾은결과.group(2).split())); assert len(자료)==int(찾은결과.group(1)); return 자료
         try:
             수신하기(b'jkoros-native> ')
             셸('mkdir 작업; cd 작업; pwd','/작업')
             셸('mkdir 하위; echo "한글 자료 😀" > 인사.txt')
-            assert 파일('인사.txt')=='한글 자료 😀\n'.encode()
-            셸('cp 인사.txt 복사.txt; mv 복사.txt 하위/옮김.txt; cat 하위/옮김.txt','한글 자료 😀')
+            assert Fayle('인사.txt')=='한글 자료 😀\n'.encode()
+            셸('cp 인사.txt Galchi.txt; mv Galchi.txt 하위/옮김.txt; cat 하위/옮김.txt','한글 자료 😀')
             셸('cd 하위; cat ../인사.txt; cat /작업/인사.txt; pwd','한글 자료 😀','/작업/하위')
             셸('cd ..; rmdir 하위; echo $?','1\n')
             셸('rm 하위/옮김.txt; rmdir 하위; touch 빈파일; wc -c 빈파일','0\n')
-            셸('cp 인사.txt 인사.txt; echo $?','1\n'); assert 파일('인사.txt')=='한글 자료 😀\n'.encode()
+            셸('cp 인사.txt 인사.txt; echo $?','1\n'); assert Fayle('인사.txt')=='한글 자료 😀\n'.encode()
             셸('export 인사=누리; echo "$인사:${PWD}"; false && echo BAD || echo GOOD','누리:/작업','GOOD')
-            assert b'BAD\n' not in 파일('인사.txt')
+            assert b'BAD\n' not in Fayle('인사.txt')
             셸("echo '$인사' > 리터럴; echo $인사 >> 리터럴")
-            assert 파일('리터럴')=='$인사\n누리\n'.encode()
+            assert Fayle('리터럴')=='$인사\n누리\n'.encode()
             셸('echo one > 문장; echo two >> 문장; echo three >> 문장')
-            셸('cat < 문장 | grep t | tee 추림 | wc -l','2\n'); assert 파일('추림')==b'two\nthree\n'
-            셸('head -n 1 문장 > 앞; tail -n 1 문장 > 뒤'); assert 파일('앞')==b'one\n'; assert 파일('뒤')==b'three\n'
+            셸('cat < 문장 | grep t | tee 추림 | wc -l','2\n'); assert Fayle('추림')==b'two\nthree\n'
+            셸('head -n 1 문장 > 앞; tail -n 1 문장 > 뒤'); assert Fayle('앞')==b'one\n'; assert Fayle('뒤')==b'three\n'
             셸('grep absent 문장; echo $?','1\n')
-            셸('echo untouched > 보호')
-            셸('echo destroyed > 보호 |','명령이 빠졌습니다'); assert 파일('보호')==b'untouched\n'
+            셸('echo untouched > Gargari')
+            셸('echo destroyed > Gargari |','명령이 빠졌습니다'); assert Fayle('Gargari')==b'untouched\n'
             셸('echo "oops','따옴표가 닫히지 않았습니다')
             셸('echo bad &','뒤에서 실행하는 작업은 지원하지 않습니다')
-            셸('echo bad 2> 보호','번호를 지정한 파일 서술자 입출력 전환'); assert 파일('보호')==b'untouched\n'
-            셸('rm 빈파일 리터럴 문장 추림 앞 뒤 보호')
+            셸('echo bad 2> Gargari','번호를 지정한 Fayle 서술자 입출력 전환'); assert Fayle('Gargari')==b'untouched\n'
+            셸('rm 빈파일 리터럴 문장 추림 앞 뒤 Gargari')
             검증기록['checks'].append('directories/relative and absolute paths/cp/mv/unlink/rmdir/variables/conditions/redirects/pipes/filters/errors')
             # EL0 stdout reaches pipeline, without the shell exit marker leaking into data.
             셸("python -c 'print(123)' | wc -c",'4\n')
-            셸("python -c 'print(456)' > 프로그램.txt"); assert 파일('프로그램.txt')==b'456\n'
+            셸("python -c 'print(456)' > 프로그램.txt"); assert Fayle('프로그램.txt')==b'456\n'
             셸("echo input | python -c 'import jkoros; print(jkoros.stdin(64)); print(jkoros.stdin(64))'", "b'input\\n'", "b''")
             셸("python -c 'import jkoros; print(jkoros.stdin(64)); print(jkoros.stdin(64))' < 프로그램.txt", "b'456\\n'", "b''")
-            셸("python -c 'print(\"x\"*17000)' | wc -c", '오류 -28')
+            셸("python -c 'print(\"x\"*17000)' | wc -c", 'So_ro -28')
             셸('echo recovered | wc -c','10\n')
             셸("python -c 'import jkoros; print(jkoros.read("+'"/작업/프로그램.txt"'+"))'",'456','exit 0')
             셸('cd /; javac Hello.java','Compiled:','exit 0')
-            셸('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in 파일('/작업/자바.txt')
+            셸('java Hello > /작업/Java.txt'); assert '안녕하세요'.encode() in Fayle('/작업/Java.txt')
             셸('cd 작업; echo "echo script > 실행결과" > 명령.sh; echo "false || echo recovered >> 실행결과" >> 명령.sh; sh 명령.sh')
-            assert 파일('실행결과')==b'script\nrecovered\n'
+            assert Fayle('실행결과')==b'script\nrecovered\n'
             셸('rm 실행결과; echo "exit 7" > 종료.sh; sh 종료.sh; echo $?','7\n')
-            셸('rm 종료.sh 명령.sh 프로그램.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            셸('rm 종료.sh 명령.sh 프로그램.txt Java.txt 인사.txt; cd /; rmdir 작업')
             검증기록['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             셸('echo history-proof','history-proof')
-            결과=보내기(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert 결과.count('history-proof')>=2, 결과
-            보내기(b'echo eraseX\x7f\n',b'\r\nerase\r\njkoros-native> ')
-            결과=보내기(b'echo ac\x1b[Db\n',b'\r\nabc\r\njkoros-native> '); assert '\nabc\n' in 결과, 결과
-            결과=보내기(b'ec\tcomplete\n',b'\r\ncomplete\r\njkoros-native> '); assert '\ncomplete\n' in 결과,결과
-            결과=보내기('echo 한글X'.encode()+b'\x7f\n', '\r\n한글\r\njkoros-native> '.encode()); assert '\n한글\n' in 결과,결과
+            Guma=Soy(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert Guma.count('history-proof')>=2, Guma
+            Soy(b'echo eraseX\x7f\n',b'\r\nerase\r\njkoros-native> ')
+            Guma=Soy(b'echo ac\x1b[Db\n',b'\r\nabc\r\njkoros-native> '); assert '\nabc\n' in Guma, Guma
+            Guma=Soy(b'ec\tcomplete\n',b'\r\ncomplete\r\njkoros-native> '); assert '\ncomplete\n' in Guma,Guma
+            Guma=Soy('echo 한글X'.encode()+b'\x7f\n', '\r\n한글\r\njkoros-native> '.encode()); assert '\n한글\n' in Guma,Guma
             긴글='한글'*50
-            결과=보내기(('echo '+긴글+'X').encode()+b'\x7f\x01\x05\n', ('\r\n'+긴글+'\r\njkoros-native> ').encode()); assert '\n'+긴글+'\n' in 결과
+            Guma=Soy(('echo '+긴글+'X').encode()+b'\x7f\x01\x05\n', ('\r\n'+긴글+'\r\njkoros-native> ').encode()); assert '\n'+긴글+'\n' in Guma
             셸('terminal','TERMINAL READY')
             셸('clear')
             셸('echo "한글 터미널 ABC xyz 012 😀"','한글 터미널 ABC xyz 012 😀')
@@ -93,8 +93,8 @@ def 시작():
                 접속자.settimeout(10); 접속자.connect(str(모의제어접속))
                 with 접속자.makefile('rwb') as 흐름:
                     json.loads(흐름.readline())
-                    def 호출(이름,인수배열=None):
-                        통신문={'execute':이름}
+                    def 호출(suʼma,인수배열=None):
+                        통신문={'execute':suʼma}
                         if 인수배열: 통신문['arguments']=인수배열
                         흐름.write((json.dumps(통신문)+'\n').encode()); 흐름.flush()
                         while True:
@@ -105,9 +105,9 @@ def 시작():
                     실행영상=출력결과/'terminal.ppm'; 호출('screendump',{'filename':str(실행영상),'format':'ppm'})
                     호출('screendump',{'filename':str(출력결과/'terminal.png'),'format':'png'})
                     자료=실행영상.read_bytes().split(b'\n',3)[3]
-                    def 화소(가로좌표,세로좌표): return tuple(자료[(세로좌표*640+가로좌표)*3:(세로좌표*640+가로좌표)*3+3])
-                    assert 화소(12,48)==(32,80,144),화소(12,48)
-                    assert len(set(화소(가로좌표,세로좌표) for 세로좌표 in range(100,116) for 가로좌표 in range(24,56)))>1,'Hangul glyphs missing'
+                    def pikseele(가로좌표,세로좌표): return tuple(자료[(세로좌표*640+가로좌표)*3:(세로좌표*640+가로좌표)*3+3])
+                    assert pikseele(12,48)==(32,80,144),pikseele(12,48)
+                    assert len(set(pikseele(가로좌표,세로좌표) for 세로좌표 in range(100,116) for 가로좌표 in range(24,56)))>1,'Hangul glyphs missing'
                     셸('python -c \'print("GUI PROCESS OUTPUT")\'','GUI PROCESS OUTPUT','exit 0')
                     셸("python -c 'import jkoros; jkoros.rect(0,0,640,480,0)'", 'exit 0')
                     호출('screendump',{'filename':str(실행영상),'format':'ppm'})
@@ -115,9 +115,9 @@ def 시작():
                     assert tuple(복원자료[(48*640+12)*3:(48*640+12)*3+3])==(32,80,144),'terminal frame not restored after graphics program'
                     셸('echo test > visible.txt; cat visible.txt','test')
                     for 순번 in range(27): 셸('echo scroll-'+str(순번),'scroll-'+str(순번))
-                    보내기(b'\x1b[5~\x1b[6~\n')
+                    Soy(b'\x1b[5~\x1b[6~\n')
                     호출('screendump',{'filename':str(출력결과/'terminal-scroll.png'),'format':'png'})
-                    결과=보내기(b'\x1b[24~\n',b'jkoros-native> '); assert 'TERMINAL CLOSED' in 결과,결과
+                    Guma=Soy(b'\x1b[24~\n',b'jkoros-native> '); assert 'TERMINAL CLOSED' in Guma,Guma
                     셸('rm visible.txt')
                     호출('quit')
             실행과정.wait(timeout=5)

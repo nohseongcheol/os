@@ -238,3 +238,28 @@ static uint32_t 바이트순서뒤집기(uint32_t 개수) { return (개수>>24)|
     for(ماشىنا_سۆز 순번=0;순번<개수;순번++){unsigned ھەرپ_بەلگە_كودىلاش=원본주소[순번+1];if(ھەرپ_بەلگە_كودىلاش>=0xd800&&ھەرپ_بەلگە_كودىلاش<=0xdbff&&순번+1<개수){unsigned 낮은값=원본주소[++순번+1];if(낮은값<0xdc00||낮은값>0xdfff)return (uint32_t)-22;ھەرپ_بەلگە_كودىلاش=0x10000+((ھەرپ_بەلگە_كودىلاش-0xd800)<<10)+낮은값-0xdc00;}if(항목수==127)return (uint32_t)-22;مەلۇمات[항목수++]=ھەرپ_بەلگە_كودىلاش;}
     return (uint32_t)사용자호출(21,پەرقلەندۈرگۈچ_قىممىتى,(ماشىنا_سۆز)مەلۇمات,항목수,0,0,0);
 }
+
+extern __typeof__(قورال_ئاياغ) tool_close __attribute__((alias("قورال_ئاياغ")));
+extern __typeof__(قورال_ئۇلاش) tool_connect __attribute__((alias("قورال_ئۇلاش")));
+extern __typeof__(قورال_ئېقىم) tool_stream __attribute__((alias("قورال_ئېقىم")));
+extern __typeof__(قورال_دەلىل) tool_argument __attribute__((alias("قورال_دەلىل")));
+extern __typeof__(قورال_قۇرۇش) tool_open __attribute__((alias("قورال_قۇرۇش")));
+extern __typeof__(قورال_يازماق) tool_write __attribute__((alias("قورال_يازماق")));
+extern __typeof__(قورال_يازماق_بايت) tool_write_byte __attribute__((alias("قورال_يازماق_بايت")));
+extern __typeof__(قورال_ھەرپ_بەلگە) tool_character __attribute__((alias("قورال_ھەرپ_بەلگە")));
+extern __typeof__(도구밀리초) tool_millis __attribute__((alias("도구밀리초")));
+extern __typeof__(도구바이트읽기) tool_read_byte __attribute__((alias("도구바이트읽기")));
+extern __typeof__(도구분류) tool_kind __attribute__((alias("도구분류")));
+extern __typeof__(도구사각형) tool_rectangle __attribute__((alias("도구사각형")));
+extern __typeof__(도구인수개수) tool_argc __attribute__((alias("도구인수개수")));
+extern __typeof__(도구읽기) tool_read __attribute__((alias("도구읽기")));
+extern __typeof__(도구전문받기) tool_udp_recv __attribute__((alias("도구전문받기")));
+extern __typeof__(도구전문보내기) tool_udp_send __attribute__((alias("도구전문보내기")));
+extern __typeof__(도구전문열기) tool_udp_open __attribute__((alias("도구전문열기")));
+extern __typeof__(도구전문접속번호) tool_udp_port __attribute__((alias("도구전문접속번호")));
+extern __typeof__(도구전문주소보내기) tool_udp_send_address __attribute__((alias("도구전문주소보내기")));
+extern __typeof__(도구출력) tool_print __attribute__((alias("도구출력")));
+extern __typeof__(도구화면) tool_gui __attribute__((alias("도구화면")));
+extern __typeof__(도구화면글) tool_gui_text __attribute__((alias("도구화면글")));
+extern __typeof__(도구화면기다리기) tool_graphics_wait __attribute__((alias("도구화면기다리기")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

@@ -7,7 +7,7 @@ public final class 명령해석기 {
     static boolean 앞줄;
     static void 원바이트(int VALUE) { Panel.직렬쓰기(VALUE); }
     static int 줄읽기() { return riadkový_editor.Čítanie(); }
-    static boolean 나누기(int Veľkosť) {
+    static boolean deleno(int Veľkosť) {
         int Pozícia = 0, 끝 = 0; token_COUNT = 0;
         while (Pozícia < Veľkosť) {
             while (Pozícia < Veľkosť && (riadok[Pozícia] == 32 || riadok[Pozícia] == 9)) Pozícia++;
@@ -48,7 +48,7 @@ public final class 명령해석기 {
         }
         return 0;
     }
-    static void chyba(int INDEX) { KR = 1; 단말.Zápis("chyba "); 단말.수(INDEX); 단말.문자(10); }
+    static void chyba(int INDEX) { KR = 1; 단말.Zápis("chyba "); 단말.číslo(INDEX); 단말.문자(10); }
     static void zobraziť_VALUE() {
         if (token_COUNT != 2) { 단말.Zápis("사용법: cat Súbor\n"); return; }
         int KR = Cesta(1); if (KR < 0) { chyba(KR); return; }
@@ -61,7 +61,7 @@ public final class 명령해석기 {
         int KR = Cesta(1); if (KR < 0) { chyba(KR); return; }
         úprava_názov_dĺžka = dĺžka_VALUE[1];
         for (int Loop_INDEX = 0; Loop_INDEX < úprava_názov_dĺžka; Loop_INDEX++) úprava_názov[Loop_INDEX] = token_VALUE[시작점[1] + Loop_INDEX];
-        단말.Zápis("EDIT: Súbor 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(최대 16384바이트)\n");
+        단말.Zápis("EDIT: Súbor 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(Maximum 16384바이트)\n");
         int Veľkosť = 0;
         while (true) {
             단말.Zápis("edit> "); int vstup_VALUE = 줄읽기();
@@ -75,7 +75,7 @@ public final class 명령해석기 {
         for (int Loop_INDEX = 0; Loop_INDEX < úprava_názov_dĺžka; Loop_INDEX++) Pamäť_Súbory.cesta_Byte(Loop_INDEX, úprava_názov[Loop_INDEX]);
         int Súbor = Pamäť_Súbory.Otvoriť(577); if (Súbor < 0) { chyba(Súbor); return; }
         for (int Loop_INDEX = 0; Loop_INDEX < Veľkosť; Loop_INDEX++) Pamäť_Súbory.Zápis(Súbor, Upravené_Obsah[Loop_INDEX]);
-        Pamäť_Súbory.Zatvoriť(Súbor); 단말.Zápis("SAVED "); 단말.수(Veľkosť); 단말.Zápis("Byte_VALUE(주기억 Súbor)\n");
+        Pamäť_Súbory.Zatvoriť(Súbor); 단말.Zápis("SAVED "); 단말.číslo(Veľkosť); 단말.Zápis("Byte_VALUE(주기억 Súbor)\n");
     }
     static int šestnástkový_VALUE(int VALUE) {
         if (VALUE >= '0' && VALUE <= '9') return VALUE - '0';
@@ -88,7 +88,7 @@ public final class 명령해석기 {
         int KR = Cesta(1); if (KR < 0) { chyba(KR); return; }
         if (!넣기) {
             int Súbor = Pamäť_Súbory.Otvoriť(0); if (Súbor < 0) { chyba(Súbor); return; }
-            단말.Zápis("HEX BEGIN "); 단말.수(Pamäť_Súbory.Veľkosť(Súbor)); 단말.문자(10);
+            단말.Zápis("HEX BEGIN "); 단말.číslo(Pamäť_Súbory.Veľkosť(Súbor)); 단말.문자(10);
             int položka_COUNT_8f7753a1 = 0;
             while (true) {
                 int VALUE = Pamäť_Súbory.Čítanie(Súbor); if (VALUE < 0 || VALUE == 256) break;
@@ -119,7 +119,7 @@ public final class 명령해석기 {
         for (int Loop_INDEX = 0; Loop_INDEX < úprava_názov_dĺžka; Loop_INDEX++) Pamäť_Súbory.cesta_Byte(Loop_INDEX, úprava_názov[Loop_INDEX]);
         int Súbor = Pamäť_Súbory.Otvoriť(577); if (Súbor < 0) { chyba(Súbor); return; }
         for (int Loop_INDEX = 0; Loop_INDEX < Veľkosť; Loop_INDEX++) Pamäť_Súbory.Zápis(Súbor, Upravené_Obsah[Loop_INDEX]);
-        Pamäť_Súbory.Zatvoriť(Súbor); 단말.Zápis("LOADED "); 단말.수(Veľkosť); 단말.Zápis("Byte_VALUE(주기억 Súbor)\n");
+        Pamäť_Súbory.Zatvoriť(Súbor); 단말.Zápis("LOADED "); 단말.číslo(Veľkosť); 단말.Zápis("Byte_VALUE(주기억 Súbor)\n");
     }
     static int Nástroje(int INDEX) {
         return nástroj_položka(INDEX, 1);
@@ -175,9 +175,9 @@ public final class 명령해석기 {
             if (bod_kódu >= 0xd800 && bod_kódu <= 0xdbff && Loop_INDEX + 1 < obsah_VALUE.length()) bod_kódu = 0x10000 + ((bod_kódu - 0xd800) << 10) + obsah_VALUE.charAt(++Loop_INDEX) - 0xdc00;
             if (bod_kódu < 128) SMS_Byte(Súbor, bod_kódu);
             else {
-                int 수 = bod_kódu < 2048 ? 2 : bod_kódu < 65536 ? 3 : 4;
-                SMS_Byte(Súbor, (수 == 2 ? 0xc0 : 수 == 3 ? 0xe0 : 0xf0) | (bod_kódu >> (6 * (수 - 1))));
-                for (int položka_COUNT_8f7753a1 = 수 - 1; položka_COUNT_8f7753a1 > 0; položka_COUNT_8f7753a1--) SMS_Byte(Súbor, 0x80 | ((bod_kódu >> (6 * (položka_COUNT_8f7753a1 - 1))) & 63));
+                int číslo = bod_kódu < 2048 ? 2 : bod_kódu < 65536 ? 3 : 4;
+                SMS_Byte(Súbor, (číslo == 2 ? 0xc0 : číslo == 3 ? 0xe0 : 0xf0) | (bod_kódu >> (6 * (číslo - 1))));
+                for (int položka_COUNT_8f7753a1 = číslo - 1; položka_COUNT_8f7753a1 > 0; položka_COUNT_8f7753a1--) SMS_Byte(Súbor, 0x80 | ((bod_kódu >> (6 * (položka_COUNT_8f7753a1 - 1))) & 63));
             }
         }
         Pamäť_Súbory.Zatvoriť(Súbor);
@@ -225,7 +225,7 @@ public final class 명령해석기 {
         단말.Zápis("wc grep head tail tee env export unset history sh source true false exit\n");
         단말.Zápis("Syntax: quotes, backslash, $NAME ${NAME} $? ; && || | < > >>\n");
         단말.Zápis("terminal / F12: GUI terminal; arrows/history/Tab; pipes <= 16384 bytes\n");
-        단말.Zápis("모서리 + 왼쪽 버튼 presunúť_VALUE: Terminál Veľkosť zmeniť_VALUE; terminal size: COLUMN_VALUE/ROW_VALUE\n");
+        단말.Zápis("모서리 + ľavý 버튼 presunúť_VALUE: Terminál Veľkosť zmeniť_VALUE; terminal size: COLUMN_VALUE/ROW_VALUE\n");
         단말.Zápis("Ctrl+Shift+T: new terminal (max 4); F6: switch; drag title / X: close\n");
         단말.Zápis("vi FILE: i to insert; Esc then :wq to save and quit\n");
         단말.Zápis("load FILE | hex FILE | run FILE [ARGS] | ./FILE [ARGS] (ELF header, no suffix needed)\n");
@@ -280,14 +280,14 @@ public final class 명령해석기 {
         else if (같음(0, "env")) 셸문법.환경보기();
         else if (같음(0, "export") || 같음(0, "unset")) {
             if (token_COUNT == 1) 셸문법.환경보기();
-            for (int Loop_INDEX = 1; Loop_INDEX < token_COUNT; Loop_INDEX++) { int 처리값 = 셸문법.환경설정(Loop_INDEX, 같음(0, "unset")); if (처리값 != 0) { KR = 처리값; 단말.Zápis("Príkaz analyzovať_VALUE: 변수 이름이 잘못되었거나 예약된 이름이거나 환경 공간이 가득 찼습니다\n"); } }
+            for (int Loop_INDEX = 1; Loop_INDEX < token_COUNT; Loop_INDEX++) { int 처리값 = 셸문법.환경설정(Loop_INDEX, 같음(0, "unset")); if (처리값 != 0) { KR = 처리값; 단말.Zápis("Príkaz analyzovať_VALUE: Premenné 이름이 잘못되었거나 예약된 이름이거나 Prostredie 공간이 가득 찼습니다\n"); } }
         }
         else if (같음(0, "sh") || 같음(0, "source")) 셸문법.Vykonať_Súbor();
         else if (같음(0, "true")) KR = 0;
         else if (같음(0, "false")) KR = 1;
         else if (같음(0, "history")) riadkový_editor.zobraziť_LOG();
         else if (같음(0, "exit")) {
-            if (셸문법.깊이 > 0) { KR = token_COUNT == 1 ? 셸문법.Stav_VALUE : 셸도구.číslica_VALUE(1); if (KR < 0 || KR > 255) KR = 2; 셸문법.skript_ukončiť_hovor = true; }
+            if (셸문법.Hĺbka > 0) { KR = token_COUNT == 1 ? 셸문법.Stav_VALUE : 셸도구.číslica_VALUE(1); if (KR < 0 || KR > 255) KR = 2; 셸문법.skript_ukončiť_hovor = true; }
             else if (Panel.Terminál(2) != 0) Terminál(true);
             else 단말.Zápis("Use Ctrl+A then X to stop QEMU.\n");
         }
@@ -305,24 +305,24 @@ public final class 명령해석기 {
         else if (같음(0, "clear")) 단말.Zápis("\u001b[2J\u001b[H");
         else if (같음(0, "javac") || 같음(0, "java") || 같음(0, "python") || 같음(0, "pip")) {
             int 처리값 = 같음(0, "pip") ? PYTHON_zväzok() : Nástroje(같음(0, "javac") ? 10 : 같음(0, "java") ? 11 : 12); KR = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
-            if (처리값 != -1005 && !셸문법.연결중) { 단말.Zápis("exit "); 단말.수(처리값); 단말.문자(10); }
+            if (처리값 != -1005 && !셸문법.연결중) { 단말.Zápis("exit "); 단말.číslo(처리값); 단말.문자(10); }
         }
         else if (같음(0, "vi")) { int 처리값 = Nástroje(13); KR = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; }
-        else if (같음(0, "cc") || 같음(0, "tcc")) { int 처리값 = Nástroje(15); KR = 처리값 < 0 ? 126 : 처리값; if (!셸문법.연결중) { 단말.Zápis("exit "); 단말.수(처리값); 단말.문자(10); } }
-        else if (같음(0, "jaot")) { int 처리값 = Nástroje(16); KR = 처리값 < 0 ? 126 : 처리값; if (!셸문법.연결중) { 단말.Zápis("exit "); 단말.수(처리값); 단말.문자(10); } }
+        else if (같음(0, "cc") || 같음(0, "tcc")) { int 처리값 = Nástroje(15); KR = 처리값 < 0 ? 126 : 처리값; if (!셸문법.연결중) { 단말.Zápis("exit "); 단말.číslo(처리값); 단말.문자(10); } }
+        else if (같음(0, "jaot")) { int 처리값 = Nástroje(16); KR = 처리값 < 0 ? 126 : 처리값; if (!셸문법.연결중) { 단말.Zápis("exit "); 단말.číslo(처리값); 단말.문자(10); } }
         else if (같음(0, "terminal")) {
-            if (같음(1, "size")) { int Veľkosť = Panel.Terminál(13); 단말.Zápis("TERMINAL SIZE "); 단말.수(Veľkosť & 65535); 단말.문자('x'); 단말.수(Veľkosť >>> 16); 단말.문자(10); }
+            if (같음(1, "size")) { int Veľkosť = Panel.Terminál(13); 단말.Zápis("TERMINAL SIZE "); 단말.číslo(Veľkosť & 65535); 단말.문자('x'); 단말.číslo(Veľkosť >>> 16); 단말.문자(10); }
             else Terminál(false);
         }
         else if (같음(0, "gui") || 같음(0, "v")) { Panel.Terminál(9); počítač.Vykonať_príkaz(); }
         else if (같음(0, "c")) jadro.test_C();
         else if (같음(0, "tasks") || 같음(0, "t")) jadro.test_Tasks();
-        else if (같음(0, "g")) jadro.화면();
+        else if (같음(0, "g")) jadro.obrazovka();
         else if (같음(0, "selftest") || 같음(0, "u")) jadro.사용자시험();
         else if (같음(0, "e") || (같음(0, "run") && 같음(1, "cpp"))) {
             int 처리값 = Panel.spustiť_používateľ_program(0); if (처리값 == 0) 단말.Zápis("ELF DEMO PASS\n"); else chyba(처리값);
         }
-        else if (같음(0, "run")) { int 처리값 = 같음(1, "--linux") ? nástroj_položka(-2, 2) : Nástroje(-1); KR = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; if (처리값 != -1005 && !셸문법.연결중) { 단말.Zápis("exit "); 단말.수(처리값); 단말.문자(10); } }
+        else if (같음(0, "run")) { int 처리값 = 같음(1, "--linux") ? nástroj_položka(-2, 2) : Nástroje(-1); KR = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; if (처리값 != -1005 && !셸문법.연결중) { 단말.Zápis("exit "); 단말.číslo(처리값); 단말.문자(10); } }
         else if (같음(0, "n") || (같음(0, "net") && 같음(1, "test"))) jadro.test_Siete();
         else if (같음(0, "ftpd")) {
             if (같음(1, "start")) { int 처리값 = Panel.prenos_súborov_služba(1); if (처리값 < 0) chyba(처리값); else { 단말.Zápis("FTP listening "); systém_nástroj.zapísať_adresa(Panel.sieť_stav(0,0)); 단말.Zápis(":21 (SLIP / anonymous / RAM)\n"); } }
@@ -332,15 +332,15 @@ public final class 명령해석기 {
         else if (같음(0, "samples")) { zväzok.Pripraviť(); 단말.Zápis("SAMPLES READY (existing files kept)\n"); }
         else if (같음(0, "example")) {
             int Jazyky = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
-            if (token_COUNT != 2 || Jazyky < 0) 단말.Zápis("example java|c|python: Výstup, Súbor, 네트워크, 그래픽, Java Swing Okno 예제\n");
+            if (token_COUNT != 2 || Jazyky < 0) 단말.Zápis("example java|c|python: Výstup, Súbor, 네트워크, 그래픽, Java Swing Okno príklad\n");
             else { int 처리값 = 예제꾸러미.inštalovať_VALUE(Jazyky); if (처리값 < 0) { chyba(처리값); if (처리값 == -28) 단말.Zápis("RAM full: remove unused files, then retry example\n"); } else 단말.Zápis("EXAMPLES READY /example (existing files kept)\n"); }
         }
         else {
             int formát_VALUE = 실행형식();
             if (formát_VALUE == 1 || formát_VALUE == 2) {
                 int 처리값 = nástroj_položka(formát_VALUE == 1 ? -1 : 14, 0); KR = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
-                if (처리값 != -1005 && !셸문법.연결중) { 단말.Zápis("exit "); 단말.수(처리값); 단말.문자(10); }
-            } else if (formát_VALUE == 0) { KR = 126; 단말.Zápis("실행할 수 없습니다: ELF 또는 JAR 머리부가 필요합니다\n"); }
+                if (처리값 != -1005 && !셸문법.연결중) { 단말.Zápis("exit "); 단말.číslo(처리값); 단말.문자(10); }
+            } else if (formát_VALUE == 0) { KR = 126; 단말.Zápis("실행할 číslo 없습니다: ELF 또는 JAR 머리부가 필요합니다\n"); }
             else { KR = 127; 단말.Zápis("Unknown command. help: commands\n"); }
         }
     }

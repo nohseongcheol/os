@@ -38,5 +38,194 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "오류": "Fähler",
+      "크기": "Byte",
+      "파일": "Dattei",
+      "도구": "Wärkzüsch",
+      "취소": "Stopp_Avbreche",
+      "파일명": "Dä_Nahme_vun_dä_Dattei",
+      "값": "Kännong_udder_Nahme",
+      "둘": "zwaij",
+      "밀리초": "Millisekunde",
+      "설명": "Wat_en_dä_Dattei_dren_schtisch",
+      "암호": "Et_Paßwoot",
+      "언어": "De_Schprohch",
+      "오른쪽": "räähß",
+      "왼쪽": "lingkß",
+      "이름": "Naame",
+      "접두": "Försaz",
+      "초": "Sekunde",
+      "판번호": "Väsjohn",
+      "결과": "Ressoltaht",
+      "기억": "Dahteschpeischer",
+      "단어": "Woot",
+      "위치": "Oot",
+      "하나": "e",
+      "test_낱말": "test_Woot",
+      "test_언어": "test_De_Schprohch",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Kännong udder Nahme",
+      "mw/redirect-value"
+    ],
+    "결과": [
+      "Ressoltaht",
+      "plm/30770191/ksh-000"
+    ],
+    "기억": [
+      "Dahteschpeischer",
+      "plm/30775444/ksh-000"
+    ],
+    "단어": [
+      "Woot",
+      "plm/28603212/ksh-000"
+    ],
+    "도구": [
+      "Wärkzüsch",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "zwaĳ",
+      "panlex/207/ksh-000/23"
+    ],
+    "밀리초": [
+      "Millisekunde",
+      "cldr/duration-millisecond"
+    ],
+    "설명": [
+      "Wat en dä Dattei dren schtisch",
+      "mw/listfiles_description"
+    ],
+    "암호": [
+      "Et Paßwoot",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "De Schprohch",
+      "mw/pagelang-language"
+    ],
+    "오른쪽": [
+      "räähß",
+      "panlex/207/ksh-000/199"
+    ],
+    "왼쪽": [
+      "lingkß",
+      "panlex/207/ksh-000/200"
+    ],
+    "위치": [
+      "Oot",
+      "plm/30771452/ksh-000"
+    ],
+    "이름": [
+      "Naame",
+      "panlex/207/ksh-000/207"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "접두": [
+      "Försaz",
+      "mw/interwiki-prefix-label"
+    ],
+    "초": [
+      "Sekunde",
+      "cldr/duration-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Väsjohn",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "e",
+      "plm/19702155/ksh-000"
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_Woot",
+      "subject_role": "단어",
+      "attestation": [
+        "Woot",
+        "plm/28603212/ksh-000"
+      ],
+      "sources": {
+        "plm": {
+          "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+          "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_De_Schprohch",
+      "subject_role": "언어",
+      "attestation": [
+        "De Schprohch",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

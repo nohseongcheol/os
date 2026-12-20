@@ -2,7 +2,7 @@
 /** UTF-8 bait_VALUE 경계를 지키는 삽입/삭제, 방향키, Käsk LOG_kirje, Tab Lõpetatud_VALUE. */
 public final class rearedaktor {
     static boolean käsurida;
-    static int[] LOG_kirje = new int[16 * 1024], 기록길이 = new int[16], salv_VALUE = new int[4096], 후보 = new int[64];
+    static int[] LOG_kirje = new int[16 * 1024], 기록길이 = new int[16], salv_VALUE = new int[4096], kandidaat = new int[64];
     static int LOG_COUNT, LOG_kirje_lõpeta_kõne, Otsi_VALUE, 저장길이, Suurus, kursor_VALUE, 후보수, 후보길이, START_aken;
     static boolean 가로보기;
     static String 명령들 = "help info pwd cd ls mkdir rmdir touch cp mv rm cat edit load hex echo clear wc grep head tail tee env export unset history sh source true false exit terminal gui vi javac java python pip jaot cc tcc ftpd sshd vncd turvaline_kest kauge_ekraan run samples example tasks selftest ipconfig ip ifconfig ping route netstat ss ps top free df uptime poweroff";
@@ -19,7 +19,7 @@ public final class rearedaktor {
         if(bait_COUNT<입력길이)return;
         for(int asukohaindeks=0;asukohaindeks<입력길이;asukohaindeks++)if(명령후보[asukohaindeks]!=명령해석기.Joon[asukohaindeks])return;
         후보수++;후보길이=bait_COUNT+1;
-        for(int asukohaindeks=0;asukohaindeks<bait_COUNT;asukohaindeks++)후보[asukohaindeks]=명령후보[asukohaindeks];후보[bait_COUNT]=' ';
+        for(int asukohaindeks=0;asukohaindeks<bait_COUNT;asukohaindeks++)kandidaat[asukohaindeks]=명령후보[asukohaindeks];kandidaat[bait_COUNT]=' ';
     }
     static int esikaamera_VALUE(int 읽는자리) { if (읽는자리 > 0) { 읽는자리--; while (읽는자리 > 0 && (명령해석기.Joon[읽는자리] & 192) == 128) 읽는자리--; } return 읽는자리; }
     static int Tagasi_VALUE(int 읽는자리) { if (읽는자리 < Suurus) { 읽는자리++; while (읽는자리 < Suurus && (명령해석기.Joon[읽는자리] & 192) == 128) 읽는자리++; } return 읽는자리; }
@@ -75,7 +75,7 @@ public final class rearedaktor {
         if (kirje_COUNT < kokku_COUNT || kirje_COUNT > 62) return;
         for (int Loop_INDEX = 0; Loop_INDEX < kokku_COUNT; Loop_INDEX++) if (andmed_ARRAY[START_ametikoht + Loop_INDEX] != 명령해석기.Joon[접두말 + Loop_INDEX]) return;
         후보수++; 후보길이 = kirje_COUNT + 1;
-        for (int Loop_INDEX = 0; Loop_INDEX < kirje_COUNT; Loop_INDEX++) 후보[Loop_INDEX] = andmed_ARRAY[START_ametikoht + Loop_INDEX]; 후보[kirje_COUNT] = kaust_number ? '/' : ' ';
+        for (int Loop_INDEX = 0; Loop_INDEX < kirje_COUNT; Loop_INDEX++) kandidaat[Loop_INDEX] = andmed_ARRAY[START_ametikoht + Loop_INDEX]; kandidaat[kirje_COUNT] = kaust_number ? '/' : ' ';
     }
     static void Lõpetatud_VALUE() {
         if (!käsurida || kursor_VALUE != Suurus) return;
@@ -104,14 +104,14 @@ public final class rearedaktor {
         }
         if (후보수 != 1) { Tahvel.직렬쓰기(7); return; }
         for (int Loop_INDEX = kirje_COUNT; Loop_INDEX < 후보길이 && Suurus < 명령해석기.Joon.length - 1; Loop_INDEX++) {
-            if (후보[Loop_INDEX] == ' ' && Loop_INDEX != 후보길이 - 1) 명령해석기.Joon[Suurus++] = '\\';
-            명령해석기.Joon[Suurus++] = 후보[Loop_INDEX];
+            if (kandidaat[Loop_INDEX] == ' ' && Loop_INDEX != 후보길이 - 1) 명령해석기.Joon[Suurus++] = '\\';
+            명령해석기.Joon[Suurus++] = kandidaat[Loop_INDEX];
         }
         kursor_VALUE = Suurus; uuesti_proovima_VALUE();
     }
     static int 탈출읽기() {
-        int 시작점 = Tahvel.밀리초();
-        while (Tahvel.밀리초() - 시작점 < 80) { int bait_andmed = Tahvel.직렬읽기(); if (bait_andmed >= 0) return bait_andmed; Tahvel.YIELD_CPU(); }
+        int 시작점 = Tahvel.millisekund();
+        while (Tahvel.millisekund() - 시작점 < 80) { int bait_andmed = Tahvel.직렬읽기(); if (bait_andmed >= 0) return bait_andmed; Tahvel.YIELD_CPU(); }
         return -1;
     }
     static void 탈출() {

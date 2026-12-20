@@ -251,3 +251,11 @@ machine_Word board_Terminal(machine_Word aksyon){
     if(aksyon==3){다시그리기();return 0;}Terminal_pagpasok=&Windows_list[출력결과];if(!Terminal_pagpasok->살아있음)return 0;
     if(aksyon==4)i_clear_TOC();if(aksyon==5||aksyon==6){unsigned 이전=단추들;Terminal_pointer(aksyon==5?8:16,0,0);단추들=이전;}return 1;
 }
+
+extern __typeof__(Terminal_byte) terminal_byte __attribute__((alias("Terminal_byte")));
+extern __typeof__(Terminal_glyph) terminal_glyph __attribute__((alias("Terminal_glyph")));
+extern __typeof__(Terminal_pending) terminal_pending __attribute__((alias("Terminal_pending")));
+extern __typeof__(Terminal_pointer) terminal_pointer __attribute__((alias("Terminal_pointer")));
+extern __typeof__(board_Terminal) board_terminal __attribute__((alias("board_Terminal")));
+extern __typeof__(터미널바로가기키) terminal_hotkey __attribute__((alias("터미널바로가기키")));
+extern __typeof__(터미널입력방식) terminal_input_mode __attribute__((alias("터미널입력방식")));

@@ -8,17 +8,17 @@ import java.util.List;
 /** DOS MBR의 네 standardværdi 분할 영역을 읽는다. */
 public final class primær_partition_tabel {
     public static final class partition_VÆRDI {
-        private final int 종류;
+        private final int art;
         private final long START_sektion;
         private final long sektion_TÆL;
 
-        partition_VÆRDI(int 종류, long START_sektion, long sektion_TÆL) {
-            this.종류 = 종류;
+        partition_VÆRDI(int art, long START_sektion, long sektion_TÆL) {
+            this.art = art;
             this.START_sektion = START_sektion;
             this.sektion_TÆL = sektion_TÆL;
         }
 
-        public int 종류() { return 종류; }
+        public int art() { return art; }
         public long START_sektion() { return START_sektion; }
         public long sektion_TÆL() { return sektion_TÆL; }
     }
@@ -31,11 +31,11 @@ public final class primær_partition_tabel {
         List<partition_VÆRDI> KR = new ArrayList<partition_VÆRDI>();
         for (int INDEKS = 0; INDEKS < 4; INDEKS++) {
             int Placering = 446 + INDEKS * 16;
-            int 종류 = 첫구역[Placering + 4] & 0xff;
+            int art = 첫구역[Placering + 4] & 0xff;
             long Kør_2 = little_endian_heltal(첫구역, Placering + 8);
             long Størrelse = little_endian_heltal(첫구역, Placering + 12);
-            if (종류 != 0 && Størrelse != 0) {
-                KR.add(new partition_VÆRDI(종류, Kør_2, Størrelse));
+            if (art != 0 && Størrelse != 0) {
+                KR.add(new partition_VÆRDI(art, Kør_2, Størrelse));
             }
         }
         return Collections.unmodifiableList(KR);

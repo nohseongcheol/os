@@ -32,11 +32,11 @@ static intptr_t 리눅스체계호출(사용자실행틀 *파일항목) {
     case 113: {                           /* clock_gettime, MONOTONIC only */
         if (파일항목->저장기값[0] != 1) return -22;
         if (!사용자범위(파일항목->저장기값[1], 16, 1)) return -14;
-        uint64_t 밀리초 = 보드밀리초(), 값[2] = {밀리초 / 1000, (밀리초 % 1000) * 1000000};
-        memcpy((void *)파일항목->저장기값[1], 값, sizeof(값)); return 0;
+        uint64_t Millisecunnu = 보드밀리초(), Cu_valuri[2] = {Millisecunnu / 1000, (Millisecunnu % 1000) * 1000000};
+        memcpy((void *)파일항목->저장기값[1], Cu_valuri, sizeof(Cu_valuri)); return 0;
     }
     case 172:                             /* getpid */
-    case 178: return 소유자 + 1;            /* gettid: one native thread */
+    case 178: return don + 1;            /* gettid: one native thread */
     default: return -38;                   /* ENOSYS; never use native numbers */
     }
     return 자체체계호출(&변환값);
@@ -49,13 +49,13 @@ static uintptr_t 리눅스시작쌓임(uintptr_t 진입점) {
         맨위 -= 개수; memcpy((void *)맨위, 전달인수[순번], 개수); 주소목록[순번] = 맨위;
     }
     /* argc, argv[], NULL, empty envp, AT_PAGESZ, AT_ENTRY, AT_NULL. */
-    uintptr_t 쌓임공간 = (맨위 - (전달인수개수 + 9) * sizeof(uint64_t)) & ~15ul;
-    uint64_t *자료위치 = (uint64_t *)쌓임공간;
+    uintptr_t pila = (맨위 - (전달인수개수 + 9) * sizeof(uint64_t)) & ~15ul;
+    uint64_t *자료위치 = (uint64_t *)pila;
     *자료위치++ = 전달인수개수;
     for (unsigned 순번 = 0; 순번 < 전달인수개수; 순번++) *자료위치++ = 주소목록[순번];
     *자료위치++ = 0; *자료위치++ = 0;
     *자료위치++ = 6; *자료위치++ = 쪽크기;
     *자료위치++ = 9; *자료위치++ = 진입점;
     *자료위치++ = 0; *자료위치++ = 0;
-    return 쌓임공간;
+    return pila;
 }

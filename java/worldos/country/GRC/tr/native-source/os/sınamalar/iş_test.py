@@ -15,9 +15,9 @@ def yürütmek_komut():
     sunucu_değer.settimeout(0.1)
     bağlantı_noktası_numarası = sunucu_değer.getsockname()[1]
     GETİRİ_veri = []
-    끝냄 = threading.Event()
+    sonlanmaDurumu = threading.Event()
     def yankı_yanıt():
-        while not 끝냄.is_set():
+        while not sonlanmaDurumu.is_set():
             try:
                 veri, ADRES = sunucu_değer.recvfrom(4096)
             except socket.timeout:
@@ -34,9 +34,9 @@ def yürütmek_komut():
                     makine.komut('run posixcheck check', ['POSIX FILE CHECK PASS', 'Korean identifiers and C ABI PASS', 'Exit: 0'])
                     makine.komut('run posixudp ' + str(bağlantı_noktası_numarası), ['POSIX UDP CHECK PASS', 'Exit: 0'])
                 çalıştır = len(makine.LOG_KAYIT)
-                makine.직렬.sendall(b'run posixinput\n')
+                makine.seriDeğer.sendall(b'run posixinput\n')
                 makine.bekleme_durumu('POSIX INPUT READY', çalıştır)
-                makine.직렬.sendall(b'abcdef')
+                makine.seriDeğer.sendall(b'abcdef')
                 metinÇıktısı = makine.bekleme_durumu('jkoros> ', çalıştır)
                 assert 'POSIX INPUT PASS' in metinÇıktısı and 'Exit: 0' in metinÇıktısı, metinÇıktısı
                 makine.komut('javac Hello.java', ['Exit: 0'])
@@ -48,7 +48,7 @@ def yürütmek_komut():
                 makine.Kapat()
         assert b'posix-udp' in GETİRİ_veri and b'truncate' in GETİRİ_veri and b'' in GETİRİ_veri
     finally:
-        끝냄.set(); çalışan_değer.join(timeout=2); sunucu_değer.close()
+        sonlanmaDurumu.set(); çalışan_değer.join(timeout=2); sunucu_değer.close()
     sonuç['host_datagrams'] = [veri.decode() for veri in GETİRİ_veri]
     (konum / 'build/iş_test.json').write_text(json.dumps(sonuç, ensure_ascii=False, indent=2))
 

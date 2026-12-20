@@ -17,7 +17,7 @@ def kawe_tono():
             whakatika_uara(mīhini, 'FileDemo.java', pūtake)
             mīhini.tono('javac FileDemo.java', ['Compiled: FileDemo.class', 'Exit: 0'])
             for whitiauau_uara in range(2):
-                출력 = mīhini.tono('java FileDemo', ['65\r\n255\r\n66\r\n-1\r\n', 'JAVA FILE IO PASS', 'Exit: 0'])
+                huaputa = mīhini.tono('java FileDemo', ['65\r\n255\r\n66\r\n-1\r\n', 'JAVA FILE IO PASS', 'Exit: 0'])
             tāurunga_Rārangi = mīhini.tono('ls', ['java.txt  3 bytes'])
             rahi = int(re.search(r'FileDemo.class\s+(\d+) bytes', tāurunga_Rārangi)[1])
             with tempfile.TemporaryDirectory(prefix='jkoros-stream-class-') as 임시:

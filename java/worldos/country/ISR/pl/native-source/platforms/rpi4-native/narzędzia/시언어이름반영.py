@@ -25,7 +25,7 @@ def Wykonaj_polecenie():
     # generować AOT C·어셈블리·공개 SDK가 공유하는 바이너리 Połącz 이름만 유지한다.
     머리 = ['/* polski źródło_drzewo 이름과 기존 maszyna Połącz wartość_kontraktu. 자동 generować: 명명/시언어이름.json */',
            '#ifndef 자체기계연결이름머리', '#define 자체기계연결이름머리']
-    머리 += ['#define '+새이름+' '+옛이름 for 옛이름,새이름 in sorted(połączenie_tabela.items())]
+    머리 += ['#define '+Nowa_nazwa+' '+옛이름 for 옛이름,Nowa_nazwa in sorted(połączenie_tabela.items())]
     머리 += ['#endif','']
     (Project_korzeń/'명명/기계연결이름.h').write_text('\n'.join(머리))
     Zmiany_Lista = defaultdict(dict)
@@ -36,12 +36,12 @@ def Wykonaj_polecenie():
     ignorować_WARTOŚĆ = []
     for nazwa_pliku,zmienić_WARTOŚĆ in Zmiany_Lista.items():
         ścieżka_2 = Path(nazwa_pliku); 원본 = ścieżka_2.read_bytes(); dane = 원본
-        for przesunąć_WARTOŚĆ_450fc799,(옛이름,새이름) in sorted(zmienić_WARTOŚĆ.items(),reverse=True):
+        for przesunąć_WARTOŚĆ_450fc799,(옛이름,Nowa_nazwa) in sorted(zmienić_WARTOŚĆ.items(),reverse=True):
             끝 = przesunąć_WARTOŚĆ_450fc799+len(옛이름.encode())
             if 원본[przesunąć_WARTOŚĆ_450fc799:끝] != 옛이름.encode():
                 ignorować_WARTOŚĆ.append((str(ścieżka_2.relative_to(Project_korzeń)),przesunąć_WARTOŚĆ_450fc799,옛이름));continue
-            dane = dane[:przesunąć_WARTOŚĆ_450fc799]+새이름.encode()+dane[끝:]
-            LOG_zapis.append('{}\t{}\t{}\t{}'.format(ścieżka_2.relative_to(Project_korzeń),przesunąć_WARTOŚĆ_450fc799,옛이름,새이름))
+            dane = dane[:przesunąć_WARTOŚĆ_450fc799]+Nowa_nazwa.encode()+dane[끝:]
+            LOG_zapis.append('{}\t{}\t{}\t{}'.format(ścieżka_2.relative_to(Project_korzeń),przesunąć_WARTOŚĆ_450fc799,옛이름,Nowa_nazwa))
         ścieżka_2.write_bytes(dane)
     # 전처리 매개변수는 AST의 선언으로 나타나지 않는다. 전처리 줄만 보완한다.
     낱말 = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/|\b[A-Za-z_]\w*\b')

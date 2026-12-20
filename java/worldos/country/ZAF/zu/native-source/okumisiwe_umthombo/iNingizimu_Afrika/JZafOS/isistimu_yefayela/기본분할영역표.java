@@ -30,10 +30,10 @@ public final class 기본분할영역표 {
         }
         List<ukwahlukanisa_inani> 결과 = new ArrayList<ukwahlukanisa_inani>();
         for (int thola_inkomba = 0; thola_inkomba < 4; thola_inkomba++) {
-            int 위치 = 446 + thola_inkomba * 16;
-            int 종류 = 첫구역[위치 + 4] & 0xff;
-            long Sebenzisa = 작은순서정수(첫구역, 위치 + 8);
-            long Ubungako = 작은순서정수(첫구역, 위치 + 12);
+            int Isimo = 446 + thola_inkomba * 16;
+            int 종류 = 첫구역[Isimo + 4] & 0xff;
+            long Sebenzisa = 작은순서정수(첫구역, Isimo + 8);
+            long Ubungako = 작은순서정수(첫구역, Isimo + 12);
             if (종류 != 0 && Ubungako != 0) {
                 결과.add(new ukwahlukanisa_inani(종류, Sebenzisa, Ubungako));
             }
@@ -41,11 +41,11 @@ public final class 기본분할영역표 {
         return Collections.unmodifiableList(결과);
     }
 
-    private long 작은순서정수(byte[] imininingwane, int 위치) {
-        return (imininingwane[위치] & 0xffL)
-                | ((imininingwane[위치 + 1] & 0xffL) << 8)
-                | ((imininingwane[위치 + 2] & 0xffL) << 16)
-                | ((imininingwane[위치 + 3] & 0xffL) << 24);
+    private long 작은순서정수(byte[] imininingwane, int Isimo) {
+        return (imininingwane[Isimo] & 0xffL)
+                | ((imininingwane[Isimo + 1] & 0xffL) << 8)
+                | ((imininingwane[Isimo + 2] & 0xffL) << 16)
+                | ((imininingwane[Isimo + 3] & 0xffL) << 24);
     }
 }
 

@@ -8,7 +8,7 @@ public final class јадро {
     static int 난수씨 = 17;
 
     static void провери(boolean услов, int INDEX) {
-        if (!услов) { 단말.Запиши("FAIL "); 단말.수(INDEX); табла.Стоп(INDEX); }
+        if (!услов) { термина́л.Запиши("FAIL "); термина́л.수(INDEX); табла.Стоп(INDEX); }
     }
     static int гранка(int VALUE) {
         switch (VALUE) { case -100: return 7; case 2: return 9; case 1000: return 11; default: return 3; }
@@ -33,7 +33,7 @@ public final class јадро {
         String Текст = "한글 😀";
         провери(Текст.length() == 5 && Текст.charAt(0) == '한' && Текст.charAt(3) == 0xd83d, 8);
         провери(табла.ЦПУ_дозвола_ниво() == 1, 9);
-        단말.Запиши("JAVA AOT PASS int32/ref64/array/string/switch EL1\n");
+        термина́л.Запиши("JAVA AOT PASS int32/ref64/array/string/switch EL1\n");
     }
     public static void 작업(int INDEX) {
         // YIELD_ЦПУ 전후 локален_обем 변수가 보존되는지 검사: 각 작업은 독립된 машина 스택을 쓴다.
@@ -59,66 +59,66 @@ public final class јадро {
         }
         провери(작업횟수[1] == 10 && 작업횟수[2] == 10 && задача_редослед == 20 && задача_грешка == 0, 22);
         провери(задача_SUM[1] == 155 && задача_SUM[2] == 265, 23);
-        단말.Запиши("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
+        термина́л.Запиши("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void 사각형(int 가로, int вертикала_позиционирање, int 너비, int 높이, int 색) {
-        for (int 세로좌표 = вертикала_позиционирање; 세로좌표 < вертикала_позиционирање + 높이; 세로좌표++)
-            for (int координата_х = 가로; координата_х < 가로 + 너비; координата_х++) табла.화면점(координата_х, 세로좌표, 색);
+    static void правоа́голник(int 가로, int вертикала_позиционирање, int ширина, int висина, int боја) {
+        for (int 세로좌표 = вертикала_позиционирање; 세로좌표 < вертикала_позиционирање + висина; 세로좌표++)
+            for (int координата_х = 가로; координата_х < 가로 + ширина; координата_х++) табла.화면점(координата_х, 세로좌표, боја);
     }
-    static void 화면() {
-        if (табла.화면준비() == 0) { 단말.Запиши("FRAMEBUFFER unavailable\n"); return; }
-        사각형(0, 0, табла.화면너비(), табла.화면높이(), 0x302018);
-        사각형(40, 40, 560, 400, 0xefe8e2);
-        사각형(40, 40, 560, 40, 0x905020);
-        사각형(60, 110, 240, 140, 0x90b050);
-        사각형(320, 110, 260, 140, 0xd0a040);
-        사각형(60, 290, 520, 120, 0xd8d0c8);
-        단말.Запиши("FRAMEBUFFER PASS "); 단말.수(табла.화면너비()); 단말.문자('x');
-        단말.수(табла.화면높이()); 단말.Запиши(" RGB32 (drawing only)\n");
+    static void екра́н() {
+        if (табла.화면준비() == 0) { термина́л.Запиши("FRAMEBUFFER unavailable\n"); return; }
+        правоа́голник(0, 0, табла.화면너비(), табла.화면높이(), 0x302018);
+        правоа́голник(40, 40, 560, 400, 0xefe8e2);
+        правоа́голник(40, 40, 560, 40, 0x905020);
+        правоа́голник(60, 110, 240, 140, 0x90b050);
+        правоа́голник(320, 110, 260, 140, 0xd0a040);
+        правоа́голник(60, 290, 520, 120, 0xd8d0c8);
+        термина́л.Запиши("FRAMEBUFFER PASS "); термина́л.수(табла.화면너비()); термина́л.문자('x');
+        термина́л.수(табла.화면높이()); термина́л.Запиши(" RGB32 (drawing only)\n");
     }
     static void 씨시험() {
         int мерка = табла.씨플러스시험();
         провери(мерка == 0, 100 + мерка);
-        단말.Запиши("C++ POSIX-KOR PASS direct Java RAM file API\n");
+        термина́л.Запиши("C++ POSIX-KOR PASS direct Java RAM file API\n");
     }
     static void 사용자시험() {
         провери(табла.провери_корисник_програма() == 0, 200);
-        단말.Запиши("ELF64 REJECT PASS malformed / ABI / bounds / W^X\n");
+        термина́л.Запиши("ELF64 REJECT PASS malformed / ABI / bounds / W^X\n");
         int 처음결과 = табла.изврши_корисник_програма(0);
-        if (처음결과 != 0) { 단말.Запиши("USER DEMO RESULT "); 단말.수(처음결과); 단말.문자(10); }
+        if (처음결과 != 0) { термина́л.Запиши("USER DEMO RESULT "); термина́л.수(처음결과); термина́л.문자(10); }
         провери(처음결과 == 0, 201);
-        단말.Запиши("EL0 C++ PASS constructors / RAII / file / heap / syscall pointers\n");
+        термина́л.Запиши("EL0 C++ PASS constructors / RAII / file / heap / syscall pointers\n");
         int[] 예상 = new int[]{-1001, -1001, -1002, -1001, -1003, -1004, -1001, -1002};
         for (int INDEX = 0; INDEX < 예상.length; INDEX++) {
-            단말.Запиши("USER CHECK "); 단말.수(INDEX); 단말.문자(10);
+            термина́л.Запиши("USER CHECK "); термина́л.수(INDEX); термина́л.문자(10);
             int мерка = табла.изврши_корисник_програма(INDEX + 1);
-            if (мерка != 예상[INDEX]) { 단말.Запиши("USER RESULT "); 단말.수(мерка); 단말.문자(10); }
+            if (мерка != 예상[INDEX]) { термина́л.Запиши("USER RESULT "); термина́л.수(мерка); термина́л.문자(10); }
             провери(мерка == 예상[INDEX], 210 + INDEX);
         }
         провери(табла.изврши_корисник_програма(0) == 0, 220);
-        단말.Запиши("USER PROTECTION PASS kernel/text/MMIO/stack/NX/privilege/timer; kernel recovered\n");
+        термина́л.Запиши("USER PROTECTION PASS kernel/text/MMIO/stack/NX/privilege/timer; kernel recovered\n");
     }
     static void 통신시험() {
         int мерка = табла.изврши_корисник_програма(9);
-        if (мерка != 0) { 단말.Запиши("UDP RESULT "); 단말.수(мерка); 단말.문자(10); }
+        if (мерка != 0) { термина́л.Запиши("UDP RESULT "); термина́л.수(мерка); термина́л.문자(10); }
         провери(мерка == 0, 230);
     }
     static void msinfo32_exe() {
-        단말.Запиши("Own Java AOT kernel / AArch64 EL1 / Raspberry Pi 4\n");
-        단말.Запиши("No Linux kernel. Java subset + MicroPython; no full OpenJDK/CPython/Swing.\n");
-        단말.Запиши("EL0 ELF64 / MMU / W^X / SVC ABI v1 / 2-second user deadline\n");
-        단말.Запиши("IPv4 TCP/UDP: lwIP over auxiliary UART SLIP; guest FTP. No GENET/Wi-Fi/DNS/TLS yet.\n");
-        단말.Запиши("Guest TinyCC and static-subset jaot. No SD filesystem or full OpenJDK/pthread.\n");
+        термина́л.Запиши("Own Java AOT kernel / AArch64 EL1 / Raspberry Pi 4\n");
+        термина́л.Запиши("No Linux kernel. Java subset + MicroPython; no full OpenJDK/CPython/Swing.\n");
+        термина́л.Запиши("EL0 ELF64 / MMU / W^X / SVC ABI v1 / 2-second user deadline\n");
+        термина́л.Запиши("IPv4 TCP/UDP: lwIP over auxiliary UART SLIP; guest FTP. No GENET/Wi-Fi/DNS/TLS yet.\n");
+        термина́л.Запиши("Guest TinyCC and static-subset jaot. No SD filesystem or full OpenJDK/pthread.\n");
     }
     public static void Изврши_2() {
-        단말.Запиши("WorldOS mk · Македонски · 😀\n");
+        термина́л.Запиши("WorldOS mk · Македонски · 😀\n");
         계산시험();
         씨시험();
         작업시험();
-        화면();
+        екра́н();
         사용자시험();
         통신시험();
-        단말.Запиши("NATIVE READY\n");
+        термина́л.Запиши("NATIVE READY\n");
         명령해석기.Изврши_наредба();
     }
 }

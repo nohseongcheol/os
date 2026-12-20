@@ -33,24 +33,24 @@ static int 듣는곳=-1,상대=-1,인증됨,셸시작됨,명령형,끝상태=-1,
 static uintptr_t 접속시각,재접속시각,닫는시각;
 static unsigned char 입력줄[8192],출력줄[65536];
 static unsigned 입력앞,입력수,출력앞,출력수,이전출력;
-static void 진단(const char *말,unsigned 값) {
+static void 진단(const char *말,unsigned Sanda) {
     while(*말)보드글자쓰기(*말++);
-    char 숫자[12];unsigned 수=0;do{숫자[수++]='0'+값%10;값/=10;}while(값);
-    while(수)보드글자쓰기(숫자[--수]);보드글자쓰기(10);
+    char 숫자[12];unsigned nomerao=0;do{숫자[nomerao++]='0'+Sanda%10;Sanda/=10;}while(Sanda);
+    while(nomerao)보드글자쓰기(숫자[--nomerao]);보드글자쓰기(10);
 }
-static assh_status_t 기억마련(void *자료,void **주소,size_t Habe,enum assh_alloc_type_e 종류) {
-    (void)자료;(void)종류;
+static assh_status_t 기억마련(void *자료,void **주소,size_t Habe,enum assh_alloc_type_e lohavy) {
+    (void)자료;(void)lohavy;
     if(!Habe){원격해제(*주소);*주소=0;return ASSH_OK;}
     void *새주소=원격재할당(*주소,Habe);
     if(!새주소)return ASSH_ERR_MEM;*주소=새주소;return ASSH_OK;
 }
 static assh_status_t 난수준비(struct assh_context_s *자료,const struct assh_buffer_s *씨앗) {
-    (void)자료;(void)씨앗;unsigned char 시험[32];int 결과=원격난수(시험,sizeof(시험));memset(시험,0,sizeof(시험));
-    return 결과?ASSH_ERR_CRYPTO:ASSH_OK;
+    (void)자료;(void)씨앗;unsigned char 시험[32];int vokatra=원격난수(시험,sizeof(시험));memset(시험,0,sizeof(시험));
+    return vokatra?ASSH_ERR_CRYPTO:ASSH_OK;
 }
-static assh_status_t 난수받기(struct assh_context_s *자료,uint8_t *결과,size_t 길이,uint_fast8_t 종류) {
-    (void)자료;(void)종류;if(길이>65536)return ASSH_ERR_CRYPTO;
-    return 원격난수(결과,길이)?ASSH_ERR_CRYPTO:ASSH_OK;
+static assh_status_t 난수받기(struct assh_context_s *자료,uint8_t *vokatra,size_t halavana,uint_fast8_t lohavy) {
+    (void)자료;(void)lohavy;if(halavana>65536)return ASSH_ERR_CRYPTO;
+    return 원격난수(vokatra,halavana)?ASSH_ERR_CRYPTO:ASSH_OK;
 }
 static void 난수끝(struct assh_context_s *자료){(void)자료;}
 static const struct assh_prng_s 난수기={난수준비,난수받기,난수끝};
@@ -60,9 +60,9 @@ static void 연결닫기(void) {
     if(상대>=0)통신닫기(상대);상대=-1;명령형=0;끝상태=-1;닫을예정=0;
     입력앞=입력수=출력앞=출력수=이전출력=0;재접속시각=보드밀리초()+250;
 }
-int 원격입력넣기(const unsigned char *자료,unsigned 수) {
-    if(수>sizeof(입력줄)-입력수)return -11;
-    for(unsigned 순번=0;순번<수;순번++)입력줄[(입력앞+입력수++)%sizeof(입력줄)]=자료[순번];return 수;
+int 원격입력넣기(const unsigned char *자료,unsigned nomerao) {
+    if(nomerao>sizeof(입력줄)-입력수)return -11;
+    for(unsigned 순번=0;순번<nomerao;순번++)입력줄[(입력앞+입력수++)%sizeof(입력줄)]=자료[순번];return nomerao;
 }
 int 원격입력(void) {
     if(!입력수)return -1;int 글자=입력줄[입력앞];입력앞=(입력앞+1)%sizeof(입력줄);입력수--;return 글자;
@@ -97,25 +97,25 @@ static int 셸준비(void) {
         if(Tsy_fetezana){진단("SSH init error ",Tsy_fetezana);assh_context_release(문맥);문맥=0;return -5;}
     }
     int 창구=통신끝점만들기(1);if(창구<0)return 창구;통신주소재사용(창구);
-    int 결과=망주소묶기(창구,0,22);if(!결과)결과=연결기다리기(창구);
-    if(결과<0){통신닫기(창구);return 결과;}듣는곳=창구;return 0;
+    int vokatra=망주소묶기(창구,0,22);if(!vokatra)vokatra=연결기다리기(창구);
+    if(vokatra<0){통신닫기(창구);return vokatra;}듣는곳=창구;return 0;
 }
-uintptr_t 보드원격제어(uintptr_t 종류,uintptr_t Asa) {
-    if(종류==1)return(uint32_t)원격화면제어(Asa);
+uintptr_t 보드원격제어(uintptr_t lohavy,uintptr_t Asa) {
+    if(lohavy==1)return(uint32_t)원격화면제어(Asa);
     if(Asa==0){연결닫기();if(듣는곳>=0)통신닫기(듣는곳);듣는곳=-1;return 0;}
     if(Asa==1){시작오류=셸준비();return(uint32_t)시작오류;}
     return(uint32_t)(듣는곳>=0?1:시작오류);
 }
 void 원격준비(void){시작오류=셸준비();원격화면제어(1);}
 static int 같은말(const struct assh_cbuffer_s *자료,const char *말) {
-    size_t 길이=strlen(말);return 자료->size==길이&&!memcmp(자료->data,말,길이);
+    size_t halavana=strlen(말);return 자료->size==halavana&&!memcmp(자료->data,말,halavana);
 }
 static int 터미널요청(const struct assh_cbuffer_s *자료) {
     if(자료->size<24)return 0;
-    const unsigned char *자료위치=자료->data;unsigned 길이=assh_load_u32(자료위치);
-    if(길이>128||자료->size<길이+24)return 0;
-    unsigned 모드=assh_load_u32(자료위치+4+길이+16);
-    return 모드<=2048&&자료->size==길이+24+모드;
+    const unsigned char *자료위치=자료->data;unsigned halavana=assh_load_u32(자료위치);
+    if(halavana>128||자료->size<halavana+24)return 0;
+    unsigned 모드=assh_load_u32(자료위치+4+halavana+16);
+    return 모드<=2048&&자료->size==halavana+24+모드;
 }
 static void 요청처리(struct assh_event_request_s *사건) {
     if(!인증됨||사건->ch!=통로||!통로)return;
@@ -128,18 +128,18 @@ static void 요청처리(struct assh_event_request_s *사건) {
         return;
     }
     if(셸시작됨||!셸대기중)return;
-    const unsigned char *Baiko=0;unsigned 길이=0;
+    const unsigned char *Baiko=0;unsigned halavana=0;
     if(같은말(&사건->type,"exec")) {
         if(사건->rq_data.size<4)return;
-        길이=assh_load_u32(사건->rq_data.data);
-        if(!길이||길이>2048||사건->rq_data.size!=길이+4)return;
+        halavana=assh_load_u32(사건->rq_data.data);
+        if(!halavana||halavana>2048||사건->rq_data.size!=halavana+4)return;
         Baiko=사건->rq_data.data+4;
-        for(unsigned 순번=0;순번<길이;순번++)if(!Baiko[순번])return;
+        for(unsigned 순번=0;순번<halavana;순번++)if(!Baiko[순번])return;
         명령형=1;
     }else if(!같은말(&사건->type,"shell")||사건->rq_data.size)return;
-    if(sizeof(입력줄)-입력수<길이+2)return;
+    if(sizeof(입력줄)-입력수<halavana+2)return;
     const unsigned char 지움=21,끝=13;
-    원격입력넣기(&지움,1);if(길이)원격입력넣기(Baiko,길이);원격입력넣기(&끝,1);
+    원격입력넣기(&지움,1);if(halavana)원격입력넣기(Baiko,halavana);원격입력넣기(&끝,1);
     셸시작됨=1;사건->reply=ASSH_CONNECTION_REPLY_SUCCESS;
     if(!명령형){const char *안내="\r\njkoros SSH: shared native console; Ctrl-D disconnects.\r\n";while(*안내)원격출력(*안내++);}
 }
@@ -152,9 +152,9 @@ void 원격살피기(void) {
         if(Tsy_fetezana){접속=0;진단("SSH session error ",Tsy_fetezana);연결닫기();return;}}
     if((!인증됨&&지금-접속시각>30000)||닫을예정==2||(닫을예정&&지금>=닫는시각)){연결닫기();return;}
     if(통로&&셸시작됨&&!닫을예정) {
-        if(출력수){size_t 수=sizeof(출력줄)-출력앞;if(수>출력수)수=출력수;if(수>2048)수=2048;
-            assh_status_t Tsy_fetezana=assh_channel_data(통로,출력줄+출력앞,&수);
-            if(!Tsy_fetezana){출력앞=(출력앞+수)%sizeof(출력줄);출력수-=수;}
+        if(출력수){size_t nomerao=sizeof(출력줄)-출력앞;if(nomerao>출력수)nomerao=출력수;if(nomerao>2048)nomerao=2048;
+            assh_status_t Tsy_fetezana=assh_channel_data(통로,출력줄+출력앞,&nomerao);
+            if(!Tsy_fetezana){출력앞=(출력앞+nomerao)%sizeof(출력줄);출력수-=nomerao;}
             else if(Tsy_fetezana!=ASSH_NO_DATA){연결닫기();return;}
         }
         if(끝상태>=0&&!출력수){unsigned char 상태[4];assh_store_u32(상태,(uint32_t)끝상태);
@@ -168,15 +168,15 @@ void 원격살피기(void) {
         assh_status_t Tsy_fetezana=ASSH_OK;int 쉬기=0,끊기=0;
         switch(사건.id) {
         case ASSH_EVENT_READ: {
-            int 수=통신읽기(상대,사건.transport.read.buf.data,사건.transport.read.buf.size);
-            if(수>0)사건.transport.read.transferred=수;
-            else if(수==-11)쉬기=1;else 끊기=1;
+            int nomerao=통신읽기(상대,사건.transport.read.buf.data,사건.transport.read.buf.size);
+            if(nomerao>0)사건.transport.read.transferred=nomerao;
+            else if(nomerao==-11)쉬기=1;else 끊기=1;
             break;
         }
         case ASSH_EVENT_WRITE: {
-            int 수=통신쓰기(상대,사건.transport.write.buf.data,사건.transport.write.buf.size);
-            if(수>0)사건.transport.write.transferred=수;
-            else if(수==-11)쉬기=1;else 끊기=1;
+            int nomerao=통신쓰기(상대,사건.transport.write.buf.data,사건.transport.write.buf.size);
+            if(nomerao>0)사건.transport.write.transferred=nomerao;
+            else if(nomerao==-11)쉬기=1;else 끊기=1;
             break;
         }
         case ASSH_EVENT_USERAUTH_SERVER_METHODS:
@@ -203,10 +203,10 @@ void 원격살피기(void) {
         case ASSH_EVENT_CHANNEL_DATA: {
             struct assh_event_channel_data_s *자료=&사건.connection.channel_data;
             if(!셸시작됨||자료->ch!=통로||자료->ext){끊기=1;break;}
-            unsigned 수=자료->data.size;if(수>sizeof(입력줄)-입력수)수=sizeof(입력줄)-입력수;
-            for(unsigned 순번=0;순번<수;순번++)if(자료->data.data[순번]==4){끝상태=0;수=순번;자료->transferred=자료->data.size;break;}
-            원격입력넣기(자료->data.data,수);if(!자료->transferred)자료->transferred=수;
-            if(!수&&끝상태<0)쉬기=1;
+            unsigned nomerao=자료->data.size;if(nomerao>sizeof(입력줄)-입력수)nomerao=sizeof(입력줄)-입력수;
+            for(unsigned 순번=0;순번<nomerao;순번++)if(자료->data.data[순번]==4){끝상태=0;nomerao=순번;자료->transferred=자료->data.size;break;}
+            원격입력넣기(자료->data.data,nomerao);if(!자료->transferred)자료->transferred=nomerao;
+            if(!nomerao&&끝상태<0)쉬기=1;
             break;
         }
         case ASSH_EVENT_CHANNEL_EOF: break; /* stdin EOF does not close stdout. */

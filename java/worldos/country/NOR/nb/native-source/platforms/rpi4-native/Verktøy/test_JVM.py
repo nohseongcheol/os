@@ -13,7 +13,7 @@ def Kjør_2():
     produksjon = speile_rot / 'build/verification/jvm'
     time_bane = produksjon / 'classes'; time_bane.mkdir(parents=True, exist_ok=True)
     자바꾸러미 = speile_rot / 'dist/jkoros-native-korean.jar'
-    원문목록 = sorted((speile_rot / '시험/자바').rglob('*.java'))
+    원문목록 = sorted((speile_rot / '시험/Java').rglob('*.java'))
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(자바꾸러미), '-d', str(time_bane)] + [str(streng_data) for streng_data in 원문목록])
     test_Liste = [('객체시험', ['bakgrunn_VERDI', 'gren_VERDI', '계산가능']), ('예외시험', []), ('Samling_test', []),
              ('가닥시험', ['teller_VERDI', 'oppgave_Gjøremål', 'tråd_VERDI']), ('한글시험', []), ('test_Nettverk', []), ('한국어통신시험', []), ('한국어예외시험', []), ('한글소스', []), ('경계시험', []), ('bekrefte_5fb2b747.test_bunt', []), ('oppføring_kompatibilitet_test', [])]
@@ -27,7 +27,7 @@ def Kjør_2():
             명령인수 = ['python3', str(speile_rot / 'Verktøy/Utfør_Fil.py'), str(time_bane / (Navn.replace('.', '/') + '.class'))]
             if '.' in Navn: 명령인수 += ['--class-name', Navn]
             for inkludere in 포함인수: 명령인수 += ['--include', str(time_bane / (inkludere + '.class'))]
-            if Navn == '한글소스': 명령인수[2] = str(speile_rot / '시험/자바/한글소스.java')
+            if Navn == '한글소스': 명령인수[2] = str(speile_rot / '시험/Java/한글소스.java')
             Fullført_beløp = subprocess.run(명령인수, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
             faktisk_KR = Fullført_beløp.stdout.decode('utf-8').replace('\r\n', '\n')
             (produksjon / (Navn + '.log')).write_text(faktisk_KR, encoding='utf-8')

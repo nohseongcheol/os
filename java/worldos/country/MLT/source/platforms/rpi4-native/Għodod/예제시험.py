@@ -16,7 +16,7 @@ from 예제되돌림서버 import 되돌림서버
 from eżegwixxa_kmand import pprojetta_għerq
 
 
-def test_언어(Lingwa,되돌림서버항목,miżura_data):
+def test_Lingwa(Lingwa,되돌림서버항목,miżura_data):
     with socket.socket() as 임시자원:
         임시자원.bind(('127.0.0.1',0));파일전송접속번호=임시자원.getsockname()[1]
     Proċess=subprocess.Popen(['python3',str(pprojetta_għerq/'Għodod/eżegwixxa_kmand.py'),'--desktop','--network','--port','0','--ftp-port',str(파일전송접속번호)],
@@ -107,13 +107,13 @@ def test_언어(Lingwa,되돌림서버항목,miżura_data):
         elif Lingwa=='c':
             for isem,전달값,예상결과 in [('출력','', 'C 출력: 안녕하세요 😀'),('fajl','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.UDP_port),'C 네트워크 vverifika: UDP 한글')]:
-                eżegwixxa_kmand('cc '+isem+'예제.c -o eżegwixxa_kmand','Compiled native ARM64 ELF:')
+                eżegwixxa_kmand('cc '+isem+'eżempju.c -o eżegwixxa_kmand','Compiled native ARM64 ELF:')
                 eżegwixxa_kmand('./eżegwixxa_kmand'+전달값,예상결과)
             eżegwixxa_kmand('cc 그래픽예제.c -o eżegwixxa_kmand','Compiled native ARM64 ELF:');grafika_kmand='./eżegwixxa_kmand'
         else:
             for isem,전달값,예상결과 in [('출력','','PYTHON 출력: 안녕하세요 😀'),('fajl','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.UDP_port),'PYTHON 네트워크 vverifika: UDP 한글')]:
-                eżegwixxa_kmand('python '+isem+'예제.py'+전달값,예상결과)
+                eżegwixxa_kmand('python '+isem+'eżempju.py'+전달값,예상결과)
             grafika_kmand='python 그래픽예제.py'
         Bidu_tpinġija=Bidu_OFFSET(grafika_kmand)
         SMS=수신하기('그림을 확인한 Lura_VALUE Enter를 누르세요.\r\n'.encode(),Bidu_tpinġija)
@@ -130,7 +130,7 @@ def test_언어(Lingwa,되돌림서버항목,miżura_data):
         assert 'exit 0' in 수신하기(b'jkoros-native> ',Bidu_tpinġija)
         if Lingwa=='java':
             Bidu_tieqa=Bidu_OFFSET('java 창예제')
-            수신하기('GUI 예제 Ħejji: 창예제'.encode(),Bidu_tieqa)
+            수신하기('GUI eżempju Ħejji: 창예제'.encode(),Bidu_tieqa)
             def klikkja_VALUE(가로,Vertikali_pożizzjoni):
                 for buttuna in (1,0):klijent.sendall(struct.pack('>BBHH',5,buttuna,가로,Vertikali_pożizzjoni))
             time.sleep(.3)
@@ -176,7 +176,7 @@ def serje():
     try:
         with 되돌림서버() as 되돌림서버항목:
             for Lingwa in ('java','c','python'):
-                test_언어(Lingwa,되돌림서버항목,miżura_data);validazzjoni_rapport['languages'].append(Lingwa)
+                test_Lingwa(Lingwa,되돌림서버항목,miżura_data);validazzjoni_rapport['languages'].append(Lingwa)
             예상결과=[('tcp','JAVA TCP 한글\n'),('udp','JAVA UDP 한글'),('udp','C UDP 한글'),('udp','PYTHON UDP 한글')]
             assert 되돌림서버항목.수신됨==[(kategorija_VALUE,data.encode()) for kategorija_VALUE,data in 예상결과],되돌림서버항목.수신됨
             validazzjoni_rapport['host_network_payloads']=[{'protocol':kategorija_VALUE,'text':data.decode()} for kategorija_VALUE,data in 되돌림서버항목.수신됨]

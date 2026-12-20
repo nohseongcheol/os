@@ -2,18 +2,18 @@
 /** ARM64 компьютер 경계. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class Тақта {
     public static native int 표시화소읽기(int 가로, int Тік_лауазым);
-    public static native void жазу_дисплей_нүкте(int 가로, int Тік_лауазым, int 색);
+    public static native void жазу_дисплей_нүкте(int 가로, int Тік_лауазым, int түс);
     public static native int көлеңкелі_көшіру(int 종류, int Әрекет);
     public static native void 원격명령끝(int күй_мән);
     public static native void 원격대기(int күй_мән);
     public static native void 직렬쓰기(int мән);
     public static native int 직렬읽기();
-    public static native int 밀리초();
+    public static native int миллисекунд();
     public static native int процессор_рұқсат_деңгей();
     public static native int 화면준비();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native void 화면점(int 가로, int Тік_лауазым, int 색);
+    public static native void 화면점(int 가로, int Тік_лауазым, int түс);
     public static native void кідірту_процессор();
     public static native int жасау_тапсырма(int индекс);
     public static native int тапсырма_күй(int индекс);

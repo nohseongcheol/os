@@ -24,7 +24,7 @@ def Покрени():
         상대경로 = 'report.json' if Назив == 'boot' else Назив+'/report.json'
         подаци = json.loads((провјера_пут/상대경로).read_text())
         if not подаци.get('passed') or подаци.get('kernel_sha256') != језгро_хеш:
-            raise SystemExit('актуелно_ставка 커널에 대한 성공 기록이 필요합니다: '+상대경로)
+            raise SystemExit('актуелно_ставка 커널에 대한 Успех 기록이 필요합니다: '+상대경로)
         기록들[Назив] = {'passed': True, 'report': 상대경로}
     чек_име = json.loads((провјера_пут/'naming/report.json').read_text())
     if not чек_име['passed'] or not чек_име['c_semantic_checked']: raise SystemExit('C 선언을 포함한 명명 검사 필요')
@@ -32,7 +32,7 @@ def Покрени():
         if хеш_фајл(пројектовати_корен/ПУТАЊА) != 기대값: raise SystemExit('명명 검사 НАЗАД_вриједност 바뀐 C ИЗВОР: '+ПУТАЊА)
     자바검사 = json.loads((провјера_пут/'jvm/report.json').read_text())
     직접화면 = json.loads((провјера_пут/'swing/report.json').read_text())
-    if not 직접화면.get('direct_korean_gui'): raise SystemExit('한국어 직접 화면 Изврши_команда 시험 필요')
+    if not 직접화면.get('direct_korean_gui'): raise SystemExit('한국어 직접 Екран Изврши_команда 시험 필요')
     чек_бајт_вриједност = json.loads((провјера_пут/'naming/direct-bytecode.json').read_text())
     if not чек_бајт_вриједност['passed'] or чек_бајт_вриједност['jar_sha256'] != хеш_фајл(пројектовати_корен/'dist/jkoros-native-korean.jar'):
         raise SystemExit('актуелно_ставка 한국어 라이브러리의 직접 호출 바이트코드 потврдити 필요')
@@ -49,18 +49,18 @@ def Покрени():
     if sorted(чек_подесити_величину['resolutions']) != [[640,480],[1920,1080]]:
         raise SystemExit('두 해상도의 모서리 Величина 조절 시험 필요')
     if not 예제검사.get('swing_example_korean_input_button_label_and_close') or 예제검사['examples_executed'] != 13:
-        raise SystemExit('한국어 Swing 창을 포함한 예제 13개 시험 필요')
+        raise SystemExit('한국어 Swing 창을 포함한 Примери 13개 시험 필요')
     if sorted(чек_резолуција['resolutions']) != [[640,480], [1280,720], [1920,1080]]:
-        raise SystemExit('640×480, 1280×720, 1920×1080 стваран_подаци 화면 시험 필요')
+        raise SystemExit('640×480, 1280×720, 1920×1080 стваран_подаци Екран 시험 필요')
     if 자바검사['korean_library_sha256'] != хеш_фајл(пројектовати_корен/'dist/jkoros-native-korean.jar'):
-        raise SystemExit('자바 시험 НАЗАД_вриједност 라이브러리가 바뀌었습니다.')
+        raise SystemExit('Јава 시험 НАЗАД_вриједност 라이브러리가 바뀌었습니다.')
     for Назив in ('한국어통신시험','한국어예외시험'):
         if not any(унос_вриједност['name']==Назив and унос_вриједност.get('openjdk_output_equal') for унос_вриједност in 자바검사['tests']):
             raise SystemExit('OpenJDK 대조 시험 필요: '+Назив)
     изузетак_Листа = sorted(ПУТАЊА.stem for ПУТАЊА in (пројектовати_корен/'한국어자바/한국어/자체').glob('*изузетак.java'))
     изузетак_евиденција = (провјера_пут/'jvm/한국어예외시험.log').read_text().replace('\r\n','\n')
     for Назив in изузетак_Листа:
-        if '\n'+Назив+'\n' not in изузетак_евиденција: raise SystemExit('изузетак генерисати·잡기·설명 시험 필요: '+Назив)
+        if '\n'+Назив+'\n' not in изузетак_евиденција: raise SystemExit('изузетак генерисати·잡기·Опис 시험 필요: '+Назив)
     명세 = json.loads((пројектовати_корен/'dist/manifest.json').read_text())
     if 명세['image_sha256'] != хеш_фајл(пројектовати_корен/'dist/jkoros-native-rpi4.img'):
         raise SystemExit('배포 слика_вриједност хеш_фајл 불일치')
@@ -70,14 +70,14 @@ def Покрени():
         부팅설정 = пакет.read('config.txt')
         for Назив, Величина in zip(('width', 'height'), 명세['framebuffer_resolution']):
             if 'framebuffer_'+Назив+'='+str(Величина) not in 부팅설정.decode().splitlines():
-                raise SystemExit('부팅 ZIP 화면 Поставке 불일치')
+                raise SystemExit('부팅 ZIP Екран Поставке 불일치')
     with tempfile.TemporaryDirectory(prefix='release-check-', dir=str(пројектовати_корен/'build')) as 임시:
         복사본 = Path(임시)/'kernel8.img'
         subprocess.check_call(['mcopy','-i',str(пројектовати_корен/'dist/jkoros-native-rpi4.img')+'@@1048576','::/kernel8.img',str(복사본)])
         if хеш_фајл(복사본) != језгро_хеш: raise SystemExit('SD слика_вриједност језгро_вриједност 불일치')
         инстанца_Поставке = Path(임시)/'config.txt'
         subprocess.check_call(['mcopy','-i',str(пројектовати_корен/'dist/jkoros-native-rpi4.img')+'@@1048576','::/config.txt',str(инстанца_Поставке)])
-        if инстанца_Поставке.read_bytes() != 부팅설정: raise SystemExit('SD 영상과 ZIP 화면 Поставке 불일치')
+        if инстанца_Поставке.read_bytes() != 부팅설정: raise SystemExit('SD 영상과 ZIP Екран Поставке 불일치')
     евиденција_ред = {'passed': True, 'verified_at_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
             'target': 'own Java AOT kernel, Raspberry Pi 4 ARM64', 'kernel_sha256': језгро_хеш,
             'linux_kernel_loaded': False, 'physical_board_tested': False,

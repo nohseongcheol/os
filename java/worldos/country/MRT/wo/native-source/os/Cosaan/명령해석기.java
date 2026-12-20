@@ -62,7 +62,7 @@ public final class 명령해석기 {
         else if (ndigel("halt")) {
             문자단말.biir("HALTED\n");
             toftal_xëyma.정지();
-        } else 문자단말.biir("알 수 없는 명령입니다. help를 입력하세요.\n");
+        } else 문자단말.biir("알 lim 없는 명령입니다. help를 입력하세요.\n");
     }
 
     static void 받아쓰기(int xëyma) {

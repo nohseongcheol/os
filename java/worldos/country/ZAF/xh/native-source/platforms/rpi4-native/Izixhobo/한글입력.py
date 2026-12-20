@@ -59,11 +59,11 @@ class 한글조합:
                 첫소리,가운뎃소리,끝소리 = ikharakhtha_iingcombolo,'',''
                 Imbali = [('','','')]
         elif 끝소리:
-            왼쪽,오른쪽 = 끝소리가르기.get(끝소리, ('',끝소리))
-            자신.상태값 = 첫소리,가운뎃소리,왼쪽
+            Ekhohlo,Ekunene = 끝소리가르기.get(끝소리, ('',끝소리))
+            자신.상태값 = 첫소리,가운뎃소리,Ekhohlo
             확정글 = 자신.Umbhalo()
-            첫소리,가운뎃소리,끝소리 = 오른쪽,ikharakhtha_iingcombolo,''
-            Imbali = [('','',''),(오른쪽,'','')]
+            첫소리,가운뎃소리,끝소리 = Ekunene,ikharakhtha_iingcombolo,''
+            Imbali = [('','',''),(Ekunene,'','')]
         elif 가운뎃소리:
             if (가운뎃소리,ikharakhtha_iingcombolo) in 겹가운뎃소리:
                 가운뎃소리 = 겹가운뎃소리[가운뎃소리,ikharakhtha_iingcombolo]

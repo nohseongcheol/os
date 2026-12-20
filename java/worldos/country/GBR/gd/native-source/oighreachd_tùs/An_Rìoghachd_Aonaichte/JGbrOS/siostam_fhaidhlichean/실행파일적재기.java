@@ -8,22 +8,22 @@ import java.util.List;
 /** ELF32 little-endian gnìomhaich_àithne 파일의 머리부와 적재 구역을 검증한다. */
 public final class 실행파일적재기 {
     public static final class earrann_VALUE {
-        private final int 종류;
+        private final int clò;
         private final int bratach_VALUE;
         private final int ADDRESS;
         private final int faidhle_suidhich;
         private final int atharraich_am_meud;
 
-        earrann_VALUE(int 종류, int bratach_VALUE, int ADDRESS, int faidhle_suidhich, int atharraich_am_meud) {
-            this.종류 = 종류;
+        earrann_VALUE(int clò, int bratach_VALUE, int ADDRESS, int faidhle_suidhich, int atharraich_am_meud) {
+            this.clò = clò;
             this.bratach_VALUE = bratach_VALUE;
             this.ADDRESS = ADDRESS;
             this.faidhle_suidhich = faidhle_suidhich;
             this.atharraich_am_meud = atharraich_am_meud;
         }
 
-        public int 종류() {
-            return 종류;
+        public int clò() {
+            return clò;
         }
 
         public int bratach_VALUE() {
@@ -80,15 +80,15 @@ public final class 실행파일적재기 {
         List<earrann_VALUE> 구역들 = new ArrayList<earrann_VALUE>();
         for (int INDEX = 0; INDEX < earrann_COUNT; INDEX++) {
             int suidhich = earrann_clàr_suidhich + INDEX * earrann_cur_a_steach_atharraich_am_meud;
-            int 종류 = 정수읽기(dàta, suidhich + 4);
+            int clò = 정수읽기(dàta, suidhich + 4);
             int bratach_VALUE = 정수읽기(dàta, suidhich + 8);
             int ADDRESS = 정수읽기(dàta, suidhich + 12);
             int faidhle_suidhich = 정수읽기(dàta, suidhich + 16);
             int atharraich_am_meud = 정수읽기(dàta, suidhich + 20);
-            if (atharraich_am_meud < 0 || (종류 != 8 && ((long) faidhle_suidhich + atharraich_am_meud > dàta.length || faidhle_suidhich < 0))) {
+            if (atharraich_am_meud < 0 || (clò != 8 && ((long) faidhle_suidhich + atharraich_am_meud > dàta.length || faidhle_suidhich < 0))) {
                 throw new IllegalArgumentException("ELF earrann_VALUE dàta 범위가 올바르지 않습니다.");
             }
-            구역들.add(new earrann_VALUE(종류, bratach_VALUE, ADDRESS, faidhle_suidhich, atharraich_am_meud));
+            구역들.add(new earrann_VALUE(clò, bratach_VALUE, ADDRESS, faidhle_suidhich, atharraich_am_meud));
         }
         return new IMAGE(Start_ADDRESS, 구역들);
     }

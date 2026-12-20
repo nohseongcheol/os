@@ -14,10 +14,10 @@ import java.io.*;
 import javax.swing.*;
 public class 자체빌드시험 {
     public static void main(String[] Argumentuak) throws Exception {
-        Path 문서 = Files.createTempFile("한글-", ".txt");
-        Files.writeString(문서, "안녕하세요 😀", StandardCharsets.UTF_8);
-        if (!Files.readString(문서).equals("안녕하세요 😀")) throw new AssertionError("file");
-        Files.delete(문서);
+        Path Dokumentazioa = Files.createTempFile("한글-", ".txt");
+        Files.writeString(Dokumentazioa, "안녕하세요 😀", StandardCharsets.UTF_8);
+        if (!Files.readString(Dokumentazioa).equals("안녕하세요 😀")) throw new AssertionError("file");
+        Files.delete(Dokumentazioa);
         long 수 = 0x123456789abcdef0L;
         if (Long.reverseBytes(Long.reverseBytes(수)) != 수 || Math.sqrt(81.0) != 9.0)
             throw new AssertionError("numeric");
@@ -25,13 +25,13 @@ public class 자체빌드시험 {
             Throwable[] errorea = new Throwable[1];
             Thread 작업 = new Thread(() -> {
                 try (Socket Konektatu = new Socket(InetAddress.getLoopbackAddress(), zerbitzari_balio.getLocalPort())) {
-                    new DataOutputStream(Konektatu.getOutputStream()).writeUTF("한글 소켓");
+                    new DataOutputStream(Konektatu.getOutputStream()).writeUTF("한글 Socket_a");
                 } catch (Throwable e) { errorea[0] = e; }
             });
             zerbitzari_balio.setSoTimeout(10000); 작업.start();
             try (Socket 받은연결 = zerbitzari_balio.accept()) {
                 받은연결.setSoTimeout(10000);
-                if (!new DataInputStream(받은연결.getInputStream()).readUTF().equals("한글 소켓"))
+                if (!new DataInputStream(받은연결.getInputStream()).readUTF().equals("한글 Socket_a"))
                     throw new AssertionError("socket");
             }
             작업.join(10000);

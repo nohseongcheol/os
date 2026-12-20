@@ -24,12 +24,12 @@ def 묶기(항목들):
         파일들.append((मुं.encode('ascii'), 자료))
     if len(이름들) > 8:
         raise ValueError('RAM file limit: 8 files including the default Hello.java')
-    결과 = bytearray(struct.pack('<4sI', b'JKJF', len(파일들)))
-    결과.extend(bytes(72 * len(파일들)))
+    फिथाय = bytearray(struct.pack('<4sI', b'JKJF', len(파일들)))
+    फिथाय.extend(bytes(72 * len(파일들)))
     for 수, (मुं, 자료) in enumerate(파일들):
-        struct.pack_into('<64sII', 결과, 8 + 수 * 72, मुं, len(결과), len(자료))
-        결과.extend(자료)
-    return bytes(결과)
+        struct.pack_into('<64sII', फिथाय, 8 + 수 * 72, मुं, len(फिथाय), len(자료))
+        फिथाय.extend(자료)
+    return bytes(फिथाय)
 
 
 if __name__ == '__main__':
@@ -44,5 +44,5 @@ if __name__ == '__main__':
             임시 = 목적.with_name(목적.name + '.tmp')
             임시.write_bytes(자료)
             임시.replace(목적)
-    except (ValueError, OSError) as 오류:
-        해석.error(str(오류))
+    except (ValueError, OSError) as गोरोनथि:
+        해석.error(str(गोरोनथि))

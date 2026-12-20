@@ -9,6 +9,6 @@ if __name__ == '__main__':
     program_Launcher.run_module('한글입력', run_name='__main__', alter_sys=True)
 else:
     implementacja = WYCINEK_WARTOŚĆ.import_module('한글입력')
-    mapowanie_WARTOŚĆ = {'old': 'Wstecz_towar', 'backspace': '앞글자지우기', 'committed': '확정글', 'KEYS': 'Klucz_Układ', 'self': '자신', 'FINALS': '겹끝소리', 'VOWELS': '겹가운뎃소리', 'INITIAL': '첫소리목록', 'initial': '첫소리', 'commit': 'przekazywać_kompozycja', 'feed': 'kanał_Klucz', 'vowel': '가운뎃소리', 'Hangul': '한글조합', 'SPLIT': '끝소리가르기', 'final': '끝소리', 'key': '누름값', 'send': 'wysłać', 'left': '왼쪽', 'FINAL': '끝소리목록', 'history': 'Historia', 'pair': '한쌍', 'char': 'dane_znakowe', 'VOWEL': '가운뎃소리목록', 'right': 'PRAWY', 'value': 'WARTOŚĆ', 'text': 'tekst'}
+    mapowanie_WARTOŚĆ = {'old': 'Wstecz_towar', 'backspace': '앞글자지우기', 'committed': '확정글', 'KEYS': 'Klucz_Układ', 'self': '자신', 'FINALS': '겹끝소리', 'VOWELS': '겹가운뎃소리', 'INITIAL': '첫소리목록', 'initial': '첫소리', 'commit': 'przekazywać_kompozycja', 'feed': 'kanał_Klucz', 'vowel': '가운뎃소리', 'Hangul': '한글조합', 'SPLIT': '끝소리가르기', 'final': '끝소리', 'key': '누름값', 'send': 'wysłać', 'left': 'lewy', 'FINAL': '끝소리목록', 'history': 'Historia', 'pair': 'para', 'char': 'dane_znakowe', 'VOWEL': '가운뎃소리목록', 'right': 'PRAWY', 'value': 'WARTOŚĆ', 'text': 'tekst'}
     for Wstecz_towar, bieżący_towar in mapowanie_WARTOŚĆ.items():
         if hasattr(implementacja, bieżący_towar): globals()[Wstecz_towar] = getattr(implementacja, bieżący_towar)

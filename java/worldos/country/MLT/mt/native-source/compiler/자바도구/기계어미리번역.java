@@ -9,7 +9,7 @@ import java.util.regex.*;
 /** Java klassi_VALUE 파일에서 독립 ARM64 커널용 C 원문을 만든다. host JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class Traduzzjoni_żball extends RuntimeException {
-        Traduzzjoni_żball(String 설명) { super(설명); }
+        Traduzzjoni_żball(String Deskrizzjoni) { super(Deskrizzjoni); }
     }
     static final class data_Qarrej {
         final byte[] data;

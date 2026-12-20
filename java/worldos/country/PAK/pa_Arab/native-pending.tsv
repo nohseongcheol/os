@@ -9,7 +9,6 @@ test_switch와재귀	translation-review-required
 test_wide지역변수	translation-review-required
 test_경로탈출거부	translation-review-required
 test_나눗셈극값	translation-review-required
-test_낱말	translation-review-required
 test_내보내기검증	translation-review-required
 test_다른VM이름충돌	translation-review-required
 test_다른설정경로거부	translation-review-required
@@ -28,7 +27,6 @@ test_소유표식거부	translation-review-required
 test_실패시기존출력보존	translation-review-required
 test_실행중유지	translation-review-required
 test_앞글자지우기	translation-review-required
-test_언어	translation-review-required
 test_일시정지재개	translation-review-required
 test_저장상태재개와로그보존	translation-review-required
 test_전환반복확정	translation-review-required
@@ -100,7 +98,6 @@ x86자바파일수	translation-review-required
 검사합넣기	translation-review-required
 검사항목수	translation-review-required
 검증원문들	translation-review-required
-결과	translation-review-required
 결과검사	translation-review-required
 결과경로	translation-review-required
 결과자료	translation-review-required
@@ -116,7 +113,6 @@ x86자바파일수	translation-review-required
 경로목록	translation-review-required
 경로읽기	translation-review-required
 경우들	translation-review-required
-계산	translation-review-required
 계산가능	translation-review-required
 계산시험	translation-review-required
 계속	translation-review-required
@@ -265,9 +261,7 @@ x86자바파일수	translation-review-required
 끝표시	translation-review-required
 나	translation-review-required
 나누개	translation-review-required
-나누기	translation-review-required
 나눔	translation-review-required
-나라	translation-review-required
 나머지	translation-review-required
 나머지부분	translation-review-required
 나무	translation-review-required
@@ -323,7 +317,6 @@ x86자바파일수	translation-review-required
 논리크기	translation-review-required
 높은값	translation-review-required
 높은부분	translation-review-required
-높이	translation-review-required
 높이값	translation-review-required
 높이얻기	translation-review-required
 누르는중	translation-review-required
@@ -383,7 +376,6 @@ x86자바파일수	translation-review-required
 대화읽기	translation-review-required
 더읽음	translation-review-required
 더있음	translation-review-required
-더하기	translation-review-required
 던진객체	translation-review-required
 덧붙이기	translation-review-required
 덧붙임	translation-review-required
@@ -450,8 +442,6 @@ x86자바파일수	translation-review-required
 되부름목록	translation-review-required
 두바이트	translation-review-required
 두바이트읽기	translation-review-required
-둘	translation-review-required
-둘째	translation-review-required
 둘째값	translation-review-required
 둘째글자	translation-review-required
 둘째사건	translation-review-required
@@ -817,7 +807,6 @@ x86자바파일수	translation-review-required
 빨강이동	translation-review-required
 빨강최대	translation-review-required
 빨이	translation-review-required
-빼기	translation-review-required
 뿌리	translation-review-required
 뿌리들	translation-review-required
 뿌리주소	translation-review-required
@@ -970,7 +959,6 @@ x86자바파일수	translation-review-required
 세로좌표	translation-review-required
 섹터개수	translation-review-required
 셋	translation-review-required
-셋째	translation-review-required
 셋째순번	translation-review-required
 셋째형식	translation-review-required
 셸대기중	translation-review-required
@@ -1500,7 +1488,6 @@ x86자바파일수	translation-review-required
 자리정하기	translation-review-required
 자릿수	translation-review-required
 자모	translation-review-required
-자바	translation-review-required
 자바가상기계	translation-review-required
 자바검사	translation-review-required
 자바경로바이트	translation-review-required
@@ -1765,7 +1752,6 @@ x86자바파일수	translation-review-required
 종료값	translation-review-required
 종료됨	translation-review-required
 종료시키기	translation-review-required
-종류	translation-review-required
 종부모	translation-review-required
 종수	translation-review-required
 종잠금	translation-review-required
@@ -1918,7 +1904,6 @@ x86자바파일수	translation-review-required
 첫조각	translation-review-required
 첫주소	translation-review-required
 첫줄	translation-review-required
-첫째	translation-review-required
 첫째값	translation-review-required
 첫쪽	translation-review-required
 첫칸	translation-review-required
@@ -2180,7 +2165,6 @@ x86자바파일수	translation-review-required
 필수	translation-review-required
 필요	translation-review-required
 필요수	translation-review-required
-하나	translation-review-required
 하나라도	translation-review-required
 하드웨어	translation-review-required
 하드웨어시험	translation-review-required

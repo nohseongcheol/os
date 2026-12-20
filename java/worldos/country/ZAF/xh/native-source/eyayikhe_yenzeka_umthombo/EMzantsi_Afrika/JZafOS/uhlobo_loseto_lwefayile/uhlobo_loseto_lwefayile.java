@@ -10,7 +10,7 @@ import java.util.Map;
 public final class uhlobo_loseto_lwefayile {
     static final class 열린파일 {
         final byte[] iingcombolo;
-        int 위치;
+        int Indawo;
         int 참조수 = 1;
 
         열린파일(byte[] iingcombolo) {

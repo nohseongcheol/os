@@ -50,10 +50,10 @@ def 모의기계():
 def 해상도읽기(Бичвэр):
     if not re.fullmatch(r'[0-9]{3,4}x[0-9]{3,4}', Бичвэр):
         raise argparse.ArgumentTypeError('нягтрал_утга формат_утга: 1920x1080')
-    너비, 높이 = map(int, Бичвэр.split('x'))
-    if not (640 <= 너비 <= 1920 and 480 <= 높이 <= 1080):
-        raise argparse.ArgumentTypeError('тусламж_утга клип: 너비 640~1920, 높이 480~1080')
-    return 너비, 높이
+    Өргөн, өндөр = map(int, Бичвэр.split('x'))
+    if not (640 <= Өргөн <= 1920 and 480 <= өндөр <= 1080):
+        raise argparse.ArgumentTypeError('тусламж_утга клип: Өргөн 640~1920, өндөр 480~1080')
+    return Өргөн, өндөр
 
 
 def Тушаал(нягтрал_утга=(640, 480)):
@@ -61,10 +61,10 @@ def Тушаал(нягтрал_утга=(640, 480)):
     지원목록 = subprocess.check_output(Дэвсгэр_утга + ['-machine', 'help'], universal_newlines=True)
     if 'raspi4b ' not in 지원목록:
         raise SystemExit('이 QEMU는 raspi4b를 지원하지 않습니다. 최신 QEMU 경로를 QEMU_AARCH64로 지정하세요.')
-    너비, 높이 = 해상도읽기('{}x{}'.format(*нягтрал_утга))
+    Өргөн, өндөр = 해상도읽기('{}x{}'.format(*нягтрал_утга))
     return Дэвсгэр_утга + ['-M', 'raspi4b', '-smp', '4', '-m', '2G',
-                   '-global', 'bcm2835-fb.xres=' + str(너비),
-                   '-global', 'bcm2835-fb.yres=' + str(높이), '-kernel',
+                   '-global', 'bcm2835-fb.xres=' + str(Өргөн),
+                   '-global', 'bcm2835-fb.yres=' + str(өндөр), '-kernel',
                    str(기준 / 'build/kernel8.img'), '-no-reboot'] + 원격난수인수()
 
 

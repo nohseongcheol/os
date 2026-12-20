@@ -73,10 +73,10 @@ class híd_3de4fe3a:
     def végrehajtás_doboz(자신, csomag_adat):
         자신.informatikai_részleg_Függő[1] += struct.pack('!I', len(csomag_adat)) + csomag_adat
 
-    def nyom_csomag(자신, 방향, csomag_adat):
+    def nyom_csomag(자신, Irány, csomag_adat):
         if not 자신.kioszt or len(csomag_adat)<20: return
         Ofszet_ÉRTÉK=(csomag_adat[0]&15)*4
-        bejegyzés_ÉRTÉK={'time':time.monotonic(),'direction':방향,'bytes':len(csomag_adat),'protocol':csomag_adat[9]}
+        bejegyzés_ÉRTÉK={'time':time.monotonic(),'direction':Irány,'bytes':len(csomag_adat),'protocol':csomag_adat[9]}
         if csomag_adat[9]==6 and len(csomag_adat)>=Ofszet_ÉRTÉK+20:
             원본자료,cél_adat_CÍM,rendel_szám,확인번호,konfiguráció_BITS,Ablak=struct.unpack_from('!HHIIHH',csomag_adat,Ofszet_ÉRTÉK)
             bejegyzés_ÉRTÉK.update(source=원본자료,destination=cél_adat_CÍM,seq=rendel_szám,ack=확인번호,flags=konfiguráció_BITS&255,window=Ablak,

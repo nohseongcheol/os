@@ -28,3 +28,7 @@ void boardFinishDrawing(void){jdrawEnd();}
 uintptr_t boardPixel(uintptr_t horizontalPosition,uintptr_t verticalPosition,uintptr_t colourValue){return (unsigned)jdrawPixel((int)horizontalPosition,(int)verticalPosition,(int)colourValue);}
 void boardRectangleFill(int horizontalPosition,int verticalPosition,int widthSpan,int lengthValue,uint32_t colourValue){jdrawRectangle(horizontalPosition,verticalPosition,widthSpan,lengthValue,(int)colourValue);}
 void boardPointer(int horizontalPosition,int verticalPosition,unsigned shapeValue){jdrawPointer(horizontalPosition,verticalPosition,(int)shapeValue);}
+
+extern __typeof__(boardFramebufferRead) board_framebuffer_read __attribute__((alias("boardFramebufferRead")));
+extern __typeof__(boardFramebufferWrite) board_framebuffer_write __attribute__((alias("boardFramebufferWrite")));
+extern __typeof__(boardPixel) board_pixel __attribute__((alias("boardPixel")));

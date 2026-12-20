@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import አማርኛ.자바.*;
+import አማርኛ.ጃቫ.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -31,20 +31,20 @@ public class 통합시험 {
         አረጋግጥ(Arrays.asList(1, 2, 3).stream().mapToInt(x -> x * x).sum() == 14, "LAMBDA_STREAM");
         try { throw new IOException("ትክክለኛነት_አረጋግጥ"); }
         catch (IOException ልዩነት) { አረጋግጥ(ልዩነት.getMessage().equals("ትክክለኛነት_አረጋግጥ"), "EXCEPTION"); }
-        AtomicInteger 합 = new AtomicInteger();
-        Thread ክር_እሴት = 작업.ማስኬጃ("한글 ክር_እሴት", () -> 합.set(123));
+        AtomicInteger ድምር = new AtomicInteger();
+        Thread ክር_እሴት = 작업.ማስኬጃ("한글 ክር_እሴት", () -> ድምር.set(123));
         작업.기다리기(ክር_እሴት);
-        አረጋግጥ(합.get() == 123, "THREAD");
+        አረጋግጥ(ድምር.get() == 123, "THREAD");
         ExecutorService 일꾼 = Executors.newSingleThreadExecutor();
         try (ServerSocket አገልጋይ_እሴት = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Future<?> መልስ = 일꾼.submit(() -> {
-                try (Socket 소켓 = አገልጋይ_እሴት.accept()) {
-                    BufferedReader ማንበቢያ = new BufferedReader(new InputStreamReader(소켓.getInputStream()));
+                try (Socket ተሰኪ = አገልጋይ_እሴት.accept()) {
+                    BufferedReader ማንበቢያ = new BufferedReader(new InputStreamReader(ተሰኪ.getInputStream()));
                     String መስመር;
                     while ((መስመር = ማንበቢያ.readLine()) != null && !መስመር.isEmpty()) {}
                     byte[] የጽሁፍ_አካል = 문자.부호화(ጽሁፍ);
-                    소켓.getOutputStream().write(("HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: " + የጽሁፍ_አካል.length + "\r\nConnection: close\r\n\r\n").getBytes("US-ASCII"));
-                    소켓.getOutputStream().write(የጽሁፍ_አካል);
+                    ተሰኪ.getOutputStream().write(("HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: " + የጽሁፍ_አካል.length + "\r\nConnection: close\r\n\r\n").getBytes("US-ASCII"));
+                    ተሰኪ.getOutputStream().write(የጽሁፍ_አካል);
                 } catch (IOException ስህተት) { throw new UncheckedIOException(ስህተት); }
             });
             አረጋግጥ(통신.가져오기(URI.create("http://127.0.0.1:" + አገልጋይ_እሴት.getLocalPort()), Duration.ofSeconds(30)).body().equals(ጽሁፍ), "HTTP_TCP");
@@ -58,7 +58,7 @@ public class 통합시험 {
                 አረጋግጥ(ቅርጸ_ቁምፊ_እሴት.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
                 JTextArea የጽሑፍ_ሳጥን = new JTextArea(ጽሁፍ);
                 የጽሑፍ_ሳጥን.setFont(ቅርጸ_ቁምፊ_እሴት);
-                JFrame መስኮት = 화면.መስኮት("그래픽 ትክክለኛነት_አረጋግጥ", የጽሑፍ_ሳጥን, 800, 240);
+                JFrame መስኮት = እስክሪን.መስኮት("그래픽 ትክክለኛነት_አረጋግጥ", የጽሑፍ_ሳጥን, 800, 240);
                 BufferedImage ስዕል_እሴት = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
                 Graphics2D 붓 = ስዕል_እሴት.createGraphics();
                 መስኮት.paint(붓); 붓.dispose();

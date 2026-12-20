@@ -13,26 +13,26 @@ import time
 from 사용자통신시험 import 가상기계, Posizion
 
 
-def 편집(기계, Nom, 내용, 저장=True):
+def Modifiche(기계, Nom, 내용, 저장=True):
     Eseguis = len(기계.기록)
     기계.직렬.sendall(('edit ' + Nom + '\n').encode())
     기계.기다림('...> ', Eseguis)
-    for 줄 in 내용.splitlines():
-        assert len(줄) <= 128
+    for Rie in 내용.splitlines():
+        assert len(Rie) <= 128
         Eseguis = len(기계.기록)
-        기계.직렬.sendall((줄 + '\n').encode())
+        기계.직렬.sendall((Rie + '\n').encode())
         기계.기다림('...> ', Eseguis)
     Eseguis = len(기계.기록)
     기계.직렬.sendall(b'.save\n' if 저장 else b'.cancel\n')
-    결과 = 기계.기다림('jkoros> ', Eseguis)
-    assert ('Saved:' if 저장 else 'Cancelled; original preserved') in 결과, 결과
+    ôfrin = 기계.기다림('jkoros> ', Eseguis)
+    assert ('Saved:' if 저장 else 'Cancelled; original preserved') in ôfrin, ôfrin
 
 
 def 파일주소():
-    결과 = subprocess.check_output(['nm', '-n', str(Posizion / 'build/kernel.elf')], universal_newlines=True)
-    for 줄 in 결과.splitlines():
-        if 줄.endswith(' ram_files'):
-            return int(줄.split()[0], 16)
+    ôfrin = subprocess.check_output(['nm', '-n', str(Posizion / 'build/kernel.elf')], universal_newlines=True)
+    for Rie in ôfrin.splitlines():
+        if Rie.endswith(' ram_files'):
+            return int(Rie.split()[0], 16)
     raise AssertionError('ram_files symbol missing')
 
 
@@ -50,7 +50,7 @@ def 게스트파일(기계, 슬롯, Dimension, Percors):
 
 def 실행시험(종류):
     기계 = 가상기계(Posizion / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, 망=False)
-    결과 = {}
+    ôfrin = {}
     try:
         기계.Comant('javac -version', ['subset compiler; not OpenJDK', 'Exit: 0'])
         기계.Comant('java -version', ['class 45..52 subset; not OpenJDK', 'Exit: 0'])
@@ -94,12 +94,12 @@ def 실행시험(종류):
   System.out.println(extra);
  }
 }'''
-        편집(기계, 'Calc.java', 내용)
+        Modifiche(기계, 'Calc.java', 내용)
         기계.Comant('javac Calc.java', ['Compiled: Calc.class', 'Exit: 0'])
         기대 = ['720', '21', '0', 'true', 'false', 'true', '-2147483648', 'guest', '5', '2',
                 'sum=21', '12xfalse', 'logic=true', 'b', 'letter=b', '20']
         Jessude = 기계.Comant('java Calc 6 guest', ['\r\n' + '\r\n'.join(기대) + '\r\n', 'Exit: 0'])
-        결과['guest_output'] = Jessude
+        ôfrin['guest_output'] = Jessude
         목록 = 기계.Comant('ls', ['Calc.class'])
         Dimension = int(re.search(r'Calc\.class\s+(\d+) bytes', 목록).group(1))
         with tempfile.TemporaryDirectory(prefix='jkoros-java-cross-') as 폴더:
@@ -107,10 +107,10 @@ def 실행시험(종류):
             자료 = 게스트파일(기계, 3, Dimension, Percors)
             실제 = subprocess.check_output(['java', '-Xverify:all', '-cp', 폴더, 'Calc', '6', 'guest'], universal_newlines=True)
             assert 실제.splitlines() == 기대, 실제
-            결과['class_sha256'] = hashlib.sha256(자료).hexdigest()
-            결과['openjdk_output'] = 실제
-        # 실패한 편집/컴파일은 기존 class를 보존한다.
-        편집(기계, 'Calc.java', 'not Java at all', 저장=False)
+            ôfrin['class_sha256'] = hashlib.sha256(자료).hexdigest()
+            ôfrin['openjdk_output'] = 실제
+        # 실패한 Modifiche/컴파일은 기존 class를 보존한다.
+        Modifiche(기계, 'Calc.java', 'not Java at all', 저장=False)
         기계.Comant('javac Calc.java', ['Compiled:', 'Exit: 0'])
         for 잘못 in [
             'public class Calc { public static void main(String[] args) { int x = ; } }',
@@ -123,25 +123,25 @@ def 실행시험(종류):
             'public class Calc { public static void main(String[] args) { if (true) int x = 3; } }',
             'public class Calc { public static void main(String[] args) { int x = 010; } }',
         ]:
-            편집(기계, 'Calc.java', 잘못)
+            Modifiche(기계, 'Calc.java', 잘못)
             기계.Comant('javac Calc.java', ['javac error:', 'Exit: 1'])
             기계.Comant('java Calc 6 guest', ['\r\n720\r\n', 'Exit: 0'])
         # 반복 실행은 사용자 힙/프레임을 매번 초기화한다.
-        for 수 in range(12):
+        for numar in range(12):
             기계.Comant('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         기계.Comant('java Calc nope guest', ['NumberFormatException', 'Exit: 1'])
         기계.Comant('java Calc 6', ['ArrayIndexOutOfBoundsException', 'Exit: 1'])
-        편집(기계, 'Calc.java', '''public class Calc {
+        Modifiche(기계, 'Calc.java', '''public class Calc {
  public static void main(String[] args) { while (true) { } }
 }''')
         기계.Comant('javac Calc.java', ['Compiled:', 'Exit: 0'])
         기계.Comant('java Calc', ['instruction limit', 'Exit: 1'])
         기계.Comant('run hello after-java', ['USER MODE ring 3', 'after-java', 'Exit: 0'])
-        편집(기계, 'Bad.class', 'garbage')
+        Modifiche(기계, 'Bad.class', 'garbage')
         기계.Comant('java Bad', ['JVM error:', 'Exit: 1'])
         기계.Comant('rm Bad.class', ['Removed'])
         기계.Comant('java Bad', ['cannot read class: -2'])
-        # 편집 입력의 넘친 부분을 잘라서 저장하지 않는다.
+        # Modifiche 입력의 넘친 부분을 잘라서 저장하지 않는다.
         Eseguis = len(기계.기록)
         기계.직렬.sendall(b'edit Hello.java\n')
         기계.기다림('...> ', Eseguis)
@@ -150,39 +150,39 @@ def 실행시험(종류):
         기계.기다림('...> ', Eseguis)
         기계.Comant('.save', ['Too much input; original preserved'])
         기계.Comant('javac Hello.java', ['Compiled:', 'Exit: 0'])
-        편집(기계, 'Full.java', 'public class Full { public static void main(String[] args) {} }')
-        for 수 in range(3):
-            편집(기계, 'f' + str(수), 'occupied')
+        Modifiche(기계, 'Full.java', 'public class Full { public static void main(String[] args) {} }')
+        for numar in range(3):
+            Modifiche(기계, 'f' + str(numar), 'occupied')
         기계.Comant('javac Full.java', ['cannot save class: -28', 'Exit: 1'])
         기계.Comant('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         assert 'PANIC' not in 기계.기록.decode('utf-8', 'replace')
-        결과['serial'] = 기계.기록.decode('utf-8', 'replace')
+        ôfrin['serial'] = 기계.기록.decode('utf-8', 'replace')
         print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(종류))
-        return 결과
+        return ôfrin
     finally:
         기계.Siere()
 
 
 def 주코드(자료):
-    """손상 시험용 main Code의 실제 파일 오프셋/길이만 읽는다."""
+    """손상 시험용 main Code의 실제 Figure 오프셋/길이만 읽는다."""
     위치값 = 8
     def 짧():
         nonlocal 위치값
-        값 = struct.unpack_from('>H', 자료, 위치값)[0]
+        Valôr = struct.unpack_from('>H', 자료, 위치값)[0]
         위치값 += 2
-        return 값
+        return Valôr
     def 정():
         nonlocal 위치값
-        값 = struct.unpack_from('>I', 자료, 위치값)[0]
+        Valôr = struct.unpack_from('>I', 자료, 위치값)[0]
         위치값 += 4
-        return 값
+        return Valôr
     문자들 = {}
-    for 수 in range(1, 짧()):
+    for numar in range(1, 짧()):
         종류 = 자료[위치값]
         위치값 += 1
         if 종류 == 1:
             길이 = 짧()
-            문자들[수] = 자료[위치값:위치값 + 길이]
+            문자들[numar] = 자료[위치값:위치값 + 길이]
             위치값 += 길이
         elif 종류 in (7, 8): 위치값 += 2
         elif 종류 in (3, 9, 10, 12): 위치값 += 4
@@ -191,14 +191,14 @@ def 주코드(자료):
     개수 = 짧()
     위치값 += 개수 * 2
     assert 짧() == 0
-    for 수 in range(짧()):
+    for numar in range(짧()):
         짧()
         Nom = 짧()
         짧()
-        for 수 in range(짧()):
-            속성 = 짧()
+        for numar in range(짧()):
+            Atribût = 짧()
             Dimension = 정()
-            if 문자들[Nom] == b'main' and 문자들[속성] == b'Code':
+            if 문자들[Nom] == b'main' and 문자들[Atribût] == b'Code':
                 return 위치값 + 8, struct.unpack_from('>I', 자료, 위치값 + 4)[0]
             위치값 += Dimension
     raise AssertionError('main Code missing')
@@ -236,7 +236,7 @@ def 적재시험():
             Percors = 폴더 / (Nom + '.class'); Percors.write_bytes(자료)
             항목.append(Nom + '.class=' + str(Percors))
         묶음 = 폴더 / 'build/java-files.bin'
-        subprocess.run([sys.executable, str(Posizion / '도구/자바파일묶기.py'), '-o', str(묶음)] + 항목, check=True)
+        subprocess.run([sys.executable, str(Posizion / 'imprescj/자바파일묶기.py'), '-o', str(묶음)] + 항목, check=True)
         subprocess.run(['as', '--32', '-o', str(폴더 / 'user.o'), str(Posizion / '부팅/사용자.s')], cwd=str(폴더), check=True)
         커널 = 폴더 / 'kernel.elf'
         subprocess.run(['ld', '-m', 'elf_i386', '-T', str(Posizion / '부팅/배치.ld'), '-o', str(커널),
@@ -258,7 +258,7 @@ def 적재시험():
 if __name__ == '__main__':
     해석 = argparse.ArgumentParser()
     해석.add_argument('--boot', choices=('elf', 'iso', 'both'), default='both')
-    인수 = 해석.parse_args()
-    결과 = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
-    결과['import'] = 적재시험()
-    (Posizion / 'build/자바시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n')
+    Argoments = 해석.parse_args()
+    ôfrin = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if Argoments.boot == 'both' else (Argoments.boot,))}
+    ôfrin['import'] = 적재시험()
+    (Posizion / 'build/자바시험.json').write_text(json.dumps(ôfrin, ensure_ascii=False, indent=2) + '\n')

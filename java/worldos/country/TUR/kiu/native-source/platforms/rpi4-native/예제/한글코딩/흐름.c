@@ -15,7 +15,7 @@ int 사용자시작(int 인수) {
     int 연결 = 통신연결받기(서버, 0, 0);
     if (연결 < 0) return 4;
     unsigned char 보낼것[1500], 받은것[1500];
-    for (int 수 = 0; 수 < 1500; 수++) 보낼것[수] = (unsigned char)수;
+    for (int hûmar = 0; hûmar < 1500; hûmar++) 보낼것[hûmar] = (unsigned char)hûmar;
     int 보낸수 = 0;
     while (보낸수 < 1024) {
         int 길이 = 파일자료쓰기(손님, 보낼것 + 보낸수, sizeof(보낼것) - 보낸수);
@@ -31,7 +31,7 @@ int 사용자시작(int 인수) {
         if (길이 <= 0) return 7;
         받은수 += 길이;
     }
-    for (int 수 = 0; 수 < 받은수; 수++) if (받은것[수] != 보낼것[수]) return 8;
+    for (int hûmar = 0; hûmar < 받은수; hûmar++) if (받은것[hûmar] != 보낼것[hûmar]) return 8;
     if (파일자료읽기(연결, 받은것, 1) != 0) return 9;
     if (파일자료쓰기(연결, 보낼것, 1) != -1 || 오류번호 != 32) return 10;
     파일닫기(연결); 파일닫기(서버);

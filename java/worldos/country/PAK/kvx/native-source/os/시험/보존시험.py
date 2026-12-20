@@ -33,7 +33,7 @@ def 실행():
             편집(기계, 'unsynced-three')
             결과['save'] = 기계.기록.decode('utf-8', 'replace')
         finally:
-            기계.닫기()
+            기계.بند()
         기계 = 가상기계(위치 / 'build/kernel.iso', 'iso', 저장매체=매체)
         try:
             출력 = 기계.명령('cat note.txt', ['generation-two'])
@@ -41,7 +41,7 @@ def 실행():
             기계.명령('cat stored.txt', ['saved-from-C'])
             결과['restore'] = 기계.기록.decode('utf-8', 'replace')
         finally:
-            기계.닫기()
+            기계.بند()
         자료 = bytearray(매체.read_bytes())
         세대들 = [struct.unpack_from('<I', 자료, (1 + 번호 * 259) * 512 + 4)[0] for 번호 in (0, 1)]
         최신 = 0 if 세대들[0] > 세대들[1] else 1
@@ -53,7 +53,7 @@ def 실행():
             기계.명령('cat stored.txt', ['saved-from-C'])
             결과['checksum_fallback'] = 기계.기록.decode('utf-8', 'replace')
         finally:
-            기계.닫기()
+            기계.بند()
         다른매체 = Path(임시) / 'foreign.img'
         다른매체.write_bytes(bytes([0x5a]) * (2048 * 512))
         이전 = hashlib.sha256(다른매체.read_bytes()).hexdigest()
@@ -61,11 +61,11 @@ def 실행():
         try:
             기계.명령('sync', ['Sync: -19'])
         finally:
-            기계.닫기()
+            기계.بند()
         assert hashlib.sha256(다른매체.read_bytes()).hexdigest() == 이전
         결과['foreign_disk_unchanged'] = True
     (위치 / 'build/보존시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))
-    print('PASS: POSIX fsync/IDE 저장/ISO 재부팅/검사합 복구/다른 매체 비변경', flush=True)
+    print('PASS: POSIX fsync/IDE محفُوظ_ڪرو/ISO 재부팅/검사합 복구/다른 매체 비변경', flush=True)
 
 if __name__ == '__main__':
     실행()

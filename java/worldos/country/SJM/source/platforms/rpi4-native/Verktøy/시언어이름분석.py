@@ -6,12 +6,12 @@ import json
 from pathlib import Path
 
 speile_rot = Path(__file__).resolve().parents[1]
-구현 = C_kilde.CDLL('/usr/lib/llvm-6.0/lib/libclang.so.1')
+gjennomføring = C_kilde.CDLL('/usr/lib/llvm-6.0/lib/libclang.so.1')
 class streng_VERDI(C_kilde.Structure): _fields_ = [('data',C_kilde.c_void_p),('vise_VERDI_487749b8',C_kilde.c_uint)]
 class markør_VERDI(C_kilde.Structure): _fields_ = [('종류',C_kilde.c_uint),('보조',C_kilde.c_int),('data',C_kilde.c_void_p*3)]
 class Posisjon(C_kilde.Structure): _fields_ = [('data',C_kilde.c_void_p*2),('FORSKYVNING_VERDI',C_kilde.c_uint)]
 def FUNKSJON_VERDI(Navn, return_KR, *Argumenter):
-    oppføring_VERDI = getattr(구현, Navn); oppføring_VERDI.restype = return_KR; oppføring_VERDI.argtypes = list(Argumenter); return oppføring_VERDI
+    oppføring_VERDI = getattr(gjennomføring, Navn); oppføring_VERDI.restype = return_KR; oppføring_VERDI.argtypes = list(Argumenter); return oppføring_VERDI
 hente_SMS = FUNKSJON_VERDI('clang_getCString',C_kilde.c_char_p,streng_VERDI)
 frigi_SMS = FUNKSJON_VERDI('clang_disposeString',None,streng_VERDI)
 def Tekst(VERDI):

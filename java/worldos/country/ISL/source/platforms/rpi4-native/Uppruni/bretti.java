@@ -1,19 +1,19 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** ARM64 vél 경계. 포인터를 Java int로 잘라 넘기지 않는다. */
+/** ARM64 vél jaðar. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class bretti {
     public static native int 표시화소읽기(int 가로, int Lóðrétt_staða);
-    public static native void skrifa_birta_díll(int 가로, int Lóðrétt_staða, int 색);
-    public static native int fjarvöktun(int 종류, int Aðgerð);
+    public static native void skrifa_birta_díll(int 가로, int Lóðrétt_staða, int litur);
+    public static native int fjarvöktun(int stíll, int Aðgerð);
     public static native void ljúka_fjartengdur_skipun(int staða_VALUE_e10195a1);
     public static native void fjartengdur_Bíddu(int staða_VALUE_e10195a1);
     public static native void 직렬쓰기(int VALUE);
     public static native int 직렬읽기();
-    public static native int 밀리초();
+    public static native int millisekúnda();
     public static native int örgjörvi_heimild_stig();
     public static native int 화면준비();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native void 화면점(int 가로, int Lóðrétt_staða, int 색);
+    public static native void 화면점(int 가로, int Lóðrétt_staða, int litur);
     public static native void YIELD_örgjörvi();
     public static native int stofna_verk(int INDEX);
     public static native int verk_staða(int INDEX);

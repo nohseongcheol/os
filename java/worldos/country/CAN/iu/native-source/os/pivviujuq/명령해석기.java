@@ -62,7 +62,7 @@ public final class 명령해석기 {
         else if (piqujijjut("halt")) {
             문자단말.titiraq("HALTED\n");
             sunakkutaaq_atuutilik.정지();
-        } else 문자단말.titiraq("알 수 없는 명령입니다. help를 입력하세요.\n");
+        } else 문자단말.titiraq("알 ᓈᓴᐅᑦ 없는 명령입니다. help를 입력하세요.\n");
     }
 
     static void 받아쓰기(int atuutilik) {

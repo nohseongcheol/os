@@ -6,11 +6,11 @@ public final class 명령해석기 {
     static boolean 앞줄복귀 = false;
     static boolean 줄넘침 = false;
 
-    static boolean 명령(String 이름) {
-        if (길이 < 이름.length()) return false;
-        for (int 번호 = 0; 번호 < 이름.length(); 번호++)
-            if (입력[번호] != 이름.charAt(번호)) return false;
-        return 길이 == 이름.length() || 입력[이름.length()] == ' ';
+    static boolean 명령(String ჯოხო) {
+        if (길이 < ჯოხო.length()) return false;
+        for (int 번호 = 0; 번호 < ჯოხო.length(); 번호++)
+            if (입력[번호] != ჯოხო.charAt(번호)) return false;
+        return 길이 == ჯოხო.length() || 입력[ჯოხო.length()] == ' ';
     }
 
     static void 도움말() {
@@ -62,7 +62,7 @@ public final class 명령해석기 {
         else if (명령("halt")) {
             문자단말.쓰기("HALTED\n");
             장치.정지();
-        } else 문자단말.쓰기("알 수 없는 명령입니다. help를 입력하세요.\n");
+        } else 문자단말.쓰기("알 კორეცხალა 없는 명령입니다. help를 입력하세요.\n");
     }
 
     static void 받아쓰기(int 값) {

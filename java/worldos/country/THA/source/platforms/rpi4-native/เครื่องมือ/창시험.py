@@ -34,7 +34,7 @@ def เรียกใช้งาน():
             기다리기(b'jkoros-native> ',0)
             เชลล์('terminal');จุดจับ_กิจกรรม(.3)
             เชลล์('mkdir first; cd first; export NAME=one')
-            ส่ง('vi 첫째.py\n'.encode(),b'NORMAL')
+            ส่ง('vi ที่หนึ่ง.py\n'.encode(),b'NORMAL')
             ส่ง('i값 = 21\nprint(ค่า * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             สิ้นสุดการโทร_ออฟเซต=time.monotonic()+3
@@ -42,22 +42,22 @@ def เรียกใช้งาน():
             ส่ง(ทางลัด_ค่า(1),b'TERMINAL FOCUS 2');จุดจับ_กิจกรรม(.2)
             assert b'/\r\n' in เชลล์('pwd')
             เชลล์('export NAME=two')
-            ส่ง('vi 둘째.txt\n'.encode(),b'NORMAL')
+            ส่ง('vi ที่สอง.txt\n'.encode(),b'NORMAL')
             ส่ง('i두 번째 หน้าต่าง\n'.encode(),b'INSERT')
             ส่ง(คลิก_ปุ่ม(180,12),b'TERMINAL FOCUS 1');จุดจับ_กิจกรรม(.2)
             คําสั่ง_โหมด();ส่ง(b':wq\r')
             assert b'one:/first' in เชลล์('echo "$NAME:$PWD"')
-            assert 'ค่า = 21\r\nprint(ค่า * 2)'.encode() in เชลล์('cat 첫째.py')
-            ผลลัพธ์=เชลล์('python 첫째.py');assert b'42\r\n' in ผลลัพธ์,ผลลัพธ์
+            assert 'ค่า = 21\r\nprint(ค่า * 2)'.encode() in เชลล์('cat ที่หนึ่ง.py')
+            ผลลัพธ์=เชลล์('python ที่หนึ่ง.py');assert b'42\r\n' in ผลลัพธ์,ผลลัพธ์
             # Close the first shell with its actual title-bar X; second editor resumes.
             ส่ง(คลิก_ปุ่ม(560,63),b'TERMINAL FOCUS 2');จุดจับ_กิจกรรม(.2)
             คําสั่ง_โหมด();ส่ง(b':wq\r')
             assert b'two:/' in เชลล์('echo "$NAME:$PWD"')
-            assert '두 번째 หน้าต่าง'.encode() in เชลล์('cat 둘째.txt')
+            assert '두 번째 หน้าต่าง'.encode() in เชลล์('cat ที่สอง.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            ส่ง('vi 둘째.txt\n'.encode(),b'NORMAL');ส่ง(b'xu',b'NORMAL')
+            ส่ง('vi ที่สอง.txt\n'.encode(),b'NORMAL');ส่ง(b'xu',b'NORMAL')
             ส่ง(b'iX',b'INSERT');คําสั่ง_โหมด();ส่ง(b':q\r',b'Unsaved')
-            ส่ง(b':q!\r');assert '두 번째 หน้าต่าง'.encode() in เชลล์('cat 둘째.txt')
+            ส่ง(b':q!\r');assert '두 번째 หน้าต่าง'.encode() in เชลล์('cat ที่สอง.txt')
             ส่ง(ทางลัด_ค่า(1),b'TERMINAL FOCUS 1');จุดจับ_กิจกรรม(.2)
             ส่ง(ทางลัด_ค่า(1),b'TERMINAL FOCUS 3');จุดจับ_กิจกรรม(.2)
             ส่ง(ทางลัด_ค่า(1),b'TERMINAL FOCUS 4');จุดจับ_กิจกรรม(.2)

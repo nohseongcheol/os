@@ -22,16 +22,16 @@ public final class 화면합성 {
     }
     public static int ní_ṣókí(int 가로, int 세로, int 폭, int gígùn_iye) {
         if (너비 == 0 || 폭 <= 0 || gígùn_iye <= 0) return 0;
-        int 오른쪽 = 양의길이더하기(가로, 폭), 아래쪽 = 양의길이더하기(세로, gígùn_iye);
-        int 왼쪽 = 합성중 != 0 ? 왼경계 : 0, 위쪽 = 합성중 != 0 ? 위경계 : 0;
+        int ɔ̀tṹ = 양의길이더하기(가로, 폭), 아래쪽 = 양의길이더하기(세로, gígùn_iye);
+        int òsì = 합성중 != 0 ? 왼경계 : 0, 위쪽 = 합성중 != 0 ? 위경계 : 0;
         int 최대가로 = 합성중 != 0 ? 오른경계 : 너비, 최대세로 = 합성중 != 0 ? 아래경계 : 높이;
-        if (가로 < 왼쪽) 가로 = 왼쪽;
+        if (가로 < òsì) 가로 = òsì;
         if (세로 < 위쪽) 세로 = 위쪽;
-        if (오른쪽 > 최대가로) 오른쪽 = 최대가로;
+        if (ɔ̀tṹ > 최대가로) ɔ̀tṹ = 최대가로;
         if (아래쪽 > 최대세로) 아래쪽 = 최대세로;
-        if (오른쪽 <= 가로 || 아래쪽 <= 세로) return 0;
+        if (ɔ̀tṹ <= 가로 || 아래쪽 <= 세로) return 0;
         잘린범위[0] = 가로; 잘린범위[1] = 세로;
-        잘린범위[2] = 오른쪽 - 가로; 잘린범위[3] = 아래쪽 - 세로;
+        잘린범위[2] = ɔ̀tṹ - 가로; 잘린범위[3] = 아래쪽 - 세로;
         return 1;
     }
     public static int Rọ́ọ̀nù(int 가로, int 세로, int 폭, int gígùn_iye) {
@@ -54,14 +54,14 @@ public final class 화면합성 {
             if (ìtọ́ka_bíìtì(가로 + ààyè_ìfàyọkàsí_ìgbéwọlé, 세로 + ìlà, ìtọ́ka_ìrísí)) return 1;
         return 0;
     }
-    static void ṣàfihàn_píkísẹ̀(int 가로, int 세로, int 색) {
+    static void ṣàfihàn_píkísẹ̀(int 가로, int 세로, int ní_àwọ̀) {
         int ààyè_ìfàyọkàsí_ìgbéwọlé = 가로 - 포인터가로, ìlà = 세로 - 포인터세로;
         if (ìtọ́ka_ìrísí != 0 && ààyè_ìfàyọkàsí_ìgbéwọlé >= 0 && ìlà >= 0 && ààyè_ìfàyọkàsí_ìgbéwọlé < 21 && ìlà < 21) {
-            ìtọ́ka_Àgbétẹ́lẹ̀[ìlà * 21 + ààyè_ìfàyọkàsí_ìgbéwọlé] = 색;
-            int kókó_iye = ìtọ́ka_píkísẹ̀(ààyè_ìfàyọkàsí_ìgbéwọlé, ìlà); if (kókó_iye != 0) 색 = kókó_iye == 2 ? 0xffffff : 0x101010;
+            ìtọ́ka_Àgbétẹ́lẹ̀[ìlà * 21 + ààyè_ìfàyọkàsí_ìgbéwọlé] = ní_àwọ̀;
+            int kókó_iye = ìtọ́ka_píkísẹ̀(ààyè_ìfàyọkàsí_ìgbéwọlé, ìlà); if (kókó_iye != 0) ní_àwọ̀ = kókó_iye == 2 ? 0xffffff : 0x101010;
         }
-        if (보드.표시화소읽기(가로, 세로) != 색) {
-            보드.kọ_ṣàfihàn_píkísẹ̀(가로, 세로, 색);
+        if (보드.표시화소읽기(가로, 세로) != ní_àwọ̀) {
+            보드.kọ_ṣàfihàn_píkísẹ̀(가로, 세로, ní_àwọ̀);
             기록아래낱말++; if (기록아래낱말 == 0) 기록위낱말++;
         }
     }
@@ -71,20 +71,20 @@ public final class 화면합성 {
             ṣàfihàn_píkísẹ̀(ààyè_ìfàyọkàsí_ìgbéwọlé, ìlà, 완성그림[(ìlà - 위경계) * 1920 + ààyè_ìfàyọkàsí_ìgbéwọlé]);
         합성중 = 0;
     }
-    public static int píkísẹ̀(int 가로, int 세로, int 색) {
+    public static int píkísẹ̀(int 가로, int 세로, int ní_àwọ̀) {
         if (가로 < 0 || 세로 < 0 || 가로 >= 너비 || 세로 >= 높이) return 0;
         if (합성중 != 0) {
             if (가로 >= 왼경계 && 가로 < 오른경계 && 세로 >= 위경계 && 세로 < 아래경계)
-                완성그림[(세로 - 위경계) * 1920 + 가로] = 색;
-        } else ṣàfihàn_píkísẹ̀(가로, 세로, 색);
+                완성그림[(세로 - 위경계) * 1920 + 가로] = ní_àwọ̀;
+        } else ṣàfihàn_píkísẹ̀(가로, 세로, ní_àwọ̀);
         return 0;
     }
-    public static void 사각그림(int 가로, int 세로, int 폭, int gígùn_iye, int 색) {
+    public static void 사각그림(int 가로, int 세로, int 폭, int gígùn_iye, int ní_àwọ̀) {
         if (ní_ṣókí(가로, 세로, 폭, gígùn_iye) == 0) return;
         가로 = 잘린범위[0]; 세로 = 잘린범위[1]; 폭 = 잘린범위[2]; gígùn_iye = 잘린범위[3];
         for (int ìlà = 세로; ìlà < 세로 + gígùn_iye; ìlà++) for (int ààyè_ìfàyọkàsí_ìgbéwọlé = 가로; ààyè_ìfàyọkàsí_ìgbéwọlé < 가로 + 폭; ààyè_ìfàyọkàsí_ìgbéwọlé++) {
-            if (합성중 != 0) 완성그림[(ìlà - 위경계) * 1920 + ààyè_ìfàyọkàsí_ìgbéwọlé] = 색;
-            else ṣàfihàn_píkísẹ̀(ààyè_ìfàyọkàsí_ìgbéwọlé, ìlà, 색);
+            if (합성중 != 0) 완성그림[(ìlà - 위경계) * 1920 + ààyè_ìfàyọkàsí_ìgbéwọlé] = ní_àwọ̀;
+            else ṣàfihàn_píkísẹ̀(ààyè_ìfàyọkàsí_ìgbéwọlé, ìlà, ní_àwọ̀);
         }
     }
     public static void ìtọ́ka(int 가로, int 세로, int ìrísí_iye) {

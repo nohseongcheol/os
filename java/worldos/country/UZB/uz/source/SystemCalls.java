@@ -11,14 +11,14 @@ import java.util.*;
 /** Local-language Java entry points into the real JDK/Linux implementation. */
 public final class SystemCalls {
     private SystemCalls() { }
-    public static RandomAccessFile Ochish(String path, String Rejim) throws IOException {
-        return new RandomAccessFile(path, Rejim);
+    public static RandomAccessFile Ochish(String yo_l, String Rejim) throws IOException {
+        return new RandomAccessFile(yo_l, Rejim);
     }
-    public static int Oʻqish(RandomAccessFile Fayl, byte[] data) throws IOException {
-        return Fayl.read(data);
+    public static int Oʻqish(RandomAccessFile Fayl, byte[] ma_lumotlar) throws IOException {
+        return Fayl.read(ma_lumotlar);
     }
-    public static void Yozish(RandomAccessFile Fayl, byte[] data) throws IOException {
-        Fayl.write(data);
+    public static void Yozish(RandomAccessFile Fayl, byte[] ma_lumotlar) throws IOException {
+        Fayl.write(ma_lumotlar);
     }
     public static void seek(RandomAccessFile Fayl, long Holati) throws IOException {
         Fayl.seek(Holati);
@@ -29,11 +29,11 @@ public final class SystemCalls {
     public static void Yopish(RandomAccessFile Fayl) throws IOException {
         Fayl.close();
     }
-    public static void Olib_tashlash(String path) throws IOException {
-        Files.delete(Paths.get(path));
+    public static void Olib_tashlash(String yo_l) throws IOException {
+        Files.delete(Paths.get(yo_l));
     }
-    public static long Hajmi(String path) throws IOException {
-        return Files.size(Paths.get(path));
+    public static long Hajmi(String yo_l) throws IOException {
+        return Files.size(Paths.get(yo_l));
     }
     public static Socket Ulanish(String address, int port) throws IOException {
         return new Socket(address, port);

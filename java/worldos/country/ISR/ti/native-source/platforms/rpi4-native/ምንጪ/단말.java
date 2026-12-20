@@ -24,7 +24,7 @@ public final class 단말 {
             문자(ዋጋ);
         }
     }
-    static void 수(int ዋጋ) {
+    static void ቁጽሪ(int ዋጋ) {
         if (ዋጋ < 0) 문자('-'); else ዋጋ = -ዋጋ;
         int 자리 = 1000000000;
         boolean ኣኺድ = false;

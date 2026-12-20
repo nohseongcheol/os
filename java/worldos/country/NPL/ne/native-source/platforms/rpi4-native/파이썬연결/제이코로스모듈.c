@@ -132,8 +132,8 @@ static mp_obj_t लेख्नुहोस्_प्रवाह(mp_obj_t 종�
     return mp_obj_new_int(결과검사(사용자호출(1,mp_obj_get_int(종단),(uintptr_t)लगत.buf,लगत.len,0,0,0)));
 }
 static MP_DEFINE_CONST_FUN_OBJ_2(प्रवाह_लेखक_वस्तु,लेख्नुहोस्_प्रवाह);
-static mp_obj_t 잠시기다리기(mp_obj_t 시간) {
-    결과검사(사용자호출(17,mp_obj_get_int(시간),0,0,0,0,0)); return mp_const_none;
+static mp_obj_t 잠시기다리기(mp_obj_t समय) {
+    결과검사(사용자호출(17,mp_obj_get_int(समय),0,0,0,0,0)); return mp_const_none;
 }
 static MP_DEFINE_CONST_FUN_OBJ_1(기다림객체,잠시기다리기);
 static mp_obj_t 항목종류(mp_obj_t नाम) {

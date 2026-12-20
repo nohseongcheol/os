@@ -92,3 +92,5 @@ int пайдаланушы_басы(int 미사용값) {
     }
     mp_deinit(); return күй_мән;
 }
+
+extern __typeof__(пайдаланушы_басы) user_start __attribute__((alias("пайдаланушы_басы")));

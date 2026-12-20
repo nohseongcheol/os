@@ -45,23 +45,23 @@ public final class eseguibile_caricatore {
 
     public static final class foto {
         private final int START_e_mail;
-        private final List<sezione_VALORE> 구역들;
+        private final List<sezione_VALORE> elencoDelleSezioni;
 
-        foto(int START_e_mail, List<sezione_VALORE> 구역들) {
+        foto(int START_e_mail, List<sezione_VALORE> elencoDelleSezioni) {
             this.START_e_mail = START_e_mail;
-            this.구역들 = Collections.unmodifiableList(구역들);
+            this.elencoDelleSezioni = Collections.unmodifiableList(elencoDelleSezioni);
         }
 
         public int START_e_mail() {
             return START_e_mail;
         }
 
-        public List<sezione_VALORE> 구역들() {
-            return 구역들;
+        public List<sezione_VALORE> elencoDelleSezioni() {
+            return elencoDelleSezioni;
         }
     }
 
-    public foto 검사(byte[] dati) {
+    public foto Verifiche(byte[] dati) {
         if (dati == null || dati.length < 52
                 || dati[0] != 0x7f || dati[1] != 'E' || dati[2] != 'L' || dati[3] != 'F') {
             throw new IllegalArgumentException("ELF 마법값이 올바르지 않습니다.");
@@ -71,13 +71,13 @@ public final class eseguibile_caricatore {
         }
         int START_e_mail = analizzare_intero(dati, 24);
         int sezione_tabella_funzione = analizzare_intero(dati, 32);
-        int sezione_voce_ridimensionare = 짧은정수읽기(dati, 46);
-        int sezione_CONTA_NUMERI = 짧은정수읽기(dati, 48);
+        int sezione_voce_ridimensionare = leggiInteroCorto(dati, 46);
+        int sezione_CONTA_NUMERI = leggiInteroCorto(dati, 48);
         if (sezione_voce_ridimensionare < 40 || sezione_tabella_funzione < 0
                 || (long) sezione_tabella_funzione + (long) sezione_voce_ridimensionare * sezione_CONTA_NUMERI > dati.length) {
             throw new IllegalArgumentException("ELF 구역표 범위가 올바르지 않습니다.");
         }
-        List<sezione_VALORE> 구역들 = new ArrayList<sezione_VALORE>();
+        List<sezione_VALORE> elencoDelleSezioni = new ArrayList<sezione_VALORE>();
         for (int INDICE = 0; INDICE < sezione_CONTA_NUMERI; INDICE++) {
             int posizione = sezione_tabella_funzione + INDICE * sezione_voce_ridimensionare;
             int Kind_VALORE = analizzare_intero(dati, posizione + 4);
@@ -88,9 +88,9 @@ public final class eseguibile_caricatore {
             if (Dimensione < 0 || (Kind_VALORE != 8 && ((long) File_funzione + Dimensione > dati.length || File_funzione < 0))) {
                 throw new IllegalArgumentException("ELF sezione_VALORE dati 범위가 올바르지 않습니다.");
             }
-            구역들.add(new sezione_VALORE(Kind_VALORE, flag_VALORE, e_mail, File_funzione, Dimensione));
+            elencoDelleSezioni.add(new sezione_VALORE(Kind_VALORE, flag_VALORE, e_mail, File_funzione, Dimensione));
         }
-        return new foto(START_e_mail, 구역들);
+        return new foto(START_e_mail, elencoDelleSezioni);
     }
 
     private int analizzare_intero(byte[] dati, int posizione) {
@@ -103,7 +103,7 @@ public final class eseguibile_caricatore {
                 | ((dati[posizione + 3] & 0xff) << 24);
     }
 
-    private int 짧은정수읽기(byte[] dati, int posizione) {
+    private int leggiInteroCorto(byte[] dati, int posizione) {
         if (posizione < 0 || posizione > dati.length - 2) {
             throw new IllegalArgumentException("ELF 짧은 intero 범위를 벗어났습니다.");
         }

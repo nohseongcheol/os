@@ -20,12 +20,12 @@ def bajarmoq_buyruq():
     바꿀선언 = {UNIQUE_VALUE:nom_jadval[kiritish_VALUE['Nomi']] for UNIQUE_VALUE,kiritish_VALUE in e_lon_qilish_jadval.items()
                 if kiritish_VALUE['Nomi'] in nom_jadval and kiritish_VALUE['Nomi'] not in SD}
     aloqa_jadval = {kiritish_VALUE['Nomi']:nom_jadval[kiritish_VALUE['Nomi']] for kiritish_VALUE in e_lon_qilish_jadval.values()
-              if kiritish_VALUE.get('Ulanish')==4 and kiritish_VALUE['종류'] in (8,9)
+              if kiritish_VALUE.get('Ulanish')==4 and kiritish_VALUE['jins'] in (8,9)
               and kiritish_VALUE['Nomi'] in nom_jadval and kiritish_VALUE['Nomi'] not in SD}
     # generatsiiyalash AOT C·어셈블리·공개 SDK가 공유하는 바이너리 Ulanish 이름만 유지한다.
-    머리 = ['/* 한국어 manba_daraxt 이름과 기존 기계 Ulanish murojaat_VALUE. 자동 generatsiiyalash: 명명/시언어이름.json */',
+    머리 = ['/* 한국어 manba_daraxt 이름과 기존 mashina Ulanish murojaat_VALUE. 자동 generatsiiyalash: 명명/시언어이름.json */',
            '#ifndef 자체기계연결이름머리', '#define 자체기계연결이름머리']
-    머리 += ['#define '+새이름+' '+옛이름 for 옛이름,새이름 in sorted(aloqa_jadval.items())]
+    머리 += ['#define '+Yangi_nom+' '+옛이름 for 옛이름,Yangi_nom in sorted(aloqa_jadval.items())]
     머리 += ['#endif','']
     (Project_ildiz/'명명/기계연결이름.h').write_text('\n'.join(머리))
     Tahrirlar_Ro_yxat = defaultdict(dict)
@@ -36,17 +36,17 @@ def bajarmoq_buyruq():
     o_tkazib_yubormoq_VALUE = []
     for Fayl,o_zgartirmoq_VALUE in Tahrirlar_Ro_yxat.items():
         yo_l = Path(Fayl); 원본 = yo_l.read_bytes(); ma_lumotlar = 원본
-        for OFFSET_VALUE,(옛이름,새이름) in sorted(o_zgartirmoq_VALUE.items(),reverse=True):
+        for OFFSET_VALUE,(옛이름,Yangi_nom) in sorted(o_zgartirmoq_VALUE.items(),reverse=True):
             끝 = OFFSET_VALUE+len(옛이름.encode())
             if 원본[OFFSET_VALUE:끝] != 옛이름.encode():
                 o_tkazib_yubormoq_VALUE.append((str(yo_l.relative_to(Project_ildiz)),OFFSET_VALUE,옛이름));continue
-            ma_lumotlar = ma_lumotlar[:OFFSET_VALUE]+새이름.encode()+ma_lumotlar[끝:]
-            LOG_satr.append('{}\t{}\t{}\t{}'.format(yo_l.relative_to(Project_ildiz),OFFSET_VALUE,옛이름,새이름))
+            ma_lumotlar = ma_lumotlar[:OFFSET_VALUE]+Yangi_nom.encode()+ma_lumotlar[끝:]
+            LOG_satr.append('{}\t{}\t{}\t{}'.format(yo_l.relative_to(Project_ildiz),OFFSET_VALUE,옛이름,Yangi_nom))
         yo_l.write_bytes(ma_lumotlar)
     # 전처리 매개변수는 AST의 선언으로 나타나지 않는다. 전처리 줄만 보완한다.
     낱말 = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/|\b[A-Za-z_]\w*\b')
     makro_VALUE = {kiritish_VALUE['Nomi']:nom_jadval[kiritish_VALUE['Nomi']] for kiritish_VALUE in e_lon_qilish_jadval.values()
-              if kiritish_VALUE['종류']==501 and kiritish_VALUE['Nomi'] in nom_jadval and kiritish_VALUE['Nomi'] not in SD}
+              if kiritish_VALUE['jins']==501 and kiritish_VALUE['Nomi'] in nom_jadval and kiritish_VALUE['Nomi'] not in SD}
     for yo_l in sorted({Path(kiritish_VALUE['Fayl']) for kiritish_VALUE in e_lon_qilish_jadval.values()}):
         satr_Ro_yxat = yo_l.read_text().splitlines(True); 이어짐 = False
         for INDEX,satr in enumerate(satr_Ro_yxat):
@@ -63,6 +63,6 @@ def bajarmoq_buyruq():
         yo_l.write_text('#include "'+bir_rangli_VALUE+'"\n'+yo_l.read_text())
     (Project_ildiz/'명명/시언어이름대응.tsv').write_text('\n'.join(LOG_satr)+'\n')
     (Project_ildiz/'build/한국어화/전처리참조.json').write_text(json.dumps(o_tkazib_yubormoq_VALUE,ensure_ascii=False,indent=2)+'\n')
-    print('o_zgartirmoq_VALUE',len(LOG_satr)-1,'전처리 재검토',len(o_tkazib_yubormoq_VALUE),'기계 Ulanish',len(aloqa_jadval))
+    print('o_zgartirmoq_VALUE',len(LOG_satr)-1,'전처리 재검토',len(o_tkazib_yubormoq_VALUE),'mashina Ulanish',len(aloqa_jadval))
 
 if __name__=='__main__': bajarmoq_buyruq()

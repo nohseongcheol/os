@@ -18,13 +18,13 @@ public final class Workspace {
     private final JTextField මාර්_ගය = new JTextField("මූලය.java", 26);
     private final JTextField නම = new JTextField("මූලය", 15);
     private final JTextField විස්තාරක = new JTextField(25);
-    private final Properties messages = new Properties();
+    private final Properties පද්ධති_පණිවුඩ = new Properties();
     private final Path බහලුම = Paths.get(System.getProperty("user.home"), "workspace");
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private volatile Process සැකසුම;
 
     private String ලේබලය(String key) {
-        return messages.getProperty(key, key);
+        return පද්ධති_පණිවුඩ.getProperty(key, key);
     }
 
     private void append(String පෙළ) {
@@ -118,9 +118,9 @@ public final class Workspace {
         }
     }
 
-    private void initialize() {
+    private void මුලපුරන්න() {
         try (Reader reader = new InputStreamReader(Workspace.class.getResourceAsStream("/messages.properties"), StandardCharsets.UTF_8)) {
-            messages.load(reader);
+            පද්ධති_පණිවුඩ.load(reader);
             Files.createDirectories(බහලුම);
         } catch (Exception exception) { throw new IllegalStateException(exception); }
         කවුළුව.setTitle(ලේබලය("workspace") + " · WorldOS " + ලේබලය("identity"));
@@ -171,6 +171,6 @@ public final class Workspace {
 
     public static void main(String[] විස්තාරක) {
         Locale.setDefault(Locale.forLanguageTag(System.getProperty("worldos.locale", "en")));
-        SwingUtilities.invokeLater(() -> new Workspace().initialize());
+        SwingUtilities.invokeLater(() -> new Workspace().මුලපුරන්න());
     }
 }

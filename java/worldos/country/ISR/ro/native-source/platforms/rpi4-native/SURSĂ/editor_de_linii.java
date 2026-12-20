@@ -2,7 +2,7 @@
 /** UTF-8 byte_VALUE 경계를 지키는 삽입/삭제, 방향키, Comandă LOG_RECORD, Tab Finalizate_VALUE. */
 public final class editor_de_linii {
     static boolean linie_de_comandă;
-    static int[] LOG_RECORD = new int[16 * 1024], LOG_lungime = new int[16], Store_VALUE = new int[4096], 후보 = new int[64];
+    static int[] LOG_RECORD = new int[16 * 1024], LOG_lungime = new int[16], Store_VALUE = new int[4096], candidat = new int[64];
     static int LOG_COUNT, LOG_RECORD_termina_un_apel, căuta_VALUE, 저장길이, Mărime, cursor_VALUE, 후보수, 후보길이, buta_fereastră;
     static boolean 가로보기;
     static String 명령들 = "help info pwd cd ls mkdir rmdir touch cp mv rm cat edit load hex echo clear wc grep head tail tee env export unset history sh source true false exit terminal gui vi javac java python pip jaot cc tcc ftpd sshd vncd securizat_shell la_distanță_afișa run samples example tasks selftest ipconfig ip ifconfig ping route netstat ss ps top free df uptime poweroff";
@@ -12,14 +12,14 @@ public final class editor_de_linii {
         for(int index_de_poziție=buta_poziție;index_de_poziție<termina_un_apel_poziție;index_de_poziție++) {
             int cod_caracter=intrare_Listă.charAt(index_de_poziție);
             if(cod_caracter>=0xd800 && cod_caracter<=0xdbff && index_de_poziție+1<termina_un_apel_poziție)cod_caracter=0x10000+((cod_caracter-0xd800)<<10)+intrare_Listă.charAt(++index_de_poziție)-0xdc00;
-            int 수=cod_caracter<128?1:cod_caracter<2048?2:cod_caracter<65536?3:4;
-            if(byte_COUNT+수>62)return;
-            for(int SEQUENCE_VALUE=수-1;SEQUENCE_VALUE>=0;SEQUENCE_VALUE--)명령후보[byte_COUNT++]=수==1?cod_caracter:SEQUENCE_VALUE==수-1?(수==2?0xc0:수==3?0xe0:0xf0)|(cod_caracter>>(6*SEQUENCE_VALUE)):0x80|((cod_caracter>>(6*SEQUENCE_VALUE))&63);
+            int număr=cod_caracter<128?1:cod_caracter<2048?2:cod_caracter<65536?3:4;
+            if(byte_COUNT+număr>62)return;
+            for(int SEQUENCE_VALUE=număr-1;SEQUENCE_VALUE>=0;SEQUENCE_VALUE--)명령후보[byte_COUNT++]=număr==1?cod_caracter:SEQUENCE_VALUE==număr-1?(număr==2?0xc0:număr==3?0xe0:0xf0)|(cod_caracter>>(6*SEQUENCE_VALUE)):0x80|((cod_caracter>>(6*SEQUENCE_VALUE))&63);
         }
         if(byte_COUNT<입력길이)return;
         for(int index_de_poziție=0;index_de_poziție<입력길이;index_de_poziție++)if(명령후보[index_de_poziție]!=명령해석기.Linie[index_de_poziție])return;
         후보수++;후보길이=byte_COUNT+1;
-        for(int index_de_poziție=0;index_de_poziție<byte_COUNT;index_de_poziție++)후보[index_de_poziție]=명령후보[index_de_poziție];후보[byte_COUNT]=' ';
+        for(int index_de_poziție=0;index_de_poziție<byte_COUNT;index_de_poziție++)candidat[index_de_poziție]=명령후보[index_de_poziție];candidat[byte_COUNT]=' ';
     }
     static int frontală_VALUE(int 읽는자리) { if (읽는자리 > 0) { 읽는자리--; while (읽는자리 > 0 && (명령해석기.Linie[읽는자리] & 192) == 128) 읽는자리--; } return 읽는자리; }
     static int ÎNAPOI_VALUE(int 읽는자리) { if (읽는자리 < Mărime) { 읽는자리++; while (읽는자리 < Mărime && (명령해석기.Linie[읽는자리] & 192) == 128) 읽는자리++; } return 읽는자리; }
@@ -29,8 +29,8 @@ public final class editor_de_linii {
         return 글칸수;
     }
     static void reîncerca_VALUE() {
-        단말.Scriere("\r\u001b[2K");
-        단말.Scriere(linie_de_comandă ? "jkoros-native> " : "edit> ");
+        terminal.Scriere("\r\u001b[2K");
+        terminal.Scriere(linie_de_comandă ? "jkoros-native> " : "edit> ");
         보이는줄();
     }
     // 한 물리 Linie 안에서 좌우로 이동한다. 긴 명령의 재표시가 위쪽 출력을 지우지 않는다.
@@ -40,11 +40,11 @@ public final class editor_de_linii {
         while (폭(buta_fereastră, cursor_VALUE) > 보이는폭()) buta_fereastră = ÎNAPOI_VALUE(buta_fereastră);
         int termina_un_apel_poziție = buta_fereastră;
         while (termina_un_apel_poziție < Mărime && 폭(buta_fereastră, ÎNAPOI_VALUE(termina_un_apel_poziție)) <= 보이는폭()) termina_un_apel_poziție = ÎNAPOI_VALUE(termina_un_apel_poziție);
-        단말.Scriere("\r\u001b["); 단말.수(linie_de_comandă ? 16 : 7); 단말.Scriere("G\u001b[K");
-        if (buta_fereastră > 0) 단말.문자('<');
+        terminal.Scriere("\r\u001b["); terminal.număr(linie_de_comandă ? 16 : 7); terminal.Scriere("G\u001b[K");
+        if (buta_fereastră > 0) terminal.문자('<');
         for (int Loop_INDEX = buta_fereastră; Loop_INDEX < termina_un_apel_poziție; Loop_INDEX++) Avizier.직렬쓰기(명령해석기.Linie[Loop_INDEX]);
-        단말.문자(termina_un_apel_poziție < Mărime ? '>' : ' ');
-        단말.Scriere("\u001b["); 단말.수(폭(cursor_VALUE, termina_un_apel_poziție) + 1); 단말.문자('D');
+        terminal.문자(termina_un_apel_poziție < Mărime ? '>' : ' ');
+        terminal.Scriere("\u001b["); terminal.număr(폭(cursor_VALUE, termina_un_apel_poziție) + 1); terminal.문자('D');
         가로보기 = buta_fereastră > 0 || termina_un_apel_poziție < Mărime || 폭(0, Mărime) > 보이는폭();
     }
     static void adăuga_LOG() {
@@ -67,15 +67,15 @@ public final class editor_de_linii {
     }
     static void afișa_LOG() {
         for (int intrare_COUNT = 0; intrare_COUNT < LOG_COUNT; intrare_COUNT++) {
-            int 보관칸 = (LOG_RECORD_termina_un_apel + 16 - LOG_COUNT + intrare_COUNT) % 16; 단말.수(intrare_COUNT + 1); 단말.Scriere("  ");
-            for (int Loop_INDEX = 0; Loop_INDEX < LOG_lungime[보관칸]; Loop_INDEX++) Avizier.직렬쓰기(LOG_RECORD[보관칸 * 1024 + Loop_INDEX]); 단말.문자(10);
+            int 보관칸 = (LOG_RECORD_termina_un_apel + 16 - LOG_COUNT + intrare_COUNT) % 16; terminal.număr(intrare_COUNT + 1); terminal.Scriere("  ");
+            for (int Loop_INDEX = 0; Loop_INDEX < LOG_lungime[보관칸]; Loop_INDEX++) Avizier.직렬쓰기(LOG_RECORD[보관칸 * 1024 + Loop_INDEX]); terminal.문자(10);
         }
     }
     static void 후보넣기(int[] date_ARRAY, int buta_poziție, int intrare_COUNT, int 접두말, int total_COUNT, boolean 폴더번호) {
         if (intrare_COUNT < total_COUNT || intrare_COUNT > 62) return;
         for (int Loop_INDEX = 0; Loop_INDEX < total_COUNT; Loop_INDEX++) if (date_ARRAY[buta_poziție + Loop_INDEX] != 명령해석기.Linie[접두말 + Loop_INDEX]) return;
         후보수++; 후보길이 = intrare_COUNT + 1;
-        for (int Loop_INDEX = 0; Loop_INDEX < intrare_COUNT; Loop_INDEX++) 후보[Loop_INDEX] = date_ARRAY[buta_poziție + Loop_INDEX]; 후보[intrare_COUNT] = 폴더번호 ? '/' : ' ';
+        for (int Loop_INDEX = 0; Loop_INDEX < intrare_COUNT; Loop_INDEX++) candidat[Loop_INDEX] = date_ARRAY[buta_poziție + Loop_INDEX]; candidat[intrare_COUNT] = 폴더번호 ? '/' : ' ';
     }
     static void Finalizate_VALUE() {
         if (!linie_de_comandă || cursor_VALUE != Mărime) return;
@@ -104,14 +104,14 @@ public final class editor_de_linii {
         }
         if (후보수 != 1) { Avizier.직렬쓰기(7); return; }
         for (int Loop_INDEX = intrare_COUNT; Loop_INDEX < 후보길이 && Mărime < 명령해석기.Linie.length - 1; Loop_INDEX++) {
-            if (후보[Loop_INDEX] == ' ' && Loop_INDEX != 후보길이 - 1) 명령해석기.Linie[Mărime++] = '\\';
-            명령해석기.Linie[Mărime++] = 후보[Loop_INDEX];
+            if (candidat[Loop_INDEX] == ' ' && Loop_INDEX != 후보길이 - 1) 명령해석기.Linie[Mărime++] = '\\';
+            명령해석기.Linie[Mărime++] = candidat[Loop_INDEX];
         }
         cursor_VALUE = Mărime; reîncerca_VALUE();
     }
     static int 탈출읽기() {
-        int 시작점 = Avizier.밀리초();
-        while (Avizier.밀리초() - 시작점 < 80) { int byte_date = Avizier.직렬읽기(); if (byte_date >= 0) return byte_date; Avizier.YIELD_CPU(); }
+        int 시작점 = Avizier.milisecundă();
+        while (Avizier.milisecundă() - 시작점 < 80) { int byte_date = Avizier.직렬읽기(); if (byte_date >= 0) return byte_date; Avizier.YIELD_CPU(); }
         return -1;
     }
     static void 탈출() {
@@ -138,9 +138,9 @@ public final class editor_de_linii {
             if (Avizier.Terminal(14) != 0) reîncerca_VALUE(); if (byte_date < 0) { Avizier.YIELD_CPU(); continue; }
             if (byte_date == 10 && 명령해석기.Anteriorul_linie) { 명령해석기.Anteriorul_linie = false; continue; } 명령해석기.Anteriorul_linie = byte_date == 13;
             if (byte_date == 27) { 탈출(); continue; }
-            if (byte_date == 3) { 단말.Scriere("^C\n"); return -1; }
+            if (byte_date == 3) { terminal.Scriere("^C\n"); return -1; }
             if (byte_date == 4 && Mărime == 0 && linie_de_comandă) { if (Avizier.Terminal(2) != 0) 명령해석기.Terminal(true); return -1; }
-            if (byte_date == 13 || byte_date == 10) { 단말.문자(10); if (!depășire) adăuga_LOG(); return depășire ? -2 : Mărime; }
+            if (byte_date == 13 || byte_date == 10) { terminal.문자(10); if (!depășire) adăuga_LOG(); return depășire ? -2 : Mărime; }
             if (byte_date == 9 && linie_de_comandă) { Finalizate_VALUE(); continue; }
             if (byte_date == 1 || byte_date == 5) { cursor_VALUE = byte_date == 1 ? 0 : Mărime; reîncerca_VALUE(); continue; }
             if (byte_date == 8 || byte_date == 127 || byte_date == 21) {

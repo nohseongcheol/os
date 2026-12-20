@@ -19,7 +19,7 @@ def നടപ്പാക്കുക_കമാന്_ഡ്(വാക്ക്_
 def നടപ്പിലാക്കുക():
     പാഴ്_സർ_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     പാഴ്_സർ_48ee4b1b.add_argument('--verify', action='store_true', help='원래 이미지와 동일한 SHA256인지 പരിശോധിക്കുക')
-    പാഴ്_സർ_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a 사용')
+    പാഴ്_സർ_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 പരിഷ്കരിക്കുക·컴파일한 libassh.a 사용')
     പാഴ്_സർ_48ee4b1b.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 다시 컴파일하고 커널에 탑재')
     പാഴ്_സർ_48ee4b1b.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
     인수 = പാഴ്_സർ_48ee4b1b.parse_args()
@@ -50,15 +50,15 @@ def നടപ്പിലാക്കുക():
     if 인수.tinycc:
         if not 인수.sdk:
             പാഴ്_സർ_48ee4b1b.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = 인수.sdk.resolve()
-        산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
-        if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
+        വികസനം = 인수.sdk.resolve()
+        산술 = sorted((വികസനം / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
+        if not 산술 or not (വികസനം / 'usr/include/stdio.h').is_file():
             പാഴ്_സർ_48ee4b1b.error('SDK must contain ARM64 musl headers and libgcc.a')
         설정시 = [തിരഞ്ഞെടുക്കല്_മൂല്യം for തിരഞ്ഞെടുക്കല്_മൂല്യം in സജ്ജീകരണം if തിരഞ്ഞെടുക്കല്_മൂല്യം != '-mgeneral-regs-only']
         ഉദ്ദിഷ്ടസ്ഥാനം_മൂല്യം = 새묶음 / '번역기.o'
         നടപ്പാക്കുക_കമാന്_ഡ്([번역기] + 설정시 + ['-ffunction-sections', '-fdata-sections',
              '-I', പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം / '시언어번역기', '-I', പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം / 'vendor/tinycc', '-I', പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം / 'ഉപയോക്താവ്',
-             '-I', ബിൽഡ്_సిస్టమ్ / 'ccompiler', '-isystem', 개발 / 'usr/include', '-c', പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം / '시언어번역기/번역기.c', '-o', ഉദ്ദിഷ്ടസ്ഥാനം_മൂല്യം])
+             '-I', ബിൽഡ്_సిస్టమ్ / 'ccompiler', '-isystem', വികസനം / 'usr/include', '-c', പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം / '시언어번역기/번역기.c', '-o', ഉദ്ദിഷ്ടസ്ഥാനം_മൂല്യം])
         നടപ്പാക്കുക_കമാന്_ഡ്([കണക്ടര്, '--gc-sections', '-T', പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം / 'ഉപയോക്താവ്/ലിങ്ക്_ലേഔട്ട്.ld', '-z', 'max-page-size=4096',
              '-o', ബിൽഡ്_సిస్టమ్ / 'user/cc.elf', ബിൽഡ്_సిస్టమ్ / 'user/start.o', ബിൽഡ്_సిస్టమ్ / 'user/runtime.o', ഉദ്ദിഷ്ടസ്ഥാനം_മൂല്യം] +
              [ബിൽഡ്_సిస్టమ్ / 'ccompiler' / (പേരു് + '.o') for പേരു് in ('പൊതുവായ_ഭാഷ_പ്രവര്_ത്തന_സമയം_പിന്തുണ', 'നടപ്പിലാക്കുക', '미리번역', '되돌림')] +

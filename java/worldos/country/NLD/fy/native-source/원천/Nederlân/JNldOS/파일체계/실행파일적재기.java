@@ -10,14 +10,14 @@ public final class 실행파일적재기 {
     public static final class 구역 {
         private final int 종류;
         private final int 깃발;
-        private final int 주소;
+        private final int Adres;
         private final int 파일위치;
         private final int Grutte;
 
-        구역(int 종류, int 깃발, int 주소, int 파일위치, int Grutte) {
+        구역(int 종류, int 깃발, int Adres, int 파일위치, int Grutte) {
             this.종류 = 종류;
             this.깃발 = 깃발;
-            this.주소 = 주소;
+            this.Adres = Adres;
             this.파일위치 = 파일위치;
             this.Grutte = Grutte;
         }
@@ -30,8 +30,8 @@ public final class 실행파일적재기 {
             return 깃발;
         }
 
-        public int 주소() {
-            return 주소;
+        public int Adres() {
+            return Adres;
         }
 
         public int 파일위치() {
@@ -79,34 +79,34 @@ public final class 실행파일적재기 {
         }
         List<구역> 구역들 = new ArrayList<구역>();
         for (int 번호 = 0; 번호 < 구역수; 번호++) {
-            int 위치 = 구역표위치 + 번호 * 구역항목크기;
-            int 종류 = 정수읽기(자료, 위치 + 4);
-            int 깃발 = 정수읽기(자료, 위치 + 8);
-            int 주소 = 정수읽기(자료, 위치 + 12);
-            int 파일위치 = 정수읽기(자료, 위치 + 16);
-            int Grutte = 정수읽기(자료, 위치 + 20);
+            int plak = 구역표위치 + 번호 * 구역항목크기;
+            int 종류 = 정수읽기(자료, plak + 4);
+            int 깃발 = 정수읽기(자료, plak + 8);
+            int Adres = 정수읽기(자료, plak + 12);
+            int 파일위치 = 정수읽기(자료, plak + 16);
+            int Grutte = 정수읽기(자료, plak + 20);
             if (Grutte < 0 || (종류 != 8 && ((long) 파일위치 + Grutte > 자료.length || 파일위치 < 0))) {
                 throw new IllegalArgumentException("ELF 구역 자료 범위가 올바르지 않습니다.");
             }
-            구역들.add(new 구역(종류, 깃발, 주소, 파일위치, Grutte));
+            구역들.add(new 구역(종류, 깃발, Adres, 파일위치, Grutte));
         }
         return new 실행영상(시작주소, 구역들);
     }
 
-    private int 정수읽기(byte[] 자료, int 위치) {
-        if (위치 < 0 || 위치 > 자료.length - 4) {
-            throw new IllegalArgumentException("ELF 정수 범위를 벗어났습니다.");
+    private int 정수읽기(byte[] 자료, int plak) {
+        if (plak < 0 || plak > 자료.length - 4) {
+            throw new IllegalArgumentException("ELF Hiel_getal 범위를 벗어났습니다.");
         }
-        return (자료[위치] & 0xff)
-                | ((자료[위치 + 1] & 0xff) << 8)
-                | ((자료[위치 + 2] & 0xff) << 16)
-                | ((자료[위치 + 3] & 0xff) << 24);
+        return (자료[plak] & 0xff)
+                | ((자료[plak + 1] & 0xff) << 8)
+                | ((자료[plak + 2] & 0xff) << 16)
+                | ((자료[plak + 3] & 0xff) << 24);
     }
 
-    private int 짧은정수읽기(byte[] 자료, int 위치) {
-        if (위치 < 0 || 위치 > 자료.length - 2) {
-            throw new IllegalArgumentException("ELF 짧은 정수 범위를 벗어났습니다.");
+    private int 짧은정수읽기(byte[] 자료, int plak) {
+        if (plak < 0 || plak > 자료.length - 2) {
+            throw new IllegalArgumentException("ELF 짧은 Hiel_getal 범위를 벗어났습니다.");
         }
-        return (자료[위치] & 0xff) | ((자료[위치 + 1] & 0xff) << 8);
+        return (자료[plak] & 0xff) | ((자료[plak + 1] & 0xff) << 8);
     }
 }

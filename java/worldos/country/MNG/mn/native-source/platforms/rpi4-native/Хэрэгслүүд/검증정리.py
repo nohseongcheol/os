@@ -24,7 +24,7 @@ def Ажиллуулах():
         상대경로 = 'report.json' if Нэр == 'boot' else Нэр+'/report.json'
         өгөгдөл = json.loads((баталгаажуулалт_зам/상대경로).read_text())
         if not өгөгдөл.get('passed') or өгөгдөл.get('kernel_sha256') != кернел_Оруулсан_мэдээллийг_өөрчлөх_хэрэгсэл:
-            raise SystemExit('현재 커널에 대한 성공 기록이 필요합니다: '+상대경로)
+            raise SystemExit('현재 커널에 대한 амжилт 기록이 필요합니다: '+상대경로)
         기록들[Нэр] = {'passed': True, 'report': 상대경로}
     чек_нэр = json.loads((баталгаажуулалт_зам/'naming/report.json').read_text())
     if not чек_нэр['passed'] or not чек_нэр['c_semantic_checked']: raise SystemExit('C 선언을 포함한 명명 검사 필요')
@@ -49,18 +49,18 @@ def Ажиллуулах():
     if sorted(чек_хэмжээ['resolutions']) != [[640,480],[1920,1080]]:
         raise SystemExit('두 해상도의 모서리 Хэмжээ 조절 시험 필요')
     if not 예제검사.get('swing_example_korean_input_button_label_and_close') or 예제검사['examples_executed'] != 13:
-        raise SystemExit('Монгол Swing 창을 포함한 예제 13개 시험 필요')
+        raise SystemExit('Монгол Swing 창을 포함한 жишээ 13개 시험 필요')
     if sorted(чек_нягтрал['resolutions']) != [[640,480], [1280,720], [1920,1080]]:
         raise SystemExit('640×480, 1280×720, 1920×1080 бодит_өгөгдөл 화면 시험 필요')
     if 자바검사['korean_library_sha256'] != Оруулсан_мэдээллийг_өөрчлөх_хэрэгсэл_файл(기준/'dist/jkoros-native-korean.jar'):
-        raise SystemExit('자바 시험 Буцах_утга 라이브러리가 바뀌었습니다.')
+        raise SystemExit('Java 시험 Буцах_утга 라이브러리가 바뀌었습니다.')
     for Нэр in ('한국어통신시험','한국어예외시험'):
         if not any(оролт_утга['name']==Нэр and оролт_утга.get('openjdk_output_equal') for оролт_утга in 자바검사['tests']):
             raise SystemExit('OpenJDK 대조 시험 필요: '+Нэр)
     예외들 = sorted(ЗАМ.stem for ЗАМ in (기준/'한국어자바/Монгол/자체').glob('*예외.java'))
     예외기록 = (баталгаажуулалт_зам/'jvm/한국어예외시험.log').read_text().replace('\r\n','\n')
     for Нэр in 예외들:
-        if '\n'+Нэр+'\n' not in 예외기록: raise SystemExit('예외 생성·잡기·설명 시험 필요: '+Нэр)
+        if '\n'+Нэр+'\n' not in 예외기록: raise SystemExit('예외 생성·잡기·Тодорхойлолт 시험 필요: '+Нэр)
     명세 = json.loads((기준/'dist/manifest.json').read_text())
     if 명세['image_sha256'] != Оруулсан_мэдээллийг_өөрчлөх_хэрэгсэл_файл(기준/'dist/jkoros-native-rpi4.img'):
         raise SystemExit('배포 зураг_утга Оруулсан_мэдээллийг_өөрчлөх_хэрэгсэл_файл 불일치')

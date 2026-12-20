@@ -9,7 +9,7 @@ import slovenščina.lastno.실행할일;
 import slovenščina.lastno.동작받이;
 import slovenščina.lastno.akcija_obvestilo;
 
-/** lastno 커널의 Swing okno: slovenščina 입력 → Gumb → 안내 Besedilo osvežiti. */
+/** lastno 커널의 Swing okno: slovenščina Vnos → Gumb → 안내 Besedilo osvežiti. */
 public class PrimerOkna implements 실행할일, 동작받이 {
     private okno 인사창;
     private SMS_polje ime_polje;
@@ -26,7 +26,7 @@ public class PrimerOkna implements 실행할일, 동작받이 {
         인사창.Dodaj_element(인사말);
         인사창.Dodaj_element(new Oznaka("F9 / Shift+Space | X", 20, 204, 420, 28));
         인사창.oddaja_okno();
-        Izpis.pisati_linija("GUI 예제 Pripravi: PrimerOkna");
+        Izpis.pisati_linija("GUI primer Pripravi: PrimerOkna");
     }
 
     public void 인사하기() {

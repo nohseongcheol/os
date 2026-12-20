@@ -242,7 +242,7 @@ def အလုပ်မျက်နှာပြင်စက်မောင်း(
             ဆက်သွယ်ပေါက်လက်ခံရယူ.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
             ဆက်သွယ်ပေါက်လက်ခံရယူ.bind(('127.0.0.1',ဆက်သွယ်ပေါက်ကိန်း)); ဆက်သွယ်ပေါက်လက်ခံရယူ.listen(1); ဆက်သွယ်ပေါက်လက်ခံရယူ.settimeout(.2)
             원격화면접속번호=ဆက်သွယ်ပေါက်လက်ခံရယူ.getsockname()[1]
-            if ကွန်ရက်တံတားအချက် and (원격화면접속번호==ဖိုင်လွှဲပြောင်းဆက်သွယ်ပေါက်ကိန်း or 50000<=원격화면접속번호<=50007 or any(통신규약=='tcp' and အိမ်ရှင်==원격화면접속번호 for 통신규약,အိမ်ရှင်,_ in ကွန်ရက်တံတားအချက်.전달규칙들)):
+            if ကွန်ရက်တံတားအချက် and (원격화면접속번호==ဖိုင်လွှဲပြောင်းဆက်သွယ်ပေါက်ကိန်း or 50000<=원격화면접속번호<=50007 or any(ကွန်ရက်ဒွိစုံကြားခံစံ=='tcp' and အိမ်ရှင်==원격화면접속번호 for ကွန်ရက်ဒွိစုံကြားခံစံ,အိမ်ရှင်,_ in ကွန်ရက်တံတားအချက်.전달규칙들)):
                 raise ValueError('VNC port conflicts with an FTP/TCP forwarding port')
             실행과정=subprocess.Popen(အမိန့်(ကြည်လင်ပြတ်သားမှုတန်ဖိုး)+['-display','none','-monitor','none','-serial','stdio','-vnc','unix:'+str(လမ်း)]+(ကွန်ရက်တံတားအချက်.전달인수() if ကွန်ရက်တံတားအချက် else []),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0)
             တံတား=အလုပ်မျက်နှာပြင်ဆက်(실행과정); ဖတ်သူ=threading.Thread(target=တံတား.အစဉ်ဆက်အဝင်အထွက်,daemon=True); ဖတ်သူ.start()

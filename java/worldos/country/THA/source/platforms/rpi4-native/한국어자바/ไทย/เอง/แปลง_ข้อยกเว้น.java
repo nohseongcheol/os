@@ -6,10 +6,10 @@ final class แปลง_ข้อยกเว้น {
     private แปลง_ข้อยกเว้น() {}
     public static รับเข้า_ส่งออก_ข้อยกเว้น รับเข้า_ส่งออก(java.io.IOException ข้อผิดพลาด) {
         if (ข้อผิดพลาด instanceof รับเข้า_ส่งออก_ข้อยกเว้น) return (รับเข้า_ส่งออก_ข้อยกเว้น)ข้อผิดพลาด;
-        if (ข้อผิดพลาด instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("통신 대기시간을 넘었습니다.");
+        if (ข้อผิดพลาด instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("การสื่อสาร 대기시간을 넘었습니다.");
         if (ข้อผิดพลาด instanceof java.net.UnknownHostException) return new อีเมล_การค้นหา_ข้อยกเว้น("주소를 확인할 หมายเลข 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
         if (ข้อผิดพลาด instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 คอลัมน์_ค่า หมายเลข 없습니다.");
-        if (ข้อผิดพลาด instanceof java.net.SocketException) return new 통신예외("통신 เชื่อมต่อ 작업 ความล้มเหลว_ค่า: " + ข้อผิดพลาด.getMessage());
+        if (ข้อผิดพลาด instanceof java.net.SocketException) return new 통신예외("การสื่อสาร เชื่อมต่อ 작업 ความล้มเหลว_ค่า: " + ข้อผิดพลาด.getMessage());
         return new รับเข้า_ส่งออก_ข้อยกเว้น("รับเข้า_ส่งออก 작업 ความล้มเหลว_ค่า: " + ข้อผิดพลาด.getMessage());
     }
     public static RuntimeException ดําเนินการ_คําสั่ง(RuntimeException ข้อผิดพลาด) {

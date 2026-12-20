@@ -8,8 +8,8 @@ public final class 실행관리 {
     static int argument_COUNT = 0;
     static int[] argument_naslov = new int[16];
 
-    static boolean izrezek(int naslov, int 길이) {
-        return naslov >= Start_uporabnik_aplikacija && naslov < uporabnik_končati_klic && 길이 >= 0 && 길이 <= uporabnik_končati_klic - naslov;
+    static boolean izrezek(int naslov, int dolžina) {
+        return naslov >= Start_uporabnik_aplikacija && naslov < uporabnik_končati_klic && dolžina >= 0 && dolžina <= uporabnik_končati_klic - naslov;
     }
 
     static int 수(int naslov) { return pomnilnik_območje.razčlenjevati_celo_število(naslov); }
@@ -35,37 +35,37 @@ public final class 실행관리 {
         }
     }
 
-    static int FIND_vnos(int[] 입력, int Zaženi, int 길이) {
-        if (길이 <= 0 || 길이 >= 16) return 0;
+    static int FIND_vnos(int[] Vnos, int Zaženi, int dolžina) {
+        if (dolžina <= 0 || dolžina >= 16) return 0;
         for (int INDEX = 0; INDEX < Skupina_COUNT(); INDEX++) {
             int vnos_VALUE = naprava_VALUE.실행묶음() + 8 + INDEX * 24;
-            boolean 같음 = naprava_VALUE.기억읽기(vnos_VALUE + 길이) == 0;
-            for (int znak_VALUE = 0; znak_VALUE < 길이; znak_VALUE++)
-                if (입력[Zaženi + znak_VALUE] != naprava_VALUE.기억읽기(vnos_VALUE + znak_VALUE)) 같음 = false;
+            boolean 같음 = naprava_VALUE.기억읽기(vnos_VALUE + dolžina) == 0;
+            for (int znak_VALUE = 0; znak_VALUE < dolžina; znak_VALUE++)
+                if (Vnos[Zaženi + znak_VALUE] != naprava_VALUE.기억읽기(vnos_VALUE + znak_VALUE)) 같음 = false;
             if (같음) return vnos_VALUE;
         }
         return 0;
     }
 
-    static int preveriti_veljavnost(int Datoteka, int 길이) {
-        if (길이 < 52 || 수(Datoteka) != 0x464c457f || naprava_VALUE.기억읽기(Datoteka + 4) != 1
+    static int preveriti_veljavnost(int Datoteka, int dolžina) {
+        if (dolžina < 52 || 수(Datoteka) != 0x464c457f || naprava_VALUE.기억읽기(Datoteka + 4) != 1
             || naprava_VALUE.기억읽기(Datoteka + 5) != 1 || naprava_VALUE.기억읽기(Datoteka + 6) != 1
             || 짧은수(Datoteka + 16) != 2 || 짧은수(Datoteka + 18) != 3 || 수(Datoteka + 20) != 1
             || 짧은수(Datoteka + 40) != 52 || 짧은수(Datoteka + 42) != 32) return -8;
         int vnos_p_VALUE = 수(Datoteka + 24);
         int tabela_položaj = 수(Datoteka + 28);
         int element_COUNT = 짧은수(Datoteka + 44);
-        if (element_COUNT == 0 || element_COUNT > 16 || tabela_položaj < 52 || tabela_položaj > 길이 - element_COUNT * 32) return -8;
+        if (element_COUNT == 0 || element_COUNT > 16 || tabela_položaj < 52 || tabela_položaj > dolžina - element_COUNT * 32) return -8;
         boolean 실행가능 = false;
         for (int INDEX = 0; INDEX < element_COUNT; INDEX++) {
             int iskalna_tabela = Datoteka + tabela_položaj + INDEX * 32;
-            int 종류 = 수(iskalna_tabela);
-            if (종류 == 2 || 종류 == 3) return -8; // 동적 Poveži/razčlenjevalnik_48ee4b1b 미지원
-            if (종류 != 1) continue;
+            int vrsta = 수(iskalna_tabela);
+            if (vrsta == 2 || vrsta == 3) return -8; // 동적 Poveži/razčlenjevalnik_48ee4b1b 미지원
+            if (vrsta != 1) continue;
             int Položaj = 수(iskalna_tabela + 4), naslov = 수(iskalna_tabela + 8), velikost_datoteke = 수(iskalna_tabela + 16), pomnilnik_spremeniti_velikost = 수(iskalna_tabela + 20);
             int poravnati_VALUE = 수(iskalna_tabela + 28);
             if (naslov < Start_uporabnik_aplikacija || naslov >= IMAGE_končati_klic_naslov || pomnilnik_spremeniti_velikost < 0 || pomnilnik_spremeniti_velikost > IMAGE_končati_klic_naslov - naslov
-                || velikost_datoteke < 0 || velikost_datoteke > pomnilnik_spremeniti_velikost || Položaj < 0 || (velikost_datoteke > 0 && Položaj > 길이 - velikost_datoteke)
+                || velikost_datoteke < 0 || velikost_datoteke > pomnilnik_spremeniti_velikost || Položaj < 0 || (velikost_datoteke > 0 && Položaj > dolžina - velikost_datoteke)
                 || (poravnati_VALUE != 0 && (poravnati_VALUE < 0 || (poravnati_VALUE & (poravnati_VALUE - 1)) != 0
                     || ((naslov - Položaj) & (poravnati_VALUE - 1)) != 0))) return -8;
             for (int sprednja_VALUE = 0; sprednja_VALUE < INDEX; sprednja_VALUE++) {
@@ -78,11 +78,11 @@ public final class 실행관리 {
         return 실행가능 ? vnos_p_VALUE : -8;
     }
 
-    static int Izvedi_ukaz(int[] 입력, int Zaženi, int 길이) {
-        while (Zaženi < 길이 && 입력[Zaženi] == ' ') Zaženi++;
+    static int Izvedi_ukaz(int[] Vnos, int Zaženi, int dolžina) {
+        while (Zaženi < dolžina && Vnos[Zaženi] == ' ') Zaženi++;
         int 끝 = Zaženi;
-        while (끝 < 길이 && 입력[끝] != ' ') 끝++;
-        int vnos_VALUE = FIND_vnos(입력, Zaženi, 끝 - Zaženi);
+        while (끝 < dolžina && Vnos[끝] != ' ') 끝++;
+        int vnos_VALUE = FIND_vnos(Vnos, Zaženi, 끝 - Zaženi);
         if (vnos_VALUE == 0) return -2;
         int Položaj = 수(vnos_VALUE + 16), Velikost = 수(vnos_VALUE + 20);
         if (Položaj < 8 + Skupina_COUNT() * 24 || Velikost < 52 || Položaj > naprava_VALUE.실행묶음크기() - Velikost) return -8;
@@ -99,15 +99,15 @@ public final class 실행관리 {
         }
         argument_COUNT = 0;
         int Store_VALUE = argument_Start;
-        while (끝 < 길이) {
-            while (끝 < 길이 && 입력[끝] == ' ') 끝++;
-            if (끝 == 길이) break;
+        while (끝 < dolžina) {
+            while (끝 < dolžina && Vnos[끝] == ' ') 끝++;
+            if (끝 == dolžina) break;
             if (argument_COUNT == argument_naslov.length) return -22;
             Zaženi = 끝;
-            while (끝 < 길이 && 입력[끝] != ' ') 끝++;
+            while (끝 < dolžina && Vnos[끝] != ' ') 끝++;
             argument_naslov[argument_COUNT++] = Store_VALUE;
             수쓰기(Store_VALUE, 끝 - Zaženi);
-            for (int znak_VALUE = Zaženi; znak_VALUE < 끝; znak_VALUE++) 수쓰기(Store_VALUE + 4 + (znak_VALUE - Zaženi) * 4, 입력[znak_VALUE]);
+            for (int znak_VALUE = Zaženi; znak_VALUE < 끝; znak_VALUE++) 수쓰기(Store_VALUE + 4 + (znak_VALUE - Zaženi) * 4, Vnos[znak_VALUE]);
             Store_VALUE += 4 + (끝 - Zaženi) * 4;
         }
         mreža_Sklad.CLEAN_Proces();

@@ -59,7 +59,7 @@
     "run": "run",
     "save": "save",
     "seek": "seek",
-    "settings": "settings",
+    "settings": "Panngatorang",
     "size": "size",
     "source": "source",
     "split": "split",
@@ -73,6 +73,16 @@
     "worker": "worker",
     "workspace": "Workspace",
     "write": "write"
+  },
+  "posix_identifiers": {
+    "open": "SystemCalls_open",
+    "read": "SystemCalls_read",
+    "write": "SystemCalls_write",
+    "close": "SystemCalls_close",
+    "seek": "seek",
+    "sync": "SystemCalls_sync",
+    "remove": "SystemCalls_remove",
+    "connect": "SystemCalls_connect"
   },
   "untranslated": [
     "action",
@@ -120,7 +130,6 @@
     "run",
     "save",
     "seek",
-    "settings",
     "size",
     "source",
     "split",

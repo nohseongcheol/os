@@ -117,9 +117,9 @@ def configure():
         target = FILESYSTEM / 'sbin' / name
         if not target.exists() and not target.is_symlink():
             target.symlink_to('../bin/busybox')
-    run('make', '-C', PROJECT / '한국어자바')
-    copy(PROJECT / '한국어자바/build/한국어자바.jar', 'opt/jkoros/lib/한국어자바.jar')
-    examples = PROJECT / '한국어자바/예제'
+    run('make', '-C', PROJECT / 'EigenJava')
+    copy(PROJECT / 'EigenJava/build/EigenJava.jar', 'opt/jkoros/lib/EigenJava.jar')
+    examples = PROJECT / 'EigenJava/voorbeeld'
     for source in examples.rglob('*'):
         if source.is_file():
             copy(source, Path('etc/skel/workspace') / source.relative_to(examples))
@@ -133,7 +133,7 @@ def configure():
     # Compile test classes with the host JDK; Java 11 bytecode runs on JDK 25.
     java_tests = list((ROOT / 'tests').glob('*.java'))
     if java_tests:
-        run('javac', '--release', '11', '-encoding', 'UTF-8', '-cp', FILESYSTEM / 'opt/jkoros/lib/한국어자바.jar',
+        run('javac', '--release', '11', '-encoding', 'UTF-8', '-cp', FILESYSTEM / 'opt/jkoros/lib/EigenJava.jar',
             '-d', FILESYSTEM / 'opt/jkoros/tests', *java_tests)
     test_packages = ROOT / 'vendor/test-packages'
     if test_packages.exists():
@@ -142,7 +142,7 @@ def configure():
     for name in ['packages.lock.json', 'sources.lock.json']:
         copy(ROOT / 'build' / name, 'opt/jkoros/' + name)
     h = hashlib.sha256((ROOT / 'build/packages.lock.json').read_bytes())
-    for folder in [ROOT / 'runtime', ROOT / 'tools', PROJECT / 'compiler', PROJECT / '한국어자바/broncode']:
+    for folder in [ROOT / 'runtime', ROOT / 'tools', PROJECT / 'compiler', PROJECT / 'EigenJava/broncode']:
         for source in sorted(folder.rglob('*')):
             if source.is_file() and source.suffix in ('.py', '.c', '.s', '.java', '.ld') or source.is_file() and folder == ROOT / 'runtime':
                 h.update(str(source.relative_to(PROJECT)).encode())
@@ -288,7 +288,7 @@ def main():
     (DIST / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
     for name in ['packages.lock.json', 'sources.lock.json']:
         shutil.copy2(str(ROOT / 'build' / name), str(DIST / name))
-    shutil.copy2(str(PROJECT / '한국어자바/build/한국어자바.jar'), str(DIST / '한국어자바.jar'))
+    shutil.copy2(str(PROJECT / 'EigenJava/build/EigenJava.jar'), str(DIST / 'EigenJava.jar'))
     print(json.dumps(manifest, indent=2), flush=True)
 
 

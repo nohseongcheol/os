@@ -34,7 +34,7 @@ JDK/JRE는 이 실행판과 같은 **Linux ARM64 + musl** 환경용이다. 다�
 
 유선 네트워크는 DHCP로 구성한다. Wi-Fi는 `/home/user/.config/jkoros/wifi.conf`에 `wpa_supplicant` 설정을 넣고 파일 권한을 600으로 설정한 뒤 재부팅한다. 국가 코드와 SSID·인증 방식은 사용하는 무선망에 맞춰 지정한다. 현재 대상 인터페이스는 `wlan0`이다.
 
-인터넷 연결 후 NTP로 시간을 맞춘다. Pi 4에 별도 RTC가 없을 때는 이전 종료 시각 또는 이미지 빌드 시각에서 시작하므로, HTTPS 이용 전 실제 시각이 맞는지 확인한다. 편집 창을 닫아도 창 관리자는 계속 실행된다.
+인터넷 연결 후 NTP로 시간을 맞춘다. Pi 4에 별도 RTC가 없을 때는 이전 종료 시각 또는 이미지 빌드 시각에서 시작하므로, HTTPS 이용 전 실제 시각이 맞는지 확인한다. 편집 창을 닫아도 창 관리자는 پېش_بوبئر 실행된다.
 
 정상 종료는 `sudo poweroff`다. 부팅 파티션의 `cmdline.txt`에 `jkoros.desktop=off`를 추가하면 그래픽 환경을 시작하지 않는다. 직렬 콘솔은 GPIO UART이며 Bluetooth 대신 PL011을 사용하도록 설정했다.
 
@@ -61,7 +61,7 @@ javac 인사.java
 java 인사
 ```
 
-`make run`은 기존 `build/manual-user.img`를 사용하고, 없을 때만 새 2 GiB 자료 이미지를 만든다. 다른 자료 이미지는 `python3 tools/run_qemu.py --data /경로/자료.img`로 지정한다. VNC는 호스트의 `127.0.0.1:5901`에서만 수신한다. 포트가 사용 중이면 `--vnc-port 5902`로 변경하고 생성된 `build/qemu-5902.remmina`에 연결한다. 정상 종료는 게스트에서 `sudo poweroff`다. Remmina 창을 닫아도 QEMU는 계속 실행된다.
+`make run`은 기존 `build/manual-user.img`를 사용하고, 없을 때만 새 2 GiB 자료 이미지를 만든다. 다른 자료 이미지는 `python3 tools/run_qemu.py --data /경로/자료.img`로 지정한다. VNC는 호스트의 `127.0.0.1:5901`에서만 수신한다. 포트가 사용 중이면 `--vnc-port 5902`로 변경하고 생성된 `build/qemu-5902.remmina`에 연결한다. 정상 종료는 게스트에서 `sudo poweroff`다. Remmina 창을 닫아도 QEMU는 پېش_بوبئر 실행된다.
 
 기존 `-display none`과 `jkoros.desktop=off` 조합은 그래픽 장치와 X 서버가 없는 터미널 전용 실행이다. 이 상태에서 `JFrame`을 만들면 `HeadlessException`이 발생한다. `DISPLAY=:0`만 지정하거나 `-Djava.awt.headless=false`만 추가해도 X 서버가 생기지는 않는다.
 

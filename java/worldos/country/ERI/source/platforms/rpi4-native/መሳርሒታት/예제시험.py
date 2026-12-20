@@ -16,7 +16,7 @@ from 예제되돌림서버 import 되돌림서버
 from ተግብር_ትእዛዝ import 기준
 
 
-def test_언어(ቋንቋ,되돌림서버항목,결과자료):
+def test_ቋንቋ(ቋንቋ,되돌림서버항목,결과자료):
     with socket.socket() as 임시자원:
         임시자원.bind(('127.0.0.1',0));파일전송접속번호=임시자원.getsockname()[1]
     መስርሕ=subprocess.Popen(['python3',str(기준/'መሳርሒታት/ተግብር_ትእዛዝ.py'),'--desktop','--network','--port','0','--ftp-port',str(파일전송접속번호)],
@@ -176,7 +176,7 @@ def ኣኺድ():
     try:
         with 되돌림서버() as 되돌림서버항목:
             for ቋንቋ in ('java','c','python'):
-                test_언어(ቋንቋ,되돌림서버항목,결과자료);ምርግጋፅ_ጸብጻብ['languages'].append(ቋንቋ)
+                test_ቋንቋ(ቋንቋ,되돌림서버항목,결과자료);ምርግጋፅ_ጸብጻብ['languages'].append(ቋንቋ)
             예상결과=[('tcp','JAVA TCP 한글\n'),('udp','JAVA UDP 한글'),('udp','C UDP 한글'),('udp','PYTHON UDP 한글')]
             assert 되돌림서버항목.수신됨==[(መደብ_ዋጋ,ሓበሬታ.encode()) for መደብ_ዋጋ,ሓበሬታ in 예상결과],되돌림서버항목.수신됨
             ምርግጋፅ_ጸብጻብ['host_network_payloads']=[{'protocol':መደብ_ዋጋ,'text':ሓበሬታ.decode()} for መደብ_ዋጋ,ሓበሬታ in 되돌림서버항목.수신됨]

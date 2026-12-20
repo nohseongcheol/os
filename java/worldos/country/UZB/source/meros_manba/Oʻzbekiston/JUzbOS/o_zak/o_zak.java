@@ -3,7 +3,7 @@ package Oʻzbekiston.JUzbOS.o_zak;
 
 import Oʻzbekiston.JUzbOS.기억공간.Xotira_menejer;
 import Oʻzbekiston.JUzbOS.기억공간.sahifa_menejer;
-import Oʻzbekiston.JUzbOS.입력.입력관리자;
+import Oʻzbekiston.JUzbOS.Kiritish.입력관리자;
 import Oʻzbekiston.JUzbOS.작업.Jarayon_VALUE;
 import Oʻzbekiston.JUzbOS.작업.Jadval_tuzuvchi;
 import Oʻzbekiston.JUzbOS.체계호출.체계호출;
@@ -12,7 +12,7 @@ import Oʻzbekiston.JUzbOS.fayllar_tizimi.fayllar_tizimi;
 
 /** Java 관리 커널의 조립과 시작을 담당한다. */
 public final class o_zak {
-    private final 하드웨어 qurilma_VALUE;
+    private final apparat_ta_minot qurilma_VALUE;
     private final Xotira_menejer 기억공간 = new Xotira_menejer(32 * 1024 * 1024);
     private final sahifa_menejer 쪽관리 = new sahifa_menejer();
     private final fayllar_tizimi fayllar_tizimi = new fayllar_tizimi();
@@ -21,7 +21,7 @@ public final class o_zak {
     private final Jarayon_VALUE 첫과정;
     private final 체계호출 체계호출;
 
-    public o_zak(하드웨어 qurilma_VALUE) {
+    public o_zak(apparat_ta_minot qurilma_VALUE) {
         this.qurilma_VALUE = qurilma_VALUE;
         첫과정 = Jadval_tuzuvchi.첫과정(new 파일서술자표(fayllar_tizimi));
         체계호출 = new 체계호출(fayllar_tizimi, 쪽관리, Jadval_tuzuvchi, qurilma_VALUE, 입력관리);

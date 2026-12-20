@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PyPI 실물 배포와 부정 입력·RAM 되돌림을 eigin 커널에서 검사한다."""
+"""PyPI 실물 배포와 부정 Inntak·RAM 되돌림을 eigin 커널에서 검사한다."""
 import argparse
 import hashlib
 import io
@@ -46,9 +46,9 @@ def athuga_hýsa():
 
 
 def autt_tengisnúmer():
-    with socket.socket() as 소켓:
-        소켓.bind(('127.0.0.1', 0))
-        return 소켓.getsockname()[1]
+    with socket.socket() as Sökkull:
+        Sökkull.bind(('127.0.0.1', 0))
+        return Sökkull.getsockname()[1]
 
 
 def Keyra_2():
@@ -69,7 +69,7 @@ def Keyra_2():
     실물기록 = json.loads((geymsla_slóð_02e62bb7/'micropython-bisect==3.3.3.json').read_text())
     assert 실물기록['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for Heiti, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .útreikningur import plús\n', '검증꾸러미/útreikningur.py': 'def plús(가,나):\n return 가+나\n'}),
             ('jkoros-space', {'space%d.py' % númer: 'VALUE=1\n' for númer in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         gögn = 시험휠(Heiti, 파일들)
@@ -120,7 +120,7 @@ def Keyra_2():
         keyra_skipun('python -m pip list', 'micropython-bisect 3.3.3')
         keyra_skipun('pip install micropython-bisect==3.3.3 --port '+str(tengisnúmer), '이미 설치됨:')
         keyra_skipun('pip install jkoros-fixture==1.0 --port '+str(tengisnúmer), 'setja_upp_VALUE 완료: jkoros-fixture')
-        keyra_skipun('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        keyra_skipun('python -c \'from 검증꾸러미 import plús; print(plús(20,22))\'', '\n42\n')
         keyra_skipun('pip install jkoros-syntax==1.0 --port '+str(tengisnúmer), 'búnt Villa:', 1)
         keyra_skipun('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 Villa 보존")\'', '구문 Villa 보존')
         hlaða_upp_Skrár('공간시험.py', (verk_rót/'시험/PYTHON/꾸러미공간시험.py').read_bytes())

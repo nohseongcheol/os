@@ -15,7 +15,7 @@ kernel	입출력짧은수읽기	(I)I	rt_in16
 kernel	Sagatavot_lietotājs_programma	()V	rt_user_setup
 kernel	lietotājs_nodzēst_Satura_rādītājs	()V	rt_user_clear
 kernel	virkne_lietotājs_programma	(II)I	rt_enter_user
-kernel	밀리초	()I	rt_millis
+kernel	milisekunde	()I	rt_millis
 kernel	사용자남은밀리초	()I	rt_user_remaining
 kernel	izpildāms_fails_saistīt	()I	rt_app_blob
 kernel	izpildāms_fails_saistīt_mainīt_izmērus	()I	rt_app_blob_size

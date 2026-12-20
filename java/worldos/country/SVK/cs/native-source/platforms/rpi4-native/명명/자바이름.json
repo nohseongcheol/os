@@ -139,7 +139,7 @@
   "array": "pole_odkaz",
   "rest": "남은길이",
   "tc": "셋째형식",
-  "v": "읽은값",
+  "v": "přečtenáHodnota",
   "digits": "자릿수",
   "named": "이름지정여부",
   "columns": "SLOUPCE",

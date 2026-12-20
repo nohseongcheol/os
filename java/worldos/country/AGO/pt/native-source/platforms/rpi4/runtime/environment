@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import subprocess
 
-p = argparse.ArgumentParser(description='jkoros espaço_do_utilizador ambiente msinfo32_exe/TI_Offline 내보내기')
+p = argparse.ArgumentParser(description='jkoros espaço_do_utilizador ambiente msinfo32_exe/TI_Offline emitirValor')
 p.add_argument('command', choices=['info', 'export'])
 p.add_argument('--home', default='/home/user')
 p.add_argument('--output')
@@ -20,10 +20,10 @@ if a.command == 'info':
                      'requires': 'same system image, architecture, /home/user, UID 1000'}, ensure_ascii=False, indent=2))
 else:
     if not a.output:
-        p.error('--output 필요')
+        p.error('--output valorNecessário')
     mounts = Path('/proc/self/mountinfo').read_text()
     if 'upperdir=' + str(home / '.jkoros/system/upper') in mounts or ' /home/user ' in mounts and home == Path('/home/user'):
-        p.error('Executar_comando 중인 환경은 내보낼 número 없습니다. sair_app 후 다른 Linux에서 실행하세요')
+        p.error('Executar_comando 중인 환경은 내보낼 número 없습니다. sair_app estadoPosterior 다른 Linux에서 실행하세요')
     output = Path(a.output).resolve()
     if output == home or home in output.parents:
         p.error('출력은 espaço_do_utilizador Diretório_VALOR 밖에 지정하세요')

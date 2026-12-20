@@ -23,12 +23,12 @@ int 보드기계주소(unsigned char *dëkkuwaay){const unsigned char xëyma[]={
 void netif_set_link_up(struct netif *toftal_xëyma){toftal_xëyma->flags|=NETIF_FLAG_LINK_UP;}
 void netif_set_link_down(struct netif *toftal_xëyma){toftal_xëyma->flags&=~NETIF_FLAG_LINK_UP;}
 err_t etharp_output(struct netif *toftal_xëyma,struct pbuf *전문,const ip4_addr_t *dëkkuwaay){(void)toftal_xëyma;(void)전문;(void)dëkkuwaay;return ERR_OK;}
-struct pbuf *pbuf_alloc(pbuf_layer déggoob_wet_àlluwa_tur,u16_t 수,pbuf_type 종류){
-    (void)déggoob_wet_àlluwa_tur;(void)종류;struct pbuf *mbir=calloc(1,sizeof(*mbir)+수);assert(mbir);mbir->payload=mbir+1;mbir->len=mbir->tot_len=수;return mbir;
+struct pbuf *pbuf_alloc(pbuf_layer déggoob_wet_àlluwa_tur,u16_t lim,pbuf_type 종류){
+    (void)déggoob_wet_àlluwa_tur;(void)종류;struct pbuf *mbir=calloc(1,sizeof(*mbir)+lim);assert(mbir);mbir->payload=mbir+1;mbir->len=mbir->tot_len=lim;return mbir;
 }
 u8_t pbuf_free(struct pbuf *mbir){free(mbir);return 1;}
-err_t pbuf_take(struct pbuf *mbir,const void *원본,u16_t 수){assert(수<=mbir->len);memcpy(mbir->payload,원본,수);return ERR_OK;}
-u16_t pbuf_copy_partial(const struct pbuf *mbir,void *jëmmukaay_xëyma,u16_t 수,u16_t daw){assert(daw+수<=mbir->len);memcpy(jëmmukaay_xëyma,(char*)mbir->payload+daw,수);return 수;}
+err_t pbuf_take(struct pbuf *mbir,const void *원본,u16_t lim){assert(lim<=mbir->len);memcpy(mbir->payload,원본,lim);return ERR_OK;}
+u16_t pbuf_copy_partial(const struct pbuf *mbir,void *jëmmukaay_xëyma,u16_t lim,u16_t daw){assert(daw+lim<=mbir->len);memcpy(jëmmukaay_xëyma,(char*)mbir->payload+daw,lim);return lim;}
 static err_t nangu_jokkalóo(struct pbuf *mbir,struct netif *toftal_xëyma){(void)toftal_xëyma;assert(mbir->len==60);assert(((unsigned char*)mbir->payload)[0]==0x42);들어온수++;pbuf_free(mbir);return ERR_OK;}
 int main(void){
     struct netif toftal_xëyma;memset(&toftal_xëyma,0,sizeof(toftal_xëyma));toftal_xëyma.input=nangu_jokkalóo;
@@ -52,3 +52,5 @@ int main(void){
     물리작동=0;assert(물리전송(1,2,0,0)==-1);
     puts("GENET mock PASS: initialization, DMA wrap, full TX, RX bounds, link, MDIO timeout");return 0;
 }
+
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));

@@ -11,17 +11,17 @@ import time
 Asukoht = Path(__file__).resolve().parents[1]
 
 
-def 기다리기(검사, 설명, 제한=15):
-    끝 = time.monotonic() + 제한
+def 기다리기(검사, Kirjeldus, Piirväärtus=15):
+    끝 = time.monotonic() + Piirväärtus
     while time.monotonic() < 끝:
         TULEMUS = 검사()
         if TULEMUS:
             return TULEMUS
         time.sleep(0.05)
-    raise AssertionError('Aeg_VALUE 초과: ' + 설명)
+    raise AssertionError('Aeg_VALUE 초과: ' + Kirjeldus)
 
 
-def 시험(종류):
+def 시험(tüüp):
     with tempfile.TemporaryDirectory(prefix='jkoros-boot-test-') as 임시:
         임시 = Path(임시)
         직렬경로 = 임시 / 'serial.sock'
@@ -29,7 +29,7 @@ def 시험(종류):
         Käsk = ['qemu-system-i386', '-m', '64M', '-display', 'none', '-no-reboot',
                 '-serial', 'unix:' + str(직렬경로) + ',server,nowait',
                 '-monitor', 'unix:' + str(kuvar_tee) + ',server,nowait']
-        Käsk += ['-kernel', str(Asukoht / 'build/kernel.elf')] if 종류 == 'elf' else [
+        Käsk += ['-kernel', str(Asukoht / 'build/kernel.elf')] if tüüp == 'elf' else [
             '-cdrom', str(Asukoht / 'build/kernel.iso'), '-boot', 'd']
         # 직렬 클라이언트가 연결되기 전에 출력이 유실되지 않도록 CPU를 일시 정지한다.
         Käsk += ['-S']
@@ -42,7 +42,7 @@ def 시험(종류):
                 if Joonis_VALUE.poll() is not None:
                     raise AssertionError(Joonis_VALUE.stderr.read().decode('utf-8', 'replace'))
                 return 직렬경로.exists() and kuvar_tee.exists()
-            기다리기(소켓준비, 'QEMU 소켓')
+            기다리기(소켓준비, 'QEMU Pesa')
             직렬.connect(str(직렬경로))
             kuvar_VALUE.connect(str(kuvar_tee))
             직렬.setblocking(False)
@@ -59,15 +59,15 @@ def 시험(종류):
                     raise AssertionError('QEMU 비정상 Välju_programm: ' + str(Joonis_VALUE.returncode))
                 return string_VALUE.encode('utf-8') in LOG_kirje[Käivita_2:]
 
-            def 명령시험(입력, 기대):
+            def 명령시험(Sisend, 기대):
                 Käivita_2 = len(LOG_kirje)
-                직렬.sendall(입력.encode('ascii'))
+                직렬.sendall(Sisend.encode('ascii'))
                 기다리기(lambda: 포함(기대, Käivita_2), 기대)
                 기다리기(lambda: 포함('jkoros> ', Käivita_2), 'Käsk 후 프롬프트')
 
-            기다리기(lambda: 포함('READY'), 종류 + ' 부팅')
+            기다리기(lambda: 포함('READY'), tüüp + ' 부팅')
             assert b'JAVA SELFTEST PASS' in LOG_kirje
-            assert '자바 기계어 tuum_VALUE Käivita_2'.encode() in LOG_kirje
+            assert 'Java 기계어 tuum_VALUE Käivita_2'.encode() in LOG_kirje
             명령시험('info\r\n', 'embedded subset JVM / polling kernel')
             명령시험('help\n', 'free N | echo TEXT')
             명령시험('mem\n', ' / 8 (각 4096바이트)')
@@ -89,12 +89,12 @@ def 시험(종류):
             for Võti_VALUE in ('i', 'n', 'f', 'o', 'ret'):
                 kuvar_VALUE.sendall(('sendkey ' + Võti_VALUE + ' 30\n').encode())
                 time.sleep(0.09)
-            기다리기(lambda: 포함('embedded subset JVM / polling kernel', Käivita_2), 'PS/2 info 입력')
+            기다리기(lambda: 포함('embedded subset JVM / polling kernel', Käivita_2), 'PS/2 info Sisend')
             명령시험('echo ' + 'a' * 150 + '\n', 'a' * 123)
             직렬.sendall(b'halt\n')
             기다리기(lambda: 포함('HALTED'), '정지 Käsk')
             assert b'PANIC' not in LOG_kirje and b'SELFTEST FAIL' not in LOG_kirje
-            print('PASS: {} 부팅, Java oma 시험, 직렬 Käsk, PS/2 입력, lisama_salvesti/tagasi_saatma_näitaja, 정지'.format(종류))
+            print('PASS: {} 부팅, Java oma 시험, 직렬 Käsk, PS/2 Sisend, lisama_salvesti/tagasi_saatma_näitaja, 정지'.format(tüüp))
             return LOG_kirje.decode('utf-8', 'replace')
         finally:
             직렬.close()
@@ -108,5 +108,5 @@ def 시험(종류):
 
 
 if __name__ == '__main__':
-    TULEMUS = {종류: 시험(종류) for 종류 in ('elf', 'iso')}
+    TULEMUS = {tüüp: 시험(tüüp) for tüüp in ('elf', 'iso')}
     (Asukoht / 'build/부팅시험.json').write_text(json.dumps(TULEMUS, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

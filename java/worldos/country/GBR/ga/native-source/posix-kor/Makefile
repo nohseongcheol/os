@@ -26,7 +26,7 @@ build/Start_úsáideoir_clár.o: meaisín/Start_úsáideoir_clár.s
 build/libposix-kor.a: $(oibiacht_comhad_Liosta)
 	$(AR) rcs $@ $^
 build/%.elf: build/변환완료 build/Start_úsáideoir_clár.o build/libposix-kor.a ../compiler/úsáideoir_Nasc_dáileadh.ld
-	$(CC) $(CFLAGS) -c build/FOINSE/시험/$*.c -o build/$*.o
+	$(CC) $(CFLAGS) -c build/FOINSE/Tástálacha/$*.c -o build/$*.o
 	$(LD) -m elf_i386 -T ../compiler/úsáideoir_Nasc_dáileadh.ld -o $@ build/Start_úsáideoir_clár.o build/$*.o build/libposix-kor.a
 test:
 	$(MAKE) -C ../os test-posix

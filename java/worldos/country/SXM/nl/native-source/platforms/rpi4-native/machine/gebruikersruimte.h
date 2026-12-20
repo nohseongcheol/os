@@ -13,13 +13,13 @@
 #define gebruiker_uitvoerbewerking_fout (-1002)
 #define gebruiker_nietig_instructie (-1003)
 #define gebruiker_TIMEOUT (-1004)
-#define 사용자중단됨 (-1005)
-typedef struct { uint64_t register_gegevens[31], opdracht_functie, Status_CODE, stack_ADRES; } gebruiker_frame;
-void 사용자체계준비(void);
+#define gebruikerOnderbroken (-1005)
+typedef struct { uint64_t register_gegevens[31], opdracht_functie, Status_CODE, stapelwijzer; } gebruiker_frame;
+void initialiseerGebruikerssysteem(void);
 int gebruikersuitzondering(gebruiker_frame *, unsigned);
-int 사용자실행파일검사(const unsigned char *, size_t);
+int valideerGebruikersELF(const unsigned char *, size_t);
 uintptr_t Bord_gebruiker_uitvoeren(uintptr_t);
 uintptr_t Bord_gebruiker_valideren(void);
 uintptr_t Bord_gebruikersbesturingselement(uintptr_t);
-uint32_t 사용자상태읽기(unsigned, unsigned);
+uint32_t leesGebruikerstoestand(unsigned, unsigned);
 #endif

@@ -54,14 +54,14 @@ public final class 화면합성 {
             if (포인터비트(가로 + 칸, 세로 + titikutaak, 포인터모양)) return 1;
         return 0;
     }
-    static void saqqijaarli_pel(int 가로, int 세로, int 색) {
+    static void saqqijaarli_pel(int 가로, int 세로, int ᐊᒥᐊᑦ) {
         int 칸 = 가로 - 포인터가로, titikutaak = 세로 - 포인터세로;
         if (포인터모양 != 0 && 칸 >= 0 && titikutaak >= 0 && 칸 < 21 && titikutaak < 21) {
-            포인터밑그림[titikutaak * 21 + 칸] = 색;
-            int puinti_atuutilik = 포인터화소(칸, titikutaak); if (puinti_atuutilik != 0) 색 = puinti_atuutilik == 2 ? 0xffffff : 0x101010;
+            포인터밑그림[titikutaak * 21 + 칸] = ᐊᒥᐊᑦ;
+            int puinti_atuutilik = 포인터화소(칸, titikutaak); if (puinti_atuutilik != 0) ᐊᒥᐊᑦ = puinti_atuutilik == 2 ? 0xffffff : 0x101010;
         }
-        if (보드.표시화소읽기(가로, 세로) != 색) {
-            보드.titiraq_saqqijaarli_pel(가로, 세로, 색);
+        if (보드.표시화소읽기(가로, 세로) != ᐊᒥᐊᑦ) {
+            보드.titiraq_saqqijaarli_pel(가로, 세로, ᐊᒥᐊᑦ);
             기록아래낱말++; if (기록아래낱말 == 0) 기록위낱말++;
         }
     }
@@ -71,20 +71,20 @@ public final class 화면합성 {
             saqqijaarli_pel(칸, titikutaak, 완성그림[(titikutaak - 위경계) * 1920 + 칸]);
         합성중 = 0;
     }
-    public static int pel(int 가로, int 세로, int 색) {
+    public static int pel(int 가로, int 세로, int ᐊᒥᐊᑦ) {
         if (가로 < 0 || 세로 < 0 || 가로 >= 너비 || 세로 >= 높이) return 0;
         if (합성중 != 0) {
             if (가로 >= 왼경계 && 가로 < 오른경계 && 세로 >= 위경계 && 세로 < 아래경계)
-                완성그림[(세로 - 위경계) * 1920 + 가로] = 색;
-        } else saqqijaarli_pel(가로, 세로, 색);
+                완성그림[(세로 - 위경계) * 1920 + 가로] = ᐊᒥᐊᑦ;
+        } else saqqijaarli_pel(가로, 세로, ᐊᒥᐊᑦ);
         return 0;
     }
-    public static void 사각그림(int 가로, int 세로, int 폭, int takininga_atuutilik, int 색) {
+    public static void 사각그림(int 가로, int 세로, int 폭, int takininga_atuutilik, int ᐊᒥᐊᑦ) {
         if (Nakatigat(가로, 세로, 폭, takininga_atuutilik) == 0) return;
         가로 = 잘린범위[0]; 세로 = 잘린범위[1]; 폭 = 잘린범위[2]; takininga_atuutilik = 잘린범위[3];
         for (int titikutaak = 세로; titikutaak < 세로 + takininga_atuutilik; titikutaak++) for (int 칸 = 가로; 칸 < 가로 + 폭; 칸++) {
-            if (합성중 != 0) 완성그림[(titikutaak - 위경계) * 1920 + 칸] = 색;
-            else saqqijaarli_pel(칸, titikutaak, 색);
+            if (합성중 != 0) 완성그림[(titikutaak - 위경계) * 1920 + 칸] = ᐊᒥᐊᑦ;
+            else saqqijaarli_pel(칸, titikutaak, ᐊᒥᐊᑦ);
         }
     }
     public static void 포인터(int 가로, int 세로, int kittuaq_atuutilik) {

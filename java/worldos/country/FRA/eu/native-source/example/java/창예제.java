@@ -9,7 +9,7 @@ import Euskara.자체.실행할일;
 import Euskara.자체.동작받이;
 import Euskara.자체.동작알림;
 
-/** 자체 커널의 Swing Leihoa: eu 입력 → botoia → IRAKHAU_eb81d7d9 Testua freskatu. */
+/** 자체 커널의 Swing Leihoa: eu Sarrera → botoia → IRAKHAU_eb81d7d9 Testua freskatu. */
 public class 창예제 implements 실행할일, 동작받이 {
     private Leihoa 인사창;
     private SMS_eremu izen_eremu;
@@ -26,7 +26,7 @@ public class 창예제 implements 실행할일, 동작받이 {
         인사창.gehitu_elementu(인사말);
         인사창.gehitu_elementu(new Etiketa("F9 / Shift+Space | X", 20, 204, 420, 28));
         인사창.erakutsi_leiho();
-        Irteera.idatzi_lerro("GUI 예제 준비: 창예제");
+        Irteera.idatzi_lerro("GUI adibide 준비: 창예제");
     }
 
     public void 인사하기() {

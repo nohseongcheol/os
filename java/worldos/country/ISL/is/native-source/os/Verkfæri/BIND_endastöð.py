@@ -11,7 +11,7 @@ def BIND_endastöð():
     þátta_VALUE.add_argument('files', nargs='+', help='Heiti=ELF경로')
     færibreyta_frumbreyta = þátta_VALUE.parse_args()
     if len(færibreyta_frumbreyta.files) > 32:
-        þátta_VALUE.error('forrit_f5044b9b 최대 32개')
+        þátta_VALUE.error('forrit_f5044b9b Hámark 32개')
     항목들 = []
     이름들 = set()
     for færsla_VALUE in færibreyta_frumbreyta.files:

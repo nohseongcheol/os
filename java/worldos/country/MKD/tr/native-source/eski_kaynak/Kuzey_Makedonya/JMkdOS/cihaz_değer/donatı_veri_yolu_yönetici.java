@@ -10,25 +10,25 @@ public final class donatı_veri_yolu_yönetici {
     public static final class cihaz_değer {
         private final int satıcı_tanımlayıcı;
         private final int cihaz_tanımlayıcı;
-        private final int 입출력바탕;
-        private final int 개입중단번호;
+        private final int girdiÇıktıTabanı;
+        private final int kesmeNumarası;
 
-        public cihaz_değer(int satıcı_tanımlayıcı, int cihaz_tanımlayıcı, int 입출력바탕, int 개입중단번호) {
+        public cihaz_değer(int satıcı_tanımlayıcı, int cihaz_tanımlayıcı, int girdiÇıktıTabanı, int kesmeNumarası) {
             this.satıcı_tanımlayıcı = satıcı_tanımlayıcı;
             this.cihaz_tanımlayıcı = cihaz_tanımlayıcı;
-            this.입출력바탕 = 입출력바탕;
-            this.개입중단번호 = 개입중단번호;
+            this.girdiÇıktıTabanı = girdiÇıktıTabanı;
+            this.kesmeNumarası = kesmeNumarası;
         }
 
         public int satıcı_tanımlayıcı() { return satıcı_tanımlayıcı; }
         public int cihaz_tanımlayıcı() { return cihaz_tanımlayıcı; }
-        public int 입출력바탕() { return 입출력바탕; }
-        public int 개입중단번호() { return 개입중단번호; }
+        public int girdiÇıktıTabanı() { return girdiÇıktıTabanı; }
+        public int kesmeNumarası() { return kesmeNumarası; }
     }
 
     private final List<cihaz_değer> Cihazlar_Liste = new ArrayList<cihaz_değer>();
 
-    public void 발견(cihaz_değer cihaz_değer) {
+    public void bulunanDeğer(cihaz_değer cihaz_değer) {
         Cihazlar_Liste.add(cihaz_değer);
     }
 

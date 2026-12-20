@@ -18,3 +18,14 @@ void 자바출력(mīhini_Word raraunga_tūranga,int 수치,int 줄바꿈){
 }
 mīhini_Word 자바파일쓰기(mīhini_Word ara,mīhini_Word uara){const char*aho_raraunga=(const char*)uara;unsigned tuemi_COUNT=roa_uara(aho_raraunga);int kōnae_raweke=tiwhikete_kōnae((const char*)ara,쓰기전용|없으면만들기|내용비우기,0600);if(kōnae_raweke<0)자바실패();int 반환값=tuhi_kōnae_raraunga(kōnae_raweke,aho_raraunga,tuemi_COUNT);kati_kōnae(kōnae_raweke);if(반환값!=(int)tuemi_COUNT)자바실패();return 0;}
 mīhini_Word 자바파일읽기(mīhini_Word ara){int kōnae_raweke=tiwhikete_kōnae((const char*)ara,pānui_anake_uara,0);if(kōnae_raweke<0)자바실패();int tuemi_COUNT=kōnae_rahi(kōnae_raweke);if(tuemi_COUNT<0||tuemi_COUNT>16384||(unsigned)(tuemi_COUNT+8)/8>8192-사용량)자바실패();char*raraunga_tūranga=(char*)(동적기억공간+사용량);사용량+=(tuemi_COUNT+8)/8;int 반환값=파일자료읽기(kōnae_raweke,raraunga_tūranga,tuemi_COUNT);kati_kōnae(kōnae_raweke);if(반환값!=tuemi_COUNT)자바실패();raraunga_tūranga[tuemi_COUNT]=0;return (mīhini_Word)raraunga_tūranga;}
+
+extern __typeof__(자바길이) jlength __attribute__((alias("자바길이")));
+extern __typeof__(자바꺼내기) jpop __attribute__((alias("자바꺼내기")));
+extern __typeof__(자바나누기) jdivide __attribute__((alias("자바나누기")));
+extern __typeof__(자바배열) jarray __attribute__((alias("자바배열")));
+extern __typeof__(자바색인) jindex __attribute__((alias("자바색인")));
+extern __typeof__(자바실패) jfail __attribute__((alias("자바실패")));
+extern __typeof__(자바쌓기) jpush __attribute__((alias("자바쌓기")));
+extern __typeof__(자바출력) jprint __attribute__((alias("자바출력")));
+extern __typeof__(자바파일쓰기) jfwrite __attribute__((alias("자바파일쓰기")));
+extern __typeof__(자바파일읽기) jfread __attribute__((alias("자바파일읽기")));

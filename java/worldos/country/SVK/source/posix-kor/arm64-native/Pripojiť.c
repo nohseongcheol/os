@@ -11,74 +11,74 @@ extern int32_t jfs_unlink(void);
 extern int32_t jfs_truncate(int32_t, int32_t);
 extern int32_t jfs_size(int32_t);
 
-static int result(int value) {
-    if (value < 0) { chybové_číslo = -value; return -1; }
-    return value;
+static int result(int VALUE) {
+    if (VALUE < 0) { chybové_číslo = -VALUE; return -1; }
+    return VALUE;
 }
-static int path_set(const char *path) {
-    if (!path) return result(-14);
-    size_t length = 0;
-    while (length < 64 && path[length]) length++;
-    if (result(jfs_path_start((int32_t)length)) < 0) return -1;
-    for (size_t i = 0; i < length; i++)
-        if (result(jfs_path_byte(i, (unsigned char)path[i])) < 0) return -1;
+static int odovzdaťCestuJadru(const char *Cesta) {
+    if (!Cesta) return result(-14);
+    size_t dĺžka_VALUE = 0;
+    while (dĺžka_VALUE < 64 && Cesta[dĺžka_VALUE]) dĺžka_VALUE++;
+    if (result(jfs_path_start((int32_t)dĺžka_VALUE)) < 0) return -1;
+    for (size_t dolný_index_VALUE = 0; dolný_index_VALUE < dĺžka_VALUE; dolný_index_VALUE++)
+        if (result(jfs_path_byte(dolný_index_VALUE, (unsigned char)Cesta[dolný_index_VALUE])) < 0) return -1;
     return 0;
 }
-int pk_open(const char *path, int flags, ...) {
+int otvoriť_Súbor(const char *Cesta, int otvoriť_Nastavenia, ...) {
     // v_termíne_splatnosti_položka 파일에는 povolenia 메타데이터가 없다. 가변 mode 인수는 저장하지 않는다.
-    if (path_set(path) < 0) return -1;
-    return result(jfs_open(flags));
+    if (odovzdaťCestuJadru(Cesta) < 0) return -1;
+    return result(jfs_open(otvoriť_Nastavenia));
 }
-입출력결과형 pk_read(int fd, void *buffer, size_t count) {
-    if (count > INTPTR_MAX) return result(-22);
-    if (!buffer && count) return result(-14);
-    if (!count) return result(jfs_seek(fd, 0, 1)) < 0 ? -1 : 0;
-    unsigned char *p = buffer;
-    size_t done = 0;
-    while (done < count) {
-        int value = jfs_read(fd);
-        if (value < 0) return done ? (입출력결과형)done : result(value);
-        if (value == 256) break;
-        p[done++] = value;
+입출력결과형 파일자료읽기(int fd, void *údaje, size_t Byte_COUNT) {
+    if (Byte_COUNT > INTPTR_MAX) return result(-22);
+    if (!údaje && Byte_COUNT) return result(-14);
+    if (!Byte_COUNT) return result(jfs_seek(fd, 0, 1)) < 0 ? -1 : 0;
+    unsigned char *údaje_pozícia = údaje;
+    size_t Dokončené_úlohy_COUNT = 0;
+    while (Dokončené_úlohy_COUNT < Byte_COUNT) {
+        int VALUE = jfs_read(fd);
+        if (VALUE < 0) return Dokončené_úlohy_COUNT ? (입출력결과형)Dokončené_úlohy_COUNT : result(VALUE);
+        if (VALUE == 256) break;
+        údaje_pozícia[Dokončené_úlohy_COUNT++] = VALUE;
     }
-    return done;
+    return Dokončené_úlohy_COUNT;
 }
-입출력결과형 pk_write(int fd, const void *buffer, size_t count) {
-    if (count > INTPTR_MAX) return result(-22);
-    if (!buffer && count) return result(-14);
-    if (!count) return result(jfs_seek(fd, 0, 1)) < 0 ? -1 : 0;
-    const unsigned char *p = buffer;
-    size_t done = 0;
-    while (done < count) {
-        int value = jfs_write(fd, p[done]);
-        if (value < 0) return done ? (입출력결과형)done : result(value);
-        done++;
+입출력결과형 zapísať_Súbor_údaje(int fd, const void *údaje, size_t Byte_COUNT) {
+    if (Byte_COUNT > INTPTR_MAX) return result(-22);
+    if (!údaje && Byte_COUNT) return result(-14);
+    if (!Byte_COUNT) return result(jfs_seek(fd, 0, 1)) < 0 ? -1 : 0;
+    const unsigned char *údaje_pozícia = údaje;
+    size_t Dokončené_úlohy_COUNT = 0;
+    while (Dokončené_úlohy_COUNT < Byte_COUNT) {
+        int VALUE = jfs_write(fd, údaje_pozícia[Dokončené_úlohy_COUNT]);
+        if (VALUE < 0) return Dokončené_úlohy_COUNT ? (입출력결과형)Dokončené_úlohy_COUNT : result(VALUE);
+        Dokončené_úlohy_COUNT++;
     }
-    return done;
+    return Dokončené_úlohy_COUNT;
 }
-int pk_close(int fd) { return result(jfs_close(fd)); }
-Súbor_Posun_Typ pk_lseek(int fd, Súbor_Posun_Typ offset, int origin) {
-    if (offset < -16384 || offset > 16384) return result(-22);
-    return result(jfs_seek(fd, (int32_t)offset, origin));
+int Zavrieť_Súbor(int fd) { return result(jfs_close(fd)); }
+Súbor_Posun_Typ hľadať_Súbor(int fd, Súbor_Posun_Typ Posun_VALUE, int origin) {
+    if (Posun_VALUE < -16384 || Posun_VALUE > 16384) return result(-22);
+    return result(jfs_seek(fd, (int32_t)Posun_VALUE, origin));
 }
-int pk_unlink(const char *path) { return path_set(path) < 0 ? -1 : result(jfs_unlink()); }
-int pk_ftruncate(int fd, Súbor_Posun_Typ size) {
-    if (size < 0 || size > 16384) return result(-22);
-    return result(jfs_truncate(fd, (int32_t)size));
+int odobrať_Súbor_položka_názov(const char *Cesta) { return odovzdaťCestuJadru(Cesta) < 0 ? -1 : result(jfs_unlink()); }
+int množina_Súbor_dĺžka(int fd, Súbor_Posun_Typ Veľkosť) {
+    if (Veľkosť < 0 || Veľkosť > 16384) return result(-22);
+    return result(jfs_truncate(fd, (int32_t)Veľkosť));
 }
-int pk_fsync(int fd) {
+int potvrdenie_ukladací_priestor_súborov(int fd) {
     if (result(jfs_size(fd)) < 0) return -1;
     return result(-38); // ENOSYS: RAM 내용이 디스크에 저장되었다고 FALSE_VALUE 응답하지 않는다.
 }
-int pk_size(int fd) { return result(jfs_size(fd)); }
+int veľkosť_súboru(int fd) { return result(jfs_size(fd)); }
 
 /* Súbor 함수도 독립된 Slovenský funkcia_VALUE 심볼로 제공한다. */
-int otvoriť_Súbor(const char *Cesta,int metóda_MODE,...) { return pk_open(Cesta,metóda_MODE); }
-입출력결과형 파일자료읽기(int Súbor,void *údaje,size_t položka_COUNT) { return pk_read(Súbor,údaje,položka_COUNT); }
-입출력결과형 zapísať_Súbor_údaje(int Súbor,const void *údaje,size_t položka_COUNT) { return pk_write(Súbor,údaje,položka_COUNT); }
-int Zavrieť_Súbor(int Súbor) { return pk_close(Súbor); }
-Súbor_Posun_Typ hľadať_Súbor(int Súbor,Súbor_Posun_Typ 거리,int akcia_koreň) { return pk_lseek(Súbor,거리,akcia_koreň); }
-int odobrať_Súbor_položka_názov(const char *Cesta) { return pk_unlink(Cesta); }
-int množina_Súbor_dĺžka(int Súbor,Súbor_Posun_Typ Veľkosť) { return pk_ftruncate(Súbor,Veľkosť); }
-int potvrdenie_ukladací_priestor_súborov(int Súbor) { return pk_fsync(Súbor); }
-int veľkosť_súboru(int Súbor) { return pk_size(Súbor); }
+int pk_open(const char *Cesta,int metóda_MODE,...) { return otvoriť_Súbor(Cesta,metóda_MODE); }
+입출력결과형 pk_read(int Súbor,void *údaje,size_t položka_COUNT) { return 파일자료읽기(Súbor,údaje,položka_COUNT); }
+입출력결과형 pk_write(int Súbor,const void *údaje,size_t položka_COUNT) { return zapísať_Súbor_údaje(Súbor,údaje,položka_COUNT); }
+int pk_close(int Súbor) { return Zavrieť_Súbor(Súbor); }
+Súbor_Posun_Typ pk_lseek(int Súbor,Súbor_Posun_Typ vzdialenosť,int akcia_koreň) { return hľadať_Súbor(Súbor,vzdialenosť,akcia_koreň); }
+int pk_unlink(const char *Cesta) { return odobrať_Súbor_položka_názov(Cesta); }
+int pk_ftruncate(int Súbor,Súbor_Posun_Typ Veľkosť) { return množina_Súbor_dĺžka(Súbor,Veľkosť); }
+int pk_fsync(int Súbor) { return potvrdenie_ukladací_priestor_súborov(Súbor); }
+int pk_size(int Súbor) { return veľkosť_súboru(Súbor); }

@@ -309,3 +309,20 @@ int 응답시험읽기(unsigned færsla_VALUE) {
     통신망살피기();
     return færsla_VALUE == 0 ? 응답상태 : færsla_VALUE == 1 ? (int)응답시간 : færsla_VALUE == 2 ? (int)응답차례 : -22;
 }
+
+extern __typeof__(Net_tengisnúmer) net_port __attribute__((alias("Net_tengisnúmer")));
+extern __typeof__(Undirbúa_Net) network_init __attribute__((alias("Undirbúa_Net")));
+extern __typeof__(jafningi_tengisnúmer) net_peer_port __attribute__((alias("jafningi_tengisnúmer")));
+extern __typeof__(loka_Net) net_close __attribute__((alias("loka_Net")));
+extern __typeof__(nettó_BIND) net_bind __attribute__((alias("nettó_BIND")));
+extern __typeof__(nettó_TENGJA) net_connect __attribute__((alias("nettó_TENGJA")));
+extern __typeof__(nettó_hlusta) net_listen __attribute__((alias("nettó_hlusta")));
+extern __typeof__(nettó_jafningi_slóð) net_peer_address __attribute__((alias("nettó_jafningi_slóð")));
+extern __typeof__(nettó_samþykkja) net_accept __attribute__((alias("nettó_samþykkja")));
+extern __typeof__(nettó_skrifa) net_write __attribute__((alias("nettó_skrifa")));
+extern __typeof__(전문받기) net_recvfrom __attribute__((alias("전문받기")));
+extern __typeof__(전문보내기) net_sendto __attribute__((alias("전문보내기")));
+extern __typeof__(통신끝점만들기) net_socket __attribute__((alias("통신끝점만들기")));
+extern __typeof__(통신망살피기) network_poll __attribute__((alias("통신망살피기")));
+extern __typeof__(통신읽기) net_read __attribute__((alias("통신읽기")));
+extern __typeof__(통신주소재사용) net_reuse __attribute__((alias("통신주소재사용")));

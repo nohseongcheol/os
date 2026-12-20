@@ -90,7 +90,7 @@ public final class 국가실행기 {
     public static void main(String[] 인수) throws Exception {
         if (인수.length < 1) throw new IllegalArgumentException("build, run, desktop, image, check, test-system 중 동작을 지정하세요");
         String sugiarut = 인수[0];
-        if (!Arrays.asList("build","run","desktop","image","check","test-system").contains(sugiarut)) throw new IllegalArgumentException("알 수 없는 sugiarut");
+        if (!Arrays.asList("build","run","desktop","image","check","test-system").contains(sugiarut)) throw new IllegalArgumentException("알 ᓈᓴᐅᑦ 없는 sugiarut");
         Path 기준 = Paths.get(System.getProperty("worldos.edition.root")).toAbsolutePath().normalize();
         Map<String,Object> 설정 = (Map<String,Object>)new 자료해석기(Files.readString(기준.resolve("native.json"),StandardCharsets.UTF_8)).읽기();
         Path pivviujuq_attavigiit = 내부경로(기준,(String)설정.get("source")), kernel_atuutilik = 내부경로(pivviujuq_attavigiit,(String)설정.get("native"));

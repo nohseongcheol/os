@@ -15,7 +15,7 @@ Klíč_Navigace = dict(zip('rRseEfaqQtTdwWczxvgkoiOjpuPhynbml',
 겹끝소리 = {('ㄱ','ㅅ'):'ㄳ',('ㄴ','ㅈ'):'ㄵ',('ㄴ','ㅎ'):'ㄶ',
           ('ㄹ','ㄱ'):'ㄺ',('ㄹ','ㅁ'):'ㄻ',('ㄹ','ㅂ'):'ㄼ',('ㄹ','ㅅ'):'ㄽ',
           ('ㄹ','ㅌ'):'ㄾ',('ㄹ','ㅍ'):'ㄿ',('ㄹ','ㅎ'):'ㅀ',('ㅂ','ㅅ'):'ㅄ'}
-끝소리가르기 = {HODNOTA: 한쌍 for 한쌍,HODNOTA in 겹끝소리.items()}
+끝소리가르기 = {HODNOTA: pár for pár,HODNOTA in 겹끝소리.items()}
 
 
 class 한글조합:
@@ -59,8 +59,8 @@ class 한글조합:
                 첫소리,가운뎃소리,끝소리 = textová_data,'',''
                 Historie = [('','','')]
         elif 끝소리:
-            왼쪽,právo = 끝소리가르기.get(끝소리, ('',끝소리))
-            자신.Stav_KÓD = 첫소리,가운뎃소리,왼쪽
+            levý,právo = 끝소리가르기.get(끝소리, ('',끝소리))
+            자신.Stav_KÓD = 첫소리,가운뎃소리,levý
             확정글 = 자신.text()
             첫소리,가운뎃소리,끝소리 = právo,textová_data,''
             Historie = [('','',''),(právo,'','')]

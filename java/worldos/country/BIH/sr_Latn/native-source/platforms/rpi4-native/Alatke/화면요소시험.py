@@ -7,7 +7,7 @@ from Izvrši_komanda import radnja_koren,komanda
 def koristiti():
     odredište_VALUE_pozicija=radnja_koren/'build/verification/swing';odredište_VALUE_pozicija.mkdir(parents=True,exist_ok=True)
     Razred_putanja=radnja_koren/'build/verification/new-java';Razred_putanja.mkdir(parents=True,exist_ok=True)
-    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(radnja_koren/'dist/jkoros-native-korean.jar'),'-d',str(Razred_putanja),str(radnja_koren/'시험/자바/스윙시험.java'),str(radnja_koren/'시험/자바/한글창시험.java')])
+    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(radnja_koren/'dist/jkoros-native-korean.jar'),'-d',str(Razred_putanja),str(radnja_koren/'시험/Java/스윙시험.java'),str(radnja_koren/'시험/Java/한글창시험.java')])
     provera_valjanosti_izveštaj={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((radnja_koren/'build/kernel8.img').read_bytes()).hexdigest()};LOG_snimi=bytearray()
     with tempfile.TemporaryDirectory(prefix='native-windows-') as 작업경로:
         모의제어접속=Path(작업경로)/'qmp.sock'

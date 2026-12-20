@@ -84,7 +84,7 @@ def Exekutatu_2():
             Testua = shell('./인사.jar 세상')
             assert 'JAR exekutatu_komando: 세상' in Testua and 'exit 0' in Testua, Testua
             balidazio_txosten['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct datuak { int 수; double 비율; };\nint BATU_balio(int n) { return n ? n + BATU_balio(n-1) : 0; }\nint main(void) { struct datuak balio = {BATU_balio(10), 1.25}; if (balio.수 != 55 || balio.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = ireki_fitxategi("cc.txt", irakurri_idatzi | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; idatzi_fitxategi_datuak(문서, 인사, sizeof(인사)-1); itxi_fitxategi(문서); idatzi_fitxategi_datuak(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct datuak { int 수; double 비율; };\nint BATU_balio(int n) { return n ? n + BATU_balio(n-1) : 0; }\nint main(void) { struct datuak balio = {BATU_balio(10), 1.25}; if (balio.수 != 55 || balio.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int Dokumentazioa = ireki_fitxategi("cc.txt", irakurri_idatzi | 없으면만들기 | 내용비우기, 0600); if (Dokumentazioa < 0) return 1; idatzi_fitxategi_datuak(Dokumentazioa, 인사, sizeof(인사)-1); itxi_fitxategi(Dokumentazioa); idatzi_fitxategi_datuak(1, 인사, sizeof(인사)-1); return 0; }\n'
             fitxategi_transferitu_konexio.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             Testua = shell('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in Testua and 'exit 0' in Testua, Testua
             Testua = shell('run 한글.elf'); assert 'CC NATIVE PASS' in Testua and 'exit 0' in Testua, Testua
@@ -115,9 +115,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
  byte[] ITURBURUA = "TCP 한글\\n".getBytes("UTF-8");
  for (int i=0;i<ITURBURUA.length;i++) if (Konektatu.getInputStream().read() != (ITURBURUA[i]&255)) throw new RuntimeException("TCP mismatch");
  Konektatu.close();
- DatagramSocket amaiera_puntu = Euskara.자체.통신.Ireki(0); Euskara.자체.통신.DENBORA_MUGA(amaiera_puntu, 500);
- Euskara.자체.통신.bidali(amaiera_puntu, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
- if (!Euskara.자체.통신.받기(amaiera_puntu).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
+ DatagramSocket amaiera_puntu = Euskara.자체.Komunikazioa.Ireki(0); Euskara.자체.Komunikazioa.DENBORA_MUGA(amaiera_puntu, 500);
+ Euskara.자체.Komunikazioa.bidali(amaiera_puntu, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
+ if (!Euskara.자체.Komunikazioa.받기(amaiera_puntu).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
  amaiera_puntu.close(); System.out.println(InetAddress.getByName("10.0.2.2").getHostAddress()); System.out.println("EXTERNAL TCP UDP PASS");
 } }''', encoding='utf-8')
                 subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(Project_erro/'build/java-library/classes'),'-d',str(neurria_datuak),str(통신원문)])

@@ -73,10 +73,10 @@ class mostek_3de4fe3a:
     def wykonanie_kadr(자신, pakiet_dane):
         자신.systemy_informacyjne_oczekujący[1] += struct.pack('!I', len(pakiet_dane)) + pakiet_dane
 
-    def ślad_pakiet(자신, 방향, pakiet_dane):
+    def ślad_pakiet(자신, Kierunek, pakiet_dane):
         if not 자신.Capture or len(pakiet_dane)<20: return
         przesunąć_WARTOŚĆ_450fc799=(pakiet_dane[0]&15)*4
-        wpis_WARTOŚĆ={'time':time.monotonic(),'direction':방향,'bytes':len(pakiet_dane),'protocol':pakiet_dane[9]}
+        wpis_WARTOŚĆ={'time':time.monotonic(),'direction':Kierunek,'bytes':len(pakiet_dane),'protocol':pakiet_dane[9]}
         if pakiet_dane[9]==6 and len(pakiet_dane)>=przesunąć_WARTOŚĆ_450fc799+20:
             원본자료,cel_dane_ADRES,zamówić_identyfikator,확인번호,konfiguracja_BITS,Okno=struct.unpack_from('!HHIIHH',pakiet_dane,przesunąć_WARTOŚĆ_450fc799)
             wpis_WARTOŚĆ.update(source=원본자료,destination=cel_dane_ADRES,seq=zamówić_identyfikator,ack=확인번호,flags=konfiguracja_BITS&255,window=Okno,

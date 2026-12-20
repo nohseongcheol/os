@@ -13,7 +13,7 @@ def uitvoer_bevel():
     bediener_VALUE = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     bediener_VALUE.bind(('127.0.0.1', 0))
     bediener_VALUE.settimeout(0.1)
-    접속번호 = bediener_VALUE.getsockname()[1]
+    Poortnommer = bediener_VALUE.getsockname()[1]
     RECEIVED_data = []
     끝냄 = threading.Event()
     def 되보내기():
@@ -32,7 +32,7 @@ def uitvoer_bevel():
             try:
                 for sprint_VALUE in range(2):
                     masjien.Opdrag('run posixcheck check', ['POSIX FILE CHECK PASS', 'Korean identifiers and C ABI PASS', 'Exit: 0'])
-                    masjien.Opdrag('run posixudp ' + str(접속번호), ['POSIX UDP CHECK PASS', 'Exit: 0'])
+                    masjien.Opdrag('run posixudp ' + str(Poortnommer), ['POSIX UDP CHECK PASS', 'Exit: 0'])
                 Loop = len(masjien.LOG_ry)
                 masjien.직렬.sendall(b'run posixinput\n')
                 masjien.wag_stand('POSIX INPUT READY', Loop)
@@ -43,7 +43,7 @@ def uitvoer_bevel():
                 masjien.Opdrag('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 masjien.Opdrag('run hello recovered', ['arg: recovered', 'Exit: 0'])
                 maatreël[종류] = masjien.LOG_ry.decode('utf-8', 'replace')
-                print('PASS:', 종류, 'POSIX Lêer/공유 Posisie/삭제 수명/adres beskerm_VALUE/UDP/표준 입력/기존 Java', flush=True)
+                print('PASS:', 종류, 'POSIX Lêer/공유 Posisie/삭제 수명/adres beskerm_VALUE/UDP/표준 toevoer/기존 Java', flush=True)
             finally:
                 masjien.Sluit()
         assert b'posix-udp' in RECEIVED_data and b'truncate' in RECEIVED_data and b'' in RECEIVED_data

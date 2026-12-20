@@ -3,11 +3,11 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-위치 = Path(__file__).resolve().parents[1]
+ca = Path(__file__).resolve().parents[1]
 with tempfile.TemporaryDirectory(prefix='jkoros-packet-test-') as 임시:
     폴더 = Path(임시)
-    경계 = 폴더 / '시험장치.java'
-    경계.write_text('''
+    sinor = 폴더 / '시험장치.java'
+    sinor.write_text('''
 class 장치 { static int 시각; static int 밀리초() { return 시각++; } static void 잠시양보() {} }
 class 문자단말 { static void 쓰기(String 값) {} static void 수쓰기(int 값) {} }
 class 망장치구동기 {
@@ -16,6 +16,6 @@ class 망장치구동기 {
     static int 받기(int[] 자료) { return 0; }
     static int 보내기(int[] 자료, int 길이) { 최근 = 자료.clone(); return 길이; }
 }''', encoding='utf-8')
-    subprocess.run(['javac', '-encoding', 'UTF-8', '-d', str(폴더), str(경계),
-                    str(위치 / '원문/통신망.java'), str(위치 / '시험/패킷시험.java')], check=True)
+    subprocess.run(['javac', '-encoding', 'UTF-8', '-d', str(폴더), str(sinor),
+                    str(ca / '원문/통신망.java'), str(ca / '시험/패킷시험.java')], check=True)
     subprocess.run(['java', '-cp', str(폴더), '패킷시험'], check=True, timeout=10)

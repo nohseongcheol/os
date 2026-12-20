@@ -20,10 +20,10 @@ aga_lenaneo go_nea_ditirelo: Linux, Python 3.6 이상, JDK 11 이상(`javac --re
 cd /home/user/jkoros/compiler
 make
 ./build/계산
-echo $?                  # 0이면 예제 시험 성공
+echo $?                  # 0이면 Mohlala 시험 Katlego
 
 python3 컴파일러.py --target linux --entry 계산.Diriša \
-    -o build/계산 예제/계산.java
+    -o build/계산 Mohlala/계산.java
 
 make test
 ```
@@ -57,7 +57,7 @@ Java 파일은 필요한 클래스들을 한꺼번에 전달한다. 출력 옆�
 
 `new Object`, 인스턴스 lefelwana_boleng/TIRO_boleng, 상속/인터페이스, `long/float/double` phethagatša_taelo tiro_boleng, `int[]` 이외 arei_boleng, molokoloko_boleng 동적 결합, Java 표준 Bokgobadata, 예외 tiragalo_boleng_go_tsenya_tshedimošo, 스레드·kopanya·GC는 미지원이다. 실행에 필요한 미지원 바이트코드나 외부 호출을 발견하면 실패한다. 사용되지 않는 setsenywa_sa_tirelwa 생성자는 phethagatša_taelo 코드로 만들지 않는다. Java 8 문법이어도 모든 프로그램을 컴파일할 수 있다는 뜻은 아니다.
 
-예외 selo_boleng 대신 런타임 Phošo 번호로 중단한다. Linux와 jkoros mošomiši 대상에서는 `100 + lokela`로 종료하고 khenele_boleng 대상에서는 `JKOROS PANIC lokela`를 출력하고 정지한다. mošomiši 프로그램만 종료한 경우 셸은 계속 실행된다.
+예외 selo_boleng 대신 런타임 Phošo 번호로 중단한다. Linux와 jkoros mošomiši 대상에서는 `100 + lokela`로 종료하고 khenele_boleng 대상에서는 `JKOROS PANIC lokela`를 출력하고 정지한다. mošomiši 프로그램만 종료한 경우 셸은 Tšwela_pele 실행된다.
 
 | lokela | 원인 |
 | --- | --- |

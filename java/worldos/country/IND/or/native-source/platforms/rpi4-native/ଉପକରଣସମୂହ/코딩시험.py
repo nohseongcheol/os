@@ -25,9 +25,9 @@ def ଚଳାନ୍ତୁ():
             ନିର୍ବାହ_କରିବା_ନିର୍ଦ୍ଦେଶ('korean-'+뒷부분,실행파일,[],'posix-kor 호출')
         실행파일=ମାପ_ଡାଟା/'ଷ୍ଟ୍ରିମ୍_ମୂଲ୍ୟ.elf'
         subprocess.check_call(['python3',str(개발꾸러미/'compile.py'),str(개발꾸러미/'examples/ଷ୍ଟ୍ରିମ୍_ମୂଲ୍ୟ.c'),'-o',str(실행파일)])
-        ନିର୍ବାହ_କରିବା_ନିର୍ଦ୍ଦେଶ('c-stream-queues',실행파일,[],'C posix-kor 연결형 통신 PASS')
-        ନିର୍ବାହ_କରିବା_ନିର୍ଦ୍ଦେଶ('korean-python',ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍/'예제/한글코딩/인사.py',['--include',str(ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍/'예제/한글코딩/한국어.py')],'안녕하세요 누리')
-        ନିର୍ବାହ_କରିବା_ନିର୍ଦ୍ଦେଶ('guest-korean-javac',ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍/'예제/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
+        ନିର୍ବାହ_କରିବା_ନିର୍ଦ୍ଦେଶ('c-stream-queues',실행파일,[],'C posix-kor 연결형 ୟୋଗାୟୋଗ PASS')
+        ନିର୍ବାହ_କରିବା_ନିର୍ଦ୍ଦେଶ('korean-python',ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍/'ଉଦାହରଣଗୁଡ଼ିକ/한글코딩/인사.py',['--include',str(ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍/'ଉଦାହରଣଗୁଡ଼ିକ/한글코딩/한국어.py')],'안녕하세요 누리')
+        ନିର୍ବାହ_କରିବା_ନିର୍ଦ୍ଦେଶ('guest-korean-javac',ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍/'ଉଦାହରଣଗୁଡ଼ିକ/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
         ବୈଧକରଣ_ରିପୋର୍ଟ['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(ମାପ_ଡାଟା/'report.json').write_text(json.dumps(ବୈଧକରଣ_ରିପୋର୍ଟ,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':ଚଳାନ୍ତୁ()

@@ -23,12 +23,12 @@ int ቦርድ_ማሽን_አድራሻ(unsigned char *አድራሻ){const unsigned
 void netif_set_link_up(struct netif *መሳሪያ_እሴት){መሳሪያ_እሴት->flags|=NETIF_FLAG_LINK_UP;}
 void netif_set_link_down(struct netif *መሳሪያ_እሴት){መሳሪያ_እሴት->flags&=~NETIF_FLAG_LINK_UP;}
 err_t etharp_output(struct netif *መሳሪያ_እሴት,struct pbuf *전문,const ip4_addr_t *አድራሻ){(void)መሳሪያ_እሴት;(void)전문;(void)አድራሻ;return ERR_OK;}
-struct pbuf *pbuf_alloc(pbuf_layer ንብርብር_መረጃ_ጠቆመ,u16_t 수,pbuf_type 종류){
-    (void)ንብርብር_መረጃ_ጠቆመ;(void)종류;struct pbuf *ውሂብ=calloc(1,sizeof(*ውሂብ)+수);assert(ውሂብ);ውሂብ->payload=ውሂብ+1;ውሂብ->len=ውሂብ->tot_len=수;return ውሂብ;
+struct pbuf *pbuf_alloc(pbuf_layer ንብርብር_መረጃ_ጠቆመ,u16_t ቁጥር,pbuf_type 종류){
+    (void)ንብርብር_መረጃ_ጠቆመ;(void)종류;struct pbuf *ውሂብ=calloc(1,sizeof(*ውሂብ)+ቁጥር);assert(ውሂብ);ውሂብ->payload=ውሂብ+1;ውሂብ->len=ውሂብ->tot_len=ቁጥር;return ውሂብ;
 }
 u8_t pbuf_free(struct pbuf *ውሂብ){free(ውሂብ);return 1;}
-err_t pbuf_take(struct pbuf *ውሂብ,const void *원본,u16_t 수){assert(수<=ውሂብ->len);memcpy(ውሂብ->payload,원본,수);return ERR_OK;}
-u16_t pbuf_copy_partial(const struct pbuf *ውሂብ,void *መድረሻ_እሴት,u16_t 수,u16_t ማስኬጃ){assert(ማስኬጃ+수<=ውሂብ->len);memcpy(መድረሻ_እሴት,(char*)ውሂብ->payload+ማስኬጃ,수);return 수;}
+err_t pbuf_take(struct pbuf *ውሂብ,const void *원본,u16_t ቁጥር){assert(ቁጥር<=ውሂብ->len);memcpy(ውሂብ->payload,원본,ቁጥር);return ERR_OK;}
+u16_t pbuf_copy_partial(const struct pbuf *ውሂብ,void *መድረሻ_እሴት,u16_t ቁጥር,u16_t ማስኬጃ){assert(ማስኬጃ+ቁጥር<=ውሂብ->len);memcpy(መድረሻ_እሴት,(char*)ውሂብ->payload+ማስኬጃ,ቁጥር);return ቁጥር;}
 static err_t ተቀበል_ግንኙነት(struct pbuf *ውሂብ,struct netif *መሳሪያ_እሴት){(void)መሳሪያ_እሴት;assert(ውሂብ->len==60);assert(((unsigned char*)ውሂብ->payload)[0]==0x42);들어온수++;pbuf_free(ውሂብ);return ERR_OK;}
 int main(void){
     struct netif መሳሪያ_እሴት;memset(&መሳሪያ_እሴት,0,sizeof(መሳሪያ_እሴት));መሳሪያ_እሴት.input=ተቀበል_ግንኙነት;
@@ -38,7 +38,7 @@ int main(void){
     assert(አዘጋጅ_ባለሽቦ_መረብ(&መሳሪያ_እሴት)==ERR_OK);assert(ባለሽቦ_እሴት.물리주소==1);
     assert(유선저장기(GENET_RX_DMA_CTRL)==0x20001&&유선저장기(GENET_TX_DMA_CTRL)==0x20001);
     assert(유선저장기(0x80c)==0x02010203&&유선저장기(0x810)==0x0405);
-    유선망살피기(&መሳሪያ_እሴት);assert(netif_is_link_up(&መሳሪያ_እሴት));assert(ባለሽቦ_እሴት.속도==1000);
+    유선망살피기(&መሳሪያ_እሴት);assert(netif_is_link_up(&መሳሪያ_እሴት));assert(ባለሽቦ_እሴት.ፍጥነት==1000);
     ባለሽቦ_እሴት.생산=ባለሽቦ_እሴት.소비=65534;유선저장기(GENET_TX_DMA_CONS_INDEX(16))=65534;
     struct pbuf *전문=pbuf_alloc(PBUF_RAW,40,PBUF_RAM);memset(전문->payload,0x42,40);
     for(unsigned 순번=0;순번<3;순번++){assert(전문보내기(&መሳሪያ_እሴት,전문)==ERR_OK);유선저장기(GENET_TX_DMA_CONS_INDEX(16))=ባለሽቦ_እሴት.생산;}
@@ -52,3 +52,5 @@ int main(void){
     물리작동=0;assert(물리전송(1,2,0,0)==-1);
     puts("GENET mock PASS: initialization, DMA wrap, full TX, RX bounds, link, MDIO timeout");return 0;
 }
+
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));

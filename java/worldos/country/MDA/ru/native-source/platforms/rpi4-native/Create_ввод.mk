@@ -5,7 +5,7 @@ ARGS ?=
 all: build
 .PHONY: remote test-remote test-passwords удаленный_Connect
 remote: build
-	$(PYTHON) инструменты/실행.py --remote --resolution $(RESOLUTION) $(ARGS)
+	$(PYTHON) инструменты/ВыполнитьСистемнуюКоманду.py --remote --resolution $(RESOLUTION) $(ARGS)
 удаленный_Connect: remote
 test-remote: build
 	$(PYTHON) инструменты/удаленное_подключение_тест.py
@@ -20,14 +20,14 @@ build:
 	$(PYTHON) инструменты/сборка.py
 .PHONY: cosl-check cosl-dist test-relink
 cosl-check:
-	$(PYTHON) инструменты/COSL배포.py check
+	$(PYTHON) инструменты/РаспространениеCOSL.py check
 cosl-dist: build
 	$(PYTHON) инструменты/Create_фото.py --resolution $(RESOLUTION)
 test-relink:
-	$(PYTHON) инструменты/COSL배포.py bundle
-	$(PYTHON) инструменты/재연결시험.py
+	$(PYTHON) инструменты/РаспространениеCOSL.py bundle
+	$(PYTHON) инструменты/ПроверкаВосстановленияСоединения.py
 desktop: build
-	$(PYTHON) инструменты/실행.py --desktop --resolution $(RESOLUTION) $(ARGS)
+	$(PYTHON) инструменты/ВыполнитьСистемнуюКоманду.py --desktop --resolution $(RESOLUTION) $(ARGS)
 test-shell: build
 	$(PYTHON) инструменты/тест_оболочка.py
 test-windows: build
@@ -39,31 +39,31 @@ test-stream: build
 test-ftp: build
 	$(PYTHON) инструменты/тест_FTP.py
 test-elf: build
-	$(PYTHON) инструменты/실행파일시험.py
+	$(PYTHON) инструменты/проверитьИсполняемыйФайлELF.py
 test-examples: build
-	$(PYTHON) инструменты/예제시험.py
+	$(PYTHON) инструменты/проверитьПримеры.py
 network: build
-	$(PYTHON) инструменты/실행.py --network --resolution $(RESOLUTION) $(ARGS)
+	$(PYTHON) инструменты/ВыполнитьСистемнуюКоманду.py --network --resolution $(RESOLUTION) $(ARGS)
 test-coding: build
-	$(PYTHON) инструменты/코딩시험.py
+	$(PYTHON) инструменты/проверитьПрограммирование.py
 test-desktop: build
 	$(PYTHON) инструменты/тест_компьютер.py
 run: build
-	$(PYTHON) инструменты/실행.py --resolution $(RESOLUTION) $(ARGS)
+	$(PYTHON) инструменты/ВыполнитьСистемнуюКоманду.py --resolution $(RESOLUTION) $(ARGS)
 test-compiler:
 	$(PYTHON) ../../compiler/test_arm64.py
 test-jvm: build
 	$(PYTHON) инструменты/тест_виртуальная_машина_Java.py
 test: build test-compiler
-	$(PYTHON) инструменты/한글입력시험.py
+	$(PYTHON) инструменты/ПроверкаВводаХангыля.py
 	$(PYTHON) инструменты/тест_оболочка.py
 	$(PYTHON) инструменты/тест_компьютер.py
 	$(PYTHON) инструменты/тест_Windows.py
 	$(PYTHON) инструменты/тест_свинг.py
 	$(PYTHON) инструменты/тест_поток.py
-	$(PYTHON) инструменты/코딩시험.py
+	$(PYTHON) инструменты/проверитьПрограммирование.py
 	$(PYTHON) инструменты/тест_виртуальная_машина_Java.py
-	$(PYTHON) инструменты/부팅시험.py
+	$(PYTHON) инструменты/проверитьЗагрузку.py
 	$(PYTHON) инструменты/тест_пакет.py
 	$(PYTHON) инструменты/разрешение_тест.py
 	$(PYTHON) инструменты/тест_окно_изменение_размера.py
@@ -73,10 +73,10 @@ image: build
 sdk: build
 	$(PYTHON) инструменты/экспортировать_пакет_SDK.py
 
-.PHONY: 모두 сборка 실행 испытания коммуникация компьютер_Вид фото_ЗНАЧЕН комплект_SDK
-모두: all
+.PHONY: собратьВсё сборка ВыполнитьСистемнуюКоманду испытания коммуникация компьютер_Вид фото_ЗНАЧЕН комплект_SDK
+собратьВсё: all
 сборка: build
-실행: run
+ВыполнитьСистемнуюКоманду: run
 испытания: test
 коммуникация: network
 компьютер_Вид: desktop
@@ -85,12 +85,12 @@ sdk: build
 
 .PHONY: test-boot test-remmina test-naming
 test-boot: build
-	$(PYTHON) инструменты/부팅시험.py
+	$(PYTHON) инструменты/проверитьЗагрузку.py
 test-remmina: build
-	$(PYTHON) инструменты/원격한글시험.py
+	$(PYTHON) инструменты/проверитьУдалённыйВводХангыля.py
 test-naming:
-	$(PYTHON) инструменты/명명검사.py --C_Язык
-	$(PYTHON) инструменты/직접호출검사.py
+	$(PYTHON) инструменты/проверитьИменование.py --C_Язык
+	$(PYTHON) инструменты/проверитьПрямыеВызовы.py
 	$(PYTHON) инструменты/источник_отзыв.py
 
 .PHONY: test-pip
@@ -115,7 +115,7 @@ test-system: build
 
 .PHONY: test-layers
 test-layers: build
-	$(PYTHON) инструменты/실행계층점검.py
+	$(PYTHON) инструменты/ПроверкиСредыВыполнения.py
 
 .PHONY: clean
 clean:

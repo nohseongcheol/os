@@ -38,5 +38,418 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "오류": "Klaida",
+      "크기": "Mārs",
+      "파일": "Fails",
+      "도구": "Reiki",
+      "취소": "Atsaukt",
+      "가운데": "vyds",
+      "길이": "garums",
+      "높이": "augstums",
+      "둘": "div",
+      "둘째": "ūtris",
+      "설명": "Aproksts",
+      "셋째": "trešs",
+      "언어": "volūda",
+      "왼쪽": "kairuo",
+      "이름": "vuords",
+      "첫째": "pyrmais",
+      "판번호": "Verseja",
+      "하나": "vīns",
+      "넷째": "catūrts",
+      "다섯째": "pīkts",
+      "색": "kruosa",
+      "수": "numers",
+      "시간": "laiks",
+      "정보": "informaceja",
+      "test_낱말": "test_vuords",
+      "test_언어": "test_volūda",
+      "계속": "Turpynuot",
+      "내려받기": "Zamynluodēt",
+      "다음": "Iz_prīšku",
+      "닫기": "Aiztaiseit",
+      "도움말": "Paleidzeiba",
+      "뒤로": "Atpakaļ",
+      "설정": "Īstatejumi",
+      "성공": "Veiksmeigi",
+      "자바": "Java",
+      "저장": "Saglobuot",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "vyds",
+      "wikt/middle",
+      {
+        "entry_language": "Latgalian",
+        "form": "*widús",
+        "language": "ine-bsl-pro",
+        "relation": "inherited"
+      }
+    ],
+    "계속": [
+      "Turpynuot",
+      "commonvoice/ltg/pages/contribute/common.ftl#continue"
+    ],
+    "길이": [
+      "garums",
+      "wd/P2043"
+    ],
+    "내려받기": [
+      "Zamynluodēt",
+      "commonvoice/ltg/pages/datasets.ftl#download"
+    ],
+    "넷째": [
+      "catūrts",
+      "wikt-native/Latgalian",
+      {
+        "entry_language": "Latgalian",
+        "form": "*ketwirtas",
+        "language": "ine-bsl-pro",
+        "relation": "inherited"
+      }
+    ],
+    "높이": [
+      "augstums",
+      "wikt/height"
+    ],
+    "다섯째": [
+      "pīkts",
+      "wikt-native/Latgalian",
+      {
+        "entry_language": "Latgalian",
+        "form": "*pénktas",
+        "language": "ine-bsl-pro",
+        "relation": "inherited"
+      }
+    ],
+    "다음": [
+      "Iz prīšku",
+      "commonvoice/ltg/pages/demo.ftl#card-button-next"
+    ],
+    "닫기": [
+      "Aiztaiseit",
+      "commonvoice/ltg/pages/common.ftl#close"
+    ],
+    "도구": [
+      "Reiki",
+      "mw/toolbox"
+    ],
+    "도움말": [
+      "Paleidzeiba",
+      "commonvoice/ltg/pages/common.ftl#help"
+    ],
+    "둘": [
+      "div",
+      "wikt/two",
+      {
+        "entry_language": "Latgalian",
+        "form": "*duwō",
+        "language": "ine-bsl-pro",
+        "relation": "derived"
+      }
+    ],
+    "둘째": [
+      "ūtris",
+      "wikt/second"
+    ],
+    "뒤로": [
+      "Atpakaļ",
+      "commonvoice/ltg/pages/demo.ftl#card-button-back"
+    ],
+    "색": [
+      "kruosa",
+      "wikt-native/Latgalian",
+      {
+        "entry_language": "Latgalian",
+        "form": "краса",
+        "language": "orv",
+        "relation": "borrowed"
+      }
+    ],
+    "설명": [
+      "Aproksts",
+      "mw/listfiles_description"
+    ],
+    "설정": [
+      "Īstatejumi",
+      "commonvoice/ltg/pages/profile/info.ftl#settings"
+    ],
+    "성공": [
+      "Veiksmeigi",
+      "commonvoice/ltg/pages/contribute/common.ftl#success"
+    ],
+    "셋째": [
+      "trešs",
+      "wikt/third",
+      {
+        "entry_language": "Latgalian",
+        "form": "*tretias",
+        "language": "ine-bsl-pro",
+        "relation": "inherited"
+      }
+    ],
+    "수": [
+      "numers",
+      "plm/37301377/ltg-000"
+    ],
+    "시간": [
+      "laiks",
+      "plm/37301444/ltg-000"
+    ],
+    "언어": [
+      "volūda",
+      "wd/Q34770"
+    ],
+    "왼쪽": [
+      "kairuo",
+      "wikt/left"
+    ],
+    "이름": [
+      "vuords",
+      "wikt/name",
+      {
+        "entry_language": "Latgalian",
+        "form": "*wardas",
+        "language": "ine-bsl-pro",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "저장": [
+      "Saglobuot",
+      "commonvoice/ltg/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "정보": [
+      "informaceja",
+      "wikt-native/Latgalian",
+      {
+        "entry_language": "Latgalian",
+        "form": "informatio",
+        "language": "la",
+        "relation": "derived"
+      }
+    ],
+    "첫째": [
+      "pyrmais",
+      "wikt/first",
+      {
+        "entry_language": "Latgalian",
+        "form": "*pírˀwas",
+        "language": "ine-bsl-pro",
+        "relation": "inherited"
+      }
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Verseja",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "vīns",
+      "wikt/one",
+      {
+        "entry_language": "Latgalian",
+        "form": "*aiˀnas",
+        "language": "ine-bsl-pro",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "commonvoice/ltg/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ltg/pages/contribute/common.ftl"
+    },
+    "wd/P2043": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2043.json",
+      "revision": 2581058780
+    },
+    "commonvoice/ltg/pages/datasets.ftl#download": {
+      "key": "download",
+      "english": "Download",
+      "korean": "다운로드",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ltg/pages/datasets.ftl"
+    },
+    "wikt-native/Latgalian/catūrts": {
+      "url": "https://en.wiktionary.org/wiki/cat%C5%ABrts#Latgalian",
+      "language": "ltg"
+    },
+    "wikt/height": {
+      "url": "https://en.wiktionary.org/wiki/height#English"
+    },
+    "wikt-native/Latgalian/pīkts": {
+      "url": "https://en.wiktionary.org/wiki/p%C4%ABkts#Latgalian",
+      "language": "ltg"
+    },
+    "commonvoice/ltg/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ltg/pages/demo.ftl"
+    },
+    "commonvoice/ltg/pages/common.ftl#close": {
+      "key": "close",
+      "english": "Close",
+      "korean": "닫기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ltg/pages/common.ftl"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "commonvoice/ltg/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ltg/pages/common.ftl"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "commonvoice/ltg/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ltg/pages/demo.ftl"
+    },
+    "wikt-native/Latgalian/kruosa": {
+      "url": "https://en.wiktionary.org/wiki/kruosa#Latgalian",
+      "language": "ltg"
+    },
+    "commonvoice/ltg/pages/profile/info.ftl#settings": {
+      "key": "settings",
+      "english": "Settings",
+      "korean": "설정",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ltg/pages/profile/info.ftl"
+    },
+    "commonvoice/ltg/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ltg/pages/contribute/common.ftl"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wd/Q34770": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+      "revision": 2581487674
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/ltg/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ltg/pages/profile/info.ftl"
+    },
+    "wikt-native/Latgalian/informaceja": {
+      "url": "https://en.wiktionary.org/wiki/informaceja#Latgalian",
+      "language": "ltg"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_vuords",
+      "subject_role": "단어",
+      "attestation": [
+        "vuords",
+        "wikt-native/Latgalian",
+        {
+          "entry_language": "Latgalian",
+          "form": "*wardas",
+          "language": "ine-bsl-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Latgalian/vuords": {
+          "url": "https://en.wiktionary.org/wiki/vuords#Latgalian",
+          "language": "ltg"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_volūda",
+      "subject_role": "언어",
+      "attestation": [
+        "volūda",
+        "wd/Q34770"
+      ],
+      "sources": {
+        "wd/Q34770": {
+          "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+          "revision": 2581487674
+        }
+      }
+    }
   }
 }

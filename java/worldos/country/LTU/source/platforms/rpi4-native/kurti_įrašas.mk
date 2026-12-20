@@ -73,12 +73,12 @@ image: build
 sdk: build
 	$(PYTHON) Įrankiai/eksportuoti_SDK.py
 
-.PHONY: 모두 kompiliuoti_sistema Vykdyti_komanda 시험 통신 darbalaukis_rodyti IMAGE_VALUE programuotojo_rinkinys
+.PHONY: 모두 kompiliuoti_sistema Vykdyti_komanda 시험 Ryšiai darbalaukis_rodyti IMAGE_VALUE programuotojo_rinkinys
 모두: all
 kompiliuoti_sistema: build
 Vykdyti_komanda: run
 시험: test
-통신: network
+Ryšiai: network
 darbalaukis_rodyti: desktop
 IMAGE_VALUE: image
 programuotojo_rinkinys: sdk

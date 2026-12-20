@@ -1,4 +1,4 @@
-"""LGPL libassh와 MIT BearSSL을 각각 보존하여 재연결 가능한 တည်ငြိမ်တန်ဖိုး 묶음을 만든다."""
+"""LGPL libassh와 MIT BearSSL을 각각 보존하여 အဆုံးမှတ်ပြန်ချိတ် 가능한 တည်ငြိမ်တန်ဖိုး 묶음을 만든다."""
 from pathlib import Path
 import json
 import tempfile
@@ -9,18 +9,18 @@ def အဝေးဖန်တီး(စီမံကိန်းအမြစ်, �
     အထွက် = စီမံကိန်းအမြစ် / 'build/remote'
     အထွက်.mkdir(exist_ok=True)
     ပြင်ဆင်(စီမံကိန်းအမြစ်)
-    보안셸 = စီမံကိန်းအမြစ် / 'vendor/libassh/src'
+    လုံခြုံသောအမိန့်ခွံ = စီမံကိန်းအမြစ် / 'vendor/libassh/src'
     စကားဝှက်တန်ဖိုး = စီမံကိန်းအမြစ် / 'vendor/bearssl'
     အူတိုင် = ('deps context session packet event transport kex sign hash algo key service map bignum '
             'connection debug buffer alloc prng userauth_server userauth_server_password').split()
-    원본들 = [보안셸 / ('assh_' + အမည် + '.c') for အမည် in အူတိုင်]
+    원본들 = [လုံခြုံသောအမိန့်ခွံ / ('assh_' + အမည် + '.c') for အမည် in အူတိုင်]
     for နမူနာတန်ဖိုး in ('bignum_builtin*.c', 'kex_builtin*.c', 'key_builtin*.c', 'sign_builtin*.c', 'hash_builtin*.c'):
-        원본들 += sorted(보안셸.glob(နမူနာတန်ဖိုး))
-    원본들 += [보안셸 / (အမည် + '.c') for အမည် in (
+        원본들 += sorted(လုံခြုံသောအမိန့်ခွံ.glob(နမူနာတန်ဖိုး))
+    원본들 += [လုံခြုံသောအမိန့်ခွံ / (အမည် + '.c') for အမည် in (
         'ecc_weierstrass', 'cipher_builtin_aes', 'cipher_builtin_arc4', 'cipher_builtin_chachapoly',
         'mac_builtin', 'compress_none', 'cipher_none', 'mac_none', 'sign_none', 'key_none')]
     အချက်များ = သတ်မှတ်ချက် + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
-                    '-I', စီမံကိန်းအမြစ် / 'အဝေးတန်ဖိုး', '-I', အထွက်, '-I', 보안셸,
+                    '-I', စီမံကိန်းအမြစ် / 'အဝေးတန်ဖိုး', '-I', အထွက်, '-I', လုံခြုံသောအမိန့်ခွံ,
                     '-I', စကားဝှက်တန်ဖိုး / 'inc', '-I', စကားဝှက်တန်ဖိုး / 'src', '-isystem', '/usr/include/newlib']
     def စက်ဖိုင်ထုပ်ပိုး(အမည်, လမ်းများ, ရှေ့ဆက်တန်ဖိုး):
         목적들 = []

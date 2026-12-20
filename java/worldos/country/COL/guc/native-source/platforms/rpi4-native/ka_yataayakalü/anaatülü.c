@@ -3,7 +3,7 @@
 #include "파일규약.h"
 #define 편집용량 16384
 static unsigned char 글[편집용량],atsataa_atijaaya[편집용량],복사자료[편집용량],결과자료[1024];
-static int akaliaa_ajutuu,ee_iyatialujuna_ajutuu,맨위,왼쪽,변경됨,e_itawaa,atsataa_akaliaa,위쪽,되돌림변경,되돌림있음,ashataa_akaliaa,사용량,열수=68,행수=19;
+static int akaliaa_ajutuu,ee_iyatialujuna_ajutuu,맨위,epee_r̃uu,변경됨,e_itawaa,atsataa_akaliaa,위쪽,되돌림변경,되돌림있음,ashataa_akaliaa,사용량,열수=68,행수=19;
 static char 파일이름[64],aluwataaya[128],찾기[128];
 static const char *알림문="NORMAL  i:insert  :w:save  :q:quit";
 static unsigned 대기누름;
@@ -27,14 +27,14 @@ static void 화면그리기(void){
     if(ee_iyatialujuna_ajutuu>akaliaa_ajutuu)ee_iyatialujuna_ajutuu=akaliaa_ajutuu;if(맨위>ee_iyatialujuna_ajutuu)맨위=시작(ee_iyatialujuna_ajutuu);맨위=시작(맨위);
     int 행위치=0;for(int 순번=맨위;순번<ee_iyatialujuna_ajutuu;순번++)if(글[순번]=='\n')행위치++;
     while(행위치>=행수-1){맨위=끝위치(맨위);if(맨위<akaliaa_ajutuu)맨위++;행위치--;}
-    int 열위치=sha_washa_watüsü(ee_iyatialujuna_ajutuu);if(열위치<왼쪽)왼쪽=열위치;if(열위치-왼쪽>=열수-1)왼쪽=열위치-열수+2;
+    int 열위치=sha_washa_watüsü(ee_iyatialujuna_ajutuu);if(열위치<epee_r̃uu)epee_r̃uu=열위치;if(열위치-epee_r̃uu>=열수-1)epee_r̃uu=열위치-열수+2;
     글내보내기("\033[?25l");int 자료위치=맨위;
     for(int 반환값=0;반환값<행수-1;반환값++){
         이동(반환값+1,1);글내보내기("\033[0m\033[2K");int 문자값=0,그려진상태=0;
         if(자료위치>=akaliaa_ajutuu&&반환값>행위치){글내보내기("\033[90m~\033[0m");continue;}
         while(자료위치<akaliaa_ajutuu&&글[자료위치]!='\n'){
             int 다음위치=다음(자료위치),너비값=글[자료위치]=='\t'?4-문자값%4:너비(글[자료위치]);
-            if(문자값>=왼쪽&&문자값-왼쪽+너비값<열수){
+            if(문자값>=epee_r̃uu&&문자값-epee_r̃uu+너비값<열수){
                 if(글[자료위치]=='\t'){for(int 안쪽순번=0;안쪽순번<너비값;안쪽순번++)waai_atijaaya(' ');}else if(글[자료위치]<32||글[자료위치]==127){waai_atijaaya('?');}else for(int 안쪽순번=자료위치;안쪽순번<다음위치;안쪽순번++)waai_atijaaya(글[안쪽순번]);그려진상태+=너비값;
             }문자값+=너비값;자료위치=다음위치;
         }
@@ -45,15 +45,15 @@ static void 화면그리기(void){
     글내보내기("L");int liinia=1;for(int 순번=0;순번<ee_iyatialujuna_ajutuu;순번++)if(글[순번]=='\n')liinia++;수치(liinia);글내보내기(" ");
     // A second status is printed only when it fits; command/message is ASCII.
     if(알림문){int 개수=0;글내보내기(" | ");while(알림문[개수]&&개수<20)waai_atijaaya(알림문[개수++]);}
-    jamakua_iparülein_ayaakuaa=0;글내보내기("\033[0m");이동(행위치+1,열위치-왼쪽+1);글내보내기("\033[?25h");출력비우기();
+    jamakua_iparülein_ayaakuaa=0;글내보내기("\033[0m");이동(행위치+1,열위치-epee_r̃uu+1);글내보내기("\033[?25h");출력비우기();
 }
 static int 누름값(void){
     if(대기누름){int 셋째순번=대기누름;대기누름=0;return 셋째순번;}
     for(;;){
         int 셋째순번=사용자호출(16,1,0,0,0,0,0);
-        unsigned 크기=사용자호출(16,3,0,0,0,0,0);
-        if(열수!=(int)(크기&65535)||행수!=(int)(크기>>16)){
-            열수=크기&65535;행수=크기>>16;화면그리기();
+        unsigned Ajaꞌapüin=사용자호출(16,3,0,0,0,0,0);
+        if(열수!=(int)(Ajaꞌapüin&65535)||행수!=(int)(Ajaꞌapüin>>16)){
+            열수=Ajaꞌapüin&65535;행수=Ajaꞌapüin>>16;화면그리기();
             if(akaaliijiaa_akotchiraayanüliee){이동(행수,1);글내보내기("\033[0m\033[2K");waai_atijaaya(akaaliijiaa_akotchiraayanüliee);글내보내기(aluwataaya);출력비우기();}
         }
         if(셋째순번>=0)return 셋째순번;
@@ -83,7 +83,7 @@ static int a_atapajülü(int akotchiraayanüliee_ajutuu){
     if(같은지(aluwataaya,"q")){if(!변경됨)return 1;알림문="Unsaved: :w or :q!";return 0;}
     if(같은지(aluwataaya,"wq")||같은지(aluwataaya,"x"))return 저장();
     if(같은지(aluwataaya,"w")){저장();return 0;}
-    if(aluwataaya[0]=='w'&&aluwataaya[1]==' '){int 순번=2;while(aluwataaya[순번]==' ')순번++;int 크기=개수-순번;if(크기<1||크기>63){알림문="Invalid file name";return 0;}for(int 안쪽순번=0;안쪽순번<크기;안쪽순번++)파일이름[안쪽순번]=aluwataaya[순번+안쪽순번];파일이름[크기]=0;저장();return 0;}
+    if(aluwataaya[0]=='w'&&aluwataaya[1]==' '){int 순번=2;while(aluwataaya[순번]==' ')순번++;int Ajaꞌapüin=개수-순번;if(Ajaꞌapüin<1||Ajaꞌapüin>63){알림문="Invalid file name";return 0;}for(int 안쪽순번=0;안쪽순번<Ajaꞌapüin;안쪽순번++)파일이름[안쪽순번]=aluwataaya[순번+안쪽순번];파일이름[Ajaꞌapüin]=0;저장();return 0;}
     int liinia=0;for(int 순번=0;순번<개수;순번++){if(aluwataaya[순번]<'0'||aluwataaya[순번]>'9'){liinia=0;break;}liinia=liinia*10+aluwataaya[순번]-'0';if(liinia>16384){liinia=0;break;}}
     if(liinia){ee_iyatialujuna_ajutuu=0;while(--liinia&&ee_iyatialujuna_ajutuu<akaliaa_ajutuu){ee_iyatialujuna_ajutuu=끝위치(ee_iyatialujuna_ajutuu);if(ee_iyatialujuna_ajutuu<akaliaa_ajutuu)ee_iyatialujuna_ajutuu++;}return 0;}
     알림문="Unknown vi command";return 0;

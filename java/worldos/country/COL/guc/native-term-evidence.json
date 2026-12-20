@@ -51,5 +51,133 @@
     "etymology_review": "pending",
     "whole_roles": 547,
     "pending_roles": 3109
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Apansajaa",
+      "도구": "A_yataayaapala",
+      "둘": "piama",
+      "왼쪽": "epee_r̃uu",
+      "하나": "wane",
+      "이름": "anülia",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_언어": "test_Anüikii",
+      "도움말": "Akaaliijiaa",
+      "크기": "Ajaꞌapüin"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "도구": [
+      "A’yataayaapala",
+      "mw/toolbox"
+    ],
+    "도움말": [
+      "Akaaliijiaa",
+      "commonvoice/guc/pages/common.ftl#help"
+    ],
+    "둘": [
+      "piama",
+      "panlex/207/guc-000/23"
+    ],
+    "왼쪽": [
+      "epee-r̃uu",
+      "panlex/207/guc-000/200"
+    ],
+    "이름": [
+      "anülia",
+      "wikt-native/Wayuu"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "크기": [
+      "Ajaꞌapüin",
+      "commonvoice/guc/pages/datasets.ftl#size"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "wane",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "commonvoice/guc/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/guc/pages/common.ftl"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "wikt-native/Wayuu/anülia": {
+      "url": "https://en.wiktionary.org/wiki/an%C3%BClia#Wayuu",
+      "language": "guc"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/guc/pages/datasets.ftl#size": {
+      "key": "size",
+      "english": "Size",
+      "korean": "크기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/guc/pages/datasets.ftl"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_Anüikii",
+      "subject_role": "언어",
+      "attestation": [
+        "Anüikii",
+        "commonvoice/guc/pages/datasets.ftl#language"
+      ],
+      "sources": {
+        "commonvoice/guc/pages/datasets.ftl#language": {
+          "key": "language",
+          "english": "Language",
+          "korean": "언어",
+          "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/guc/pages/datasets.ftl"
+        }
+      }
+    }
   }
 }

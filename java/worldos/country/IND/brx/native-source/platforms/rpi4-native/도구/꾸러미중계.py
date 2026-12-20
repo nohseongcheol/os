@@ -31,34 +31,34 @@ def 경로확인(मुं, 설치경로=True):
     if '\\' in मुं or any(ord(글자) < 32 or ord(글자) == 127 for 글자 in मुं):
         raise ValueError('잘못된 꾸러미 경로 문자')
     if 설치경로 and (len(('/lib/' + मुं).encode()) > 63 or मुं in ('한국어.py', '꾸러미.py')):
-        raise ValueError('꾸러미 경로 제한 또는 기본 라이브러리 충돌: ' + मुं)
+        raise ValueError('꾸러미 경로 제한 또는 기본 बिजाब_बाख्रि 충돌: ' + मुं)
     return मुं
 
 
 def 압축풀기(파일이름, 자료, मुं, 판):
     파일들 = {}
     명세들 = []
-    def 추가(경로, 내용):
+    def 추가(경로, थानाय_आयदा):
         경로확인(경로)
         if 경로 in 파일들:
             raise ValueError('중복 꾸러미 경로: ' + 경로)
-        if len(내용) > 16384:
+        if len(थानाय_आयदा) > 16384:
             raise ValueError('파일당 16 KiB 제한 초과: ' + 경로)
-        내용.decode('utf-8')
-        파일들[경로] = 내용
+        थानाय_आयदा.decode('utf-8')
+        파일들[경로] = थानाय_आयदा
         if len(파일들) > 16 or sum(map(len, 파일들.values())) > 65536:
             raise ValueError('꾸러미는 소스 16개·합계 64 KiB 이하여야 합니다.')
     if 파일이름.endswith('.whl'):
         with zipfile.ZipFile(io.BytesIO(자료)) as 꾸러미:
             항목들 = 꾸러미.infolist()
             if len(항목들) > 256 or sum(항목.file_size for 항목 in 항목들) > 1048576:
-                raise ValueError('압축 해제 크기 제한 초과')
+                raise ValueError('압축 해제 महर 제한 초과')
             규약들 = [항목 for 항목 in 항목들 if 항목.filename.endswith('.dist-info/WHEEL')]
             if len(규약들) != 1:
                 raise ValueError('wheel 규약 명세가 필요합니다.')
             규약 = email.parser.Parser().parsestr(꾸러미.read(규약들[0]).decode())
             if 규약.get('Root-Is-Purelib', '').lower() != 'true' or not 파일이름.endswith('-none-any.whl'):
-                raise ValueError('C 확장·플랫폼 전용 wheel은 지원하지 않습니다.')
+                raise ValueError('C बांहोनाय·플랫폼 전용 wheel은 지원하지 않습니다.')
             for 항목 in 항목들:
                 경로 = 항목.filename.rstrip('/')
                 경로확인(경로, False)
@@ -83,7 +83,7 @@ def 압축풀기(파일이름, 자료, मुं, 판):
                 항목수 += 1
                 전체크기 += 항목.size
                 if 항목수 > 256 or 전체크기 > 1048576:
-                    raise ValueError('압축 해제 크기 제한 초과')
+                    raise ValueError('압축 해제 महर 제한 초과')
                 경로확인(항목.name, False)
                 부분들 = 항목.name.split('/')
                 뿌리들.add(부분들[0])
@@ -92,11 +92,11 @@ def 압축풀기(파일이름, 자료, मुं, 판):
                 if not 항목.isfile() or len(부분들) < 2:
                     raise ValueError('잘못된 MicroPython 소스 배포형')
                 경로 = '/'.join(부분들[1:])
-                내용 = 꾸러미.extractfile(항목).read()
+                थानाय_आयदा = 꾸러미.extractfile(항목).read()
                 if 경로.endswith('PKG-INFO'):
-                    명세들.append(내용.decode())
+                    명세들.append(थानाय_आयदा.decode())
                 elif 경로.endswith('.py') and 경로 not in ('setup.py',):
-                    추가(경로, 내용)
+                    추가(경로, थानाय_आयदा)
                 elif '.egg-info/' not in 경로 and not 경로.upper().startswith(('LICENSE', 'COPYING', 'README')):
                     raise ValueError('일반 sdist 빌드는 지원하지 않습니다: ' + 경로)
             if len(뿌리들) != 1:
@@ -113,15 +113,15 @@ def 압축풀기(파일이름, 자료, मुं, 판):
     return 파일들
 
 
-def 웹읽기(주소, 한도):
-    if not 주소.startswith(('https://pypi.org/', 'https://files.pythonhosted.org/')):
+def 웹읽기(थं, 한도):
+    if not थं.startswith(('https://pypi.org/', 'https://files.pythonhosted.org/')):
         raise ValueError('PyPI HTTPS 배포 주소만 허용합니다.')
-    with urllib.request.urlopen(주소, timeout=30) as 응답:
+    with urllib.request.urlopen(थं, timeout=30) as 응답:
         if not 응답.geturl().startswith(('https://pypi.org/', 'https://files.pythonhosted.org/')):
-            raise ValueError('예상하지 않은 배포 주소 이동')
+            raise ValueError('예상하지 않은 배포 थं लोरि')
         자료 = 응답.read(한도 + 1)
     if len(자료) > 한도:
-        raise ValueError('배포 파일 크기 제한 초과')
+        raise ValueError('배포 फाइल महर 제한 초과')
     return 자료
 
 
@@ -131,7 +131,7 @@ def 전송묶음(मुं, 판, 파일들, 출처):
         for 경로, 자료 in sorted(파일들.items())]}
     머리 = json.dumps(명세, ensure_ascii=False).encode()
     if len(머리) > 8192:
-        raise ValueError('꾸러미 명세 크기 초과')
+        raise ValueError('꾸러미 명세 महर 초과')
     return b'JKP1' + struct.pack('>I', len(머리)) + 머리 + b''.join(파일들[항목['path']] for 항목 in 명세['files'])
 
 
@@ -154,8 +154,8 @@ class 꾸러미저장소:
         else:
             if 자신.오프라인:
                 raise ValueError('오프라인 저장소에 없는 꾸러미: ' + 요청)
-            주소 = 'https://pypi.org/pypi/' + मुं + ('/' + 판 if 판 else '') + '/json'
-            정보 = json.loads(웹읽기(주소, 4194304).decode())
+            थं = 'https://pypi.org/pypi/' + मुं + ('/' + 판 if 판 else '') + '/json'
+            정보 = json.loads(웹읽기(थं, 4194304).decode())
             if 정보['info'].get('requires_dist'):
                 raise ValueError('자동 의존성 해결은 아직 지원하지 않습니다.')
             후보 = [항목 for 항목 in 정보['urls'] if not 항목.get('yanked') and 항목['filename'].endswith('-none-any.whl')]
@@ -163,12 +163,12 @@ class 꾸러미저장소:
                 후보 = [항목 for 항목 in 정보['urls'] if not 항목.get('yanked') and 항목['filename'].endswith('.tar.gz')]
             if not 후보:
                 raise ValueError('지원되는 순수 Python 배포 파일이 없습니다.')
-            선택 = 후보[0]
-            자료 = 웹읽기(선택['url'], 4194304)
-            if hashlib.sha256(자료).hexdigest() != 선택['digests']['sha256']:
-                raise ValueError('PyPI 배포 파일 SHA-256 불일치')
-            기록 = {'name': मुं, 'version': 정보['info']['version'], 'filename': 선택['filename'],
-                    'url': 선택['url'], 'sha256': 선택['digests']['sha256']}
+            सायखनाय = 후보[0]
+            자료 = 웹읽기(सायखनाय['url'], 4194304)
+            if hashlib.sha256(자료).hexdigest() != सायखनाय['digests']['sha256']:
+                raise ValueError('PyPI 배포 फाइल SHA-256 불일치')
+            기록 = {'name': मुं, 'version': 정보['info']['version'], 'filename': सायखनाय['filename'],
+                    'url': सायखनाय['url'], 'sha256': सायखनाय['digests']['sha256']}
             # 검사가 끝나기 전에는 저장하지 않는다.
             압축풀기(기록['filename'], 자료, मुं, 기록['version'])
             배포경로.write_bytes(자료)
@@ -192,8 +192,8 @@ class 꾸러미요청(socketserver.BaseRequestHandler):
             if not 요청.endswith(b'\n') or 요청.count(b'\n') != 1:
                 raise ValueError('잘못된 꾸러미 요청')
             응답 = 자신.server.저장소.준비(요청[:-1].decode('ascii'))
-        except Exception as 오류:
-            머리 = json.dumps({'error': str(오류)[:500]}, ensure_ascii=False).encode()
+        except Exception as गोरोनथि:
+            머리 = json.dumps({'error': str(गोरोनथि)[:500]}, ensure_ascii=False).encode()
             응답 = b'JKP1' + struct.pack('>I', len(머리)) + 머리
         try:
             자신.request.sendall(응답)

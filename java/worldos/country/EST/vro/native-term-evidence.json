@@ -38,5 +38,340 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Säädmine",
+      "오류": "Viga",
+      "크기": "Suurus_baidõn",
+      "파일": "Pilt",
+      "도구": "Tüüriistaq",
+      "취소": "Jätäq_katski",
+      "파일명": "Teedüstü_nimi",
+      "값": "Väärtüs",
+      "둘": "katś",
+      "색": "värm",
+      "설명": "Seletüs",
+      "암호": "Salasõna",
+      "언어": "kiil",
+      "왼쪽": "kura",
+      "정수": "terveharv",
+      "판번호": "Kujo",
+      "하나": "ütś",
+      "나라": "maa",
+      "높이": "korgus",
+      "다섯째": "viies",
+      "단어": "syna",
+      "동작": "tego",
+      "둘째": "tõõnõ",
+      "셋째": "kolmas",
+      "위치": "kotus",
+      "이름": "nimi",
+      "첫째": "edimäne",
+      "회전": "püür",
+      "test_낱말": "test_syna",
+      "test_언어": "test_kiil",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Väärtüs",
+      "mw/redirect-value"
+    ],
+    "나라": [
+      "maa",
+      "wikt-native/Võro",
+      {
+        "entry_language": "Võro",
+        "form": "*maa",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "높이": [
+      "korgus",
+      "wikt-native/Võro",
+      {
+        "entry_language": "Võro",
+        "form": "*korkëduc",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "다섯째": [
+      "viies",
+      "number-tables/voro.htm"
+    ],
+    "단어": [
+      "syna",
+      "wikt-native/Võro",
+      {
+        "entry_language": "Võro",
+        "form": "*sana",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "도구": [
+      "Tüüriistaq",
+      "mw/toolbox"
+    ],
+    "동작": [
+      "tego",
+      "wikt-native/Võro",
+      {
+        "entry_language": "Võro",
+        "form": "*teko",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘": [
+      "katś",
+      "wikt/two",
+      {
+        "entry_language": "Võro",
+        "form": "*kakci",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "tõõnõ",
+      "wikt-native/Võro",
+      {
+        "entry_language": "Võro",
+        "form": "*toinën",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "색": [
+      "värm",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "Seletüs",
+      "mw/listfiles_description"
+    ],
+    "셋째": [
+      "kolmas",
+      "number-tables/voro.htm"
+    ],
+    "암호": [
+      "Salasõna",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "kiil",
+      "wikt/language"
+    ],
+    "왼쪽": [
+      "kura",
+      "panlex/207/vro-000/200"
+    ],
+    "위치": [
+      "kotus",
+      "plm/28568461/vro-000",
+      {
+        "entry_language_code": "vro",
+        "form": "*kokta",
+        "language": "urj-fin-pro",
+        "relation": "derived"
+      }
+    ],
+    "이름": [
+      "nimi",
+      "wikt-native/Võro",
+      {
+        "entry_language": "Võro",
+        "form": "*nimi",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "정수": [
+      "terveharv",
+      "wd/Q12503"
+    ],
+    "첫째": [
+      "edimäne",
+      "number-tables/voro.htm",
+      {
+        "entry_language": "Võro",
+        "form": "*eci",
+        "language": "urj-fin-pro",
+        "relation": "derived"
+      }
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Kujo",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "ütś",
+      "wikt/one",
+      {
+        "entry_language": "Võro",
+        "form": "*ükci",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "회전": [
+      "püür",
+      "wikt-native/Võro",
+      {
+        "entry_language": "Võro",
+        "form": "*pöörä",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Võro/maa": {
+      "url": "https://en.wiktionary.org/wiki/maa#V%C3%B5ro",
+      "language": "vro"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Võro/korgus": {
+      "url": "https://en.wiktionary.org/wiki/korgus#V%C3%B5ro",
+      "language": "vro"
+    },
+    "number-tables/voro.htm": {
+      "language": "Võro",
+      "sha256": "cb57da43957e7c22026847072e236fe149b849f8151e5394ea40910398442778",
+      "url": "https://www.omniglot.com/language/numbers/voro.htm"
+    },
+    "wikt-native/Võro/syna": {
+      "url": "https://en.wiktionary.org/wiki/syna#V%C3%B5ro",
+      "language": "vro"
+    },
+    "wikt-native/Võro/tego": {
+      "url": "https://en.wiktionary.org/wiki/tego#V%C3%B5ro",
+      "language": "vro"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt-native/Võro/tõõnõ": {
+      "url": "https://en.wiktionary.org/wiki/t%C3%B5%C3%B5n%C3%B5#V%C3%B5ro",
+      "language": "vro"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt-native/Võro/nimi": {
+      "url": "https://en.wiktionary.org/wiki/nimi#V%C3%B5ro",
+      "language": "vro"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt-native/Võro/püür": {
+      "url": "https://en.wiktionary.org/wiki/p%C3%BC%C3%BCr#V%C3%B5ro",
+      "language": "vro"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_syna",
+      "subject_role": "단어",
+      "attestation": [
+        "syna",
+        "wikt-native/Võro",
+        {
+          "entry_language": "Võro",
+          "form": "*sana",
+          "language": "urj-fin-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Võro/syna": {
+          "url": "https://en.wiktionary.org/wiki/syna#V%C3%B5ro",
+          "language": "vro"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_kiil",
+      "subject_role": "언어",
+      "attestation": [
+        "kiil",
+        "wikt/language"
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        }
+      }
+    }
   }
 }

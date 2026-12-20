@@ -5,7 +5,7 @@ package Gaeilge.자체;
 public final class 전문통로 {
     private final java.net.DatagramSocket 표준종단;
     private 전문통로(int uimhir_phoirt) throws I_O_eisceacht {
-        try { 표준종단 = 통신.Oscail(uimhir_phoirt);
+        try { 표준종단 = cumarsáid.Oscail(uimhir_phoirt);
         } catch (java.io.IOException ERREÁID) { throw CONVERT_eisceacht.I_O(ERREÁID); }
         catch (RuntimeException ERREÁID) { throw CONVERT_eisceacht.Rith_ordú(ERREÁID); }
     }
@@ -15,21 +15,21 @@ public final class 전문통로 {
         catch (RuntimeException ERREÁID) { throw CONVERT_eisceacht.Rith_ordú(ERREÁID); }
     }
     public void seol(String ADDRESS, int uimhir_phoirt, String sonraí) throws I_O_eisceacht {
-        try { 통신.seol(표준종단, ADDRESS, uimhir_phoirt, sonraí);
+        try { cumarsáid.seol(표준종단, ADDRESS, uimhir_phoirt, sonraí);
         } catch (java.io.IOException ERREÁID) { throw CONVERT_eisceacht.I_O(ERREÁID); }
         catch (RuntimeException ERREÁID) { throw CONVERT_eisceacht.Rith_ordú(ERREÁID); }
     }
     public String 받기() throws I_O_eisceacht {
-        try { return 통신.받기(표준종단);
+        try { return cumarsáid.받기(표준종단);
         } catch (java.io.IOException ERREÁID) { throw CONVERT_eisceacht.I_O(ERREÁID); }
         catch (RuntimeException ERREÁID) { throw CONVERT_eisceacht.Rith_ordú(ERREÁID); }
     }
     public void TIMEOUT(int 밀리초) throws I_O_eisceacht {
-        try { 통신.TIMEOUT(표준종단, 밀리초);
+        try { cumarsáid.TIMEOUT(표준종단, 밀리초);
         } catch (java.io.IOException ERREÁID) { throw CONVERT_eisceacht.I_O(ERREÁID); }
         catch (RuntimeException ERREÁID) { throw CONVERT_eisceacht.Rith_ordú(ERREÁID); }
     }
     public int uimhir_phoirt() { return 표준종단.getLocalPort(); }
     public boolean 닫힘() { return 표준종단.isClosed(); }
-    public void Dún() { 통신.Dún(표준종단); }
+    public void Dún() { cumarsáid.Dún(표준종단); }
 }

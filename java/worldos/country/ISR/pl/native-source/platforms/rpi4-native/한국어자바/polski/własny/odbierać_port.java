@@ -20,8 +20,8 @@ public final class odbierać_port {
         catch (RuntimeException błąd) { throw KONWERTUJ_wyjątek.Wykonaj_polecenie(błąd); }
     }
     public int numer_portu() { return Standard_port.getLocalPort(); }
-    public void TIMEOUT(int 밀리초) throws We_Wy_wyjątek {
-        try { Standard_port.setSoTimeout(밀리초);
+    public void TIMEOUT(int milisekunda) throws We_Wy_wyjątek {
+        try { Standard_port.setSoTimeout(milisekunda);
         } catch (java.io.IOException błąd) { throw KONWERTUJ_wyjątek.We_Wy(błąd); }
         catch (RuntimeException błąd) { throw KONWERTUJ_wyjątek.Wykonaj_polecenie(błąd); }
     }

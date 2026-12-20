@@ -82,7 +82,7 @@ static struct {
     unsigned char 받기[Loop_COUNT][pūreirei_rahi];
     unsigned char tuku[Loop_COUNT][pūreirei_rahi];
     uint16_t 소비, 생산;
-    int 물리주소, Whakarite, 속도;
+    int 물리주소, Whakarite, horo;
     uint32_t 집계[5];
     uintptr_t manatoko_Panuku_tuemi;
 } whaiaho_uara __attribute__((aligned(64)));
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *pūkoro_uara) {
         물리읽기(BRGPHY_MII_BMSR);
         int tūnga_uara = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned aratuka_MODE = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = aratuka_MODE == 7 ? 1000 : aratuka_MODE == 5 ? 100 : aratuka_MODE == 2 ? 10 : 0;
-        whaiaho_uara.속도 = tūnga_uara >= 0 && (tūnga_uara & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (whaiaho_uara.속도) {
+        int horo = aratuka_MODE == 7 ? 1000 : aratuka_MODE == 5 ? 100 : aratuka_MODE == 2 ? 10 : 0;
+        whaiaho_uara.horo = tūnga_uara >= 0 && (tūnga_uara & BRGPHY_BMSR_LINK) ? horo : 0;
+        if (whaiaho_uara.horo) {
             uint32_t Ngā_Tautuhinga = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             Ngā_Tautuhinga &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = Ngā_Tautuhinga | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             Ngā_Tautuhinga = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = Ngā_Tautuhinga | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = Ngā_Tautuhinga | (horo == 1000 ? GENET_UMAC_CMD_SPEED_1000 : horo == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(pūkoro_uara)) netif_set_link_up(pūkoro_uara);
         } else if (netif_is_link_up(pūkoro_uara)) netif_set_link_down(pūkoro_uara);
     }
@@ -253,8 +253,8 @@ void 유선망살피기(struct netif *pūkoro_uara) {
         tukutahi();
         uint32_t tūnga_uara = 유선저장기(GENET_RX_DESC_STATUS(tūranga_INDEX));
         unsigned roa_uara = (tūnga_uara & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
-        uint32_t 경계 = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
-        if ((tūnga_uara & (경계 | GENET_RX_DESC_STATUS_RX_ERROR)) != 경계 || roa_uara < 16 || roa_uara > 1538) whaiaho_uara.집계[4]++;
+        uint32_t kotinga = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
+        if ((tūnga_uara & (kotinga | GENET_RX_DESC_STATUS_RX_ERROR)) != kotinga || roa_uara < 16 || roa_uara > 1538) whaiaho_uara.집계[4]++;
         else {
             CLEAN_keteroki(whaiaho_uara.받기[tūranga_INDEX], roa_uara, 1);
             struct pbuf *raraunga = pbuf_alloc(PBUF_RAW, roa_uara - 2, PBUF_POOL);
@@ -268,5 +268,5 @@ void 유선망살피기(struct netif *pūkoro_uara) {
     }
 }
 uint32_t 유선망집계(unsigned tāurunga_uara) {
-    return tāurunga_uara < 5 ? whaiaho_uara.집계[tāurunga_uara] : tāurunga_uara == 5 ? whaiaho_uara.속도 : tāurunga_uara == 6 ? whaiaho_uara.Whakarite : 0;
+    return tāurunga_uara < 5 ? whaiaho_uara.집계[tāurunga_uara] : tāurunga_uara == 5 ? whaiaho_uara.horo : tāurunga_uara == 6 ? whaiaho_uara.Whakarite : 0;
 }

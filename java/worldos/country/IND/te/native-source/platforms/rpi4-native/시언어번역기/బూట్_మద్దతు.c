@@ -11,11 +11,13 @@ int వినియోగదారు_ప్రారంభం(int 미사용값)
 void *memset(void*డేటా_స్థాయి,int అక్షర_కోడ్,size_t 개수){unsigned char*గమ్యం_డేటా=డేటా_స్థాయి;while(개수--)*గమ్యం_డేటా++=అక్షర_కోడ్;return డేటా_స్థాయి;}
 void *memcpy(void*గమ్యం_డేటా,const void*అక్షరసరం_డేటా,size_t 개수){unsigned char*첫째값=గమ్యం_డేటా;const unsigned char*둘째값=అక్షరసరం_డేటా;while(개수--)*첫째값++=*둘째값++;return గమ్యం_డేటా;}
 /* 게스트 ELF는 16 KiB 이하: 두 이름이 같은 SVC 본문을 복제하지 않게 한다. */
-__attribute__((noinline)) int pk_rectangle(unsigned x_నిర్దేశాంకం,unsigned Y_బటన్_సమన్వయపరుచు,unsigned 너비,unsigned 높이,unsigned 색상){return 화면사각형(x_నిర్దేశాంకం,Y_బటన్_సమన్వయపరుచు,너비,높이,색상);}
+__attribute__((noinline)) int pk_rectangle(unsigned x_నిర్దేశాంకం,unsigned Y_బటన్_సమన్వయపరుచు,unsigned వెడల్పు,unsigned ఎత్తు,unsigned 색상){return 화면사각형(x_నిర్దేశాంకం,Y_బటన్_సమన్వయపరుచు,వెడల్పు,ఎత్తు,색상);}
 __attribute__((noinline)) unsigned pk_ticks_ms(void){return 사용자호출(7,0,0,0,0,0,0);}
 __attribute__((noinline)) int pk_graphics_wait(void){return 화면키기다리기();}
-int 네모그리기(unsigned 가로,unsigned నిలువు_స్థాయి,unsigned 너비,unsigned 높이,unsigned 색상){return pk_rectangle(가로,నిలువు_స్థాయి,너비,높이,색상);}
-unsigned 밀리초(void){return pk_ticks_ms();}
+int 네모그리기(unsigned 가로,unsigned నిలువు_స్థాయి,unsigned వెడల్పు,unsigned ఎత్తు,unsigned 색상){return pk_rectangle(가로,నిలువు_స్థాయి,వెడల్పు,ఎత్తు,색상);}
+unsigned మిల్లీసెకను(void){return pk_ticks_ms();}
 int 그림기다리기(void){return pk_graphics_wait();}
 int 화면너비(void){return 화면너비읽기();}
 int 화면높이(void){return 화면높이읽기();}
+
+extern __typeof__(వినియోగదారు_ప్రారంభం) user_start __attribute__((alias("వినియోగదారు_ప్రారంభం")));

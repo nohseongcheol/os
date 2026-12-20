@@ -73,12 +73,12 @@ image: build
 sdk: build
 	$(PYTHON) Orodja/izvoziti_komplet_za_razvoj_programske_opreme.py
 
-.PHONY: 모두 graditev_sistem Izvedi_ukaz 시험 통신 namizje_Pogled IMAGE_VALUE razvijalski_komplet
+.PHONY: 모두 graditev_sistem Izvedi_ukaz 시험 Komunikacija namizje_Pogled IMAGE_VALUE razvijalski_komplet
 모두: all
 graditev_sistem: build
 Izvedi_ukaz: run
 시험: test
-통신: network
+Komunikacija: network
 namizje_Pogled: desktop
 IMAGE_VALUE: image
 razvijalski_komplet: sdk

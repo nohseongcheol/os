@@ -51,5 +51,1510 @@
     "etymology_review": "pending",
     "whole_roles": 1270,
     "pending_roles": 2363
+  },
+  "residual_names": {
+    "global_roles": {
+      "가운데": "შუა",
+      "개발": "განვითარება",
+      "거리": "დაშორება",
+      "경계": "მიჯნა",
+      "글쇠": "კლავიში",
+      "까닭": "მიზეზი",
+      "너비": "სიგანე",
+      "넷째": "მეოთხე",
+      "높이": "სიმაღლე",
+      "다섯째": "მეხუთე",
+      "덧셈": "მიმატება",
+      "둘": "ორი",
+      "둘째": "მეორე",
+      "마감": "ბოლო_ვადა",
+      "문서": "დოკუმენტაცია",
+      "밀리초": "მილიწამი",
+      "사각형": "მართკუთხედი",
+      "색": "ფერი",
+      "설명": "აღწერილობა",
+      "성공": "წარმატება",
+      "셋째": "მესამე",
+      "속도": "სიჩქარე",
+      "오른쪽": "მარჯვენა",
+      "왼쪽": "მარცხენა",
+      "접두": "წინსართი",
+      "차이": "სხვაობა",
+      "첫째": "პირველი",
+      "초": "წამი",
+      "최소": "მინიმუმი",
+      "판번호": "ვერსია",
+      "하나": "ერთი",
+      "한쌍": "წყვილი",
+      "합": "ჯამი",
+      "화면": "ეკრანი",
+      "계산": "ანგარიში",
+      "나누기": "გაყოფა",
+      "나라": "ქვეყანა",
+      "더하기": "პლუსი",
+      "방향": "მიმართულება",
+      "변수": "ცვლადი",
+      "변환": "გარდაქმნა",
+      "빼기": "მინუსი",
+      "선언": "დეკლარაცია",
+      "연결됨": "შეერთებული",
+      "예제": "მაგალითები",
+      "웹": "ვები",
+      "인수": "არგუმენტები",
+      "조각": "ფარჩა",
+      "종류": "ტიპი",
+      "주소범위": "მისამართის_დიაპაზონი",
+      "지금": "ახლა",
+      "최대": "მაქსიმუმი",
+      "출력": "გამოტანა",
+      "컴파일러": "კომპილატორი",
+      "통신": "კომუნიკაცია",
+      "표기": "ნოტაცია",
+      "플래그": "ალმები",
+      "거부": "უარყოფა",
+      "거짓": "ცრუ",
+      "고유": "უნიკალური",
+      "깊이": "სიღრმე",
+      "나중에": "მოგვიანებით",
+      "문맥": "კონტექსტი",
+      "배포": "განაწილება",
+      "새라이브러리": "ახალი_ბიბლიოთეკა",
+      "새이름": "ახალი_სახელი",
+      "소켓": "სოკეტი",
+      "수정": "შეცვლა",
+      "아래": "ქვემოთ",
+      "위": "ზემოთ",
+      "음수": "უარყოფითი",
+      "이후": "შემდეგ",
+      "입력줄": "შეყვანის_ხაზი",
+      "자바": "ჯავა",
+      "접속번호": "პორტის_ნომერი",
+      "제한": "ზღვარი",
+      "참": "ჭეშმარიტი",
+      "특수": "სპეციალური",
+      "파이썬": "პითონი",
+      "test_낱말": "test_სიტყვა",
+      "test_언어": "test_ენა",
+      "계속": "გაგრძელება",
+      "뒤로": "წინა",
+      "지우기": "წაშლა"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "შუა",
+      "wikt/middle"
+    ],
+    "값": [
+      "მნიშვნელობა",
+      "mw/redirect-value"
+    ],
+    "개발": [
+      "განვითარება",
+      "wikt/development"
+    ],
+    "거리": [
+      "დაშორება",
+      "wikt/distance"
+    ],
+    "거부": [
+      "უარყოფა",
+      "ui/libreoffice/ec9d2f305865973c"
+    ],
+    "거짓": [
+      "ცრუ",
+      "ui/libreoffice/6b1ce6e34b2305b9"
+    ],
+    "경계": [
+      "მიჯნა",
+      "wikt/boundary",
+      {
+        "entry_language_code": "ka",
+        "form": "միջնակ",
+        "language": "xcl",
+        "relation": "derived"
+      }
+    ],
+    "계산": [
+      "ანგარიში",
+      "wikt-native/Georgian",
+      {
+        "entry_language": "Georgian",
+        "form": "انگارش",
+        "language": "fa",
+        "relation": "borrowed"
+      }
+    ],
+    "계속": [
+      "გაგრძელება",
+      "commonvoice/ka/pages/contribute/common.ftl#continue"
+    ],
+    "계승": [
+      "ფაქტორიალი",
+      "ui/libreoffice/311a447e7f828ad1"
+    ],
+    "고유": [
+      "უნიკალური",
+      "ui/libreoffice/89ddbb084cd20ae5"
+    ],
+    "글쇠": [
+      "კლავიში",
+      "wikt/key"
+    ],
+    "글쇠판": [
+      "კლავიატურა",
+      "cldr/keyboard",
+      {
+        "entry_language": "Georgian",
+        "form": "клавиату́ра",
+        "language": "ru",
+        "relation": "borrowed"
+      }
+    ],
+    "기호": [
+      "სიმბოლო",
+      "wikt/symbol",
+      {
+        "entry_language_code": "ka",
+        "form": "σύμβολον",
+        "language": "grc",
+        "relation": "derived"
+      }
+    ],
+    "깊이": [
+      "სიღრმე",
+      "ui/libreoffice/dbef70447901f730"
+    ],
+    "까닭": [
+      "მიზეზი",
+      "wikt/cause",
+      {
+        "entry_language_code": "ka",
+        "form": "მიზეზი",
+        "language": "oge",
+        "relation": "inherited"
+      }
+    ],
+    "나누기": [
+      "გაყოფა",
+      "cldr/annotation-➗"
+    ],
+    "나라": [
+      "ქვეყანა",
+      "wikt-native/Georgian",
+      {
+        "entry_language": "Georgian",
+        "form": "ქუეყანა",
+        "language": "oge",
+        "relation": "inherited"
+      }
+    ],
+    "나중에": [
+      "მოგვიანებით",
+      "ui/libreoffice/fd798b6e034b7a70"
+    ],
+    "내려받기": [
+      "ჩამოტვირთვა",
+      "commonvoice/ka/pages/datasets.ftl#download"
+    ],
+    "너비": [
+      "სიგანე",
+      "wd/P2049"
+    ],
+    "넷째": [
+      "მეოთხე",
+      "wikt/fourth"
+    ],
+    "높이": [
+      "სიმაღლე",
+      "wd/P2048"
+    ],
+    "다섯째": [
+      "მეხუთე",
+      "wikt/fifth"
+    ],
+    "닫기": [
+      "დახურვა",
+      "ui/gtk/5aed754f0aa692e2"
+    ],
+    "더하기": [
+      "პლუსი",
+      "cldr/annotation-➕"
+    ],
+    "덧셈": [
+      "მიმატება",
+      "wikt/addition"
+    ],
+    "도구": [
+      "ხელსაწყოები",
+      "mw/toolbox"
+    ],
+    "동작": [
+      "ქმედება",
+      "wikt/action"
+    ],
+    "둘": [
+      "ორი",
+      "wikt/two",
+      {
+        "entry_language": "Georgian",
+        "form": "ორი",
+        "language": "oge",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "მეორე",
+      "wikt/second"
+    ],
+    "뒤로": [
+      "წინა",
+      "commonvoice/ka/pages/demo.ftl#card-button-back"
+    ],
+    "라이브러리": [
+      "ბიბლიოთეკა",
+      "ui/gnome-builder/082e5901231d2767",
+      {
+        "entry_language_code": "ka",
+        "form": "библиотека",
+        "language": "ru",
+        "relation": "borrowed"
+      }
+    ],
+    "마감": [
+      "ბოლო ვადა",
+      "wikt/deadline"
+    ],
+    "마침": [
+      "დასრულება",
+      "ui/libreoffice/7fd4c35f8df13346"
+    ],
+    "명령줄": [
+      "ბრძანების სტრიქონი",
+      "ui/gtk/0e4d38536d49d9ad"
+    ],
+    "문맥": [
+      "კონტექსტი",
+      "ui/libreoffice/26e52601a5874f73"
+    ],
+    "문서": [
+      "დოკუმენტაცია",
+      "wikt/documentation"
+    ],
+    "밀리초": [
+      "მილიწამი",
+      "cldr/duration-millisecond"
+    ],
+    "방향": [
+      "მიმართულება",
+      "ui/gtk/60041dd87409b06f"
+    ],
+    "배포": [
+      "განაწილება",
+      "ui/libreoffice/955a34cb783ae2f2"
+    ],
+    "변수": [
+      "ცვლადი",
+      "ui/gnome-builder/2e4ccfc79b3aa5bd"
+    ],
+    "변환": [
+      "გარდაქმნა",
+      "ui/gtk/c3d9f540b5890330"
+    ],
+    "보내기": [
+      "გაგზავნა",
+      "ui/libreoffice/1bac23feaf43a440"
+    ],
+    "빼기": [
+      "მინუსი",
+      "cldr/annotation-➖"
+    ],
+    "사각형": [
+      "მართკუთხედი",
+      "wikt/rectangle"
+    ],
+    "사용자": [
+      "მომხმარებელი",
+      "ui/gnome-builder/10c8df11ffcf6506"
+    ],
+    "사전": [
+      "ლექსიკონი",
+      "ui/libreoffice/6115ee9293292e86"
+    ],
+    "새라이브러리": [
+      "ახალი ბიბლიოთეკა",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "새이름": [
+      "ახალი სახელი",
+      "ui/libreoffice/4db13c920910af6d"
+    ],
+    "색": [
+      "ფერი",
+      "wd/Q1075"
+    ],
+    "서식": [
+      "ფორმატი",
+      "ui/libreoffice/74ec0397d624d287"
+    ],
+    "선언": [
+      "დეკლარაცია",
+      "ui/gnome-builder/36befdc988bb98fc"
+    ],
+    "설명": [
+      "აღწერილობა",
+      "mw/listfiles_description"
+    ],
+    "성공": [
+      "წარმატება",
+      "wikt/success"
+    ],
+    "셋째": [
+      "მესამე",
+      "wikt/third"
+    ],
+    "소켓": [
+      "სოკეტი",
+      "ui/libreoffice/c195335caddc066e"
+    ],
+    "속도": [
+      "სიჩქარე",
+      "wikt/speed"
+    ],
+    "수정": [
+      "შეცვლა",
+      "ui/libreoffice/c9c4ca6370b242f4"
+    ],
+    "아래": [
+      "ქვემოთ",
+      "ui/libreoffice/140db5c02f36512e"
+    ],
+    "언어": [
+      "ენა",
+      "mw/pagelang-language",
+      {
+        "entry_language": "Georgian",
+        "form": "ენაჲ",
+        "language": "oge",
+        "relation": "inherited"
+      }
+    ],
+    "연결": [
+      "დაკავშირება",
+      "ui/gtk/4785f10a2c018e65"
+    ],
+    "연결끊기": [
+      "გათიშვა",
+      "ui/gtk/70056d64bcdbfcce"
+    ],
+    "연결됨": [
+      "შეერთებული",
+      "ui/gtk/f357a636d8d50424"
+    ],
+    "열기": [
+      "გახსნა",
+      "ui/gtk/37641390454eacb7"
+    ],
+    "예제": [
+      "მაგალითები",
+      "ui/nautilus/9538a137951cd508"
+    ],
+    "오류": [
+      "შეცდომა",
+      "ui/gtk/dc45e90c35588b8b"
+    ],
+    "오류값": [
+      "შეცდომის კოდი",
+      "ui/libreoffice/a676c1110a71c34f"
+    ],
+    "오른쪽": [
+      "მარჯვენა",
+      "wikt/right",
+      {
+        "entry_language_code": "ka",
+        "form": "მარჯუენა",
+        "language": "oge",
+        "relation": "inherited"
+      }
+    ],
+    "왼쪽": [
+      "მარცხენა",
+      "wikt/left"
+    ],
+    "운영체제": [
+      "ოპერაციული სისტემა",
+      "ui/nautilus/520c20785188294a"
+    ],
+    "웹": [
+      "ვები",
+      "ui/gnome-builder/fc37207c12ba0519"
+    ],
+    "위": [
+      "ზემოთ",
+      "ui/libreoffice/249f07f66cac5ce9"
+    ],
+    "음수": [
+      "უარყოფითი",
+      "ui/libreoffice/c2742fbd8c63866e"
+    ],
+    "이후": [
+      "შემდეგ",
+      "ui/libreoffice/b47c51753ad55bac"
+    ],
+    "인수": [
+      "არგუმენტები",
+      "ui/glib/ba23e6e8b44596bf"
+    ],
+    "입력줄": [
+      "შეყვანის ხაზი",
+      "ui/libreoffice/f4f43a0b999be8b3"
+    ],
+    "자료": [
+      "მონაცემები",
+      "wikt/data"
+    ],
+    "자바": [
+      "ჯავა",
+      "wd/Q251"
+    ],
+    "잘못된암호": [
+      "არასწორი პაროლი",
+      "ui/libreoffice/95fd8b8a9332b1a8"
+    ],
+    "접두": [
+      "წინსართი",
+      "mw/interwiki-prefix-label"
+    ],
+    "접속번호": [
+      "პორტის ნომერი",
+      "ui/libreoffice/9eb54facc7255ac2"
+    ],
+    "정수": [
+      "მთელი რიცხვი",
+      "wd/Q12503"
+    ],
+    "제한": [
+      "ზღვარი",
+      "ui/libreoffice/407d857343cd6c8e",
+      {
+        "entry_language_code": "ka",
+        "form": "ზღვარი",
+        "language": "oge",
+        "relation": "inherited"
+      }
+    ],
+    "조각": [
+      "ფარჩა",
+      "wikt-native/Georgian",
+      {
+        "entry_language": "Georgian",
+        "form": "پارچه",
+        "language": "fa",
+        "relation": "borrowed"
+      }
+    ],
+    "조건": [
+      "პირობა",
+      "ui/libreoffice/63e3e04968c904ad"
+    ],
+    "종류": [
+      "ტიპი",
+      "wikt-native/Georgian",
+      {
+        "entry_language": "Georgian",
+        "form": "τύπος",
+        "language": "grc",
+        "relation": "derived"
+      }
+    ],
+    "주소": [
+      "მისამართი",
+      "ui/gtk/aa70ae276ed11a54"
+    ],
+    "주소범위": [
+      "მისამართის დიაპაზონი",
+      "ui/gnome-builder/4b263fde009f481f"
+    ],
+    "줄": [
+      "ხაზი",
+      "ui/gnome-builder/9fdd8e72d6da9130",
+      {
+        "entry_language_code": "ka",
+        "form": "*xaz-",
+        "language": "ccs-gzn-pro",
+        "relation": "derived"
+      }
+    ],
+    "중지": [
+      "შეჩერება",
+      "ui/gtk/6ffda5fd75fe43e2"
+    ],
+    "지금": [
+      "ახლა",
+      "ui/gtk/14b30289393fb03b"
+    ],
+    "지우기": [
+      "წაშლა",
+      "commonvoice/ka/pages/common.ftl#delete"
+    ],
+    "차이": [
+      "სხვაობა",
+      "wikt/difference"
+    ],
+    "참": [
+      "ჭეშმარიტი",
+      "ui/libreoffice/9f9fa95c9ef33971"
+    ],
+    "창": [
+      "ფანჯარა",
+      "ui/gtk/528cf8107333e52d",
+      {
+        "entry_language_code": "ka",
+        "form": "پنجره",
+        "language": "fa",
+        "relation": "derived"
+      }
+    ],
+    "첫째": [
+      "პირველი",
+      "wikt/first"
+    ],
+    "초": [
+      "წამი",
+      "cldr/duration-second",
+      {
+        "entry_language_code": "ka",
+        "form": "წამი",
+        "language": "ka-mid",
+        "relation": "derived"
+      }
+    ],
+    "최대": [
+      "მაქსიმუმი",
+      "wikt-native/Georgian",
+      {
+        "entry_language": "Georgian",
+        "form": "maximum",
+        "language": "la",
+        "relation": "derived"
+      }
+    ],
+    "최소": [
+      "მინიმუმი",
+      "wikt/minimum",
+      {
+        "entry_language": "Georgian",
+        "form": "-",
+        "language": "la",
+        "relation": "derived"
+      }
+    ],
+    "출력": [
+      "გამოტანა",
+      "ui/gtk/84220478db5f0902"
+    ],
+    "컴파일러": [
+      "კომპილატორი",
+      "ui/gnome-builder/d3cfd7d4cf197935"
+    ],
+    "크기": [
+      "ზომა",
+      "wikt/size"
+    ],
+    "터미널": [
+      "ტერმინალი",
+      "ui/gnome-builder/e996a4f0adf18a4c",
+      {
+        "entry_language_code": "ka",
+        "form": "terminal",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "통신": [
+      "კომუნიკაცია",
+      "wikt-native/Georgian"
+    ],
+    "특수": [
+      "სპეციალური",
+      "ui/libreoffice/cc89a04692e5af71"
+    ],
+    "특수문자": [
+      "სპეციალური სიმბოლო",
+      "ui/libreoffice/a923eaa06550fd8c"
+    ],
+    "파이썬": [
+      "პითონი",
+      "wd/Q28865"
+    ],
+    "파일": [
+      "ფაილი",
+      "wikt/file",
+      {
+        "entry_language_code": "ka",
+        "form": "file",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "파일체계": [
+      "ფაილური სისტემა",
+      "ui/gtk/beed4b8dd9c53e3d"
+    ],
+    "판번호": [
+      "ვერსია",
+      "mw/version-software-version",
+      {
+        "entry_language_code": "ka",
+        "form": "-",
+        "language": "la",
+        "relation": "derived"
+      }
+    ],
+    "표기": [
+      "ნოტაცია",
+      "wikt-native/Georgian"
+    ],
+    "플래그": [
+      "ალმები",
+      "ui/gtk/c2bab480a2dd1121"
+    ],
+    "하나": [
+      "ერთი",
+      "wikt/one",
+      {
+        "entry_language": "Georgian",
+        "form": "ერთი",
+        "language": "oge",
+        "relation": "inherited"
+      }
+    ],
+    "한쌍": [
+      "წყვილი",
+      "wikt/pair"
+    ],
+    "합": [
+      "ჯამი",
+      "wikt/sum"
+    ],
+    "화면": [
+      "ეკრანი",
+      "wikt/screen"
+    ],
+    "화소": [
+      "პიქსელი",
+      "cldr/graphics-pixel"
+    ],
+    "활성": [
+      "აქტიური",
+      "ui/gtk/bf46653e269a7507"
+    ],
+    "활성화": [
+      "ჩართვა",
+      "ui/libreoffice/9b8c49f563888432"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/development": {
+      "url": "https://en.wiktionary.org/wiki/development#English"
+    },
+    "wikt/distance": {
+      "url": "https://en.wiktionary.org/wiki/distance#English"
+    },
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/ec9d2f305865973c": {
+      "component": "svx",
+      "context": "acceptrejectchangesdialog|reject",
+      "korean": "거부(_R)",
+      "msgid": "_Reject",
+      "roles": [
+        "거부"
+      ]
+    },
+    "ui/libreoffice/6b1ce6e34b2305b9": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_FALSE",
+      "korean": "거짓",
+      "msgid": "False",
+      "roles": [
+        "거짓"
+      ]
+    },
+    "wikt/boundary": {
+      "url": "https://en.wiktionary.org/wiki/boundary#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Georgian/ანგარიში": {
+      "url": "https://en.wiktionary.org/wiki/%E1%83%90%E1%83%9C%E1%83%92%E1%83%90%E1%83%A0%E1%83%98%E1%83%A8%E1%83%98#Georgian",
+      "language": "ka"
+    },
+    "commonvoice/ka/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ka/pages/contribute/common.ftl"
+    },
+    "ui/libreoffice/311a447e7f828ad1": {
+      "component": "starmath",
+      "context": "RID_FACTX_HELP",
+      "korean": "계승",
+      "msgid": "Factorial",
+      "roles": [
+        "계승"
+      ]
+    },
+    "ui/libreoffice/89ddbb084cd20ae5": {
+      "component": "dbaccess",
+      "context": "indexdesigndialog|UNIQUE",
+      "korean": "고유(_U)",
+      "msgid": "_Unique",
+      "roles": [
+        "고유"
+      ]
+    },
+    "wikt/key": {
+      "url": "https://en.wiktionary.org/wiki/key#English"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt/symbol": {
+      "url": "https://en.wiktionary.org/wiki/symbol#English"
+    },
+    "ui/libreoffice/dbef70447901f730": {
+      "component": "svx",
+      "context": "docking3deffects|depthft",
+      "korean": "깊이(_D)",
+      "msgid": "_Depth",
+      "roles": [
+        "깊이"
+      ]
+    },
+    "wikt/cause": {
+      "url": "https://en.wiktionary.org/wiki/cause#English"
+    },
+    "wikt-native/Georgian/ქვეყანა": {
+      "url": "https://en.wiktionary.org/wiki/%E1%83%A5%E1%83%95%E1%83%94%E1%83%A7%E1%83%90%E1%83%9C%E1%83%90#Georgian",
+      "language": "ka"
+    },
+    "ui/libreoffice/fd798b6e034b7a70": {
+      "component": "dbaccess",
+      "context": "migrationwarndialog|later",
+      "korean": "나중에(_L)",
+      "msgid": "_Later",
+      "roles": [
+        "나중에"
+      ]
+    },
+    "commonvoice/ka/pages/datasets.ftl#download": {
+      "key": "download",
+      "english": "Download",
+      "korean": "다운로드",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ka/pages/datasets.ftl"
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/5aed754f0aa692e2": {
+      "component": "po",
+      "context": "",
+      "korean": "닫기",
+      "msgid": "Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "wikt/addition": {
+      "url": "https://en.wiktionary.org/wiki/addition#English"
+    },
+    "wikt/action": {
+      "url": "https://en.wiktionary.org/wiki/action#English"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "commonvoice/ka/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ka/pages/demo.ftl"
+    },
+    "ui/gnome-builder": {
+      "sha256": "4687b93c47cd1e33665a2dc503790b6213ee827872fc004d978d14bcbfa9b495",
+      "url": "https://download.gnome.org/sources/gnome-builder/47/gnome-builder-47.2.tar.xz"
+    },
+    "ui/gnome-builder/082e5901231d2767": {
+      "component": "po",
+      "context": "",
+      "korean": "라이브러리",
+      "msgid": "Library",
+      "roles": [
+        "라이브러리"
+      ]
+    },
+    "wikt/deadline": {
+      "url": "https://en.wiktionary.org/wiki/deadline#English"
+    },
+    "ui/libreoffice/7fd4c35f8df13346": {
+      "component": "svx",
+      "context": "RID_SVXSTR_RECOVERYONLY_FINISH",
+      "korean": "마침(~F)",
+      "msgid": "~Finish",
+      "roles": [
+        "마침"
+      ]
+    },
+    "ui/gtk/0e4d38536d49d9ad": {
+      "component": "po",
+      "context": "",
+      "korean": "명령행",
+      "msgid": "Command Line",
+      "roles": [
+        "명령줄"
+      ]
+    },
+    "ui/libreoffice/26e52601a5874f73": {
+      "component": "cui",
+      "context": "optctlpage|numerals",
+      "korean": "문맥",
+      "msgid": "Context",
+      "roles": [
+        "문맥"
+      ]
+    },
+    "wikt/documentation": {
+      "url": "https://en.wiktionary.org/wiki/documentation#English"
+    },
+    "ui/gtk/60041dd87409b06f": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "방향",
+      "msgid": "Direction",
+      "roles": [
+        "방향"
+      ]
+    },
+    "ui/libreoffice/955a34cb783ae2f2": {
+      "component": "sc",
+      "context": "randomnumbergenerator|distribution-label",
+      "korean": "배포:",
+      "msgid": "Distribution:",
+      "roles": [
+        "배포"
+      ]
+    },
+    "ui/gnome-builder/2e4ccfc79b3aa5bd": {
+      "component": "po",
+      "context": "",
+      "korean": "변수",
+      "msgid": "Variable",
+      "roles": [
+        "변수"
+      ]
+    },
+    "ui/gtk/c3d9f540b5890330": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "변환(_C)",
+      "msgid": "_Convert",
+      "roles": [
+        "변환"
+      ]
+    },
+    "ui/libreoffice/1bac23feaf43a440": {
+      "component": "sfx2",
+      "context": "STR_PDF_EXPORT_SEND",
+      "korean": "보내기",
+      "msgid": "Send",
+      "roles": [
+        "보내기"
+      ]
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "ui/gnome-builder/10c8df11ffcf6506": {
+      "component": "po",
+      "context": "",
+      "korean": "사용자",
+      "msgid": "User",
+      "roles": [
+        "사용자"
+      ]
+    },
+    "ui/libreoffice/6115ee9293292e86": {
+      "component": "svtools",
+      "context": "STR_SVT_COLLATE_DICTIONARY",
+      "korean": "사전",
+      "msgid": "Dictionary",
+      "roles": [
+        "사전"
+      ]
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "ui/libreoffice/4db13c920910af6d": {
+      "component": "sc",
+      "context": "movecopysheet|newNameLabel",
+      "korean": "새 이름(_N)",
+      "msgid": "New _name",
+      "roles": [
+        "새이름"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "ui/libreoffice/74ec0397d624d287": {
+      "component": "sfx2",
+      "context": "STR_GID_FORMAT",
+      "korean": "서식",
+      "msgid": "Format",
+      "roles": [
+        "서식"
+      ]
+    },
+    "ui/gnome-builder/36befdc988bb98fc": {
+      "component": "po",
+      "context": "",
+      "korean": "선언",
+      "msgid": "Declaration",
+      "roles": [
+        "선언"
+      ]
+    },
+    "wikt/success": {
+      "url": "https://en.wiktionary.org/wiki/success#English"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "ui/libreoffice/c195335caddc066e": {
+      "component": "dbaccess",
+      "context": "generalspecialjdbcdetailspage|socketLabel",
+      "korean": "소켓:",
+      "msgid": "Socket:",
+      "roles": [
+        "소켓"
+      ]
+    },
+    "wikt/speed": {
+      "url": "https://en.wiktionary.org/wiki/speed#English"
+    },
+    "ui/libreoffice/c9c4ca6370b242f4": {
+      "component": "svx",
+      "context": "chinesedictionary|modify",
+      "korean": "수정(_M)",
+      "msgid": "_Modify",
+      "roles": [
+        "수정"
+      ]
+    },
+    "ui/libreoffice/140db5c02f36512e": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "아래",
+      "msgid": "Bottom",
+      "roles": [
+        "아래"
+      ]
+    },
+    "ui/gtk/4785f10a2c018e65": {
+      "component": "po",
+      "context": "",
+      "korean": "연결(_N)",
+      "msgid": "Co_nnect",
+      "roles": [
+        "연결"
+      ]
+    },
+    "ui/gtk/70056d64bcdbfcce": {
+      "component": "po",
+      "context": "",
+      "korean": "연결 끊기",
+      "msgid": "Disconnect",
+      "roles": [
+        "연결끊기"
+      ]
+    },
+    "ui/gtk/f357a636d8d50424": {
+      "component": "po",
+      "context": "",
+      "korean": "연결됨",
+      "msgid": "Connected",
+      "roles": [
+        "연결됨"
+      ]
+    },
+    "ui/gtk/37641390454eacb7": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "열기(_O)",
+      "msgid": "_Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "ui/nautilus": {
+      "sha256": "cda3f3ef758c682259cec0be96bc6515c03ecd298b798073ad6f03b0faa7c710",
+      "url": "https://download.gnome.org/sources/nautilus/47/nautilus-47.6.tar.xz"
+    },
+    "ui/nautilus/9538a137951cd508": {
+      "component": "po",
+      "context": "",
+      "korean": "예제: ",
+      "msgid": "Examples: ",
+      "roles": [
+        "예제"
+      ]
+    },
+    "ui/gtk/dc45e90c35588b8b": {
+      "component": "po",
+      "context": "",
+      "korean": "오류",
+      "msgid": "Error",
+      "roles": [
+        "오류"
+      ]
+    },
+    "ui/libreoffice/a676c1110a71c34f": {
+      "component": "dbaccess",
+      "context": "STR_EXCEPTION_ERRORCODE",
+      "korean": "오류 코드",
+      "msgid": "Error code",
+      "roles": [
+        "오류값"
+      ]
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "ui/nautilus/520c20785188294a": {
+      "component": "po",
+      "context": "",
+      "korean": "운영체제",
+      "msgid": "Operating System",
+      "roles": [
+        "운영체제",
+        "체계"
+      ]
+    },
+    "ui/gnome-builder/fc37207c12ba0519": {
+      "component": "po",
+      "context": "",
+      "korean": "웹",
+      "msgid": "Web",
+      "roles": [
+        "웹"
+      ]
+    },
+    "ui/libreoffice/249f07f66cac5ce9": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "위",
+      "msgid": "Top",
+      "roles": [
+        "위"
+      ]
+    },
+    "ui/libreoffice/c2742fbd8c63866e": {
+      "component": "sfx2",
+      "context": "editdurationdialog|negative",
+      "korean": "음수(_N)",
+      "msgid": "_Negative",
+      "roles": [
+        "음수"
+      ]
+    },
+    "ui/libreoffice/b47c51753ad55bac": {
+      "component": "cui",
+      "context": "numberingoptionspage|suffixft",
+      "korean": "이후:",
+      "msgid": "After:",
+      "roles": [
+        "이후"
+      ]
+    },
+    "ui/glib": {
+      "sha256": "05c2031f9bdf6b5aba7a06ca84f0b4aced28b19bf1b50c6ab25cc675277cbc3f",
+      "url": "https://download.gnome.org/sources/glib/2.82/glib-2.82.5.tar.xz"
+    },
+    "ui/glib/ba23e6e8b44596bf": {
+      "component": "po",
+      "context": "",
+      "korean": "인수:\n",
+      "msgid": "Arguments:\n",
+      "roles": [
+        "인수"
+      ]
+    },
+    "ui/libreoffice/f4f43a0b999be8b3": {
+      "component": "sc",
+      "context": "SCSTR_QHELP_INPUTWND",
+      "korean": "입력줄",
+      "msgid": "Input line",
+      "roles": [
+        "입력줄"
+      ]
+    },
+    "wikt/data": {
+      "url": "https://en.wiktionary.org/wiki/data#English"
+    },
+    "wd/Q251": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q251.json",
+      "revision": 2582093256
+    },
+    "ui/libreoffice/95fd8b8a9332b1a8": {
+      "component": "svx",
+      "context": "RID_SVXSTR_ERR_OLD_PASSWD",
+      "korean": "잘못된 암호",
+      "msgid": "Invalid password",
+      "roles": [
+        "잘못된암호"
+      ]
+    },
+    "ui/libreoffice/9eb54facc7255ac2": {
+      "component": "dbaccess",
+      "context": "generalspecialjdbcdetailspage|label3",
+      "korean": "포트 번호(_P):",
+      "msgid": "_Port number:",
+      "roles": [
+        "접속번호"
+      ]
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "ui/libreoffice/407d857343cd6c8e": {
+      "component": "dbaccess",
+      "context": "querypropertiesdialog|limit-label",
+      "korean": "제한:",
+      "msgid": "Limit:",
+      "roles": [
+        "제한"
+      ]
+    },
+    "wikt-native/Georgian/ფარჩა": {
+      "url": "https://en.wiktionary.org/wiki/%E1%83%A4%E1%83%90%E1%83%A0%E1%83%A9%E1%83%90#Georgian",
+      "language": "ka"
+    },
+    "ui/libreoffice/63e3e04968c904ad": {
+      "component": "svx",
+      "context": "adddataitemdialog|calculatecond",
+      "korean": "조건",
+      "msgid": "Condition",
+      "roles": [
+        "조건"
+      ]
+    },
+    "wikt-native/Georgian/ტიპი": {
+      "url": "https://en.wiktionary.org/wiki/%E1%83%A2%E1%83%98%E1%83%9E%E1%83%98#Georgian",
+      "language": "ka"
+    },
+    "ui/gtk/aa70ae276ed11a54": {
+      "component": "po",
+      "context": "",
+      "korean": "주소",
+      "msgid": "Address",
+      "roles": [
+        "주소"
+      ]
+    },
+    "ui/gnome-builder/4b263fde009f481f": {
+      "component": "po",
+      "context": "",
+      "korean": "주소 범위",
+      "msgid": "Address Range",
+      "roles": [
+        "주소범위"
+      ]
+    },
+    "ui/gnome-builder/9fdd8e72d6da9130": {
+      "component": "po",
+      "context": "",
+      "korean": "줄",
+      "msgid": "Line",
+      "roles": [
+        "줄"
+      ]
+    },
+    "ui/gtk/6ffda5fd75fe43e2": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "중지(_S)",
+      "msgid": "_Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "ui/gtk/14b30289393fb03b": {
+      "component": "po",
+      "context": "",
+      "korean": "지금(_N)",
+      "msgid": "_Now",
+      "roles": [
+        "지금"
+      ]
+    },
+    "commonvoice/ka/pages/common.ftl#delete": {
+      "key": "delete",
+      "english": "Delete",
+      "korean": "삭제",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ka/pages/common.ftl"
+    },
+    "wikt/difference": {
+      "url": "https://en.wiktionary.org/wiki/difference#English"
+    },
+    "ui/libreoffice/9f9fa95c9ef33971": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_TRUE",
+      "korean": "참",
+      "msgid": "True",
+      "roles": [
+        "참"
+      ]
+    },
+    "ui/gtk/528cf8107333e52d": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "창",
+      "msgid": "Window",
+      "roles": [
+        "창"
+      ]
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "wikt-native/Georgian/მაქსიმუმი": {
+      "url": "https://en.wiktionary.org/wiki/%E1%83%9B%E1%83%90%E1%83%A5%E1%83%A1%E1%83%98%E1%83%9B%E1%83%A3%E1%83%9B%E1%83%98#Georgian",
+      "language": "ka"
+    },
+    "wikt/minimum": {
+      "url": "https://en.wiktionary.org/wiki/minimum#English"
+    },
+    "ui/gtk/84220478db5f0902": {
+      "component": "po",
+      "context": "",
+      "korean": "출력",
+      "msgid": "output",
+      "roles": [
+        "출력"
+      ]
+    },
+    "ui/gnome-builder/d3cfd7d4cf197935": {
+      "component": "po",
+      "context": "",
+      "korean": "컴파일러",
+      "msgid": "Compiler",
+      "roles": [
+        "컴파일러"
+      ]
+    },
+    "wikt/size": {
+      "url": "https://en.wiktionary.org/wiki/size#English"
+    },
+    "ui/gnome-builder/e996a4f0adf18a4c": {
+      "component": "po",
+      "context": "",
+      "korean": "터미널",
+      "msgid": "Terminal",
+      "roles": [
+        "터미널"
+      ]
+    },
+    "wikt-native/Georgian/კომუნიკაცია": {
+      "url": "https://en.wiktionary.org/wiki/%E1%83%99%E1%83%9D%E1%83%9B%E1%83%A3%E1%83%9C%E1%83%98%E1%83%99%E1%83%90%E1%83%AA%E1%83%98%E1%83%90#Georgian",
+      "language": "ka"
+    },
+    "ui/libreoffice/cc89a04692e5af71": {
+      "component": "starmath",
+      "context": "RID_UI_SYMBOLSET_NAMES",
+      "korean": "특수",
+      "msgid": "Special",
+      "roles": [
+        "특수"
+      ]
+    },
+    "ui/libreoffice/a923eaa06550fd8c": {
+      "component": "cui",
+      "context": "spellingdialog|insert",
+      "korean": "특수 문자",
+      "msgid": "Special Character",
+      "roles": [
+        "특수문자"
+      ]
+    },
+    "wd/Q28865": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q28865.json",
+      "revision": 2579905709
+    },
+    "wikt/file": {
+      "url": "https://en.wiktionary.org/wiki/file#English"
+    },
+    "ui/gtk/beed4b8dd9c53e3d": {
+      "component": "po",
+      "context": "",
+      "korean": "파일시스템",
+      "msgid": "File System",
+      "roles": [
+        "파일체계"
+      ]
+    },
+    "wikt-native/Georgian/ნოტაცია": {
+      "url": "https://en.wiktionary.org/wiki/%E1%83%9C%E1%83%9D%E1%83%A2%E1%83%90%E1%83%AA%E1%83%98%E1%83%90#Georgian",
+      "language": "ka"
+    },
+    "ui/gtk/c2bab480a2dd1121": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "플래그",
+      "msgid": "Flags",
+      "roles": [
+        "플래그"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    },
+    "wikt/sum": {
+      "url": "https://en.wiktionary.org/wiki/sum#English"
+    },
+    "wikt/screen": {
+      "url": "https://en.wiktionary.org/wiki/screen#English"
+    },
+    "ui/gtk/bf46653e269a7507": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "활성",
+      "msgid": "Active",
+      "roles": [
+        "활성"
+      ]
+    },
+    "ui/libreoffice/9b8c49f563888432": {
+      "component": "desktop",
+      "context": "RID_CTX_ITEM_ENABLE",
+      "korean": "활성화(~E)",
+      "msgid": "~Enable",
+      "roles": [
+        "활성화"
+      ]
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_სიტყვა",
+      "subject_role": "단어",
+      "attestation": [
+        "სიტყვა",
+        "wikt-native/Georgian",
+        {
+          "entry_language": "Georgian",
+          "form": "სიტყუაჲ",
+          "language": "oge",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Georgian/სიტყვა": {
+          "url": "https://en.wiktionary.org/wiki/%E1%83%A1%E1%83%98%E1%83%A2%E1%83%A7%E1%83%95%E1%83%90#Georgian",
+          "language": "ka"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_ენა",
+      "subject_role": "언어",
+      "attestation": [
+        "ენა",
+        "mw/pagelang-language",
+        {
+          "entry_language": "Georgian",
+          "form": "ენაჲ",
+          "language": "oge",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

@@ -1,8 +1,8 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** COM1 직렬 출력과 VGA 80x25 문자 화면. 한글은 직렬 단말에 UTF-8로 출력한다. */
+/** COM1 직렬 출력과 VGA 80x25 문자 Sekirini. 한글은 직렬 단말에 UTF-8로 출력한다. */
 public final class 문자단말 {
     static int sekgobana_go_tsenya_tshedimošo = 0;
-    static int 색 = 7;
+    static int mmala = 7;
 
     static void Lokišetša() {
         sedirišwa_boleng.입출력바이트쓰기(0x3f9, 0);
@@ -24,7 +24,7 @@ public final class 문자단말 {
     static void 지우기() {
         for (int lokela = 0; lokela < 2000; lokela++) {
             sedirišwa_boleng.ngwala_memori(0xb8000 + lokela * 2, 32);
-            sedirišwa_boleng.ngwala_memori(0xb8001 + lokela * 2, 색);
+            sedirišwa_boleng.ngwala_memori(0xb8001 + lokela * 2, mmala);
         }
         sekgobana_go_tsenya_tshedimošo = 0;
         kheusa_boleng();
@@ -48,7 +48,7 @@ public final class 문자단말 {
             }
         } else {
             sedirišwa_boleng.ngwala_memori(0xb8000 + sekgobana_go_tsenya_tshedimošo * 2, boleng < 128 ? boleng : '?');
-            sedirišwa_boleng.ngwala_memori(0xb8001 + sekgobana_go_tsenya_tshedimošo * 2, 색);
+            sedirišwa_boleng.ngwala_memori(0xb8001 + sekgobana_go_tsenya_tshedimošo * 2, mmala);
             sekgobana_go_tsenya_tshedimošo++;
         }
         if (sekgobana_go_tsenya_tshedimošo >= 2000) {
@@ -56,7 +56,7 @@ public final class 문자단말 {
                 sedirišwa_boleng.ngwala_memori(0xb8000 + lokela, sedirišwa_boleng.기억읽기(0xb80a0 + lokela));
             for (int lokela = 1920; lokela < 2000; lokela++) {
                 sedirišwa_boleng.ngwala_memori(0xb8000 + lokela * 2, 32);
-                sedirišwa_boleng.ngwala_memori(0xb8001 + lokela * 2, 색);
+                sedirišwa_boleng.ngwala_memori(0xb8001 + lokela * 2, mmala);
             }
             sekgobana_go_tsenya_tshedimošo = 1920;
         }

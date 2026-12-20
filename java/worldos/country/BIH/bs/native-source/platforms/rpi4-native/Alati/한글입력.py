@@ -59,8 +59,8 @@ class 한글조합:
                 첫소리,가운뎃소리,끝소리 = znak_podaci,'',''
                 Historija = [('','','')]
         elif 끝소리:
-            왼쪽,RIGHT = 끝소리가르기.get(끝소리, ('',끝소리))
-            자신.stanje_kod = 첫소리,가운뎃소리,왼쪽
+            Lijevo,RIGHT = 끝소리가르기.get(끝소리, ('',끝소리))
+            자신.stanje_kod = 첫소리,가운뎃소리,Lijevo
             확정글 = 자신.Tekst()
             첫소리,가운뎃소리,끝소리 = RIGHT,znak_podaci,''
             Historija = [('','',''),(RIGHT,'','')]

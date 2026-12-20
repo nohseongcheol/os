@@ -63,7 +63,7 @@ def 압축풀기(ini_Iliniku_atiq, titiqqat, atiq, imaittuuninga_atuutilik):
                 aqqut = Iliniku_atuutilik.filename.rstrip('/')
                 naammannirarli_aqqut(aqqut, False)
                 if (Iliniku_atuutilik.external_attr >> 16) & 0o170000 == 0o120000:
-                    raise ValueError('심볼릭 링크는 설치할 수 없습니다.')
+                    raise ValueError('심볼릭 링크는 설치할 ᓈᓴᐅᑦ 없습니다.')
                 if Iliniku_atuutilik.filename.endswith('/'):
                     continue
                 if '.dist-info/' in aqqut:

@@ -24,7 +24,7 @@ def Rọ́ọ̀nù():
         상대경로 = 'report.json' if Orúkọ == 'boot' else Orúkọ+'/report.json'
         détà = json.loads((Àfọwọ́sí_ọ̀nà/상대경로).read_text())
         if not détà.get('passed') or détà.get('kernel_sha256') != kánẹ́ẹ̀lì_burú:
-            raise SystemExit('현재 커널에 대한 성공 기록이 필요합니다: '+상대경로)
+            raise SystemExit('현재 커널에 대한 Àṣeyọrí 기록이 필요합니다: '+상대경로)
         기록들[Orúkọ] = {'passed': True, 'report': 상대경로}
     ṣàyẹ̀wò_orúkọ = json.loads((Àfọwọ́sí_ọ̀nà/'naming/report.json').read_text())
     if not ṣàyẹ̀wò_orúkọ['passed'] or not ṣàyẹ̀wò_orúkọ['c_semantic_checked']: raise SystemExit('C 선언을 포함한 명명 검사 필요')
@@ -53,14 +53,14 @@ def Rọ́ọ̀nù():
     if sorted(ṣàyẹ̀wò_ìmúsí_àwòrán['resolutions']) != [[640,480], [1280,720], [1920,1080]]:
         raise SystemExit('640×480, 1280×720, 1920×1080 gangan_détà 화면 시험 필요')
     if 자바검사['korean_library_sha256'] != burú_fáìlì(기준/'dist/jkoros-native-korean.jar'):
-        raise SystemExit('자바 시험 Padà_sẹ́yìn_iye 라이브러리가 바뀌었습니다.')
+        raise SystemExit('Java 시험 Padà_sẹ́yìn_iye 라이브러리가 바뀌었습니다.')
     for Orúkọ in ('한국어통신시험','한국어예외시험'):
         if not any(ìgbéwọlé_iye['name']==Orúkọ and ìgbéwọlé_iye.get('openjdk_output_equal') for ìgbéwọlé_iye in 자바검사['tests']):
             raise SystemExit('OpenJDK 대조 시험 필요: '+Orúkọ)
     예외들 = sorted(ọ̀nà.stem for ọ̀nà in (기준/'한국어자바/한국어/자체').glob('*예외.java'))
     예외기록 = (Àfọwọ́sí_ọ̀nà/'jvm/한국어예외시험.log').read_text().replace('\r\n','\n')
     for Orúkọ in 예외들:
-        if '\n'+Orúkọ+'\n' not in 예외기록: raise SystemExit('예외 생성·잡기·설명 시험 필요: '+Orúkọ)
+        if '\n'+Orúkọ+'\n' not in 예외기록: raise SystemExit('예외 생성·잡기·Ìjúwe 시험 필요: '+Orúkọ)
     명세 = json.loads((기준/'dist/manifest.json').read_text())
     if 명세['image_sha256'] != burú_fáìlì(기준/'dist/jkoros-native-rpi4.img'):
         raise SystemExit('배포 àwòrán_iye burú_fáìlì 불일치')

@@ -36,7 +36,7 @@ extern int notandi_slá_inn(uintptr_t færsla_P, uintptr_t bunki_geymsla, uintpt
 extern void notandi_skila(void);
 extern void 커널중단(const char *) __attribute__((noreturn));
 static uint64_t rót_slóð[512] __attribute__((aligned(4096)));
-static uint64_t 가운데[4][512] __attribute__((aligned(4096)));
+static uint64_t Miðja[4][512] __attribute__((aligned(4096)));
 static uint64_t síða_Listi[notandi_síða_COUNT] __attribute__((aligned(4096)));
 static uint8_t Heimildir_Listi[notandi_síða_COUNT];
 static int Laus, skrá_Listi[16], 리눅스규약;
@@ -101,22 +101,22 @@ static void Stopp_TIMEOUT(void) {
     __asm__ volatile("dsb sy" ::: "memory");
 }
 static void Opna_TIMEOUT(void) {
-    uint64_t 간격 = FREQUENCY * 2, kveikja = 1;
-    마감시각 = klukka_VALUE() + 간격;
-    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(간격), "r"(kveikja) : "memory");
+    uint64_t Millibil = FREQUENCY * 2, kveikja = 1;
+    마감시각 = klukka_VALUE() + Millibil;
+    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(Millibil), "r"(kveikja) : "memory");
 }
 void 사용자체계준비(void) {
     for (unsigned gögn_útiloka = 0; gögn_útiloka < 4; gögn_útiloka++) {
-        rót_slóð[gögn_útiloka] = (uintptr_t)가운데[gögn_útiloka] | 3;
+        rót_slóð[gögn_útiloka] = (uintptr_t)Miðja[gögn_útiloka] | 3;
         for (unsigned 순번 = 0; 순번 < 512; 순번++) {
             uintptr_t slóð = ((uintptr_t)gögn_útiloka << 30) | ((uintptr_t)순번 << 21);
-            가운데[gögn_útiloka][순번] = slóð | 1 | 접근표시 | notandi_Nei_keyra;
-            if (slóð >= 0xfc000000ul) 가운데[gögn_útiloka][순번] |= Nei_keyra_leyfi; // Device-nGnRnE
-            else 가운데[gögn_útiloka][순번] |= 보통기억; // Normal, non-cacheable
+            Miðja[gögn_útiloka][순번] = slóð | 1 | 접근표시 | notandi_Nei_keyra;
+            if (slóð >= 0xfc000000ul) Miðja[gögn_útiloka][순번] |= Nei_keyra_leyfi; // Device-nGnRnE
+            else Miðja[gögn_útiloka][순번] |= 보통기억; // Normal, non-cacheable
         }
     }
     for (unsigned SECOND_VALUE = 0; SECOND_VALUE < notandi_síða_COUNT / 512; SECOND_VALUE++)
-        가운데[0][(notandi_BASE >> 21) + SECOND_VALUE] = (uintptr_t)(síða_Listi + SECOND_VALUE * 512) | 3;
+        Miðja[0][(notandi_BASE >> 21) + SECOND_VALUE] = (uintptr_t)(síða_Listi + SECOND_VALUE * 512) | 3;
     for (unsigned 순번 = 0; 순번 < notandi_síða_COUNT; 순번++) síða_Listi[순번] = (notandi_BASE + 순번 * síðustærð) | kjarni_síða;
     uint64_t Minni_eigind_skrá = 0x4400, slóð_Þýðing_stýring = 32 | (3ul << 12) | (1ul << 23), 체계제어저장값;
     __asm__ volatile("dsb sy; msr mair_el1, %0; msr tcr_el1, %1; msr ttbr0_el1, %2; msr ttbr1_el1, xzr; isb"
@@ -267,7 +267,7 @@ static intptr_t 자체체계호출(notandi_ramma *skrá_færsla_3d0c1245) {
         if (첫째값 == 1 || 첫째값 == 2) {
             uint64_t Opna_úttak=klukka_VALUE();
             for (size_t 순번 = 0; 순번 < stafkóði; 순번++) bretti_rás(첫째값, ((const unsigned char *)SECOND_VALUE)[순번]);
-            /* 큰 tty를 그린 kjarni_VALUE 시간만 돌려준다. EL0 계산 기한은 늘리지 않는다. */
+            /* 큰 tty를 그린 kjarni_VALUE 시간만 돌려준다. EL0 útreikningur 기한은 늘리지 않는다. */
             if(gagnvirkur){
                 마감시각+=klukka_VALUE()-Opna_úttak;
                 __asm__ volatile("msr cntp_cval_el0, %0; isb" :: "r"(마감시각) : "memory");
@@ -363,7 +363,7 @@ static intptr_t 자체체계호출(notandi_ramma *skrá_færsla_3d0c1245) {
         NIÐURSTAÐA=(int32_t)보드글자읽기();
         if(NIÐURSTAÐA==-4096)return NIÐURSTAÐA;
         Opna_TIMEOUT();return NIÐURSTAÐA<0?-11:NIÐURSTAÐA;
-    case 17: { // 유한한 협력 Bíddu_VALUE: 통신 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
+    case 17: { // 유한한 협력 Bíddu_VALUE: Samskipti 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
         if (첫째값 > 100) return -22;
         uint64_t ljúka_TIME = klukka_VALUE() + FREQUENCY * 첫째값 / 1000;
         do { 통신망살피기(); 파일전송살피기(); __asm__ volatile("yield"); } while (klukka_VALUE() < ljúka_TIME);
@@ -384,7 +384,7 @@ static intptr_t 자체체계호출(notandi_ramma *skrá_færsla_3d0c1245) {
     case 21:
         if(stafkóði>127)return -22;if(!사용자범위(SECOND_VALUE,stafkóði*sizeof(uint32_t),0))return -14;
         return 화면글(eigandi_hlutur,첫째값,(const uint32_t *)SECOND_VALUE,stafkóði);
-    case 22: // 화면 Stærð fyrirspurn_VALUE: 0=너비, 1=높이. 사용자에게 주소를 노출하지 않는다.
+    case 22: // 화면 Stærð fyrirspurn_VALUE: 0=breidd, 1=hæð. 사용자에게 주소를 노출하지 않는다.
         if (첫째값 > 1) return -22;
         if (!보드화면기억공간()) return -19;
         return 첫째값 == 0 ? 보드화면너비() : 보드화면높이();
@@ -446,7 +446,7 @@ static intptr_t 자체체계호출(notandi_ramma *skrá_færsla_3d0c1245) {
 }
 #include "리눅스호환.inc"
 static intptr_t 체계호출(notandi_ramma *skrá_færsla_3d0c1245) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(skrá_færsla_3d0c1245) : 자체체계호출(skrá_færsla_3d0c1245);
 }
 static void skila_kjarni(notandi_ramma *skrá_færsla_3d0c1245, int NIÐURSTAÐA) {
@@ -581,3 +581,14 @@ uintptr_t bretti_notandi_staðfesta(void) {
         if (사용자실행파일검사(잘못된실행항목들[순번].gögn, 잘못된실행항목들[순번].Stærð) != 사용자실행파일오류) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(bretti_notandastjórn) board_user_control __attribute__((alias("bretti_notandastjórn")));
+extern __typeof__(bretti_notandi_runa) board_user_run __attribute__((alias("bretti_notandi_runa")));
+extern __typeof__(bretti_notandi_skrá) board_user_file __attribute__((alias("bretti_notandi_skrá")));
+extern __typeof__(bretti_notandi_staðfesta) board_user_validate __attribute__((alias("bretti_notandi_staðfesta")));
+extern __typeof__(notandi_undantekning) user_exception __attribute__((alias("notandi_undantekning")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

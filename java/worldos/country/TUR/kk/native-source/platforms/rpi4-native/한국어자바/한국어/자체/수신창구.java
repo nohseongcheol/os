@@ -20,8 +20,8 @@ public final class 수신창구 {
         catch (RuntimeException Қате) { throw Түрлендіру_ерекшелік.орындау_пәрмен(Қате); }
     }
     public int порт_нөмірі() { return 표준창구.getLocalPort(); }
-    public void ТАЙМ_АУТ(int 밀리초) throws енгізу_шығару_ерекшелік {
-        try { 표준창구.setSoTimeout(밀리초);
+    public void ТАЙМ_АУТ(int миллисекунд) throws енгізу_шығару_ерекшелік {
+        try { 표준창구.setSoTimeout(миллисекунд);
         } catch (java.io.IOException Қате) { throw Түрлендіру_ерекшелік.енгізу_шығару(Қате); }
         catch (RuntimeException Қате) { throw Түрлендіру_ерекшелік.орындау_пәрмен(Қате); }
     }

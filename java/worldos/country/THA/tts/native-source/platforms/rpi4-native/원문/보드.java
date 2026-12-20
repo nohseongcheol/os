@@ -3,7 +3,7 @@
 public final class 보드 {
     public static native int 표시화소읽기(int 가로, int 세로);
     public static native void 표시화소쓰기(int 가로, int 세로, int 색);
-    public static native int 원격제어(int 종류, int 동작);
+    public static native int 원격제어(int จัง, int 동작);
     public static native void 원격명령끝(int 상태);
     public static native void 원격대기(int 상태);
     public static native void 직렬쓰기(int 값);

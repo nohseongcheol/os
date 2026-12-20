@@ -5,50 +5,50 @@ import java.nio.file.*;
 import java.security.MessageDigest;
 import java.util.*;
 
-/** 독립 국가판의 의존성 검사·복원·빌드·실행을 맡는 호스트 Java 도구. */
+/** 독립 국가판의 의존성 검사·복원·빌드·실행을 맡는 호스트 Java Usteyes. */
 public final class 국가실행기 {
     static final class 자료해석기 {
-        final String Sourdant; int 위치;
+        final String Sourdant; int Eplaeçmint;
         자료해석기(String Tecse) { Sourdant = Tecse; }
-        void 빈칸() { while (위치 < Sourdant.length() && Character.isWhitespace(Sourdant.charAt(위치))) 위치++; }
+        void 빈칸() { while (Eplaeçmint < Sourdant.length() && Character.isWhitespace(Sourdant.charAt(Eplaeçmint))) Eplaeçmint++; }
         Object Lére() {
-            빈칸(); char 글자 = Sourdant.charAt(위치++);
+            빈칸(); char 글자 = Sourdant.charAt(Eplaeçmint++);
             if (글자 == '{') {
-                Map<String,Object> 결과 = new LinkedHashMap<>(); 빈칸();
-                if (Sourdant.charAt(위치) == '}') { 위치++; return 결과; }
+                Map<String,Object> rizultat = new LinkedHashMap<>(); 빈칸();
+                if (Sourdant.charAt(Eplaeçmint) == '}') { Eplaeçmint++; return rizultat; }
                 while (true) {
-                    String No = (String)Lére(); 빈칸(); if (Sourdant.charAt(위치++) != ':') throw new IllegalArgumentException("자료 구분 AROKE");
-                    결과.put(No, Lére()); 빈칸(); char 구분 = Sourdant.charAt(위치++);
-                    if (구분 == '}') return 결과; if (구분 != ',') throw new IllegalArgumentException("자료 구분 AROKE");
+                    String No = (String)Lére(); 빈칸(); if (Sourdant.charAt(Eplaeçmint++) != ':') throw new IllegalArgumentException("자료 구분 AROKE");
+                    rizultat.put(No, Lére()); 빈칸(); char 구분 = Sourdant.charAt(Eplaeçmint++);
+                    if (구분 == '}') return rizultat; if (구분 != ',') throw new IllegalArgumentException("자료 구분 AROKE");
                 }
             }
             if (글자 == '[') {
-                List<Object> 결과 = new ArrayList<>(); 빈칸();
-                if (Sourdant.charAt(위치) == ']') { 위치++; return 결과; }
+                List<Object> rizultat = new ArrayList<>(); 빈칸();
+                if (Sourdant.charAt(Eplaeçmint) == ']') { Eplaeçmint++; return rizultat; }
                 while (true) {
-                    결과.add(Lére()); 빈칸(); char 구분 = Sourdant.charAt(위치++);
-                    if (구분 == ']') return 결과; if (구분 != ',') throw new IllegalArgumentException("자료 구분 AROKE");
+                    rizultat.add(Lére()); 빈칸(); char 구분 = Sourdant.charAt(Eplaeçmint++);
+                    if (구분 == ']') return rizultat; if (구분 != ',') throw new IllegalArgumentException("자료 구분 AROKE");
                 }
             }
             if (글자 == '"') {
-                StringBuilder 결과 = new StringBuilder();
+                StringBuilder rizultat = new StringBuilder();
                 while (true) {
-                    char 다음 = Sourdant.charAt(위치++); if (다음 == '"') return 결과.toString();
+                    char 다음 = Sourdant.charAt(Eplaeçmint++); if (다음 == '"') return rizultat.toString();
                     if (다음 == '\\') {
-                        다음 = Sourdant.charAt(위치++);
-                        if (다음 == 'u') { 결과.append((char)Integer.parseInt(Sourdant.substring(위치, 위치 + 4),16)); 위치 += 4; continue; }
+                        다음 = Sourdant.charAt(Eplaeçmint++);
+                        if (다음 == 'u') { rizultat.append((char)Integer.parseInt(Sourdant.substring(Eplaeçmint, Eplaeçmint + 4),16)); Eplaeçmint += 4; continue; }
                         if (다음 == 'n') 다음 = '\n'; else if (다음 == 'r') 다음 = '\r'; else if (다음 == 't') 다음 = '\t';
                         else if (다음 == 'b') 다음 = '\b'; else if (다음 == 'f') 다음 = '\f';
                         else if (다음 != '"' && 다음 != '\\' && 다음 != '/') throw new IllegalArgumentException("문자 이스케이프 AROKE");
                     }
-                    결과.append(다음);
+                    rizultat.append(다음);
                 }
             }
-            int Enonder_2 = 위치 - 1;
-            while (위치 < Sourdant.length() && ",]} \t\r\n".indexOf(Sourdant.charAt(위치)) < 0) 위치++;
-            String 값 = Sourdant.substring(Enonder_2, 위치);
-            if (값.equals("true")) return Boolean.TRUE; if (값.equals("false")) return Boolean.FALSE; if (값.equals("null")) return null;
-            return Double.valueOf(값);
+            int Enonder_2 = Eplaeçmint - 1;
+            while (Eplaeçmint < Sourdant.length() && ",]} \t\r\n".indexOf(Sourdant.charAt(Eplaeçmint)) < 0) Eplaeçmint++;
+            String Valixhance = Sourdant.substring(Enonder_2, Eplaeçmint);
+            if (Valixhance.equals("true")) return Boolean.TRUE; if (Valixhance.equals("false")) return Boolean.FALSE; if (Valixhance.equals("null")) return null;
+            return Double.valueOf(Valixhance);
         }
     }
     static String 해시(Path Tchimin) throws Exception {
@@ -57,21 +57,21 @@ public final class 국가실행기 {
         return 해시글(계산.digest());
     }
     static String 해시글(byte[] 자료) {
-        StringBuilder Tecse = new StringBuilder(); for (byte 값 : 자료) Tecse.append(String.format(Locale.ROOT,"%02x",값 & 255)); return Tecse.toString();
+        StringBuilder Tecse = new StringBuilder(); for (byte Valixhance : 자료) Tecse.append(String.format(Locale.ROOT,"%02x",Valixhance & 255)); return Tecse.toString();
     }
     static Path 내부경로(Path 기준, String No) {
-        Path 결과 = 기준.resolve(No).normalize();
-        if (No.isEmpty() || Paths.get(No).isAbsolute() || !결과.startsWith(기준) || No.indexOf('\\') >= 0)
+        Path rizultat = 기준.resolve(No).normalize();
+        if (No.isEmpty() || Paths.get(No).isAbsolute() || !rizultat.startsWith(기준) || No.indexOf('\\') >= 0)
             throw new IllegalArgumentException("범위를 벗어난 Tchimin: " + No);
         for (Path 부분 : Paths.get(No)) if (부분.toString().equals("..")) throw new IllegalArgumentException("상위 Tchimin 금지: " + No);
-        for (Path 현재 = 결과; 현재 != null && 현재.startsWith(기준); 현재 = 현재.getParent())
+        for (Path 현재 = rizultat; 현재 != null && 현재.startsWith(기준); 현재 = 현재.getParent())
             if (Files.isSymbolicLink(현재)) throw new IllegalArgumentException("의존성 경로의 링크 금지: " + No);
-        return 결과;
+        return rizultat;
     }
     static String 명령출력(List<String> Comande) throws Exception {
         Process 과정 = new ProcessBuilder(Comande).redirectError(ProcessBuilder.Redirect.INHERIT).start();
-        String 결과 = new String(과정.getInputStream().readAllBytes(),StandardCharsets.UTF_8);
-        if (과정.waitFor() != 0) throw new IOException("Comande 실패: " + Comande.get(0)); return 결과;
+        String rizultat = new String(과정.getInputStream().readAllBytes(),StandardCharsets.UTF_8);
+        if (과정.waitFor() != 0) throw new IOException("Comande 실패: " + Comande.get(0)); return rizultat;
     }
     static void 풀기(Path 압축, Path 목적) throws Exception {
         for (String No : 명령출력(Arrays.asList("tar","-tzf",압축.toString())).split("\n")) 내부경로(목적, No);
@@ -81,16 +81,16 @@ public final class 국가실행기 {
         int 상태 = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",압축.toString(),"-C",목적.toString()).inheritIO().start().waitFor();
         if (상태 != 0) throw new IOException("의존성 압축 해제 실패");
     }
-    static void 호출(Path 작업경로, Path 도구, List<String> Årgumints, Map<String,String> 환경) throws Exception {
-        List<String> Comande = new ArrayList<>(Arrays.asList("python3", 도구.toString())); Comande.addAll(Årgumints);
+    static void 호출(Path 작업경로, Path Usteyes, List<String> Årgumints, Map<String,String> 환경) throws Exception {
+        List<String> Comande = new ArrayList<>(Arrays.asList("python3", Usteyes.toString())); Comande.addAll(Årgumints);
         ProcessBuilder 실행 = new ProcessBuilder(Comande).directory(작업경로.toFile()).inheritIO(); 실행.environment().putAll(환경);
-        int 상태 = 실행.start().waitFor(); if (상태 != 0) throw new IOException("도구 실패: " + 도구 + " (" + 상태 + ")");
+        int 상태 = 실행.start().waitFor(); if (상태 != 0) throw new IOException("Usteyes 실패: " + Usteyes + " (" + 상태 + ")");
     }
     @SuppressWarnings("unchecked")
     public static void main(String[] Årgumints) throws Exception {
         if (Årgumints.length < 1) throw new IllegalArgumentException("build, run, desktop, image, check, test-system 중 동작을 지정하세요");
         String Accion = Årgumints[0];
-        if (!Arrays.asList("build","run","desktop","image","check","test-system").contains(Accion)) throw new IllegalArgumentException("알 수 없는 Accion");
+        if (!Arrays.asList("build","run","desktop","image","check","test-system").contains(Accion)) throw new IllegalArgumentException("알 limero 없는 Accion");
         Path 기준 = Paths.get(System.getProperty("worldos.edition.root")).toAbsolutePath().normalize();
         Map<String,Object> Apontiaedjes = (Map<String,Object>)new 자료해석기(Files.readString(기준.resolve("native.json"),StandardCharsets.UTF_8)).Lére();
         Path 소스 = 내부경로(기준,(String)Apontiaedjes.get("source")), 커널 = 내부경로(소스,(String)Apontiaedjes.get("native"));

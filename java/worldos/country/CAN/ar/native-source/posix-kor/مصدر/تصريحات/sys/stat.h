@@ -21,5 +21,5 @@ struct stat {
 #define S_ISREG(قيمة) (((قيمة) & S_IFMT) == S_IFREG)
 #define S_ISCHR(قيمة) (((قيمة) & S_IFMT) == S_IFCHR)
 #define S_ISSOCK(قيمة) (((قيمة) & S_IFMT) == S_IFSOCK)
-int fstat(int 파일서술자, struct stat *حالة_قيمة);
+int fstat(int واصف_الملف, struct stat *حالة_قيمة);
 #endif

@@ -3,7 +3,7 @@
 #include "파일규약.h"
 #define 편집용량 16384
 static unsigned char Teks[편집용량],ontdoen_data[편집용량],복사자료[편집용량],maatreël_data[1024];
-static int lengte_VALUE,INDEX_VALUE,맨위,왼쪽,변경됨,voeg_in,ontdoen_lengte,위쪽,ontdoen_Veranderings,되돌림있음,geval_lengte,사용량,COLUMNS=68,ry_COUNT=19;
+static int lengte_VALUE,INDEX_VALUE,맨위,links,변경됨,voeg_in,ontdoen_lengte,위쪽,ontdoen_Veranderings,되돌림있음,geval_lengte,사용량,COLUMNS=68,ry_COUNT=19;
 static char lêer_inskrywing_naam[64],Opdrag[128],FIND_inskrywing[128];
 static const char *알림문="NORMAL  i:insert  :w:save  :q:quit";
 static unsigned hangend_Sleutel;
@@ -17,24 +17,24 @@ static int 이전항목(int data_plaas){if(data_plaas){data_plaas--;while(data_p
 static int Volgende_item(int data_plaas){if(data_plaas<lengte_VALUE){data_plaas++;while(data_plaas<lengte_VALUE&&(Teks[data_plaas]&192)==128)data_plaas++;}return data_plaas;}
 static int Loop(int data_plaas){while(data_plaas>0&&Teks[data_plaas-1]!='\n')data_plaas--;return data_plaas;}
 static int beëindig_OFFSET(int data_plaas){while(data_plaas<lengte_VALUE&&Teks[data_plaas]!='\n')data_plaas++;return data_plaas;}
-static int 너비(unsigned karakterkode){return karakterkode>=196?2:1;}
-static int kolom(int data_plaas){int karakterkode=0;for(int 순번=Loop(data_plaas);순번<data_plaas;순번=Volgende_item(순번))karakterkode+=Teks[순번]=='\t'?4-karakterkode%4:너비(Teks[순번]);return karakterkode;}
+static int breedte(unsigned karakterkode){return karakterkode>=196?2:1;}
+static int kolom(int data_plaas){int karakterkode=0;for(int 순번=Loop(data_plaas);순번<data_plaas;순번=Volgende_item(순번))karakterkode+=Teks[순번]=='\t'?4-karakterkode%4:breedte(Teks[순번]);return karakterkode;}
 static void kontrolepunt(void){for(int 순번=0;순번<lengte_VALUE;순번++)ontdoen_data[순번]=Teks[순번];ontdoen_lengte=lengte_VALUE;위쪽=INDEX_VALUE;ontdoen_Veranderings=변경됨;되돌림있음=1;}
 static void 바이트지우기(int 출발위치,int 도착위치){kontrolepunt();for(int 순번=도착위치;순번<lengte_VALUE;순번++)Teks[출발위치+순번-도착위치]=Teks[순번];lengte_VALUE-=도착위치-출발위치;INDEX_VALUE=출발위치;변경됨=1;}
 static int 덧붙이기(const unsigned char *string_data,int item_COUNT){if(item_COUNT>편집용량-lengte_VALUE){알림문="File full (16384 bytes)";return 0;}kontrolepunt();for(int 순번=lengte_VALUE-1;순번>=INDEX_VALUE;순번--)Teks[순번+item_COUNT]=Teks[순번];for(int 순번=0;순번<item_COUNT;순번++)Teks[INDEX_VALUE+순번]=string_data[순번];lengte_VALUE+=item_COUNT;INDEX_VALUE+=item_COUNT;변경됨=1;return 1;}
-static void Vertikaal(int 차이){int kolom_plaas=kolom(INDEX_VALUE),data_plaas=Loop(INDEX_VALUE);if(차이<0){if(!data_plaas)return;data_plaas=Loop(data_plaas-1);}else{data_plaas=beëindig_OFFSET(data_plaas);if(data_plaas==lengte_VALUE)return;data_plaas++;}int karakterkode=0;while(data_plaas<lengte_VALUE&&Teks[data_plaas]!='\n'&&karakterkode<kolom_plaas){karakterkode+=Teks[data_plaas]=='\t'?4-karakterkode%4:너비(Teks[data_plaas]);data_plaas=Volgende_item(data_plaas);}INDEX_VALUE=data_plaas;}
+static void Vertikaal(int 차이){int kolom_plaas=kolom(INDEX_VALUE),data_plaas=Loop(INDEX_VALUE);if(차이<0){if(!data_plaas)return;data_plaas=Loop(data_plaas-1);}else{data_plaas=beëindig_OFFSET(data_plaas);if(data_plaas==lengte_VALUE)return;data_plaas++;}int karakterkode=0;while(data_plaas<lengte_VALUE&&Teks[data_plaas]!='\n'&&karakterkode<kolom_plaas){karakterkode+=Teks[data_plaas]=='\t'?4-karakterkode%4:breedte(Teks[data_plaas]);data_plaas=Volgende_item(data_plaas);}INDEX_VALUE=data_plaas;}
 static void 화면그리기(void){
     if(INDEX_VALUE>lengte_VALUE)INDEX_VALUE=lengte_VALUE;if(맨위>INDEX_VALUE)맨위=Loop(INDEX_VALUE);맨위=Loop(맨위);
     int ry_plaas=0;for(int 순번=맨위;순번<INDEX_VALUE;순번++)if(Teks[순번]=='\n')ry_plaas++;
     while(ry_plaas>=ry_COUNT-1){맨위=beëindig_OFFSET(맨위);if(맨위<lengte_VALUE)맨위++;ry_plaas--;}
-    int kolom_plaas=kolom(INDEX_VALUE);if(kolom_plaas<왼쪽)왼쪽=kolom_plaas;if(kolom_plaas-왼쪽>=COLUMNS-1)왼쪽=kolom_plaas-COLUMNS+2;
+    int kolom_plaas=kolom(INDEX_VALUE);if(kolom_plaas<links)links=kolom_plaas;if(kolom_plaas-links>=COLUMNS-1)links=kolom_plaas-COLUMNS+2;
     글내보내기("\033[?25l");int data_plaas=맨위;
     for(int 반환값=0;반환값<ry_COUNT-1;반환값++){
         skuif_VALUE(반환값+1,1);글내보내기("\033[0m\033[2K");int karakterkode=0,그려진상태=0;
         if(data_plaas>=lengte_VALUE&&반환값>ry_plaas){글내보내기("\033[90m~\033[0m");continue;}
         while(data_plaas<lengte_VALUE&&Teks[data_plaas]!='\n'){
-            int Volgende_OFFSET=Volgende_item(data_plaas),너비값=Teks[data_plaas]=='\t'?4-karakterkode%4:너비(Teks[data_plaas]);
-            if(karakterkode>=왼쪽&&karakterkode-왼쪽+너비값<COLUMNS){
+            int Volgende_OFFSET=Volgende_item(data_plaas),너비값=Teks[data_plaas]=='\t'?4-karakterkode%4:breedte(Teks[data_plaas]);
+            if(karakterkode>=links&&karakterkode-links+너비값<COLUMNS){
                 if(Teks[data_plaas]=='\t'){for(int 안쪽순번=0;안쪽순번<너비값;안쪽순번++)greep_data(' ');}else if(Teks[data_plaas]<32||Teks[data_plaas]==127){greep_data('?');}else for(int 안쪽순번=data_plaas;안쪽순번<Volgende_OFFSET;안쪽순번++)greep_data(Teks[안쪽순번]);그려진상태+=너비값;
             }karakterkode+=너비값;data_plaas=Volgende_OFFSET;
         }
@@ -45,7 +45,7 @@ static void 화면그리기(void){
     글내보내기("L");int lyn=1;for(int 순번=0;순번<INDEX_VALUE;순번++)if(Teks[순번]=='\n')lyn++;수치(lyn);글내보내기(" ");
     // A second status is printed only when it fits; command/message is ASCII.
     if(알림문){int item_COUNT=0;글내보내기(" | ");while(알림문[item_COUNT]&&item_COUNT<20)greep_data(알림문[item_COUNT++]);}
-    stand_foto=0;글내보내기("\033[0m");skuif_VALUE(ry_plaas+1,kolom_plaas-왼쪽+1);글내보내기("\033[?25h");출력비우기();
+    stand_foto=0;글내보내기("\033[0m");skuif_VALUE(ry_plaas+1,kolom_plaas-links+1);글내보내기("\033[?25h");출력비우기();
 }
 static int 누름값(void){
     if(hangend_Sleutel){int 셋째순번=hangend_Sleutel;hangend_Sleutel=0;return 셋째순번;}

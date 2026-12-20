@@ -21,8 +21,8 @@ public final class тоташу {
         } catch (java.io.IOException Хата) { throw 예외변환.К_Ч(Хата); }
         catch (RuntimeException Хата) { throw 예외변환.үтәргә_команда(Хата); }
     }
-    public void КӨТҮВАКЫТЫЧЫГУ(int 밀리초) throws 입출력예외 {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void КӨТҮВАКЫТЫЧЫГУ(int миллисекунд) throws 입출력예외 {
+        try { 표준연결.setSoTimeout(миллисекунд);
         } catch (java.io.IOException Хата) { throw 예외변환.К_Ч(Хата); }
         catch (RuntimeException Хата) { throw 예외변환.үтәргә_команда(Хата); }
     }

@@ -3,7 +3,7 @@ package iNingizimu_Afrika.JZafOS.ikhenela;
 
 import iNingizimu_Afrika.JZafOS.기억공간.inkumbulo_imeneja;
 import iNingizimu_Afrika.JZafOS.기억공간.ikhasi_imeneja;
-import iNingizimu_Afrika.JZafOS.입력.입력관리자;
+import iNingizimu_Afrika.JZafOS.Umfakela.입력관리자;
 import iNingizimu_Afrika.JZafOS.작업.Inqubo_inani;
 import iNingizimu_Afrika.JZafOS.작업.배정기;
 import iNingizimu_Afrika.JZafOS.체계호출.체계호출;

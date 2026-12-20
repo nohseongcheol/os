@@ -17,10 +17,10 @@ from uitvoer_bevel import Opdrag
 from local_input import create
 
 
-def EXACT_VALUE(소켓, Grootte):
+def EXACT_VALUE(Sok, Grootte):
     data = bytearray()
     while len(data) < Grootte:
-        조각 = 소켓.recv(Grootte - len(data))
+        조각 = Sok.recv(Grootte - len(data))
         if not 조각: raise EOFError()
         data.extend(조각)
     return bytes(data)
@@ -96,11 +96,11 @@ class sleutelbord:
 
 class KOPPEL_werkskerm:
     def __init__(자신, Proses):
-        자신.Proses=Proses; 자신.잠금=threading.Lock(); 자신.준비완료=False; 자신.Terminaal=False; 자신.시작화면=False; 자신.닫힘=False
+        자신.Proses=Proses; 자신.Grendel=threading.Lock(); 자신.준비완료=False; 자신.Terminaal=False; 자신.시작화면=False; 자신.닫힘=False
 
     def e_pos(자신, data):
         if not data or 자신.닫힘: return
-        with 자신.잠금:
+        with 자신.Grendel:
             try: 자신.Proses.stdin.write(data); 자신.Proses.stdin.flush()
             except (BrokenPipeError, ValueError): pass
 
@@ -127,16 +127,16 @@ class KOPPEL_werkskerm:
         이전단추=0
         try:
             bediener_VALUE.connect(str(Pad))
-            # 초기 협상은 순서대로 끝낸다. 이후 Afvoer 가닥만 클라이언트에 쓴다.
+            # 초기 협상은 순서대로 끝낸다. Ná Afvoer 가닥만 클라이언트에 쓴다.
             kliënt.sendall(EXACT_VALUE(bediener_VALUE,12))
-            판번호=EXACT_VALUE(kliënt,12)
-            if 판번호 not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
-            bediener_VALUE.sendall(판번호)
+            Weergawe=EXACT_VALUE(kliënt,12)
+            if Weergawe not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
+            bediener_VALUE.sendall(Weergawe)
             item_COUNT=EXACT_VALUE(bediener_VALUE,1);kliënt.sendall(item_COUNT+EXACT_VALUE(bediener_VALUE,item_COUNT[0]))
             Sekuriteit=EXACT_VALUE(kliënt,1)
             if Sekuriteit!=b'\x01': raise ValueError('unexpected security type')
             bediener_VALUE.sendall(Sekuriteit)
-            if 판번호==b'RFB 003.008\n':kliënt.sendall(EXACT_VALUE(bediener_VALUE,4))
+            if Weergawe==b'RFB 003.008\n':kliënt.sendall(EXACT_VALUE(bediener_VALUE,4))
             bediener_VALUE.sendall(EXACT_VALUE(kliënt,1))
             초기값=EXACT_VALUE(bediener_VALUE,24)
             kliënt.sendall(초기값+EXACT_VALUE(bediener_VALUE,struct.unpack('>I',초기값[20:])[0]))
@@ -153,10 +153,10 @@ class KOPPEL_werkskerm:
                             if verskuilde_VALUE:kliënt.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             kliënt.sendall(bytes([kategorie_VALUE])+머리)
                             for _ in range(inskrywing_COUNT):
-                                사각형=EXACT_VALUE(bediener_VALUE,12);가로,Vertikaal_plaas,폭,높이,enkodering_VALUE=struct.unpack('>HHHHi',사각형)
+                                사각형=EXACT_VALUE(bediener_VALUE,12);가로,Vertikaal_plaas,폭,hoogte,enkodering_VALUE=struct.unpack('>HHHHi',사각형)
                                 if enkodering_VALUE!=0:raise ValueError('unexpected framebuffer encoding: '+str(enkodering_VALUE))
                                 kliënt.sendall(사각형)
-                                남음=폭*높이*화소바이트
+                                남음=폭*hoogte*화소바이트
                                 while 남음:
                                     data=EXACT_VALUE(bediener_VALUE,min(남음,65536));kliënt.sendall(data);남음-=len(data)
                         elif kategorie_VALUE==1:
@@ -225,13 +225,13 @@ class KOPPEL_werkskerm:
         except (OSError,EOFError,ValueError) as Fout:
             if str(Fout): print('VNC client:',Fout,file=sys.stderr,flush=True)
         finally:
-            for 소켓 in (kliënt,bediener_VALUE):
-                try: 소켓.shutdown(socket.SHUT_RDWR)
+            for Sok in (kliënt,bediener_VALUE):
+                try: Sok.shutdown(socket.SHUT_RDWR)
                 except OSError: pass
-                소켓.close()
+                Sok.close()
 
 
-def ry_werkskerm(접속번호=5902, Netwerk=False, 파일전송접속번호=2121, 전달규칙들=(), resolusie_VALUE=(640, 480), gas_adres=None, hou_adres='127.0.0.1'):
+def ry_werkskerm(Poortnommer=5902, Netwerk=False, 파일전송접속번호=2121, 전달규칙들=(), resolusie_VALUE=(640, 480), gas_adres=None, hou_adres='127.0.0.1'):
     with ExitStack() as Hulpbronne, tempfile.TemporaryDirectory(prefix='jkoros-desktop-') as 작업경로:
         Netwerk_brug_inskrywing = None
         if Netwerk:
@@ -240,7 +240,7 @@ def ry_werkskerm(접속번호=5902, Netwerk=False, 파일전송접속번호=2121
         Pad=Path(작업경로)/'display.sock'
         with socket.socket() as 수신창구:
             수신창구.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
-            수신창구.bind(('127.0.0.1',접속번호)); 수신창구.listen(1); 수신창구.settimeout(.2)
+            수신창구.bind(('127.0.0.1',Poortnommer)); 수신창구.listen(1); 수신창구.settimeout(.2)
             원격화면접속번호=수신창구.getsockname()[1]
             if Netwerk_brug_inskrywing and (원격화면접속번호==파일전송접속번호 or 50000<=원격화면접속번호<=50007 or any(통신규약=='tcp' and hou==원격화면접속번호 for 통신규약,hou,_ in Netwerk_brug_inskrywing.전달규칙들)):
                 raise ValueError('VNC port conflicts with an FTP/TCP forwarding port')

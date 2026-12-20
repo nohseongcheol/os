@@ -25,8 +25,8 @@ def Suorita_2():
             while merkintä not in data:
                 if time.monotonic()>lopettaa_puhelu_SIIRTYMÄ or Prosessi.poll() is not None: raise AssertionError('UART timeout/exit: '+data.decode('utf-8','replace'))
                 for 누름값,_ in 준비살피미.select(.1):
-                    조각=누름값.fileobj.read(4096)
-                    if 조각: data.extend(조각); transkriptio.extend(조각)
+                    fragmentti=누름값.fileobj.read(4096)
+                    if fragmentti: data.extend(fragmentti); transkriptio.extend(fragmentti)
                 if b'PANIC:' in data or b'FAIL ' in data: raise AssertionError(data)
             return data.decode('utf-8','replace').replace('\r\n','\n')
         def lähettää(data, merkintä=b'jkoros-native> '):
@@ -72,11 +72,11 @@ def Suorita_2():
             liittymä('echo recovered | wc -c','10\n')
             liittymä("python -c 'import jkoros; print(jkoros.read("+'"/작업/ohjelma_f5044b9b.txt"'+"))'",'456','exit 0')
             liittymä('cd /; javac Hello.java','Compiled:','exit 0')
-            liittymä('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in tiedoston_nimi('/작업/자바.txt')
+            liittymä('java Hello > /작업/Java.txt'); assert '안녕하세요'.encode() in tiedoston_nimi('/작업/Java.txt')
             liittymä('cd 작업; echo "echo script > suoritus_KR" > komento.sh; echo "false || echo recovered >> suoritus_KR" >> komento.sh; sh komento.sh')
             assert tiedoston_nimi('suoritus_KR')==b'script\nrecovered\n'
             liittymä('rm suoritus_KR; echo "exit 7" > Lopeta_ohjelma.sh; sh Lopeta_ohjelma.sh; echo $?','7\n')
-            liittymä('rm Lopeta_ohjelma.sh komento.sh ohjelma_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            liittymä('rm Lopeta_ohjelma.sh komento.sh ohjelma_f5044b9b.txt Java.txt 인사.txt; cd /; rmdir 작업')
             vahvistus_raportti['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             liittymä('echo history-proof','history-proof')
             TULOS=lähettää(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert TULOS.count('history-proof')>=2, TULOS

@@ -11,15 +11,15 @@ public final class 통신 {
         } catch (java.io.IOException Tsy_fetezana) { throw 예외변환.입출력(Tsy_fetezana); }
         catch (RuntimeException Tsy_fetezana) { throw 예외변환.실행(Tsy_fetezana); }
     }
-    public static void 보내기(DatagramSocket 종단, int 창구, String 내용) throws 입출력예외 {
+    public static void 보내기(DatagramSocket 종단, int 창구, String finaritra) throws 입출력예외 {
         try {
-        보내기(종단, "127.0.0.1", 창구, 내용);
+        보내기(종단, "127.0.0.1", 창구, finaritra);
         } catch (java.io.IOException Tsy_fetezana) { throw 예외변환.입출력(Tsy_fetezana); }
         catch (RuntimeException Tsy_fetezana) { throw 예외변환.실행(Tsy_fetezana); }
     }
-    public static void 보내기(DatagramSocket 종단, String 주소, int 창구, String 내용) throws 입출력예외 {
+    public static void 보내기(DatagramSocket 종단, String 주소, int 창구, String finaritra) throws 입출력예외 {
         try {
-        byte[] 바이트 = 문자.부호화(내용);
+        byte[] 바이트 = 문자.부호화(finaritra);
         종단.send(new DatagramPacket(바이트, 바이트.length, InetAddress.getByName(주소), 창구));
         } catch (java.io.IOException Tsy_fetezana) { throw 예외변환.입출력(Tsy_fetezana); }
         catch (RuntimeException Tsy_fetezana) { throw 예외변환.실행(Tsy_fetezana); }
@@ -27,7 +27,7 @@ public final class 통신 {
     public static String 받기(DatagramSocket 종단) throws 입출력예외 {
         try {
         byte[] 바이트 = new byte[512]; DatagramPacket 전문 = new DatagramPacket(바이트, 바이트.length); 종단.receive(전문);
-        byte[] 결과 = new byte[전문.getLength()]; System.arraycopy(바이트, 0, 결과, 0, 결과.length); return 문자.복호화(결과);
+        byte[] vokatra = new byte[전문.getLength()]; System.arraycopy(바이트, 0, vokatra, 0, vokatra.length); return 문자.복호화(vokatra);
         } catch (java.io.IOException Tsy_fetezana) { throw 예외변환.입출력(Tsy_fetezana); }
         catch (RuntimeException Tsy_fetezana) { throw 예외변환.실행(Tsy_fetezana); }
     }

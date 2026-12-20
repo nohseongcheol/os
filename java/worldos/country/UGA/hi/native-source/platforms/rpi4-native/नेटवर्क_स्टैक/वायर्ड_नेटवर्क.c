@@ -82,7 +82,7 @@ static struct {
     unsigned char 받기[고리개수][बफ़र_आकार];
     unsigned char भेजें[고리개수][बफ़र_आकार];
     uint16_t उपयोग_करें_मान, 생산;
-    int 물리주소, 준비, 속도;
+    int 물리주소, 준비, गति;
     uint32_t 집계[5];
     uintptr_t सत्यापित_करें_अगला_आइटम;
 } वायर्ड_मान __attribute__((aligned(64)));
@@ -92,15 +92,15 @@ static void सिंक्रनाइज़_करें(void) {
     __asm__ volatile("dsb sy" ::: "memory");
 #endif
 }
-static void साफ_कैश(void *आँकड़े, unsigned 길이, int 받기) {
+static void साफ_कैश(void *आँकड़े, unsigned लंबाई, int 받기) {
 #ifndef JKOROS_GENET_TEST
-    uintptr_t 끝 = (uintptr_t)आँकड़े + 길이;
+    uintptr_t 끝 = (uintptr_t)आँकड़े + लंबाई;
     for (uintptr_t पता = (uintptr_t)आँकड़े & ~(uintptr_t)63; पता < 끝; पता += 64) {
         if (받기) __asm__ volatile("dc ivac, %0" :: "r"(पता) : "memory");
         else __asm__ volatile("dc cvac, %0" :: "r"(पता) : "memory");
     }
 #else
-    (void)आँकड़े; (void)길이; (void)받기;
+    (void)आँकड़े; (void)लंबाई; (void)받기;
 #endif
     सिंक्रनाइज़_करें();
 }
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *उपकरण_मान) {
         물리읽기(BRGPHY_MII_BMSR);
         int अवस्था_मान = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned विधि_मोड = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = विधि_मोड == 7 ? 1000 : विधि_मोड == 5 ? 100 : विधि_मोड == 2 ? 10 : 0;
-        वायर्ड_मान.속도 = अवस्था_मान >= 0 && (अवस्था_मान & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (वायर्ड_मान.속도) {
+        int गति = विधि_मोड == 7 ? 1000 : विधि_मोड == 5 ? 100 : विधि_मोड == 2 ? 10 : 0;
+        वायर्ड_मान.गति = अवस्था_मान >= 0 && (अवस्था_मान & BRGPHY_BMSR_LINK) ? गति : 0;
+        if (वायर्ड_मान.गति) {
             uint32_t विन्यास = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             विन्यास &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = विन्यास | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             विन्यास = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = विन्यास | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = विन्यास | (गति == 1000 ? GENET_UMAC_CMD_SPEED_1000 : गति == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(उपकरण_मान)) netif_set_link_up(उपकरण_मान);
         } else if (netif_is_link_up(उपकरण_मान)) netif_set_link_down(उपकरण_मान);
     }
@@ -252,21 +252,21 @@ void 유선망살피기(struct netif *उपकरण_मान) {
         unsigned पद_इंडेक्स = वायर्ड_मान.उपयोग_करें_मान % 고리개수;
         सिंक्रनाइज़_करें();
         uint32_t अवस्था_मान = 유선저장기(GENET_RX_DESC_STATUS(पद_इंडेक्स));
-        unsigned 길이 = (अवस्था_मान & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
-        uint32_t 경계 = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
-        if ((अवस्था_मान & (경계 | GENET_RX_DESC_STATUS_RX_ERROR)) != 경계 || 길이 < 16 || 길이 > 1538) वायर्ड_मान.집계[4]++;
+        unsigned लंबाई = (अवस्था_मान & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
+        uint32_t सीमा = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
+        if ((अवस्था_मान & (सीमा | GENET_RX_DESC_STATUS_RX_ERROR)) != सीमा || लंबाई < 16 || लंबाई > 1538) वायर्ड_मान.집계[4]++;
         else {
-            साफ_कैश(वायर्ड_मान.받기[पद_इंडेक्स], 길이, 1);
-            struct pbuf *आँकड़े = pbuf_alloc(PBUF_RAW, 길이 - 2, PBUF_POOL);
+            साफ_कैश(वायर्ड_मान.받기[पद_इंडेक्स], लंबाई, 1);
+            struct pbuf *आँकड़े = pbuf_alloc(PBUF_RAW, लंबाई - 2, PBUF_POOL);
             if (!आँकड़े) वायर्ड_मान.집계[4]++;
-            else if (pbuf_take(आँकड़े, वायर्ड_मान.받기[पद_इंडेक्स] + 2, 길이 - 2) != ERR_OK || उपकरण_मान->input(आँकड़े, उपकरण_मान) != ERR_OK) {
+            else if (pbuf_take(आँकड़े, वायर्ड_मान.받기[पद_इंडेक्स] + 2, लंबाई - 2) != ERR_OK || उपकरण_मान->input(आँकड़े, उपकरण_मान) != ERR_OK) {
                 pbuf_free(आँकड़े); वायर्ड_मान.집계[4]++;
-            } else { वायर्ड_मान.집계[0]++; वायर्ड_मान.집계[1] += 길이 - 2; }
+            } else { वायर्ड_मान.집계[0]++; वायर्ड_मान.집계[1] += लंबाई - 2; }
         }
         받는주소(पद_इंडेक्स); सिंक्रनाइज़_करें(); वायर्ड_मान.उपयोग_करें_मान++;
         유선저장기(GENET_RX_DMA_CONS_INDEX(고리번호)) = वायर्ड_मान.उपयोग_करें_मान;
     }
 }
 uint32_t 유선망집계(unsigned एन्ट्री_मान) {
-    return एन्ट्री_मान < 5 ? वायर्ड_मान.집계[एन्ट्री_मान] : एन्ट्री_मान == 5 ? वायर्ड_मान.속도 : एन्ट्री_मान == 6 ? वायर्ड_मान.준비 : 0;
+    return एन्ट्री_मान < 5 ? वायर्ड_मान.집계[एन्ट्री_मान] : एन्ट्री_मान == 5 ? वायर्ड_मान.गति : एन्ट्री_मान == 6 ? वायर्ड_मान.준비 : 0;
 }

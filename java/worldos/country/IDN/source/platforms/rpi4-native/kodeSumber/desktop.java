@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 프레임버퍼 위의 작은 Jalankan_perintah 화면. 입력은 UART의 TAB/ENTER/Q를 사용한다.
+/** 프레임버퍼 위의 작은 Jalankan_perintah layar. 입력은 UART의 TAB/ENTER/Q를 사용한다.
  * Asli 5x7 영문 글꼴의 제한된 UI이며 Swing, USB HID, 한글 입력기는 아니다.
  */
 public final class desktop {
@@ -17,16 +17,16 @@ public final class desktop {
         "0E10101E11110E" + "1F010204080808" + "0E11110E11110E" + "0E11110F01010E" +
         "0004041F040400" + "0000001F000000" + "00000000000C0C" + "000C0C000C0C00";
     static int angka_VALUE(int karakter_VALUE) { return karakter_VALUE <= '9' ? karakter_VALUE - '0' : karakter_VALUE - 'A' + 10; }
-    static void teks(int 가로, int Vertikal_posisi, String Isi_VALUE, int 색) {
+    static void teks(int 가로, int Vertikal_posisi, String Isi_VALUE, int warna) {
         for (int karakter_VALUE = 0; karakter_VALUE < Isi_VALUE.length(); karakter_VALUE++) {
             int 찾음 = -1;
-            for (int 후보 = 0; 후보 < 문자들.length(); 후보++) if (문자들.charAt(후보) == Isi_VALUE.charAt(karakter_VALUE)) 찾음 = 후보;
+            for (int aspiran = 0; aspiran < 문자들.length(); aspiran++) if (문자들.charAt(aspiran) == Isi_VALUE.charAt(karakter_VALUE)) 찾음 = aspiran;
             if (찾음 < 0) continue;
             for (int ROW_VALUE = 0; ROW_VALUE < 7; ROW_VALUE++) {
                 int posisi = 찾음 * 14 + ROW_VALUE * 2;
                 int bit_VALUE = angka_VALUE(모양들.charAt(posisi)) * 16 + angka_VALUE(모양들.charAt(posisi + 1));
                 for (int kolom_VALUE = 0; kolom_VALUE < 5; kolom_VALUE++) if ((bit_VALUE & (16 >> kolom_VALUE)) != 0)
-                    Inti.persegi(가로 + karakter_VALUE * 12 + kolom_VALUE * 2, Vertikal_posisi + ROW_VALUE * 2, 2, 2, 색);
+                    Inti.persegi(가로 + karakter_VALUE * 12 + kolom_VALUE * 2, Vertikal_posisi + ROW_VALUE * 2, 2, 2, warna);
             }
         }
     }
@@ -50,16 +50,16 @@ public final class desktop {
         그리기(pilihan_VALUE, Status_VALUE);
         단말.Tulis("GUI READY: UART TAB selects, ENTER runs, Q exits\n");
         while (true) {
-            int 입력 = Papan.직렬읽기();
-            if (입력 < 0) { Papan.YIELD_CPU(); continue; }
-            if (입력 == 10 && 앞줄) { 앞줄 = false; continue; }
-            앞줄 = 입력 == 13;
-            if (입력 >= '1' && 입력 <= '5') { pilihan_VALUE = 입력 - '1'; 입력 = 13; }
-            if (입력 == 't' || 입력 == 'T') { PenafsirPerintah.terminal(false); return; }
-            if (입력 == 'q' || 입력 == 'Q' || 입력 == 27) break;
-            if (입력 == 9 || 입력 == 'j') {
+            int Masukan = Papan.직렬읽기();
+            if (Masukan < 0) { Papan.YIELD_CPU(); continue; }
+            if (Masukan == 10 && 앞줄) { 앞줄 = false; continue; }
+            앞줄 = Masukan == 13;
+            if (Masukan >= '1' && Masukan <= '5') { pilihan_VALUE = Masukan - '1'; Masukan = 13; }
+            if (Masukan == 't' || Masukan == 'T') { PenafsirPerintah.terminal(false); return; }
+            if (Masukan == 'q' || Masukan == 'Q' || Masukan == 27) break;
+            if (Masukan == 9 || Masukan == 'j') {
                 pilihan_VALUE = (pilihan_VALUE + 1) % 5; 그리기(pilihan_VALUE, Status_VALUE); 단말.Tulis("GUI FOCUS "); 단말.수(pilihan_VALUE); 단말.문자(10);
-            } else if (입력 == 13 || 입력 == 10) {
+            } else if (Masukan == 13 || Masukan == 10) {
                 if (pilihan_VALUE == 4) { PenafsirPerintah.terminal(false); return; }
                 int hasil;
                 if (pilihan_VALUE < 2) hasil = Papan.eksekusi_pengguna_apl(pilihan_VALUE == 0 ? 0 : 9);
@@ -72,7 +72,7 @@ public final class desktop {
                 단말.Tulis("GUI ACTION "); 단말.수(pilihan_VALUE); 단말.Tulis(" RESULT "); 단말.수(hasil); 단말.문자(10);
             }
         }
-        Inti.화면();
+        Inti.layar();
         단말.Tulis("GUI EXIT\n");
     }
 }

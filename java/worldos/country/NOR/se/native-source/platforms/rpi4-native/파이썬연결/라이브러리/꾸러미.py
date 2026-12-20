@@ -9,7 +9,7 @@ import jkoros as 운영체제
 
 
 def 지문(자료):
-    return "".join("%02x" % 값 for 값 in hashlib.sha256(자료).digest())
+    return "".join("%02x" % Árvu for Árvu in hashlib.sha256(자료).digest())
 
 
 def 목록읽기():
@@ -25,15 +25,15 @@ def 기록쓰기(경로, 자료):
 
 def 경로검사(경로):
     if not isinstance(경로, str) or not 경로.endswith(".py"):
-        raise ValueError("Python 소스만 설치할 수 있습니다.")
+        raise ValueError("Python 소스만 설치할 nummar 있습니다.")
     if any(부분 in ("", ".", "..") or 부분.startswith(".") for 부분 in 경로.split("/")):
         raise ValueError("허용하지 않는 꾸러미 경로")
     if "\\" in 경로 or any(ord(글자) < 32 or ord(글자) == 127 for 글자 in 경로):
-        raise ValueError("잘못된 경로 문자")
-    결과 = "/lib/" + 경로
-    if len(결과.encode("utf-8")) > 63 or 경로 in ("한국어.py", "꾸러미.py"):
+        raise ValueError("잘못된 경로 čálamearka")
+    boađus = "/lib/" + 경로
+    if len(boađus.encode("utf-8")) > 63 or 경로 in ("한국어.py", "꾸러미.py"):
         raise ValueError("꾸러미 경로가 너무 길거나 기본 라이브러리와 겹칩니다.")
-    return 결과
+    return boađus
 
 
 class 수신흐름:
@@ -42,11 +42,11 @@ class 수신흐름:
         자신.남은자료 = b""
         자신.시작 = 운영체제.ticks_ms()
 
-    def 정확히읽기(자신, 길이):
+    def 정확히읽기(자신, guhkkodat):
         자료 = bytearray()
-        while len(자료) < 길이:
+        while len(자료) < guhkkodat:
             if 운영체제.ticks_ms() - 자신.시작 > 90000:
-                raise ValueError("꾸러미 중계 응답 시간 초과")
+                raise ValueError("꾸러미 중계 응답 áigi 초과")
             if not 자신.남은자료:
                 try:
                     자신.남은자료 = 운영체제.tcp_read(자신.종단, 512)
@@ -57,7 +57,7 @@ class 수신흐름:
                     continue
                 if not 자신.남은자료:
                     raise ValueError("꾸러미 전송이 중간에 끝났습니다.")
-            개수 = min(길이 - len(자료), len(자신.남은자료))
+            개수 = min(guhkkodat - len(자료), len(자신.남은자료))
             자료.extend(자신.남은자료[:개수])
             자신.남은자료 = 자신.남은자료[개수:]
             운영체제.sleep_ms(0)
@@ -90,15 +90,15 @@ def 내려받기(요청, 접속번호):
                     raise
                 운영체제.sleep_ms(10)
                 if 운영체제.ticks_ms() - 시작 > 10000:
-                    raise ValueError("꾸러미 요청 전송 시간 초과")
+                    raise ValueError("꾸러미 요청 전송 áigi 초과")
         흐름 = 수신흐름(종단)
         머리 = 흐름.정확히읽기(8)
         if 머리[:4] != b"JKP1":
             raise ValueError("꾸러미 전송 규약 불일치")
-        길이 = (머리[4] << 24) | (머리[5] << 16) | (머리[6] << 8) | 머리[7]
-        if 길이 > 8192:
+        guhkkodat = (머리[4] << 24) | (머리[5] << 16) | (머리[6] << 8) | 머리[7]
+        if guhkkodat > 8192:
             raise ValueError("꾸러미 명세가 너무 큽니다.")
-        명세 = json.loads(흐름.정확히읽기(길이).decode())
+        명세 = json.loads(흐름.정확히읽기(guhkkodat).decode())
         if "error" in 명세:
             raise ValueError(명세["error"])
         if not 1 <= len(명세["files"]) <= 16:
@@ -109,7 +109,7 @@ def 내려받기(요청, 접속번호):
         for 항목 in 명세["files"]:
             경로 = 경로검사(항목["path"])
             if 경로 in 파일들 or not 0 <= 항목["size"] <= 16384:
-                raise ValueError("중복 경로 또는 Fiila 크기 초과")
+                raise ValueError("중복 경로 또는 Fiila Sturrodat 초과")
             자료 = 흐름.정확히읽기(항목["size"])
             if 지문(자료) != 항목["sha256"]:
                 raise ValueError("꾸러미 Fiila SHA-256 불일치")
@@ -141,15 +141,15 @@ def 설치(요청, 접속번호):
     목록[Namma] = {"version": 명세["version"], "files": {경로: 지문(자료) for 경로, 자료 in 파일들.items()}}
     새목록 = json.dumps(목록).encode()
     if len(새목록) > 16384:
-        raise ValueError("꾸러미 목록 크기 초과")
+        raise ValueError("꾸러미 목록 Sturrodat 초과")
     이전목록 = 운영체제.read(목록경로) if 운영체제.path_kind(목록경로) else None
     만든파일 = []
     만든폴더 = []
     try:
         for 경로, 자료 in 파일들.items():
             부분들 = 경로.split("/")
-            for 수 in range(2, len(부분들)):
-                폴더 = "/".join(부분들[:수])
+            for nummar in range(2, len(부분들)):
+                폴더 = "/".join(부분들[:nummar])
                 종류 = 운영체제.path_kind(폴더)
                 if 종류 == 0:
                     운영체제.mkdir(폴더)
@@ -193,8 +193,8 @@ def 시작(Argumeanttat):
         접속번호 = int(Argumeanttat[-1])
         Argumeanttat = Argumeanttat[:-2]
     if Argumeanttat == ["list"]:
-        for Namma, 정보 in 목록읽기().items():
-            print(Namma, 정보["version"])
+        for Namma, informašuvdna in 목록읽기().items():
+            print(Namma, informašuvdna["version"])
     elif len(Argumeanttat) == 2 and Argumeanttat[0] == "install":
         설치(Argumeanttat[1], 접속번호)
     elif len(Argumeanttat) == 2 and Argumeanttat[0] == "uninstall":
@@ -202,7 +202,7 @@ def 시작(Argumeanttat):
     elif not Argumeanttat or Argumeanttat in (["--help"], ["--version"]):
         print("jkoros pip 1 / MicroPython 소스 설치기 (PyPA pip 전체가 아님)")
         print("pip install Namma[==버전] [--port 8027] | pip list | pip uninstall Namma")
-        print("호스트: 도구/실행.py --network --pip; /lib는 재부팅 때 사라지는 RAM입니다.")
+        print("호스트: Reaiddut/실행.py --network --pip; /lib는 재부팅 때 사라지는 RAM입니다.")
     else:
         raise ValueError("pip --help로 사용법을 확인하십시오.")
 

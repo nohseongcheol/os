@@ -9,17 +9,17 @@ from pathlib import Path
 구현 = 씨.CDLL('/usr/lib/llvm-6.0/lib/libclang.so.1')
 class igicenteruro_agaciro(씨.Structure): _fields_ = [('amakurushingiro',씨.c_void_p),('kugaragaza_agaciro',씨.c_uint)]
 class inyoboranyandika_agaciro(씨.Structure): _fields_ = [('종류',씨.c_uint),('보조',씨.c_int),('amakurushingiro',씨.c_void_p*3)]
-class 위치(씨.Structure): _fields_ = [('amakurushingiro',씨.c_void_p*2),('Ofuseti_agaciro',씨.c_uint)]
+class umwanya(씨.Structure): _fields_ = [('amakurushingiro',씨.c_void_p*2),('Ofuseti_agaciro',씨.c_uint)]
 def FUNCTION_agaciro(Izina, 반환, *인수):
     icyinjizwa_agaciro = getattr(구현, Izina); icyinjizwa_agaciro.restype = 반환; icyinjizwa_agaciro.argtypes = list(인수); return icyinjizwa_agaciro
 글얻기 = FUNCTION_agaciro('clang_getCString',씨.c_char_p,igicenteruro_agaciro)
 kurekura_SMS = FUNCTION_agaciro('clang_disposeString',None,igicenteruro_agaciro)
 def Umwandiko(agaciro):
-    결과 = (글얻기(agaciro) or b'').decode('utf-8'); kurekura_SMS(agaciro); return 결과
+    Igisubizo = (글얻기(agaciro) or b'').decode('utf-8'); kurekura_SMS(agaciro); return Igisubizo
 이름얻기 = FUNCTION_agaciro('clang_getCursorSpelling',igicenteruro_agaciro,inyoboranyandika_agaciro)
 참조얻기 = FUNCTION_agaciro('clang_getCursorReferenced',inyoboranyandika_agaciro,inyoboranyandika_agaciro)
-위치얻기 = FUNCTION_agaciro('clang_getCursorLocation',위치,inyoboranyandika_agaciro)
-파일위치 = FUNCTION_agaciro('clang_getFileLocation',None,위치,씨.POINTER(씨.c_void_p),씨.POINTER(씨.c_uint),씨.POINTER(씨.c_uint),씨.POINTER(씨.c_uint))
+위치얻기 = FUNCTION_agaciro('clang_getCursorLocation',umwanya,inyoboranyandika_agaciro)
+파일위치 = FUNCTION_agaciro('clang_getFileLocation',None,umwanya,씨.POINTER(씨.c_void_p),씨.POINTER(씨.c_uint),씨.POINTER(씨.c_uint),씨.POINTER(씨.c_uint))
 dosiye_icyinjizwa_izina = FUNCTION_agaciro('clang_getFileName',igicenteruro_agaciro,씨.c_void_p)
 RUKUMBI_izina = FUNCTION_agaciro('clang_getCursorUSR',igicenteruro_agaciro,inyoboranyandika_agaciro)
 연결종류 = FUNCTION_agaciro('clang_getCursorLinkage',씨.c_uint,inyoboranyandika_agaciro)

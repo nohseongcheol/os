@@ -73,10 +73,10 @@ class mrežni_most:
     def 실행틀(자신, paket_podaci):
         자신.informatičko_odeljenje_na_čekanju[1] += struct.pack('!I', len(paket_podaci)) + paket_podaci
 
-    def trag_paket(자신, 방향, paket_podaci):
+    def trag_paket(자신, Pravac, paket_podaci):
         if not 자신.uhvatiti or len(paket_podaci)<20: return
         Pomak_VALUE=(paket_podaci[0]&15)*4
-        stavka_VALUE={'time':time.monotonic(),'direction':방향,'bytes':len(paket_podaci),'protocol':paket_podaci[9]}
+        stavka_VALUE={'time':time.monotonic(),'direction':Pravac,'bytes':len(paket_podaci),'protocol':paket_podaci[9]}
         if paket_podaci[9]==6 and len(paket_podaci)>=Pomak_VALUE+20:
             원본자료,odredište_podaci_adresa,순서번호,확인번호,konfiguracija_Usluga_inteligentnog_prenosa_u_pozadini,prozor=struct.unpack_from('!HHIIHH',paket_podaci,Pomak_VALUE)
             stavka_VALUE.update(source=원본자료,destination=odredište_podaci_adresa,seq=순서번호,ack=확인번호,flags=konfiguracija_Usluga_inteligentnog_prenosa_u_pozadini&255,window=prozor,

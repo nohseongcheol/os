@@ -16,8 +16,8 @@ class 네이티브시험(unittest.TestCase):
 
     def 컴파일(self, 원문, 추가=None, 성공=True, 대상='linux', 내보냄=None):
         경로들 = []
-        for 이름, 내용 in dict({'시험': 원문}, **(추가 or {})).items():
-            경로 = self.폴더 / (이름 + '.java')
+        for نام, 내용 in dict({'시험': 원문}, **(추가 or {})).items():
+            경로 = self.폴더 / (نام + '.java')
             경로.write_text(내용, encoding='utf-8')
             경로들.append(str(경로))
         명령 = [sys.executable, str(컴파일러), '--target', 대상, '--entry', '시험.시작', '-o', str(self.폴더 / 'native')]

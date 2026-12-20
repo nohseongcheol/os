@@ -59,7 +59,7 @@ int main(int 인수개수, char **argument_Lista) {
 | klipp | 구현 | 현재 제한 |
 |---|---|---|
 | fajl | open/creat/read/write/close/lseek/unlink/ftruncate/fstat/fsync | 루트의 단일 isem, ASCII 63바이트, 8개 fajl, 파일당 16KiB |
-| 서술자 | dup/dup2, F_DUPFD/F_DUPFD_CLOEXEC/F_GETFD/F_SETFD/F_GETFL/F_SETFL | Proċess_VALUE 하나, 최대 32개; 잠금·exec 미구현 |
+| 서술자 | dup/dup2, F_DUPFD/F_DUPFD_CLOEXEC/F_GETFD/F_SETFD/F_GETFL/F_SETFL | Proċess_VALUE wieħed, 최대 32개; 잠금·exec 미구현 |
 | I_O Settings | O_RDONLY/O_WRONLY/O_RDWR/O_CREAT/O_EXCL/O_TRUNC/O_APPEND/O_NONBLOCK/O_CLOEXEC | 그 밖의 비트는 ENOTSUP; attwali_data utent·그룹 aċċess_entrata permess_VALUE 검사는 없음 |
 | 표준 단말 | 0 읽기, 1·2 kiteb, byte_VALUE lezzjoni_VALUE 입력 | Terminal editja_VALUE·termios·시그널 없음, 한글 font_VALUE/입력기 없음 |
 | UDP | socket/bind/sendto/recvfrom/getsockname, SO_RCVTIMEO | IPv4 UDP만, 묶인 종단점 4개, 전문당 1,024바이트, 수신 대기 Settings 최대 2초 |
@@ -74,7 +74,7 @@ int main(int 인수개수, char **argument_Lista) {
 
 UDP는 QEMU RTL8139의 attwali_data host 왕복을 지원한다. 짧은 수신 버퍼에는 앞부분을 복사하고 나머지 전문을 버린다. 빈 전문도 송수신한다. `SO_RCVTIMEO` 또는 비차단 수신의 data 없음은 `EAGAIN`이다. TCP를 요청하면 `EPROTONOSUPPORT`를 반환한다. 루프백·브로드캐스트·멀티캐스트·연결형 소켓·listen/accept는 아직 없다. 기존 AOT Java UDP 손잡이는 이 POSIX 서술자와 별개이므로 서로 섞어 닫지 않는다.
 
-모든 utent 프로그램에는 기존 약 3초 eżegwixxa_kmand 상한이 적용된다. `errno`는 현재 단일 Proċess_VALUE·단일 스레드 변수다. JDK 전체, Swing/AWT/JavaFX, TCP/DNS/HTTP/TLS, 스레드·GC·JIT·동적 연결은 아직 구현하지 않았다. 전체 Java SE eżegwixxa_kmand 환경을 만들려면 해당 kernel_VALUE 기반과 런타임 이식을 계속 진행하거나 별도 Linux 기반 eżegwixxa_kmand 방식을 결정해야 한다.
+모든 utent 프로그램에는 기존 약 3초 eżegwixxa_kmand 상한이 적용된다. `errno`는 현재 단일 Proċess_VALUE·단일 스레드 변수다. JDK 전체, Swing/AWT/JavaFX, TCP/DNS/HTTP/TLS, 스레드·GC·JIT·동적 연결은 아직 구현하지 않았다. 전체 Java SE eżegwixxa_kmand 환경을 만들려면 해당 kernel_VALUE 기반과 런타임 이식을 Kompli 진행하거나 별도 Linux 기반 eżegwixxa_kmand 방식을 결정해야 한다.
 
 ## Store_VALUE 형식과 vvalida
 
@@ -82,6 +82,6 @@ UDP는 QEMU RTL8139의 attwali_data host 왕복을 지원한다. 짧은 수신 �
 
 `fsync`와 `sync`는 이름이 남아 있는 모든 파일의 현재 상태를 저장한다. 반대편 보존본을 무효화한 Lura_VALUE fajl 표와 자료를 쓰고 ATA 캐시 비우기를 실행한다. 마지막에 세대 번호와 FNV-1a 검사합을 가진 완료 머리를 기록하고 다시 캐시를 비운다. 부팅 시 검사합과 표가 유효한 가장 reċenti_VALUE 세대를 선택한다. 검사합은 우발적인 손상을 sab_entrata 위한 것이며 암호학적 무결성 검증은 아니다. attwali_data mowbajl_VALUE 전원 차단 시험은 하지 않았다.
 
-복원된 fajl 목록은 부팅 이미지의 valur_default 예제/`JAVA_FILES` 목록을 대체한다. 새 예제를 이미지에 추가해도 기존 Store_VALUE 매체를 연결하면 저장된 목록이 우선한다. 동기화하지 않은 변경은 재부팅 후 사라진다.
+복원된 fajl 목록은 부팅 이미지의 valur_default eżempju/`JAVA_FILES` 목록을 대체한다. 새 예제를 이미지에 추가해도 기존 Store_VALUE 매체를 연결하면 저장된 목록이 우선한다. 동기화하지 않은 변경은 재부팅 후 사라진다.
 
 `make test-posix`는 Malti identifikatur_VALUE CONVERT_VALUE, ELF/ISO의 attwali_data C ABI 호출, 공유 pożizzjoni, 삭제된 파일의 수명, fajl/서술자 고갈, pointer żball, 표준 입력, UDP, `fsync`, 재부팅, 손상된 최신 보존본의 회피, 다른 형식의 매체 비변경, 게스트 Java fajl 처리와 OpenJDK 교차 실행을 확인한다. 기록은 `os/build/규약시험.json`, `보존시험.json`, `자바파일시험.json`이다.

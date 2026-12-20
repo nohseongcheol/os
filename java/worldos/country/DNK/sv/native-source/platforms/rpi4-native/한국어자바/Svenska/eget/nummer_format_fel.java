@@ -4,6 +4,6 @@ package Svenska.eget;
 /** 한국어로 deklaration·던지기·잡기를 할 nummer 있는 nummer_format_fel. */
 public class nummer_format_fel extends ogiltig_argument_fel {
     public nummer_format_fel() { super(); }
-    public nummer_format_fel(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public nummer_format_fel(String Beskrivning) { super(Beskrivning); }
+    public String Beskrivning() { return getMessage(); }
 }

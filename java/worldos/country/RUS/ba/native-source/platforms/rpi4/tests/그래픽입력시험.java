@@ -25,8 +25,8 @@ public class 그래픽입력시험 {
                                     동기화.waitForIdle();
                                     Thread.sleep(500);
                                     System.out.println("JKOROS_GREETING_VISIBLE");
-                                } catch (Exception 오류) {
-                                    throw new RuntimeException(오류);
+                                } catch (Exception Хата) {
+                                    throw new RuntimeException(Хата);
                                 }
                             }).start();
                             return;
@@ -34,8 +34,8 @@ public class 그래픽입력시험 {
                     }
                     throw new AssertionError("인사 창이 표시되지 않았습니다");
                 });
-            } catch (Exception 오류) {
-                throw new RuntimeException(오류);
+            } catch (Exception Хата) {
+                throw new RuntimeException(Хата);
             }
         }
     }
@@ -44,14 +44,14 @@ public class 그래픽입력시험 {
         if (GraphicsEnvironment.isHeadless()) throw new AssertionError("그래픽 화면 없음");
         SwingUtilities.invokeAndWait(() -> {
             창 = new JFrame("QEMU 키보드·마우스 시험");
-            JButton 단추 = new JButton("한글 화면 · 이 단추를 누르고 K를 입력");
-            단추.addActionListener(사건 -> { 누름 = true; 확인(); });
+            JButton төймә = new JButton("한글 화면 · 이 단추를 누르고 K를 입력");
+            төймә.addActionListener(사건 -> { 누름 = true; 확인(); });
             창.getRootPane().getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW)
                     .put(KeyStroke.getKeyStroke('k'), "키시험");
             창.getRootPane().getActionMap().put("키시험", new AbstractAction() {
                 public void actionPerformed(ActionEvent 사건) { 키입력 = true; 확인(); }
             });
-            창.add(단추);
+            창.add(төймә);
             창.setSize(600, 180);
             창.setLocation(120, 120);
             창.setAlwaysOnTop(true);
@@ -59,9 +59,9 @@ public class 그래픽입력시험 {
             창.setVisible(true);
             창.toFront();
             Timer 준비 = new Timer(750, 사건 -> {
-                Point 위치 = 단추.getLocationOnScreen();
-                System.out.println("JKOROS_GUI_READY " + (위치.x + 단추.getWidth() / 2)
-                        + " " + (위치.y + 단추.getHeight() / 2));
+                Point вазифа = төймә.getLocationOnScreen();
+                System.out.println("JKOROS_GUI_READY " + (вазифа.x + төймә.getWidth() / 2)
+                        + " " + (вазифа.y + төймә.getHeight() / 2));
             });
             준비.setRepeats(false);
             준비.start();

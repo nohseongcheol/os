@@ -309,3 +309,20 @@ int 응답시험읽기(unsigned ভুক্তি_মান) {
     통신망살피기();
     return ভুক্তি_মান == 0 ? 응답상태 : ভুক্তি_মান == 1 ? (int)응답시간 : ভুক্তি_মান == 2 ? (int)응답차례 : -22;
 }
+
+extern __typeof__(নেটওয়ার্ক_পোর্ট_নম্বর) net_port __attribute__((alias("নেটওয়ার্ক_পোর্ট_নম্বর")));
+extern __typeof__(পিয়ার_পোর্ট_নম্বর) net_peer_port __attribute__((alias("পিয়ার_পোর্ট_নম্বর")));
+extern __typeof__(প্রস্তুত_করুন_নেটওয়ার্ক) network_init __attribute__((alias("প্রস্তুত_করুন_নেটওয়ার্ক")));
+extern __typeof__(বন্ধ_নেটওয়ার্ক) net_close __attribute__((alias("বন্ধ_নেটওয়ার্ক")));
+extern __typeof__(망연결받기) net_accept __attribute__((alias("망연결받기")));
+extern __typeof__(망연결하기) net_connect __attribute__((alias("망연결하기")));
+extern __typeof__(망주소묶기) net_bind __attribute__((alias("망주소묶기")));
+extern __typeof__(상대통신주소) net_peer_address __attribute__((alias("상대통신주소")));
+extern __typeof__(연결기다리기) net_listen __attribute__((alias("연결기다리기")));
+extern __typeof__(전문받기) net_recvfrom __attribute__((alias("전문받기")));
+extern __typeof__(전문보내기) net_sendto __attribute__((alias("전문보내기")));
+extern __typeof__(통신끝점만들기) net_socket __attribute__((alias("통신끝점만들기")));
+extern __typeof__(통신망살피기) network_poll __attribute__((alias("통신망살피기")));
+extern __typeof__(통신쓰기) net_write __attribute__((alias("통신쓰기")));
+extern __typeof__(통신읽기) net_read __attribute__((alias("통신읽기")));
+extern __typeof__(통신주소재사용) net_reuse __attribute__((alias("통신주소재사용")));

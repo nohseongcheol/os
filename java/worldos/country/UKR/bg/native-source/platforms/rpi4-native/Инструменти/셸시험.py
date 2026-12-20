@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""자체 커널의 обвивка, 프로세스 В_И, Unicode GUI 터미널을 действителен_данни raspi4b에서 시험."""
+"""자체 커널의 обвивка, 프로세스 В_И, Unicode GUI 터미널을 действителен_данни raspi4b에서 Тестове."""
 import hashlib
 import json
 from pathlib import Path
@@ -25,8 +25,8 @@ def Стартиране():
             while маркер not in данни:
                 if time.monotonic()>прекратяване_на_повикването_Изместване or Процес.poll() is not None: raise AssertionError('UART timeout/exit: '+данни.decode('utf-8','replace'))
                 for 누름값,_ in 준비살피미.select(.1):
-                    조각=누름값.fileobj.read(4096)
-                    if 조각: данни.extend(조각); препис.extend(조각)
+                    отломък=누름값.fileobj.read(4096)
+                    if отломък: данни.extend(отломък); препис.extend(отломък)
                 if b'PANIC:' in данни or b'FAIL ' in данни: raise AssertionError(данни)
             return данни.decode('utf-8','replace').replace('\r\n','\n')
         def изпращам(данни, маркер=b'jkoros-native> '):
@@ -72,11 +72,11 @@ def Стартиране():
             обвивка('echo recovered | wc -c','10\n')
             обвивка("python -c 'import jkoros; print(jkoros.read("+'"/작업/програма_f5044b9b.txt"'+"))'",'456','exit 0')
             обвивка('cd /; javac Hello.java','Compiled:','exit 0')
-            обвивка('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in Файл('/작업/자바.txt')
+            обвивка('java Hello > /작업/Java.txt'); assert '안녕하세요'.encode() in Файл('/작업/Java.txt')
             обвивка('cd 작업; echo "echo script > 실행결과" > Команда.sh; echo "false || echo recovered >> 실행결과" >> Команда.sh; sh Команда.sh')
             assert Файл('실행결과')==b'script\nrecovered\n'
             обвивка('rm 실행결과; echo "exit 7" > Изход_програма.sh; sh Изход_програма.sh; echo $?','7\n')
-            обвивка('rm Изход_програма.sh Команда.sh програма_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            обвивка('rm Изход_програма.sh Команда.sh програма_f5044b9b.txt Java.txt 인사.txt; cd /; rmdir 작업')
             проверка_отчет['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             обвивка('echo history-proof','history-proof')
             РЕЗУЛТАТ=изпращам(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert РЕЗУЛТАТ.count('history-proof')>=2, РЕЗУЛТАТ

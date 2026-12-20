@@ -8,17 +8,17 @@ import java.util.List;
 /** DOS MBR의 네 àdáwọ̀ 분할 영역을 읽는다. */
 public final class 기본분할영역표 {
     public static final class abala_àwo_àká_ọ̀rọ̀_iye {
-        private final int 종류;
+        private final int ẹka;
         private final long bẹ̀rẹ̀_abala;
         private final long 구역수;
 
-        abala_àwo_àká_ọ̀rọ̀_iye(int 종류, long bẹ̀rẹ̀_abala, long 구역수) {
-            this.종류 = 종류;
+        abala_àwo_àká_ọ̀rọ̀_iye(int ẹka, long bẹ̀rẹ̀_abala, long 구역수) {
+            this.ẹka = ẹka;
             this.bẹ̀rẹ̀_abala = bẹ̀rẹ̀_abala;
             this.구역수 = 구역수;
         }
 
-        public int 종류() { return 종류; }
+        public int ẹka() { return ẹka; }
         public long bẹ̀rẹ̀_abala() { return bẹ̀rẹ̀_abala; }
         public long 구역수() { return 구역수; }
     }
@@ -31,11 +31,11 @@ public final class 기본분할영역표 {
         List<abala_àwo_àká_ọ̀rọ̀_iye> 결과 = new ArrayList<abala_àwo_àká_ọ̀rọ̀_iye>();
         for (int wá_atọ̀ka_àkóónú = 0; wá_atọ̀ka_àkóónú < 4; wá_atọ̀ka_àkóónú++) {
             int 위치 = 446 + wá_atọ̀ka_àkóónú * 16;
-            int 종류 = 첫구역[위치 + 4] & 0xff;
+            int ẹka = 첫구역[위치 + 4] & 0xff;
             long Rọ́ọ̀nù = 작은순서정수(첫구역, 위치 + 8);
             long Ìwọ̀n = 작은순서정수(첫구역, 위치 + 12);
-            if (종류 != 0 && Ìwọ̀n != 0) {
-                결과.add(new abala_àwo_àká_ọ̀rọ̀_iye(종류, Rọ́ọ̀nù, Ìwọ̀n));
+            if (ẹka != 0 && Ìwọ̀n != 0) {
+                결과.add(new abala_àwo_àká_ọ̀rọ̀_iye(ẹka, Rọ́ọ̀nù, Ìwọ̀n));
             }
         }
         return Collections.unmodifiableList(결과);

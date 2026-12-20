@@ -3,7 +3,7 @@ package ئێران.JIrnOS.کوورەک;
 
 import ئێران.JIrnOS.기억공간.بیرگە_بەڕێوەبەر;
 import ئێران.JIrnOS.기억공간.لاپەڕە_بەڕێوەبەر;
-import ئێران.JIrnOS.입력.입력관리자;
+import ئێران.JIrnOS.تێخستە.입력관리자;
 import ئێران.JIrnOS.작업.پرۆسە_نرخ;
 import ئێران.JIrnOS.작업.배정기;
 import ئێران.JIrnOS.체계호출.체계호출;

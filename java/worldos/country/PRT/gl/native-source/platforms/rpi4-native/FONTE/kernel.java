@@ -61,18 +61,18 @@ public final class kernel {
         verificar(tarefa_SUMA[1] == 155 && tarefa_SUMA[2] == 265, 23);
         단말.Escritura("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void 사각형(int 가로, int Vertical_cargo, int 너비, int 높이, int 색) {
-        for (int Y_coordenada = Vertical_cargo; Y_coordenada < Vertical_cargo + 높이; Y_coordenada++)
-            for (int X_coordenada = 가로; X_coordenada < 가로 + 너비; X_coordenada++) Panel.화면점(X_coordenada, Y_coordenada, 색);
+    static void rectángulo(int 가로, int Vertical_cargo, int ancho, int altura, int cor) {
+        for (int Y_coordenada = Vertical_cargo; Y_coordenada < Vertical_cargo + altura; Y_coordenada++)
+            for (int X_coordenada = 가로; X_coordenada < 가로 + ancho; X_coordenada++) Panel.화면점(X_coordenada, Y_coordenada, cor);
     }
     static void 화면() {
         if (Panel.화면준비() == 0) { 단말.Escritura("FRAMEBUFFER unavailable\n"); return; }
-        사각형(0, 0, Panel.화면너비(), Panel.화면높이(), 0x302018);
-        사각형(40, 40, 560, 400, 0xefe8e2);
-        사각형(40, 40, 560, 40, 0x905020);
-        사각형(60, 110, 240, 140, 0x90b050);
-        사각형(320, 110, 260, 140, 0xd0a040);
-        사각형(60, 290, 520, 120, 0xd8d0c8);
+        rectángulo(0, 0, Panel.화면너비(), Panel.화면높이(), 0x302018);
+        rectángulo(40, 40, 560, 400, 0xefe8e2);
+        rectángulo(40, 40, 560, 40, 0x905020);
+        rectángulo(60, 110, 240, 140, 0x90b050);
+        rectángulo(320, 110, 260, 140, 0xd0a040);
+        rectángulo(60, 290, 520, 120, 0xd8d0c8);
         단말.Escritura("FRAMEBUFFER PASS "); 단말.수(Panel.화면너비()); 단말.문자('x');
         단말.수(Panel.화면높이()); 단말.Escritura(" RGB32 (drawing only)\n");
     }

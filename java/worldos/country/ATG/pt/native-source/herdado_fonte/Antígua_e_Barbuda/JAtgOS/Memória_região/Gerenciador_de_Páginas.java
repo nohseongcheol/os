@@ -12,7 +12,7 @@ public final class Gerenciador_de_Páginas {
     private static final class página_VALOR {
         private byte[] dados = new byte[tamanho_da_página];
         private int Referência_CONT_NÚM = 1;
-        private boolean 쓰기가능 = true;
+        private boolean permiteEscrita = true;
         private boolean COW;
     }
 
@@ -20,29 +20,29 @@ public final class Gerenciador_de_Páginas {
         private final Map<Integer, página_VALOR> página_tabela = new HashMap<Integer, página_VALOR>();
     }
 
-    public espaço_de_endereço 새주소공간() {
+    public espaço_de_endereço novoEspaçoDeEndereços() {
         return new espaço_de_endereço();
     }
 
-    public void MAP_página(espaço_de_endereço email_região, int endereço_virtual, boolean 쓰기가능) {
+    public void MAP_página(espaço_de_endereço email_região, int endereço_virtual, boolean permiteEscrita) {
         int ÍNDICE = página_número(endereço_virtual);
-        página_VALOR 새쪽 = new página_VALOR();
-        새쪽.쓰기가능 = 쓰기가능;
-        email_região.página_tabela.put(Integer.valueOf(ÍNDICE), 새쪽);
+        página_VALOR novaPágina = new página_VALOR();
+        novaPágina.permiteEscrita = permiteEscrita;
+        email_região.página_tabela.put(Integer.valueOf(ÍNDICE), novaPágina);
     }
 
-    public espaço_de_endereço clone_COW(espaço_de_endereço 원본) {
-        espaço_de_endereço 복제본 = new espaço_de_endereço();
-        for (Map.Entry<Integer, página_VALOR> entrada_VALOR_962f286b : 원본.página_tabela.entrySet()) {
+    public espaço_de_endereço clone_COW(espaço_de_endereço original) {
+        espaço_de_endereço valorClonado = new espaço_de_endereço();
+        for (Map.Entry<Integer, página_VALOR> entrada_VALOR_962f286b : original.página_tabela.entrySet()) {
             página_VALOR Compartilhado_página = entrada_VALOR_962f286b.getValue();
             Compartilhado_página.Referência_CONT_NÚM++;
-            if (Compartilhado_página.쓰기가능) {
-                Compartilhado_página.쓰기가능 = false;
+            if (Compartilhado_página.permiteEscrita) {
+                Compartilhado_página.permiteEscrita = false;
                 Compartilhado_página.COW = true;
             }
-            복제본.página_tabela.put(entrada_VALOR_962f286b.getKey(), Compartilhado_página);
+            valorClonado.página_tabela.put(entrada_VALOR_962f286b.getKey(), Compartilhado_página);
         }
-        return 복제본;
+        return valorClonado;
     }
 
     public byte leitura_byte_VALOR(espaço_de_endereço email_região, int endereço_virtual) {
@@ -53,7 +53,7 @@ public final class Gerenciador_de_Páginas {
     public void gravar_byte_VALOR(espaço_de_endereço email_região, int endereço_virtual, byte VALOR) {
         int ÍNDICE = página_número(endereço_virtual);
         página_VALOR meta = PROCURAR_página(email_região, endereço_virtual);
-        if (!meta.쓰기가능) {
+        if (!meta.permiteEscrita) {
             if (!meta.COW) {
                 throw new IllegalStateException("Leitura 전용 쪽입니다.");
             }
@@ -73,7 +73,7 @@ public final class Gerenciador_de_Páginas {
             if (meta.COW) {
                 Criar_Bloqueado_página(email_região, ÍNDICE, meta);
             } else {
-                meta.쓰기가능 = true;
+                meta.permiteEscrita = true;
             }
         }
     }
@@ -87,7 +87,7 @@ public final class Gerenciador_de_Páginas {
     private página_VALOR Criar_Bloqueado_página(espaço_de_endereço email_região, int ÍNDICE, página_VALOR Compartilhado_página) {
         página_VALOR Bloqueado_página = new página_VALOR();
         Bloqueado_página.dados = Arrays.copyOf(Compartilhado_página.dados, Compartilhado_página.dados.length);
-        Bloqueado_página.쓰기가능 = true;
+        Bloqueado_página.permiteEscrita = true;
         Bloqueado_página.COW = false;
         Compartilhado_página.Referência_CONT_NÚM--;
         email_região.página_tabela.put(Integer.valueOf(ÍNDICE), Bloqueado_página);

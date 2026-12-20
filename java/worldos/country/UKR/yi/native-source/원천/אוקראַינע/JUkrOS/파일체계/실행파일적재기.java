@@ -61,52 +61,52 @@ public final class 실행파일적재기 {
         }
     }
 
-    public 실행영상 검사(byte[] 자료) {
-        if (자료 == null || 자료.length < 52
-                || 자료[0] != 0x7f || 자료[1] != 'E' || 자료[2] != 'L' || 자료[3] != 'F') {
+    public 실행영상 검사(byte[] דאַטן) {
+        if (דאַטן == null || דאַטן.length < 52
+                || דאַטן[0] != 0x7f || דאַטן[1] != 'E' || דאַטן[2] != 'L' || דאַטן[3] != 'F') {
             throw new IllegalArgumentException("ELF 마법값이 올바르지 않습니다.");
         }
-        if (자료[4] != 1 || 자료[5] != 1) {
+        if (דאַטן[4] != 1 || דאַטן[5] != 1) {
             throw new IllegalArgumentException("ELF32 little-endian 형식이 아닙니다.");
         }
-        int 시작주소 = 정수읽기(자료, 24);
-        int 구역표위치 = 정수읽기(자료, 32);
-        int 구역항목크기 = 짧은정수읽기(자료, 46);
-        int 구역수 = 짧은정수읽기(자료, 48);
+        int 시작주소 = 정수읽기(דאַטן, 24);
+        int 구역표위치 = 정수읽기(דאַטן, 32);
+        int 구역항목크기 = 짧은정수읽기(דאַטן, 46);
+        int 구역수 = 짧은정수읽기(דאַטן, 48);
         if (구역항목크기 < 40 || 구역표위치 < 0
-                || (long) 구역표위치 + (long) 구역항목크기 * 구역수 > 자료.length) {
+                || (long) 구역표위치 + (long) 구역항목크기 * 구역수 > דאַטן.length) {
             throw new IllegalArgumentException("ELF 구역표 범위가 올바르지 않습니다.");
         }
         List<구역> 구역들 = new ArrayList<구역>();
         for (int 번호 = 0; 번호 < 구역수; 번호++) {
-            int 위치 = 구역표위치 + 번호 * 구역항목크기;
-            int 종류 = 정수읽기(자료, 위치 + 4);
-            int 깃발 = 정수읽기(자료, 위치 + 8);
-            int 주소 = 정수읽기(자료, 위치 + 12);
-            int 파일위치 = 정수읽기(자료, 위치 + 16);
-            int גרײס = 정수읽기(자료, 위치 + 20);
-            if (גרײס < 0 || (종류 != 8 && ((long) 파일위치 + גרײס > 자료.length || 파일위치 < 0))) {
-                throw new IllegalArgumentException("ELF 구역 자료 범위가 올바르지 않습니다.");
+            int פּאָזיציע = 구역표위치 + 번호 * 구역항목크기;
+            int 종류 = 정수읽기(דאַטן, פּאָזיציע + 4);
+            int 깃발 = 정수읽기(דאַטן, פּאָזיציע + 8);
+            int 주소 = 정수읽기(דאַטן, פּאָזיציע + 12);
+            int 파일위치 = 정수읽기(דאַטן, פּאָזיציע + 16);
+            int גרײס = 정수읽기(דאַטן, פּאָזיציע + 20);
+            if (גרײס < 0 || (종류 != 8 && ((long) 파일위치 + גרײס > דאַטן.length || 파일위치 < 0))) {
+                throw new IllegalArgumentException("ELF 구역 דאַטן 범위가 올바르지 않습니다.");
             }
             구역들.add(new 구역(종류, 깃발, 주소, 파일위치, גרײס));
         }
         return new 실행영상(시작주소, 구역들);
     }
 
-    private int 정수읽기(byte[] 자료, int 위치) {
-        if (위치 < 0 || 위치 > 자료.length - 4) {
-            throw new IllegalArgumentException("ELF 정수 범위를 벗어났습니다.");
+    private int 정수읽기(byte[] דאַטן, int פּאָזיציע) {
+        if (פּאָזיציע < 0 || פּאָזיציע > דאַטן.length - 4) {
+            throw new IllegalArgumentException("ELF גאנצע_צאל 범위를 벗어났습니다.");
         }
-        return (자료[위치] & 0xff)
-                | ((자료[위치 + 1] & 0xff) << 8)
-                | ((자료[위치 + 2] & 0xff) << 16)
-                | ((자료[위치 + 3] & 0xff) << 24);
+        return (דאַטן[פּאָזיציע] & 0xff)
+                | ((דאַטן[פּאָזיציע + 1] & 0xff) << 8)
+                | ((דאַטן[פּאָזיציע + 2] & 0xff) << 16)
+                | ((דאַטן[פּאָזיציע + 3] & 0xff) << 24);
     }
 
-    private int 짧은정수읽기(byte[] 자료, int 위치) {
-        if (위치 < 0 || 위치 > 자료.length - 2) {
-            throw new IllegalArgumentException("ELF 짧은 정수 범위를 벗어났습니다.");
+    private int 짧은정수읽기(byte[] דאַטן, int פּאָזיציע) {
+        if (פּאָזיציע < 0 || פּאָזיציע > דאַטן.length - 2) {
+            throw new IllegalArgumentException("ELF 짧은 גאנצע_צאל 범위를 벗어났습니다.");
         }
-        return (자료[위치] & 0xff) | ((자료[위치 + 1] & 0xff) << 8);
+        return (דאַטן[פּאָזיציע] & 0xff) | ((דאַטן[פּאָזיציע + 1] & 0xff) << 8);
     }
 }

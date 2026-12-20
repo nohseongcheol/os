@@ -225,7 +225,7 @@ public final class 명령해석기 {
         단말.язу("wc grep head tail tee env export unset history sh source true false exit\n");
         단말.язу("Syntax: quotes, backslash, $NAME ${NAME} $? ; && || | < > >>\n");
         단말.язу("terminal / F12: GUI terminal; arrows/history/Tab; pipes <= 16384 bytes\n");
-        단말.язу("모서리 + 왼쪽 버튼 сөйрәү_VALUE: Терминал үлчәмен_үзгәртү үзгәртү_VALUE; terminal size: COLUMN_VALUE/юл_VALUE_fc48bc81\n");
+        단말.язу("모서리 + сул 버튼 сөйрәү_VALUE: Терминал үлчәмен_үзгәртү үзгәртү_VALUE; terminal size: COLUMN_VALUE/юл_VALUE_fc48bc81\n");
         단말.язу("Ctrl+Shift+T: new terminal (max 4); F6: switch; drag title / X: close\n");
         단말.язу("vi FILE: i to insert; Esc then :wq to save and quit\n");
         단말.язу("load FILE | hex FILE | run FILE [ARGS] | ./FILE [ARGS] (ELF header, no suffix needed)\n");
@@ -287,7 +287,7 @@ public final class 명령해석기 {
         else if (같음(0, "false")) үлчәм = 1;
         else if (같음(0, "history")) юл_Редактор.күрсәтү_LOG();
         else if (같음(0, "exit")) {
-            if (тышча_синтаксис.깊이 > 0) { үлчәм = токен_COUNT == 1 ? тышча_синтаксис.халәт_VALUE : тышча_Кораллар.сан_VALUE(1); if (үлчәм < 0 || үлчәм > 255) үлчәм = 2; тышча_синтаксис.сценарий_тәмамлау = true; }
+            if (тышча_синтаксис.Тирәнлек > 0) { үлчәм = токен_COUNT == 1 ? тышча_синтаксис.халәт_VALUE : тышча_Кораллар.сан_VALUE(1); if (үлчәм < 0 || үлчәм > 255) үлчәм = 2; тышча_синтаксис.сценарий_тәмамлау = true; }
             else if (такта.Терминал(2) != 0) Терминал(true);
             else 단말.язу("Use Ctrl+A then X to stop QEMU.\n");
         }
@@ -295,7 +295,7 @@ public final class 명령해석기 {
         else if (같음(0, "load") || 같음(0, "hex")) 이진입출력(같음(0, "load"));
         else if (같음(0, "rm")) {
             if (токен_COUNT < 2) { үлчәм = 2; 단말.язу("사용법: rm Birem...\n"); }
-            for (int Loop_INDEX = 1; Loop_INDEX < токен_COUNT; Loop_INDEX++) { int 처리값 = Yul(Loop_INDEX); if (처리값 == 0) 처리값 = Хәтер_Файллар.지우기(); if (처리값 < 0) Хата(처리값); }
+            for (int Loop_INDEX = 1; Loop_INDEX < токен_COUNT; Loop_INDEX++) { int 처리값 = Yul(Loop_INDEX); if (처리값 == 0) 처리값 = Хәтер_Файллар.Бетерү(); if (처리값 < 0) Хата(처리값); }
         }
         else if (같음(0, "echo")) {
             int Start_урнаштыру = 같음(1, "-n") ? 2 : 1;
@@ -332,7 +332,7 @@ public final class 명령해석기 {
         else if (같음(0, "samples")) { пакет.Әзерләү(); 단말.язу("SAMPLES READY (existing files kept)\n"); }
         else if (같음(0, "example")) {
             int тел = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
-            if (токен_COUNT != 2 || тел < 0) 단말.язу("example java|c|python: 출력, Birem, 네트워크, 그래픽, Java Swing тәрәз 예제\n");
+            if (токен_COUNT != 2 || тел < 0) 단말.язу("example java|c|python: 출력, Birem, 네트워크, 그래픽, Java Swing тәрәз мисал\n");
             else { int 처리값 = 예제꾸러미.урнаштыру_VALUE_6a28baa5(тел); if (처리값 < 0) { Хата(처리값); if (처리값 == -28) 단말.язу("RAM full: remove unused files, then retry example\n"); } else 단말.язу("EXAMPLES READY /example (existing files kept)\n"); }
         }
         else {

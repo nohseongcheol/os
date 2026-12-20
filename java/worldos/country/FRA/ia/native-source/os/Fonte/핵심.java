@@ -11,12 +11,12 @@ public final class 핵심 {
         int[] 값들 = new int[4];
         값들[2] = 합계(10);
         int 음수 = -7;
-        int 최소 = 0x80000000;
+        int minimo = 0x80000000;
         int 나눔 = -1;
         int 번호 = 기억공간.할당();
         boolean 통과 = 값들[0] == 0 && 값들[2] == 55 && 값들.length == 4
-            && 음수 / 3 == -2 && 음수 % 3 == -1 && 최소 / 나눔 == 최소
-            && 최소 % 나눔 == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
+            && 음수 / 3 == -2 && 음수 % 3 == -1 && minimo / 나눔 == minimo
+            && minimo % 나눔 == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
             && 번호 >= 0 && 기억공간.반환(번호) && !기억공간.반환(번호);
         문자단말.Scribe(통과 ? "JAVA SELFTEST PASS\n" : "JAVA SELFTEST FAIL\n");
         return 통과;
@@ -25,7 +25,7 @@ public final class 핵심 {
     public static void Exeque() {
         문자단말.준비();
         문자단말.Scribe("JKOROS NATIVE JAVA\n");
-        문자단말.Scribe("자바 기계어 커널 Exeque\n");
+        문자단말.Scribe("Java 기계어 커널 Exeque\n");
         if (장치.부팅표식() != 0x2badb002) {
             문자단말.Scribe("BAD MULTIBOOT MAGIC\n");
             장치.정지();

@@ -52,7 +52,7 @@ public final class 파일서술자표 {
         return पढें_आकार;
     }
 
-    public int ले_जाएँ_पद(int इंडेक्स, int 거리, int प्रोजेक्ट_करें_मूल) {
+    public int ले_जाएँ_पद(int इंडेक्स, int दूरी, int प्रोजेक्ट_करें_मूल) {
         서술자 एन्ट्री_मान = 서술자들.get(Integer.valueOf(इंडेक्स));
         if (एन्ट्री_मान == null) {
             return -9;
@@ -67,7 +67,7 @@ public final class 파일서술자표 {
         } else {
             return -22;
         }
-        int 새위치 = वॉलपेपर_मान + 거리;
+        int 새위치 = वॉलपेपर_मान + दूरी;
         if (새위치 < 0) {
             return -22;
         }

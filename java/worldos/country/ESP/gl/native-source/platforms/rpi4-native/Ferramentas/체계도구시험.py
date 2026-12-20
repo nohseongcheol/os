@@ -22,10 +22,10 @@ def Executar_2():
     analizador_48ee4b1b=argparse.ArgumentParser();analizador_48ee4b1b.add_argument('--edition',type=Path);analizador_48ee4b1b.add_argument('--output',type=Path);analizador_48ee4b1b.add_argument('--poweroff-only',action='store_true');Argumentos=analizador_48ee4b1b.parse_args()
     Project_raíz=Path(__file__).resolve().parents[1];Configuración={};nome_táboa={}
     if Argumentos.edition:
-        나라=Argumentos.edition.resolve();Configuración=json.loads((나라/'native.json').read_text());nome_táboa=Configuración['identifiers'];Project_raíz=나라/Configuración['source']/Configuración['native']
+        país=Argumentos.edition.resolve();Configuración=json.loads((país/'native.json').read_text());nome_táboa=Configuración['identifiers'];Project_raíz=país/Configuración['source']/Configuración['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
-        subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
-        hospedar=나라/'host/qemu'
+        subprocess.check_call([sys.executable,str(país/'native-edition.py'),'check'])
+        hospedar=país/'host/qemu'
         if hospedar.is_file():os.environ['QEMU_AARCH64']=str(hospedar)
     Ferramentas=Project_raíz/Path(Configuración.get('runner','Ferramentas/executar_comando.py')).parent
     sys.path.insert(0,str(Ferramentas))
@@ -54,8 +54,8 @@ def Executar_2():
         with ponte_TIPO(número_do_porto,capturar=True,convidado_ENDEREZO=ipTestText('10.0.2.20'),hospedar_ENDEREZO='127.0.0.2') as ponte_VALOR:
             Proceso_VALOR=subprocess.Popen(Orde()+['-display','none','-monitor','none','-serial','stdio','-qmp','unix:{},server=on,wait=off'.format(control_camiño)]+ponte_VALOR.전달인수(),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0,start_new_session=True)
             ESCOLLER_elemento=selectors.DefaultSelector();ESCOLLER_elemento.register(Proceso_VALOR.stdout,selectors.EVENT_READ)
-            def 받기(mostrar_VALOR,Executar_2=0,제한=45):
-                끝=time.monotonic()+제한
+            def 받기(mostrar_VALOR,Executar_2=0,Límite=45):
+                끝=time.monotonic()+Límite
                 while mostrar_VALOR not in LOG_fila[Executar_2:]:
                     if time.monotonic()>끝 or Proceso_VALOR.poll() is not None:raise AssertionError('Missing '+repr(mostrar_VALOR)+'\n'+LOG_fila[Executar_2:].decode('utf-8','replace'))
                     for Chave_VALOR,_ in ESCOLLER_elemento.select(.1):

@@ -216,8 +216,8 @@ public final class 명령해석기 {
         }
         return 기억파일.닫기(파일);
     }
-    static void 도움말() {
-        체계도구.도움말();
+    static void کۉمئگ() {
+        체계도구.کۉمئگ();
         단말.쓰기("sshd / 보안셸 start|stop|status: SSH :22 (user, 장치별 암호)\n");
         단말.쓰기("vncd / 원격화면 start|stop|status: VNC :5900 (장치별 암호)\n");
         단말.쓰기("SSH는 기존 콘솔 공유. RDP 서버는 아직 지원하지 않습니다.\n");
@@ -257,7 +257,7 @@ public final class 명령해석기 {
             int 상태=보드.원격제어(종류,동작);
             if(상태<0)오류(상태);else 단말.쓰기(보드.원격제어(종류,2)>0?"RUNNING\n":"STOPPED\n");return;
         }
-        if (같음(0, "help") || 같음(0, "h")) { if (같음(1, "ko") || 같음(1, "input")) 한글도움말(); else 도움말(); }
+        if (같음(0, "help") || 같음(0, "h")) { if (같음(1, "ko") || 같음(1, "input")) 한글도움말(); else کۉمئگ(); }
         else if (같음(0, "info") || 같음(0, "i")) 핵심.정보();
         else if (같음(0, "pwd")) { 기억파일.현재쓰기(); 단말.문자(10); }
         else if (같음(0, "cd")) {
@@ -347,7 +347,7 @@ public final class 명령해석기 {
     public static void 실행() {
         꾸러미.준비();
         for (int 언어 = 0; 언어 < 3; 언어++) { int 처리값 = 예제꾸러미.설치(언어); if (처리값 < 0) 오류(처리값); }
-        도움말();
+        کۉمئگ();
         while (true) {
             창세션.처리(); if (창세션.재개()) continue;
             if (!창세션.이어읽기) 단말.쓰기("jkoros-native> "); 줄편집.명령줄 = true; 보드.원격대기(1); int 크기 = 줄읽기(); 보드.원격대기(0); 줄편집.명령줄 = false;

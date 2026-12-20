@@ -11,14 +11,14 @@ import time
 இடம் = Path(__file__).resolve().parents[1]
 
 
-def 기다리기(검사, 설명, 제한=15):
-    끝 = time.monotonic() + 제한
+def 기다리기(검사, விளக்கம், வரம்பு=15):
+    끝 = time.monotonic() + வரம்பு
     while time.monotonic() < 끝:
         அளவிடக்கூடியது = 검사()
         if அளவிடக்கூடியது:
             return அளவிடக்கூடியது
         time.sleep(0.05)
-    raise AssertionError('நேர_மதிப்பு 초과: ' + 설명)
+    raise AssertionError('நேர_மதிப்பு 초과: ' + விளக்கம்)
 
 
 def 시험(종류):
@@ -42,7 +42,7 @@ def 시험(종류):
                 if செயலகம்_மதிப்பு.poll() is not None:
                     raise AssertionError(செயலகம்_மதிப்பு.stderr.read().decode('utf-8', 'replace'))
                 return 직렬경로.exists() and திரையகம்_பாதை.exists()
-            기다리기(소켓준비, 'QEMU 소켓')
+            기다리기(소켓준비, 'QEMU வாய்')
             직렬.connect(str(직렬경로))
             திரையகம்_மதிப்பு.connect(str(திரையகம்_பாதை))
             직렬.setblocking(False)
@@ -59,15 +59,15 @@ def 시험(종류):
                     raise AssertionError('QEMU 비정상 முடிவு_நிரல்: ' + str(செயலகம்_மதிப்பு.returncode))
                 return சரம்_மதிப்பு.encode('utf-8') in பதிவு_பதிவு[செயல்படுத்துக:]
 
-            def 명령시험(입력, 기대):
+            def 명령시험(உள்ளீடு, 기대):
                 செயல்படுத்துக = len(பதிவு_பதிவு)
-                직렬.sendall(입력.encode('ascii'))
+                직렬.sendall(உள்ளீடு.encode('ascii'))
                 기다리기(lambda: 포함(기대, செயல்படுத்துக), 기대)
                 기다리기(lambda: 포함('jkoros> ', செயல்படுத்துக), 'கட்டளை 후 프롬프트')
 
             기다리기(lambda: 포함('READY'), 종류 + ' 부팅')
             assert b'JAVA SELFTEST PASS' in பதிவு_பதிவு
-            assert '자바 기계어 கரு_மதிப்பு செயல்படுத்துக'.encode() in பதிவு_பதிவு
+            assert 'ஜாவா 기계어 கரு_மதிப்பு செயல்படுத்துக'.encode() in பதிவு_பதிவு
             명령시험('info\r\n', 'embedded subset JVM / polling kernel')
             명령시험('help\n', 'free N | echo TEXT')
             명령시험('mem\n', ' / 8 (각 4096바이트)')
@@ -89,12 +89,12 @@ def 시험(종류):
             for சாவி_மதிப்பு in ('i', 'n', 'f', 'o', 'ret'):
                 திரையகம்_மதிப்பு.sendall(('sendkey ' + சாவி_மதிப்பு + ' 30\n').encode())
                 time.sleep(0.09)
-            기다리기(lambda: 포함('embedded subset JVM / polling kernel', செயல்படுத்துக), 'PS/2 info 입력')
+            기다리기(lambda: 포함('embedded subset JVM / polling kernel', செயல்படுத்துக), 'PS/2 info உள்ளீடு')
             명령시험('echo ' + 'a' * 150 + '\n', 'a' * 123)
             직렬.sendall(b'halt\n')
             기다리기(lambda: 포함('HALTED'), '정지 கட்டளை')
             assert b'PANIC' not in பதிவு_பதிவு and b'SELFTEST FAIL' not in பதிவு_பதிவு
-            print('PASS: {} 부팅, Java 자체 시험, 직렬 கட்டளை, PS/2 입력, ஒதுக்கிடு_சேமிப்பகம்/반환, 정지'.format(종류))
+            print('PASS: {} 부팅, Java 자체 시험, 직렬 கட்டளை, PS/2 உள்ளீடு, ஒதுக்கிடு_சேமிப்பகம்/반환, 정지'.format(종류))
             return பதிவு_பதிவு.decode('utf-8', 'replace')
         finally:
             직렬.close()

@@ -51,8 +51,8 @@ int pk_listen(int fd, int backlog);
 int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
 int pk_socket(int domain, int type, int protocol);
 int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
+intptr_t pk_sendto(int fd, const void *buffer, size_t count, int གཞི_སྒྲིག_ཚུ, const struct pk_sockaddr *address, pk_socklen_t length);
+intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int གཞི_སྒྲིག_ཚུ, struct pk_sockaddr *address, pk_socklen_t *length);
 int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
 #ifdef __cplusplus
 }

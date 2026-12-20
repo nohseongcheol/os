@@ -40,7 +40,7 @@ python3 compiler/컴파일러.py --target openjdk-build \
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
 - `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI библиотека
-- `jkoros-openjdk-build.json`: чор_VALUE·команда·чыганак_агач 식별 Хәш_файл·성공/эштән_туктау_VALUE·ABI 검사
+- `jkoros-openjdk-build.json`: чор_VALUE·команда·чыганак_агач 식별 Хәш_файл·уңыш/эштән_туктау_VALUE·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 LOG_VALUE
 
 실패하면 Чыгу_кушымта 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아

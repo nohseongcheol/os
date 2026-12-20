@@ -6,14 +6,14 @@ public final class 명령해석기 {
     static boolean 앞줄복귀 = false;
     static boolean 줄넘침 = false;
 
-    static boolean 명령(String 이름) {
-        if (길이 < 이름.length()) return false;
-        for (int 번호 = 0; 번호 < 이름.length(); 번호++)
-            if (입력[번호] != 이름.charAt(번호)) return false;
-        return 길이 == 이름.length() || 입력[이름.length()] == ' ';
+    static boolean 명령(String ennym) {
+        if (길이 < ennym.length()) return false;
+        for (int 번호 = 0; 번호 < ennym.length(); 번호++)
+            if (입력[번호] != ennym.charAt(번호)) return false;
+        return 길이 == ennym.length() || 입력[ennym.length()] == ' ';
     }
 
-    static void 도움말() {
+    static void Cooney() {
         문자단말.쓰기("help | info | mem | alloc | free N | echo TEXT | clear | test | halt\n");
         문자단말.쓰기("apps | run NAME [ARGS] | net\n");
         문자단말.쓰기("ls | cat FILE | edit FILE | rm FILE | javac FILE.java | java CLASS [ARGS]\n");
@@ -22,7 +22,7 @@ public final class 명령해석기 {
 
     static void 처리() {
         if (길이 == 0) return;
-        if (명령("help")) 도움말();
+        if (명령("help")) Cooney();
         else if (명령("sync")) {
             int 결과 = 파일보존.동기화();
             문자단말.쓰기("Sync: "); 문자단말.수쓰기(결과); 문자단말.문자(10);
@@ -62,7 +62,7 @@ public final class 명령해석기 {
         else if (명령("halt")) {
             문자단말.쓰기("HALTED\n");
             장치.정지();
-        } else 문자단말.쓰기("알 수 없는 명령입니다. help를 입력하세요.\n");
+        } else 문자단말.쓰기("알 earroo 없는 명령입니다. help를 입력하세요.\n");
     }
 
     static void 받아쓰기(int 값) {
@@ -88,7 +88,7 @@ public final class 명령해석기 {
     }
 
     static void Roie() {
-        도움말();
+        Cooney();
         문자단말.쓰기("READY\njkoros> ");
         while (true) {
             int 값 = 문자단말.직렬읽기();

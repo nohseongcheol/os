@@ -2,6 +2,6 @@
 #define 자체예제규약머리
 #include <파일규약.h>
 #include <화면규약.h>
-static int 글길이(const char *Nivîs) { int 길이=0;while(Nivîs[길이])길이++;return 길이; }
-static int 출력(const char *Nivîs) { int 길이=글길이(Nivîs);return 파일자료쓰기(1,Nivîs,길이)==길이?0:1; }
+static int 글길이(const char *Nivîs) { int dirêjahî=0;while(Nivîs[dirêjahî])dirêjahî++;return dirêjahî; }
+static int 출력(const char *Nivîs) { int dirêjahî=글길이(Nivîs);return 파일자료쓰기(1,Nivîs,dirêjahî)==dirêjahî?0:1; }
 #endif

@@ -74,42 +74,42 @@ public final class sistema_tresna {
         }
         단말.Idatzi("TCP queue: bytes; UDP queue: datagrams. IPv4 endpoints.\n");
     }
-    static boolean itxaron_Egoera(int 밀리초) {
-        int Exekutatu_2=arbel.밀리초();
-        while(arbel.밀리초()-Exekutatu_2<밀리초) {
+    static boolean itxaron_Egoera(int milisegundo) {
+        int Exekutatu_2=arbel.milisegundo();
+        while(arbel.milisegundo()-Exekutatu_2<milisegundo) {
             if(셸입출력.informatika_interaktibo()!=0){int karaktere_balio=arbel.직렬읽기();if(karaktere_balio==3 || karaktere_balio=='q' || karaktere_balio=='Q' || karaktere_balio==27 || karaktere_balio==-4096)return false;}
             arbel.YIELD_PUZ();
         }
         return true;
     }
     static void 응답시험() {
-        int 횟수=4, 제한=1000, helburu_balio=-1;
+        int 횟수=4, Muga=1000, helburu_balio=-1;
         for(int kargu_INDIZE=1;kargu_INDIZE<elementu_ZENBATU();kargu_INDIZE++) {
             if(같음(kargu_INDIZE,"-c")){횟수=digitu_balio(++kargu_INDIZE,100);if(횟수<1){hutsegite_balio("ping: -c 1..100");return;}}
-            else if(같음(kargu_INDIZE,"-W")){제한=digitu_balio(++kargu_INDIZE,10);if(제한<1){hutsegite_balio("ping: -W 1..10 seconds");return;}제한*=1000;}
-            else if(helburu_balio<0)helburu_balio=kargu_INDIZE;else{hutsegite_balio("사용법: ping [-c 횟수] [-W 초] IPv4");return;}
+            else if(같음(kargu_INDIZE,"-W")){Muga=digitu_balio(++kargu_INDIZE,10);if(Muga<1){hutsegite_balio("ping: -W 1..10 seconds");return;}Muga*=1000;}
+            else if(helburu_balio<0)helburu_balio=kargu_INDIZE;else{hutsegite_balio("사용법: ping [-c 횟수] [-W segundo] IPv4");return;}
         }
         if(helburu_balio<0 || !주소읽기(helburu_balio)){hutsegite_balio("ping: an IPv4 address is required (DNS is not configured)");return;}
         int helbide=helbide_balio, 보낸수=0, RECEIVED_ZENBATU=0, 누적=0, 최솟값=100000, 최댓값=0;
         단말.Idatzi("PING ");idatzi_helbide(helbide);단말.Idatzi(" 32 ICMP bytes\n");
-        boolean 계속=true;
-        for(int ordena_balio=1;ordena_balio<=횟수 && 계속;ordena_balio++) {
+        boolean Jarraitu=true;
+        for(int ordena_balio=1;ordena_balio<=횟수 && Jarraitu;ordena_balio++) {
             int 처리값=arbel.bidali_erantzun(helbide,ordena_balio);
             if(처리값<0){errorea(처리값);break;}보낸수++;
-            int Exekutatu_2=arbel.밀리초();
-            while(arbel.응답읽기(0)==-11 && arbel.밀리초()-Exekutatu_2<제한)if(!itxaron_Egoera(1)){계속=false;break;}
-            if(!계속)break;
+            int Exekutatu_2=arbel.milisegundo();
+            while(arbel.응답읽기(0)==-11 && arbel.milisegundo()-Exekutatu_2<Muga)if(!itxaron_Egoera(1)){Jarraitu=false;break;}
+            if(!Jarraitu)break;
             if(arbel.응답읽기(0)==0){
                 int ordua_balio=arbel.응답읽기(1);RECEIVED_ZENBATU++;누적+=ordua_balio;if(ordua_balio<최솟값)최솟값=ordua_balio;if(ordua_balio>최댓값)최댓값=ordua_balio;
                 단말.Idatzi("32 bytes from ");idatzi_helbide(helbide);단말.Idatzi(" seq=");단말.수(ordena_balio);단말.Idatzi(" ttl=");단말.수(arbel.응답읽기(2));단말.Idatzi(" time=");단말.수(ordua_balio);단말.Idatzi(" ms\n");
             }else{단말.Idatzi("Request timeout seq=");단말.수(ordena_balio);단말.문자(10);}
-            if(ordena_balio<횟수)계속=itxaron_Egoera(200);
+            if(ordena_balio<횟수)Jarraitu=itxaron_Egoera(200);
         }
         단말.수(보낸수);단말.Idatzi(" transmitted, ");단말.수(RECEIVED_ZENBATU);단말.Idatzi(" received, ");단말.수(보낸수==0?100:(보낸수-RECEIVED_ZENBATU)*100/보낸수);단말.Idatzi("% packet loss\n");
         if(RECEIVED_ZENBATU>0){단말.Idatzi("rtt min/avg/max = ");단말.수(최솟값);단말.문자('/');단말.수(누적/RECEIVED_ZENBATU);단말.문자('/');단말.수(최댓값);단말.Idatzi(" ms\n");}
-        명령해석기.EMAITZA=계속?(RECEIVED_ZENBATU==0?1:0):130;
+        명령해석기.EMAITZA=Jarraitu?(RECEIVED_ZENBATU==0?1:0):130;
     }
-    static void erakutsi_jarduera() { 단말.Idatzi("up ");단말.수(arbel.밀리초()/1000);단말.Idatzi(" seconds\n"); }
+    static void erakutsi_jarduera() { 단말.Idatzi("up ");단말.수(arbel.milisegundo()/1000);단말.Idatzi(" seconds\n"); }
     static void erakutsi_Memoria() {
         수항목("ARM RAM KiB (firmware): ",arbel.kontsulta_sistema(0,0));
         수항목("Kernel image+BSS+stack KiB: ",arbel.kontsulta_sistema(1,0));
@@ -123,7 +123,7 @@ public final class sistema_tresna {
     }
     static void erakutsi_Tasks() {
         단말.Idatzi("PID SLOT STATE MAPPED_KiB RUN_ms AGE_ms COMMAND\n");
-        단말.Idatzi("1 - RUN - - ");단말.수(arbel.밀리초());단말.Idatzi(" kernel/shell\n");
+        단말.Idatzi("1 - RUN - - ");단말.수(arbel.milisegundo());단말.Idatzi(" kernel/shell\n");
         for(int INDIZE=1;INDIZE<3;INDIZE++)if(arbel.ataza_Egoera(INDIZE)>0){단말.수(INDIZE+1);단말.Idatzi(" - READY 64 - - kernel-task\n");}
         for(int INDIZE=0;INDIZE<4;INDIZE++){
             int Egoera_balio=arbel.kontsulta_sistema(20,INDIZE);if(Egoera_balio==0)continue;
@@ -153,7 +153,7 @@ public final class sistema_tresna {
     }
     static void erakutsi_laguntza() {
         단말.Idatzi("--- Network / system commands ---\n");
-        for(int INDIZE=0;INDIZE<12;INDIZE++){단말.Idatzi(표준말(INDIZE));단말.Idatzi(" / ");단말.Idatzi(관리명령.Word_SMS(INDIZE));단말.Idatzi(" : ");단말.Idatzi(관리명령.설명(INDIZE));단말.문자(10);}
+        for(int INDIZE=0;INDIZE<12;INDIZE++){단말.Idatzi(표준말(INDIZE));단말.Idatzi(" / ");단말.Idatzi(관리명령.Word_SMS(INDIZE));단말.Idatzi(" : ");단말.Idatzi(관리명령.Deskribapena(INDIZE));단말.문자(10);}
         단말.Idatzi("ipconfig set ADDRESS NETMASK GATEWAY | ip addr show | ip route show\n");
         단말.Idatzi("ip link set dev sl0 up|down | ping -c 4 -W 1 IPv4 | top -n 1\n");
         단말.Idatzi("ifconfig: ipconfig alias; ss: netstat alias. --network enables external QEMU SLIP.\n");

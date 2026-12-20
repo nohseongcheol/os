@@ -23,25 +23,25 @@ public class nativo_BLD_test {
             throw new AssertionError("numeric");
         try (ServerSocket server_VALORE = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Throwable[] errore = new Throwable[1];
-            Thread 작업 = new Thread(() -> {
+            Thread Attività = new Thread(() -> {
                 try (Socket Connetti = new Socket(InetAddress.getLoopbackAddress(), server_VALORE.getLocalPort())) {
                     new DataOutputStream(Connetti.getOutputStream()).writeUTF("한글 socket_VALORE");
                 } catch (Throwable e) { errore[0] = e; }
             });
-            server_VALORE.setSoTimeout(10000); 작업.start();
+            server_VALORE.setSoTimeout(10000); Attività.start();
             try (Socket 받은연결 = server_VALORE.accept()) {
                 받은연결.setSoTimeout(10000);
                 if (!new DataInputStream(받은연결.getInputStream()).readUTF().equals("한글 socket_VALORE"))
                     throw new AssertionError("socket");
             }
-            작업.join(10000);
-            if (작업.isAlive() || errore[0] != null) throw new AssertionError("thread", errore[0]);
+            Attività.join(10000);
+            if (Attività.isAlive() || errore[0] != null) throw new AssertionError("thread", errore[0]);
         }
         SwingUtilities.invokeAndWait(() -> {
-            boolean[] 눌림 = {false};
+            boolean[] èPremuto = {false};
             JButton pulsante = new JButton("한글 pulsante");
-            pulsante.addActionListener(e -> 눌림[0] = true); pulsante.doClick();
-            if (!눌림[0] || !SwingUtilities.isEventDispatchThread()) throw new AssertionError("Swing");
+            pulsante.addActionListener(e -> èPremuto[0] = true); pulsante.doClick();
+            if (!èPremuto[0] || !SwingUtilities.isEventDispatchThread()) throw new AssertionError("Swing");
             if (argomenti.length != 0) {
                 JFrame Finestra = new JFrame("OpenJDK nativo costruire prove");
                 Finestra.add(pulsante); Finestra.pack(); Finestra.setVisible(true); Finestra.dispose();

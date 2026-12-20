@@ -9,8 +9,8 @@ try:
         try:
             응답, 창구 = 전문받기(종단)
             break
-        except 운영체제오류 as 오류:
-            if 오류.번호 != 다시시도오류 or 밀리초() - 시작 >= 700:
+        except 운영체제오류 as ⵜⴰⵣⴳⵍⵜ:
+            if ⵜⴰⵣⴳⵍⵜ.번호 != 다시시도오류 or 밀리초() - 시작 >= 700:
                 raise
     assert 응답 == 전문
     출력("PYTHON 네트워크 확인: UDP zgh")

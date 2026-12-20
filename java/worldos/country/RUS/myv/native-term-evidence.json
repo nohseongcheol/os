@@ -38,5 +38,502 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Аравтнемат",
+      "오류": "Ильведевкс",
+      "이름": "Лем",
+      "크기": "Покшолма",
+      "파일": "Файла",
+      "도구": "Кедьёнкст",
+      "취소": "Саемс_мекев",
+      "파일명": "Файлань_лем",
+      "값": "Питне",
+      "기억": "мелем",
+      "둘": "кавто",
+      "색": "тюс",
+      "설명": "Чарькодевтема",
+      "암호": "Салава_вал",
+      "언어": "Кель",
+      "오른쪽": "вить",
+      "왼쪽": "керш",
+      "접두": "Икелькс_пенезэ",
+      "판번호": "Версия",
+      "하나": "вейке",
+      "가운데": "седей",
+      "계층": "кирда",
+      "까닭": "тувтал",
+      "너비": "келе",
+      "넷째": "нилеце",
+      "다섯째": "ветеце",
+      "단어": "вал",
+      "도움": "лезэ",
+      "둘째": "омбоце",
+      "량": "ламоксчи",
+      "셋째": "колмоце",
+      "소유자": "азор",
+      "속도": "курокчи",
+      "시간": "пинге",
+      "위치": "тарка",
+      "조각": "пал",
+      "첫째": "васенце",
+      "초": "секунда",
+      "test_낱말": "test_вал",
+      "test_언어": "test_Кель",
+      "계속": "Поладомс",
+      "내려받기": "Таргамс",
+      "다음": "Икелев",
+      "닫기": "Пекстамс",
+      "도움말": "Лезкс",
+      "뒤로": "Мекев",
+      "성공": "Тевесь_лиссь",
+      "자바": "Java",
+      "저장": "Ванстомс",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "седей",
+      "wikt-native/Erzya",
+      {
+        "entry_language": "Erzya",
+        "form": "*śeďəj",
+        "language": "urj-mdv-pro",
+        "relation": "inherited"
+      }
+    ],
+    "값": [
+      "Питне",
+      "mw/redirect-value"
+    ],
+    "계속": [
+      "Поладомс",
+      "commonvoice/myv/pages/contribute/common.ftl#continue"
+    ],
+    "계층": [
+      "кирда",
+      "wikt-native/Erzya"
+    ],
+    "기억": [
+      "мелем",
+      "wikt/memory"
+    ],
+    "까닭": [
+      "тувтал",
+      "plm/28592122/myv-000"
+    ],
+    "내려받기": [
+      "Таргамс",
+      "commonvoice/myv/pages/datasets.ftl#download"
+    ],
+    "너비": [
+      "келе",
+      "wikt-native/Erzya",
+      {
+        "entry_language": "Erzya",
+        "form": "*keľə",
+        "language": "urj-mdv-pro",
+        "relation": "inherited"
+      }
+    ],
+    "넷째": [
+      "нилеце",
+      "number-tables/erzya.htm"
+    ],
+    "다섯째": [
+      "ветеце",
+      "number-tables/erzya.htm"
+    ],
+    "다음": [
+      "Икелев",
+      "commonvoice/myv/pages/demo.ftl#card-button-next"
+    ],
+    "단어": [
+      "вал",
+      "wikt-native/Erzya",
+      {
+        "entry_language": "Erzya",
+        "form": "*valə",
+        "language": "urj-mdv-pro",
+        "relation": "inherited"
+      }
+    ],
+    "닫기": [
+      "Пекстамс",
+      "commonvoice/myv/pages/profile/info.ftl#profile-close"
+    ],
+    "도구": [
+      "Кедьёнкст",
+      "mw/toolbox"
+    ],
+    "도움": [
+      "лезэ",
+      "wikt-native/Erzya",
+      {
+        "entry_language": "Erzya",
+        "form": "*lezə",
+        "language": "urj-mdv-pro",
+        "relation": "inherited"
+      }
+    ],
+    "도움말": [
+      "Лезкс",
+      "commonvoice/myv/pages/common.ftl#help"
+    ],
+    "둘": [
+      "кавто",
+      "wikt/two",
+      {
+        "entry_language": "Erzya",
+        "form": "*kavtə",
+        "language": "urj-mdv-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "омбоце",
+      "number-tables/erzya.htm"
+    ],
+    "뒤로": [
+      "Мекев",
+      "commonvoice/myv/pages/demo.ftl#card-button-back"
+    ],
+    "량": [
+      "ламоксчи",
+      "plm/28558354/myv-000"
+    ],
+    "색": [
+      "тюс",
+      "wd/Q1075",
+      {
+        "entry_language": "Erzya",
+        "form": "*tus",
+        "language": "urj-mdv-pro",
+        "relation": "inherited"
+      }
+    ],
+    "설명": [
+      "Чарькодевтема",
+      "mw/listfiles_description"
+    ],
+    "성공": [
+      "Тевесь лиссь",
+      "commonvoice/myv/pages/contribute/common.ftl#success"
+    ],
+    "셋째": [
+      "колмоце",
+      "number-tables/erzya.htm"
+    ],
+    "소유자": [
+      "азор",
+      "plm/28532598/myv-000",
+      {
+        "entry_language_code": "myv",
+        "form": "*azərə",
+        "language": "urj-mdv-pro",
+        "relation": "inherited"
+      }
+    ],
+    "속도": [
+      "курокчи",
+      "plm/28602793/myv-000"
+    ],
+    "시간": [
+      "пинге",
+      "plm/28534963/myv-000"
+    ],
+    "암호": [
+      "Салава вал",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Кель",
+      "mw/pagelang-language",
+      {
+        "entry_language_code": "myv",
+        "form": "*keľ",
+        "language": "urj-mdv-pro",
+        "relation": "inherited"
+      }
+    ],
+    "오른쪽": [
+      "вить",
+      "wikt/right",
+      {
+        "entry_language_code": "myv",
+        "form": "*vijəďə",
+        "language": "urj-mdv-pro",
+        "relation": "inherited"
+      }
+    ],
+    "왼쪽": [
+      "керш",
+      "wikt/left",
+      {
+        "entry_language_code": "myv",
+        "form": "*kerši",
+        "language": "urj-mdv-pro",
+        "relation": "inherited"
+      }
+    ],
+    "위치": [
+      "тарка",
+      "plm/28568461/myv-000"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "저장": [
+      "Ванстомс",
+      "commonvoice/myv/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "접두": [
+      "Икелькс пенезэ",
+      "mw/interwiki-prefix-label"
+    ],
+    "조각": [
+      "пал",
+      "wikt-native/Erzya",
+      {
+        "entry_language": "Erzya",
+        "form": "*palə",
+        "language": "urj-mdv-pro",
+        "relation": "inherited"
+      }
+    ],
+    "첫째": [
+      "васенце",
+      "number-tables/erzya.htm"
+    ],
+    "초": [
+      "секунда",
+      "cldr/date-field-second"
+    ],
+    "크기": [
+      "Покшолма",
+      "commonvoice/myv/pages/datasets.ftl#size"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "Файлань лем",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "판번호": [
+      "Версия",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "вейке",
+      "wikt/one",
+      {
+        "entry_language": "Erzya",
+        "form": "*vəjkä",
+        "language": "urj-mdv-pro",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Erzya/седей": {
+      "url": "https://en.wiktionary.org/wiki/%D1%81%D0%B5%D0%B4%D0%B5%D0%B9#Erzya",
+      "language": "myv"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "commonvoice/myv/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/myv/pages/contribute/common.ftl"
+    },
+    "wikt-native/Erzya/кирда": {
+      "url": "https://en.wiktionary.org/wiki/%D0%BA%D0%B8%D1%80%D0%B4%D0%B0#Erzya",
+      "language": "myv"
+    },
+    "wikt/memory": {
+      "url": "https://en.wiktionary.org/wiki/memory#English"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "commonvoice/myv/pages/datasets.ftl#download": {
+      "key": "download",
+      "english": "Download",
+      "korean": "다운로드",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/myv/pages/datasets.ftl"
+    },
+    "wikt-native/Erzya/келе": {
+      "url": "https://en.wiktionary.org/wiki/%D0%BA%D0%B5%D0%BB%D0%B5#Erzya",
+      "language": "myv"
+    },
+    "number-tables/erzya.htm": {
+      "language": "Erzya",
+      "sha256": "6e7f7e2528b2859a23c31ce26cabdd8314c75b8de4d0b1af6aa68d67ca1f8745",
+      "url": "https://www.omniglot.com/language/numbers/erzya.htm"
+    },
+    "commonvoice/myv/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/myv/pages/demo.ftl"
+    },
+    "wikt-native/Erzya/вал": {
+      "url": "https://en.wiktionary.org/wiki/%D0%B2%D0%B0%D0%BB#Erzya",
+      "language": "myv"
+    },
+    "commonvoice/myv/pages/profile/info.ftl#profile-close": {
+      "key": "profile-close",
+      "english": "Close",
+      "korean": "닫기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/myv/pages/profile/info.ftl"
+    },
+    "wikt-native/Erzya/лезэ": {
+      "url": "https://en.wiktionary.org/wiki/%D0%BB%D0%B5%D0%B7%D1%8D#Erzya",
+      "language": "myv"
+    },
+    "commonvoice/myv/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/myv/pages/common.ftl"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "commonvoice/myv/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/myv/pages/demo.ftl"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "commonvoice/myv/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/myv/pages/contribute/common.ftl"
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/myv/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/myv/pages/profile/info.ftl"
+    },
+    "wikt-native/Erzya/пал": {
+      "url": "https://en.wiktionary.org/wiki/%D0%BF%D0%B0%D0%BB#Erzya",
+      "language": "myv"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "commonvoice/myv/pages/datasets.ftl#size": {
+      "key": "size",
+      "english": "Size",
+      "korean": "크기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/myv/pages/datasets.ftl"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_вал",
+      "subject_role": "단어",
+      "attestation": [
+        "вал",
+        "wikt-native/Erzya",
+        {
+          "entry_language": "Erzya",
+          "form": "*valə",
+          "language": "urj-mdv-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Erzya/вал": {
+          "url": "https://en.wiktionary.org/wiki/%D0%B2%D0%B0%D0%BB#Erzya",
+          "language": "myv"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Кель",
+      "subject_role": "언어",
+      "attestation": [
+        "Кель",
+        "mw/pagelang-language",
+        {
+          "entry_language_code": "myv",
+          "form": "*keľ",
+          "language": "urj-mdv-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

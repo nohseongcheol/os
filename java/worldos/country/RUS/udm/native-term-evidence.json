@@ -38,5 +38,383 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Ладъянъёс",
+      "오류": "Янгыш",
+      "이름": "Ним",
+      "크기": "Быдӟалаез",
+      "파일": "Файл",
+      "도구": "Тӥрлык",
+      "취소": "Берланьтон",
+      "파일명": "Файллэн_нимыз",
+      "가운데": "шор",
+      "값": "Пуштрос",
+      "길이": "кузьдалаез",
+      "넷째": "ньылетӥ",
+      "둘": "кык",
+      "바이트": "тямысо",
+      "색": "буёл",
+      "설명": "Кылсуред",
+      "성공": "азинскон",
+      "셋째": "куинетӥ",
+      "소유자": "кузё",
+      "암호": "Лушкемкыл",
+      "언어": "Кыл",
+      "자료": "тодэт",
+      "초": "секунд",
+      "판번호": "Кабес",
+      "하나": "одӥг",
+      "화소": "суредпыры",
+      "기계": "машина",
+      "다섯째": "витетӥ",
+      "단어": "кыл",
+      "둘째": "кыкетӥ",
+      "량": "лыд",
+      "시간": "дыр",
+      "정보": "ивортодэт",
+      "첫째": "нырысетӥ",
+      "test_낱말": "test_кыл",
+      "test_언어": "test_Кыл",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "шор",
+      "wikt/middle",
+      {
+        "entry_language_code": "udm",
+        "form": "*šȯr",
+        "language": "urj-prm-pro",
+        "relation": "inherited"
+      }
+    ],
+    "값": [
+      "Пуштрос",
+      "mw/redirect-value"
+    ],
+    "기계": [
+      "машина",
+      "wikt-native/Udmurt",
+      {
+        "entry_language": "Udmurt",
+        "form": "машина",
+        "language": "ru",
+        "relation": "borrowed"
+      }
+    ],
+    "길이": [
+      "кузьдалаез",
+      "wd/P2043"
+    ],
+    "넷째": [
+      "ньылетӥ",
+      "wikt/fourth",
+      {
+        "entry_language": "Udmurt",
+        "form": "*ńöľät",
+        "language": "urj-prm-pro",
+        "relation": "inherited"
+      }
+    ],
+    "다섯째": [
+      "витетӥ",
+      "number-tables/udmurt.htm"
+    ],
+    "단어": [
+      "кыл",
+      "plm/27961480/udm-000",
+      {
+        "entry_language_code": "udm",
+        "form": "*ku̇l",
+        "language": "urj-prm-pro",
+        "relation": "inherited"
+      }
+    ],
+    "도구": [
+      "Тӥрлык",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "кык",
+      "wikt/two",
+      {
+        "entry_language": "Udmurt",
+        "form": "*ku̇k",
+        "language": "urj-prm-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "кыкетӥ",
+      "number-tables/udmurt.htm"
+    ],
+    "량": [
+      "лыд",
+      "plm/28558354/udm-000",
+      {
+        "entry_language_code": "udm",
+        "form": "*lu̇d",
+        "language": "urj-prm-pro",
+        "relation": "inherited"
+      }
+    ],
+    "바이트": [
+      "тямысо",
+      "wd/Q8799"
+    ],
+    "색": [
+      "буёл",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "Кылсуред",
+      "mw/listfiles_description"
+    ],
+    "성공": [
+      "азинскон",
+      "wikt/success"
+    ],
+    "셋째": [
+      "куинетӥ",
+      "wikt/third",
+      {
+        "entry_language": "Udmurt",
+        "form": "*kojmät",
+        "language": "urj-prm-pro",
+        "relation": "inherited"
+      }
+    ],
+    "소유자": [
+      "кузё",
+      "wikt/owner",
+      {
+        "entry_language_code": "udm",
+        "form": "-",
+        "language": "trk",
+        "relation": "borrowed"
+      }
+    ],
+    "시간": [
+      "дыр",
+      "plm/28378714/udm-000",
+      {
+        "entry_language_code": "udm",
+        "form": "*du̇r",
+        "language": "urj-prm-pro",
+        "relation": "inherited"
+      }
+    ],
+    "암호": [
+      "Лушкемкыл",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Кыл",
+      "mw/pagelang-language",
+      {
+        "entry_language_code": "udm",
+        "form": "*ku̇l",
+        "language": "urj-prm-pro",
+        "relation": "inherited"
+      }
+    ],
+    "자료": [
+      "тодэт",
+      "wikt/data"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "정보": [
+      "ивортодэт",
+      "plm/27901406/udm-000"
+    ],
+    "첫째": [
+      "нырысетӥ",
+      "wikt-native/Udmurt"
+    ],
+    "초": [
+      "секунд",
+      "wd/Q11574"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "Файллэн нимыз",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "판번호": [
+      "Кабес",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "одӥг",
+      "wikt/one",
+      {
+        "entry_language": "Udmurt",
+        "form": "*ɔ̇tik",
+        "language": "urj-prm-pro",
+        "relation": "inherited"
+      }
+    ],
+    "화소": [
+      "суредпыры",
+      "wd/Q355198"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Udmurt/машина": {
+      "url": "https://en.wiktionary.org/wiki/%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D0%B0#Udmurt",
+      "language": "udm"
+    },
+    "wd/P2043": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2043.json",
+      "revision": 2581058780
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "number-tables/udmurt.htm": {
+      "language": "Udmurt",
+      "sha256": "8f18085995b88cb45e45cd48b9147d0a768673fb6b4a75d57c44b08f751ee30b",
+      "url": "https://www.omniglot.com/language/numbers/udmurt.htm"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wd/Q8799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q8799.json",
+      "revision": 2578747101
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wikt/success": {
+      "url": "https://en.wiktionary.org/wiki/success#English"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "wikt/owner": {
+      "url": "https://en.wiktionary.org/wiki/owner#English"
+    },
+    "wikt/data": {
+      "url": "https://en.wiktionary.org/wiki/data#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Udmurt/нырысетӥ": {
+      "url": "https://en.wiktionary.org/wiki/%D0%BD%D1%8B%D1%80%D1%8B%D1%81%D0%B5%D1%82%D3%A5#Udmurt",
+      "language": "udm"
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wd/Q355198": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q355198.json",
+      "revision": 2576862428
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_кыл",
+      "subject_role": "단어",
+      "attestation": [
+        "кыл",
+        "plm/27961480/udm-000",
+        {
+          "entry_language_code": "udm",
+          "form": "*ku̇l",
+          "language": "urj-prm-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "plm": {
+          "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+          "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Кыл",
+      "subject_role": "언어",
+      "attestation": [
+        "Кыл",
+        "mw/pagelang-language",
+        {
+          "entry_language_code": "udm",
+          "form": "*ku̇l",
+          "language": "urj-prm-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

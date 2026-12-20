@@ -74,12 +74,12 @@ public final class 전체시험 {
         과정 부모 = 커널.첫과정();
         체계호출 호출 = 커널.체계호출();
         int 서술자 = 호출.열기(부모, "/시험", 체계호출.읽기만);
-        확인(서술자 >= 3, "파일 열기");
+        확인(서술자 >= 3, "Akta 열기");
 
         byte[] 받을곳 = new byte[내용.length];
-        확인(호출.읽기(부모, 서술자, 받을곳, 받을곳.length) == 내용.length, "파일 읽기");
-        확인(Arrays.equals(내용, 받을곳), "파일 내용");
-        확인(호출.위치옮기기(부모, 서술자, 0, 체계호출.찾기시작) == 0, "파일 위치 이동");
+        확인(호출.읽기(부모, 서술자, 받을곳, 받을곳.length) == 내용.length, "Akta 읽기");
+        확인(Arrays.equals(내용, 받을곳), "Akta 내용");
+        확인(호출.위치옮기기(부모, 서술자, 0, 체계호출.찾기시작) == 0, "Akta 위치 이동");
 
         int 복제서술자 = 호출.서술자복제(부모, 서술자);
         확인(복제서술자 >= 0, "서술자 복제");
@@ -229,11 +229,11 @@ public final class 전체시험 {
         자료[위치 + 1] = (byte) (값 >>> 8);
     }
 
-    private static void 확인(boolean 조건, String 이름) {
+    private static void 확인(boolean 조건, String ngalan) {
         if (!조건) {
-            throw new AssertionError("실패: " + 이름);
+            throw new AssertionError("실패: " + ngalan);
         }
         통과수++;
-        System.out.println("통과: " + 이름);
+        System.out.println("통과: " + ngalan);
     }
 }

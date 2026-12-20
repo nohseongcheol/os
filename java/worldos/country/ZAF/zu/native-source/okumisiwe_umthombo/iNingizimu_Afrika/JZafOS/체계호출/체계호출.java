@@ -8,8 +8,8 @@ import iNingizimu_Afrika.JZafOS.isistimu_yefayela.실행파일적재기;
 import iNingizimu_Afrika.JZafOS.isistimu_yefayela.isistimu_yefayela;
 import iNingizimu_Afrika.JZafOS.isistimu_yefayela.ifayela_ulwazi;
 import iNingizimu_Afrika.JZafOS.ikhenela.하드웨어;
-import iNingizimu_Afrika.JZafOS.입력.입력관리자;
-import iNingizimu_Afrika.JZafOS.입력.입력사건;
+import iNingizimu_Afrika.JZafOS.Umfakela.입력관리자;
+import iNingizimu_Afrika.JZafOS.Umfakela.입력사건;
 
 /** engos POSIX 1단계 호출의 Java 관리 계층이다. */
 public final class 체계호출 {
@@ -78,8 +78,8 @@ public final class 체계호출 {
         return 현재과정.파일서술자().Vala(서술자);
     }
 
-    public int 위치옮기기(Inqubo_inani 현재과정, int 서술자, int 거리, int 기준) {
-        return 현재과정.파일서술자().위치옮기기(서술자, 거리, 기준);
+    public int 위치옮기기(Inqubo_inani 현재과정, int 서술자, int ibanga, int 기준) {
+        return 현재과정.파일서술자().위치옮기기(서술자, ibanga, 기준);
     }
 
     public int 서술자복제(Inqubo_inani 현재과정, int 서술자) {
@@ -207,14 +207,14 @@ public final class 체계호출 {
         return yenza_umyalo(현재과정, 실행파일, new String[0], new String[0]);
     }
 
-    public int yenza_umyalo(Inqubo_inani 현재과정, byte[] 실행파일, String[] 인자, String[] 환경) {
+    public int yenza_umyalo(Inqubo_inani 현재과정, byte[] 실행파일, String[] 인자, String[] inhlalo) {
         실행파일적재기.isithombe isithombe_inani;
         try {
             isithombe_inani = 적재기.검사(실행파일);
         } catch (IllegalArgumentException Iphutha) {
             return -8;
         }
-        if (인자 == null || 환경 == null || 인자.length > 16 || 환경.length > 16) {
+        if (인자 == null || inhlalo == null || 인자.length > 16 || inhlalo.length > 16) {
             return -7;
         }
         for (실행파일적재기.isigaba_inani isigaba_inani : isithombe_inani.구역들()) {
@@ -237,7 +237,7 @@ public final class 체계호출 {
                 쪽관리.bhala_ibhayithi_inani(현재과정.ikheli_indawo(), isigaba_inani.ikheli() + thola_inkomba, inani);
             }
         }
-        현재과정.실행문맥설정(isithombe_inani.qala_ikheli(), 인자, 환경);
+        현재과정.실행문맥설정(isithombe_inani.qala_ikheli(), 인자, inhlalo);
         현재과정.파일서술자().실행시닫기();
         return 0;
     }

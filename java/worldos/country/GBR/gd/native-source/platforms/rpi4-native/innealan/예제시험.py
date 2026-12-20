@@ -16,7 +16,7 @@ from 예제되돌림서버 import 되돌림서버
 from gnìomhaich_àithne import tilg_freumh
 
 
-def test_언어(cànan,되돌림서버항목,tomhas_dàta):
+def test_Cànan(cànan,되돌림서버항목,tomhas_dàta):
     with socket.socket() as 임시자원:
         임시자원.bind(('127.0.0.1',0));파일전송접속번호=임시자원.getsockname()[1]
     Pròiseas=subprocess.Popen(['python3',str(tilg_freumh/'innealan/gnìomhaich_àithne.py'),'--desktop','--network','--port','0','--ftp-port',str(파일전송접속번호)],
@@ -62,8 +62,8 @@ def test_언어(cànan,되돌림서버항목,tomhas_dàta):
             if cur_a_steach_COUNT:return 빛삼원색
     try:
         수신하기(b'TERMINAL READY');수신하기(b'jkoros-native> ',대화기록.rfind(b'TERMINAL READY'))
-        접속번호=int(re.search(rb'DESKTOP VNC 127.0.0.1:(\d+)',대화기록).group(1))
-        cliant=socket.create_connection(('127.0.0.1',접속번호),timeout=10)
+        Àireamh_a_phuirt=int(re.search(rb'DESKTOP VNC 127.0.0.1:(\d+)',대화기록).group(1))
+        cliant=socket.create_connection(('127.0.0.1',Àireamh_a_phuirt),timeout=10)
         assert EXACT_VALUE(cliant,12)==b'RFB 003.008\n';cliant.sendall(b'RFB 003.008\n')
         assert 1 in EXACT_VALUE(cliant,EXACT_VALUE(cliant,1)[0]);cliant.sendall(b'\x01');assert EXACT_VALUE(cliant,4)==b'\0'*4
         cliant.sendall(b'\x01');초기값=EXACT_VALUE(cliant,24);EXACT_VALUE(cliant,struct.unpack('>I',초기값[20:])[0])
@@ -100,20 +100,20 @@ def test_언어(cànan,되돌림서버항목,tomhas_dàta):
         ainm_clàr={'java':'JAVA','c':'C','python':'PYTHON'}[cànan]
         예상파일=ainm_clàr+' faidhle: 한글 dàta 😀\n'
         if cànan=='java':
-            gnìomhaich_àithne('javac 출력예제.java','Compiled:');gnìomhaich_àithne('java 출력예제','JAVA 출력: 안녕하세요 😀')
+            gnìomhaich_àithne('javac 출력예제.java','Compiled:');gnìomhaich_àithne('java 출력예제','JAVA às_chur: 안녕하세요 😀')
             gnìomhaich_àithne('javac 파일예제.java','Compiled:');gnìomhaich_àithne('java 파일예제',예상파일)
             gnìomhaich_àithne('java 네트워크예제 {} {}'.format(되돌림서버항목.TCP_port,되돌림서버항목.UDP_port),'JAVA 네트워크 dearbh: TCP UDP 한글')
             grafaigean_àithne='java 그래픽예제'
         elif cànan=='c':
-            for Ainm,전달값,예상결과 in [('출력','', 'C 출력: 안녕하세요 😀'),('faidhle','',예상파일),
+            for Ainm,전달값,예상결과 in [('às_chur','', 'C às_chur: 안녕하세요 😀'),('faidhle','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.UDP_port),'C 네트워크 dearbh: UDP 한글')]:
-                gnìomhaich_àithne('cc '+Ainm+'예제.c -o gnìomhaich_àithne','Compiled native ARM64 ELF:')
+                gnìomhaich_àithne('cc '+Ainm+'Buill_eisimpleir.c -o gnìomhaich_àithne','Compiled native ARM64 ELF:')
                 gnìomhaich_àithne('./gnìomhaich_àithne'+전달값,예상결과)
             gnìomhaich_àithne('cc 그래픽예제.c -o gnìomhaich_àithne','Compiled native ARM64 ELF:');grafaigean_àithne='./gnìomhaich_àithne'
         else:
-            for Ainm,전달값,예상결과 in [('출력','','PYTHON 출력: 안녕하세요 😀'),('faidhle','',예상파일),
+            for Ainm,전달값,예상결과 in [('às_chur','','PYTHON às_chur: 안녕하세요 😀'),('faidhle','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.UDP_port),'PYTHON 네트워크 dearbh: UDP 한글')]:
-                gnìomhaich_àithne('python '+Ainm+'예제.py'+전달값,예상결과)
+                gnìomhaich_àithne('python '+Ainm+'Buill_eisimpleir.py'+전달값,예상결과)
             grafaigean_àithne='python 그래픽예제.py'
         Start_tarraing=Start_OFFSET(grafaigean_àithne)
         SMS=수신하기('그림을 확인한 Air_ais_VALUE Enter를 누르세요.\r\n'.encode(),Start_tarraing)
@@ -130,7 +130,7 @@ def test_언어(cànan,되돌림서버항목,tomhas_dàta):
         assert 'exit 0' in 수신하기(b'jkoros-native> ',Start_tarraing)
         if cànan=='java':
             Start_uinneag=Start_OFFSET('java 창예제')
-            수신하기('GUI 예제 Ullaich: 창예제'.encode(),Start_uinneag)
+            수신하기('GUI Buill_eisimpleir Ullaich: 창예제'.encode(),Start_uinneag)
             def briog_VALUE(가로,inghearach_suidhich):
                 for putan in (1,0):cliant.sendall(struct.pack('>BBHH',5,putan,가로,inghearach_suidhich))
             time.sleep(.3)
@@ -176,7 +176,7 @@ def ruith():
     try:
         with 되돌림서버() as 되돌림서버항목:
             for cànan in ('java','c','python'):
-                test_언어(cànan,되돌림서버항목,tomhas_dàta);dearbhadh_aithisg['languages'].append(cànan)
+                test_Cànan(cànan,되돌림서버항목,tomhas_dàta);dearbhadh_aithisg['languages'].append(cànan)
             예상결과=[('tcp','JAVA TCP 한글\n'),('udp','JAVA UDP 한글'),('udp','C UDP 한글'),('udp','PYTHON UDP 한글')]
             assert 되돌림서버항목.수신됨==[(roinn_seòrsa_VALUE,dàta.encode()) for roinn_seòrsa_VALUE,dàta in 예상결과],되돌림서버항목.수신됨
             dearbhadh_aithisg['host_network_payloads']=[{'protocol':roinn_seòrsa_VALUE,'text':dàta.decode()} for roinn_seòrsa_VALUE,dàta in 되돌림서버항목.수신됨]

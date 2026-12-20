@@ -73,10 +73,10 @@ class Netweke_kgokaganyo:
     def 실행틀(자신, sephuthelwana_data):
         자신.대기중[1] += struct.pack('!I', len(sephuthelwana_data)) + sephuthelwana_data
 
-    def latišiša_sephuthelwana(자신, 방향, sephuthelwana_data):
+    def latišiša_sephuthelwana(자신, Tšhupetšo, sephuthelwana_data):
         if not 자신.tšea or len(sephuthelwana_data)<20: return
         E_Šetšego_boleng=(sephuthelwana_data[0]&15)*4
-        go_tsenya_tshedimošo_boleng={'time':time.monotonic(),'direction':방향,'bytes':len(sephuthelwana_data),'protocol':sephuthelwana_data[9]}
+        go_tsenya_tshedimošo_boleng={'time':time.monotonic(),'direction':Tšhupetšo,'bytes':len(sephuthelwana_data),'protocol':sephuthelwana_data[9]}
         if sephuthelwana_data[9]==6 and len(sephuthelwana_data)>=E_Šetšego_boleng+20:
             원본자료,boyo_data_atrese,순서번호,확인번호,설정비트,lefastere=struct.unpack_from('!HHIIHH',sephuthelwana_data,E_Šetšego_boleng)
             go_tsenya_tshedimošo_boleng.update(source=원본자료,destination=boyo_data_atrese,seq=순서번호,ack=확인번호,flags=설정비트&255,window=lefastere,

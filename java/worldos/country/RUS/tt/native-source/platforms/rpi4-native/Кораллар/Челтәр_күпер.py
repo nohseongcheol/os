@@ -73,10 +73,10 @@ class Челтәр_күпер:
     def 실행틀(자신, 꾸러미자료):
         자신.대기중[1] += struct.pack('!I', len(꾸러미자료)) + 꾸러미자료
 
-    def 전문추적(자신, 방향, 꾸러미자료):
+    def 전문추적(자신, Юнәлеш, 꾸러미자료):
         if not 자신.яздыру or len(꾸러미자료)<20: return
         OFFSET_VALUE=(꾸러미자료[0]&15)*4
-        кертү_VALUE={'time':time.monotonic(),'direction':방향,'bytes':len(꾸러미자료),'protocol':꾸러미자료[9]}
+        кертү_VALUE={'time':time.monotonic(),'direction':Юнәлеш,'bytes':len(꾸러미자료),'protocol':꾸러미자료[9]}
         if 꾸러미자료[9]==6 and len(꾸러미자료)>=OFFSET_VALUE+20:
             원본자료,күчерү_урыны_мәгълүмат_адрес,순서번호,확인번호,설정비트,тәрәз=struct.unpack_from('!HHIIHH',꾸러미자료,OFFSET_VALUE)
             кертү_VALUE.update(source=원본자료,destination=күчерү_урыны_мәгълүмат_адрес,seq=순서번호,ack=확인번호,flags=설정비트&255,window=тәрәз,

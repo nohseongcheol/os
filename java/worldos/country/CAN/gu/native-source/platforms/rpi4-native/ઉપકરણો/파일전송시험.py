@@ -84,7 +84,7 @@ def ચલાવો_2():
             લખાણ = શેલ('./인사.jar 세상')
             assert 'JAR અમલ_કરો_આદેશ: 세상' in લખાણ and 'exit 0' in લખાણ, લખાણ
             માન્યતા_અહેવાલ['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct ડેટા { int 수; double 비율; };\nint 합(int n) { return n ? n + 합(n-1) : 0; }\nint main(void) { struct ડેટા મૂલ્ય = {합(10), 1.25}; if (મૂલ્ય.수 != 55 || મૂલ્ય.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = બનાવો_ફાઇલ("cc.txt", વાંચન_લેખન | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; લખો_ફાઇલ_ડેટા(문서, 인사, sizeof(인사)-1); બંધ_કરો_ફાઇલ(문서); લખો_ફાઇલ_ડેટા(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct ડેટા { int નંબર; double 비율; };\nint સરવાળો(int n) { return n ? n + સરવાળો(n-1) : 0; }\nint main(void) { struct ડેટા મૂલ્ય = {સરવાળો(10), 1.25}; if (મૂલ્ય.નંબર != 55 || મૂલ્ય.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int દસ્તાવેજ = બનાવો_ફાઇલ("cc.txt", વાંચન_લેખન | 없으면만들기 | 내용비우기, 0600); if (દસ્તાવેજ < 0) return 1; લખો_ફાઇલ_ડેટા(દસ્તાવેજ, 인사, sizeof(인사)-1); બંધ_કરો_ફાઇલ(દસ્તાવેજ); લખો_ફાઇલ_ડેટા(1, 인사, sizeof(인사)-1); return 0; }\n'
             ફાઇલ_સ્થાનાંતર_કનેક્શન.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             લખાણ = શેલ('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in લખાણ and 'exit 0' in લખાણ, લખાણ
             લખાણ = શેલ('run 한글.elf'); assert 'CC NATIVE PASS' in લખાણ and 'exit 0' in લખાણ, લખાણ
@@ -103,8 +103,8 @@ def ચલાવો_2():
             લખાણ=શેલ('run --linux 리눅스인사 한글인수');assert 예상결과+'exit 0' in લખાણ,લખાણ
             assert 'LINUX ELF FILE IO' in શેલ('cat linux.txt')
             ફાઇલ_સ્થાનાંતર_કનેક્શન.delete('리눅스인사');ફાઇલ_સ્થાનાંતર_કનેક્શન.delete('linux.txt')
-            ફાઇલ_સ્થાનાંતર_કનેક્શન.storbinary('STOR 거짓.elf',io.BytesIO(b'plain text'))
-            assert '실행할 수 없습니다:' in શેલ('./거짓.elf');ફાઇલ_સ્થાનાંતર_કનેક્શન.delete('거짓.elf')
+            ફાઇલ_સ્થાનાંતર_કનેક્શન.storbinary('STOR ખોટું.elf',io.BytesIO(b'plain text'))
+            assert '실행할 નંબર 없습니다:' in શેલ('./ખોટું.elf');ફાઇલ_સ્થાનાંતર_કનેક્શન.delete('ખોટું.elf')
             માન્યતા_અહેવાલ['checks'].append('ELF header detection independent of suffix, extensionless and .txt native binaries; same extensionless Linux ARM64 ELF uploaded and run through explicit Linux ABI')
             with 되돌림시험서버() as 되돌림서버항목:
                 통신원문 = પરિમાણ_ડેટા/'바깥통신.java'
@@ -115,9 +115,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
  byte[] સ્રોત = "TCP 한글\\n".getBytes("UTF-8");
  for (int i=0;i<સ્રોત.length;i++) if (સંપર્ક_કરો.getInputStream().read() != (સ્રોત[i]&255)) throw new RuntimeException("TCP mismatch");
  સંપર્ક_કરો.close();
- DatagramSocket 종단 = ગુજરાતી.자체.통신.ખોલો(0); ગુજરાતી.자체.통신.대기시간(종단, 500);
- ગુજરાતી.자체.통신.મોકલો(종단, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
- if (!ગુજરાતી.자체.통신.받기(종단).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
+ DatagramSocket 종단 = ગુજરાતી.자체.સંદેશાવ્યવહાર.ખોલો(0); ગુજરાતી.자체.સંદેશાવ્યવહાર.대기시간(종단, 500);
+ ગુજરાતી.자체.સંદેશાવ્યવહાર.મોકલો(종단, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
+ if (!ગુજરાતી.자체.સંદેશાવ્યવહાર.받기(종단).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
  종단.close(); System.out.println(InetAddress.getByName("10.0.2.2").getHostAddress()); System.out.println("EXTERNAL TCP UDP PASS");
 } }''', encoding='utf-8')
                 subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(પ્રોજેક્ટ_રૂટ/'build/java-library/classes'),'-d',str(પરિમાણ_ડેટા),str(통신원문)])
@@ -148,7 +148,7 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             લખાણ=수신하기();assert 'INBOUND TCP UDP PASS' in લખાણ and 'exit 0' in લખાણ,લખાણ
             માન્યતા_અહેવાલ['checks'].append('host initiates TCP/UDP to guest ServerSocket/DatagramSocket through explicit port forwards')
             ફાઇલ_સ્થાનાંતર_કનેક્શન.delete('서버시험.class')
-            명령열 = 'public class 빛 { public static void main(String[] દલીલો) throws Exception { int 합 = 0; int 수 = 1; while (수 <= 10) { 합 = 합 + 수; 수 = 수 + 1; } ગુજરાતી.자체.આઉટપુટ.수쓰기(합); ગુજરાતી.자체.ફાઈલ.લખો("aot.txt", "한글 AOT ફાઈલ 😀"); ગુજરાતી.자체.આઉટપુટ.લખો_લાઇન(ગુજરાતી.자체.ફાઈલ.વાંચો("aot.txt")); } }'
+            명령열 = 'public class 빛 { public static void main(String[] દલીલો) throws Exception { int સરવાળો = 0; int નંબર = 1; while (નંબર <= 10) { સરવાળો = સરવાળો + નંબર; નંબર = નંબર + 1; } ગુજરાતી.자체.આઉટપુટ.수쓰기(સરવાળો); ગુજરાતી.자체.ફાઈલ.લખો("aot.txt", "한글 AOT ફાઈલ 😀"); ગુજરાતી.자체.આઉટપુટ.લખો_લાઇન(ગુજરાતી.자체.ફાઈલ.વાંચો("aot.txt")); } }'
             ફાઇલ_સ્થાનાંતર_કનેક્શન.storbinary('STOR 빛.java', io.BytesIO(명령열.encode()))
             લખાણ = શેલ('javac 빛.java'); assert 'exit 0' in લખાણ and 'Compiled:' in લખાણ, લખાણ
             લખાણ = શેલ('jaot 빛.class -o 빛.elf'); assert 'AOT compiled native ARM64 ELF:' in લખાણ and 'exit 0' in લખાણ, લખાણ
@@ -169,9 +169,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             સ્થિર_સ્રોત=પરિમાણ_ડેટા/'정적시험.java'
             સ્થિર_સ્રોત.write_text('''public class 정적시험 {
  static int પ્રોજેક્ટ_રૂટ = 3;
- static int 합(int n) { return n == 0 ? 0 : n + 합(n-1); }
+ static int સરવાળો(int n) { return n == 0 ? 0 : n + સરવાળો(n-1); }
  public static void main(String[] દલીલો) {
-  int[] મૂલ્ય = new int[] {પ્રોજેક્ટ_રૂટ, 합(10)};
+  int[] મૂલ્ય = new int[] {પ્રોજેક્ટ_રૂટ, સરવાળો(10)};
   System.out.println(મૂલ્ય[0] + મૂલ્ય[1]); System.out.println(દલીલો[0]);
  }
 }''',encoding='utf-8')

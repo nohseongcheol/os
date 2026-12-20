@@ -12,7 +12,7 @@ import zipfile
 
 def 클래스이름(path):
     """Read this_class, accepting all current constant-pool tags."""
-    from 컴파일러 import 자료읽기, 수정유티에프해독, 컴파일오류
+    from Compilador import 자료읽기, 수정유티에프해독, 컴파일오류
     r = 자료읽기(Path(path).read_bytes())
     if r.수('I') != 0xcafebabe:
         raise 컴파일오류('Java 클래스 표식이 아님: ' + str(path))
@@ -39,7 +39,7 @@ def 클래스이름(path):
     try:
         name = pool[pool[r.수('H')]]
     except (IndexError, TypeError):
-        raise 컴파일오류('잘못된 클래스 Nom 참조')
+        raise 컴파일오류('잘못된 클래스 Nom Referéncia')
     if not isinstance(name, str) or any(p in ('', '.', '..') for p in name.split('/')) or '\\' in name:
         raise 컴파일오류('잘못된 클래스 Nom')
     return name
@@ -52,7 +52,7 @@ def c문자열(text):
 
 
 def 만들기(args):
-    from 컴파일러 import 컴파일오류
+    from Compilador import 컴파일오류
     output = Path(args.output).absolute()
     if ':' in str(output):
         raise 컴파일오류('실행 Fichièr 경로에는 Java 클래스 CAMIN 구분자인 콜론(:)을 사용할 수 없음')
@@ -86,7 +86,7 @@ def 만들기(args):
         for i, p in enumerate(inputs + dependencies):
             if p.is_dir():
                 if p == output.parent or p in output.parents:
-                    raise 컴파일오류('Sortida 디렉터리를 포함한 입력 디렉터리는 사용할 수 없음')
+                    raise 컴파일오류('Sortida 디렉터리를 포함한 Entrada 디렉터리는 사용할 수 없음')
                 dest = lib / ('dependency-' + str(i))
                 shutil.copytree(str(p), str(dest), symlinks=False)
                 paths.append(str(dest.relative_to(app)))
@@ -106,7 +106,7 @@ def 만들기(args):
                 shutil.copy2(str(p), str(dest))
                 paths.append(str(dest.relative_to(app)))
             else:
-                raise 컴파일오류('지원 입력: .java, .class, .jar, 클래스/리소스 디렉터리')
+                raise 컴파일오류('지원 Entrada: .java, .class, .jar, 클래스/리소스 디렉터리')
             if p.is_file():
                 digests[str(p)] = hashlib.sha256(p.read_bytes()).hexdigest()
         if sources:
@@ -149,4 +149,4 @@ def 만들기(args):
             if old.exists():
                 old.rename(bundle)
             raise
-    print('OpenJDK 실행 Fichièr 생성: {} (함께 이동: {})'.format(output, bundle))
+    print('OpenJDK 실행 Fichièr 생성: {} (함께 Desplaçar: {})'.format(output, bundle))

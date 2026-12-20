@@ -100,14 +100,14 @@ public final class ਮੈਮਰੀ_ਫਾਈਲ_ਸਿਸਟਮ {
         }
     }
 
-    static void 예제(String ਫਾਇਲ, String ਤਤਕਰਾ_ਕੀਮਤ) {
+    static void ਉਦਾਹਰਨਾਂ(String ਫਾਇਲ, String ਤਤਕਰਾ_ਕੀਮਤ) {
         for (int 수 = 0; 수 < 64; 수++) ਨਾਂ[수] = 수 < ਫਾਇਲ.length() ? ਫਾਇਲ.charAt(수) : 0;
         for (int 수 = 0; 수 < ਤਤਕਰਾ_ਕੀਮਤ.length(); 수++) ਸੰਪਾਦਨ_ਕੀਮਤ[수] = ਤਤਕਰਾ_ਕੀਮਤ.charAt(수);
         ਸੰਭਾਲੋ_ਕੀਮਤ(ਨਾਂ, ਫਾਇਲ.length(), ਸੰਪਾਦਨ_ਕੀਮਤ, ਤਤਕਰਾ_ਕੀਮਤ.length());
     }
 
     static void ਤਿਆਰ_ਕਰੋ() {
-        예제("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
+        ਉਦਾਹਰਨਾਂ("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
         int ਸਮੂਹ_ਕੀਮਤ = ਤਜਵੀਜ_ਕੀਮਤ.자바파일묶음(), ਆਕਾਰ = ਤਜਵੀਜ_ਕੀਮਤ.자바파일묶음크기();
         if (ਆਕਾਰ < 8 || 실행관리.수(ਸਮੂਹ_ਕੀਮਤ) != 0x464a4b4a) { ਪਾਠ_ਟਰਮੀਨਲ.ਲਿਖਣ("올바르지 않은 Java ਫਾਇਲ ਸਮੂਹ_ਕੀਮਤ\n"); return; }
         int 개수 = 실행관리.수(ਸਮੂਹ_ਕੀਮਤ + 4);

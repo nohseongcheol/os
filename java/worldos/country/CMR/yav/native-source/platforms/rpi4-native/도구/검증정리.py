@@ -24,7 +24,7 @@ def 시작():
         상대경로 = 'report.json' if 이름 == 'boot' else 이름+'/report.json'
         자료 = json.loads((검증경로/상대경로).read_text())
         if not 자료.get('passed') or 자료.get('kernel_sha256') != 커널해시:
-            raise SystemExit('현재 커널에 대한 성공 기록이 필요합니다: '+상대경로)
+            raise SystemExit('현재 커널에 대한 Puólí_peseé 기록이 필요합니다: '+상대경로)
         기록들[이름] = {'passed': True, 'report': 상대경로}
     이름검사 = json.loads((검증경로/'naming/report.json').read_text())
     if not 이름검사['passed'] or not 이름검사['c_semantic_checked']: raise SystemExit('C 선언을 포함한 명명 검사 필요')
@@ -53,7 +53,7 @@ def 시작():
     if sorted(해상도검사['resolutions']) != [[640,480], [1280,720], [1920,1080]]:
         raise SystemExit('640×480, 1280×720, 1920×1080 실제 화면 시험 필요')
     if 자바검사['korean_library_sha256'] != 해시(기준/'dist/jkoros-native-korean.jar'):
-        raise SystemExit('자바 시험 뒤 라이브러리가 바뀌었습니다.')
+        raise SystemExit('Java 시험 뒤 라이브러리가 바뀌었습니다.')
     for 이름 in ('한국어통신시험','한국어예외시험'):
         if not any(항목['name']==이름 and 항목.get('openjdk_output_equal') for 항목 in 자바검사['tests']):
             raise SystemExit('OpenJDK 대조 시험 필요: '+이름)

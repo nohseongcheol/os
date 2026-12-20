@@ -38,5 +38,132 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Prifirènzi",
+      "오류": "Errori",
+      "크기": "Misuri_in_byte",
+      "파일": "Ischedàriu",
+      "도구": "Isthrumenti",
+      "취소": "Annullà",
+      "파일명": "Innòmu_di_lu_file",
+      "값": "Varòri",
+      "덧셈": "addizioni",
+      "설명": "Deschrizioni",
+      "암호": "Paràura_d_órdhini",
+      "접두": "Prefissu",
+      "판번호": "Versioni",
+      "이름": "nommu",
+      "하나": "unu",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Varòri",
+      "mw/redirect-value"
+    ],
+    "덧셈": [
+      "addizioni",
+      "wikt/addition"
+    ],
+    "도구": [
+      "Isthrumenti",
+      "mw/toolbox"
+    ],
+    "설명": [
+      "Deschrizioni",
+      "mw/listfiles_description"
+    ],
+    "암호": [
+      "Paràura d'órdhini",
+      "mw/userlogin-yourpassword"
+    ],
+    "이름": [
+      "nommu",
+      "wikt-native/Sassarese",
+      {
+        "entry_language": "Sassarese",
+        "form": "nōmen",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "접두": [
+      "Prefissu",
+      "mw/interwiki-prefix-label"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Versioni",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "unu",
+      "wikt-native/Sassarese",
+      {
+        "entry_language": "Sassarese",
+        "form": "ūnus",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/addition": {
+      "url": "https://en.wiktionary.org/wiki/addition#English"
+    },
+    "wikt-native/Sassarese/nommu": {
+      "url": "https://en.wiktionary.org/wiki/nommu#Sassarese",
+      "language": "sdc"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt-native/Sassarese/unu": {
+      "url": "https://en.wiktionary.org/wiki/unu#Sassarese",
+      "language": "sdc"
+    }
   }
 }

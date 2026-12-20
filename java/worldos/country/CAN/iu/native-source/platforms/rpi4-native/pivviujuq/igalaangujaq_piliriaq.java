@@ -29,13 +29,13 @@ public final class igalaangujaq_piliriaq {
         int 다음자리 = (사건번호 & 15) - 1; if (다음자리 < 0) 다음자리 = 0;
         if (Parnalli[다음자리] == 0) for (int piliqqittaajuq_nalunaiqsimavik = 0; piliqqittaajuq_nalunaiqsimavik < 30000; piliqqittaajuq_nalunaiqsimavik++) 보관[다음자리 * 30000 + piliqqittaajuq_nalunaiqsimavik] = 0;
         현재 = 다음자리; 옮기기(현재, false); 보드.터미널(100 + 현재); 이어읽기 = true;
-        단말.titiraq("\nTERMINAL FOCUS "); 단말.수(현재 + 1); 단말.문자(10);
+        단말.titiraq("\nTERMINAL FOCUS "); 단말.ᓈᓴᐅᑦ(현재 + 1); 단말.문자(10);
     }
     static boolean 재개() {
         if (보드.aulattivik_atuqtuq_pilirijjut(16 + 현재) == 0) return false;
         셸입출력.Pijunnaqtilli_ilaliujjarvilik = true; 셸입출력.시작(false, false); 보드.입출력전환(1);
         int 처리값 = 보드.aulattivik_atuqtuq_pilirijjut(현재); 셸입출력.끝();
-        if (처리값 != -1005) { 이어읽기 = false; piqujijjutiliriji_syntax.qanuilinganiq_atuutilik = 처리값 < 0 ? 126 : 처리값; 단말.titiraq("exit "); 단말.수(처리값); 단말.문자(10); 보드.터미널(3); }
+        if (처리값 != -1005) { 이어읽기 = false; piqujijjutiliriji_syntax.qanuilinganiq_atuutilik = 처리값 < 0 ? 126 : 처리값; 단말.titiraq("exit "); 단말.ᓈᓴᐅᑦ(처리값); 단말.문자(10); 보드.터미널(3); }
         return true;
     }
 }

@@ -26,7 +26,7 @@ public class AblakPélda implements 실행할일, 동작받이 {
         인사창.hozzáad_elem(인사말);
         인사창.hozzáad_elem(new Címke("F9 / Shift+Space | X", 20, 204, 420, 28));
         인사창.bemutató_ablak();
-        Kimenet.ír_sor("GUI 예제 Előkészítés: AblakPélda");
+        Kimenet.ír_sor("GUI példa Előkészítés: AblakPélda");
     }
 
     public void 인사하기() {

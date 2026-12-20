@@ -6,10 +6,10 @@ final class 예외변환 {
     private 예외변환() {}
     public static உள்ளீடு_வெளியீடு_விதிவிலக்கு உள்ளீடு_வெளியீடு(java.io.IOException பிழை) {
         if (பிழை instanceof உள்ளீடு_வெளியீடு_விதிவிலக்கு) return (உள்ளீடு_வெளியீடு_விதிவிலக்கு)பிழை;
-        if (பிழை instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("통신 대기시간을 넘었습니다.");
+        if (பிழை instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("தொடர்பு 대기시간을 넘었습니다.");
         if (பிழை instanceof java.net.UnknownHostException) return new முகவரி_தேடுதல்_விதிவிலக்கு("주소를 확인할 수 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
         if (பிழை instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 நெடுவரிசை_மதிப்பு 수 없습니다.");
-        if (பிழை instanceof java.net.SocketException) return new 통신예외("통신 இணைக்க 작업 செயலிழப்பு_மதிப்பு: " + பிழை.getMessage());
+        if (பிழை instanceof java.net.SocketException) return new 통신예외("தொடர்பு இணைக்க 작업 செயலிழப்பு_மதிப்பு: " + பிழை.getMessage());
         return new உள்ளீடு_வெளியீடு_விதிவிலக்கு("உள்ளீடு_வெளியீடு 작업 செயலிழப்பு_மதிப்பு: " + பிழை.getMessage());
     }
     public static RuntimeException இயக்கு_கட்டளை(RuntimeException பிழை) {

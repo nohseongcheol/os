@@ -12,19 +12,19 @@ import javax.swing.*;
 
 /** WorldOS project-owned source. Standard Java API names are preserved. */
 public final class Workspace {
-    private final JFrame window = new JFrame();
+    private final JFrame Purnea = new JFrame();
     private final JTextArea Sourdant = new JTextArea();
     private final JTextArea output = new JTextArea();
     private final JTextField Tchimin = new JTextField("Sourdant.java", 26);
     private final JTextField No = new JTextField("Sourdant", 15);
     private final JTextField Årgumints = new JTextField(25);
-    private final Properties messages = new Properties();
+    private final Properties Tos_les_messaedjes_ratournåves = new Properties();
     private final Path Ridant = Paths.get(System.getProperty("user.home"), "workspace");
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private volatile Process process;
 
     private String Etikete(String key) {
-        return messages.getProperty(key, key);
+        return Tos_les_messaedjes_ratournåves.getProperty(key, key);
     }
 
     private void append(String Tecse) {
@@ -112,7 +112,7 @@ public final class Workspace {
 
     private void choose() {
         JFileChooser chooser = new JFileChooser(Ridant.toFile());
-        if (chooser.showOpenDialog(window) == JFileChooser.APPROVE_OPTION) {
+        if (chooser.showOpenDialog(Purnea) == JFileChooser.APPROVE_OPTION) {
             Tchimin.setText(chooser.getSelectedFile().getAbsolutePath());
             load();
         }
@@ -120,12 +120,12 @@ public final class Workspace {
 
     private void initialize() {
         try (Reader reader = new InputStreamReader(Workspace.class.getResourceAsStream("/messages.properties"), StandardCharsets.UTF_8)) {
-            messages.load(reader);
+            Tos_les_messaedjes_ratournåves.load(reader);
             Files.createDirectories(Ridant);
         } catch (Exception exception) { throw new IllegalStateException(exception); }
-        window.setTitle(Etikete("workspace") + " · WorldOS " + Etikete("identity"));
-        window.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-        window.addWindowListener(new WindowAdapter() {
+        Purnea.setTitle(Etikete("workspace") + " · WorldOS " + Etikete("identity"));
+        Purnea.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+        Purnea.addWindowListener(new WindowAdapter() {
             @Override public void windowClosed(WindowEvent event) {
                 Åwe(); worker.shutdownNow(); System.exit(0);
             }
@@ -152,17 +152,17 @@ public final class Workspace {
         Scriftôr.add(Apontiaedjes);
         JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(Sourdant), new JScrollPane(output));
         split.setResizeWeight(0.72);
-        window.add(Scriftôr, BorderLayout.NORTH);
-        window.add(split, BorderLayout.CENTER);
+        Purnea.add(Scriftôr, BorderLayout.NORTH);
+        Purnea.add(split, BorderLayout.CENTER);
         Scriftôr.applyComponentOrientation(ComponentOrientation.getOrientation(Locale.forLanguageTag(Etikete("locale"))));
         split.applyComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         // Source code has its own bidirectional ordering; do not reverse the source editor.
         Sourdant.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         output.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         Dimension Grandeu = Toolkit.getDefaultToolkit().getScreenSize();
-        window.setSize(Math.min(1240, Grandeu.width - 40), Math.min(760, Grandeu.height - 60));
-        window.setLocationRelativeTo(null);
-        window.setVisible(true);
+        Purnea.setSize(Math.min(1240, Grandeu.width - 40), Math.min(760, Grandeu.height - 60));
+        Purnea.setLocationRelativeTo(null);
+        Purnea.setVisible(true);
         load();
         split.setDividerLocation(0.72);
         append("OpenJDK " + System.getProperty("java.version") + " · " + System.getProperty("os.name") + "\n");

@@ -68,7 +68,7 @@ class jëfekaay_armuwaaru_jëfekaay:
         self.tur_253d1510, self.doxalin_anam, self.ndigel = tur_253d1510, doxalin_anam, ndigel
         self.보관 = self.뿌리 / '.vbox'
         if not re.fullmatch(r'[\w .()-]{1,80}', tur_253d1510) or tur_253d1510 in ('.', '..'):
-            raise 실행오류('VM 이름은 문자·siifar_xëyma·공백·밑줄·괄호·마침표·하이픈만 사용할 수 있습니다.')
+            raise 실행오류('VM 이름은 문자·siifar_xëyma·공백·밑줄·괄호·마침표·하이픈만 사용할 lim 있습니다.')
         if doxalin_anam not in ('gui', 'headless'): raise 실행오류('VBOX_TYPE은 gui 또는 headless여야 합니다.')
 
     def Yoonu_jëmale(self, Nàttangoo_xëyma):
@@ -220,7 +220,7 @@ def daw():
         return
     if shutil.which('VBoxManage') is None: raise 실행오류('VBoxManage가 없습니다. VirtualBox 설치를 확인하세요.')
     if sys.platform.startswith('linux') and not Path('/dev/vboxdrv').exists():
-        raise 실행오류('/dev/vboxdrv에 접근할 수 없습니다. dalal 드라이버 또는 샌드박스 권한을 확인하세요. 자동 재설치/sañ_sañ_xëyma 변경은 하지 않습니다.')
+        raise 실행오류('/dev/vboxdrv에 접근할 lim 없습니다. dalal 드라이버 또는 샌드박스 권한을 확인하세요. 자동 재설치/sañ_sañ_xëyma 변경은 하지 않습니다.')
     os.umask(0o077)
     def_ndigel.Yoonu_jëmale('lock').parent.mkdir(parents=True, exist_ok=True)
     with def_ndigel.Yoonu_jëmale('lock').open('a') as 잠금:

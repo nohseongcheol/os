@@ -20,11 +20,11 @@ class 자료읽기:
         자신.podatki = podatki
         자신.Položaj = 0
 
-    def Branje(자신, 길이):
-        if 길이 < 0 or 자신.Položaj + 길이 > len(자신.podatki):
+    def Branje(자신, dolžina):
+        if dolžina < 0 or 자신.Položaj + dolžina > len(자신.podatki):
             raise napaka_pri_prevajanju('잘린 Razred_VALUE 또는 Ukaz podatki')
-        REZULTAT = 자신.podatki[자신.Položaj:자신.Položaj + 길이]
-        자신.Položaj += 길이
+        REZULTAT = 자신.podatki[자신.Položaj:자신.Položaj + dolžina]
+        자신.Položaj += dolžina
         return REZULTAT
 
     def 수(자신, oblika_VALUE):
@@ -48,25 +48,25 @@ class Razred_VALUE:
         자신.konstanta_VALUE = [None] * element_COUNT
         INDEX = 1
         while INDEX < element_COUNT:
-            종류 = bralec_VALUE.수('B')
-            if 종류 == 1:
+            vrsta = bralec_VALUE.수('B')
+            if vrsta == 1:
                 VALUE = 수정유티에프해독(bralec_VALUE.Branje(bralec_VALUE.수('H')))
-            elif 종류 == 3:
+            elif vrsta == 3:
                 VALUE = bralec_VALUE.수('i')
-            elif 종류 == 4:
+            elif vrsta == 4:
                 VALUE = bralec_VALUE.Branje(4)
-            elif 종류 in (5, 6):
+            elif vrsta in (5, 6):
                 VALUE = bralec_VALUE.Branje(8)
-            elif 종류 in (7, 8, 16):
+            elif vrsta in (7, 8, 16):
                 VALUE = bralec_VALUE.수('H')
-            elif 종류 in (9, 10, 11, 12, 18):
+            elif vrsta in (9, 10, 11, 12, 18):
                 VALUE = (bralec_VALUE.수('H'), bralec_VALUE.수('H'))
-            elif 종류 == 15:
+            elif vrsta == 15:
                 VALUE = (bralec_VALUE.수('B'), bralec_VALUE.수('H'))
             else:
-                raise napaka_pri_prevajanju('지원하지 않는 konstanta_VALUE 종류: {}'.format(종류))
-            자신.konstanta_VALUE[INDEX] = (종류, VALUE)
-            INDEX += 2 if 종류 in (5, 6) else 1
+                raise napaka_pri_prevajanju('지원하지 않는 konstanta_VALUE vrsta: {}'.format(vrsta))
+            자신.konstanta_VALUE[INDEX] = (vrsta, VALUE)
+            INDEX += 2 if vrsta in (5, 6) else 1
         자신.dostop_vnos = bralec_VALUE.수('H')
         자신.Ime = 자신.ime_razreda(bralec_VALUE.수('H'))
         nadrejen_VALUE = bralec_VALUE.수('H')
@@ -129,9 +129,9 @@ def 함수형식(서술):
     return Argumenti, vrni_KR
 
 
-def simbol(종류, *부분):
+def simbol(vrsta, *부분):
     VIR = '\x00'.join(부분).encode('utf-8')
-    return 'j_{}_{}'.format(종류, hashlib.sha256(VIR).hexdigest()[:24])
+    return 'j_{}_{}'.format(vrsta, hashlib.sha256(VIR).hexdigest()[:24])
 
 
 # CPU 경계는 이 클래스와 정확한 FUNCTION_VALUE 서술에 대해서만 허용한다.

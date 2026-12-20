@@ -11,14 +11,14 @@ import java.util.*;
 /** Local-language Java entry points into the real JDK/Linux implementation. */
 public final class SystemCalls {
     private SystemCalls() { }
-    public static RandomAccessFile Buɗe(String path, String mode) throws IOException {
-        return new RandomAccessFile(path, mode);
+    public static RandomAccessFile Buɗe(String Hanyar_shiga, String mode) throws IOException {
+        return new RandomAccessFile(Hanyar_shiga, mode);
     }
-    public static int Yi_Karatu(RandomAccessFile Fayil, byte[] data) throws IOException {
-        return Fayil.read(data);
+    public static int Yi_Karatu(RandomAccessFile Fayil, byte[] Tarin_bayani) throws IOException {
+        return Fayil.read(Tarin_bayani);
     }
-    public static void Yi_Rubutu(RandomAccessFile Fayil, byte[] data) throws IOException {
-        Fayil.write(data);
+    public static void Yi_Rubutu(RandomAccessFile Fayil, byte[] Tarin_bayani) throws IOException {
+        Fayil.write(Tarin_bayani);
     }
     public static void seek(RandomAccessFile Fayil, long position) throws IOException {
         Fayil.seek(position);
@@ -29,11 +29,11 @@ public final class SystemCalls {
     public static void Rufe(RandomAccessFile Fayil) throws IOException {
         Fayil.close();
     }
-    public static void Cire(String path) throws IOException {
-        Files.delete(Paths.get(path));
+    public static void Cire(String Hanyar_shiga) throws IOException {
+        Files.delete(Paths.get(Hanyar_shiga));
     }
-    public static long Girma(String path) throws IOException {
-        return Files.size(Paths.get(path));
+    public static long Girma(String Hanyar_shiga) throws IOException {
+        return Files.size(Paths.get(Hanyar_shiga));
     }
     public static Socket Haɗi(String address, int port) throws IOException {
         return new Socket(address, port);

@@ -87,8 +87,8 @@ public class odbierać_czek {
                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
             WYBIERZ_towar = selectors.DefaultSelector()
             WYBIERZ_towar.register(Proces_WARTOŚĆ.stdout, selectors.EVENT_READ)
-            def odbierać(program_WARTOŚĆ=b'jkoros-native> ', 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def odbierać(program_WARTOŚĆ=b'jkoros-native> ', 처음=0, Ograniczenie=60):
+                끝 = time.monotonic() + Ograniczenie
                 while program_WARTOŚĆ not in LOG_zapis[처음:]:
                     if time.monotonic() > 끝 or Proces_WARTOŚĆ.poll() is not None:
                         raise AssertionError('Missing ' + repr(program_WARTOŚĆ) + '\n' + LOG_zapis[처음:].decode('utf-8', 'replace'))
@@ -184,7 +184,7 @@ public class odbierać_czek {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(LOG_zapis)
                 wysłać('java PrzykładOkna\n'.encode())
-                odbierać('GUI 예제 Przygotuj: PrzykładOkna\r\n'.encode(), 처음)
+                odbierać('GUI przykład Przygotuj: PrzykładOkna\r\n'.encode(), 처음)
                 처음 = len(LOG_zapis)
                 wysłać(bytes([30, 2, 1, 0, 0, 0, 0]))
                 odbierać(처음=처음)

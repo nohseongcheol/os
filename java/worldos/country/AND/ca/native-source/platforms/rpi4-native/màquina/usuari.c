@@ -36,7 +36,7 @@ extern int usuari_introduir(uintptr_t introducció_p, uintptr_t Pila_Emmagatzema
 extern void usuari_tornar_les_tasques(void);
 extern void 커널중단(const char *) __attribute__((noreturn));
 static uint64_t rel_ADREÇA[512] __attribute__((aligned(4096)));
-static uint64_t 가운데[4][512] __attribute__((aligned(4096)));
+static uint64_t mig[4][512] __attribute__((aligned(4096)));
 static uint64_t pàgina_Llista[usuari_pàgina_COMPT] __attribute__((aligned(4096)));
 static uint8_t Permisos_Llista[usuari_pàgina_COMPT];
 static int Actiu, arxiu_Llista[16], 리눅스규약;
@@ -48,7 +48,7 @@ extern int32_t 자바흐름만들기(void),자바흐름묶기(int32_t,int32_t,in
 static int 통신끝점닫기(unsigned arxiu_control_7f4cdfd5){return arxiu_control_7f4cdfd5<40?자바전문닫기(arxiu_control_7f4cdfd5):자바흐름닫기(arxiu_control_7f4cdfd5);}
 static uint64_t FREQUENCIA, 마감시각;
 static uintptr_t 동적기억끝;
-// nucli_VALOR 셸이 준비한 UTF-8 인수. EL0에는 copiar_VALOR 호출만 제공한다.
+// nucli_VALOR 셸이 준비한 UTF-8 argument. EL0에는 copiar_VALOR 호출만 제공한다.
 static unsigned 전달인수개수, 전달인수길이[8];
 static unsigned char 전달인수[8][256];
 typedef struct {
@@ -101,22 +101,22 @@ static void aturar_TIMEOUT(void) {
     __asm__ volatile("dsb sy" ::: "memory");
 }
 static void Inici_TIMEOUT(void) {
-    uint64_t 간격 = FREQUENCIA * 2, activar = 1;
-    마감시각 = Rellotge_VALOR() + 간격;
-    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(간격), "r"(activar) : "memory");
+    uint64_t Espaiament = FREQUENCIA * 2, activar = 1;
+    마감시각 = Rellotge_VALOR() + Espaiament;
+    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(Espaiament), "r"(activar) : "memory");
 }
 void 사용자체계준비(void) {
     for (unsigned dades_bloquejar = 0; dades_bloquejar < 4; dades_bloquejar++) {
-        rel_ADREÇA[dades_bloquejar] = (uintptr_t)가운데[dades_bloquejar] | 3;
+        rel_ADREÇA[dades_bloquejar] = (uintptr_t)mig[dades_bloquejar] | 3;
         for (unsigned 순번 = 0; 순번 < 512; 순번++) {
             uintptr_t Adreça = ((uintptr_t)dades_bloquejar << 30) | ((uintptr_t)순번 << 21);
-            가운데[dades_bloquejar][순번] = Adreça | 1 | 접근표시 | usuari_No_Executa;
-            if (Adreça >= 0xfc000000ul) 가운데[dades_bloquejar][순번] |= No_Executa_permís; // Device-nGnRnE
-            else 가운데[dades_bloquejar][순번] |= 보통기억; // Normal, non-cacheable
+            mig[dades_bloquejar][순번] = Adreça | 1 | 접근표시 | usuari_No_Executa;
+            if (Adreça >= 0xfc000000ul) mig[dades_bloquejar][순번] |= No_Executa_permís; // Device-nGnRnE
+            else mig[dades_bloquejar][순번] |= 보통기억; // Normal, non-cacheable
         }
     }
     for (unsigned SEGON_VALOR = 0; SEGON_VALOR < usuari_pàgina_COMPT / 512; SEGON_VALOR++)
-        가운데[0][(usuari_BASE >> 21) + SEGON_VALOR] = (uintptr_t)(pàgina_Llista + SEGON_VALOR * 512) | 3;
+        mig[0][(usuari_BASE >> 21) + SEGON_VALOR] = (uintptr_t)(pàgina_Llista + SEGON_VALOR * 512) | 3;
     for (unsigned 순번 = 0; 순번 < usuari_pàgina_COMPT; 순번++) pàgina_Llista[순번] = (usuari_BASE + 순번 * mida_de_la_pàgina) | nucli_pàgina;
     uint64_t Memòria_atribut_registrar_se = 0x4400, ADREÇA_Traducció_control = 32 | (3ul << 12) | (1ul << 23), 체계제어저장값;
     __asm__ volatile("dsb sy; msr mair_el1, %0; msr tcr_el1, %1; msr ttbr0_el1, %2; msr ttbr1_el1, xzr; isb"
@@ -147,7 +147,7 @@ void 사용자체계준비(void) {
 }
 
 typedef struct {
-    unsigned char 형식식별[16]; uint16_t TIPUS_Categoria, màquina_TIPUS; uint32_t 판번호;
+    unsigned char 형식식별[16]; uint16_t TIPUS_Categoria, màquina_TIPUS; uint32_t Versió;
     uint64_t introducció_p, programa_Capçalera_DESPLAÇAMENT, capçalera_de_la_secció_DESPLAÇAMENT; uint32_t configuració_Servei_de_transferència_intel_ligent_en_segon_terme;
     uint16_t 실행머리크기, programa_Capçalera_introducció_canviar_la_mida, programa_Capçalera_COMPT, capçalera_de_la_secció_introducció_canviar_la_mida, capçalera_de_la_secció_COMPT, secció_nom_taula_INDEX;
 } 실행파일머리;
@@ -167,9 +167,9 @@ static int 부가정보검사(const unsigned char *dades_càrrec, size_t Mida) {
         const unsigned char Nom[] = {'J','K','O','R','O','S',0};
         int 일치 = 낱말들[0] == sizeof(Nom) && 낱말들[1] == 4 && 낱말들[2] == 1;
         if (일치) for (unsigned 순번 = 0; 순번 < sizeof(Nom); 순번++) if (dades_càrrec[현재위치 + 순번] != Nom[순번]) 일치 = 0;
-        uint32_t 판번호 = 0;
-        if (일치) memcpy(&판번호, dades_càrrec + 현재위치 + 이름영역크기, 4);
-        if (일치 && 판번호 == 1) return 1;
+        uint32_t Versió = 0;
+        if (일치) memcpy(&Versió, dades_càrrec + 현재위치 + 이름영역크기, 4);
+        if (일치 && Versió == 1) return 1;
         현재위치 += 이름영역크기 + 설명크기;
     }
     return 0;
@@ -179,7 +179,7 @@ static int 실행파일검사(const unsigned char *dades, size_t Mida, int 리�
     실행파일머리 실행머리; memcpy(&실행머리, dades, sizeof(실행머리));
     if (실행머리.형식식별[0] != 127 || 실행머리.형식식별[1] != 'E' || 실행머리.형식식별[2] != 'L' || 실행머리.형식식별[3] != 'F' ||
         실행머리.형식식별[4] != 2 || 실행머리.형식식별[5] != 1 || 실행머리.형식식별[6] != 1 || (실행머리.형식식별[7] != 0 && (!리눅스방식 || 실행머리.형식식별[7] != 3)) ||
-        실행머리.TIPUS_Categoria != 2 || 실행머리.màquina_TIPUS != 183 || 실행머리.판번호 != 1 || 실행머리.configuració_Servei_de_transferència_intel_ligent_en_segon_terme || 실행머리.실행머리크기 != sizeof(실행머리) ||
+        실행머리.TIPUS_Categoria != 2 || 실행머리.màquina_TIPUS != 183 || 실행머리.Versió != 1 || 실행머리.configuració_Servei_de_transferència_intel_ligent_en_segon_terme || 실행머리.실행머리크기 != sizeof(실행머리) ||
         실행머리.programa_Capçalera_introducció_canviar_la_mida != sizeof(실행파일구획) || !실행머리.programa_Capçalera_COMPT || 실행머리.programa_Capçalera_COMPT > 16 ||
         실행머리.programa_Capçalera_DESPLAÇAMENT < sizeof(실행머리) || !포함된범위(실행머리.programa_Capçalera_DESPLAÇAMENT, (uint64_t)실행머리.programa_Capçalera_COMPT * sizeof(실행파일구획), Mida)) return 사용자실행파일오류;
     uint8_t 사용량[(usuari_IMATGE_finalitzar - usuari_BASE) / mida_de_la_pàgina] = {0};
@@ -267,7 +267,7 @@ static intptr_t 자체체계호출(usuari_marc *arxiu_introducció) {
         if (첫째값 == 1 || 첫째값 == 2) {
             uint64_t 출력시작=Rellotge_VALOR();
             for (size_t 순번 = 0; 순번 < codi_de_caràcter; 순번++) Tauler_Canal(첫째값, ((const unsigned char *)SEGON_VALOR)[순번]);
-            /* 큰 tty를 그린 nucli_VALOR 시간만 돌려준다. EL0 계산 기한은 늘리지 않는다. */
+            /* 큰 tty를 그린 nucli_VALOR 시간만 돌려준다. EL0 càlcul 기한은 늘리지 않는다. */
             if(interactiu){
                 마감시각+=Rellotge_VALOR()-출력시작;
                 __asm__ volatile("msr cntp_cval_el0, %0; isb" :: "r"(마감시각) : "memory");
@@ -363,7 +363,7 @@ static intptr_t 자체체계호출(usuari_marc *arxiu_introducció) {
         RESULTAT=(int32_t)보드글자읽기();
         if(RESULTAT==-4096)return RESULTAT;
         Inici_TIMEOUT();return RESULTAT<0?-11:RESULTAT;
-    case 17: { // 유한한 협력 Espera_VALOR: 통신 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
+    case 17: { // 유한한 협력 Espera_VALOR: comunicació 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
         if (첫째값 > 100) return -22;
         uint64_t finalitzar_Hora = Rellotge_VALOR() + FREQUENCIA * 첫째값 / 1000;
         do { 통신망살피기(); 파일전송살피기(); __asm__ volatile("yield"); } while (Rellotge_VALOR() < finalitzar_Hora);
@@ -384,7 +384,7 @@ static intptr_t 자체체계호출(usuari_marc *arxiu_introducció) {
     case 21:
         if(codi_de_caràcter>127)return -22;if(!usuari_interval(SEGON_VALOR,codi_de_caràcter*sizeof(uint32_t),0))return -14;
         return 화면글(propietari_objecte,첫째값,(const uint32_t *)SEGON_VALOR,codi_de_caràcter);
-    case 22: // 화면 Mida cerca_VALOR: 0=너비, 1=높이. 사용자에게 주소를 노출하지 않는다.
+    case 22: // 화면 Mida cerca_VALOR: 0=amplada, 1=alçària. 사용자에게 주소를 노출하지 않는다.
         if (첫째값 > 1) return -22;
         if (!보드화면기억공간()) return -19;
         return 첫째값 == 0 ? 보드화면너비() : 보드화면높이();
@@ -446,7 +446,7 @@ static intptr_t 자체체계호출(usuari_marc *arxiu_introducció) {
 }
 #include "리눅스호환.inc"
 static intptr_t 체계호출(usuari_marc *arxiu_introducció) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(arxiu_introducció) : 자체체계호출(arxiu_introducció);
 }
 static void tornar_les_tasques_nucli(usuari_marc *arxiu_introducció, int RESULTAT) {
@@ -581,3 +581,14 @@ uintptr_t Tauler_usuari_validar(void) {
         if (사용자실행파일검사(잘못된실행항목들[순번].dades, 잘못된실행항목들[순번].Mida) != 사용자실행파일오류) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(Tauler_control_d_usuari) board_user_control __attribute__((alias("Tauler_control_d_usuari")));
+extern __typeof__(Tauler_usuari_arxiu) board_user_file __attribute__((alias("Tauler_usuari_arxiu")));
+extern __typeof__(Tauler_usuari_execució) board_user_run __attribute__((alias("Tauler_usuari_execució")));
+extern __typeof__(Tauler_usuari_validar) board_user_validate __attribute__((alias("Tauler_usuari_validar")));
+extern __typeof__(usuari_excepció) user_exception __attribute__((alias("usuari_excepció")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

@@ -69,7 +69,7 @@ def Kör():
     maskinvara_LOG = json.loads((minne_väg/'micropython-bisect==3.3.3.json').read_text())
     assert maskinvara_LOG['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for Namn, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,SEKUND_operand):\n return 가+SEKUND_operand\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .kalkylering import addera\n', '검증꾸러미/kalkylering.py': 'def addera(가,SEKUND_operand):\n return 가+SEKUND_operand\n'}),
             ('jkoros-space', {'space%d.py' % nummer: 'värde=1\n' for nummer in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         data = test_ratt(Namn, 파일들)
@@ -120,7 +120,7 @@ def Kör():
         köra_kommando('python -m pip list', 'micropython-bisect 3.3.3')
         köra_kommando('pip install micropython-bisect==3.3.3 --port '+str(portnummer), '이미 설치됨:')
         köra_kommando('pip install jkoros-fixture==1.0 --port '+str(portnummer), 'installera_värde 완료: jkoros-fixture')
-        köra_kommando('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        köra_kommando('python -c \'from 검증꾸러미 import addera; print(addera(20,22))\'', '\n42\n')
         köra_kommando('pip install jkoros-syntax==1.0 --port '+str(portnummer), 'bunt fel:', 1)
         köra_kommando('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 fel 보존")\'', '구문 fel 보존')
         Upload_Filer('공간시험.py', (åtgärd_rot/'tester/PYTHON/bunt_rot_test.py').read_bytes())

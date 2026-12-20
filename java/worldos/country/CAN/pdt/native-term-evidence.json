@@ -38,5 +38,336 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "오류": "Fehla",
+      "파일": "Datei",
+      "도구": "Instrumente",
+      "취소": "Aufbräakje",
+      "기계": "Maschien",
+      "너비": "Wied",
+      "다섯째": "fefta",
+      "셋째": "dredda",
+      "소유자": "Ieejendeema",
+      "속도": "Spied",
+      "언어": "Sproak",
+      "위치": "Städ",
+      "첫째": "ieescht",
+      "초": "Zekund",
+      "한쌍": "Poa",
+      "합": "Somm",
+      "단계": "Steilozh",
+      "단어": "Wuat",
+      "둘": "twei",
+      "목표": "Senn",
+      "이름": "Nomen",
+      "접두": "Väasilb",
+      "조건": "Schekjsol",
+      "test_낱말": "test_Wuat",
+      "test_언어": "test_Sproak",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "기계": [
+      "Maschien",
+      "wikt/machine",
+      {
+        "entry_language": "Plautdietsch",
+        "form": "machine",
+        "language": "fr",
+        "relation": "derived"
+      }
+    ],
+    "너비": [
+      "Wied",
+      "wikt/width"
+    ],
+    "다섯째": [
+      "fefta",
+      "wikt/fifth"
+    ],
+    "단계": [
+      "Steilozh",
+      "wikt-native/Plautdietsch",
+      {
+        "entry_language": "Plautdietsch",
+        "form": "Stellage",
+        "language": "de",
+        "relation": "borrowed"
+      }
+    ],
+    "단어": [
+      "Wuat",
+      "wikt-native/Plautdietsch",
+      {
+        "entry_language": "Plautdietsch",
+        "form": "wort",
+        "language": "gml",
+        "relation": "inherited"
+      }
+    ],
+    "도구": [
+      "Instrumente",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "twei",
+      "wikt-native/Plautdietsch",
+      {
+        "entry_language": "Plautdietsch",
+        "form": "twê",
+        "language": "gml",
+        "relation": "inherited"
+      }
+    ],
+    "목표": [
+      "Senn",
+      "wikt-native/Plautdietsch",
+      {
+        "entry_language": "Plautdietsch",
+        "form": "sin",
+        "language": "gml",
+        "relation": "inherited"
+      }
+    ],
+    "셋째": [
+      "dredda",
+      "wikt/third",
+      {
+        "entry_language": "Plautdietsch",
+        "form": "dridde",
+        "language": "gml",
+        "relation": "inherited"
+      }
+    ],
+    "소유자": [
+      "Ieejendeema",
+      "wikt/owner"
+    ],
+    "속도": [
+      "Spied",
+      "wikt/speed"
+    ],
+    "언어": [
+      "Sproak",
+      "wikt/language",
+      {
+        "entry_language": "Plautdietsch",
+        "form": "sprâke",
+        "language": "gml",
+        "relation": "inherited"
+      }
+    ],
+    "위치": [
+      "Städ",
+      "wikt/position",
+      {
+        "entry_language_code": "pdt",
+        "form": "stēde",
+        "language": "gml",
+        "relation": "inherited"
+      }
+    ],
+    "이름": [
+      "Nomen",
+      "wikt-native/Plautdietsch",
+      {
+        "entry_language": "Plautdietsch",
+        "form": "nâme",
+        "language": "gml",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "접두": [
+      "Väasilb",
+      "wikt-native/Plautdietsch"
+    ],
+    "조건": [
+      "Schekjsol",
+      "wikt-native/Plautdietsch"
+    ],
+    "첫째": [
+      "ieescht",
+      "wikt/first"
+    ],
+    "초": [
+      "Zekund",
+      "wikt/second",
+      {
+        "entry_language_code": "pdt",
+        "form": "secunda",
+        "language": "la",
+        "relation": "derived"
+      }
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "한쌍": [
+      "Poa",
+      "wikt/pair"
+    ],
+    "합": [
+      "Somm",
+      "wikt/sum"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/machine": {
+      "url": "https://en.wiktionary.org/wiki/machine#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt/width": {
+      "url": "https://en.wiktionary.org/wiki/width#English"
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "wikt-native/Plautdietsch/Steilozh": {
+      "url": "https://en.wiktionary.org/wiki/Steilozh#Plautdietsch",
+      "language": "pdt"
+    },
+    "wikt-native/Plautdietsch/Wuat": {
+      "url": "https://en.wiktionary.org/wiki/Wuat#Plautdietsch",
+      "language": "pdt"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Plautdietsch/twei": {
+      "url": "https://en.wiktionary.org/wiki/twei#Plautdietsch",
+      "language": "pdt"
+    },
+    "wikt-native/Plautdietsch/Senn": {
+      "url": "https://en.wiktionary.org/wiki/Senn#Plautdietsch",
+      "language": "pdt"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "wikt/owner": {
+      "url": "https://en.wiktionary.org/wiki/owner#English"
+    },
+    "wikt/speed": {
+      "url": "https://en.wiktionary.org/wiki/speed#English"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "wikt/position": {
+      "url": "https://en.wiktionary.org/wiki/position#English"
+    },
+    "wikt-native/Plautdietsch/Nomen": {
+      "url": "https://en.wiktionary.org/wiki/Nomen#Plautdietsch",
+      "language": "pdt"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Plautdietsch/Väasilb": {
+      "url": "https://en.wiktionary.org/wiki/V%C3%A4asilb#Plautdietsch",
+      "language": "pdt"
+    },
+    "wikt-native/Plautdietsch/Schekjsol": {
+      "url": "https://en.wiktionary.org/wiki/Schekjsol#Plautdietsch",
+      "language": "pdt"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    },
+    "wikt/sum": {
+      "url": "https://en.wiktionary.org/wiki/sum#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_Wuat",
+      "subject_role": "단어",
+      "attestation": [
+        "Wuat",
+        "wikt-native/Plautdietsch",
+        {
+          "entry_language": "Plautdietsch",
+          "form": "wort",
+          "language": "gml",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Plautdietsch/Wuat": {
+          "url": "https://en.wiktionary.org/wiki/Wuat#Plautdietsch",
+          "language": "pdt"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Sproak",
+      "subject_role": "언어",
+      "attestation": [
+        "Sproak",
+        "wikt/language",
+        {
+          "entry_language": "Plautdietsch",
+          "form": "sprâke",
+          "language": "gml",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

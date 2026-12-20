@@ -7,7 +7,7 @@ public final class 셸입출력 {
     static int неуспех_VALUE;
     static boolean Дозволи_интерактивен = true;
     public static int информатичка_технологија_интерактивен() { return Дозволи_интерактивен && 입력파일 < 3 && излезна_датотека < 3 && !파이프입력 && !파이프출력 ? 1 : 0; }
-    public static int 출력(int канал_VALUE, int VALUE) {
+    public static int излезен_податок(int канал_VALUE, int VALUE) {
         if (канал_VALUE != 1) return 0;
         if (излезна_датотека >= 3) { int 처리값 = Меморија_Датотеки.Запиши(излезна_датотека, VALUE); if (처리값 < 0) неуспех_VALUE = 처리값; return 1; }
         if (!파이프출력) return 0;
@@ -15,7 +15,7 @@ public final class 셸입출력 {
         else 출력자료[출력길이++] = VALUE;
         return 1;
     }
-    public static int 입력() {
+    public static int внос() {
         if (입력파일 >= 3) { int 처리값 = Меморија_Датотеки.Читај(입력파일); return 처리값 == 256 ? -2 : 처리값; }
         if (파이프입력) return 입력위치 < 입력길이 ? 입력자료[입력위치++] : -2;
         return -3; // UART로 Напред_VALUE

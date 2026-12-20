@@ -12,19 +12,19 @@ class 네이티브시험(unittest.TestCase):
     def setUp(self):
         self.임시 = tempfile.TemporaryDirectory(prefix='jkoros-compiler-test-')
         self.addCleanup(self.임시.cleanup)
-        self.폴더 = Path(self.임시.name)
+        self.arkivmappe = Path(self.임시.name)
 
-    def 컴파일(self, 원문, 추가=None, 성공=True, 대상='linux', 내보냄=None):
+    def 컴파일(self, 원문, 추가=None, suksess=True, 대상='linux', 내보냄=None):
         경로들 = []
-        for 이름, 내용 in dict({'시험': 원문}, **(추가 or {})).items():
-            경로 = self.폴더 / (이름 + '.java')
+        for navn, 내용 in dict({'시험': 원문}, **(추가 or {})).items():
+            경로 = self.arkivmappe / (navn + '.java')
             경로.write_text(내용, encoding='utf-8')
             경로들.append(str(경로))
-        명령 = [sys.executable, str(컴파일러), '--target', 대상, '--entry', '시험.시작', '-o', str(self.폴더 / 'native')]
+        명령 = [sys.executable, str(컴파일러), '--target', 대상, '--entry', '시험.시작', '-o', str(self.arkivmappe / 'native')]
         if 내보냄 is not None: 명령 += ['--export', 내보냄]
         결과 = subprocess.run(명령 + 경로들,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if suksess:
             self.assertEqual(결과.returncode, 0, 결과.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(결과.returncode, 0)
@@ -32,15 +32,15 @@ class 네이티브시험(unittest.TestCase):
         return 결과
 
     def 실행결과(self):
-        return subprocess.run([str(self.폴더 / 'native')], timeout=5).returncode
+        return subprocess.run([str(self.arkivmappe / 'native')], timeout=5).returncode
 
     def 자바대조(self, 원문, 추가=None):
         self.컴파일(원문, 추가)
-        (self.폴더 / '호스트.java').write_text(
+        (self.arkivmappe / '호스트.java').write_text(
             'public class 호스트 { public static void main(String[] 인수) { System.exit(시험.시작()); } }', encoding='utf-8')
-        subprocess.run(['javac', '-encoding', 'UTF-8', '-d', str(self.폴더)] +
-                       [str(경로) for 경로 in self.폴더.glob('*.java')], check=True, timeout=30)
-        기대 = subprocess.run(['java', '-cp', str(self.폴더), '호스트'], timeout=5).returncode
+        subprocess.run(['javac', '-encoding', 'UTF-8', '-d', str(self.arkivmappe)] +
+                       [str(경로) for 경로 in self.arkivmappe.glob('*.java')], check=True, timeout=30)
+        기대 = subprocess.run(['java', '-cp', str(self.arkivmappe), '호스트'], timeout=5).returncode
         실제 = self.실행결과()
         self.assertGreaterEqual(실제, 0, '신호로 종료됨 (샌드박스의 32비트 syscall 제한 여부 확인)')
         self.assertEqual(실제, 기대)
@@ -163,39 +163,39 @@ class 네이티브시험(unittest.TestCase):
         ]
         for 몸체 in 경우들:
             with self.subTest(몸체=몸체):
-                self.컴파일('public class 시험 { ' + 몸체 + ' }', 성공=False)
+                self.컴파일('public class 시험 { ' + 몸체 + ' }', suksess=False)
 
     def test_실패시기존출력보존(self):
-        출력 = self.폴더 / 'native'
+        출력 = self.arkivmappe / 'native'
         출력.write_bytes(b'original-output')
-        self.컴파일('public class 시험 { public static int 시작() { return missing; } }', 성공=False)
+        self.컴파일('public class 시험 { public static int 시작() { return missing; } }', suksess=False)
         self.assertEqual(출력.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
         self.컴파일('public class 시험 { public static int 시작() { return 37; } }')
-        self.assertEqual((self.폴더 / 'native').read_bytes()[:5], b'\x7fELF\x01')
-        표 = subprocess.check_output(['readelf', '-l', str(self.폴더 / 'native')])
+        self.assertEqual((self.arkivmappe / 'native').read_bytes()[:5], b'\x7fELF\x01')
+        표 = subprocess.check_output(['readelf', '-l', str(self.arkivmappe / 'native')])
         self.assertNotIn(b'INTERP', 표)
         self.assertEqual(self.실행결과(), 37)
 
     def test_사용자ELF와ABI분리(self):
         self.컴파일('public class 시험 { public static int 시작() { return 사용자.실행권한(); } }',
                     {'사용자': 'public class 사용자 { public static native int 실행권한(); }'}, 대상='user')
-        자료 = (self.폴더 / 'native').read_bytes()
+        자료 = (self.arkivmappe / 'native').read_bytes()
         self.assertEqual(자료[:5], b'\x7fELF\x01')
         import struct
         self.assertGreaterEqual(struct.unpack_from('<I', 자료, 24)[0], 0x04000000)
-        self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.폴더 / 'native')]))
+        self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.arkivmappe / 'native')]))
         # 사용자 ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.컴파일('public class 시험 { public static int 시작() { return 장치.포트읽기(1); } }',
-                    {'장치': 'public class 장치 { public static native int 포트읽기(int 값); }'}, 성공=False, 대상='user')
+                    {'장치': 'public class 장치 { public static native int 포트읽기(int 값); }'}, suksess=False, 대상='user')
 
     def test_내보내기검증(self):
         원문 = 'public class 시험 { public static int 시작() { return 0; } static int 호출(int 값) { return 값; } }'
         self.컴파일(원문, 대상='kernel', 내보냄='kernel_dispatch=시험.호출')
-        self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.폴더 / 'native')]))
-        self.컴파일(원문, 성공=False, 내보냄='bad;name=시험.호출')
-        self.컴파일(원문, 성공=False, 내보냄='missing=시험.없음')
+        self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.arkivmappe / 'native')]))
+        self.컴파일(원문, suksess=False, 내보냄='bad;name=시험.호출')
+        self.컴파일(원문, suksess=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

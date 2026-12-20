@@ -11,8 +11,8 @@
 
 | 항목 | 현재 소스에서 확인한 상태 | 직접 실행을 위한 작업 |
 |---|---|---|
-| 실행 파일 | `기계/사용자.c`: AArch64 ET_EXEC만, PT_INTERP/PT_DYNAMIC/PT_TLS 거부, 업로드 실행 버퍼 16384바이트 | 대상 바이너리에 맞는 ELF 적재·재배치·실행 초기화, 메모리/파일 제한 확장 |
-| Linux ABI | `기계/리눅스호환.inc`: read/write/openat/brk 등 제한된 번호만 처리, 나머지는 ENOSYS | libc/런타임에 필요한 시스템 호출을 추가하거나 자체 ABI용 런타임 이식 |
+| 실행 파일 | `mašina/사용자.c`: AArch64 ET_EXEC만, PT_INTERP/PT_DYNAMIC/PT_TLS 거부, 업로드 실행 버퍼 16384바이트 | 대상 바이너리에 맞는 ELF 적재·재배치·실행 초기화, 메모리/파일 제한 확장 |
+| Linux ABI | `mašina/리눅스호환.inc`: read/write/openat/brk 등 제한된 번호만 처리, 나머지는 ENOSYS | libc/런타임에 필요한 시스템 호출을 추가하거나 자체 ABI용 런타임 이식 |
 | 프로세스·스레드 | 일반 fork/clone/execve, pthread/futex, 시그널, mmap, poll/epoll 계열이 미완성 | 비동기 I/O·스레드·자식 명령 실행·종료/취소 기능 |
 | 파일 | `원문/기억파일.java`: RAM 파일 64개, 파일당 16 KiB, 비영속 | 큰 실행 파일·프로젝트·설정·세션을 위한 영속 VFS, 파일 권한·경로·디렉터리 확장 |
 | 네트워크 | lwIP TCP/UDP는 있으나 `통신망/lwipopts.h`의 LWIP_DNS=0, 일반 HTTPS 클라이언트 없음 | DNS, TLS 인증서 검증·신뢰 저장소·정확한 시각, HTTPS/스트리밍 |
@@ -25,7 +25,7 @@ SSH/VNC를 위한 암호 라이브러리를 넣은 상태도 HTTPS 구현 완료
 
 호스트의 `/home/user/.local/bin/codex`도 확인했다. 이것은 x86-64 ELF ET_DYN이며 약 209 MiB다.
 해당 파일을 ARM64 게스트로 복사하여 실행할 수 없다. 이 크기를 ARM64 배포 파일의 크기로
-해석하지 않는다. 공식 ARM64 빌드의 실제 크기·의존성은 설치할 버전으로 추가 검사해야 한다.
+해석하지 않는다. 공식 ARM64 빌드의 실제 suuruz·의존성은 설치할 버전으로 추가 검사해야 한다.
 
 ## 가능한 구현 경로
 

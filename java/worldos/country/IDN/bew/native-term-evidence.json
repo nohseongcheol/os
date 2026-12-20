@@ -38,5 +38,262 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Penyetèlan",
+      "오류": "Kengabluan",
+      "이름": "Nama",
+      "크기": "Ukuran",
+      "파일": "Gepokan",
+      "도구": "Peranti",
+      "취소": "Urungin",
+      "파일명": "Nama_gepokan",
+      "값": "Nilé",
+      "글쇠판": "Papan_ketik",
+      "밀리초": "milisekon",
+      "설명": "Jabaran",
+      "암호": "Kata_sandi",
+      "언어": "Basa",
+      "초": "sekon",
+      "판번호": "Pèrsi",
+      "화소": "piksel",
+      "기계": "mesin",
+      "나라": "negara",
+      "단어": "kata",
+      "둘": "duwa",
+      "첫째": "mula",
+      "하나": "atu",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_낱말": "test_kata",
+      "test_언어": "test_Basa"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Nilé",
+      "mw/redirect-value"
+    ],
+    "글쇠판": [
+      "Papan ketik",
+      "wd/Q250"
+    ],
+    "기계": [
+      "mesin",
+      "wikt-native/Betawi",
+      {
+        "entry_language": "Betawi",
+        "form": "machine",
+        "language": "nl",
+        "relation": "borrowed"
+      }
+    ],
+    "나라": [
+      "negara",
+      "wikt-native/Betawi",
+      {
+        "entry_language": "Betawi",
+        "form": "negara",
+        "language": "jv",
+        "relation": "learned borrowing"
+      }
+    ],
+    "단어": [
+      "kata",
+      "wikt-native/Betawi"
+    ],
+    "도구": [
+      "Peranti",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "duwa",
+      "number-tables/betawi.htm"
+    ],
+    "밀리초": [
+      "milisekon",
+      "cldr/duration-millisecond"
+    ],
+    "설명": [
+      "Jabaran",
+      "mw/listfiles_description"
+    ],
+    "암호": [
+      "Kata sandi",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Basa",
+      "mw/pagelang-language",
+      {
+        "entry_language_code": "bew",
+        "form": "भाषा",
+        "language": "sa",
+        "relation": "derived"
+      }
+    ],
+    "이름": [
+      "Nama",
+      "wd/Q82799"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "mula",
+      "wikt-native/Betawi",
+      {
+        "entry_language": "Betawi",
+        "form": "mula",
+        "language": "ms",
+        "relation": "inherited"
+      }
+    ],
+    "초": [
+      "sekon",
+      "cldr/duration-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "Nama gepokan",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "판번호": [
+      "Pèrsi",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "atu",
+      "wikt-native/Betawi",
+      {
+        "entry_language": "Betawi",
+        "form": "satu",
+        "language": "ms-cla",
+        "relation": "inherited"
+      }
+    ],
+    "화소": [
+      "piksel",
+      "cldr/graphics-pixel"
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wd/Q250": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q250.json",
+      "revision": 2582093251
+    },
+    "wikt-native/Betawi/mesin": {
+      "url": "https://en.wiktionary.org/wiki/mesin#Betawi",
+      "language": "bew"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Betawi/negara": {
+      "url": "https://en.wiktionary.org/wiki/negara#Betawi",
+      "language": "bew"
+    },
+    "wikt-native/Betawi/kata": {
+      "url": "https://en.wiktionary.org/wiki/kata#Betawi",
+      "language": "bew"
+    },
+    "number-tables/betawi.htm": {
+      "language": "Betawi",
+      "sha256": "8301a68c7ad795d41282b8d13b922815a96a1d4a19ac284aa8214e36d3f0c79c",
+      "url": "https://www.omniglot.com/language/numbers/betawi.htm"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Betawi/mula": {
+      "url": "https://en.wiktionary.org/wiki/mula#Betawi",
+      "language": "bew"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt-native/Betawi/atu": {
+      "url": "https://en.wiktionary.org/wiki/atu#Betawi",
+      "language": "bew"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_kata",
+      "subject_role": "단어",
+      "attestation": [
+        "kata",
+        "wikt-native/Betawi"
+      ],
+      "sources": {
+        "wikt-native/Betawi/kata": {
+          "url": "https://en.wiktionary.org/wiki/kata#Betawi",
+          "language": "bew"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Basa",
+      "subject_role": "언어",
+      "attestation": [
+        "Basa",
+        "mw/pagelang-language",
+        {
+          "entry_language_code": "bew",
+          "form": "भाषा",
+          "language": "sa",
+          "relation": "derived"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

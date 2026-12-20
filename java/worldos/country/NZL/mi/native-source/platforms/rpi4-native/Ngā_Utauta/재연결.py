@@ -50,15 +50,15 @@ def whakahaere():
     if 인수.tinycc:
         if not 인수.sdk:
             해석기.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = 인수.sdk.resolve()
-        산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
-        if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
+        whakapakaritanga = 인수.sdk.resolve()
+        산술 = sorted((whakapakaritanga / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
+        if not 산술 or not (whakapakaritanga / 'usr/include/stdio.h').is_file():
             해석기.error('SDK must contain ARM64 musl headers and libgcc.a')
         설정시 = [tīpakonga_uara for tīpakonga_uara in Ngā_Tautuhinga if tīpakonga_uara != '-mgeneral-regs-only']
         ūnga_uara = 새묶음 / '번역기.o'
         kawe_tono([번역기] + 설정시 + ['-ffunction-sections', '-fdata-sections',
              '-I', whakaatu_pūtake / '시언어번역기', '-I', whakaatu_pūtake / 'vendor/tinycc', '-I', whakaatu_pūtake / 'kaiwhakamahi',
-             '-I', hanga_pūnaha / 'ccompiler', '-isystem', 개발 / 'usr/include', '-c', whakaatu_pūtake / '시언어번역기/번역기.c', '-o', ūnga_uara])
+             '-I', hanga_pūnaha / 'ccompiler', '-isystem', whakapakaritanga / 'usr/include', '-c', whakaatu_pūtake / '시언어번역기/번역기.c', '-o', ūnga_uara])
         kawe_tono([pūtūhono, '--gc-sections', '-T', whakaatu_pūtake / 'kaiwhakamahi/Hono_Tahora.ld', '-z', 'max-page-size=4096',
              '-o', hanga_pūnaha / 'user/cc.elf', hanga_pūnaha / 'user/start.o', hanga_pūnaha / 'user/runtime.o', ūnga_uara] +
              [hanga_pūnaha / 'ccompiler' / (Ingoa + '.o') for Ingoa in ('wāhaere_reo_noa_Tautoko', 'whakahaere', '미리번역', '되돌림')] +

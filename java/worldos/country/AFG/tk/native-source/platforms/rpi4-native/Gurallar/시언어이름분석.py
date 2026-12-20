@@ -15,7 +15,7 @@ def FUNCTION_baha(Ad, 반환, *인수):
 글얻기 = FUNCTION_baha('clang_getCString',씨.c_char_p,setir_baha_6ca8363c)
 goýbermek_SMS = FUNCTION_baha('clang_disposeString',None,setir_baha_6ca8363c)
 def Metin(baha):
-    결과 = (글얻기(baha) or b'').decode('utf-8'); goýbermek_SMS(baha); return 결과
+    netije = (글얻기(baha) or b'').decode('utf-8'); goýbermek_SMS(baha); return netije
 이름얻기 = FUNCTION_baha('clang_getCursorSpelling',setir_baha_6ca8363c,kursor_baha)
 참조얻기 = FUNCTION_baha('clang_getCursorReferenced',kursor_baha,kursor_baha)
 위치얻기 = FUNCTION_baha('clang_getCursorLocation',위치,kursor_baha)
@@ -43,7 +43,7 @@ def 자리(girizmeklik_baha):
 def ýerine_ýetir_buýruk():
     색인 = 생성(0,0); 선언들 = {}; 참조들 = []; 오류들 = []
     # 번역기.c는 자체 선언 없이 TinyCC 외부 단일 Terjime_gor 단위만 포함한다.
-    # 외부 선언을 자체 이름으로 세지 않으며, hakyky_maglumat 빌드에서는 계속 컴파일한다.
+    # 외부 선언을 자체 이름으로 세지 않으며, hakyky_maglumat 빌드에서는 Dowam_et 컴파일한다.
     소유파일 = {str(Ýol.resolve()) for Ýol in 기준.rglob('*') if Ýol.suffix in ('.c','.h','.cpp','.inc')
               and not set(Ýol.relative_to(기준).parts)&{'build','dist','vendor','__pycache__'}
               and Ýol.relative_to(기준).as_posix() != '시언어번역기/번역기.c'}

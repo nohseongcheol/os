@@ -1,4 +1,4 @@
-/* 가짜 MMIO/MDIO 장치로 цикл_значення_201e2521 надлишок_значення·길이·링크 전환을 검사한다. 실물 시험은 아니다. */
+/* 가짜 MMIO/MDIO 장치로 цикл_значення_201e2521 надлишок_значення·довжина_або_відстань·링크 전환을 검사한다. 실물 시험은 아니다. */
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -23,12 +23,12 @@ int Дошка_дійсна_адреса(unsigned char *Адреса){const unsi
 void netif_set_link_up(struct netif *пристрій_значення){пристрій_значення->flags|=NETIF_FLAG_LINK_UP;}
 void netif_set_link_down(struct netif *пристрій_значення){пристрій_значення->flags&=~NETIF_FLAG_LINK_UP;}
 err_t etharp_output(struct netif *пристрій_значення,struct pbuf *дейтаграма,const ip4_addr_t *Адреса){(void)пристрій_значення;(void)дейтаграма;(void)Адреса;return ERR_OK;}
-struct pbuf *pbuf_alloc(pbuf_layer шар_індекс,u16_t 수,pbuf_type 종류){
-    (void)шар_індекс;(void)종류;struct pbuf *дані=calloc(1,sizeof(*дані)+수);assert(дані);дані->payload=дані+1;дані->len=дані->tot_len=수;return дані;
+struct pbuf *pbuf_alloc(pbuf_layer шар_індекс,u16_t числівник,pbuf_type тип){
+    (void)шар_індекс;(void)тип;struct pbuf *дані=calloc(1,sizeof(*дані)+числівник);assert(дані);дані->payload=дані+1;дані->len=дані->tot_len=числівник;return дані;
 }
 u8_t pbuf_free(struct pbuf *дані){free(дані);return 1;}
-err_t pbuf_take(struct pbuf *дані,const void *원본,u16_t 수){assert(수<=дані->len);memcpy(дані->payload,원본,수);return ERR_OK;}
-u16_t pbuf_copy_partial(const struct pbuf *дані,void *місце_значення,u16_t 수,u16_t запустити){assert(запустити+수<=дані->len);memcpy(місце_значення,(char*)дані->payload+запустити,수);return 수;}
+err_t pbuf_take(struct pbuf *дані,const void *원본,u16_t числівник){assert(числівник<=дані->len);memcpy(дані->payload,원본,числівник);return ERR_OK;}
+u16_t pbuf_copy_partial(const struct pbuf *дані,void *місце_значення,u16_t числівник,u16_t запустити){assert(запустити+числівник<=дані->len);memcpy(місце_значення,(char*)дані->payload+запустити,числівник);return числівник;}
 static err_t приймати_зв_язок(struct pbuf *дані,struct netif *пристрій_значення){(void)пристрій_значення;assert(дані->len==60);assert(((unsigned char*)дані->payload)[0]==0x42);들어온수++;pbuf_free(дані);return ERR_OK;}
 int main(void){
     struct netif пристрій_значення;memset(&пристрій_значення,0,sizeof(пристрій_значення));пристрій_значення.input=приймати_зв_язок;
@@ -38,7 +38,7 @@ int main(void){
     assert(Готувати_проводовий_мережа(&пристрій_значення)==ERR_OK);assert(проводовий_значення.물리주소==1);
     assert(유선저장기(GENET_RX_DMA_CTRL)==0x20001&&유선저장기(GENET_TX_DMA_CTRL)==0x20001);
     assert(유선저장기(0x80c)==0x02010203&&유선저장기(0x810)==0x0405);
-    유선망살피기(&пристрій_значення);assert(netif_is_link_up(&пристрій_значення));assert(проводовий_значення.속도==1000);
+    유선망살피기(&пристрій_значення);assert(netif_is_link_up(&пристрій_значення));assert(проводовий_значення.швидкість==1000);
     проводовий_значення.생산=проводовий_значення.використовувати_значення=65534;유선저장기(GENET_TX_DMA_CONS_INDEX(16))=65534;
     struct pbuf *дейтаграма=pbuf_alloc(PBUF_RAW,40,PBUF_RAM);memset(дейтаграма->payload,0x42,40);
     for(unsigned 순번=0;순번<3;순번++){assert(надсилати_дейтаграма(&пристрій_значення,дейтаграма)==ERR_OK);유선저장기(GENET_TX_DMA_CONS_INDEX(16))=проводовий_значення.생산;}
@@ -52,3 +52,5 @@ int main(void){
     물리작동=0;assert(물리전송(1,2,0,0)==-1);
     puts("GENET mock PASS: initialization, DMA wrap, full TX, RX bounds, link, MDIO timeout");return 0;
 }
+
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));

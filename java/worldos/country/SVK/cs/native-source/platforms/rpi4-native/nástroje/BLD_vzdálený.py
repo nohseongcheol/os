@@ -22,10 +22,10 @@ def Create_vzdálený(akce_kořen, kompilátor_nástroj, Archiv_nástroj, Nastav
     argumenty = Nastavení + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
                     '-I', akce_kořen / 'vzdálený_HODNOTA', '-I', výstupní_pozice, '-I', SSH,
                     '-I', heslo_HODNOTA / 'inc', '-I', heslo_HODNOTA / 'src', '-isystem', '/usr/include/newlib']
-    def vázat_účastník(Název, cesta_Seznam, 접두):
+    def vázat_účastník(Název, cesta_Seznam, Prefix):
         목적들 = []
         for cesta_2 in cesta_Seznam:
-            cíl_HODNOTA = výstupní_pozice / (접두 + cesta_2.stem + '.o')
+            cíl_HODNOTA = výstupní_pozice / (Prefix + cesta_2.stem + '.o')
             Provést_příkaz([kompilátor_nástroj] + argumenty + ['-c', cesta_2, '-o', cíl_HODNOTA])
             목적들.append(cíl_HODNOTA)
         with tempfile.TemporaryDirectory(dir=str(výstupní_pozice)) as 임시:

@@ -16,7 +16,7 @@ from 예제되돌림서버 import 되돌림서버
 from kawe_tono import whakaatu_pūtake
 
 
-def test_언어(reo,되돌림서버항목,mēhua_raraunga):
+def test_reo(reo,되돌림서버항목,mēhua_raraunga):
     with socket.socket() as 임시자원:
         임시자원.bind(('127.0.0.1',0));파일전송접속번호=임시자원.getsockname()[1]
     Hātepe=subprocess.Popen(['python3',str(whakaatu_pūtake/'Ngā_Utauta/kawe_tono.py'),'--desktop','--network','--port','0','--ftp-port',str(파일전송접속번호)],
@@ -100,18 +100,18 @@ def test_언어(reo,되돌림서버항목,mēhua_raraunga):
         ingoa_ripanga={'java':'JAVA','c':'C','python':'PYTHON'}[reo]
         예상파일=ingoa_ripanga+' Kōnae: 한글 raraunga 😀\n'
         if reo=='java':
-            kawe_tono('javac 출력예제.java','Compiled:');kawe_tono('java 출력예제','JAVA 출력: 안녕하세요 😀')
+            kawe_tono('javac 출력예제.java','Compiled:');kawe_tono('java 출력예제','JAVA huaputa: 안녕하세요 😀')
             kawe_tono('javac 파일예제.java','Compiled:');kawe_tono('java 파일예제',예상파일)
             kawe_tono('java 네트워크예제 {} {}'.format(되돌림서버항목.TCP_kawe,되돌림서버항목.UDP_kawe),'JAVA 네트워크 manatoko: TCP UDP 한글')
             whakairoiro_tono='java 그래픽예제'
         elif reo=='c':
-            for Ingoa,전달값,예상결과 in [('출력','', 'C 출력: 안녕하세요 😀'),('Kōnae','',예상파일),
+            for Ingoa,전달값,예상결과 in [('huaputa','', 'C huaputa: 안녕하세요 😀'),('Kōnae','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.UDP_kawe),'C 네트워크 manatoko: UDP 한글')]:
                 kawe_tono('cc '+Ingoa+'예제.c -o kawe_tono','Compiled native ARM64 ELF:')
                 kawe_tono('./kawe_tono'+전달값,예상결과)
             kawe_tono('cc 그래픽예제.c -o kawe_tono','Compiled native ARM64 ELF:');whakairoiro_tono='./kawe_tono'
         else:
-            for Ingoa,전달값,예상결과 in [('출력','','PYTHON 출력: 안녕하세요 😀'),('Kōnae','',예상파일),
+            for Ingoa,전달값,예상결과 in [('huaputa','','PYTHON huaputa: 안녕하세요 😀'),('Kōnae','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.UDP_kawe),'PYTHON 네트워크 manatoko: UDP 한글')]:
                 kawe_tono('python '+Ingoa+'예제.py'+전달값,예상결과)
             whakairoiro_tono='python 그래픽예제.py'
@@ -176,7 +176,7 @@ def whakahaere():
     try:
         with 되돌림서버() as 되돌림서버항목:
             for reo in ('java','c','python'):
-                test_언어(reo,되돌림서버항목,mēhua_raraunga);whakamana_pūrongo['languages'].append(reo)
+                test_reo(reo,되돌림서버항목,mēhua_raraunga);whakamana_pūrongo['languages'].append(reo)
             예상결과=[('tcp','JAVA TCP 한글\n'),('udp','JAVA UDP 한글'),('udp','C UDP 한글'),('udp','PYTHON UDP 한글')]
             assert 되돌림서버항목.수신됨==[(kāwai_uara,raraunga.encode()) for kāwai_uara,raraunga in 예상결과],되돌림서버항목.수신됨
             whakamana_pūrongo['host_network_payloads']=[{'protocol':kāwai_uara,'text':raraunga.decode()} for kāwai_uara,raraunga in 되돌림서버항목.수신됨]

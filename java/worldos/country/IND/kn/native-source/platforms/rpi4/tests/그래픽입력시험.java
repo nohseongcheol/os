@@ -40,7 +40,7 @@ public class 그래픽입력시험 {
         }
     }
 
-    public static void main(String[] 인수) throws Exception {
+    public static void main(String[] ಆರ್ಗ್ಯುಮೆಂಟುಗಳು) throws Exception {
         if (GraphicsEnvironment.isHeadless()) throw new AssertionError("그래픽 화면 없음");
         SwingUtilities.invokeAndWait(() -> {
             ವಿಂಡೋ = new JFrame("QEMU 키보드·마우스 시험");

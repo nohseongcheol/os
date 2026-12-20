@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 커널 안의 연결형 바이트 흐름. Ethernet/TCP 패킷 스택이 아닌 루프백 socket 계층. */
+/** 커널 안의 연결형 बाइट 흐름. Ethernet/TCP 패킷 스택이 아닌 루프백 socket 계층. */
 public final class 흐름통신 {
     static int[] 상태 = new int[16], 창구 = new int[16], 짝 = new int[16], 상대창구 = new int[16], 대기 = new int[16], 묶임 = new int[16];
     static int[] 앞 = new int[16], 수 = new int[16], 자료 = new int[16 * 1024];

@@ -38,5 +38,224 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "도구": "ལག_ཆས_ཚུ",
+      "취소": "ཆ_མེད_གཏང",
+      "둘": "གཉིས",
+      "언어": "ཁ",
+      "하나": "གཅིག",
+      "한쌍": "ཆ",
+      "가운데": "སྐེདཔ",
+      "단어": "ཚིག",
+      "아래": "མཇུག",
+      "위": "མགོ",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_낱말": "test_ཚིག",
+      "test_언어": "test_ཁ"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "སྐེདཔ",
+      "wikt-native/Dzongkha"
+    ],
+    "단어": [
+      "ཚིག",
+      "wikt-native/Dzongkha"
+    ],
+    "둘": [
+      "གཉིས",
+      "wikt/two",
+      {
+        "entry_language": "Dzongkha",
+        "form": "*kV-ni-s",
+        "language": "sit-pro",
+        "relation": "inherited"
+      }
+    ],
+    "아래": [
+      "མཇུག",
+      "ui/libreoffice/140db5c02f36512e"
+    ],
+    "언어": [
+      "ཁ",
+      "wikt/language"
+    ],
+    "위": [
+      "མགོ",
+      "ui/libreoffice/e10f0320b9fe4034"
+    ],
+    "이름": [
+      "མིང",
+      "wikt/name",
+      {
+        "entry_language_code": "dz",
+        "form": "*r-meŋ",
+        "language": "sit-pro",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "중지": [
+      "བཀག",
+      "ui/nautilus/4efdc7308a32ade8"
+    ],
+    "크기": [
+      "ཚད",
+      "ui/libreoffice/a30958f0538acfd7"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "གཅིག",
+      "wikt/one",
+      {
+        "entry_language": "Dzongkha",
+        "form": "*kV-tek",
+        "language": "sit-pro",
+        "relation": "inherited"
+      }
+    ],
+    "한쌍": [
+      "ཆ",
+      "wikt/pair"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Dzongkha/སྐེདཔ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%BD%A6%E0%BE%90%E0%BD%BA%E0%BD%91%E0%BD%94#Dzongkha",
+      "language": "dz"
+    },
+    "wikt-native/Dzongkha/ཚིག": {
+      "url": "https://en.wiktionary.org/wiki/%E0%BD%9A%E0%BD%B2%E0%BD%82#Dzongkha",
+      "language": "dz"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/140db5c02f36512e": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "아래",
+      "msgid": "Bottom",
+      "roles": [
+        "아래"
+      ]
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "ui/libreoffice/e10f0320b9fe4034": {
+      "component": "svx",
+      "context": "STR_ItemValTEXTVADJTOP",
+      "korean": "위",
+      "msgid": "Top",
+      "roles": [
+        "위"
+      ]
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "ui/nautilus": {
+      "sha256": "cda3f3ef758c682259cec0be96bc6515c03ecd298b798073ad6f03b0faa7c710",
+      "url": "https://download.gnome.org/sources/nautilus/47/nautilus-47.6.tar.xz"
+    },
+    "ui/nautilus/4efdc7308a32ade8": {
+      "component": "po",
+      "context": "",
+      "korean": "중지(_S)",
+      "msgid": "_Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "ui/libreoffice/a30958f0538acfd7": {
+      "component": "cui",
+      "context": "imagetabpage|label4",
+      "korean": "크기:",
+      "msgid": "Size:",
+      "roles": [
+        "크기"
+      ]
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_ཚིག",
+      "subject_role": "단어",
+      "attestation": [
+        "ཚིག",
+        "wikt-native/Dzongkha"
+      ],
+      "sources": {
+        "wikt-native/Dzongkha/ཚིག": {
+          "url": "https://en.wiktionary.org/wiki/%E0%BD%9A%E0%BD%B2%E0%BD%82#Dzongkha",
+          "language": "dz"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_ཁ",
+      "subject_role": "언어",
+      "attestation": [
+        "ཁ",
+        "wikt/language"
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        }
+      }
+    }
   }
 }

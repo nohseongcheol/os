@@ -15,7 +15,7 @@ if [ "$stage" = restore ]; then
     test -x /usr/local/bin/portable-user-program
     test "$(portable-user-program)" = portable-program-pass
     test -f /home/user/.local/portable-python/value.txt
-    su - user -c '~/.venvs/portable/bin/python -c '\''import portable_demo; assert portable_demo.value == "사용자 설치 프로그램"'\'''
+    su - user -c '~/.venvs/portable/bin/python -c '\''import portable_demo; assert portable_demo.value == "사용자 설치 Programa"'\'''
     test ! -e /etc/motd
     test "$(stat -c %u /etc/jkoros-migration-check)" = 0
     if [ -d /opt/jkoros/tests/packages ]; then apk info -e tree; tree --version; fi

@@ -5,31 +5,31 @@
 static int khoutu_ya_diphošo;
 int *pk_errno_location(void) { return &khoutu_ya_diphošo; }
 static intptr_t 결과검사(intptr_t 결과) { if (결과 < 0) { khoutu_ya_diphošo = -결과; return -1; } return 결과; }
-int pk_open(const char *path, int flags, ...) { return 결과검사(사용자호출(3, (uintptr_t)path, flags, 0, 0, 0, 0)); }
+int pk_open(const char *Tsejana, int bula_Dipeakanyo, ...) { return 결과검사(사용자호출(3, (uintptr_t)Tsejana, bula_Dipeakanyo, 0, 0, 0, 0)); }
 입출력결과형 pk_read(int fd, void *p, size_t n) { return 결과검사(사용자호출(2, fd, (uintptr_t)p, n, 0, 0, 0)); }
 입출력결과형 pk_write(int fd, const void *p, size_t n) { return 결과검사(사용자호출(1, fd, (uintptr_t)p, n, 0, 0, 0)); }
 int pk_close(int fd) { return 결과검사(사용자호출(4, fd, 0, 0, 0, 0, 0)); }
-faele_E_Šetšego_thaepa pk_lseek(int fd, faele_E_Šetšego_thaepa offset, int origin) { return 결과검사(사용자호출(5, fd, offset, origin, 0, 0, 0)); }
-int pk_unlink(const char *path) { return 결과검사(사용자호출(11, (uintptr_t)path, 0, 0, 0, 0, 0)); }
-int pk_ftruncate(int fd, faele_E_Šetšego_thaepa size) { return 결과검사(사용자호출(10, fd, size, 0, 0, 0, 0)); }
+faele_E_Šetšego_thaepa pk_lseek(int fd, faele_E_Šetšego_thaepa E_Šetšego_boleng, int origin) { return 결과검사(사용자호출(5, fd, E_Šetšego_boleng, origin, 0, 0, 0)); }
+int pk_unlink(const char *Tsejana) { return 결과검사(사용자호출(11, (uintptr_t)Tsejana, 0, 0, 0, 0, 0)); }
+int pk_ftruncate(int fd, faele_E_Šetšego_thaepa Bogolo) { return 결과검사(사용자호출(10, fd, Bogolo, 0, 0, 0, 0)); }
 int pk_fsync(int fd) { return 결과검사(사용자호출(12, fd, 0, 0, 0, 0, 0)); }
 int pk_size(int fd) { return 결과검사(사용자호출(9, fd, 0, 0, 0, 0, 0)); }
-int pk_socket(int domain, int type, int protocol) { return 결과검사(사용자호출(32, domain, type, protocol, 0, 0, 0)); }
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length) {
-    return 결과검사(사용자호출(33, fd, (uintptr_t)address, length, 0, 0, 0));
+int pk_socket(int atrese_Lapa, int type, int fetišetša_lenaneotshepedišo) { return 결과검사(사용자호출(32, atrese_Lapa, type, fetišetša_lenaneotshepedišo, 0, 0, 0)); }
+int pk_bind(int fd, const struct pk_sockaddr *atrese, pk_socklen_t botelele_boleng) {
+    return 결과검사(사용자호출(33, fd, (uintptr_t)atrese, botelele_boleng, 0, 0, 0));
 }
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length) {
-    return 결과검사(사용자호출(34, fd, (uintptr_t)buffer, count, flags, (uintptr_t)address, length));
+intptr_t pk_sendto(int fd, const void *data, size_t count, int Dipeakanyo, const struct pk_sockaddr *atrese, pk_socklen_t botelele_boleng) {
+    return 결과검사(사용자호출(34, fd, (uintptr_t)data, count, Dipeakanyo, (uintptr_t)atrese, botelele_boleng));
 }
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length) {
-    return 결과검사(사용자호출(35, fd, (uintptr_t)buffer, count, flags, (uintptr_t)address, (uintptr_t)length));
+intptr_t pk_recvfrom(int fd, void *data, size_t count, int Dipeakanyo, struct pk_sockaddr *atrese, pk_socklen_t *botelele_boleng) {
+    return 결과검사(사용자호출(35, fd, (uintptr_t)data, count, Dipeakanyo, (uintptr_t)atrese, (uintptr_t)botelele_boleng));
 }
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length) {
-    return 결과검사(사용자호출(36, fd, (uintptr_t)address, (uintptr_t)length, 0, 0, 0));
+int pk_getsockname(int fd, struct pk_sockaddr *atrese, pk_socklen_t *botelele_boleng) {
+    return 결과검사(사용자호출(36, fd, (uintptr_t)atrese, (uintptr_t)botelele_boleng, 0, 0, 0));
 }
-int pk_connect(int fd,const struct pk_sockaddr *address,pk_socklen_t length){return 결과검사(사용자호출(37,fd,(uintptr_t)address,length,0,0,0));}
+int pk_connect(int fd,const struct pk_sockaddr *atrese,pk_socklen_t botelele_boleng){return 결과검사(사용자호출(37,fd,(uintptr_t)atrese,botelele_boleng,0,0,0));}
 int pk_listen(int fd,int backlog){return 결과검사(사용자호출(38,fd,backlog,0,0,0,0));}
-int pk_accept(int fd,struct pk_sockaddr *address,pk_socklen_t *length){return 결과검사(사용자호출(39,fd,(uintptr_t)address,(uintptr_t)length,0,0,0));}
+int pk_accept(int fd,struct pk_sockaddr *atrese,pk_socklen_t *botelele_boleng){return 결과검사(사용자호출(39,fd,(uintptr_t)atrese,(uintptr_t)botelele_boleng,0,0,0));}
 
 /* 한국어 공개 함수의 kgonthe_data EL0 구현. 구조체는 SVC에서 kopiša_boleng·검증한다. */
 int 통신종단점만들기(int atrese_Lapa,int 통신방식,int fetišetša_lenaneotshepedišo) {

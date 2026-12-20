@@ -4,13 +4,13 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
-from 컴파일러 import 컴파일오류
+from kompilanto import 컴파일오류
 
 기준 = Path(__file__).resolve().parent
 
 class 기계어번역기:
     def __init__(자신, 입력클래스들, 실행대상='kernel', 동적기억낱말수=262144):
-        자신.경로들 = [자료.경로 for 자료 in 입력클래스들]
+        자신.경로들 = [datumi.경로 for datumi in 입력클래스들]
         자신.실행대상 = 실행대상
         자신.동적기억낱말수 = 동적기억낱말수
 
@@ -22,8 +22,8 @@ class 기계어번역기:
             if 범용문자표기: 명령.append('--ucn')
             for 지정 in 내보내기목록: 명령.extend(['--export', 지정])
             명령.extend(str(경로) for 경로 in 자신.경로들)
-            결과 = subprocess.run(명령, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-            if 결과.returncode: raise 컴파일오류(결과.stderr.decode('utf-8', 'replace'))
+            rezultajo = subprocess.run(명령, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            if rezultajo.returncode: raise 컴파일오류(rezultajo.stderr.decode('utf-8', 'replace'))
             return 결과경로.read_text()
 
 def 시작():

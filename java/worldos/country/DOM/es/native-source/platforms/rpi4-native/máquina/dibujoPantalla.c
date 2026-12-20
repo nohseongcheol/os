@@ -28,3 +28,7 @@ void dibujoTerminarPlaca(void){finDibujoJava();}
 uintptr_t píxelPlaca(uintptr_t posiciónHorizontal,uintptr_t posiciónVertical,uintptr_t valorColor){return (unsigned)píxelDibujoJava((int)posiciónHorizontal,(int)posiciónVertical,(int)valorColor);}
 void rellenarRectánguloPlaca(int posiciónHorizontal,int posiciónVertical,int extensiónRangoAnchura,int longitud,uint32_t valorColor){rectánguloDibujoJava(posiciónHorizontal,posiciónVertical,extensiónRangoAnchura,longitud,(int)valorColor);}
 void punteroPlaca(int posiciónHorizontal,int posiciónVertical,unsigned valorForma){punteroDibujoJava(posiciónHorizontal,posiciónVertical,(int)valorForma);}
+
+extern __typeof__(escribirBúferImagenPlaca) board_framebuffer_write __attribute__((alias("escribirBúferImagenPlaca")));
+extern __typeof__(leerBúferImagenPlaca) board_framebuffer_read __attribute__((alias("leerBúferImagenPlaca")));
+extern __typeof__(píxelPlaca) board_pixel __attribute__((alias("píxelPlaca")));

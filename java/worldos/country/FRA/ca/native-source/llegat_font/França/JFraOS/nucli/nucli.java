@@ -3,7 +3,7 @@ package França.JFraOS.nucli;
 
 import França.JFraOS.기억공간.Memòria_administrador;
 import França.JFraOS.기억공간.pàgina_administrador;
-import França.JFraOS.입력.입력관리자;
+import França.JFraOS.Entrada.입력관리자;
 import França.JFraOS.작업.Procés_VALOR;
 import França.JFraOS.작업.Planificador;
 import França.JFraOS.체계호출.체계호출;
@@ -12,7 +12,7 @@ import França.JFraOS.sistema_d_arxius.sistema_d_arxius;
 
 /** Java 관리 커널의 조립과 시작을 담당한다. */
 public final class nucli {
-    private final 하드웨어 dispositiu_VALOR;
+    private final maquinari dispositiu_VALOR;
     private final Memòria_administrador 기억공간 = new Memòria_administrador(32 * 1024 * 1024);
     private final pàgina_administrador 쪽관리 = new pàgina_administrador();
     private final sistema_d_arxius sistema_d_arxius = new sistema_d_arxius();
@@ -21,7 +21,7 @@ public final class nucli {
     private final Procés_VALOR 첫과정;
     private final 체계호출 체계호출;
 
-    public nucli(하드웨어 dispositiu_VALOR) {
+    public nucli(maquinari dispositiu_VALOR) {
         this.dispositiu_VALOR = dispositiu_VALOR;
         첫과정 = Planificador.첫과정(new 파일서술자표(sistema_d_arxius));
         체계호출 = new 체계호출(sistema_d_arxius, 쪽관리, Planificador, dispositiu_VALOR, 입력관리);

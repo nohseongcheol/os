@@ -73,10 +73,10 @@ class sieťový_most:
     def 실행틀(자신, paket_údaje):
         자신.Informačné_systémy_čakajúci[1] += struct.pack('!I', len(paket_údaje)) + paket_údaje
 
-    def sledovať_paket(자신, 방향, paket_údaje):
+    def sledovať_paket(자신, Smer, paket_údaje):
         if not 자신.snímať or len(paket_údaje)<20: return
         Posun_VALUE=(paket_údaje[0]&15)*4
-        položka_VALUE={'time':time.monotonic(),'direction':방향,'bytes':len(paket_údaje),'protocol':paket_údaje[9]}
+        položka_VALUE={'time':time.monotonic(),'direction':Smer,'bytes':len(paket_údaje),'protocol':paket_údaje[9]}
         if paket_údaje[9]==6 and len(paket_údaje)>=Posun_VALUE+20:
             원본자료,cieľ_údaje_adresa,순서번호,확인번호,konfigurácia_Background_Intelligent_Transfer_Service,Okno=struct.unpack_from('!HHIIHH',paket_údaje,Posun_VALUE)
             položka_VALUE.update(source=원본자료,destination=cieľ_údaje_adresa,seq=순서번호,ack=확인번호,flags=konfigurácia_Background_Intelligent_Transfer_Service&255,window=Okno,

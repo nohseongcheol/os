@@ -36,8 +36,8 @@ def laksanakan_perintah():
             mesin.Tutup()
         mesin = mesin_maya(Kedudukan / 'build/kernel.iso', 'iso', Storan_medium=매체)
         try:
-            출력 = mesin.Perintah('cat note.txt', ['generation-two'])
-            assert 'unsynced-three' not in 출력
+            output = mesin.Perintah('cat note.txt', ['generation-two'])
+            assert 'unsynced-three' not in output
             mesin.Perintah('cat stored.txt', ['saved-from-C'])
             ukuran['restore'] = mesin.LOG_baris.decode('utf-8', 'replace')
         finally:

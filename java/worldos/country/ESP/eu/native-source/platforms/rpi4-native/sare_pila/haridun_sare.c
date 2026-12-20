@@ -82,7 +82,7 @@ static struct {
     unsigned char 받기[Loop_ZENBATU][완충크기];
     unsigned char bidali[Loop_ZENBATU][완충크기];
     uint16_t 소비, 생산;
-    int 물리주소, 준비, 속도;
+    int 물리주소, 준비, abiadura;
     uint32_t 집계[5];
     uintptr_t egiaztatu_Hurrengoa_elementu;
 } haridun_balio __attribute__((aligned(64)));
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *gailu_balio) {
         물리읽기(BRGPHY_MII_BMSR);
         int Egoera_balio = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned 방식 = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = 방식 == 7 ? 1000 : 방식 == 5 ? 100 : 방식 == 2 ? 10 : 0;
-        haridun_balio.속도 = Egoera_balio >= 0 && (Egoera_balio & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (haridun_balio.속도) {
+        int abiadura = 방식 == 7 ? 1000 : 방식 == 5 ? 100 : 방식 == 2 ? 10 : 0;
+        haridun_balio.abiadura = Egoera_balio >= 0 && (Egoera_balio & BRGPHY_BMSR_LINK) ? abiadura : 0;
+        if (haridun_balio.abiadura) {
             uint32_t Ezarpenak = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             Ezarpenak &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = Ezarpenak | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             Ezarpenak = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = Ezarpenak | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = Ezarpenak | (abiadura == 1000 ? GENET_UMAC_CMD_SPEED_1000 : abiadura == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(gailu_balio)) netif_set_link_up(gailu_balio);
         } else if (netif_is_link_up(gailu_balio)) netif_set_link_down(gailu_balio);
     }
@@ -268,5 +268,5 @@ void 유선망살피기(struct netif *gailu_balio) {
     }
 }
 uint32_t 유선망집계(unsigned sarrera_balio) {
-    return sarrera_balio < 5 ? haridun_balio.집계[sarrera_balio] : sarrera_balio == 5 ? haridun_balio.속도 : sarrera_balio == 6 ? haridun_balio.준비 : 0;
+    return sarrera_balio < 5 ? haridun_balio.집계[sarrera_balio] : sarrera_balio == 5 ? haridun_balio.abiadura : sarrera_balio == 6 ? haridun_balio.준비 : 0;
 }

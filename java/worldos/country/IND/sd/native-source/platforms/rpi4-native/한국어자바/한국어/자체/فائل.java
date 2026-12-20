@@ -9,9 +9,9 @@ public final class فائل {
         try {
         FileInputStream اسٽريم_قدر = new FileInputStream(نالو);
         try {
-            byte[] 임시 = new byte[16384]; int 수 = 0, قدر;
-            while ((قدر = اسٽريم_قدر.read()) != -1) { if (수 == 임시.length) throw new 입출력예외("فائل سائيز 제한"); 임시[수++] = (byte)قدر; }
-            byte[] 결과 = new byte[수]; System.arraycopy(임시, 0, 결과, 0, 수); return 결과;
+            byte[] 임시 = new byte[16384]; int عَدَدُ = 0, قدر;
+            while ((قدر = اسٽريم_قدر.read()) != -1) { if (عَدَدُ == 임시.length) throw new 입출력예외("فائل سائيز 제한"); 임시[عَدَدُ++] = (byte)قدر; }
+            byte[] نتيجو = new byte[عَدَدُ]; System.arraycopy(임시, 0, نتيجو, 0, عَدَدُ); return نتيجو;
         } finally { اسٽريم_قدر.close(); }
         } catch (java.io.IOException نقص) { throw 예외변환.입출력(نقص); }
         catch (RuntimeException نقص) { throw 예외변환.تعميل_ڪرڻ_حڪم(نقص); }

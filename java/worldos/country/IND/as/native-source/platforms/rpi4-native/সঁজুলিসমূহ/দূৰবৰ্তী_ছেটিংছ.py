@@ -60,9 +60,9 @@ def প্ৰস্তুত_কৰক(기준=기준):
 if __name__ == '__main__':
     해석기 = argparse.ArgumentParser(description=__doc__)
     해석기.add_argument('কাৰ্য্য', choices=['show', 'prepare'], nargs='?', default='prepare')
-    인수 = 해석기.parse_args()
+    তৰ্কসমূহ = 해석기.parse_args()
     ডাটা = প্ৰস্তুত_কৰক()
-    if 인수.কাৰ্য্য == 'show':
+    if তৰ্কসমূহ.কাৰ্য্য == 'show':
         print(json.dumps(ডাটা, ensure_ascii=False, indent=2))
     else:
         print('장치별 দূৰবৰ্তী_মান সংযোগ_e05f319b বৈশিষ্ট্য 준비됨. পাছৱৰ্ড_মান প্ৰমাণিত_কৰক: python3 সঁজুলিসমূহ/দূৰবৰ্তী_ছেটিংছ.py show')

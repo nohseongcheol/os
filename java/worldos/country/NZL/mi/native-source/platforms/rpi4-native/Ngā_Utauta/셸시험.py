@@ -25,8 +25,8 @@ def whakahaere():
             while 확인표시 not in raraunga:
                 if time.monotonic()>mutu_OFFSET or Hātepe.poll() is not None: raise AssertionError('UART timeout/exit: '+raraunga.decode('utf-8','replace'))
                 for 누름값,_ in 준비살피미.select(.1):
-                    조각=누름값.fileobj.read(4096)
-                    if 조각: raraunga.extend(조각); 대화기록.extend(조각)
+                    kongakonga=누름값.fileobj.read(4096)
+                    if kongakonga: raraunga.extend(kongakonga); 대화기록.extend(kongakonga)
                 if b'PANIC:' in raraunga or b'FAIL ' in raraunga: raise AssertionError(raraunga)
             return raraunga.decode('utf-8','replace').replace('\r\n','\n')
         def tuku(raraunga, 확인표시=b'jkoros-native> '):
@@ -72,11 +72,11 @@ def whakahaere():
             anga('echo recovered | wc -c','10\n')
             anga("python -c 'import jkoros; print(jkoros.read("+'"/작업/kaupapa_f5044b9b.txt"'+"))'",'456','exit 0')
             anga('cd /; javac Hello.java','Compiled:','exit 0')
-            anga('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in Kōnae('/작업/자바.txt')
+            anga('java Hello > /작업/Java.txt'); assert '안녕하세요'.encode() in Kōnae('/작업/Java.txt')
             anga('cd 작업; echo "echo script > 실행결과" > tono.sh; echo "false || echo recovered >> 실행결과" >> tono.sh; sh tono.sh')
             assert Kōnae('실행결과')==b'script\nrecovered\n'
             anga('rm 실행결과; echo "exit 7" > Putaatu_kaupapa.sh; sh Putaatu_kaupapa.sh; echo $?','7\n')
-            anga('rm Putaatu_kaupapa.sh tono.sh kaupapa_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            anga('rm Putaatu_kaupapa.sh tono.sh kaupapa_f5044b9b.txt Java.txt 인사.txt; cd /; rmdir 작업')
             whakamana_pūrongo['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             anga('echo history-proof','history-proof')
             mēhua=tuku(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert mēhua.count('history-proof')>=2, mēhua

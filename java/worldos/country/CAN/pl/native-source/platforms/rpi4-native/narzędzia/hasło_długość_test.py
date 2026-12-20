@@ -28,8 +28,8 @@ def Uruchom_2():
             def zapis_Ustawienia(dane):
                 Ustawienia_Plik.write_text(json.dumps(dane, ensure_ascii=False) + '\n')
                 Ustawienia_Plik.chmod(0o600)
-            def 설정확인(powłoka, 화면):
-                zapis_Ustawienia({'user': 'user', 'ssh_password': powłoka, 'vnc_password': 화면})
+            def 설정확인(powłoka, ekran):
+                zapis_Ustawienia({'user': 'user', 'ssh_password': powłoka, 'vnc_password': ekran})
                 원본 = Ustawienia_Plik.read_bytes()
                 Przygotuj(test_obszar_roboczy)
                 assert Ustawienia_Plik.read_bytes() == 원본, 'Settings were rewritten'
@@ -37,9 +37,9 @@ def Uruchom_2():
                 일치 = re.search(r'화면암호\[\] = \{([^}]+)\}', 머리)
                 assert 일치 and len(일치.group(1).split(',')) == 8, 'Native VNC key must be eight bytes'
                 assert (Ustawienia_ścieżka / 'Profil.h').stat().st_mode & 0o777 == 0o600
-            for powłoka, 화면 in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
+            for powłoka, ekran in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
                               ('a' * 15, '12345678'), ('a' * 16, '123456789'), ('a' * 256, 'v' * 1024)]:
-                설정확인(powłoka, 화면)
+                설정확인(powłoka, ekran)
             Raport_WARTOŚĆ['checks'].append('Configuration accepts empty, one-character, short, long and UTF-8 SSH passwords; VNC key has fixed storage')
             for zmienić_WARTOŚĆ, wpis_WARTOŚĆ in [({'user': 'other'}, 'user'), ({'ssh_password': 1234}, 'ssh_password'),
                                ({'ssh_password': '한' * 86}, 'ssh_password'),
@@ -61,9 +61,9 @@ def Uruchom_2():
             def Wykonaj_polecenie(argumenty, LOG_zapis):
                 subprocess.run(list(map(str, argumenty)), cwd=str(Project_korzeń), stdout=LOG_zapis,
                                stderr=subprocess.STDOUT, check=True, timeout=240)
-            for Nazwa, powłoka, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
+            for Nazwa, powłoka, ekran in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + Nazwa, flush=True)
-                설정확인(powłoka, 화면)
+                설정확인(powłoka, ekran)
                 WYNIK = pozycja_wyjścia / Nazwa
                 WYNIK.mkdir(exist_ok=True)
                 with (WYNIK / 'build.log').open('wb') as LOG_zapis:

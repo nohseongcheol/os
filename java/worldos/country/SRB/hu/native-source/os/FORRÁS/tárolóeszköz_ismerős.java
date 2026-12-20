@@ -7,8 +7,8 @@ public final class tárolóeszköz_ismerős {
         for (int INDEX = 0; INDEX < 4; INDEX++) mobil_ÉRTÉK.입출력바이트읽기(0x3f6);
     }
     static int 준비기다리기(boolean 자료필요) {
-        int Futtatás = mobil_ÉRTÉK.밀리초();
-        while (mobil_ÉRTÉK.밀리초() - Futtatás < 500) {
+        int Futtatás = mobil_ÉRTÉK.ezredmásodperc();
+        while (mobil_ÉRTÉK.ezredmásodperc() - Futtatás < 500) {
             int Állapot_ÉRTÉK = mobil_ÉRTÉK.입출력바이트읽기(0x1f7);
             if (Állapot_ÉRTÉK == 0 || Állapot_ÉRTÉK == 255) return -19;
             if ((Állapot_ÉRTÉK & 128) == 0) {

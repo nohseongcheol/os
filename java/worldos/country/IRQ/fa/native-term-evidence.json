@@ -6,7 +6,16 @@
     "WorldOS native/terms.py (current implementation roles)"
   ],
   "review": "Native-speaker review pending; proposals are not official standard terminology.",
-  "lexical_evidence": [],
+  "lexical_evidence": [
+    {
+      "lexeme": "فرمان",
+      "role": "external command and command output",
+      "reference": "https://vajehyab.com/dehkhoda/فرمان",
+      "verified": "dictionary etymology",
+      "historical_etymology": "Dehkhoda records related Pahlavi and Old Persian forms of the word for an order.",
+      "compound_status": "modern function-based project proposal"
+    }
+  ],
   "thread_example": {
     "name": "작업가닥",
     "meaning": "An independently scheduled execution sequence; current kernel schedules cooperatively.",
@@ -51,5 +60,1289 @@
     "etymology_review": "pending",
     "whole_roles": 1371,
     "pending_roles": 2252
+  },
+  "residual_names": {
+    "global_roles": {
+      "가상기계들": "ماشینهای_مجازی",
+      "가상상자": "مدیر_VirtualBox",
+      "가상상자실행": "اجرا_با_VirtualBox",
+      "가짜상자": "بدل_VirtualBox",
+      "국가실행기": "راه_انداز_ویرایش",
+      "등록목록": "خواندن_فهرست_ماشینهای_ثبت_شده",
+      "리눅스시작": "نقطه_ورود_فرایند_لینوکس",
+      "문서": "مستندات",
+      "시험": "آزمونها",
+      "읽은값": "مقدار_خوانده_شده",
+      "가운데": "میان",
+      "경계": "مرز",
+      "구현": "پیادهسازی",
+      "글쇠": "کِلید",
+      "까닭": "سبب",
+      "너비": "عرض",
+      "넷째": "چهارم",
+      "높이": "بلندی",
+      "다섯째": "پنجم",
+      "단말": "ترمینال",
+      "덧셈": "جَمْع",
+      "둘": "دُو",
+      "둘째": "دوم",
+      "변수": "متغیر",
+      "사각형": "مستطیل",
+      "색": "رنگ",
+      "설명": "توضیح",
+      "셋째": "سوم",
+      "오른쪽": "راست",
+      "왼쪽": "چپ",
+      "접두": "پیشوند",
+      "첫째": "اولین",
+      "초": "ثانیه",
+      "최대": "بیشینه",
+      "최소": "حداقل",
+      "컴파일러": "ترجمیسال",
+      "판번호": "نسخه",
+      "하나": "یَک",
+      "하드웨어": "سختافزار",
+      "한쌍": "جفت",
+      "합": "مجموع",
+      "거리": "مسافت",
+      "나누기": "تقسیم_کردن",
+      "나라": "خطه",
+      "더하기": "بعلاوه",
+      "뜻": "مطلب",
+      "방향": "جهت",
+      "변환": "تبدیل",
+      "빼기": "تفریق",
+      "성공": "موفقیت",
+      "속도": "سرعت",
+      "수량": "کمیت",
+      "연결됨": "متصل_شده",
+      "예제": "مثال",
+      "웹": "وب",
+      "이유": "چرایی",
+      "주소범위": "محدوده_نشانی",
+      "통신": "ارتباط",
+      "환경": "محیط",
+      "회전": "چرخش",
+      "후보": "داوطلب",
+      "거짓": "غلط",
+      "깊이": "عمق",
+      "나눗셈": "تقسیم",
+      "새라이브러리": "کتابخانه_جدید",
+      "새이름": "نام_جدید",
+      "수정": "تغییر",
+      "아래": "پایین",
+      "위": "بالا",
+      "입력": "ورودی",
+      "입력줄": "سطر_ورودی",
+      "자바": "جاوا",
+      "참": "درست",
+      "특수": "ویژه",
+      "파이썬": "پایتون",
+      "화면": "اکران",
+      "test_낱말": "test_لغت",
+      "test_언어": "test_زبان",
+      "계속": "ادامه",
+      "뒤로": "عقب"
+    },
+    "launcher_local_roles": {
+      "계산": "محاسبه_گر_چکیده",
+      "기대해시": "چکیده_مورد_انتظار",
+      "명령출력": "خواندن_خروجی_فرمان",
+      "부분": "جزء_مسیر",
+      "빈칸": "رد_کردن_فاصله_ها",
+      "소유파일들": "پرونده_های_ویرایش",
+      "작업경로": "پوشه_کاری",
+      "추가인수": "آرگومان_های_اضافی",
+      "호출": "اجرای_ابزار",
+      "내부경로": "مسیر_درون_ریشه",
+      "빌드표식": "نشان_ساخت",
+      "실행기표식": "نشان_شبیه_ساز",
+      "자원상대": "مسیر_نسبی_منابع",
+      "표식": "نشان_وارسی",
+      "현재": "مسیر_کنونی"
+    },
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "میان",
+      "wikt/middle",
+      {
+        "entry_language": "Persian",
+        "form": "mdyʾn'",
+        "language": "pal",
+        "relation": "inherited"
+      }
+    ],
+    "값": [
+      "مقدار",
+      "mw/redirect-value",
+      {
+        "entry_language_code": "fa",
+        "form": "مِقْدَار",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "거리": [
+      "مسافت",
+      "wikt-native/Persian",
+      {
+        "entry_language": "Persian",
+        "form": "مَسَافَة",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "거짓": [
+      "غلط",
+      "ui/libreoffice/6b1ce6e34b2305b9"
+    ],
+    "경계": [
+      "مرز",
+      "wikt/boundary",
+      {
+        "entry_language_code": "fa",
+        "form": "*mórǵs",
+        "language": "ine-pro",
+        "relation": "inherited"
+      }
+    ],
+    "경로": [
+      "مسیر",
+      "ui/gtk/696dcda53f7e14ba",
+      {
+        "entry_language_code": "fa",
+        "form": "مَسِير",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "계속": [
+      "ادامه",
+      "commonvoice/fa/pages/contribute/common.ftl#continue"
+    ],
+    "계승": [
+      "فاکتوریل",
+      "ui/libreoffice/311a447e7f828ad1"
+    ],
+    "구현": [
+      "پیادهسازی",
+      "wikt/implementation"
+    ],
+    "글쇠": [
+      "کِلید",
+      "wikt/key"
+    ],
+    "깊이": [
+      "عمق",
+      "ui/libreoffice/81f12a100b2e348a"
+    ],
+    "까닭": [
+      "سبب",
+      "wikt/cause",
+      {
+        "entry_language_code": "fa",
+        "form": "سَبَب",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "나누기": [
+      "تقسیم کردن",
+      "cldr/annotation-➗"
+    ],
+    "나눗셈": [
+      "تقسیم",
+      "wikt-fr/40102092/2"
+    ],
+    "나라": [
+      "خطه",
+      "wikt-native/Persian",
+      {
+        "entry_language": "Persian",
+        "form": "خِطَّة",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "너비": [
+      "عرض",
+      "wd/P2049"
+    ],
+    "넷째": [
+      "چهارم",
+      "wikt/fourth"
+    ],
+    "높이": [
+      "بلندی",
+      "wd/P2048"
+    ],
+    "다섯째": [
+      "پنجم",
+      "wikt/fifth"
+    ],
+    "단말": [
+      "ترمینال",
+      "wikt/terminal"
+    ],
+    "닫기": [
+      "بستن",
+      "ui/gtk/5aed754f0aa692e2"
+    ],
+    "대상": [
+      "هدف",
+      "ui/gtk/36abc913b9ba5188",
+      {
+        "entry_language": "Persian",
+        "form": "هَدَف",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "더하기": [
+      "بعلاوه",
+      "cldr/annotation-➕"
+    ],
+    "덧셈": [
+      "جَمْع",
+      "wikt/addition"
+    ],
+    "도구": [
+      "ابزارها",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "دُو",
+      "wikt/two"
+    ],
+    "둘째": [
+      "دوم",
+      "wikt/second"
+    ],
+    "뒤로": [
+      "عقب",
+      "commonvoice/fa/pages/demo.ftl#card-button-back"
+    ],
+    "뜻": [
+      "مطلب",
+      "wikt-native/Persian",
+      {
+        "entry_language": "Persian",
+        "form": "مَطْلَب",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "라이브러리": [
+      "کتابخانه",
+      "ui/gnome-builder/082e5901231d2767"
+    ],
+    "명령줄": [
+      "خط فرمان",
+      "ui/gtk/0e4d38536d49d9ad"
+    ],
+    "문서": [
+      "مستندات",
+      "ui/gnome-builder/6a68a41e40649ed4"
+    ],
+    "방향": [
+      "جهت",
+      "ui/gtk/60041dd87409b06f",
+      {
+        "entry_language_code": "fa",
+        "form": "جِهَة",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "변수": [
+      "متغیر",
+      "wikt/variable",
+      {
+        "entry_language_code": "fa",
+        "form": "مُتَغَيِّر",
+        "language": "ar",
+        "relation": "derived"
+      }
+    ],
+    "변환": [
+      "تبدیل",
+      "ui/gtk/c3d9f540b5890330",
+      {
+        "entry_language_code": "fa",
+        "form": "تَبْدِيل",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "빼기": [
+      "تفریق",
+      "cldr/annotation-➖"
+    ],
+    "사각형": [
+      "مستطیل",
+      "wikt/rectangle",
+      {
+        "entry_language": "Persian",
+        "form": "مُسْتَطِيل",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "사용자": [
+      "کاربر",
+      "ui/gnome-builder/10c8df11ffcf6506"
+    ],
+    "새라이브러리": [
+      "کتابخانه جدید",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "새이름": [
+      "نام جدید",
+      "ui/libreoffice/2fd63ad46ce3f4b2"
+    ],
+    "색": [
+      "رنگ",
+      "wd/Q1075",
+      {
+        "entry_language": "Persian",
+        "form": "lng",
+        "language": "pal",
+        "relation": "inherited"
+      }
+    ],
+    "서식": [
+      "قالب",
+      "ui/libreoffice/74ec0397d624d287"
+    ],
+    "설명": [
+      "توضیح",
+      "mw/listfiles_description",
+      {
+        "entry_language_code": "fa",
+        "form": "تَوْضِيح",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "설정": [
+      "تنظیمات",
+      "ui/gtk/2762d4edf524f1a9"
+    ],
+    "성공": [
+      "موفقیت",
+      "ui/gnome-builder/f346cacb6df5cc7e"
+    ],
+    "셋째": [
+      "سوم",
+      "wikt/third"
+    ],
+    "속도": [
+      "سرعت",
+      "wikt-native/Persian",
+      {
+        "entry_language": "Persian",
+        "form": "سُرْعَة",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "수량": [
+      "کمیت",
+      "wikt-native/Persian",
+      {
+        "entry_language": "Persian",
+        "form": "كَمِّيَّة",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "수정": [
+      "تغییر",
+      "ui/libreoffice/e7f16165711fa81c"
+    ],
+    "아래": [
+      "پایین",
+      "ui/libreoffice/140db5c02f36512e"
+    ],
+    "언어": [
+      "زبان",
+      "mw/pagelang-language",
+      {
+        "entry_language": "Persian",
+        "form": "ŠNA",
+        "language": "pal",
+        "relation": "inherited"
+      }
+    ],
+    "연결됨": [
+      "متصل شده",
+      "ui/gtk/f357a636d8d50424"
+    ],
+    "예제": [
+      "مثال",
+      "wikt-native/Persian",
+      {
+        "entry_language": "Persian",
+        "form": "مِثَال",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "오류": [
+      "خطا",
+      "ui/gtk/dc45e90c35588b8b",
+      {
+        "entry_language_code": "fa",
+        "form": "خَطَأ",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "오른쪽": [
+      "راست",
+      "wikt/right",
+      {
+        "entry_language_code": "fa",
+        "form": "rāst",
+        "language": "pal",
+        "relation": "inherited"
+      }
+    ],
+    "왼쪽": [
+      "چپ",
+      "wikt/left"
+    ],
+    "웹": [
+      "وب",
+      "ui/gnome-builder/fc37207c12ba0519"
+    ],
+    "위": [
+      "بالا",
+      "ui/libreoffice/249f07f66cac5ce9"
+    ],
+    "이름": [
+      "نام",
+      "wd/Q82799",
+      {
+        "entry_language_code": "fa",
+        "form": "ŠM",
+        "language": "pal",
+        "relation": "inherited"
+      }
+    ],
+    "이유": [
+      "چرایی",
+      "wikt-native/Persian"
+    ],
+    "입력": [
+      "ورودی",
+      "ui/libreoffice/5cae4a7f052f6bef"
+    ],
+    "입력줄": [
+      "سطر ورودی",
+      "ui/libreoffice/f4f43a0b999be8b3"
+    ],
+    "자바": [
+      "جاوا",
+      "wd/Q251"
+    ],
+    "접두": [
+      "پیشوند",
+      "mw/interwiki-prefix-label"
+    ],
+    "조건": [
+      "شرط",
+      "wikt-native/Persian",
+      {
+        "entry_language": "Persian",
+        "form": "شَرْط",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "주소": [
+      "آدرس",
+      "ui/gtk/aa70ae276ed11a54",
+      {
+        "entry_language_code": "fa",
+        "form": "adresse",
+        "language": "fr",
+        "relation": "borrowed"
+      }
+    ],
+    "주소범위": [
+      "محدوده نشانی",
+      "ui/gnome-builder/4b263fde009f481f"
+    ],
+    "줄": [
+      "خط",
+      "ui/gnome-builder/9fdd8e72d6da9130",
+      {
+        "entry_language_code": "fa",
+        "form": "خَطّ",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "중지": [
+      "توقف",
+      "ui/gtk/6ffda5fd75fe43e2",
+      {
+        "entry_language_code": "fa",
+        "form": "تَوَقُّف",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "참": [
+      "درست",
+      "ui/libreoffice/9f9fa95c9ef33971"
+    ],
+    "창": [
+      "پنجره",
+      "ui/gtk/528cf8107333e52d"
+    ],
+    "첫째": [
+      "اولین",
+      "wikt/first"
+    ],
+    "초": [
+      "ثانیه",
+      "wd/Q11574",
+      {
+        "entry_language": "Persian",
+        "form": "ثَانِيَة",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "최대": [
+      "بیشینه",
+      "wikt/maximum"
+    ],
+    "최소": [
+      "حداقل",
+      "wikt/minimum"
+    ],
+    "컴파일러": [
+      "ترجمیسال",
+      "wikt/compiler"
+    ],
+    "크기": [
+      "اندازه",
+      "ui/gtk/00d9ea57eea249ec"
+    ],
+    "터미널": [
+      "پایانه",
+      "ui/gnome-builder/e996a4f0adf18a4c"
+    ],
+    "통신": [
+      "ارتباط",
+      "wikt-native/Persian",
+      {
+        "entry_language": "Persian",
+        "form": "اِرْتِبَاط",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "특수": [
+      "ویژه",
+      "ui/libreoffice/cc89a04692e5af71"
+    ],
+    "파이썬": [
+      "پایتون",
+      "wd/Q28865"
+    ],
+    "파일": [
+      "پرونده",
+      "ui/gtk/ba8235817b8cc2e5"
+    ],
+    "판번호": [
+      "نسخه",
+      "mw/version-software-version",
+      {
+        "entry_language_code": "fa",
+        "form": "نُسْخَة",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "풀기": [
+      "استخراج",
+      "ui/nautilus/1fe92e9817463eb4",
+      {
+        "entry_language_code": "fa",
+        "form": "اِسْتِخْرَاج",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "하나": [
+      "یَک",
+      "wikt/one"
+    ],
+    "하드웨어": [
+      "سختافزار",
+      "wikt/hardware"
+    ],
+    "한쌍": [
+      "جفت",
+      "wikt/pair"
+    ],
+    "합": [
+      "مجموع",
+      "wikt/sum"
+    ],
+    "화면": [
+      "اکران",
+      "wikt-fr/39926267/1"
+    ],
+    "화소": [
+      "پیکسل",
+      "cldr/graphics-pixel",
+      {
+        "entry_language": "Persian",
+        "form": "pixel",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "환경": [
+      "محیط",
+      "ui/gnome-builder/1f1229ebc81258ef",
+      {
+        "entry_language_code": "fa",
+        "form": "مُحِيط",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "활성": [
+      "فعال",
+      "ui/gtk/bf46653e269a7507",
+      {
+        "entry_language_code": "fa",
+        "form": "فَعَّال",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "회전": [
+      "چرخش",
+      "wikt-native/Persian"
+    ],
+    "후보": [
+      "داوطلب",
+      "wikt-native/Persian"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Persian/مسافت": {
+      "url": "https://en.wiktionary.org/wiki/%D9%85%D8%B3%D8%A7%D9%81%D8%AA#Persian",
+      "language": "fa"
+    },
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/6b1ce6e34b2305b9": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_FALSE",
+      "korean": "거짓",
+      "msgid": "False",
+      "roles": [
+        "거짓"
+      ]
+    },
+    "wikt/boundary": {
+      "url": "https://en.wiktionary.org/wiki/boundary#English"
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/696dcda53f7e14ba": {
+      "component": "po",
+      "context": "",
+      "korean": "경로",
+      "msgid": "Path",
+      "roles": [
+        "경로"
+      ]
+    },
+    "commonvoice/fa/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/fa/pages/contribute/common.ftl"
+    },
+    "ui/libreoffice/311a447e7f828ad1": {
+      "component": "starmath",
+      "context": "RID_FACTX_HELP",
+      "korean": "계승",
+      "msgid": "Factorial",
+      "roles": [
+        "계승"
+      ]
+    },
+    "wikt/implementation": {
+      "url": "https://en.wiktionary.org/wiki/implementation#English"
+    },
+    "wikt/key": {
+      "url": "https://en.wiktionary.org/wiki/key#English"
+    },
+    "ui/libreoffice/81f12a100b2e348a": {
+      "component": "svx",
+      "context": "extrustiondepthdialog|label2",
+      "korean": "깊이",
+      "msgid": "Depth",
+      "roles": [
+        "깊이"
+      ]
+    },
+    "wikt/cause": {
+      "url": "https://en.wiktionary.org/wiki/cause#English"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt-fr/40102092/2": {
+      "entry": "division",
+      "role": "나눗셈",
+      "translation_section": 2,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40102092"
+    },
+    "wikt-native/Persian/خطه": {
+      "url": "https://en.wiktionary.org/wiki/%D8%AE%D8%B7%D9%87#Persian",
+      "language": "fa"
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "wikt/terminal": {
+      "url": "https://en.wiktionary.org/wiki/terminal#English"
+    },
+    "ui/gtk/5aed754f0aa692e2": {
+      "component": "po",
+      "context": "",
+      "korean": "닫기",
+      "msgid": "Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "ui/gtk/36abc913b9ba5188": {
+      "component": "po",
+      "context": "",
+      "korean": "대상",
+      "msgid": "Target",
+      "roles": [
+        "대상"
+      ]
+    },
+    "wikt/addition": {
+      "url": "https://en.wiktionary.org/wiki/addition#English"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "commonvoice/fa/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/fa/pages/demo.ftl"
+    },
+    "wikt-native/Persian/مطلب": {
+      "url": "https://en.wiktionary.org/wiki/%D9%85%D8%B7%D9%84%D8%A8#Persian",
+      "language": "fa"
+    },
+    "ui/gnome-builder": {
+      "sha256": "4687b93c47cd1e33665a2dc503790b6213ee827872fc004d978d14bcbfa9b495",
+      "url": "https://download.gnome.org/sources/gnome-builder/47/gnome-builder-47.2.tar.xz"
+    },
+    "ui/gnome-builder/082e5901231d2767": {
+      "component": "po",
+      "context": "",
+      "korean": "라이브러리",
+      "msgid": "Library",
+      "roles": [
+        "라이브러리"
+      ]
+    },
+    "ui/gtk/0e4d38536d49d9ad": {
+      "component": "po",
+      "context": "",
+      "korean": "명령행",
+      "msgid": "Command Line",
+      "roles": [
+        "명령줄"
+      ]
+    },
+    "ui/gnome-builder/6a68a41e40649ed4": {
+      "component": "po",
+      "context": "",
+      "korean": "문서",
+      "msgid": "Documentation",
+      "roles": [
+        "문서"
+      ]
+    },
+    "ui/gtk/60041dd87409b06f": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "방향",
+      "msgid": "Direction",
+      "roles": [
+        "방향"
+      ]
+    },
+    "wikt/variable": {
+      "url": "https://en.wiktionary.org/wiki/variable#English"
+    },
+    "ui/gtk/c3d9f540b5890330": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "변환(_C)",
+      "msgid": "_Convert",
+      "roles": [
+        "변환"
+      ]
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "ui/gnome-builder/10c8df11ffcf6506": {
+      "component": "po",
+      "context": "",
+      "korean": "사용자",
+      "msgid": "User",
+      "roles": [
+        "사용자"
+      ]
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "ui/libreoffice/2fd63ad46ce3f4b2": {
+      "component": "cui",
+      "context": "RID_SVXSTR_LABEL_NEW_NAME",
+      "korean": "새 이름(~N)",
+      "msgid": "~New name",
+      "roles": [
+        "새이름"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "ui/libreoffice/74ec0397d624d287": {
+      "component": "sfx2",
+      "context": "STR_GID_FORMAT",
+      "korean": "서식",
+      "msgid": "Format",
+      "roles": [
+        "서식"
+      ]
+    },
+    "ui/gtk/2762d4edf524f1a9": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "설정",
+      "msgid": "Settings",
+      "roles": [
+        "설정"
+      ]
+    },
+    "ui/gnome-builder/f346cacb6df5cc7e": {
+      "component": "po",
+      "context": "",
+      "korean": "성공",
+      "msgid": "Success",
+      "roles": [
+        "성공"
+      ]
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "wikt-native/Persian/سرعت": {
+      "url": "https://en.wiktionary.org/wiki/%D8%B3%D8%B1%D8%B9%D8%AA#Persian",
+      "language": "fa"
+    },
+    "wikt-native/Persian/کمیت": {
+      "url": "https://en.wiktionary.org/wiki/%DA%A9%D9%85%DB%8C%D8%AA#Persian",
+      "language": "fa"
+    },
+    "ui/libreoffice/e7f16165711fa81c": {
+      "component": "sfx2",
+      "context": "STR_GID_MODIFY",
+      "korean": "수정",
+      "msgid": "Modify",
+      "roles": [
+        "수정"
+      ]
+    },
+    "ui/libreoffice/140db5c02f36512e": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "아래",
+      "msgid": "Bottom",
+      "roles": [
+        "아래"
+      ]
+    },
+    "ui/gtk/f357a636d8d50424": {
+      "component": "po",
+      "context": "",
+      "korean": "연결됨",
+      "msgid": "Connected",
+      "roles": [
+        "연결됨"
+      ]
+    },
+    "wikt-native/Persian/مثال": {
+      "url": "https://en.wiktionary.org/wiki/%D9%85%D8%AB%D8%A7%D9%84#Persian",
+      "language": "fa"
+    },
+    "ui/gtk/dc45e90c35588b8b": {
+      "component": "po",
+      "context": "",
+      "korean": "오류",
+      "msgid": "Error",
+      "roles": [
+        "오류"
+      ]
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "ui/gnome-builder/fc37207c12ba0519": {
+      "component": "po",
+      "context": "",
+      "korean": "웹",
+      "msgid": "Web",
+      "roles": [
+        "웹"
+      ]
+    },
+    "ui/libreoffice/249f07f66cac5ce9": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "위",
+      "msgid": "Top",
+      "roles": [
+        "위"
+      ]
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "wikt-native/Persian/چرایی": {
+      "url": "https://en.wiktionary.org/wiki/%DA%86%D8%B1%D8%A7%DB%8C%DB%8C#Persian",
+      "language": "fa"
+    },
+    "ui/libreoffice/5cae4a7f052f6bef": {
+      "component": "sc",
+      "context": "STR_UNDO_ENTERDATA",
+      "korean": "입력",
+      "msgid": "Input",
+      "roles": [
+        "입력"
+      ]
+    },
+    "ui/libreoffice/f4f43a0b999be8b3": {
+      "component": "sc",
+      "context": "SCSTR_QHELP_INPUTWND",
+      "korean": "입력줄",
+      "msgid": "Input line",
+      "roles": [
+        "입력줄"
+      ]
+    },
+    "wd/Q251": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q251.json",
+      "revision": 2582093256
+    },
+    "wikt-native/Persian/شرط": {
+      "url": "https://en.wiktionary.org/wiki/%D8%B4%D8%B1%D8%B7#Persian",
+      "language": "fa"
+    },
+    "ui/gtk/aa70ae276ed11a54": {
+      "component": "po",
+      "context": "",
+      "korean": "주소",
+      "msgid": "Address",
+      "roles": [
+        "주소"
+      ]
+    },
+    "ui/gnome-builder/4b263fde009f481f": {
+      "component": "po",
+      "context": "",
+      "korean": "주소 범위",
+      "msgid": "Address Range",
+      "roles": [
+        "주소범위"
+      ]
+    },
+    "ui/gnome-builder/9fdd8e72d6da9130": {
+      "component": "po",
+      "context": "",
+      "korean": "줄",
+      "msgid": "Line",
+      "roles": [
+        "줄"
+      ]
+    },
+    "ui/gtk/6ffda5fd75fe43e2": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "중지(_S)",
+      "msgid": "_Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "ui/libreoffice/9f9fa95c9ef33971": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_TRUE",
+      "korean": "참",
+      "msgid": "True",
+      "roles": [
+        "참"
+      ]
+    },
+    "ui/gtk/528cf8107333e52d": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "창",
+      "msgid": "Window",
+      "roles": [
+        "창"
+      ]
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "wikt/maximum": {
+      "url": "https://en.wiktionary.org/wiki/maximum#English"
+    },
+    "wikt/minimum": {
+      "url": "https://en.wiktionary.org/wiki/minimum#English"
+    },
+    "wikt/compiler": {
+      "url": "https://en.wiktionary.org/wiki/compiler#English"
+    },
+    "ui/gtk/00d9ea57eea249ec": {
+      "component": "po",
+      "context": "",
+      "korean": "크기",
+      "msgid": "Size",
+      "roles": [
+        "크기"
+      ]
+    },
+    "ui/gnome-builder/e996a4f0adf18a4c": {
+      "component": "po",
+      "context": "",
+      "korean": "터미널",
+      "msgid": "Terminal",
+      "roles": [
+        "터미널"
+      ]
+    },
+    "wikt-native/Persian/ارتباط": {
+      "url": "https://en.wiktionary.org/wiki/%D8%A7%D8%B1%D8%AA%D8%A8%D8%A7%D8%B7#Persian",
+      "language": "fa"
+    },
+    "ui/libreoffice/cc89a04692e5af71": {
+      "component": "starmath",
+      "context": "RID_UI_SYMBOLSET_NAMES",
+      "korean": "특수",
+      "msgid": "Special",
+      "roles": [
+        "특수"
+      ]
+    },
+    "wd/Q28865": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q28865.json",
+      "revision": 2579905709
+    },
+    "ui/gtk/ba8235817b8cc2e5": {
+      "component": "po",
+      "context": "",
+      "korean": "파일",
+      "msgid": "File",
+      "roles": [
+        "파일"
+      ]
+    },
+    "ui/nautilus": {
+      "sha256": "cda3f3ef758c682259cec0be96bc6515c03ecd298b798073ad6f03b0faa7c710",
+      "url": "https://download.gnome.org/sources/nautilus/47/nautilus-47.6.tar.xz"
+    },
+    "ui/nautilus/1fe92e9817463eb4": {
+      "component": "po",
+      "context": "",
+      "korean": "풀기",
+      "msgid": "Extract",
+      "roles": [
+        "풀기"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/hardware": {
+      "url": "https://en.wiktionary.org/wiki/hardware#English"
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    },
+    "wikt/sum": {
+      "url": "https://en.wiktionary.org/wiki/sum#English"
+    },
+    "wikt-fr/39926267/1": {
+      "entry": "écran",
+      "role": "화면",
+      "translation_section": 1,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39926267"
+    },
+    "ui/gnome-builder/1f1229ebc81258ef": {
+      "component": "po",
+      "context": "",
+      "korean": "환경",
+      "msgid": "Environment",
+      "roles": [
+        "환경"
+      ]
+    },
+    "ui/gtk/bf46653e269a7507": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "활성",
+      "msgid": "Active",
+      "roles": [
+        "활성"
+      ]
+    },
+    "wikt-native/Persian/چرخش": {
+      "url": "https://en.wiktionary.org/wiki/%DA%86%D8%B1%D8%AE%D8%B4#Persian",
+      "language": "fa"
+    },
+    "wikt-native/Persian/داوطلب": {
+      "url": "https://en.wiktionary.org/wiki/%D8%AF%D8%A7%D9%88%D8%B7%D9%84%D8%A8#Persian",
+      "language": "fa"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_لغت",
+      "subject_role": "단어",
+      "attestation": [
+        "لغت",
+        "wikt-native/Persian",
+        {
+          "entry_language": "Persian",
+          "form": "لُغَة",
+          "language": "ar",
+          "relation": "borrowed"
+        }
+      ],
+      "sources": {
+        "wikt-native/Persian/لغت": {
+          "url": "https://en.wiktionary.org/wiki/%D9%84%D8%BA%D8%AA#Persian",
+          "language": "fa"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_زبان",
+      "subject_role": "언어",
+      "attestation": [
+        "زبان",
+        "mw/pagelang-language",
+        {
+          "entry_language": "Persian",
+          "form": "ŠNA",
+          "language": "pal",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

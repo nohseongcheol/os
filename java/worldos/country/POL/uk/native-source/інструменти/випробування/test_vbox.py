@@ -5,16 +5,16 @@ import tempfile
 import unittest
 import uuid
 
-Визначення_значення = importlib.util.spec_from_file_location('jkoros_vbox', str(Path(__file__).resolve().parents[1] / '가상상자.py'))
+Визначення_значення = importlib.util.spec_from_file_location('jkoros_vbox', str(Path(__file__).resolve().parents[1] / 'ДиспетчерVirtualBox.py'))
 модуль_значення = importlib.util.module_from_spec(Визначення_значення)
 Визначення_значення.loader.exec_module(модуль_значення)
 
 
-class 가짜상자:
+class ІмітаторVirtualBox:
     def __init__(self, корінь_значення):
         self.корінь_значення = корінь_значення
         self.명령들 = []
-        self.가상기계들 = {}
+        self.віртуальніМашини = {}
         self.неполадка_значення = None
 
     def __call__(self, аргументи):
@@ -30,13 +30,13 @@ class 가짜상자:
             return 'build complete\n'
         Дія = аргументи[1]
         if Дія == 'list':
-            return '\n'.join('"{}" {{{}}}'.format(значення['name'], індекс) for індекс, значення in self.가상기계들.items())
+            return '\n'.join('"{}" {{{}}}'.format(значення['name'], індекс) for індекс, значення in self.віртуальніМашини.items())
         if Дія == 'createvm':
             індекс, Назва = аргументи[аргументи.index('--uuid') + 1], аргументи[аргументи.index('--name') + 1]
-            self.가상기계들[індекс] = {'UUID': індекс, 'name': Назва, 'VMState': 'poweroff',
+            self.віртуальніМашини[індекс] = {'UUID': індекс, 'name': Назва, 'VMState': 'poweroff',
                 'CfgFile': str(self.корінь_значення / '.vbox/machines' / Назва / (Назва + '.vbox')), 'owner': None}
             return ''
-        комп_ютер = self.가상기계들[аргументи[2]]
+        комп_ютер = self.віртуальніМашини[аргументи[2]]
         if Дія == 'showvminfo':
             return '\n'.join('{}={}'.format(json.dumps(Назва), json.dumps(значення)) for Назва, значення in комп_ютер.items() if Назва != 'owner')
         if Дія == 'getextradata': return 'Value: ' + комп_ютер['owner'] if комп_ютер['owner'] else 'No value set!'
@@ -57,13 +57,13 @@ class 실행시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.корінь_значення = Path(self.임시.name)
         (self.корінь_значення / '.vbox').mkdir()
-        self.상자 = 가짜상자(self.корінь_значення)
+        self.상자 = ІмітаторVirtualBox(self.корінь_значення)
         self.Виконати_команда = модуль_значення.програма_запускач(self.корінь_значення, 'jkoros operating system', команда=self.상자)
 
     def Створення_запис(self):
         результат = self.Виконати_команда.Виконати_команда()
         self.상자.명령들.clear()
-        return self.상자.가상기계들[результат['uuid']]
+        return self.상자.віртуальніМашини[результат['uuid']]
 
     def 변경없음(self):
         self.assertTrue(all(команда[0] == 'VBoxManage' and команда[1] in ('list', 'showvminfo', 'getextradata') for команда in self.상자.명령들))
@@ -96,7 +96,7 @@ class 실행시험(unittest.TestCase):
         self.assertFalse(any(команда[0] == 'make' for команда in self.상자.명령들))
 
     def test_다른VM이름충돌(self):
-        self.상자.가상기계들[str(uuid.uuid4())] = {'name': 'jkoros operating system'}
+        self.상자.віртуальніМашини[str(uuid.uuid4())] = {'name': 'jkoros operating system'}
         with self.assertRaises(модуль_значення.실행오류): self.Виконати_команда.Виконати_команда()
         self.변경없음()
 
@@ -124,7 +124,7 @@ class 실행시험(unittest.TestCase):
 
     def test_등록해제거부(self):
         self.Створення_запис()
-        self.상자.가상기계들.clear()
+        self.상자.віртуальніМашини.clear()
         with self.assertRaises(модуль_значення.실행오류): self.Виконати_команда.Виконати_команда()
         self.변경없음()
 

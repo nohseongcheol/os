@@ -35,7 +35,7 @@ def dirisa():
     mofutatlhaka_tshedimosetso = (기준 / 'vendor/terminal-font.bin').read_bytes()
     if len(mofutatlhaka_tshedimosetso) != 65616 * 32 or hashlib.sha256(mofutatlhaka_tshedimosetso).hexdigest() != mofutatlhaka_tshedimosetso_c16c0f1c['sha256']:
         raise SystemExit('터미널 mofutatlhaka_Boleng lekanya/SHA256 불일치')
-    romelantle_lenaneothalo = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.출력', 'jshell_input': '셸입출력.입력', 'java_task': 'Khenele.작업', 'jfs_path_start': 'memori_Difaele.tsela_simolola',
+    romelantle_lenaneothalo = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.출력', 'jshell_input': '셸입출력.Tsenya', 'java_task': 'Khenele.작업', 'jfs_path_start': 'memori_Difaele.tsela_simolola',
                'jfs_path_byte': 'memori_Difaele.tsela_baete', 'jfs_open': 'memori_Difaele.bula',
                'jfs_read': 'memori_Difaele.읽기', 'jfs_write': 'memori_Difaele.kwala',
                'jfs_seek': 'memori_Difaele.옮기기', 'jfs_close': 'memori_Difaele.tswala',
@@ -58,7 +58,7 @@ def dirisa():
         if letshwao_Boleng.startswith('jstream_') or letshwao_Boleng.startswith('jnet_') and letshwao_Boleng not in ('jnet_put', 'jnet_get'):
             romelantle_lenaneothalo[letshwao_Boleng.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = romelantle_lenaneothalo.pop(letshwao_Boleng)
     예제들 = ['public final class ngatanngwe { public static void Baakanya() {']
-    for tsela in sorted((기준 / '예제').iterdir()):
+    for tsela in sorted((기준 / 'Sekai').iterdir()):
         if tsela.is_file():
             예제들.append('명령해석기.e_e_emeng_faele(%s, %s);' %
                 (json.dumps(tsela.name), json.dumps(tsela.read_text(encoding='utf-8'), ensure_ascii=True)))

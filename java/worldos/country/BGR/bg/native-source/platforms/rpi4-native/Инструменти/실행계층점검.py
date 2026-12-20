@@ -87,15 +87,15 @@ public class получавам_проверявам {
                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
             избирам_артикул = selectors.DefaultSelector()
             избирам_артикул.register(Процес_стойност.stdout, selectors.EVENT_READ)
-            def получавам(показвам_стойност=b'jkoros-native> ', 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def получавам(показвам_стойност=b'jkoros-native> ', 처음=0, Ограничение=60):
+                끝 = time.monotonic() + Ограничение
                 while показвам_стойност not in регистрирам_запис[처음:]:
                     if time.monotonic() > 끝 or Процес_стойност.poll() is not None:
                         raise AssertionError('Missing ' + repr(показвам_стойност) + '\n' + регистрирам_запис[처음:].decode('utf-8', 'replace'))
                     for Ключ_стойност, _ in избирам_артикул.select(.05):
-                        조각 = Ключ_стойност.fileobj.read(65536)
-                        if 조각:
-                            регистрирам_запис.extend(조각)
+                        отломък = Ключ_стойност.fileobj.read(65536)
+                        if отломък:
+                            регистрирам_запис.extend(отломък)
                 return регистрирам_запис[처음:].decode('utf-8', 'replace').replace('\r\n', '\n')
             def изпращам(данни):
                 Процес_стойност.stdin.write(данни)
@@ -111,8 +111,8 @@ public class получавам_проверявам {
                 контрол_стойност.connect(str(контрол_път))
                 поток_стойност = контрол_стойност.makefile('rwb')
                 json.loads(поток_стойност.readline())
-                def искане(명령어, Параметри=None):
-                    данни = {'execute': 명령어}
+                def искане(инструкция, Параметри=None):
+                    данни = {'execute': инструкция}
                     if Параметри is not None:
                         данни['arguments'] = Параметри
                     поток_стойност.write((json.dumps(данни) + '\n').encode())
@@ -184,7 +184,7 @@ public class получавам_проверявам {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(регистрирам_запис)
                 изпращам('java 창예제\n'.encode())
-                получавам('GUI 예제 Подготвяне: 창예제\r\n'.encode(), 처음)
+                получавам('GUI пример Подготвяне: 창예제\r\n'.encode(), 처음)
                 처음 = len(регистрирам_запис)
                 изпращам(bytes([30, 2, 1, 0, 0, 0, 0]))
                 получавам(처음=처음)

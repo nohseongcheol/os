@@ -17,13 +17,13 @@ extern "C" int START_korisnik_program(int) {
     double plutajući_p_VALUE = plutajući_p_početno_unijeti * 2.0 + 0.5;
     if (사용자호출(0, 0, 0, 0, 0, 0, 0) != 1 || plutajući_p_VALUE != 3.0) return 16;
     static const char Sadržaj_VALUE[] = "EL0 C++ → posix-kor → Java Datoteka · 안녕하세요 😀\n";
-    char 읽은값[sizeof(Sadržaj_VALUE)] = {};
+    char pročitanaVrijednost[sizeof(Sadržaj_VALUE)] = {};
     {
         Automatski_Datoteka Datoteka("korisnik.txt");
         int INDEX = Datoteka.서술자();
         if (INDEX < 0 || zapisivanje_Datoteka_podaci(INDEX, Sadržaj_VALUE, sizeof(Sadržaj_VALUE)) != sizeof(Sadržaj_VALUE)) return 2;
-        if (tražiti_Datoteka(INDEX, 0, 처음기준) || 파일자료읽기(INDEX, 읽은값, sizeof(읽은값)) != sizeof(읽은값)) return 3;
-        for (unsigned 순번 = 0; 순번 < sizeof(Sadržaj_VALUE); 순번++) if (읽은값[순번] != Sadržaj_VALUE[순번]) return 4;
+        if (tražiti_Datoteka(INDEX, 0, 처음기준) || 파일자료읽기(INDEX, pročitanaVrijednost, sizeof(pročitanaVrijednost)) != sizeof(pročitanaVrijednost)) return 3;
+        for (unsigned 순번 = 0; 순번 < sizeof(Sadržaj_VALUE); 순번++) if (pročitanaVrijednost[순번] != Sadržaj_VALUE[순번]) return 4;
     }
     if (소멸횟수 != 1) return 5;
     if (zapisivanje_Datoteka_podaci(1, Sadržaj_VALUE, sizeof(Sadržaj_VALUE) - 1) != sizeof(Sadržaj_VALUE) - 1) return 6;

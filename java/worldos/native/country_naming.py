@@ -30,6 +30,19 @@ def identifier(label):
     return re.sub('_+', '_', value).strip('_')
 
 
+@lru_cache(maxsize=1)
+def extension_roles():
+    """Function-specific names for the session, browser, file and network code."""
+    with (ROOT / 'native/inputs/extension-roles.tsv').open(encoding='utf-8') as stream:
+        table = csv.DictReader(stream, delimiter='\t')
+        languages = {language: {} for language in table.fieldnames if language != 'original'}
+        for row in table:
+            for language, mapping in languages.items():
+                if row[language]:
+                    mapping[row['original']] = row[language]
+    return languages
+
+
 CORE_ROLES = {
     '동적기억공간': 'heap', '쌓임공간': 'stack', '저장기': 'register',
     '화면요소': 'widget', '주부트기록': 'boot_record',
@@ -86,6 +99,10 @@ def names_for_country(country, language):
     """Country namespaces are independent of the edition's language glossary."""
     from terms import names
     result = dict(names(language))
+    from residual_names import REGIONAL
+    for original, value in REGIONAL.get((country, language), {}).items():
+        if value not in result.values() or result.get(original) == value:
+            result[original] = value
     identity = country_names()[country + '/' + language]
     result.update({'한국': identity['identifier'], '제이코로스': identity['os_name']})
     if len(set(result.values())) != len(result):

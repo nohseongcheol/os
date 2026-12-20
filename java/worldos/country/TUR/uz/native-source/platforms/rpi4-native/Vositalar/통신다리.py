@@ -73,10 +73,10 @@ class 통신다리:
     def 실행틀(자신, 꾸러미자료):
         자신.대기중[1] += struct.pack('!I', len(꾸러미자료)) + 꾸러미자료
 
-    def 전문추적(자신, 방향, 꾸러미자료):
+    def 전문추적(자신, Yoʻnalish, 꾸러미자료):
         if not 자신.olish or len(꾸러미자료)<20: return
         OFFSET_VALUE=(꾸러미자료[0]&15)*4
-        kiritish_VALUE={'time':time.monotonic(),'direction':방향,'bytes':len(꾸러미자료),'protocol':꾸러미자료[9]}
+        kiritish_VALUE={'time':time.monotonic(),'direction':Yoʻnalish,'bytes':len(꾸러미자료),'protocol':꾸러미자료[9]}
         if 꾸러미자료[9]==6 and len(꾸러미자료)>=OFFSET_VALUE+20:
             원본자료,ko_chirish_joyi_ma_lumotlar_manzil,순서번호,확인번호,tarkibiy_tuzilma_fonda_intellektual_uzatish_xizmati,oyna=struct.unpack_from('!HHIIHH',꾸러미자료,OFFSET_VALUE)
             kiritish_VALUE.update(source=원본자료,destination=ko_chirish_joyi_ma_lumotlar_manzil,seq=순서번호,ack=확인번호,flags=tarkibiy_tuzilma_fonda_intellektual_uzatish_xizmati&255,window=oyna,

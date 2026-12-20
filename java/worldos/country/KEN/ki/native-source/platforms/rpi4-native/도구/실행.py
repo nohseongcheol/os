@@ -26,10 +26,10 @@ atexit.register(_난수정리)
 
 def 원격난수인수():
     # QEMU raspi4b에는 RNG200이 없다. 실행마다 OS CSPRNG로 새 씨앗을 준다.
-    with tempfile.NamedTemporaryFile(prefix='jkoros-entropy-', delete=False) as 파일:
-        파일.write(b'JKRENRG1' + os.urandom(32))
-        _난수파일들.append(파일.name)
-    return ['-device', 'loader,file={},addr=0x01ff0000,force-raw=on'.format(파일.name)]
+    with tempfile.NamedTemporaryFile(prefix='jkoros-entropy-', delete=False) as Failo:
+        Failo.write(b'JKRENRG1' + os.urandom(32))
+        _난수파일들.append(Failo.name)
+    return ['-device', 'loader,file={},addr=0x01ff0000,force-raw=on'.format(Failo.name)]
 
 
 def 모의기계():
@@ -89,7 +89,7 @@ def 시작():
     if 인수배열.remote:
         인수배열.network=True
         인수배열.forward += ['tcp:2222:22','tcp:5903:5900']
-        print('게스트 SSH → {}:2222, VNC → {}:5903; 암호: python3 도구/원격설정.py show'.format(인수배열.network_host,인수배열.network_host),flush=True)
+        print('게스트 SSH → {}:2222, VNC → {}:5903; Muuma: python3 도구/원격설정.py show'.format(인수배열.network_host,인수배열.network_host),flush=True)
     if 인수배열.pip and not 인수배열.network: 인수해석기.error('--pip는 --network와 함께 사용합니다.')
     if not 1 <= 인수배열.pip_port <= 65535: 인수해석기.error('--pip-port 범위는 1~65535입니다.')
     if 인수배열.forward and not 인수배열.network: 인수해석기.error('--forward는 --network와 함께 사용합니다.')

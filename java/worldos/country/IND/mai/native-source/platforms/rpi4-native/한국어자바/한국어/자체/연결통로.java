@@ -5,13 +5,13 @@ package 한국어.자체;
 public final class 연결통로 {
     private final java.net.Socket 표준연결;
     연결통로(java.net.Socket 표준연결) { this.표준연결 = 표준연결; }
-    public static 연결통로 खोलू(String 주소, int 접속번호) throws 입출력예외 {
+    public static 연결통로 खोलू(String पता, int 접속번호) throws 입출력예외 {
         try {
-            return new 연결통로(new java.net.Socket(주소, 접속번호));
+            return new 연결통로(new java.net.Socket(पता, 접속번호));
         } catch (java.io.IOException त्रुटि) { throw 예외변환.입출력(त्रुटि); }
         catch (RuntimeException त्रुटि) { throw 예외변환.실행(त्रुटि); }
     }
-    public 입력흐름 입력() throws 입출력예외 {
+    public 입력흐름 इनपुट() throws 입출력예외 {
         try { return new 입력흐름(표준연결.getInputStream());
         } catch (java.io.IOException त्रुटि) { throw 예외변환.입출력(त्रुटि); }
         catch (RuntimeException त्रुटि) { throw 예외변환.실행(त्रुटि); }

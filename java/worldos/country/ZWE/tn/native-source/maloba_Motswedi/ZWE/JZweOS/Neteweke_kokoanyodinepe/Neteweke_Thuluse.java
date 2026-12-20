@@ -6,35 +6,35 @@ public final class Neteweke_Thuluse {
     private Neteweke_Thuluse() {
     }
 
-    public static int 큰순서짧은정수(byte[] tshedimosetso, int 위치) {
-        범위확인(tshedimosetso, 위치, 2);
-        return ((tshedimosetso[위치] & 0xff) << 8) | (tshedimosetso[위치 + 1] & 0xff);
+    public static int 큰순서짧은정수(byte[] tshedimosetso, int felo) {
+        범위확인(tshedimosetso, felo, 2);
+        return ((tshedimosetso[felo] & 0xff) << 8) | (tshedimosetso[felo + 1] & 0xff);
     }
 
-    public static long 큰순서정수(byte[] tshedimosetso, int 위치) {
-        범위확인(tshedimosetso, 위치, 4);
-        return ((long) (tshedimosetso[위치] & 0xff) << 24)
-                | ((long) (tshedimosetso[위치 + 1] & 0xff) << 16)
-                | ((long) (tshedimosetso[위치 + 2] & 0xff) << 8)
-                | (tshedimosetso[위치 + 3] & 0xffL);
+    public static long 큰순서정수(byte[] tshedimosetso, int felo) {
+        범위확인(tshedimosetso, felo, 4);
+        return ((long) (tshedimosetso[felo] & 0xff) << 24)
+                | ((long) (tshedimosetso[felo + 1] & 0xff) << 16)
+                | ((long) (tshedimosetso[felo + 2] & 0xff) << 8)
+                | (tshedimosetso[felo + 3] & 0xffL);
     }
 
     public static int 인터넷검사합(byte[] tshedimosetso, int dirisa, int boleele_Boleng) {
         범위확인(tshedimosetso, dirisa, boleele_Boleng);
-        long 합 = 0;
+        long Palo = 0;
         int 끝 = dirisa + boleele_Boleng;
-        int 위치 = dirisa;
-        while (위치 + 1 < 끝) {
-            합 += 큰순서짧은정수(tshedimosetso, 위치);
-            위치 += 2;
+        int felo = dirisa;
+        while (felo + 1 < 끝) {
+            Palo += 큰순서짧은정수(tshedimosetso, felo);
+            felo += 2;
         }
-        if (위치 < 끝) {
-            합 += (tshedimosetso[위치] & 0xff) << 8;
+        if (felo < 끝) {
+            Palo += (tshedimosetso[felo] & 0xff) << 8;
         }
-        while ((합 >>> 16) != 0) {
-            합 = (합 & 0xffff) + (합 >>> 16);
+        while ((Palo >>> 16) != 0) {
+            Palo = (Palo & 0xffff) + (Palo >>> 16);
         }
-        return (int) (~합) & 0xffff;
+        return (int) (~Palo) & 0xffff;
     }
 
     public static boolean 이더넷틀인가(byte[] tshedimosetso) {
@@ -48,13 +48,13 @@ public final class Neteweke_Thuluse {
         return 큰순서짧은정수(tshedimosetso, 12);
     }
 
-    public static boolean 상호통신망규약사판인가(byte[] tshedimosetso, int 위치) {
-        if (tshedimosetso == null || 위치 < 0 || tshedimosetso.length - 위치 < 20) {
+    public static boolean 상호통신망규약사판인가(byte[] tshedimosetso, int felo) {
+        if (tshedimosetso == null || felo < 0 || tshedimosetso.length - felo < 20) {
             return false;
         }
-        int kgaolo_Boleng = (tshedimosetso[위치] >>> 4) & 0xf;
-        int setlhogo_boleele = (tshedimosetso[위치] & 0xf) * 4;
-        return kgaolo_Boleng == 4 && setlhogo_boleele >= 20 && tshedimosetso.length - 위치 >= setlhogo_boleele;
+        int kgaolo_Boleng = (tshedimosetso[felo] >>> 4) & 0xf;
+        int setlhogo_boleele = (tshedimosetso[felo] & 0xf) * 4;
+        return kgaolo_Boleng == 4 && setlhogo_boleele >= 20 && tshedimosetso.length - felo >= setlhogo_boleele;
     }
 
     private static void 범위확인(byte[] tshedimosetso, int dirisa, int boleele_Boleng) {

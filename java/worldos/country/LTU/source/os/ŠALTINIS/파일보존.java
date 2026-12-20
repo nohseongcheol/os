@@ -15,15 +15,15 @@ public final class 파일보존 {
     }
     static boolean čekis_lentelė() {
         for (int Failas = 0; Failas < 8; Failas++) {
-            int 길이 = 0;
+            int ilgis = 0;
             for (int 칸 = 0; 칸 < 64; 칸++) atmintis_failų_sistema.Pavadinimas_2[칸] = Failas_lentelė[Failas * 72 + 칸];
-            while (길이 < 64 && atmintis_failų_sistema.Pavadinimas_2[길이] != 0) 길이++;
-            if (길이 == 0) continue;
-            if (!atmintis_failų_sistema.čekis_pavadinimas(atmintis_failų_sistema.Pavadinimas_2, 길이)
+            while (ilgis < 64 && atmintis_failų_sistema.Pavadinimas_2[ilgis] != 0) ilgis++;
+            if (ilgis == 0) continue;
+            if (!atmintis_failų_sistema.čekis_pavadinimas(atmintis_failų_sistema.Pavadinimas_2, ilgis)
                 || lentelė_sveikasis_skaičius(Failas * 72 + 64) < 0 || lentelė_sveikasis_skaičius(Failas * 72 + 64) > 16384) return false;
             for (int priekinis_VALUE = 0; priekinis_VALUE < Failas; priekinis_VALUE++) {
-                boolean 같음 = Failas_lentelė[priekinis_VALUE * 72 + 길이] == 0;
-                for (int 칸 = 0; 칸 < 길이; 칸++) if (Failas_lentelė[priekinis_VALUE * 72 + 칸] != atmintis_failų_sistema.Pavadinimas_2[칸]) 같음 = false;
+                boolean 같음 = Failas_lentelė[priekinis_VALUE * 72 + ilgis] == 0;
+                for (int 칸 = 0; 칸 < ilgis; 칸++) if (Failas_lentelė[priekinis_VALUE * 72 + 칸] != atmintis_failų_sistema.Pavadinimas_2[칸]) 같음 = false;
                 if (같음) return false;
             }
         }
@@ -70,9 +70,9 @@ public final class 파일보존 {
             SMS_Terminalas.Rašymas("STORE RAM only (no JKSTORE1 disk)\n"); return;
         }
         saugojimo_įrenginys_ryšys.informacinės_technologijos_Aktyvus_9e72441a = true;
-        int 첫째 = 보존본검사(0), 둘째 = 보존본검사(1);
-        if (첫째 < 0 && 둘째 < 0) { SMS_Terminalas.Rašymas("STORE ready; no valid snapshot\n"); return; }
-        현재보존본 = 첫째 >= 둘째 ? 0 : 1; 세대번호 = 첫째 >= 둘째 ? 첫째 : 둘째;
+        int pi̇̀rmas = 보존본검사(0), antras = 보존본검사(1);
+        if (pi̇̀rmas < 0 && antras < 0) { SMS_Terminalas.Rašymas("STORE ready; no valid snapshot\n"); return; }
+        현재보존본 = pi̇̀rmas >= antras ? 0 : 1; 세대번호 = pi̇̀rmas >= antras ? pi̇̀rmas : antras;
         if (Apkrova(현재보존본) < 0) {
             SMS_Terminalas.Rašymas("STORE read failed; halted to preserve files\n"); įrenginys_VALUE.정지();
         }

@@ -27,8 +27,8 @@ def কার্যকর_করুন_আদেশ():
     일꾼 = threading.Thread(target=되보내기, daemon=True)
     일꾼.start()
     try:
-        for 종류 in ('elf', 'iso'):
-            মেশিন = কল্পিত_মেশিন(অবস্থান / ('build/kernel.' + 종류), 종류)
+        for জিনিস in ('elf', 'iso'):
+            মেশিন = কল্পিত_মেশিন(অবস্থান / ('build/kernel.' + জিনিস), জিনিস)
             try:
                 for পুনরুক্তি_মান in range(2):
                     মেশিন.আদেশ('run posixcheck check', ['POSIX FILE CHECK PASS', 'Korean identifiers and C ABI PASS', 'Exit: 0'])
@@ -42,8 +42,8 @@ def কার্যকর_করুন_আদেশ():
                 মেশিন.আদেশ('javac Hello.java', ['Exit: 0'])
                 মেশিন.আদেশ('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 মেশিন.আদেশ('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                পরিমাপ[종류] = মেশিন.লগ_সারি.decode('utf-8', 'replace')
-                print('PASS:', 종류, 'POSIX নথির_নাম/공유 অবস্থান/삭제 수명/ইমেইল রক্ষা_করুন_মান/UDP/표준 입력/기존 Java', flush=True)
+                পরিমাপ[জিনিস] = মেশিন.লগ_সারি.decode('utf-8', 'replace')
+                print('PASS:', জিনিস, 'POSIX নথির_নাম/공유 অবস্থান/삭제 수명/ইমেইল রক্ষা_করুন_মান/UDP/표준 ইনপুট/기존 Java', flush=True)
             finally:
                 মেশিন.বন্ধ_করুন()
         assert b'posix-udp' in 받은자료 and b'truncate' in 받은자료 and b'' in 받은자료

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""werklik_data raspi4b 부팅, UART 입력, 재실행, framebuffer 픽셀을 검사한다."""
+"""werklik_data raspi4b 부팅, UART toevoer, 재실행, framebuffer 픽셀을 검사한다."""
 import hashlib
 import json
 from pathlib import Path
@@ -47,7 +47,7 @@ def Loop():
                        '안녕하세요 · 日本語 · العربية · 😀'.encode('utf-8'), b'NATIVE READY']
             for 확인표시 in 확인표시들:
                 assert 확인표시 in 대화기록, 확인표시
-            # GTK 없는 현재 호스트에서도 VNC로 werklik_data GUI를 볼 수 있어야 한다.
+            # GTK 없는 현재 호스트에서도 VNC로 werklik_data GUI를 볼 aantal 있어야 한다.
             with socket.socket(socket.AF_UNIX) as 화면접속자:
                 화면접속자.settimeout(5); 화면접속자.connect(str(Path(작업경로) / 'vnc.sock'))
                 def EXACT_VALUE(Grootte):
@@ -192,9 +192,9 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             dop('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             tekening_pad = 출력결과 / 'java-framebuffer'; tekening_pad.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(Project_wortel / 'dist/jkoros-native-korean.jar'), '-d', str(tekening_pad), str(Project_wortel / '시험/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(Project_wortel / 'dist/jkoros-native-korean.jar'), '-d', str(tekening_pad), str(Project_wortel / '시험/Java/화면시험.java')])
             oplaai_Lêers('화면시험.class', (tekening_pad / '화면시험.class').read_bytes())
-            dop('java 화면시험', ['화면 snit 거부', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
+            dop('java 화면시험', ['화면 snit Verwerp', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             dop('rm 화면시험.class', [])
             with socket.socket(socket.AF_UNIX) as kliënt:
                 kliënt.settimeout(10)

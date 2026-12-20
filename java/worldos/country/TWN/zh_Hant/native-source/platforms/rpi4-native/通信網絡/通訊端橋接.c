@@ -73,3 +73,24 @@ int32_t Java流埠(int32_t 檔案句柄){int 項目個數=外部編號(檔案句
 int32_t Java流對端(int32_t 檔案句柄){int 項目個數=外部編號(檔案句柄);return 項目個數<0?Java迴環流對端(檔案句柄):(int32_t)對端埠編號(項目個數);}
 int32_t Java流地址(int32_t 檔案句柄){return 外部編號(檔案句柄)<0?0x7f000001:雙重偵聽器[檔案句柄-32]?0:讀取網路運行狀態(0,0);}
 int32_t Java流關閉(int32_t 檔案句柄){int 項目個數=外部編號(檔案句柄);if(項目個數>=0){關閉網路(項目個數);外部[檔案句柄-32]=0;}if(檔案句柄>=40&&檔案句柄<56)任意地址[檔案句柄-32]=雙重偵聽器[檔案句柄-32]=0;return Java迴環流關閉(檔案句柄);}
+
+extern __typeof__(Java流偵聽) jstream_listen __attribute__((alias("Java流偵聽")));
+extern __typeof__(Java流創建) jstream_create __attribute__((alias("Java流創建")));
+extern __typeof__(Java流地址) jstream_address __attribute__((alias("Java流地址")));
+extern __typeof__(Java流埠) jstream_port __attribute__((alias("Java流埠")));
+extern __typeof__(Java流寫入) jstream_write __attribute__((alias("Java流寫入")));
+extern __typeof__(Java流對端) jstream_peer __attribute__((alias("Java流對端")));
+extern __typeof__(Java流接受) jstream_accept __attribute__((alias("Java流接受")));
+extern __typeof__(Java流綁定) jstream_bind __attribute__((alias("Java流綁定")));
+extern __typeof__(Java流讀取) jstream_read __attribute__((alias("Java流讀取")));
+extern __typeof__(Java流連接) jstream_connect __attribute__((alias("Java流連接")));
+extern __typeof__(Java流關閉) jstream_close __attribute__((alias("Java流關閉")));
+extern __typeof__(Java網絡地址) jnet_address __attribute__((alias("Java網絡地址")));
+extern __typeof__(Java網絡埠) jnet_port __attribute__((alias("Java網絡埠")));
+extern __typeof__(Java網絡對端) jnet_peer __attribute__((alias("Java網絡對端")));
+extern __typeof__(Java網絡接收操作) jnet_recv __attribute__((alias("Java網絡接收操作")));
+extern __typeof__(Java網絡發送) jnet_send __attribute__((alias("Java網絡發送")));
+extern __typeof__(Java網絡綁定) jnet_bind __attribute__((alias("Java網絡綁定")));
+extern __typeof__(Java網絡通訊端) jnet_socket __attribute__((alias("Java網絡通訊端")));
+extern __typeof__(Java網絡遠程) jnet_remote __attribute__((alias("Java網絡遠程")));
+extern __typeof__(Java網絡關閉) jnet_close __attribute__((alias("Java網絡關閉")));

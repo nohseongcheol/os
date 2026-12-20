@@ -2,7 +2,7 @@
 /** COM1 직렬 출력과 VGA 80x25 문자 화면. 한글은 직렬 단말에 UTF-8로 출력한다. */
 public final class 문자단말 {
     static int 칸 = 0;
-    static int 색 = 7;
+    static int colour = 7;
 
     static void 준비() {
         장치.입출력바이트쓰기(0x3f9, 0);
@@ -15,16 +15,16 @@ public final class 문자단말 {
         지우기();
     }
 
-    static void 직렬바이트(int 값) {
+    static void 직렬바이트(int Value) {
         int 횟수 = 100000;
         while ((장치.입출력바이트읽기(0x3fd) & 0x20) == 0 && 횟수 > 0) 횟수--;
-        if (횟수 > 0) 장치.입출력바이트쓰기(0x3f8, 값);
+        if (횟수 > 0) 장치.입출력바이트쓰기(0x3f8, Value);
     }
 
     static void 지우기() {
         for (int 번호 = 0; 번호 < 2000; 번호++) {
             장치.기억쓰기(0xb8000 + 번호 * 2, 32);
-            장치.기억쓰기(0xb8001 + 번호 * 2, 색);
+            장치.기억쓰기(0xb8001 + 번호 * 2, colour);
         }
         칸 = 0;
         커서();
@@ -37,18 +37,18 @@ public final class 문자단말 {
         장치.입출력바이트쓰기(0x3d5, 칸 & 255);
     }
 
-    static void 화면문자(int 값) {
-        if (값 == 13) return;
-        if (값 == 10) {
+    static void 화면문자(int Value) {
+        if (Value == 13) return;
+        if (Value == 10) {
             칸 = (칸 / 80 + 1) * 80;
-        } else if (값 == 8) {
+        } else if (Value == 8) {
             if (칸 > 0) {
                 칸--;
                 장치.기억쓰기(0xb8000 + 칸 * 2, 32);
             }
         } else {
-            장치.기억쓰기(0xb8000 + 칸 * 2, 값 < 128 ? 값 : '?');
-            장치.기억쓰기(0xb8001 + 칸 * 2, 색);
+            장치.기억쓰기(0xb8000 + 칸 * 2, Value < 128 ? Value : '?');
+            장치.기억쓰기(0xb8001 + 칸 * 2, colour);
             칸++;
         }
         if (칸 >= 2000) {
@@ -56,45 +56,45 @@ public final class 문자단말 {
                 장치.기억쓰기(0xb8000 + 번호, 장치.기억읽기(0xb80a0 + 번호));
             for (int 번호 = 1920; 번호 < 2000; 번호++) {
                 장치.기억쓰기(0xb8000 + 번호 * 2, 32);
-                장치.기억쓰기(0xb8001 + 번호 * 2, 색);
+                장치.기억쓰기(0xb8001 + 번호 * 2, colour);
             }
             칸 = 1920;
         }
         커서();
     }
 
-    static void 문자(int 값) {
-        if (값 < 128) {
-            if (값 == 10) 직렬바이트(13);
-            직렬바이트(값);
-        } else if (값 < 2048) {
-            직렬바이트(0xc0 | (값 >> 6));
-            직렬바이트(0x80 | (값 & 63));
+    static void 문자(int Value) {
+        if (Value < 128) {
+            if (Value == 10) 직렬바이트(13);
+            직렬바이트(Value);
+        } else if (Value < 2048) {
+            직렬바이트(0xc0 | (Value >> 6));
+            직렬바이트(0x80 | (Value & 63));
         } else {
-            직렬바이트(0xe0 | (값 >> 12));
-            직렬바이트(0x80 | ((값 >> 6) & 63));
-            직렬바이트(0x80 | (값 & 63));
+            직렬바이트(0xe0 | (Value >> 12));
+            직렬바이트(0x80 | ((Value >> 6) & 63));
+            직렬바이트(0x80 | (Value & 63));
         }
-        화면문자(값);
+        화면문자(Value);
     }
 
     static void 쓰기(String 내용) {
         for (int 번호 = 0; 번호 < 내용.length(); 번호++) 문자(내용.charAt(번호));
     }
 
-    static void 수쓰기(int 값) {
+    static void 수쓰기(int Value) {
         // 양수로 바꾸지 않으므로 Integer.MIN_VALUE도 안전하다.
-        if (값 < 0) 문자('-');
-        else 값 = -값;
+        if (Value < 0) 문자('-');
+        else Value = -Value;
         int 자리 = 1000000000;
         boolean 시작 = false;
         while (자리 > 0) {
-            int 숫자 = -(값 / 자리);
+            int 숫자 = -(Value / 자리);
             if (숫자 != 0 || 시작 || 자리 == 1) {
                 문자('0' + 숫자);
                 시작 = true;
             }
-            값 %= 자리;
+            Value %= 자리;
             자리 /= 10;
         }
     }

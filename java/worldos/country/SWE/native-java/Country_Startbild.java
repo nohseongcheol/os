@@ -10,23 +10,23 @@ public final class Country_Startbild {
     static final class data_parser {
         final String källfil; int position;
         data_parser(String text) { källfil = text; }
-        void 빈칸() { while (position < källfil.length() && Character.isWhitespace(källfil.charAt(position))) position++; }
+        void hoppaÖverBlanktecken() { while (position < källfil.length() && Character.isWhitespace(källfil.charAt(position))) position++; }
         Object Läs() {
-            빈칸(); char tecken_värde = källfil.charAt(position++);
+            hoppaÖverBlanktecken(); char tecken_värde = källfil.charAt(position++);
             if (tecken_värde == '{') {
-                Map<String,Object> RESULTAT = new LinkedHashMap<>(); 빈칸();
+                Map<String,Object> RESULTAT = new LinkedHashMap<>(); hoppaÖverBlanktecken();
                 if (källfil.charAt(position) == '}') { position++; return RESULTAT; }
                 while (true) {
-                    String Namn = (String)Läs(); 빈칸(); if (källfil.charAt(position++) != ':') throw new IllegalArgumentException("data avgränsare_värde_d8ba4873 fel");
-                    RESULTAT.put(Namn, Läs()); 빈칸(); char avgränsare_värde_d8ba4873 = källfil.charAt(position++);
+                    String Namn = (String)Läs(); hoppaÖverBlanktecken(); if (källfil.charAt(position++) != ':') throw new IllegalArgumentException("data avgränsare_värde_d8ba4873 fel");
+                    RESULTAT.put(Namn, Läs()); hoppaÖverBlanktecken(); char avgränsare_värde_d8ba4873 = källfil.charAt(position++);
                     if (avgränsare_värde_d8ba4873 == '}') return RESULTAT; if (avgränsare_värde_d8ba4873 != ',') throw new IllegalArgumentException("data avgränsare_värde_d8ba4873 fel");
                 }
             }
             if (tecken_värde == '[') {
-                List<Object> RESULTAT = new ArrayList<>(); 빈칸();
+                List<Object> RESULTAT = new ArrayList<>(); hoppaÖverBlanktecken();
                 if (källfil.charAt(position) == ']') { position++; return RESULTAT; }
                 while (true) {
-                    RESULTAT.add(Läs()); 빈칸(); char avgränsare_värde_d8ba4873 = källfil.charAt(position++);
+                    RESULTAT.add(Läs()); hoppaÖverBlanktecken(); char avgränsare_värde_d8ba4873 = källfil.charAt(position++);
                     if (avgränsare_värde_d8ba4873 == ']') return RESULTAT; if (avgränsare_värde_d8ba4873 != ',') throw new IllegalArgumentException("data avgränsare_värde_d8ba4873 fel");
                 }
             }
@@ -52,9 +52,9 @@ public final class Country_Startbild {
         }
     }
     static String hash_fil(Path sökväg_2) throws Exception {
-        MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); byte[] data = new byte[1024 * 1024];
-        try (InputStream indata_värde = Files.newInputStream(sökväg_2)) { for (int längd_värde; (längd_värde = indata_värde.read(data)) >= 0;) 계산.update(data,0,längd_värde); }
-        return hash_SMS(계산.digest());
+        MessageDigest hashberäknare = MessageDigest.getInstance("SHA-256"); byte[] data = new byte[1024 * 1024];
+        try (InputStream indata_värde = Files.newInputStream(sökväg_2)) { for (int längd_värde; (längd_värde = indata_värde.read(data)) >= 0;) hashberäknare.update(data,0,längd_värde); }
+        return hash_SMS(hashberäknare.digest());
     }
     static String hash_SMS(byte[] data) {
         StringBuilder text = new StringBuilder(); for (byte värde : data) text.append(String.format(Locale.ROOT,"%02x",värde & 255)); return text.toString();
@@ -63,7 +63,7 @@ public final class Country_Startbild {
         Path RESULTAT = åtgärd_rot.resolve(Namn).normalize();
         if (Namn.isEmpty() || Paths.get(Namn).isAbsolute() || !RESULTAT.startsWith(åtgärd_rot) || Namn.indexOf('\\') >= 0)
             throw new IllegalArgumentException("범위를 벗어난 sökväg_2: " + Namn);
-        for (Path 부분 : Paths.get(Namn)) if (부분.toString().equals("..")) throw new IllegalArgumentException("상위 sökväg_2 금지: " + Namn);
+        for (Path sökvägsdel : Paths.get(Namn)) if (sökvägsdel.toString().equals("..")) throw new IllegalArgumentException("상위 sökväg_2 금지: " + Namn);
         for (Path aktuellt_objekt = RESULTAT; aktuellt_objekt != null && aktuellt_objekt.startsWith(åtgärd_rot); aktuellt_objekt = aktuellt_objekt.getParent())
             if (Files.isSymbolicLink(aktuellt_objekt)) throw new IllegalArgumentException("의존성 경로의 링크 금지: " + Namn);
         return RESULTAT;
@@ -76,14 +76,14 @@ public final class Country_Startbild {
     static void extrahera(Path Arkiv_värde, Path mål_värde) throws Exception {
         for (String Namn : kommando_utleverans(Arrays.asList("tar","-tzf",Arkiv_värde.toString())).split("\n")) intern_väg(mål_värde, Namn);
         for (String inmatningsrad : kommando_utleverans(Arrays.asList("tar","-tvzf",Arkiv_värde.toString())).split("\n"))
-            if (!inmatningsrad.isEmpty() && inmatningsrad.charAt(0) != '-' && inmatningsrad.charAt(0) != 'd') throw new IOException("extern_värde 링크 또는 특수 파일을 포함한 의존성");
+            if (!inmatningsrad.isEmpty() && inmatningsrad.charAt(0) != '-' && inmatningsrad.charAt(0) != 'd') throw new IOException("extern_värde 링크 또는 Special 파일을 포함한 의존성");
         Files.createDirectories(mål_värde);
         int status_värde = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",Arkiv_värde.toString(),"-C",mål_värde.toString()).inheritIO().start().waitFor();
         if (status_värde != 0) throw new IOException("의존성 Arkiv_värde släppa_minne fel_värde");
     }
-    static void 호출(Path 작업경로, Path verktyg, List<String> argument, Map<String,String> miljö) throws Exception {
+    static void körVerktyg(Path arbetskatalog, Path verktyg, List<String> argument, Map<String,String> miljö) throws Exception {
         List<String> kommando = new ArrayList<>(Arrays.asList("python3", verktyg.toString())); kommando.addAll(argument);
-        ProcessBuilder köra_kommando = new ProcessBuilder(kommando).directory(작업경로.toFile()).inheritIO(); köra_kommando.environment().putAll(miljö);
+        ProcessBuilder köra_kommando = new ProcessBuilder(kommando).directory(arbetskatalog.toFile()).inheritIO(); köra_kommando.environment().putAll(miljö);
         int status_värde = köra_kommando.start().waitFor(); if (status_värde != 0) throw new IOException("verktyg fel_värde: " + verktyg + " (" + status_värde + ")");
     }
     @SuppressWarnings("unchecked")
@@ -94,16 +94,16 @@ public final class Country_Startbild {
         Path åtgärd_rot = Paths.get(System.getProperty("worldos.edition.root")).toAbsolutePath().normalize();
         Map<String,Object> Inställningar = (Map<String,Object>)new data_parser(Files.readString(åtgärd_rot.resolve("native.json"),StandardCharsets.UTF_8)).Läs();
         Path källa_träd = intern_väg(åtgärd_rot,(String)Inställningar.get("source")), kärna_värde = intern_väg(källa_träd,(String)Inställningar.get("native"));
-        List<String> 소유파일들 = (List<String>)(List<?>)Inställningar.get("owned_files");
-        for (String Namn : 소유파일들) if (!Files.isRegularFile(intern_väg(källa_träd,Namn))) throw new IOException("källa_träd 없음: " + Namn);
+        List<String> utgåvansFiler = (List<String>)(List<?>)Inställningar.get("owned_files");
+        for (String Namn : utgåvansFiler) if (!Files.isRegularFile(intern_väg(källa_träd,Namn))) throw new IOException("källa_träd 없음: " + Namn);
         if (Åtgärd.equals("check")) { System.out.println(Inställningar.get("country") + " " + Inställningar.get("language") + " 독립 källa_träd verifiera 완료"); return; }
         String resurs_relativ_sökväg = (String)Inställningar.getOrDefault("resource_root", ".");
         if (!resurs_relativ_sökväg.equals(".") && !resurs_relativ_sökväg.equals("..")) throw new IllegalArgumentException("의존성 åtgärd_rot sökväg_2 fel");
         Path resurs_värde = åtgärd_rot.resolve(resurs_relativ_sökväg).normalize(); Path Arkiv_värde = resurs_värde.resolve("native-vendor.tar.gz");
-        String 기대해시 = (String)Inställningar.get("vendor_sha256");
-        if (!hash_fil(Arkiv_värde).equals(기대해시)) throw new IOException("의존성 SHA-256 불일치");
+        String förväntatHashvärde = (String)Inställningar.get("vendor_sha256");
+        if (!hash_fil(Arkiv_värde).equals(förväntatHashvärde)) throw new IOException("의존성 SHA-256 불일치");
         Path markör_värde = källa_träd.resolve(".vendor-sha256");
-        if (!Files.isRegularFile(markör_värde) || !Files.readString(markör_värde).trim().equals(기대해시)) { extrahera(Arkiv_värde, källa_träd); Files.writeString(markör_värde,기대해시 + "\n"); }
+        if (!Files.isRegularFile(markör_värde) || !Files.readString(markör_värde).trim().equals(förväntatHashvärde)) { extrahera(Arkiv_värde, källa_träd); Files.writeString(markör_värde,förväntatHashvärde + "\n"); }
         Map<String,String> miljö = new HashMap<>(System.getenv());
         Path ipConfig = null;
         if (miljö.containsKey("IP_CONFIG")) ipConfig = Paths.get(miljö.get("IP_CONFIG")).toAbsolutePath().normalize();
@@ -122,22 +122,22 @@ public final class Country_Startbild {
             }
             miljö.put("QEMU_AARCH64",app_Startbild.toString());
         }
-        MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); Collections.sort(소유파일들);
-        for (String Namn : 소유파일들) { 계산.update(Namn.getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(intern_väg(källa_träd,Namn))); }
-        계산.update("ip.conf\0".getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(ipConfig));
-        String källa_hash = hash_SMS(계산.digest()); Path version_markör = kärna_värde.resolve("build/worldos-source.sha256");
+        MessageDigest hashberäknare = MessageDigest.getInstance("SHA-256"); Collections.sort(utgåvansFiler);
+        for (String Namn : utgåvansFiler) { hashberäknare.update(Namn.getBytes(StandardCharsets.UTF_8)); hashberäknare.update(Files.readAllBytes(intern_väg(källa_träd,Namn))); }
+        hashberäknare.update("ip.conf\0".getBytes(StandardCharsets.UTF_8)); hashberäknare.update(Files.readAllBytes(ipConfig));
+        String källa_hash = hash_SMS(hashberäknare.digest()); Path version_markör = kärna_värde.resolve("build/worldos-source.sha256");
         if (Åtgärd.equals("build") || !Files.isRegularFile(version_markör) || !Files.readString(version_markör).trim().equals(källa_hash)) {
-            호출(kärna_värde,intern_väg(kärna_värde,(String)Inställningar.get("builder")),Collections.emptyList(),miljö);
+            körVerktyg(kärna_värde,intern_väg(kärna_värde,(String)Inställningar.get("builder")),Collections.emptyList(),miljö);
             Files.writeString(version_markör,källa_hash + "\n");
         }
-        List<String> 추가인수 = new ArrayList<>(Arrays.asList(argument).subList(1,argument.length));
+        List<String> extraArgument = new ArrayList<>(Arrays.asList(argument).subList(1,argument.length));
         if (Åtgärd.equals("run") || Åtgärd.equals("desktop")) {
-            if (Åtgärd.equals("desktop")) 추가인수.add(0,"--desktop");
-            호출(kärna_värde,intern_väg(kärna_värde,(String)Inställningar.get("runner")),추가인수,miljö);
-        } else if (Åtgärd.equals("image")) 호출(kärna_värde,intern_väg(kärna_värde,(String)Inställningar.get("image_builder")),추가인수,miljö);
+            if (Åtgärd.equals("desktop")) extraArgument.add(0,"--desktop");
+            körVerktyg(kärna_värde,intern_väg(kärna_värde,(String)Inställningar.get("runner")),extraArgument,miljö);
+        } else if (Åtgärd.equals("image")) körVerktyg(kärna_värde,intern_väg(kärna_värde,(String)Inställningar.get("image_builder")),extraArgument,miljö);
         else if (Åtgärd.equals("test-system")) {
-            추가인수.add(0,åtgärd_rot.toString()); 추가인수.add(0,"--edition");
-            호출(kärna_värde,intern_väg(kärna_värde,(String)Inställningar.get("system_tester")),추가인수,miljö);
+            extraArgument.add(0,åtgärd_rot.toString()); extraArgument.add(0,"--edition");
+            körVerktyg(kärna_värde,intern_väg(kärna_värde,(String)Inställningar.get("system_tester")),extraArgument,miljö);
         }
     }
 }

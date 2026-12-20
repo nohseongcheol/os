@@ -24,7 +24,7 @@ int main(void){
     Lenta_Terminalas(300);rašymas_SMS("첫 창의 한글 duomenys\n");
     for(int INDEX=1;INDEX<4;INDEX++){Lenta_Terminalas(1);Lenta_Terminalas(100+INDEX);rašymas_SMS("겹친 창의 한글 duomenys\n\033[41m색칠한 빈칸     \033[0m\n");}
     전체와비교();
-    int 가로=60,segmentas_padėtis=102,폭=568,높이=360;
+    int 가로=60,segmentas_padėtis=102,폭=568,aukštis=360;
     uint64_t judėti_LOG=0;double 이동시간=0;
     for(int SEQUENCE_VALUE=0;SEQUENCE_VALUE<80;SEQUENCE_VALUE++){
         Terminalas_rodyklė(1,가로+100,segmentas_padėtis+15);
@@ -34,7 +34,7 @@ int main(void){
         Terminalas_rodyklė(1,새가로+100,새세로+15);
         이동시간+=(double)(clock()-Paleisti)/CLOCKS_PER_SEC;
         judėti_LOG+=Lenta_piešinys_COUNT()-이전;
-        assert(Lenta_piešinys_COUNT()-이전<=2u*폭*높이);
+        assert(Lenta_piešinys_COUNT()-이전<=2u*폭*aukštis);
         assert(화면[1050][1900]==0x123456);
         Lenta_pikselis(1900,1050,0x302018);
         Terminalas_rodyklė(0,새가로+100,새세로+15);가로=새가로;segmentas_padėtis=새세로;
@@ -43,12 +43,12 @@ int main(void){
     for(int SEQUENCE_VALUE=0;SEQUENCE_VALUE<40;SEQUENCE_VALUE++){
         int 새폭=360+(SEQUENCE_VALUE*29)%700,새높이=216+(SEQUENCE_VALUE*17)%350;
         if(새폭>1920-가로)새폭=1920-가로;if(새높이>1080-segmentas_padėtis)새높이=1080-segmentas_padėtis;
-        Terminalas_rodyklė(1,가로+폭-4,segmentas_padėtis+높이-4);
+        Terminalas_rodyklė(1,가로+폭-4,segmentas_padėtis+aukštis-4);
         Terminalas_rodyklė(1,가로+새폭-4,segmentas_padėtis+새높이-4);
         uint64_t 이전=Lenta_piešinys_COUNT();
         Terminalas_rodyklė(1,가로+새폭-4,segmentas_padėtis+새높이-4);
         assert(Lenta_piešinys_COUNT()==이전); /* 같은 좌표의 중복 Įvykis */
-        Terminalas_rodyklė(0,가로+새폭-4,segmentas_padėtis+새높이-4);폭=새폭;높이=새높이;
+        Terminalas_rodyklė(0,가로+새폭-4,segmentas_padėtis+새높이-4);폭=새폭;aukštis=새높이;
         전체와비교();
     }
     /* 잘린 범위와 faktinis_duomenys Eilutė 간격을 지킨다. */
@@ -57,3 +57,6 @@ int main(void){
     printf("PASS: 80 moves, 40 resizes, 4 overlapping windows; %.3f ms/move; %llu framebuffer writes/move\n",이동시간*1000/80,(unsigned long long)(judėti_LOG/80));
     return 0;
 }
+
+extern __typeof__(보드화면기억공간) board_framebuffer __attribute__((alias("보드화면기억공간")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

@@ -7,6 +7,6 @@ public class Tekenvoorbeeld {
         Nederlands.Eigen.scherm.rechthoek(600, 450, 28, 20, 0xff0000);
         Nederlands.Eigen.tekstuitvoer.schrijven_lijn("JAVA 그래픽: RGB");
         Nederlands.Eigen.tekstuitvoer.schrijven_lijn("Enter");
-        Nederlands.Eigen.scherm.기다리기();
+        Nederlands.Eigen.scherm.wachtTotGereed();
     }
 }

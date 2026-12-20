@@ -20,7 +20,7 @@
     "append": "append",
     "arguments": "arguments",
     "button": "button",
-    "choose": "choose",
+    "choose": "Bir_Dosye_Sayla",
     "chooser": "chooser",
     "class": "SINIF",
     "close": "Qapat",
@@ -69,10 +69,20 @@
     "text": "Metin",
     "thread": "thread",
     "toolbar": "Alet_çubuğı",
-    "window": "window",
+    "window": "Pencere",
     "worker": "worker",
     "workspace": "Workspace",
     "write": "Yazma"
+  },
+  "posix_identifiers": {
+    "open": "Aç",
+    "read": "Okuma",
+    "write": "Yazma",
+    "close": "Qapat",
+    "seek": "seek",
+    "sync": "SystemCalls_sync",
+    "remove": "Çetlet",
+    "connect": "Bağlan"
   },
   "untranslated": [
     "address",
@@ -80,7 +90,6 @@
     "append",
     "arguments",
     "button",
-    "choose",
     "chooser",
     "compile",
     "current",
@@ -104,7 +113,6 @@
     "sync",
     "terminal",
     "thread",
-    "window",
     "worker",
     "workspace"
   ],

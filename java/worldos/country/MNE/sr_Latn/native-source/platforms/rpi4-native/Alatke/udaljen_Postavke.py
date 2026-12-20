@@ -60,9 +60,9 @@ def Pripremi(radnja_koren=radnja_koren):
 if __name__ == '__main__':
     analizator_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     analizator_48ee4b1b.add_argument('radnja', choices=['show', 'prepare'], nargs='?', default='prepare')
-    인수 = analizator_48ee4b1b.parse_args()
+    Argumenti = analizator_48ee4b1b.parse_args()
     podaci = Pripremi()
-    if 인수.radnja == 'show':
+    if Argumenti.radnja == 'show':
         print(json.dumps(podaci, ensure_ascii=False, indent=2))
     else:
         print('장치별 udaljen_VALUE veza_e05f319b Postavke 준비됨. lozinka_VALUE verifikovati: python3 Alatke/udaljen_Postavke.py show')

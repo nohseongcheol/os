@@ -21,19 +21,19 @@ def გაშვება():
               'kernel_sha256': hashlib.sha256((პროეცირება_ფესვი / 'build/kernel8.img').read_bytes()).hexdigest()}
     대화기록 = bytearray()
     자바원문 = გაზომვა_მონაცემები / '꾸러미시험.java'
-    자바원문.write_text('public class 꾸러미시험 { public static void main(String[] 인수) throws Exception { 한국어.자체.출력.ჩაწერა_ხაზი("JAR შესრულება_ბრძანება: " + 인수[0]); 한국어.자체.ფაილი.ჩაწერა("jar.txt", "자체 ბირთვი_მნიშვნელობა ფაილი"); 한국어.자체.출력.ჩაწერა_ხაზი(한국어.자체.ფაილი.კითხვა("jar.txt")); } }', encoding='utf-8')
+    자바원문.write_text('public class 꾸러미시험 { public static void main(String[] არგუმენტები) throws Exception { 한국어.자체.გამოტანა.ჩაწერა_ხაზი("JAR შესრულება_ბრძანება: " + არგუმენტები[0]); 한국어.자체.ფაილი.ჩაწერა("jar.txt", "자체 ბირთვი_მნიშვნელობა ფაილი"); 한국어.자체.გამოტანა.ჩაწერა_ხაზი(한국어.자체.ფაილი.კითხვა("jar.txt")); } }', encoding='utf-8')
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(პროეცირება_ფესვი/'build/java-library/classes'), '-d', str(გაზომვა_მონაცემები), str(자바원문)])
     არქივი = io.BytesIO()
     with zipfile.ZipFile(არქივი, 'w', zipfile.ZIP_DEFLATED) as 자바꾸러미:
         자바꾸러미.writestr('META-INF/MANIFEST.MF', 'Manifest-Version: 1.0\r\nMain-Class: 꾸러미시험\r\n\r\n')
         자바꾸러미.write(str(გაზომვა_მონაცემები/'꾸러미시험.class'), '꾸러미시험.class')
     with socket.socket() as 임시자원:
-        임시자원.bind(('127.0.0.1', 0)); 접속번호 = 임시자원.getsockname()[1]
+        임시자원.bind(('127.0.0.1', 0)); პორტის_ნომერი = 임시자원.getsockname()[1]
     with socket.socket() as 임시자원:
         임시자원.bind(('127.0.0.1', 0)); სერვერი_ნაკადი_პორტი = 임시자원.getsockname()[1]
     with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as 임시자원:
         임시자원.bind(('127.0.0.1', 0)); 서버전문접속번호 = 임시자원.getsockname()[1]
-    with ქსელი_ხიდი(접속번호, ['tcp:{}:9300'.format(სერვერი_ნაკადი_პორტი), 'udp:{}:9301'.format(서버전문접속번호)], გადაღება=True) as ხიდი:
+    with ქსელი_ხიდი(პორტის_ნომერი, ['tcp:{}:9300'.format(სერვერი_ნაკადი_პორტი), 'udp:{}:9301'.format(서버전문접속번호)], გადაღება=True) as ხიდი:
         პროცესი = subprocess.Popen(ბრძანება() + ['-display', 'none', '-monitor', 'none', '-serial', 'stdio'] + ხიდი.전달인수(),
                                 stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
         სელექტორი = selectors.DefaultSelector(); სელექტორი.register(პროცესი.stdout, selectors.EVENT_READ)
@@ -43,15 +43,15 @@ def გაშვება():
                 if time.monotonic() > დასასრული_ოფსეტი or პროცესი.poll() is not None:
                     raise AssertionError('UART timeout/exit: ' + მონაცემები.decode('utf-8', 'replace'))
                 for 누름값, _ in სელექტორი.select(.1):
-                    조각 = 누름값.fileobj.read(4096)
-                    if 조각: მონაცემები.extend(조각); 대화기록.extend(조각)
+                    ფარჩა = 누름값.fileobj.read(4096)
+                    if ფარჩა: მონაცემები.extend(ფარჩა); 대화기록.extend(ფარჩა)
                 if b'PANIC:' in მონაცემები or b'FAIL ' in მონაცემები: raise AssertionError(მონაცემები)
             return მონაცემები.decode('utf-8', 'replace').replace('\r\n', '\n')
         def გარემო(ხაზი):
             პროცესი.stdin.write(ხაზი.encode() + b'\n'); პროცესი.stdin.flush(); return 수신하기()
         try:
             수신하기(); assert 'FTP listening' in გარემო('ftpd start')
-            ფაილი_გადატანა_კავშირი = ftplib.FTP(); ფაილი_გადატანა_კავშირი.encoding = 'utf-8'; ფაილი_გადატანა_კავშირი.connect('127.0.0.1', 접속번호, timeout=20); ფაილი_გადატანა_კავშირი.login()
+            ფაილი_გადატანა_კავშირი = ftplib.FTP(); ფაილი_გადატანა_კავშირი.encoding = 'utf-8'; ფაილი_გადატანა_კავშირი.connect('127.0.0.1', პორტის_ნომერი, timeout=20); ფაილი_გადატანა_კავშირი.login()
             დატვირთვა_მონაცემები = bytes(range(256)) * 32
             ფაილი_გადატანა_კავშირი.storbinary('STOR binary.dat', io.BytesIO(დატვირთვა_მონაცემები))
             გაზომვა = bytearray(); ფაილი_გადატანა_კავშირი.retrbinary('RETR binary.dat', გაზომვა.extend)
@@ -84,7 +84,7 @@ def გაშვება():
             ტექსტი = გარემო('./인사.jar 세상')
             assert 'JAR შესრულება_ბრძანება: 세상' in ტექსტი and 'exit 0' in ტექსტი, ტექსტი
             გადამოწმება_ანგარიში['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct მონაცემები { int 수; double 비율; };\nint 합(int n) { return n ? n + 합(n-1) : 0; }\nint main(void) { struct მონაცემები მნიშვნელობა = {합(10), 1.25}; if (მნიშვნელობა.수 != 55 || მნიშვნელობა.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = გახსნა_ფაილი("cc.txt", ჩაწერა_წაკითხვა | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; ჩაწერა_ფაილი_მონაცემები(문서, 인사, sizeof(인사)-1); დახურვა_ფაილი(문서); ჩაწერა_ფაილი_მონაცემები(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct მონაცემები { int 수; double 비율; };\nint ჯამი(int n) { return n ? n + ჯამი(n-1) : 0; }\nint main(void) { struct მონაცემები მნიშვნელობა = {ჯამი(10), 1.25}; if (მნიშვნელობა.수 != 55 || მნიშვნელობა.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int დოკუმენტაცია = გახსნა_ფაილი("cc.txt", ჩაწერა_წაკითხვა | 없으면만들기 | 내용비우기, 0600); if (დოკუმენტაცია < 0) return 1; ჩაწერა_ფაილი_მონაცემები(დოკუმენტაცია, 인사, sizeof(인사)-1); დახურვა_ფაილი(დოკუმენტაცია); ჩაწერა_ფაილი_მონაცემები(1, 인사, sizeof(인사)-1); return 0; }\n'
             ფაილი_გადატანა_კავშირი.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             ტექსტი = გარემო('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in ტექსტი and 'exit 0' in ტექსტი, ტექსტი
             ტექსტი = გარემო('run 한글.elf'); assert 'CC NATIVE PASS' in ტექსტი and 'exit 0' in ტექსტი, ტექსტი
@@ -103,8 +103,8 @@ def გაშვება():
             ტექსტი=გარემო('run --linux 리눅스인사 한글인수');assert 예상결과+'exit 0' in ტექსტი,ტექსტი
             assert 'LINUX ELF FILE IO' in გარემო('cat linux.txt')
             ფაილი_გადატანა_კავშირი.delete('리눅스인사');ფაილი_გადატანა_კავშირი.delete('linux.txt')
-            ფაილი_გადატანა_კავშირი.storbinary('STOR 거짓.elf',io.BytesIO(b'plain text'))
-            assert '실행할 수 없습니다:' in გარემო('./거짓.elf');ფაილი_გადატანა_კავშირი.delete('거짓.elf')
+            ფაილი_გადატანა_კავშირი.storbinary('STOR ცრუ.elf',io.BytesIO(b'plain text'))
+            assert '실행할 수 없습니다:' in გარემო('./ცრუ.elf');ფაილი_გადატანა_კავშირი.delete('ცრუ.elf')
             გადამოწმება_ანგარიში['checks'].append('ELF header detection independent of suffix, extensionless and .txt native binaries; same extensionless Linux ARM64 ELF uploaded and run through explicit Linux ABI')
             with 되돌림시험서버() as 되돌림서버항목:
                 통신원문 = გაზომვა_მონაცემები/'바깥통신.java'
@@ -115,9 +115,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
  byte[] წყარო = "TCP 한글\\n".getBytes("UTF-8");
  for (int i=0;i<წყარო.length;i++) if (დაკავშირება.getInputStream().read() != (წყარო[i]&255)) throw new RuntimeException("TCP mismatch");
  დაკავშირება.close();
- DatagramSocket 종단 = 한국어.자체.통신.გახსნა(0); 한국어.자체.통신.დრო_ამოიწურა(종단, 500);
- 한국어.자체.통신.გაგზავნა(종단, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
- if (!한국어.자체.통신.받기(종단).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
+ DatagramSocket 종단 = 한국어.자체.კომუნიკაცია.გახსნა(0); 한국어.자체.კომუნიკაცია.დრო_ამოიწურა(종단, 500);
+ 한국어.자체.კომუნიკაცია.გაგზავნა(종단, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
+ if (!한국어.자체.კომუნიკაცია.받기(종단).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
  종단.close(); System.out.println(InetAddress.getByName("10.0.2.2").getHostAddress()); System.out.println("EXTERNAL TCP UDP PASS");
 } }''', encoding='utf-8')
                 subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(პროეცირება_ფესვი/'build/java-library/classes'),'-d',str(გაზომვა_მონაცემები),str(통신원문)])
@@ -148,7 +148,7 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             ტექსტი=수신하기();assert 'INBOUND TCP UDP PASS' in ტექსტი and 'exit 0' in ტექსტი,ტექსტი
             გადამოწმება_ანგარიში['checks'].append('host initiates TCP/UDP to guest ServerSocket/DatagramSocket through explicit port forwards')
             ფაილი_გადატანა_კავშირი.delete('서버시험.class')
-            명령열 = 'public class 빛 { public static void main(String[] 인수) throws Exception { int 합 = 0; int 수 = 1; while (수 <= 10) { 합 = 합 + 수; 수 = 수 + 1; } 한국어.자체.출력.수쓰기(합); 한국어.자체.ფაილი.ჩაწერა("aot.txt", "한글 AOT ფაილი 😀"); 한국어.자체.출력.ჩაწერა_ხაზი(한국어.자체.ფაილი.კითხვა("aot.txt")); } }'
+            명령열 = 'public class 빛 { public static void main(String[] არგუმენტები) throws Exception { int ჯამი = 0; int 수 = 1; while (수 <= 10) { ჯამი = ჯამი + 수; 수 = 수 + 1; } 한국어.자체.გამოტანა.수쓰기(ჯამი); 한국어.자체.ფაილი.ჩაწერა("aot.txt", "한글 AOT ფაილი 😀"); 한국어.자체.გამოტანა.ჩაწერა_ხაზი(한국어.자체.ფაილი.კითხვა("aot.txt")); } }'
             ფაილი_გადატანა_კავშირი.storbinary('STOR 빛.java', io.BytesIO(명령열.encode()))
             ტექსტი = გარემო('javac 빛.java'); assert 'exit 0' in ტექსტი and 'Compiled:' in ტექსტი, ტექსტი
             ტექსტი = გარემო('jaot 빛.class -o 빛.elf'); assert 'AOT compiled native ARM64 ELF:' in ტექსტი and 'exit 0' in ტექსტი, ტექსტი
@@ -169,10 +169,10 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             სტატიკური_წყარო=გაზომვა_მონაცემები/'정적시험.java'
             სტატიკური_წყარო.write_text('''public class 정적시험 {
  static int პროეცირება_ფესვი = 3;
- static int 합(int n) { return n == 0 ? 0 : n + 합(n-1); }
- public static void main(String[] 인수) {
-  int[] მნიშვნელობა = new int[] {პროეცირება_ფესვი, 합(10)};
-  System.out.println(მნიშვნელობა[0] + მნიშვნელობა[1]); System.out.println(인수[0]);
+ static int ჯამი(int n) { return n == 0 ? 0 : n + ჯამი(n-1); }
+ public static void main(String[] არგუმენტები) {
+  int[] მნიშვნელობა = new int[] {პროეცირება_ფესვი, ჯამი(10)};
+  System.out.println(მნიშვნელობა[0] + მნიშვნელობა[1]); System.out.println(არგუმენტები[0]);
  }
 }''',encoding='utf-8')
             subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-d',str(გაზომვა_მონაცემები),str(სტატიკური_წყარო)])
@@ -191,8 +191,8 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             print('PASS native ARM64 TCP/FTP upload, download, Unicode, failed overwrite preservation')
         finally:
             for 누름값,_ in სელექტორი.select(0):
-                조각=누름값.fileobj.read(65536)
-                if 조각: 대화기록.extend(조각)
+                ფარჩა=누름값.fileobj.read(65536)
+                if ფარჩა: 대화기록.extend(ფარჩა)
             ხიდი.პაუზა_მოვლენა.set()
             პროცესი.terminate()
             try: პროცესი.wait(timeout=5)

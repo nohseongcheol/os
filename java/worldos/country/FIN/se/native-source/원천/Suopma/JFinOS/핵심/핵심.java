@@ -3,7 +3,7 @@ package Suopma.JFinOS.핵심;
 
 import Suopma.JFinOS.기억공간.기억공간관리자;
 import Suopma.JFinOS.기억공간.쪽관리자;
-import Suopma.JFinOS.입력.입력관리자;
+import Suopma.JFinOS.biebman.입력관리자;
 import Suopma.JFinOS.작업.과정;
 import Suopma.JFinOS.작업.배정기;
 import Suopma.JFinOS.체계호출.체계호출;

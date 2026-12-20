@@ -30,7 +30,7 @@ def Futtatás():
     if terület_ÉRTÉK not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         elemző.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(argumentum_TÖMB.arguments) > 7 or any(len(sztring_adat.encode('utf-8')) > 255 or '\n' in sztring_adat or '\r' in sztring_adat for sztring_adat in argumentum_TÖMB.arguments):
-        elemző.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        elemző.error('인수는 maximum 7개, 각각 UTF-8 255바이트 이하입니다.')
     Beállítások_7f769d16 = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if argumentum_TÖMB.vnc: Beállítások_7f769d16 += ['-vnc', argumentum_TÖMB.vnc]
     Folyamat = subprocess.Popen(Parancs() + Beállítások_7f769d16, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
@@ -64,7 +64,7 @@ def Futtatás():
         fájllista = [(cikk_DARAB, cél_adat) for cikk_DARAB, cél_adat in fájllista if cikk_DARAB != Név] + [(Név, adat)]
         for feltölt_név, feltölt_adat in fájllista:
             if len(feltölt_adat) > 16384 or len(feltölt_név.encode('utf-8')) > 63 or '\n' in feltölt_név or '\r' in feltölt_név:
-                raise ValueError('hozzáfűz_bejegyzés 파일의 Név/Méret 제한 초과: ' + feltölt_név)
+                raise ValueError('hozzáfűz_bejegyzés 파일의 Név/Méret Korlát 초과: ' + feltölt_név)
             küld('load ' + shlex.quote(feltölt_név), b'hex> ')
             for 순번 in range(0, len(feltölt_adat), 64): küld(feltölt_adat[순번:순번+64].hex(), b'hex> ')
             if b'LOADED' not in küld('.'): raise RuntimeError('upload failed: ' + feltölt_név)

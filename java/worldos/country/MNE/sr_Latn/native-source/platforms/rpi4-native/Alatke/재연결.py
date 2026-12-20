@@ -19,10 +19,10 @@ def Izvrši_komanda(Word_SMS):
 def koristiti():
     analizator_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     analizator_48ee4b1b.add_argument('--verify', action='store_true', help='원래 이미지와 동일한 SHA256인지 verifikovati')
-    analizator_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a koristiti_VALUE')
+    analizator_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 Izmeni·컴파일한 libassh.a koristiti_VALUE')
     analizator_48ee4b1b.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 pokušati_ponovo_VALUE 컴파일하고 커널에 탑재')
     analizator_48ee4b1b.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
-    인수 = analizator_48ee4b1b.parse_args()
+    Argumenti = analizator_48ee4b1b.parse_args()
     명세 = json.loads((radnja_koren / 'relink.json').read_text())
     verzija_sistem = radnja_koren / 'build'
     새묶음 = verzija_sistem / 'relinked'
@@ -32,8 +32,8 @@ def koristiti():
     Arhiva_alatka = os.environ.get('ARM64_AR', 'aarch64-linux-gnu-ar')
     udaljen_Postavke = json.loads((verzija_sistem / 'remote/libassh-build.json').read_text())
     Postavke = udaljen_Postavke['flags']
-    if 인수.libassh_archive:
-        Bezbednost_komplet = 인수.libassh_archive.resolve()
+    if Argumenti.libassh_archive:
+        Bezbednost_komplet = Argumenti.libassh_archive.resolve()
     else:
         목적들 = []
         포함 = ['-I', radnja_koren / 'udaljen_VALUE', '-I', radnja_koren / 'vendor/libassh/src', '-isystem', '/usr/include/newlib']
@@ -47,10 +47,10 @@ def koristiti():
             임시묶음 = Path(임시) / 'libassh.a'
             Izvrši_komanda([Arhiva_alatka, 'rcs', 임시묶음] + 목적들)
             임시묶음.replace(Bezbednost_komplet)
-    if 인수.tinycc:
-        if not 인수.sdk:
+    if Argumenti.tinycc:
+        if not Argumenti.sdk:
             analizator_48ee4b1b.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = 인수.sdk.resolve()
+        개발 = Argumenti.sdk.resolve()
         산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
         if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
             analizator_48ee4b1b.error('SDK must contain ARM64 musl headers and libgcc.a')
@@ -73,7 +73,7 @@ def koristiti():
          [Bezbednost_komplet if putanja == 'objects/libassh.a' else radnja_koren / putanja for putanja in 명세['libraries']] + ['--end-group'])
     Izvrši_komanda([os.environ.get('ARM64_OBJCOPY', 'aarch64-linux-gnu-objcopy'), '-O', 'binary', 새묶음 / 'kernel.elf', 새묶음 / 'kernel8.img'])
     heš_Datoteka = hashlib.sha256((새묶음 / 'kernel8.img').read_bytes()).hexdigest()
-    if 인수.verify and heš_Datoteka != 명세['kernel_sha256']:
+    if Argumenti.verify and heš_Datoteka != 명세['kernel_sha256']:
         raise SystemExit('재연결 결과가 원본과 다릅니다. 의도적으로 라이브러리를 수정했다면 --verify 없이 실행하세요. SHA256=' + heš_Datoteka)
     print('RELINK PASS', heš_Datoteka, 새묶음 / 'kernel8.img')
 

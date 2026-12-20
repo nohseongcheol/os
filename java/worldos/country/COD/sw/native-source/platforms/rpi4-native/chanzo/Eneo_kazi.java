@@ -17,26 +17,26 @@ public final class Eneo_kazi {
         "0E10101E11110E" + "1F010204080808" + "0E11110E11110E" + "0E11110F01010E" +
         "0004041F040400" + "0000001F000000" + "00000000000C0C" + "000C0C000C0C00";
     static int dijiti_thamani(int kibambo_thamani) { return kibambo_thamani <= '9' ? kibambo_thamani - '0' : kibambo_thamani - 'A' + 10; }
-    static void SMS(int 가로, int 세로, String maudhui_thamani, int 색) {
+    static void SMS(int 가로, int 세로, String maudhui_thamani, int rangi) {
         for (int kibambo_thamani = 0; kibambo_thamani < maudhui_thamani.length(); kibambo_thamani++) {
             int 찾음 = -1;
-            for (int 후보 = 0; 후보 < 문자들.length(); 후보++) if (문자들.charAt(후보) == maudhui_thamani.charAt(kibambo_thamani)) 찾음 = 후보;
+            for (int mwaniaji = 0; mwaniaji < 문자들.length(); mwaniaji++) if (문자들.charAt(mwaniaji) == maudhui_thamani.charAt(kibambo_thamani)) 찾음 = mwaniaji;
             if (찾음 < 0) continue;
             for (int kumbukumbu_thamani = 0; kumbukumbu_thamani < 7; kumbukumbu_thamani++) {
                 int 위치 = 찾음 * 14 + kumbukumbu_thamani * 2;
                 int biti_thamani = dijiti_thamani(모양들.charAt(위치)) * 16 + dijiti_thamani(모양들.charAt(위치 + 1));
                 for (int safuwima_thamani = 0; safuwima_thamani < 5; safuwima_thamani++) if ((biti_thamani & (16 >> safuwima_thamani)) != 0)
-                    kiini.사각형(가로 + kibambo_thamani * 12 + safuwima_thamani * 2, 세로 + kumbukumbu_thamani * 2, 2, 2, 색);
+                    kiini.mstatili(가로 + kibambo_thamani * 12 + safuwima_thamani * 2, 세로 + kumbukumbu_thamani * 2, 2, 2, rangi);
             }
         }
     }
     static void 그리기(int uteuzi_thamani, String hali_thamani) {
-        kiini.사각형(0, 0, 보드.화면너비(), 보드.화면높이(), 0x302018);
-        kiini.사각형(32, 24, 576, 432, 0xefe8e2);
-        kiini.사각형(32, 24, 576, 48, 0x905020);
+        kiini.mstatili(0, 0, 보드.화면너비(), 보드.화면높이(), 0x302018);
+        kiini.mstatili(32, 24, 576, 432, 0xefe8e2);
+        kiini.mstatili(32, 24, 576, 48, 0x905020);
         SMS(52, 40, "JKOROS PROGRAMS", 0xffffff);
         for (int kielezo = 0; kielezo < 5; kielezo++) {
-            kiini.사각형(64, 112 + kielezo * 52, 512, 40, kielezo == uteuzi_thamani ? 0xd0a040 : 0xd8d0c8);
+            kiini.mstatili(64, 112 + kielezo * 52, 512, 40, kielezo == uteuzi_thamani ? 0xd0a040 : 0xd8d0c8);
             SMS(84, 128 + kielezo * 52, kielezo == 0 ? "RUN C++ FILE PROGRAM" : kielezo == 1 ? "RUN UDP LOOPBACK" : kielezo == 2 ? "COMPILE AND RUN JAVA" : kielezo == 3 ? "RUN MICROPYTHON" : "OPEN TERMINAL", 0x201810);
         }
         SMS(68, 384, hali_thamani, 0x205020);
@@ -61,15 +61,15 @@ public final class Eneo_kazi {
                 uteuzi_thamani = (uteuzi_thamani + 1) % 5; 그리기(uteuzi_thamani, hali_thamani); 단말.andika("GUI FOCUS "); 단말.수(uteuzi_thamani); 단말.문자(10);
             } else if (입력 == 13 || 입력 == 10) {
                 if (uteuzi_thamani == 4) { 명령해석기.터미널(false); return; }
-                int 결과;
-                if (uteuzi_thamani < 2) 결과 = 보드.endesha_mtumiaji_programu(uteuzi_thamani == 0 ? 0 : 9);
+                int tokeo;
+                if (uteuzi_thamani < 2) tokeo = 보드.endesha_mtumiaji_programu(uteuzi_thamani == 0 ? 0 : 9);
                 else if (uteuzi_thamani == 2) {
-                    결과 = 명령해석기.예제실행(10, "Hello.java");
-                    if (결과 == 0) 결과 = 명령해석기.예제실행(11, "Hello");
-                } else 결과 = 명령해석기.예제실행(12, "hello.py");
-                hali_thamani = 결과 != 0 ? "PROGRAM FAILED" : uteuzi_thamani == 0 ? "C++ FILE OK" : uteuzi_thamani == 1 ? "UDP LOOPBACK OK" : uteuzi_thamani == 2 ? "JAVA OK" : "MICROPYTHON OK";
+                    tokeo = 명령해석기.예제실행(10, "Hello.java");
+                    if (tokeo == 0) tokeo = 명령해석기.예제실행(11, "Hello");
+                } else tokeo = 명령해석기.예제실행(12, "hello.py");
+                hali_thamani = tokeo != 0 ? "PROGRAM FAILED" : uteuzi_thamani == 0 ? "C++ FILE OK" : uteuzi_thamani == 1 ? "UDP LOOPBACK OK" : uteuzi_thamani == 2 ? "JAVA OK" : "MICROPYTHON OK";
                 그리기(uteuzi_thamani, hali_thamani);
-                단말.andika("GUI ACTION "); 단말.수(uteuzi_thamani); 단말.andika(" RESULT "); 단말.수(결과); 단말.문자(10);
+                단말.andika("GUI ACTION "); 단말.수(uteuzi_thamani); 단말.andika(" RESULT "); 단말.수(tokeo); 단말.문자(10);
             }
         }
         kiini.화면();

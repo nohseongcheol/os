@@ -51,5 +51,737 @@
     "etymology_review": "pending",
     "whole_roles": 1221,
     "pending_roles": 2406
+  },
+  "residual_names": {
+    "global_roles": {
+      "가운데": "ਮੱਧ",
+      "개발": "ਵਿਕਾਸ",
+      "둘": "ਦੋ",
+      "문서": "ਡੌਕੂਮੈਂਟ",
+      "사각형": "ਆਇਤ",
+      "색": "ਰੰਗ",
+      "설명": "ਵੇਰਵਾ",
+      "접두": "ਅਗੇਤਰ",
+      "첫째": "ਪਹਿਲਾ",
+      "초": "ਸਕਿੰਟ",
+      "판번호": "ਵਰਜਨ",
+      "하나": "ਇੱਕ",
+      "간격": "ਖਾਲੀ_ਥਾਂ",
+      "경계": "ਸੀਂ",
+      "나누기": "ਤਕਸੀਮ",
+      "나라": "ਮੁਲਕ",
+      "너비": "ਚੌੜਾਈ",
+      "넷째": "ਚੌਥਾ",
+      "높이": "ਉਚਾਈ",
+      "다섯째": "ਪੰਜਵਾਂ",
+      "더하기": "ਜਮ੍ਹਾਂ",
+      "둘째": "ਦੂਜਾ",
+      "뜻": "ਮੁੱਦਾ",
+      "방향": "ਦਿਸ਼ਾ",
+      "변환": "ਬਦਲੋ",
+      "빼기": "ਘਟਾਓ",
+      "셋째": "ਤੀਜਾ",
+      "수량": "ਕਦਰ",
+      "시간": "ਵਕ਼ਤ",
+      "연결됨": "ਕੁਨੈਕਟ_ਹੈ",
+      "예제": "ਉਦਾਹਰਨਾਂ",
+      "오른쪽": "ਸੱਜੇ",
+      "왼쪽": "ਖੱਬੇ",
+      "지금": "ਹੁਣੇ",
+      "플래그": "ਚਿੰਨ੍ਹ",
+      "화면": "ਸਕਰੀਨ",
+      "test_낱말": "test_ਅੱਖਰ",
+      "test_언어": "test_ਭਾਸ਼ਾ",
+      "자바": "ਜਾਵਾ_ਪ੍ਰੋਗਰਾਮਿੰਗ_ਭਾਸ਼ਾ",
+      "파이썬": "ਪਾਈਥਨ"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "ਮੱਧ",
+      "wikt/middle",
+      {
+        "entry_language_code": "pa",
+        "form": "मध्य",
+        "language": "sa",
+        "relation": "learned borrowing"
+      }
+    ],
+    "간격": [
+      "ਖਾਲੀ ਥਾਂ",
+      "ui/gtk/176e8c515ba16d7e"
+    ],
+    "개발": [
+      "ਵਿਕਾਸ",
+      "wikt/development",
+      {
+        "entry_language_code": "pa",
+        "form": "ਵਿਕਾਸ",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "경계": [
+      "ਸੀਂ",
+      "wikt-native/Punjabi",
+      {
+        "entry_language": "Punjabi",
+        "form": "सीमन्",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "경로": [
+      "ਮਾਰਗ",
+      "ui/gtk/696dcda53f7e14ba",
+      {
+        "entry_language_code": "pa",
+        "form": "मार्ग",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "기계": [
+      "ਮਸ਼ੀਨ",
+      "wikt/machine",
+      {
+        "entry_language": "Punjabi",
+        "form": "machine",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "나누기": [
+      "ਤਕਸੀਮ",
+      "cldr/annotation-➗"
+    ],
+    "나라": [
+      "ਮੁਲਕ",
+      "wikt-native/Punjabi",
+      {
+        "entry_language": "Punjabi",
+        "form": "ملک",
+        "language": "fa-cls",
+        "relation": "borrowed"
+      }
+    ],
+    "너비": [
+      "ਚੌੜਾਈ",
+      "ui/gtk/d8431b59d8094cdf"
+    ],
+    "넷째": [
+      "ਚੌਥਾ",
+      "wikt-native/Punjabi",
+      {
+        "entry_language": "Punjabi",
+        "form": "ਚਉਥਾ",
+        "language": "inc-opa",
+        "relation": "inherited"
+      }
+    ],
+    "높이": [
+      "ਉਚਾਈ",
+      "ui/gtk/60ccd6be51c892a8"
+    ],
+    "다섯째": [
+      "ਪੰਜਵਾਂ",
+      "wikt-native/Punjabi",
+      {
+        "entry_language": "Punjabi",
+        "form": "𑀧𑀁𑀘𑀫",
+        "language": "inc-ash",
+        "relation": "inherited"
+      }
+    ],
+    "닫기": [
+      "ਬੰਦ ਕਰੋ",
+      "ui/gtk/5aed754f0aa692e2"
+    ],
+    "더하기": [
+      "ਜਮ੍ਹਾਂ",
+      "cldr/annotation-➕"
+    ],
+    "둘": [
+      "ਦੋ",
+      "wikt/two",
+      {
+        "entry_language": "Punjabi",
+        "form": "द्व",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "ਦੂਜਾ",
+      "wikt-native/Punjabi",
+      {
+        "entry_language": "Punjabi",
+        "form": "द्वितीय",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "뜻": [
+      "ਮੁੱਦਾ",
+      "wikt-native/Punjabi"
+    ],
+    "문서": [
+      "ਡੌਕੂਮੈਂਟ",
+      "wikt/documentation"
+    ],
+    "방향": [
+      "ਦਿਸ਼ਾ",
+      "ui/gtk/60041dd87409b06f",
+      {
+        "entry_language": "Punjabi",
+        "form": "ਦਿਸ਼ਾ",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "변환": [
+      "ਬਦਲੋ",
+      "ui/gtk/c3d9f540b5890330"
+    ],
+    "빼기": [
+      "ਘਟਾਓ",
+      "cldr/annotation-➖"
+    ],
+    "사각형": [
+      "ਆਇਤ",
+      "wikt/rectangle"
+    ],
+    "색": [
+      "ਰੰਗ",
+      "wd/Q1075",
+      {
+        "entry_language_code": "pa",
+        "form": "𑀭𑀁𑀕",
+        "language": "pra",
+        "relation": "inherited"
+      }
+    ],
+    "설명": [
+      "ਵੇਰਵਾ",
+      "mw/listfiles_description"
+    ],
+    "설정": [
+      "ਸੈਟਿੰਗ",
+      "ui/gtk/2762d4edf524f1a9"
+    ],
+    "셋째": [
+      "ਤੀਜਾ",
+      "wikt-native/Punjabi",
+      {
+        "entry_language": "Punjabi",
+        "form": "तृतीय",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "수량": [
+      "ਕਦਰ",
+      "wikt-native/Punjabi",
+      {
+        "entry_language": "Punjabi",
+        "form": "قدر",
+        "language": "fa-cls",
+        "relation": "borrowed"
+      }
+    ],
+    "시간": [
+      "ਵਕ਼ਤ",
+      "plm/34835/pan-000",
+      {
+        "entry_language_code": "pa",
+        "form": "وقت",
+        "language": "fa-cls",
+        "relation": "borrowed"
+      }
+    ],
+    "언어": [
+      "ਭਾਸ਼ਾ",
+      "mw/pagelang-language",
+      {
+        "entry_language": "Punjabi",
+        "form": "भाषा",
+        "language": "sa",
+        "relation": "derived"
+      }
+    ],
+    "연결됨": [
+      "ਕੁਨੈਕਟ ਹੈ",
+      "ui/gtk/f357a636d8d50424"
+    ],
+    "열기": [
+      "ਖੋਲ੍ਹੋ",
+      "ui/gtk/37641390454eacb7"
+    ],
+    "예제": [
+      "ਉਦਾਹਰਨਾਂ",
+      "ui/nautilus/9538a137951cd508"
+    ],
+    "오류": [
+      "ਗਲਤੀ",
+      "ui/gtk/dc45e90c35588b8b"
+    ],
+    "오른쪽": [
+      "ਸੱਜੇ",
+      "ui/gtk/4a89e5ce60013949"
+    ],
+    "왼쪽": [
+      "ਖੱਬੇ",
+      "ui/gtk/ee2d65d716bcff19"
+    ],
+    "이름": [
+      "ਨਾਂ",
+      "wd/Q82799",
+      {
+        "entry_language": "Punjabi",
+        "form": "नामन्",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "인수": [
+      "ਆਰਗੂਮੈਂਟ",
+      "ui/glib/ba23e6e8b44596bf"
+    ],
+    "자바": [
+      "ਜਾਵਾ ਪ੍ਰੋਗਰਾਮਿੰਗ ਭਾਸ਼ਾ",
+      "wd/Q251"
+    ],
+    "접두": [
+      "ਅਗੇਤਰ",
+      "mw/interwiki-prefix-label"
+    ],
+    "중지": [
+      "ਰੋਕੋ",
+      "ui/gtk/6ffda5fd75fe43e2"
+    ],
+    "지금": [
+      "ਹੁਣੇ",
+      "ui/gtk/14b30289393fb03b"
+    ],
+    "창": [
+      "ਵਿੰਡੋ",
+      "ui/gtk/528cf8107333e52d"
+    ],
+    "첫째": [
+      "ਪਹਿਲਾ",
+      "wikt/first",
+      {
+        "entry_language": "Punjabi",
+        "form": "𑀧𑀳𑀺𑀮",
+        "language": "pra-pai",
+        "relation": "inherited"
+      }
+    ],
+    "초": [
+      "ਸਕਿੰਟ",
+      "cldr/duration-second"
+    ],
+    "출력": [
+      "ਆਉਟਪੁੱਟ",
+      "ui/gtk/84220478db5f0902"
+    ],
+    "파이썬": [
+      "ਪਾਈਥਨ",
+      "wd/Q28865"
+    ],
+    "파일": [
+      "ਫਾਇਲ",
+      "ui/gtk/ba8235817b8cc2e5"
+    ],
+    "판번호": [
+      "ਵਰਜਨ",
+      "mw/version-software-version"
+    ],
+    "플래그": [
+      "ਚਿੰਨ੍ਹ",
+      "ui/gtk/c2bab480a2dd1121",
+      {
+        "entry_language_code": "pa",
+        "form": "चिह्न",
+        "language": "sa",
+        "relation": "learned borrowing"
+      }
+    ],
+    "하나": [
+      "ਇੱਕ",
+      "wikt/one"
+    ],
+    "화면": [
+      "ਸਕਰੀਨ",
+      "ui/gtk/ae7e01f36b8da1ac"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/176e8c515ba16d7e": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "wikt/development": {
+      "url": "https://en.wiktionary.org/wiki/development#English"
+    },
+    "wikt-native/Punjabi/ਸੀਂ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A8%B8%E0%A9%80%E0%A8%82#Punjabi",
+      "language": "pa"
+    },
+    "ui/gtk/696dcda53f7e14ba": {
+      "component": "po",
+      "context": "",
+      "korean": "경로",
+      "msgid": "Path",
+      "roles": [
+        "경로"
+      ]
+    },
+    "wikt/machine": {
+      "url": "https://en.wiktionary.org/wiki/machine#English"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt-native/Punjabi/ਮੁਲਕ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A8%AE%E0%A9%81%E0%A8%B2%E0%A8%95#Punjabi",
+      "language": "pa"
+    },
+    "ui/gtk/d8431b59d8094cdf": {
+      "component": "po",
+      "context": "",
+      "korean": "너비",
+      "msgid": "Width",
+      "roles": [
+        "너비"
+      ]
+    },
+    "wikt-native/Punjabi/ਚੌਥਾ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A8%9A%E0%A9%8C%E0%A8%A5%E0%A8%BE#Punjabi",
+      "language": "pa"
+    },
+    "ui/gtk/60ccd6be51c892a8": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "높이",
+      "msgid": "Height",
+      "roles": [
+        "높이"
+      ]
+    },
+    "wikt-native/Punjabi/ਪੰਜਵਾਂ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A8%AA%E0%A9%B0%E0%A8%9C%E0%A8%B5%E0%A8%BE%E0%A8%82#Punjabi",
+      "language": "pa"
+    },
+    "ui/gtk/5aed754f0aa692e2": {
+      "component": "po",
+      "context": "",
+      "korean": "닫기",
+      "msgid": "Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt-native/Punjabi/ਦੂਜਾ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A8%A6%E0%A9%82%E0%A8%9C%E0%A8%BE#Punjabi",
+      "language": "pa"
+    },
+    "wikt-native/Punjabi/ਮੁੱਦਾ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A8%AE%E0%A9%81%E0%A9%B1%E0%A8%A6%E0%A8%BE#Punjabi",
+      "language": "pa"
+    },
+    "wikt/documentation": {
+      "url": "https://en.wiktionary.org/wiki/documentation#English"
+    },
+    "ui/gtk/60041dd87409b06f": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "방향",
+      "msgid": "Direction",
+      "roles": [
+        "방향"
+      ]
+    },
+    "ui/gtk/c3d9f540b5890330": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "변환(_C)",
+      "msgid": "_Convert",
+      "roles": [
+        "변환"
+      ]
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "ui/gtk/2762d4edf524f1a9": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "설정",
+      "msgid": "Settings",
+      "roles": [
+        "설정"
+      ]
+    },
+    "wikt-native/Punjabi/ਤੀਜਾ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A8%A4%E0%A9%80%E0%A8%9C%E0%A8%BE#Punjabi",
+      "language": "pa"
+    },
+    "wikt-native/Punjabi/ਕਦਰ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A8%95%E0%A8%A6%E0%A8%B0#Punjabi",
+      "language": "pa"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "ui/gtk/f357a636d8d50424": {
+      "component": "po",
+      "context": "",
+      "korean": "연결됨",
+      "msgid": "Connected",
+      "roles": [
+        "연결됨"
+      ]
+    },
+    "ui/gtk/37641390454eacb7": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "열기(_O)",
+      "msgid": "_Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "ui/nautilus": {
+      "sha256": "cda3f3ef758c682259cec0be96bc6515c03ecd298b798073ad6f03b0faa7c710",
+      "url": "https://download.gnome.org/sources/nautilus/47/nautilus-47.6.tar.xz"
+    },
+    "ui/nautilus/9538a137951cd508": {
+      "component": "po",
+      "context": "",
+      "korean": "예제: ",
+      "msgid": "Examples: ",
+      "roles": [
+        "예제"
+      ]
+    },
+    "ui/gtk/dc45e90c35588b8b": {
+      "component": "po",
+      "context": "",
+      "korean": "오류",
+      "msgid": "Error",
+      "roles": [
+        "오류"
+      ]
+    },
+    "ui/gtk/4a89e5ce60013949": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "오른쪽(_R)",
+      "msgid": "_Right",
+      "roles": [
+        "오른쪽"
+      ]
+    },
+    "ui/gtk/ee2d65d716bcff19": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "왼쪽(_L)",
+      "msgid": "_Left",
+      "roles": [
+        "왼쪽"
+      ]
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "ui/glib": {
+      "sha256": "05c2031f9bdf6b5aba7a06ca84f0b4aced28b19bf1b50c6ab25cc675277cbc3f",
+      "url": "https://download.gnome.org/sources/glib/2.82/glib-2.82.5.tar.xz"
+    },
+    "ui/glib/ba23e6e8b44596bf": {
+      "component": "po",
+      "context": "",
+      "korean": "인수:\n",
+      "msgid": "Arguments:\n",
+      "roles": [
+        "인수"
+      ]
+    },
+    "wd/Q251": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q251.json",
+      "revision": 2582093256
+    },
+    "ui/gtk/6ffda5fd75fe43e2": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "중지(_S)",
+      "msgid": "_Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "ui/gtk/14b30289393fb03b": {
+      "component": "po",
+      "context": "",
+      "korean": "지금(_N)",
+      "msgid": "_Now",
+      "roles": [
+        "지금"
+      ]
+    },
+    "ui/gtk/528cf8107333e52d": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "창",
+      "msgid": "Window",
+      "roles": [
+        "창"
+      ]
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "ui/gtk/84220478db5f0902": {
+      "component": "po",
+      "context": "",
+      "korean": "출력",
+      "msgid": "output",
+      "roles": [
+        "출력"
+      ]
+    },
+    "wd/Q28865": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q28865.json",
+      "revision": 2579905709
+    },
+    "ui/gtk/ba8235817b8cc2e5": {
+      "component": "po",
+      "context": "",
+      "korean": "파일",
+      "msgid": "File",
+      "roles": [
+        "파일"
+      ]
+    },
+    "ui/gtk/c2bab480a2dd1121": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "플래그",
+      "msgid": "Flags",
+      "roles": [
+        "플래그"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "ui/gtk/ae7e01f36b8da1ac": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "화면",
+      "msgid": "Screen",
+      "roles": [
+        "화면"
+      ]
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_ਅੱਖਰ",
+      "subject_role": "단어",
+      "attestation": [
+        "ਅੱਖਰ",
+        "wikt-native/Punjabi",
+        {
+          "entry_language": "Punjabi",
+          "form": "ਅਖਰੁ\n",
+          "language": "inc-opa",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Punjabi/ਅੱਖਰ": {
+          "url": "https://en.wiktionary.org/wiki/%E0%A8%85%E0%A9%B1%E0%A8%96%E0%A8%B0#Punjabi",
+          "language": "pa"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_ਭਾਸ਼ਾ",
+      "subject_role": "언어",
+      "attestation": [
+        "ਭਾਸ਼ਾ",
+        "mw/pagelang-language",
+        {
+          "entry_language": "Punjabi",
+          "form": "भाषा",
+          "language": "sa",
+          "relation": "derived"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

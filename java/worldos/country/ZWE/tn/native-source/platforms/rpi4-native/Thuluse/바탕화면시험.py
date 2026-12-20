@@ -61,7 +61,7 @@ def dirisa():
             까지('한글 읽'.encode(),Baya_ka_Tekatekanyo_Boleng); 까지(b'jkoros-native> ',Baya_ka_Tekatekanyo_Boleng)
             Baya_ka_Tekatekanyo_Boleng=len(대화기록); 글자입력('help ko\n')
             까지('한/영 taetsi_Boleng, Shift+Space 또는 F9'.encode(),Baya_ka_Tekatekanyo_Boleng); 까지(b'jkoros-native> ',Baya_ka_Tekatekanyo_Boleng)
-            Baya_ka_Tekatekanyo_Boleng=len(대화기록); 글자입력('clear\necho "VNC 한글 입력 😀"\n'); 까지('VNC 한글 입력 😀\r\n'.encode(),Baya_ka_Tekatekanyo_Boleng)
+            Baya_ka_Tekatekanyo_Boleng=len(대화기록); 글자입력('clear\necho "VNC 한글 Tsenya 😀"\n'); 까지('VNC 한글 Tsenya 😀\r\n'.encode(),Baya_ka_Tekatekanyo_Boleng)
             Baya_ka_Tekatekanyo_Boleng=len(대화기록); 누름값(0xffe3); 누름값(ord('u')); 누름값(ord('u'),False); 누름값(0xffe3,False); 글자입력('echo CONTROL_OK\n'); 까지(b'\r\nCONTROL_OK\r\n',Baya_ka_Tekatekanyo_Boleng)
             # A shared clipboard is not a paste command. Require explicit Ctrl+Shift+V.
             peelodimamaretswa_Boleng='echo "kgomaretsa_Boleng 완료"\n'.encode(); Baya_ka_Tekatekanyo_Boleng=len(대화기록)

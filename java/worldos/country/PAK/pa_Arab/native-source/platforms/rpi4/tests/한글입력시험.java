@@ -19,11 +19,11 @@ public class 한글입력시험 {
             فائل_مینوں_پڑھو_eb81d7d9.setFont(فانٹ_قدر.deriveFont(16f)); 입력.setFont(فانٹ_قدر);
             입력.enableInputMethods(true);
             입력.addActionListener(واقعہ -> {
-                String 결과 = 입력.getText().trim();
+                String نَتِیجَہ = 입력.getText().trim();
                 try {
-                    Files.writeString(Path.of(System.getProperty("user.home"), "한글입력검증.txt"), 결과, StandardCharsets.UTF_8);
+                    Files.writeString(Path.of(System.getProperty("user.home"), "한글입력검증.txt"), نَتِیجَہ, StandardCharsets.UTF_8);
                 } catch (Exception نقص) { throw new RuntimeException(نقص); }
-                System.out.println("JKOROS_HANGUL_RESULT " + Base64.getEncoder().encodeToString(결과.getBytes(StandardCharsets.UTF_8)));
+                System.out.println("JKOROS_HANGUL_RESULT " + Base64.getEncoder().encodeToString(نَتِیجَہ.getBytes(StandardCharsets.UTF_8)));
             });
             ورژن_قدر.add(فائل_مینوں_پڑھو_eb81d7d9, BorderLayout.NORTH); ورژن_قدر.add(입력, BorderLayout.CENTER);
             کھڑکی.add(ورژن_قدر); کھڑکی.setSize(850, 230); کھڑکی.setLocation(100, 100);

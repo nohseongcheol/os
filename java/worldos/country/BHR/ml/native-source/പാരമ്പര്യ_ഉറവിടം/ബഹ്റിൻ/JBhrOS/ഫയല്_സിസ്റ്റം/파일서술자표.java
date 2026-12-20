@@ -52,7 +52,7 @@ public final class 파일서술자표 {
         return 읽을크기;
     }
 
-    public int നീക്കുക_പദവി(int സൂചിക, int 거리, int പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം) {
+    public int നീക്കുക_പദവി(int സൂചിക, int അകലം, int പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം) {
         서술자 എന്_ട്രി_മൂല്യം = 서술자들.get(Integer.valueOf(സൂചിക));
         if (എന്_ട്രി_മൂല്യം == null) {
             return -9;
@@ -67,7 +67,7 @@ public final class 파일서술자표 {
         } else {
             return -22;
         }
-        int 새위치 = నేపథ్యం_മൂല്യം + 거리;
+        int 새위치 = నేపథ్యం_മൂല്യം + അകലം;
         if (새위치 < 0) {
             return -22;
         }

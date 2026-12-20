@@ -6,7 +6,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Queue;
 import Azerbeycan.JAzeOS.기억공간.쪽관리자;
-import Azerbeycan.JAzeOS.파일체계.파일서술자표;
+import Azerbeycan.JAzeOS.Pergala_Pelan.파일서술자표;
 
 /** 과정 식별자와 라운드로빈 준비 대기열을 관리한다. */
 public final class 배정기 {

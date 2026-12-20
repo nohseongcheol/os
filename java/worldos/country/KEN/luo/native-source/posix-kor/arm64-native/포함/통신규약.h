@@ -38,13 +38,13 @@ typedef char 인터넷통신주소배치검사[(offsetof(struct 인터넷통신�
 extern "C" {
 #endif
 int 통신종단점만들기(int 주소갈래, int 통신방식, int 전송규약);
-int 통신주소묶기(int 종단, const struct 통신주소 *주소, 통신주소길이형 길이);
-intptr_t 자료전문보내기(int 종단, const void *자료, size_t 개수, int 선택, const struct 통신주소 *주소, 통신주소길이형 길이);
-intptr_t 자료전문받기(int 종단, void *자료, size_t 개수, int 선택, struct 통신주소 *주소, 통신주소길이형 *길이);
-int 통신주소읽기(int 종단, struct 통신주소 *주소, 통신주소길이형 *길이);
-int 통신연결하기(int 종단, const struct 통신주소 *주소, 통신주소길이형 길이);
+int 통신주소묶기(int 종단, const struct 통신주소 *주소, 통신주소길이형 Bor);
+intptr_t 자료전문보내기(int 종단, const void *자료, size_t 개수, int 선택, const struct 통신주소 *주소, 통신주소길이형 Bor);
+intptr_t 자료전문받기(int 종단, void *자료, size_t 개수, int 선택, struct 통신주소 *주소, 통신주소길이형 *Bor);
+int 통신주소읽기(int 종단, struct 통신주소 *주소, 통신주소길이형 *Bor);
+int 통신연결하기(int 종단, const struct 통신주소 *주소, 통신주소길이형 Bor);
 int 통신연결기다리기(int 종단, int 대기수);
-int 통신연결받기(int 종단, struct 통신주소 *주소, 통신주소길이형 *길이);
+int 통신연결받기(int 종단, struct 통신주소 *주소, 통신주소길이형 *Bor);
 
 int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
 int pk_listen(int fd, int backlog);

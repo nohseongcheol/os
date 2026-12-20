@@ -1,4 +1,4 @@
-#include "파일규약.h"
+#include "파일호출규약.h"
 #include "호출.h"
 static int 초기화값;
 static volatile int 초기화씨 = 72;

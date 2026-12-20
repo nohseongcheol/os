@@ -18,18 +18,18 @@ public final class 호스트하드웨어 implements 하드웨어 {
 
     @Override
     public int 포트바이트읽기(int 포트번호) {
-        Integer 값 = 포트값.get(Integer.valueOf(포트번호));
-        return 값 == null ? 0 : 값.intValue();
+        Integer ⴰⵣⴰⵍ = 포트값.get(Integer.valueOf(포트번호));
+        return ⴰⵣⴰⵍ == null ? 0 : ⴰⵣⴰⵍ.intValue();
     }
 
     @Override
-    public void 포트바이트쓰기(int 포트번호, int 값) {
-        포트값.put(Integer.valueOf(포트번호), Integer.valueOf(값 & 0xff));
+    public void 포트바이트쓰기(int 포트번호, int ⴰⵣⴰⵍ) {
+        포트값.put(Integer.valueOf(포트번호), Integer.valueOf(ⴰⵣⴰⵍ & 0xff));
     }
 
     @Override
     public void 중앙처리장치멈춤() {
-        // 호스트 시험에서는 다음 사건을 기다리지 않고 즉시 반환한다.
+        // 호스트 시험에서는 ⵓⴹⴼⵉⵕ 사건을 기다리지 않고 즉시 반환한다.
     }
 
     public String 직렬기록() {

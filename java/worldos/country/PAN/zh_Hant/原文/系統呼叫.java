@@ -14,7 +14,7 @@ public final class 系統呼叫 {
     public static RandomAccessFile 開啟(String 路徑, String 方式) throws IOException {
         return new RandomAccessFile(路徑, 方式);
     }
-    public static int 讀取(RandomAccessFile 檔案, byte[] 資料) throws IOException {
+    public static int 讀取位元組(RandomAccessFile 檔案, byte[] 資料) throws IOException {
         return 檔案.read(資料);
     }
     public static void 寫入(RandomAccessFile 檔案, byte[] 資料) throws IOException {

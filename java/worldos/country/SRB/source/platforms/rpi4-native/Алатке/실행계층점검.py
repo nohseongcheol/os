@@ -27,7 +27,7 @@ def Покрени():
         'дозвола_чек': '''public class дозвола_чек {
  public static void main(String[] Аргументи) {
   System.out.println("EL0_PROBE_READY");
-  int 수 = 0; while (true) { 수++; }
+  int број = 0; while (true) { број++; }
  }
 }''',
         'Мрежа_чек': '''import java.net.*;
@@ -184,7 +184,7 @@ public class 수신점검 {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(евиденција_ред)
                 послати('java 창예제\n'.encode())
-                받기('GUI 예제 Припремити: 창예제\r\n'.encode(), 처음)
+                받기('GUI Примери Припремити: 창예제\r\n'.encode(), 처음)
                 처음 = len(евиденција_ред)
                 послати(bytes([30, 2, 1, 0, 0, 0, 0]))
                 받기(처음=처음)

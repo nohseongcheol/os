@@ -34,7 +34,7 @@ Arhiw_baha 파일을 받은 경우 먼저 `gzip -dk faýl_girizmeklik_at.img.gz`
 
 simli_baha 네트워크는 DHCP로 구성한다. Wi-Fi는 `/home/user/.config/jkoros/wifi.conf`에 `wpa_supplicant` 설정을 넣고 Faýl 권한을 600으로 설정한 Yza_baha 재부팅한다. 국가 코드와 SSID·인증 방식은 사용하는 무선망에 맞춰 지정한다. 현재 niýet 인터페이스는 `wlan0`이다.
 
-인터넷 Birikme 후 NTP로 시간을 맞춘다. Pi 4에 별도 RTC가 없을 때는 이전 çyk_programma 시각 또는 düz_surat düz_ulgam 시각에서 시작하므로, HTTPS 이용 전 hakyky_maglumat 시각이 맞는지 확인한다. redaktirle_baha 창을 닫아도 penjire 관리자는 계속 실행된다.
+인터넷 Birikme 후 NTP로 시간을 맞춘다. Pi 4에 별도 RTC가 없을 때는 이전 çyk_programma 시각 또는 düz_surat düz_ulgam 시각에서 시작하므로, HTTPS 이용 전 hakyky_maglumat 시각이 맞는지 확인한다. redaktirle_baha 창을 닫아도 penjire 관리자는 Dowam_et 실행된다.
 
 정상 종료는 `sudo poweroff`다. 부팅 파티션의 `cmdline.txt`에 `jkoros.desktop=off`를 추가하면 그래픽 환경을 시작하지 않는다. 직렬 콘솔은 GPIO UART이며 Bluetooth 대신 PL011을 사용하도록 설정했다.
 
@@ -61,7 +61,7 @@ javac 인사.java
 java 인사
 ```
 
-`make run`은 기존 `build/manual-user.img`를 사용하고, 없을 때만 새 2 GiB maglumat 이미지를 만든다. 다른 maglumat 이미지는 `python3 tools/run_qemu.py --data /Ýol/maglumat.img`로 지정한다. VNC는 호스트의 `127.0.0.1:5901`에서만 수신한다. 포트가 사용 중이면 `--vnc-port 5902`로 변경하고 생성된 `build/qemu-5902.remmina`에 연결한다. 정상 종료는 게스트에서 `sudo poweroff`다. Remmina 창을 닫아도 QEMU는 계속 실행된다.
+`make run`은 기존 `build/manual-user.img`를 사용하고, 없을 때만 새 2 GiB maglumat 이미지를 만든다. 다른 maglumat 이미지는 `python3 tools/run_qemu.py --data /Ýol/maglumat.img`로 지정한다. VNC는 호스트의 `127.0.0.1:5901`에서만 수신한다. 포트가 사용 중이면 `--vnc-port 5902`로 변경하고 생성된 `build/qemu-5902.remmina`에 연결한다. 정상 종료는 게스트에서 `sudo poweroff`다. Remmina 창을 닫아도 QEMU는 Dowam_et 실행된다.
 
 기존 `-display none`과 `jkoros.desktop=off` 조합은 그래픽 장치와 X 서버가 없는 터미널 전용 실행이다. 이 상태에서 `JFrame`을 만들면 `HeadlessException`이 발생한다. `DISPLAY=:0`만 지정하거나 `-Djava.awt.headless=false`만 추가해도 X 서버가 생기지는 않는다.
 
@@ -76,13 +76,13 @@ cd ~/workspace
 java 인사
 ```
 
-이 설정은 `make run`으로 X 서버가 실행된 상태에서만 유효하다. Çeşme 예제 `한국어자바/예제/인사.java`에는 화면이 없으면 터미널 결과만 출력하는 분기도 추가했다. 이미 ulanyjy 폴더에 저장된 예제는 자동으로 덮어쓰지 않는다.
+이 설정은 `make run`으로 X 서버가 실행된 상태에서만 유효하다. Çeşme mysal `한국어자바/mysal/인사.java`에는 화면이 없으면 터미널 결과만 출력하는 분기도 추가했다. 이미 ulanyjy 폴더에 저장된 예제는 자동으로 덮어쓰지 않는다.
 
 `make test-desktop`은 별도 maglumat 이미지에서 hakyky_maglumat Xorg/VNC 화면과 USB 키보드·마우스 입력을 Swing으로 검사한다. esasy Python의 Pillow가 필요하며 결과와 화면 캡처는 `build/verification/desktop*`에 저장된다. 기존 `make test`의 Swing 시험은 Xvfb를 사용하는 별도 자동 시험이다.
 
 ### 한글 입력과 şrift_baha
 
-ýerine_ýetir_buýruk 중인 게스트에서 `sudo poweroff`한 다음, 호스트에서 다시 `make run`하고 위 Remmina 파일로 연결하면 입력기·şrift_baha 수정이 적용된다. 기존 `build/manual-user.img`와 시스템 이미지를 그대로 사용한다. `make image`나 maglumat düz_surat 초기화는 필요하지 않다.
+ýerine_ýetir_buýruk 중인 게스트에서 `sudo poweroff`한 Indiki, 호스트에서 다시 `make run`하고 위 Remmina 파일로 연결하면 입력기·şrift_baha 수정이 적용된다. 기존 `build/manual-user.img`와 시스템 이미지를 그대로 사용한다. `make image`나 maglumat düz_surat 초기화는 필요하지 않다.
 
 VNC 화면 안의 터미널이나 Java 편집기를 클릭하고 **Ctrl+Space**로 한·영을 전환한다. **한/영 açar_baha**도 등록되어 있다. öňünden_kabul_edilen_baha 한글 배열은 두벌식이다. `gksrmf` 키를 누르면 `한글`이 입력된다. esasy 입력기는 영문 상태로 두고 게스트의 입력기로 조합한다. 호스트가 Ctrl+Space를 먼저 처리한다면 VNC 클라이언트의 키보드 잡기 기능을 사용한다.
 
@@ -151,7 +151,7 @@ make verify        # Pi düz_surat 구조와 ARM64 JDK/JRE tassykla
 make release       # gurna_baha düz_surat Arhiw_baha 및 SHA256SUMS 생성
 ```
 
-`proot`는 ptrace가 허용된 düz_ulgam 환경에서 실행한다. 패키지 검증을 끄는 옵션은 사용하지 않는다. 버전 고정 저장소의 패키지 갱신에 따라 다음 düz_ulgam 결과는 달라질 수 있으며, 배포 이미지의 hakyky_maglumat 버전과 해시는 잠금 파일에 기록한다.
+`proot`는 ptrace가 허용된 düz_ulgam 환경에서 실행한다. 패키지 검증을 끄는 옵션은 사용하지 않는다. 버전 고정 저장소의 패키지 갱신에 따라 Indiki düz_ulgam 결과는 달라질 수 있으며, 배포 이미지의 hakyky_maglumat 버전과 해시는 잠금 파일에 기록한다.
 
 시험 결과는 `build/verification/`에 있다. QEMU `virt` 시험은 같은 ARM64 ulanyjy 환경·초기 부팅 코드·Store_baha 구조를 검증하지만, hakyky_maglumat Pi 4의 HDMI·USB·Wi-Fi·SD 드라이버 동작을 대신 검증하지 않는다. 이 저장소에 hakyky_maglumat Pi 4 보드를 연결한 부팅 결과는 아직 없다.
 

@@ -25,8 +25,8 @@ def চালনা():
             while 확인표시 not in ডাটা:
                 if time.monotonic()>শেষ_করা_অফসেট or প্রসেস.poll() is not None: raise AssertionError('UART timeout/exit: '+ডাটা.decode('utf-8','replace'))
                 for 누름값,_ in 준비살피미.select(.1):
-                    조각=누름값.fileobj.read(4096)
-                    if 조각: ডাটা.extend(조각); 대화기록.extend(조각)
+                    খণ্ড=누름값.fileobj.read(4096)
+                    if খণ্ড: ডাটা.extend(খণ্ড); 대화기록.extend(খণ্ড)
                 if b'PANIC:' in ডাটা or b'FAIL ' in ডাটা: raise AssertionError(ডাটা)
             return ডাটা.decode('utf-8','replace').replace('\r\n','\n')
         def পাঠান(ডাটা, 확인표시=b'jkoros-native> '):
@@ -72,11 +72,11 @@ def চালনা():
             শেল('echo recovered | wc -c','10\n')
             শেল("python -c 'import jkoros; print(jkoros.read("+'"/작업/অ্যাপ_f5044b9b.txt"'+"))'",'456','exit 0')
             শেল('cd /; javac Hello.java','Compiled:','exit 0')
-            শেল('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in নথির_নাম('/작업/자바.txt')
+            শেল('java Hello > /작업/জাভা.txt'); assert '안녕하세요'.encode() in নথির_নাম('/작업/জাভা.txt')
             শেল('cd 작업; echo "echo script > 실행결과" > আদেশ.sh; echo "false || echo recovered >> 실행결과" >> আদেশ.sh; sh আদেশ.sh')
             assert নথির_নাম('실행결과')==b'script\nrecovered\n'
             শেল('rm 실행결과; echo "exit 7" > প্রস্থান_অ্যাপ.sh; sh প্রস্থান_অ্যাপ.sh; echo $?','7\n')
-            শেল('rm প্রস্থান_অ্যাপ.sh আদেশ.sh অ্যাপ_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            শেল('rm প্রস্থান_অ্যাপ.sh আদেশ.sh অ্যাপ_f5044b9b.txt জাভা.txt 인사.txt; cd /; rmdir 작업')
             বৈধকরণ_রিপোর্ট['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             শেল('echo history-proof','history-proof')
             পরিমাপ=পাঠান(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert পরিমাপ.count('history-proof')>=2, পরিমাপ

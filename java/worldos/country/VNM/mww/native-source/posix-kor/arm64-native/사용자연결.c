@@ -35,26 +35,26 @@ int pk_accept(int fd,struct pk_sockaddr *address,pk_socklen_t *length){return �
 int 통신종단점만들기(int 주소갈래,int 통신방식,int 전송규약) {
     return 결과검사(사용자호출(32,주소갈래,통신방식,전송규약,0,0,0));
 }
-int 통신주소묶기(int 종단,const struct 통신주소 *주소,통신주소길이형 길이) {
-    return 결과검사(사용자호출(33,종단,(uintptr_t)주소,길이,0,0,0));
+int 통신주소묶기(int 종단,const struct 통신주소 *주소,통신주소길이형 qhov_ntev) {
+    return 결과검사(사용자호출(33,종단,(uintptr_t)주소,qhov_ntev,0,0,0));
 }
-intptr_t 자료전문보내기(int 종단,const void *자료,size_t 개수,int 선택,const struct 통신주소 *주소,통신주소길이형 길이) {
-    return 결과검사(사용자호출(34,종단,(uintptr_t)자료,개수,선택,(uintptr_t)주소,길이));
+intptr_t 자료전문보내기(int 종단,const void *자료,size_t 개수,int 선택,const struct 통신주소 *주소,통신주소길이형 qhov_ntev) {
+    return 결과검사(사용자호출(34,종단,(uintptr_t)자료,개수,선택,(uintptr_t)주소,qhov_ntev));
 }
-intptr_t 자료전문받기(int 종단,void *자료,size_t 개수,int 선택,struct 통신주소 *주소,통신주소길이형 *길이) {
-    return 결과검사(사용자호출(35,종단,(uintptr_t)자료,개수,선택,(uintptr_t)주소,(uintptr_t)길이));
+intptr_t 자료전문받기(int 종단,void *자료,size_t 개수,int 선택,struct 통신주소 *주소,통신주소길이형 *qhov_ntev) {
+    return 결과검사(사용자호출(35,종단,(uintptr_t)자료,개수,선택,(uintptr_t)주소,(uintptr_t)qhov_ntev));
 }
-int 통신주소읽기(int 종단,struct 통신주소 *주소,통신주소길이형 *길이) {
-    return 결과검사(사용자호출(36,종단,(uintptr_t)주소,(uintptr_t)길이,0,0,0));
+int 통신주소읽기(int 종단,struct 통신주소 *주소,통신주소길이형 *qhov_ntev) {
+    return 결과검사(사용자호출(36,종단,(uintptr_t)주소,(uintptr_t)qhov_ntev,0,0,0));
 }
-int 통신연결하기(int 종단,const struct 통신주소 *주소,통신주소길이형 길이) {
-    return 결과검사(사용자호출(37,종단,(uintptr_t)주소,길이,0,0,0));
+int 통신연결하기(int 종단,const struct 통신주소 *주소,통신주소길이형 qhov_ntev) {
+    return 결과검사(사용자호출(37,종단,(uintptr_t)주소,qhov_ntev,0,0,0));
 }
 int 통신연결기다리기(int 종단,int 대기수) {
     return 결과검사(사용자호출(38,종단,대기수,0,0,0,0));
 }
-int 통신연결받기(int 종단,struct 통신주소 *주소,통신주소길이형 *길이) {
-    return 결과검사(사용자호출(39,종단,(uintptr_t)주소,(uintptr_t)길이,0,0,0));
+int 통신연결받기(int 종단,struct 통신주소 *주소,통신주소길이형 *qhov_ntev) {
+    return 결과검사(사용자호출(39,종단,(uintptr_t)주소,(uintptr_t)qhov_ntev,0,0,0));
 }
 
 /* 파일 함수도 독립된 한국어 함수 심볼로 제공한다. */

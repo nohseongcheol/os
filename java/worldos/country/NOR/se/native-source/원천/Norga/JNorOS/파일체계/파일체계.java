@@ -36,7 +36,7 @@ public final class 파일체계 {
         return 파일들.containsKey(정규이름(Namma));
     }
 
-    public 파일정보 정보(String Namma) {
+    public 파일정보 informašuvdna(String Namma) {
         byte[] 자료 = 파일들.get(정규이름(Namma));
         if (자료 == null) {
             return null;
@@ -48,7 +48,7 @@ public final class 파일체계 {
         if (Namma == null) {
             throw new NullPointerException("Fiila 이름이 없습니다.");
         }
-        String 결과 = Namma.startsWith("/") ? Namma.substring(1) : Namma;
-        return 결과.toUpperCase(Locale.ROOT);
+        String boađus = Namma.startsWith("/") ? Namma.substring(1) : Namma;
+        return boađus.toUpperCase(Locale.ROOT);
     }
 }

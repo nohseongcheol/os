@@ -27,25 +27,25 @@ def ᎠᎴᏅᏗᏱ_ᎤᏁᏤᎸᎩ():
     일꾼 = threading.Thread(target=되보내기, daemon=True)
     일꾼.start()
     try:
-        for 종류 in ('elf', 'iso'):
-            기계 = 가상기계(위치 / ('build/kernel.' + 종류), 종류)
+        for ᎢᏳᏍᏗ in ('elf', 'iso'):
+            ᎪᏢᏅᏙᏗ = 가상기계(위치 / ('build/kernel.' + ᎢᏳᏍᏗ), ᎢᏳᏍᏗ)
             try:
                 for 반복 in range(2):
-                    기계.ᎤᏁᏤᎸᎩ('run posixcheck check', ['POSIX FILE CHECK PASS', 'Korean identifiers and C ABI PASS', 'Exit: 0'])
-                    기계.ᎤᏁᏤᎸᎩ('run posixudp ' + str(접속번호), ['POSIX UDP CHECK PASS', 'Exit: 0'])
-                ᎠᎢᏎᏍᏗ = len(기계.ᎸᏛᏁᎸ_ᎪᏪᎳᏅᎢ_ᎤᏓᏅᏅ)
-                기계.직렬.sendall(b'run posixinput\n')
-                기계.기다림('POSIX INPUT READY', ᎠᎢᏎᏍᏗ)
-                기계.직렬.sendall(b'abcdef')
-                출력 = 기계.기다림('jkoros> ', ᎠᎢᏎᏍᏗ)
+                    ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('run posixcheck check', ['POSIX FILE CHECK PASS', 'Korean identifiers and C ABI PASS', 'Exit: 0'])
+                    ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('run posixudp ' + str(접속번호), ['POSIX UDP CHECK PASS', 'Exit: 0'])
+                ᎠᎢᏎᏍᏗ = len(ᎪᏢᏅᏙᏗ.ᎸᏛᏁᎸ_ᎪᏪᎳᏅᎢ_ᎤᏓᏅᏅ)
+                ᎪᏢᏅᏙᏗ.직렬.sendall(b'run posixinput\n')
+                ᎪᏢᏅᏙᏗ.기다림('POSIX INPUT READY', ᎠᎢᏎᏍᏗ)
+                ᎪᏢᏅᏙᏗ.직렬.sendall(b'abcdef')
+                출력 = ᎪᏢᏅᏙᏗ.기다림('jkoros> ', ᎠᎢᏎᏍᏗ)
                 assert 'POSIX INPUT PASS' in 출력 and 'Exit: 0' in 출력, 출력
-                기계.ᎤᏁᏤᎸᎩ('javac Hello.java', ['Exit: 0'])
-                기계.ᎤᏁᏤᎸᎩ('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
-                기계.ᎤᏁᏤᎸᎩ('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                결과[종류] = 기계.ᎸᏛᏁᎸ_ᎪᏪᎳᏅᎢ_ᎤᏓᏅᏅ.decode('utf-8', 'replace')
-                print('PASS:', 종류, 'POSIX ᎠᏍᏆᏂᎪᏙᏗ/공유 위치/삭제 수명/ᎪᏪᎵ_ᏫᏗᎦᏅᏗ ᎠᏓᎦᏎᏍᏙᏗ_ᏧᎬᏩᎶᏗᏯ/UDP/표준 입력/기존 Java', flush=True)
+                ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('javac Hello.java', ['Exit: 0'])
+                ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
+                ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('run hello recovered', ['arg: recovered', 'Exit: 0'])
+                결과[ᎢᏳᏍᏗ] = ᎪᏢᏅᏙᏗ.ᎸᏛᏁᎸ_ᎪᏪᎳᏅᎢ_ᎤᏓᏅᏅ.decode('utf-8', 'replace')
+                print('PASS:', ᎢᏳᏍᏗ, 'POSIX ᎠᏍᏆᏂᎪᏙᏗ/공유 위치/삭제 수명/ᎪᏪᎵ_ᏫᏗᎦᏅᏗ ᎠᏓᎦᏎᏍᏙᏗ_ᏧᎬᏩᎶᏗᏯ/UDP/표준 입력/기존 Java', flush=True)
             finally:
-                기계.ᎯᏍᏚᎲᎦ()
+                ᎪᏢᏅᏙᏗ.ᎯᏍᏚᎲᎦ()
         assert b'posix-udp' in 받은자료 and b'truncate' in 받은자료 and b'' in 받은자료
     finally:
         끝냄.set(); 일꾼.join(timeout=2); ᏗᏯᏙᎯᎯ_ᏧᎬᏩᎶᏗᏯ.close()

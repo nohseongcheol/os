@@ -20,7 +20,7 @@ tabax_kureel dalal: Linux, Python 3.6 이상, JDK 11 이상(`javac --release 8`)
 cd /home/user/jkoros/compiler
 make
 ./build/계산
-echo $?                  # 0이면 예제 시험 성공
+echo $?                  # 0이면 예제 시험 Jaar_na_yoon
 
 python3 컴파일러.py --target linux --entry 계산.daw \
     -o build/계산 예제/계산.java
@@ -28,7 +28,7 @@ python3 컴파일러.py --target linux --entry 계산.daw \
 make test
 ```
 
-`linux` 대상은 Linux의 32비트 def_ndigel 호환 기능이 필요하다. `int 0x80`을 차단하는 샌드박스에서는 `Bad system call`이 발생할 수 있다. 정상 Linux dalal 또는 해당 실행을 허용한 시험 환경에서 실행한다. 시험의 비정상 종료를 통과로 처리하지 않는다.
+`linux` 대상은 Linux의 32비트 def_ndigel 호환 기능이 필요하다. `int 0x80`을 차단하는 샌드박스에서는 `Bad system call`이 발생할 lim 있다. 정상 Linux dalal 또는 해당 실행을 허용한 시험 환경에서 실행한다. 시험의 비정상 종료를 통과로 처리하지 않는다.
 
 진입점은 `static int daw()` 또는 `static void daw()`처럼 인수가 없어야 한다. `--entry 패키지.maas_xëyma.liëey_xëyma`로 선택한다. `int` 반환값은 Linux 프로세스 Génn_jëfekaay 코드가 되며 셸에는 하위 8비트가 보인다. 일반 `main(String[] args)` def_ndigel 환경이나 표준 D_G 라이브러리는 제공하지 않는다.
 
@@ -55,9 +55,9 @@ Java 파일은 필요한 클래스들을 한꺼번에 전달한다. 출력 옆�
 - araf_yu_bennoo_xëyma 리터럴과 `String` Royukaay, `length()` 및 `charAt()`. 문자열은 UTF-16 코드 단위로 저장하고 같은 리터럴은 공유한다. NUL 및 대리쌍도 시험한다.
 - 한국어 maas_xëyma·liëey_xëyma·변수·bara_denc tur_253d1510.
 
-`new Object`, 인스턴스 barabu_denc_ab_joxe_xëyma/liëey_xëyma, 상속/인터페이스, `long/float/double` def_ndigel sëfu_xayma_xëyma, `int[]` 이외 TABLO_xëyma, araf_yu_bennoo_xëyma 동적 결합, Java 표준 daaray_téere, 예외 yokkute_xëyma_dugal_xabaar, 스레드·lëkkale·GC는 미지원이다. 실행에 필요한 미지원 바이트코드나 외부 호출을 발견하면 실패한다. 사용되지 않는 xayma_bi_teew 생성자는 def_ndigel 코드로 만들지 않는다. Java 8 문법이어도 모든 프로그램을 컴파일할 수 있다는 뜻은 아니다.
+`new Object`, 인스턴스 barabu_denc_ab_joxe_xëyma/liëey_xëyma, 상속/인터페이스, `long/float/double` def_ndigel sëfu_xayma_xëyma, `int[]` 이외 TABLO_xëyma, araf_yu_bennoo_xëyma 동적 결합, Java 표준 daaray_téere, 예외 yokkute_xëyma_dugal_xabaar, 스레드·lëkkale·GC는 미지원이다. 실행에 필요한 미지원 바이트코드나 외부 호출을 발견하면 실패한다. 사용되지 않는 xayma_bi_teew 생성자는 def_ndigel 코드로 만들지 않는다. Java 8 문법이어도 모든 프로그램을 컴파일할 lim 있다는 뜻은 아니다.
 
-예외 yëf_xëyma 대신 런타임 njumte 번호로 중단한다. Linux와 jkoros kiy_jariñoo_internet 대상에서는 `100 + àlluwa_tur`로 종료하고 xoox_xëyma 대상에서는 `JKOROS PANIC àlluwa_tur`를 출력하고 정지한다. kiy_jariñoo_internet 프로그램만 종료한 경우 셸은 계속 실행된다.
+예외 yëf_xëyma 대신 런타임 njumte 번호로 중단한다. Linux와 jkoros kiy_jariñoo_internet 대상에서는 `100 + àlluwa_tur`로 종료하고 xoox_xëyma 대상에서는 `JKOROS PANIC àlluwa_tur`를 출력하고 정지한다. kiy_jariñoo_internet 프로그램만 종료한 경우 셸은 Wéyal 실행된다.
 
 | àlluwa_tur | 원인 |
 | --- | --- |
@@ -67,7 +67,7 @@ Java 파일은 필요한 클래스들을 한꺼번에 전달한다. 출력 옆�
 | 4 | 음수 TABLO_xëyma tolluwaay |
 | 5 | TABLO_xëyma 영역 부족 |
 
-TABLO_xëyma 영역은 증가식 할당이며 회수하지 않는다. 재귀 스택의 경계 검사도 아직 없으므로 무제한 재귀를 안전하게 처리하는 런타임은 아니다. 특권 xoox_xëyma 및 신뢰할 수 있는 작은 프로그램용 초기 구현이다.
+TABLO_xëyma 영역은 증가식 할당이며 회수하지 않는다. 재귀 스택의 경계 검사도 아직 없으므로 무제한 재귀를 안전하게 처리하는 런타임은 아니다. 특권 xoox_xëyma 및 신뢰할 lim 있는 작은 프로그램용 초기 구현이다.
 
 ## native 경계와 ABI
 

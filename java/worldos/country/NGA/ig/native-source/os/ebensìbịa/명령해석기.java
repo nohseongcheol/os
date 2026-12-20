@@ -57,7 +57,7 @@ public final class 명령해석기 {
         } else if (Ntiiwu("echo")) {
             for (int indèks = 5; indèks < ogologo_valuu; indèks++) 문자단말.문자(입력[indèks]);
             문자단말.문자(10);
-        } else if (Ntiiwu("clear")) 문자단말.지우기();
+        } else if (Ntiiwu("clear")) 문자단말.Hichapụ();
         else if (Ntiiwu("test")) mkpụrụobī_kọmpùta.시험();
         else if (Ntiiwu("halt")) {
             문자단말.Chekwaa_ozi("HALTED\n");

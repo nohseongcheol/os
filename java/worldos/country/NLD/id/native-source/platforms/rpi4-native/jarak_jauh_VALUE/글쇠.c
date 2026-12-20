@@ -2,7 +2,7 @@
 #include <string.h>
 #include "두벌식표.h"
 static unsigned kontrol_VALUE,tombol_SHIFT,한글;
-typedef struct {unsigned 첫,가운데,끝;} 조합상태;
+typedef struct {unsigned 첫,tengah,끝;} 조합상태;
 static 조합상태 조합,LOG_baris[16];
 static unsigned LOG_COUNT;
 void penerapan_jarak_jauh_Kunci(void){memset(&조합,0,sizeof(조합));LOG_COUNT=0;}
@@ -17,8 +17,8 @@ static void 글넣기(unsigned VALUE){
 static int FIND_entri(const unsigned *entri_Daftar,unsigned 수,unsigned VALUE){for(unsigned 순번=0;순번<수;순번++)if(entri_Daftar[순번]==VALUE)return 순번;return -1;}
 static unsigned FIND_Duplikat(const unsigned LOOKUP_tabel[][3],unsigned 수,unsigned 가,unsigned SECOND_operand){for(unsigned 순번=0;순번<수;순번++)if(LOOKUP_tabel[순번][0]==가&&LOOKUP_tabel[순번][1]==SECOND_operand)return LOOKUP_tabel[순번][2];return 0;}
 static unsigned 조합글(void){
-    if(조합.첫&&조합.가운데)return 0xac00+(FIND_entri(첫소리목록,19,조합.첫)*21+FIND_entri(가운뎃소리목록,21,조합.가운데))*28+(조합.끝?FIND_entri(끝소리목록,28,조합.끝):0);
-    return 조합.첫?조합.첫:조합.가운데;
+    if(조합.첫&&조합.tengah)return 0xac00+(FIND_entri(첫소리목록,19,조합.첫)*21+FIND_entri(가운뎃소리목록,21,조합.tengah))*28+(조합.끝?FIND_entri(끝소리목록,28,조합.끝):0);
+    return 조합.첫?조합.첫:조합.tengah;
 }
 static int 한글넣기(unsigned 글쇠){
     unsigned 자모=0;for(unsigned 순번=0;순번<sizeof(Kunci_Navigasi)/sizeof(Kunci_Navigasi[0]);순번++)if(Kunci_Navigasi[순번][0]==글쇠)자모=Kunci_Navigasi[순번][1];
@@ -26,16 +26,16 @@ static int 한글넣기(unsigned 글쇠){
     unsigned 이전=조합글(),penerapan_VALUE=0;조합상태 전=조합;
     if(LOG_COUNT<16)LOG_baris[LOG_COUNT++]=전;
     if(FIND_entri(첫소리목록,19,자모)>=0){
-        if(조합.첫&&조합.가운데&&!조합.끝&&FIND_entri(끝소리목록,28,자모)>=0)조합.끝=자모;
+        if(조합.첫&&조합.tengah&&!조합.끝&&FIND_entri(끝소리목록,28,자모)>=0)조합.끝=자모;
         else{unsigned overlay_VALUE=FIND_Duplikat(겹끝소리,11,조합.끝,자모);if(조합.끝&&overlay_VALUE)조합.끝=overlay_VALUE;
             else{penerapan_VALUE=이전;penerapan_jarak_jauh_Kunci();조합.첫=자모;LOG_COUNT=1;memset(LOG_baris,0,sizeof(조합상태));}}
     }else if(조합.끝){
-        unsigned 왼쪽=0,RIGHT=조합.끝;for(unsigned 순번=0;순번<11;순번++)if(겹끝소리[순번][2]==조합.끝){왼쪽=겹끝소리[순번][0];RIGHT=겹끝소리[순번][1];break;}
-        조합.끝=왼쪽;penerapan_VALUE=조합글();penerapan_jarak_jauh_Kunci();조합.첫=RIGHT;조합.가운데=자모;LOG_COUNT=2;
+        unsigned kiri=0,RIGHT=조합.끝;for(unsigned 순번=0;순번<11;순번++)if(겹끝소리[순번][2]==조합.끝){kiri=겹끝소리[순번][0];RIGHT=겹끝소리[순번][1];break;}
+        조합.끝=kiri;penerapan_VALUE=조합글();penerapan_jarak_jauh_Kunci();조합.첫=RIGHT;조합.tengah=자모;LOG_COUNT=2;
         memset(LOG_baris,0,2*sizeof(조합상태));LOG_baris[1].첫=RIGHT;
-    }else if(조합.가운데){unsigned overlay_VALUE=FIND_Duplikat(겹가운뎃소리,7,조합.가운데,자모);
-        if(overlay_VALUE)조합.가운데=overlay_VALUE;else{penerapan_VALUE=이전;penerapan_jarak_jauh_Kunci();조합.가운데=자모;LOG_COUNT=1;memset(LOG_baris,0,sizeof(조합상태));}
-    }else 조합.가운데=자모;
+    }else if(조합.tengah){unsigned overlay_VALUE=FIND_Duplikat(겹가운뎃소리,7,조합.tengah,자모);
+        if(overlay_VALUE)조합.tengah=overlay_VALUE;else{penerapan_VALUE=이전;penerapan_jarak_jauh_Kunci();조합.tengah=자모;LOG_COUNT=1;memset(LOG_baris,0,sizeof(조합상태));}
+    }else 조합.tengah=자모;
     if(이전)글넣기(127);if(penerapan_VALUE)글넣기(penerapan_VALUE);unsigned NOW_VALUE=조합글();if(NOW_VALUE)글넣기(NOW_VALUE);return 1;
 }
 void 원격글쇠(unsigned simbol,int tekan_VALUE){
@@ -49,10 +49,10 @@ void 원격글쇠(unsigned simbol,int tekan_VALUE){
     if(한글&&!kontrol_VALUE&&simbol<128&&한글넣기(simbol))return;
     penerapan_jarak_jauh_Kunci();
     if((kontrol_VALUE&&tombol_SHIFT&&(simbol=='t'||simbol=='T'))||simbol==0xffc3||simbol==0xffc9){unsigned char Even[]={30,2,simbol==0xffc3?2:simbol==0xffc9?3:1,0,0,0,0};원격입력넣기(Even,7);return;}
-    const char *특수=simbol==0xff08?"\177":simbol==0xff09?"\t":simbol==0xff0d?"\r":simbol==0xff1b?"\033":
+    const char *Khusus=simbol==0xff08?"\177":simbol==0xff09?"\t":simbol==0xff0d?"\r":simbol==0xff1b?"\033":
         simbol==0xffff?"\033[3~":simbol==0xff50?"\033[H":simbol==0xff57?"\033[F":simbol==0xff51?"\033[D":
         simbol==0xff52?"\033[A":simbol==0xff53?"\033[C":simbol==0xff54?"\033[B":simbol==0xff55?"\033[5~":simbol==0xff56?"\033[6~":0;
-    if(특수){원격입력넣기((const unsigned char*)특수,strlen(특수));return;}
+    if(Khusus){원격입력넣기((const unsigned char*)Khusus,strlen(Khusus));return;}
     unsigned VALUE=(simbol&0xff000000)==0x01000000?simbol&0xffffff:simbol;
     if(VALUE>0x10ffff||(VALUE>=0xd800&&VALUE<=0xdfff)||(simbol>=0xff00&&simbol<0x1000000))return;
     if(kontrol_VALUE){if(VALUE>='a'&&VALUE<='z')VALUE-=96;else if(VALUE>='A'&&VALUE<='Z')VALUE-=64;}

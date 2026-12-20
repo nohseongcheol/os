@@ -2,7 +2,7 @@ import jkoros
 import grupo
 import sys
 
-기존목록 = jkoros.read("/lib/.pip.json")
+listaExistente = jkoros.read("/lib/.pip.json")
 item_CONT_NÚM = 0
 try:
     while True:
@@ -19,7 +19,7 @@ except OSError as erro:
     assert erro.args[0] == 28
 else:
     raise AssertionError("email_região 부족 시 성공하면 안 됩니다.")
-assert jkoros.read("/lib/.pip.json") == 기존목록
+assert jkoros.read("/lib/.pip.json") == listaExistente
 for ÍNDICE in range(4):
     assert jkoros.path_kind("/lib/space%d.py" % ÍNDICE) == 0
 for ÍNDICE in range(item_CONT_NÚM - 2):

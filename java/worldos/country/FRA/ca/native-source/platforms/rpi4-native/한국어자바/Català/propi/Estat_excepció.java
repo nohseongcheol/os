@@ -4,6 +4,6 @@ package Català.propi;
 /** 한국어로 declaració·던지기·잡기를 할 수 있는 Estat_excepció. */
 public class Estat_excepció extends java.lang.IllegalStateException {
     public Estat_excepció() { super(); }
-    public Estat_excepció(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public Estat_excepció(String Descripció) { super(Descripció); }
+    public String Descripció() { return getMessage(); }
 }

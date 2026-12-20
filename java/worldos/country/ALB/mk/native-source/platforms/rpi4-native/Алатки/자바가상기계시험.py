@@ -13,7 +13,7 @@ def Изврши_2():
     출력결과 = Project_корен / 'build/verification/jvm'
     класа_патека = 출력결과 / 'classes'; класа_патека.mkdir(parents=True, exist_ok=True)
     자바꾸러미 = Project_корен / 'dist/jkoros-native-korean.jar'
-    원문목록 = sorted((Project_корен / '시험/자바').rglob('*.java'))
+    원문목록 = sorted((Project_корен / '시험/Java').rglob('*.java'))
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(자바꾸러미), '-d', str(класа_патека)] + [str(низа_податоци) for низа_податоци in 원문목록])
     시험목록 = [('객체시험', ['тапет_VALUE', 'гранка_VALUE', '계산가능']), ('예외시험', []), ('모음시험', []),
              ('가닥시험', ['бројач_VALUE', 'задача_Дејство', 'нишка_VALUE']), ('한글시험', []), ('통신시험', []), ('한국어통신시험', []), ('한국어예외시험', []), ('한글소스', []), ('경계시험', []), ('потврди.꾸러미시험', []), ('진입호환시험', [])]
@@ -27,7 +27,7 @@ def Изврши_2():
             명령인수 = ['python3', str(Project_корен / 'Алатки/Изврши_датотека.py'), str(класа_патека / (Име.replace('.', '/') + '.class'))]
             if '.' in Име: 명령인수 += ['--class-name', Име]
             for 포함항목 in 포함인수: 명령인수 += ['--include', str(класа_патека / (포함항목 + '.class'))]
-            if Име == '한글소스': 명령인수[2] = str(Project_корен / '시험/자바/한글소스.java')
+            if Име == '한글소스': 명령인수[2] = str(Project_корен / '시험/Java/한글소스.java')
             완료량 = subprocess.run(명령인수, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
             реален_мерка = 완료량.stdout.decode('utf-8').replace('\r\n', '\n')
             (출력결과 / (Име + '.log')).write_text(реален_мерка, encoding='utf-8')

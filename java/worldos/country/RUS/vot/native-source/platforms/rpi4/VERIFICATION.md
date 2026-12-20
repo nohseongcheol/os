@@ -8,7 +8,7 @@
 
 ## 배포물
 
-| 파일 | 크기(바이트) | 설명 |
+| 파일 | suuruz(바이트) | 설명 |
 |---|---:|---|
 | `dist/jkoros-rpi4-system.img.gz` | 1,218,093,871 | 압축 시스템 이미지; 해제 후 1,475,747,840 바이트 |
 | `dist/jkoros-user.img.gz` | 18,761,147 | 빈 사용자 자료 이미지; 해제 후 4 GiB |
@@ -25,7 +25,7 @@ ARM64 게스트에서 직접 확인한 버전은 OpenJDK/Javac 25.0.4, Python 3.
 | 검사 | 실제 확인 내용 | 기록 |
 |---|---|---|
 | 호스트 컴파일러 시험 19개 | 기존 AOT 회귀 시험, `.class` 직접 입력, OpenJDK ELF 실행기, JAR 의존성, 상속·리플렉션·람다·스레드·리소스, 경로 이동, 실패 시 기존 출력 보존 | [compiler-tests.log](build/compiler-tests.log) |
-| Pi 이미지 구조 | MBR 경계, FAT 부팅 파티션, Pi 펌웨어, ARM64 커널, Pi 4 DTB, initramfs, SquashFS 및 해시 | [image.json](build/verification/image.json) |
+| Pi 이미지 구조 | MBR raja, FAT 부팅 파티션, Pi 펌웨어, ARM64 커널, Pi 4 DTB, initramfs, SquashFS 및 해시 | [image.json](build/verification/image.json) |
 | ARM64 JDK/JRE | 아카이브 해시와 ELF 아키텍처 검사, 부팅 후 두 런타임의 실제 실행 | [런타임 기록](dist/java-runtimes.json), [seed.log](build/verification/seed.log) |
 | 첫 부팅 | 읽기 전용 시스템, Java 파일·유니코드·예외·객체·스레드·HTTP/TCP·자식 프로세스, Swing, CJK·아랍어·데바나가리 글꼴, Python 파일·스레드·소켓·가상환경·pip, GCC pthread | [seed.log](build/verification/seed.log) |
 | ARM64 실행 파일 생성 | 게스트의 javac/GCC로 Java 프로그램을 ELF 실행기로 묶고 JRE를 동봉; 유효한 JAVA_HOME 없이 실행 성공 | [seed.log](build/verification/seed.log) |

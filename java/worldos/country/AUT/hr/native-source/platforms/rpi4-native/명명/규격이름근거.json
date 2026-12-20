@@ -19,7 +19,7 @@
   "ASSH_PV": "libassh의 공개 Postavke 및 modul_VALUE deklaracija slučaj_VALUE",
   "NDEBUG": "libassh의 공개 Postavke 및 modul_VALUE deklaracija slučaj_VALUE",
   "__BIT": "FreeBSD GENET vanjski_VALUE 헤더가 요구하는 bit_VALUE makro_VALUE",
-  "JKOROS_GENET_TEST": "실물 MMIO 접근을 모의 장치로 바꾸는 시험 međuverzija_sustav slučaj_VALUE",
+  "JKOROS_GENET_TEST": "실물 MMIO 접근을 모의 장치로 바꾸는 Testovi međuverzija_sustav slučaj_VALUE",
   "CONFIG_ASSH_SERVER": "libassh의 공개 Postavke slučaj_VALUE",
   "CONFIG_ASSH_SERVER_AUTH_PASSWORD": "libassh의 공개 Postavke slučaj_VALUE",
   "CONFIG_ASSH_BIGNUM_BUILTIN": "libassh의 공개 Postavke slučaj_VALUE",

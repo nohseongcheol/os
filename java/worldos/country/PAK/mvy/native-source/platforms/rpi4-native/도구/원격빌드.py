@@ -5,7 +5,7 @@ import tempfile
 from 원격설정 import 준비
 
 
-def 원격만들기(기준, 번역기, 묶음도구, 설정, 실행):
+def 원격만들기(기준, 번역기, 묶음도구, سیٹِن٘گہ, 실행):
     출력 = 기준 / 'build/remote'
     출력.mkdir(exist_ok=True)
     준비(기준)
@@ -19,7 +19,7 @@ def 원격만들기(기준, 번역기, 묶음도구, 설정, 실행):
     원본들 += [보안셸 / (이름 + '.c') for 이름 in (
         'ecc_weierstrass', 'cipher_builtin_aes', 'cipher_builtin_arc4', 'cipher_builtin_chachapoly',
         'mac_builtin', 'compress_none', 'cipher_none', 'mac_none', 'sign_none', 'key_none')]
-    인수 = 설정 + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
+    인수 = سیٹِن٘گہ + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
                     '-I', 기준 / '원격', '-I', 출력, '-I', 보안셸,
                     '-I', 암호 / 'inc', '-I', 암호 / 'src', '-isystem', '/usr/include/newlib']
     def 묶기(이름, 경로들, 접두):
@@ -36,7 +36,7 @@ def 원격만들기(기준, 번역기, 묶음도구, 설정, 실행):
     묶기('libassh.a', 원본들, 'assh-')
     (출력 / 'libassh-build.json').write_text(json.dumps({
         'sources': [str(경로.relative_to(기준)) for 경로 in 원본들],
-        'flags': list(map(str, 설정)), 'license': 'LGPL-2.1-or-later',
+        'flags': list(map(str, سیٹِن٘گہ)), 'license': 'LGPL-2.1-or-later',
     }, ensure_ascii=False, indent=2) + '\n')
     베어원문 = [암호 / 'src' / (이름 + '.c') for 이름 in (
         'codec/dec32be', 'codec/enc32be', 'codec/enc64be', 'hash/sha2small',

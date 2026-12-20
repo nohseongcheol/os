@@ -16,8 +16,8 @@ class 네이티브시험(unittest.TestCase):
 
     def akompiraajaa_eejeejetülein(self, eejeejetülein, 추가=None, 성공=True, 대상='linux', 내보냄=None):
         경로들 = []
-        for 이름, alu_ujatüü_ajutuu in dict({'시험': eejeejetülein}, **(추가 or {})).items():
-            wopu_a_ttaaleemüin = self.anaajaalee_ajutuu / (이름 + '.java')
+        for anülia, alu_ujatüü_ajutuu in dict({'시험': eejeejetülein}, **(추가 or {})).items():
+            wopu_a_ttaaleemüin = self.anaajaalee_ajutuu / (anülia + '.java')
             wopu_a_ttaaleemüin.write_text(alu_ujatüü_ajutuu, encoding='utf-8')
             경로들.append(str(wopu_a_ttaaleemüin))
         aluwataaya = [sys.executable, str(컴파일러), '--target', 대상, '--entry', '시험.시작', '-o', str(self.anaajaalee_ajutuu / 'native')]
@@ -77,7 +77,7 @@ class 네이티브시험(unittest.TestCase):
 
     def test_배열과참조(self):
         self.자바대조('''public class 시험 {
-            static int[] 만들기(int 크기) { return new int[크기]; }
+            static int[] 만들기(int Ajaꞌapüin) { return new int[Ajaꞌapüin]; }
             public static int 시작() {
                 int[] 가 = 만들기(8); int[] 나 = 가; int[] 빈것 = new int[0];
                 if (가 != 나 || 가 == null || 빈것.length != 0 || 가[7] != 0) return 99;
@@ -133,7 +133,7 @@ class 네이티브시험(unittest.TestCase):
         선언 = '\n'.join('int ajutuu{} = {};'.format(ee_iyatialujuna, ee_iyatialujuna) for ee_iyatialujuna in range(270))
         덧셈 = '+'.join('ajutuu{}'.format(ee_iyatialujuna) for ee_iyatialujuna in range(270))
         self.자바대조('public class 시험 { public static int 시작() {' + 선언 +
-                    'ajutuu_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'ajutuu269 += 300; return (' + 덧셈 + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [

@@ -127,7 +127,7 @@ class KOBLE_TIL_stasjonær:
         이전단추=0
         try:
             server_VERDI.connect(str(Sti))
-            # opprinnelig_tilstand 협상은 순서대로 끝낸다. 이후 Utgang 가닥만 클라이언트에 쓴다.
+            # opprinnelig_tilstand 협상은 순서대로 끝낸다. Etter Utgang 가닥만 클라이언트에 쓴다.
             klient.sendall(EKSAKT_VERDI(server_VERDI,12))
             versjonsnummer=EKSAKT_VERDI(klient,12)
             if versjonsnummer not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
@@ -153,10 +153,10 @@ class KOBLE_TIL_stasjonær:
                             if Skjult_VERDI:klient.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             klient.sendall(bytes([område_VERDI])+머리)
                             for _ in range(oppføring_ANTALL):
-                                rektangel=EKSAKT_VERDI(server_VERDI,12);가로,vertikal_plassere,폭,높이,koding_VERDI=struct.unpack('>HHHHi',rektangel)
+                                rektangel=EKSAKT_VERDI(server_VERDI,12);가로,vertikal_plassere,폭,høyde,koding_VERDI=struct.unpack('>HHHHi',rektangel)
                                 if koding_VERDI!=0:raise ValueError('unexpected framebuffer encoding: '+str(koding_VERDI))
                                 klient.sendall(rektangel)
-                                남음=폭*높이*화소바이트
+                                남음=폭*høyde*화소바이트
                                 while 남음:
                                     data=EKSAKT_VERDI(server_VERDI,min(남음,65536));klient.sendall(data);남음-=len(data)
                         elif område_VERDI==1:

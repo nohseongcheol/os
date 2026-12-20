@@ -62,7 +62,7 @@ public final class 명령해석기 {
         else if (Príkaz("halt")) {
             SMS_Terminál.Zápis("HALTED\n");
             telefón_VALUE.정지();
-        } else SMS_Terminál.Zápis("알 수 없는 명령입니다. help를 입력하세요.\n");
+        } else SMS_Terminál.Zápis("알 číslo 없는 명령입니다. help를 입력하세요.\n");
     }
 
     static void prijať_AND_zapísať(int VALUE) {

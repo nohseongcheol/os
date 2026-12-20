@@ -21,7 +21,7 @@ public final class түзмөк_маани {
     public static native void Даярдоо_колдонуучу_програм();
     public static native void колдонуучу_тазалоо_мазмуну();
     public static native int топтом_колдонуучу_програм(int киргизме_жазуу_дарек, int 스택주소);
-    public static native int 밀리초();
+    public static native int миллисекунд();
     public static native int 사용자남은밀리초();
     public static native int 실행묶음();
     public static native int 실행묶음크기();

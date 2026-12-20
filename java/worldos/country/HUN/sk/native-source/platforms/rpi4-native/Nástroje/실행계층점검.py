@@ -27,7 +27,7 @@ def Spustiť_2():
         'povolenie_skontrolovať': '''public class povolenie_skontrolovať {
  public static void main(String[] Argumenty) {
   System.out.println("EL0_PROBE_READY");
-  int 수 = 0; while (true) { 수++; }
+  int číslo = 0; while (true) { číslo++; }
  }
 }''',
         'sieť_skontrolovať': '''import java.net.*;
@@ -87,8 +87,8 @@ public class dostať_skontrolovať {
                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
             CHOOSE_položka = selectors.DefaultSelector()
             CHOOSE_položka.register(Proces_VALUE.stdout, selectors.EVENT_READ)
-            def dostať(zobraziť_VALUE_487749b8=b'jkoros-native> ', 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def dostať(zobraziť_VALUE_487749b8=b'jkoros-native> ', 처음=0, Ohraničenie=60):
+                끝 = time.monotonic() + Ohraničenie
                 while zobraziť_VALUE_487749b8 not in LOG_RECORD[처음:]:
                     if time.monotonic() > 끝 or Proces_VALUE.poll() is not None:
                         raise AssertionError('Missing ' + repr(zobraziť_VALUE_487749b8) + '\n' + LOG_RECORD[처음:].decode('utf-8', 'replace'))
@@ -184,7 +184,7 @@ public class dostať_skontrolovať {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(LOG_RECORD)
                 odoslať('java UkážkaOkna\n'.encode())
-                dostať('GUI 예제 Pripraviť: UkážkaOkna\r\n'.encode(), 처음)
+                dostať('GUI príklad Pripraviť: UkážkaOkna\r\n'.encode(), 처음)
                 처음 = len(LOG_RECORD)
                 odoslať(bytes([30, 2, 1, 0, 0, 0, 0]))
                 dostať(처음=처음)

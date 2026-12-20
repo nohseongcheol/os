@@ -69,12 +69,12 @@ def 해상도시험(너비, 높이, miżura_mogħdija):
                 assert żona_VALUE == 너비*높이, żona_VALUE
                 return tpinġija_VALUE
 
-    def ċekk_pel(koordinat_VALUE, 색):
+    def ċekk_pel(koordinat_VALUE, kulur):
         마감 = time.monotonic()+10
         while True:
             tpinġija_VALUE = bitmap_IMAGE()
-            if tpinġija_VALUE.getpixel(koordinat_VALUE) == 색: return tpinġija_VALUE
-            if time.monotonic() > 마감: raise AssertionError((koordinat_VALUE, tpinġija_VALUE.getpixel(koordinat_VALUE), 색))
+            if tpinġija_VALUE.getpixel(koordinat_VALUE) == kulur: return tpinġija_VALUE
+            if time.monotonic() > 마감: raise AssertionError((koordinat_VALUE, tpinġija_VALUE.getpixel(koordinat_VALUE), kulur))
 
     def tella_Fajls(isem, data): trasferiment_VALUE.storbinary('STOR '+isem, io.BytesIO(data))
 
@@ -205,7 +205,7 @@ def serje():
         for invalidu_VALUE in ('0x0', '639x480', '1920x1081', '1921x1080', '1920*1080'):
             miżura = subprocess.run(['python3', str(pprojetta_għerq/'Għodod/eżegwixxa_kmand.py'), '--resolution', invalidu_VALUE], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
             assert miżura.returncode == 2 and b'--resolution' in miżura.stderr
-        subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(miżura_mogħdija), str(pprojetta_għerq/'시험/자바/스윙시험.java')])
+        subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(miżura_mogħdija), str(pprojetta_għerq/'시험/Java/스윙시험.java')])
         for 너비, 높이 in ((1920,1080), (1280,720), (640,480)):
             해상도시험(너비, 높이, miżura_mogħdija); LOG_RECORD['resolutions'].append([너비, 높이])
         LOG_RECORD.update(passed=True, linux_loaded=False, physical_board_tested=False,

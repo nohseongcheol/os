@@ -23,12 +23,12 @@ int 보드기계주소(unsigned char *ኣድራሻ){const unsigned char ዋጋ[]
 void netif_set_link_up(struct netif *መሳርሒ_ዋጋ){መሳርሒ_ዋጋ->flags|=NETIF_FLAG_LINK_UP;}
 void netif_set_link_down(struct netif *መሳርሒ_ዋጋ){መሳርሒ_ዋጋ->flags&=~NETIF_FLAG_LINK_UP;}
 err_t etharp_output(struct netif *መሳርሒ_ዋጋ,struct pbuf *전문,const ip4_addr_t *ኣድራሻ){(void)መሳርሒ_ዋጋ;(void)전문;(void)ኣድራሻ;return ERR_OK;}
-struct pbuf *pbuf_alloc(pbuf_layer ንጻፍ_መሐበሪ,u16_t 수,pbuf_type 종류){
-    (void)ንጻፍ_መሐበሪ;(void)종류;struct pbuf *ሓበሬታ=calloc(1,sizeof(*ሓበሬታ)+수);assert(ሓበሬታ);ሓበሬታ->payload=ሓበሬታ+1;ሓበሬታ->len=ሓበሬታ->tot_len=수;return ሓበሬታ;
+struct pbuf *pbuf_alloc(pbuf_layer ንጻፍ_መሐበሪ,u16_t ቁጽሪ,pbuf_type 종류){
+    (void)ንጻፍ_መሐበሪ;(void)종류;struct pbuf *ሓበሬታ=calloc(1,sizeof(*ሓበሬታ)+ቁጽሪ);assert(ሓበሬታ);ሓበሬታ->payload=ሓበሬታ+1;ሓበሬታ->len=ሓበሬታ->tot_len=ቁጽሪ;return ሓበሬታ;
 }
 u8_t pbuf_free(struct pbuf *ሓበሬታ){free(ሓበሬታ);return 1;}
-err_t pbuf_take(struct pbuf *ሓበሬታ,const void *원본,u16_t 수){assert(수<=ሓበሬታ->len);memcpy(ሓበሬታ->payload,원본,수);return ERR_OK;}
-u16_t pbuf_copy_partial(const struct pbuf *ሓበሬታ,void *መዓልቦ_ዋጋ,u16_t 수,u16_t ኣኺድ){assert(ኣኺድ+수<=ሓበሬታ->len);memcpy(መዓልቦ_ዋጋ,(char*)ሓበሬታ->payload+ኣኺድ,수);return 수;}
+err_t pbuf_take(struct pbuf *ሓበሬታ,const void *원본,u16_t ቁጽሪ){assert(ቁጽሪ<=ሓበሬታ->len);memcpy(ሓበሬታ->payload,원본,ቁጽሪ);return ERR_OK;}
+u16_t pbuf_copy_partial(const struct pbuf *ሓበሬታ,void *መዓልቦ_ዋጋ,u16_t ቁጽሪ,u16_t ኣኺድ){assert(ኣኺድ+ቁጽሪ<=ሓበሬታ->len);memcpy(መዓልቦ_ዋጋ,(char*)ሓበሬታ->payload+ኣኺድ,ቁጽሪ);return ቁጽሪ;}
 static err_t ተቐበል_ርክብ(struct pbuf *ሓበሬታ,struct netif *መሳርሒ_ዋጋ){(void)መሳርሒ_ዋጋ;assert(ሓበሬታ->len==60);assert(((unsigned char*)ሓበሬታ->payload)[0]==0x42);들어온수++;pbuf_free(ሓበሬታ);return ERR_OK;}
 int main(void){
     struct netif መሳርሒ_ዋጋ;memset(&መሳርሒ_ዋጋ,0,sizeof(መሳርሒ_ዋጋ));መሳርሒ_ዋጋ.input=ተቐበል_ርክብ;
@@ -52,3 +52,5 @@ int main(void){
     물리작동=0;assert(물리전송(1,2,0,0)==-1);
     puts("GENET mock PASS: initialization, DMA wrap, full TX, RX bounds, link, MDIO timeout");return 0;
 }
+
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));

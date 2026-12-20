@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import 한국어.자바.*;
+import 한국어.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -21,9 +21,9 @@ public class 통합시험 {
     }
     public static void main(String[] 인수) throws Exception {
         String ليکنه = "한글 日本語 العربية हिन्दी 😀";
-        Path 저장 = Path.of(System.getProperty("user.home"), "باورکړن_اومتوک.txt");
-        دوتنه.لوستل_2(저장, ليکنه);
-        확인(دوتنه.لوستل(저장).equals(ليکنه), "UTF8_FILE");
+        Path خوندي_کړئ = Path.of(System.getProperty("user.home"), "باورکړن_اومتوک.txt");
+        دوتنه.لوستل_2(خوندي_کړئ, ليکنه);
+        확인(دوتنه.لوستل(خوندي_کړئ).equals(ليکنه), "UTF8_FILE");
         확인(문자.코드포인트수("한😀") == 2, "UNICODE");
         확인(문자.لیوی_کول_ارزښت("\u1100\u1161").equals("가"), "NORMALIZATION");
         ارزښت 객체 = new زوی_توکی_ارزښت();
@@ -58,7 +58,7 @@ public class 통합시험 {
                 확인(ليکبڼه_ارزښت.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
                 JTextArea 글상자 = new JTextArea(ليکنه);
                 글상자.setFont(ليکبڼه_ارزښت);
-                JFrame کړکۍ = 화면.کړکۍ("그래픽 검증", 글상자, 800, 240);
+                JFrame کړکۍ = پرده.کړکۍ("그래픽 검증", 글상자, 800, 240);
                 BufferedImage 그림 = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
                 Graphics2D 붓 = 그림.createGraphics();
                 کړکۍ.paint(붓); 붓.dispose();

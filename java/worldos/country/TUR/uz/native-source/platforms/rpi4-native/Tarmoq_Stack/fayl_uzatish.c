@@ -177,3 +177,6 @@ void 파일전송살피기(void) {
     }
     if (응답전송량 == javob_berish_o_lcham) { javob_berish_o_lcham = 응답전송량 = 0; if (tugatish_ilova) ulanishni_uzish(); }
 }
+
+extern __typeof__(fayl_uzatish_boshqaruv) ftp_control __attribute__((alias("fayl_uzatish_boshqaruv")));
+extern __typeof__(파일전송살피기) ftp_poll __attribute__((alias("파일전송살피기")));

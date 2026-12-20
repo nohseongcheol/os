@@ -14,17 +14,17 @@ def poduka_unos_naziv(path):
     """Read this_class, accepting all current constant-pool tags."""
     from kompilator import 자료읽기, 수정유티에프해독, pogreška_u_kompiliranju
     r = 자료읽기(Path(path).read_bytes())
-    if r.수('I') != 0xcafebabe:
+    if r.broj('I') != 0xcafebabe:
         raise pogreška_u_kompiliranju('Java poduka_VALUE 표식이 아님: ' + str(path))
     r.Čitaj(4)
-    pool = [None] * r.수('H')
+    pool = [None] * r.broj('H')
     i = 1
     while i < len(pool):
-        tag = r.수('B')
+        tag = r.broj('B')
         if tag == 1:
-            pool[i] = 수정유티에프해독(r.Čitaj(r.수('H')))
+            pool[i] = 수정유티에프해독(r.Čitaj(r.broj('H')))
         elif tag in (7, 8, 16, 19, 20):
-            pool[i] = r.수('H')
+            pool[i] = r.broj('H')
         elif tag in (3, 4, 9, 10, 11, 12, 17, 18):
             r.Čitaj(4)
         elif tag in (5, 6):
@@ -33,11 +33,11 @@ def poduka_unos_naziv(path):
         elif tag == 15:
             r.Čitaj(3)
         else:
-            raise pogreška_u_kompiliranju('알 수 없는 konstanta_VALUE 종류: ' + str(tag))
+            raise pogreška_u_kompiliranju('알 broj 없는 konstanta_VALUE 종류: ' + str(tag))
         i += 1
     r.Čitaj(2)
     try:
-        name = pool[pool[r.수('H')]]
+        name = pool[pool[r.broj('H')]]
     except (IndexError, TypeError):
         raise pogreška_u_kompiliranju('잘못된 poduka_VALUE Ime Reference')
     if not isinstance(name, str) or any(p in ('', '.', '..') for p in name.split('/')) or '\\' in name:
@@ -55,9 +55,9 @@ def Create_unos(args):
     from kompilator import pogreška_u_kompiliranju
     output = Path(args.output).absolute()
     if ':' in str(output):
-        raise pogreška_u_kompiliranju('Izvrši_naredba Datoteka 경로에는 Java poduka_VALUE PUTANJA 구분자인 콜론(:)을 사용할 수 없음')
+        raise pogreška_u_kompiliranju('Izvrši_naredba Datoteka 경로에는 Java poduka_VALUE PUTANJA 구분자인 콜론(:)을 사용할 broj 없음')
     if output.is_symlink():
-        raise pogreška_u_kompiliranju('출력은 심볼릭 링크일 수 없음')
+        raise pogreška_u_kompiliranju('출력은 심볼릭 링크일 broj 없음')
     inputs = [Path(p).resolve() for p in args.sources]
     dependencies = [Path(p).resolve() for p in args.classpath]
     if output.resolve() in inputs + dependencies:
@@ -86,7 +86,7 @@ def Create_unos(args):
         for i, p in enumerate(inputs + dependencies):
             if p.is_dir():
                 if p == output.parent or p in output.parents:
-                    raise pogreška_u_kompiliranju('Izlaz 디렉터리를 포함한 입력 디렉터리는 사용할 수 없음')
+                    raise pogreška_u_kompiliranju('Izlaz 디렉터리를 포함한 Unos 디렉터리는 사용할 broj 없음')
                 dest = lib / ('dependency-' + str(i))
                 shutil.copytree(str(p), str(dest), symlinks=False)
                 paths.append(str(dest.relative_to(app)))
@@ -106,7 +106,7 @@ def Create_unos(args):
                 shutil.copy2(str(p), str(dest))
                 paths.append(str(dest.relative_to(app)))
             else:
-                raise pogreška_u_kompiliranju('Podrška_VALUE 입력: .java, .class, .jar, poduka_VALUE/리소스 디렉터리')
+                raise pogreška_u_kompiliranju('Podrška_VALUE Unos: .java, .class, .jar, poduka_VALUE/리소스 디렉터리')
             if p.is_file():
                 digests[str(p)] = hashlib.sha256(p.read_bytes()).hexdigest()
         if sources:
@@ -120,7 +120,7 @@ def Create_unos(args):
                 with zipfile.ZipFile(str(app / p)) as z:
                     found = found or entry_file in z.namelist()
         if not found:
-            raise pogreška_u_kompiliranju('unos_p_VALUE 클래스를 찾을 수 없음: ' + args.entry)
+            raise pogreška_u_kompiliranju('unos_p_VALUE 클래스를 찾을 broj 없음: ' + args.entry)
         if args.bundle_runtime:
             runtime = Path(args.bundle_runtime).resolve()
             if not (runtime / 'bin/java').is_file():

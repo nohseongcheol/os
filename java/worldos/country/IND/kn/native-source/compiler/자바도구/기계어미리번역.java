@@ -9,7 +9,7 @@ import java.util.regex.*;
 /** Java ವರ್ಗ_ಮೌಲ್ಯ_55654bf1 파일에서 독립 ARM64 커널용 C 원문을 만든다. ಹೋಸ್ಟ್ JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class ಅನುವಾದ_ದೋಷ extends RuntimeException {
-        ಅನುವಾದ_ದೋಷ(String 설명) { super(설명); }
+        ಅನುವಾದ_ದೋಷ(String ವಿವರ) { super(ವಿವರ); }
     }
     static final class ಡೇಟಾ_ಓದುಗ {
         final byte[] ಡೇಟಾ;
@@ -112,14 +112,14 @@ public final class 기계어미리번역 {
         }
     }
     static final class 함수형식 {
-        final List<String> 인수 = new ArrayList<>();
+        final List<String> ಆರ್ಗ್ಯುಮೆಂಟುಗಳು = new ArrayList<>();
         final String 반환;
         함수형식(String 서술) {
             if (!서술.startsWith("(")) throw new ಅನುವಾದ_ದೋಷ("ಕಾರ್ಯ_ಮೌಲ್ಯ 서술 ದೋಷ: " + 서술);
             int 끝 = 서술.indexOf(')'); if (끝 < 0) throw new ಅನುವಾದ_ದೋಷ("ಕಾರ್ಯ_ಮೌಲ್ಯ 서술 ದೋಷ: " + 서술);
-            인수.addAll(형식읽기(서술.substring(1, 끝)));
+            ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.addAll(형식읽기(서술.substring(1, 끝)));
             List<String> 반환들 = 형식읽기(서술.substring(끝 + 1));
-            if (인수.contains("V") || 반환들.size() != 1) throw new ಅನುವಾದ_ದೋಷ("ಕಾರ್ಯ_ಮೌಲ್ಯ 서술 ದೋಷ: " + 서술);
+            if (ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.contains("V") || 반환들.size() != 1) throw new ಅನುವಾದ_ದೋಷ("ಕಾರ್ಯ_ಮೌಲ್ಯ 서술 ದೋಷ: " + 서술);
             반환 = 반환들.get(0);
         }
     }
@@ -181,7 +181,7 @@ public final class 기계어미리번역 {
         throw new ಅನುವಾದ_ದೋಷ("정수와 ಸ್ಟ್ರಿಂಗ್_ಮೌಲ್ಯ 상수만 ಬೆಂಬಲ_ಮೌಲ್ಯ");
     }
     String 함수원형(ವಿಧಾನ_ಉಲ್ಲೇಖ ಉಲ್ಲೇಖ) {
-        List<String> 인수들 = new ArrayList<>(); int 개수 = new 함수형식(ಉಲ್ಲೇಖ.서술).인수.size();
+        List<String> 인수들 = new ArrayList<>(); int 개수 = new 함수형식(ಉಲ್ಲೇಖ.서술).ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.size();
         for (int 순번 = 0; 순번 < 개수; 순번++) 인수들.add("word a" + 순번);
         return "static word " + ಚಿಹ್ನೆ("method", ಉಲ್ಲೇಖ.부분들()) + "(" + (개수 == 0 ? "void" : String.join(", ", 인수들)) + ")";
     }
@@ -195,11 +195,11 @@ public final class 기계어미리번역 {
         ಡೇಟಾ_ಓದುಗ ಓದುಗ_ಮೌಲ್ಯ = new ಡೇಟಾ_ಓದುಗ(ಮುಖ್ಯ_ಸಂದೇಶ_ಡೇಟಾ); int 쌓임깊이 = ಓದುಗ_ಮೌಲ್ಯ.두바이트(), 지역변수수 = ಓದುಗ_ಮೌಲ್ಯ.두바이트();
         ಡೇಟಾ_ಓದುಗ ಆದೇಶ_ಡೇಟಾ = new ಡೇಟಾ_ಓದುಗ(ಓದುಗ_ಮೌಲ್ಯ.ಓದು(ಓದುಗ_ಮೌಲ್ಯ.네바이트()));
         if (ಓದುಗ_ಮೌಲ್ಯ.두바이트() != 0) throw new ಅನುವಾದ_ದೋಷ("try/catch/finally 미지원");
-        함수형식 ಸ್ವರೂಪ_ಮೌಲ್ಯ = new 함수형식(ಕಾರ್ಯ_ಮೌಲ್ಯ.서술); if (지역변수수 < ಸ್ವರೂಪ_ಮೌಲ್ಯ.인수.size()) throw new ಅನುವಾದ_ದೋಷ("매개변수보다 적은 ಸ್ಥಳೀಯ_ವ್ಯಾಪ್ತಿ 변수");
+        함수형식 ಸ್ವರೂಪ_ಮೌಲ್ಯ = new 함수형식(ಕಾರ್ಯ_ಮೌಲ್ಯ.서술); if (지역변수수 < ಸ್ವರೂಪ_ಮೌಲ್ಯ.ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.size()) throw new ಅನುವಾದ_ದೋಷ("매개변수보다 적은 ಸ್ಥಳೀಯ_ವ್ಯಾಪ್ತಿ 변수");
         ವರ್ಗ_ಡೇಟಾ ವರ್ಗ_ಮೌಲ್ಯ_55654bf1 = 클래스들.get(ಕಾರ್ಯ_ಮೌಲ್ಯ.ಮಾಲೀಕ_ಮೌಲ್ಯ);
         List<String> ಔಟ್_ಪುಟ್ = new ArrayList<>(); ಔಟ್_ಪುಟ್.add(함수원형(ಕಾರ್ಯ_ಮೌಲ್ಯ) + " {");
         ಔಟ್_ಪುಟ್.add("word s[" + Math.max(쌓임깊이, 1) + "], l[" + Math.max(지역변수수, 1) + "] = {0}, a,b,c,d; size_t sp = 0;");
-        for (int 순번 = 0; 순번 < ಸ್ವರೂಪ_ಮೌಲ್ಯ.인수.size(); 순번++) ಔಟ್_ಪುಟ್.add("l[" + 순번 + "] = a" + 순번 + ";");
+        for (int 순번 = 0; 순번 < ಸ್ವರೂಪ_ಮೌಲ್ಯ.ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.size(); 순번++) ಔಟ್_ಪುಟ್.add("l[" + 순번 + "] = a" + 순번 + ";");
         Set<Integer> 경계들 = new HashSet<>(), ಶಾಖೆ_ಪಟ್ಟಿ = new HashSet<>();
         String[] 비교들 = {"==", "!=", "<", ">=", ">", "<=", "==", "!="};
         while (ಆದೇಶ_ಡೇಟಾ.ಸ್ಥಾನ < ಆದೇಶ_ಡೇಟಾ.ಡೇಟಾ.length) {
@@ -242,9 +242,9 @@ public final class 기계어미리번역 {
                 while (ಆದೇಶ_ಡೇಟಾ.ಸ್ಥಾನ % 4 != 0) ಆದೇಶ_ಡೇಟಾ.한바이트();
                 int ಅಕ್ಷಮ_ಬೆಲೆ = ಆದೇಶ_ಡೇಟಾ.네바이트(); ಔಟ್_ಪುಟ್.add("a = POP();");
                 if (ಆಜ್ಞೆ == 170) {
-                    int 아래 = ಆದೇಶ_ಡೇಟಾ.네바이트(), 위 = ಆದೇಶ_ಡೇಟಾ.네바이트(); long 개수 = (long)위 - 아래 + 1;
+                    int ಕೆಳಗೆ = ಆದೇಶ_ಡೇಟಾ.네바이트(), ಮೇಲೆ = ಆದೇಶ_ಡೇಟಾ.네바이트(); long 개수 = (long)ಮೇಲೆ - ಕೆಳಗೆ + 1;
                     if (개수 < 1 || 개수 > (ಆದೇಶ_ಡೇಟಾ.ಡೇಟಾ.length - ಆದೇಶ_ಡೇಟಾ.ಸ್ಥಾನ) / 4) throw new ಅನುವಾದ_ದೋಷ("switch ಕ್ಲಿಪ್ ದೋಷ");
-                    for (long ಮೌಲ್ಯ = 아래; ಮೌಲ್ಯ <= 위; ಮೌಲ್ಯ++) 분기넣기(ಔಟ್_ಪುಟ್, ಶಾಖೆ_ಪಟ್ಟಿ, ಸ್ಥಾನ, ಆದೇಶ_ಡೇಟಾ.네바이트(), "(int32_t)a == (" + ಮೌಲ್ಯ + ")");
+                    for (long ಮೌಲ್ಯ = ಕೆಳಗೆ; ಮೌಲ್ಯ <= ಮೇಲೆ; ಮೌಲ್ಯ++) 분기넣기(ಔಟ್_ಪುಟ್, ಶಾಖೆ_ಪಟ್ಟಿ, ಸ್ಥಾನ, ಆದೇಶ_ಡೇಟಾ.네바이트(), "(int32_t)a == (" + ಮೌಲ್ಯ + ")");
                 } else {
                     int 개수 = ಆದೇಶ_ಡೇಟಾ.네바이트(), ಮುಂದೆ_ಡೇಟಾ = 0;
                     if (개수 < 0 || 개수 > (ಆದೇಶ_ಡೇಟಾ.ಡೇಟಾ.length - ಆದೇಶ_ಡೇಟಾ.ಸ್ಥಾನ) / 8) throw new ಅನುವಾದ_ದೋಷ("switch ಗಾತ್ರ ದೋಷ");
@@ -256,12 +256,12 @@ public final class 기계어미리번역 {
                 분기넣기(ಔಟ್_ಪುಟ್, ಶಾಖೆ_ಪಟ್ಟಿ, ಸ್ಥಾನ, ಅಕ್ಷಮ_ಬೆಲೆ, null);
             } else if (ಆಜ್ಞೆ == 172 || ಆಜ್ಞೆ == 176 || ಆಜ್ಞೆ == 177) ಔಟ್_ಪುಟ್.add("return " + (ಆಜ್ಞೆ == 177 ? "0" : "POP()") + ";");
             else if (ಆಜ್ಞೆ == 178 || ಆಜ್ಞೆ == 179) {
-                ವಿಧಾನ_ಉಲ್ಲೇಖ ಉಲ್ಲೇಖ = ವರ್ಗ_ಮೌಲ್ಯ_55654bf1.ಉಲ್ಲೇಖ(ಆದೇಶ_ಡೇಟಾ.두바이트()); if (!필드들.containsKey(ಉಲ್ಲೇಖ)) throw new ಅನುವಾದ_ದೋಷ("알 수 없는 ಕ್ಷೇತ್ರ_ಮೌಲ್ಯ");
+                ವಿಧಾನ_ಉಲ್ಲೇಖ ಉಲ್ಲೇಖ = ವರ್ಗ_ಮೌಲ್ಯ_55654bf1.ಉಲ್ಲೇಖ(ಆದೇಶ_ಡೇಟಾ.두바이트()); if (!필드들.containsKey(ಉಲ್ಲೇಖ)) throw new ಅನುವಾದ_ದೋಷ("알 ಅಂಕಿ 없는 ಕ್ಷೇತ್ರ_ಮೌಲ್ಯ");
                 ಔಟ್_ಪುಟ್.add(ಚಿಹ್ನೆ("init", ಉಲ್ಲೇಖ.ಮಾಲೀಕ_ಮೌಲ್ಯ) + "();"); String ಕ್ಷೇತ್ರ_ಮೌಲ್ಯ = ಚಿಹ್ನೆ("field", ಉಲ್ಲೇಖ.부분들());
                 ಔಟ್_ಪುಟ್.add(ಆಜ್ಞೆ == 178 ? "PUSH(" + ಕ್ಷೇತ್ರ_ಮೌಲ್ಯ + ");" : ಕ್ಷೇತ್ರ_ಮೌಲ್ಯ + " = POP();");
             } else if (ಆಜ್ಞೆ == 184) {
-                ವಿಧಾನ_ಉಲ್ಲೇಖ ಉಲ್ಲೇಖ = ವರ್ಗ_ಮೌಲ್ಯ_55654bf1.ಉಲ್ಲೇಖ(ಆದೇಶ_ಡೇಟಾ.두바이트()); if (!함수들.containsKey(ಉಲ್ಲೇಖ)) throw new ಅನುವಾದ_ದೋಷ("알 수 없는 ಕಾರ್ಯ_ಮೌಲ್ಯ");
-                함수형식 호출형식 = new 함수형식(ಉಲ್ಲೇಖ.서술); int 개수 = 호출형식.인수.size();
+                ವಿಧಾನ_ಉಲ್ಲೇಖ ಉಲ್ಲೇಖ = ವರ್ಗ_ಮೌಲ್ಯ_55654bf1.ಉಲ್ಲೇಖ(ಆದೇಶ_ಡೇಟಾ.두바이트()); if (!함수들.containsKey(ಉಲ್ಲೇಖ)) throw new ಅನುವಾದ_ದೋಷ("알 ಅಂಕಿ 없는 ಕಾರ್ಯ_ಮೌಲ್ಯ");
+                함수형식 호출형식 = new 함수형식(ಉಲ್ಲೇಖ.서술); int 개수 = 호출형식.ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.size();
                 ಔಟ್_ಪುಟ್.add(ಚಿಹ್ನೆ("init", ಉಲ್ಲೇಖ.ಮಾಲೀಕ_ಮೌಲ್ಯ) + "();"); ಔಟ್_ಪುಟ್.add("if(sp < " + 개수 + ") kernel_panic(\"call stack underflow\"); sp -= " + 개수 + ";");
                 List<String> 호출인수 = new ArrayList<>(); for (int 순번 = 0; 순번 < 개수; 순번++) 호출인수.add("s[sp + " + 순번 + "]");
                 ಔಟ್_ಪುಟ್.add("a = " + ಚಿಹ್ನೆ("method", ಉಲ್ಲೇಖ.부분들()) + "(" + String.join(",", 호출인수) + ");");
@@ -295,10 +295,10 @@ public final class 기계어미리번역 {
         }
         if (ಆಯ್ಕೆ_ಮೌಲ್ಯ == null || (함수들.get(ಆಯ್ಕೆ_ಮೌಲ್ಯ).ಪ್ರವೇಶ_ನಮೂದು & 0x100) != 0) throw new ಅನುವಾದ_ದೋಷ("내보낼 함수가 없음 또는 native ಕಾರ್ಯ_ಮೌಲ್ಯ");
         함수형식 ಸ್ವರೂಪ_ಮೌಲ್ಯ = new 함수형식(ಆಯ್ಕೆ_ಮೌಲ್ಯ.서술);
-        if ((진입점여부 && !ಸ್ವರೂಪ_ಮೌಲ್ಯ.인수.isEmpty()) || !Arrays.asList("V", "I").contains(ಸ್ವರೂಪ_ಮೌಲ್ಯ.반환)) throw new ಅನುವಾದ_ದೋಷ("ನಮೂದು_ಬಿಂದು_ಮೌಲ್ಯ 또는 C 경계 ಸ್ವರೂಪ_ಮೌಲ್ಯ ದೋಷ");
+        if ((진입점여부 && !ಸ್ವರೂಪ_ಮೌಲ್ಯ.ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.isEmpty()) || !Arrays.asList("V", "I").contains(ಸ್ವರೂಪ_ಮೌಲ್ಯ.반환)) throw new ಅನುವಾದ_ದೋಷ("ನಮೂದು_ಬಿಂದು_ಮೌಲ್ಯ 또는 C 경계 ಸ್ವರೂಪ_ಮೌಲ್ಯ ದೋಷ");
         List<String> 인수들 = new ArrayList<>(), 호출인수 = new ArrayList<>();
-        for (int 순번 = 0; 순번 < ಸ್ವರೂಪ_ಮೌಲ್ಯ.인수.size(); 순번++) {
-            if (!ಸ್ವರೂಪ_ಮೌಲ್ಯ.인수.get(순번).equals("I")) throw new ಅನುವಾದ_ದೋಷ("C 경계는 int 인수만 ಬೆಂಬಲ_ಮೌಲ್ಯ");
+        for (int 순번 = 0; 순번 < ಸ್ವರೂಪ_ಮೌಲ್ಯ.ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.size(); 순번++) {
+            if (!ಸ್ವರೂಪ_ಮೌಲ್ಯ.ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.get(순번).equals("I")) throw new ಅನುವಾದ_ದೋಷ("C 경계는 int 인수만 ಬೆಂಬಲ_ಮೌಲ್ಯ");
             인수들.add("int32_t a" + 순번); 호출인수.add("(uint32_t)a" + 순번);
         }
         return (ಸ್ವರೂಪ_ಮೌಲ್ಯ.반환.equals("V") ? "void " : "int32_t ") + ಜೋಡಣೆ_ಚಿಹ್ನೆ + "(" + (인수들.isEmpty() ? "void" : String.join(",", 인수들)) + ") { " + ಚಿಹ್ನೆ("init", ಆಯ್ಕೆ_ಮೌಲ್ಯ.ಮಾಲೀಕ_ಮೌಲ್ಯ) + "(); " + (ಸ್ವರೂಪ_ಮೌಲ್ಯ.반환.equals("V") ? "" : "return (int32_t)") + ಚಿಹ್ನೆ("method", ಆಯ್ಕೆ_ಮೌಲ್ಯ.부분들()) + "(" + String.join(",", 호출인수) + "); }";
@@ -310,7 +310,7 @@ public final class 기계어미리번역 {
             if ((ಡೇಟಾ.ಪ್ರವೇಶ_ನಮೂದು & 0x100) != 0) {
                 String ಸಂಪರ್ಕ_ಕಲ್ಪಿಸು = 기계함수들.get(ಉಲ್ಲೇಖ.ಹೆಸರು + ಉಲ್ಲೇಖ.서술);
                 if (!ಉಲ್ಲೇಖ.ಮಾಲೀಕ_ಮೌಲ್ಯ.equals(ಯಂತ್ರ_ವರ್ಗ) || ಸಂಪರ್ಕ_ಕಲ್ಪಿಸು == null) throw new ಅನುವಾದ_ದೋಷ("허용되지 않은 native ಕಾರ್ಯ_ಮೌಲ್ಯ: " + ಉಲ್ಲೇಖ.ಹೆಸರು);
-                int 개수 = new 함수형식(ಉಲ್ಲೇಖ.서술).인수.size(); List<String> 인수들 = new ArrayList<>();
+                int 개수 = new 함수형식(ಉಲ್ಲೇಖ.서술).ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.size(); List<String> 인수들 = new ArrayList<>();
                 for (int 순번 = 0; 순번 < 개수; 순번++) 인수들.add("a" + 순번);
                 선언들.add("extern word " + ಸಂಪರ್ಕ_ಕಲ್ಪಿಸು + "(" + (개수 == 0 ? "void" : String.join(",", Collections.nCopies(개수, "word"))) + ");");
                 몸체들.add(함수원형(ಉಲ್ಲೇಖ) + " { return " + ಸಂಪರ್ಕ_ಕಲ್ಪಿಸು + "(" + String.join(",", 인수들) + "); }");
@@ -349,18 +349,18 @@ public final class 기계어미리번역 {
         Pattern 토막식 = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
         Matcher 찾개 = 토막식.matcher(ಮೂಲ); StringBuffer ಮಾಪನ = new StringBuffer();
         while (찾개.find()) {
-            String ಹೆಸರು = 찾개.group(), 새이름 = ಹೆಸರು;
+            String ಹೆಸರು = 찾개.group(), ಹೊಸ_ಹೆಸರು = ಹೆಸರು;
             if (!ಹೆಸರು.startsWith("//") && !ಹೆಸರು.startsWith("/*") && !ಹೆಸರು.startsWith("\"") && !ಹೆಸರು.startsWith("'") && !공개이름.contains(ಹೆಸರು)) {
-                새이름 = ಹೆಸರು_ಕೋಷ್ಟಕ.getOrDefault(ಹೆಸರು, ಹೆಸರು);
-                if (ಹೆಸರು.matches("a[0-9]+")) 새이름 = "인수" + ಹೆಸರು.substring(1);
-                if (ಹೆಸರು.matches("b[0-9]+")) 새이름 = "ಶಾಖೆ" + ಹೆಸರು.substring(1);
+                ಹೊಸ_ಹೆಸರು = ಹೆಸರು_ಕೋಷ್ಟಕ.getOrDefault(ಹೆಸರು, ಹೆಸರು);
+                if (ಹೆಸರು.matches("a[0-9]+")) ಹೊಸ_ಹೆಸರು = "ಆರ್ಗ್ಯುಮೆಂಟುಗಳು" + ಹೆಸರು.substring(1);
+                if (ಹೆಸರು.matches("b[0-9]+")) ಹೊಸ_ಹೆಸರು = "ಶಾಖೆ" + ಹೆಸರು.substring(1);
                 if (범용표기) {
                     StringBuilder ನೊಟೇಶನ್_ಮೌಲ್ಯ = new StringBuilder();
-                    for (char ಅಕ್ಷರ_ಮೌಲ್ಯ : 새이름.toCharArray()) ನೊಟೇಶನ್_ಮೌಲ್ಯ.append(ಅಕ್ಷರ_ಮೌಲ್ಯ < 128 ? Character.toString(ಅಕ್ಷರ_ಮೌಲ್ಯ) : String.format(Locale.ROOT, "\\u%04x", (int)ಅಕ್ಷರ_ಮೌಲ್ಯ));
-                    새이름 = ನೊಟೇಶನ್_ಮೌಲ್ಯ.toString();
+                    for (char ಅಕ್ಷರ_ಮೌಲ್ಯ : ಹೊಸ_ಹೆಸರು.toCharArray()) ನೊಟೇಶನ್_ಮೌಲ್ಯ.append(ಅಕ್ಷರ_ಮೌಲ್ಯ < 128 ? Character.toString(ಅಕ್ಷರ_ಮೌಲ್ಯ) : String.format(Locale.ROOT, "\\u%04x", (int)ಅಕ್ಷರ_ಮೌಲ್ಯ));
+                    ಹೊಸ_ಹೆಸರು = ನೊಟೇಶನ್_ಮೌಲ್ಯ.toString();
                 }
             }
-            찾개.appendReplacement(ಮಾಪನ, Matcher.quoteReplacement(새이름));
+            찾개.appendReplacement(ಮಾಪನ, Matcher.quoteReplacement(ಹೊಸ_ಹೆಸರು));
         }
         찾개.appendTail(ಮಾಪನ); return ಮಾಪನ.toString();
     }
@@ -376,9 +376,9 @@ public final class 기계어미리번역 {
         ಡೇಟಾ_ಓದುಗ ಓದುಗ_ಮೌಲ್ಯ = new ಡೇಟಾ_ಓದುಗ(ಮುಖ್ಯ_ಪಠ್ಯ); ಓದುಗ_ಮೌಲ್ಯ.두바이트(); int 지역수 = ಓದುಗ_ಮೌಲ್ಯ.두바이트();
         ಡೇಟಾ_ಓದುಗ ಆದೇಶ_ಡೇಟಾ = new ಡೇಟಾ_ಓದುಗ(ಓದುಗ_ಮೌಲ್ಯ.ಓದು(ಓದುಗ_ಮೌಲ್ಯ.네바이트()));
         if (ಓದುಗ_ಮೌಲ್ಯ.두바이트() != 0) throw new ಅನುವಾದ_ದೋಷ("try/catch/finally 미지원");
-        함수형식 ಸ್ವರೂಪ_ಮೌಲ್ಯ = new 함수형식(ಕಾರ್ಯ_ಮೌಲ್ಯ.서술); if (지역수 < ಸ್ವರೂಪ_ಮೌಲ್ಯ.인수.size()) throw new ಅನುವಾದ_ದೋಷ("매개변수보다 적은 ಸ್ಥಳೀಯ_ವ್ಯಾಪ್ತಿ 변수");
+        함수형식 ಸ್ವರೂಪ_ಮೌಲ್ಯ = new 함수형식(ಕಾರ್ಯ_ಮೌಲ್ಯ.서술); if (지역수 < ಸ್ವರೂಪ_ಮೌಲ್ಯ.ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.size()) throw new ಅನುವಾದ_ದೋಷ("매개변수보다 적은 ಸ್ಥಳೀಯ_ವ್ಯಾಪ್ತಿ 변수");
         Collections.addAll(ಸಾಲು,".text",".globl " + 표식,".type " + 표식 + ", @function",표식 + ":","pushl %ebp","movl %esp, %ebp","subl $" + 지역수 * 4 + ", %esp");
-        for (int 순번 = 0; 순번 < ಸ್ವರೂಪ_ಮೌಲ್ಯ.인수.size(); 순번++) Collections.addAll(ಸಾಲು,"movl " + (8 + 4 * (ಸ್ವರೂಪ_ಮೌಲ್ಯ.인수.size() - 순번 - 1)) + "(%ebp), %eax","movl %eax, -" + (4 * (순번 + 1)) + "(%ebp)");
+        for (int 순번 = 0; 순번 < ಸ್ವರೂಪ_ಮೌಲ್ಯ.ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.size(); 순번++) Collections.addAll(ಸಾಲು,"movl " + (8 + 4 * (ಸ್ವರೂಪ_ಮೌಲ್ಯ.ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.size() - 순번 - 1)) + "(%ebp), %eax","movl %eax, -" + (4 * (순번 + 1)) + "(%ebp)");
         ವರ್ಗ_ಡೇಟಾ ವರ್ಗ_ಮೌಲ್ಯ_55654bf1 = 클래스들.get(ಕಾರ್ಯ_ಮೌಲ್ಯ.ಮಾಲೀಕ_ಮೌಲ್ಯ); Set<Integer> 경계들 = new HashSet<>(), ಶಾಖೆ_ಪಟ್ಟಿ = new HashSet<>();
         String[] 비교들 = {"je","jne","jl","jge","jg","jle","je","jne"};
         while (ಆದೇಶ_ಡೇಟಾ.ಸ್ಥಾನ < ಆದೇಶ_ಡೇಟಾ.ಡೇಟಾ.length) {
@@ -419,23 +419,23 @@ public final class 기계어미리번역 {
             } else if (ಆಜ್ಞೆ == 170 || ಆಜ್ಞೆ == 171) {
                 while (ಆದೇಶ_ಡೇಟಾ.ಸ್ಥಾನ % 4 != 0) ಆದೇಶ_ಡೇಟಾ.한바이트();
                 int ಅಕ್ಷಮ_ಬೆಲೆ = ಸ್ಥಾನ + ಆದೇಶ_ಡೇಟಾ.네바이트(); ಶಾಖೆ_ಪಟ್ಟಿ.add(ಅಕ್ಷಮ_ಬೆಲೆ); ಸಾಲು.add("popl %eax");
-                int 개수, 아래 = 0;
-                if (ಆಜ್ಞೆ == 170) { 아래 = ಆದೇಶ_ಡೇಟಾ.네바이트(); int 위 = ಆದೇಶ_ಡೇಟಾ.네바이트(); long ಉದ್ದ_ಮೌಲ್ಯ = (long)위 - 아래 + 1; if (ಉದ್ದ_ಮೌಲ್ಯ < 1 || ಉದ್ದ_ಮೌಲ್ಯ > (ಆದೇಶ_ಡೇಟಾ.ಡೇಟಾ.length - ಆದೇಶ_ಡೇಟಾ.ಸ್ಥಾನ) / 4) throw new ಅನುವಾದ_ದೋಷ("switch ಕ್ಲಿಪ್ ದೋಷ"); 개수 = (int)ಉದ್ದ_ಮೌಲ್ಯ; }
+                int 개수, ಕೆಳಗೆ = 0;
+                if (ಆಜ್ಞೆ == 170) { ಕೆಳಗೆ = ಆದೇಶ_ಡೇಟಾ.네바이트(); int ಮೇಲೆ = ಆದೇಶ_ಡೇಟಾ.네바이트(); long ಉದ್ದ_ಮೌಲ್ಯ = (long)ಮೇಲೆ - ಕೆಳಗೆ + 1; if (ಉದ್ದ_ಮೌಲ್ಯ < 1 || ಉದ್ದ_ಮೌಲ್ಯ > (ಆದೇಶ_ಡೇಟಾ.ಡೇಟಾ.length - ಆದೇಶ_ಡೇಟಾ.ಸ್ಥಾನ) / 4) throw new ಅನುವಾದ_ದೋಷ("switch ಕ್ಲಿಪ್ ದೋಷ"); 개수 = (int)ಉದ್ದ_ಮೌಲ್ಯ; }
                 else { 개수 = ಆದೇಶ_ಡೇಟಾ.네바이트(); if (개수 < 0 || 개수 > (ಆದೇಶ_ಡೇಟಾ.ಡೇಟಾ.length - ಆದೇಶ_ಡೇಟಾ.ಸ್ಥಾನ) / 8) throw new ಅನುವಾದ_ದೋಷ("switch ಗಾತ್ರ ದೋಷ"); }
                 for (int 순번 = 0; 순번 < 개수; 순번++) {
-                    int ಮೌಲ್ಯ = ಆಜ್ಞೆ == 170 ? 아래 + 순번 : ಆದೇಶ_ಡೇಟಾ.네바이트(), ಗಮ್ಯಸ್ಥಾನ_ಮೌಲ್ಯ = ಸ್ಥಾನ + ಆದೇಶ_ಡೇಟಾ.네바이트(); ಶಾಖೆ_ಪಟ್ಟಿ.add(ಗಮ್ಯಸ್ಥಾನ_ಮೌಲ್ಯ);
+                    int ಮೌಲ್ಯ = ಆಜ್ಞೆ == 170 ? ಕೆಳಗೆ + 순번 : ಆದೇಶ_ಡೇಟಾ.네바이트(), ಗಮ್ಯಸ್ಥಾನ_ಮೌಲ್ಯ = ಸ್ಥಾನ + ಆದೇಶ_ಡೇಟಾ.네바이트(); ಶಾಖೆ_ಪಟ್ಟಿ.add(ಗಮ್ಯಸ್ಥಾನ_ಮೌಲ್ಯ);
                     Collections.addAll(ಸಾಲು,"cmpl $" + ಮೌಲ್ಯ + ", %eax","je " + 표식 + "_b" + ಗಮ್ಯಸ್ಥಾನ_ಮೌಲ್ಯ);
                 }
                 ಸಾಲು.add("jmp " + 표식 + "_b" + ಅಕ್ಷಮ_ಬೆಲೆ);
             } else if (ಆಜ್ಞೆ == 172 || ಆಜ್ಞೆ == 176 || ಆಜ್ಞೆ == 177) {
                 if (ಆಜ್ಞೆ != 177) ಸಾಲು.add("popl %eax"); Collections.addAll(ಸಾಲು,"leave","ret");
             } else if (ಆಜ್ಞೆ == 178 || ಆಜ್ಞೆ == 179) {
-                ವಿಧಾನ_ಉಲ್ಲೇಖ ಉಲ್ಲೇಖ = ವರ್ಗ_ಮೌಲ್ಯ_55654bf1.ಉಲ್ಲೇಖ(ಆದೇಶ_ಡೇಟಾ.두바이트()); if (!필드들.containsKey(ಉಲ್ಲೇಖ)) throw new ಅನುವಾದ_ದೋಷ("알 수 없는 ಕ್ಷೇತ್ರ_ಮೌಲ್ಯ");
+                ವಿಧಾನ_ಉಲ್ಲೇಖ ಉಲ್ಲೇಖ = ವರ್ಗ_ಮೌಲ್ಯ_55654bf1.ಉಲ್ಲೇಖ(ಆದೇಶ_ಡೇಟಾ.두바이트()); if (!필드들.containsKey(ಉಲ್ಲೇಖ)) throw new ಅನುವಾದ_ದೋಷ("알 ಅಂಕಿ 없는 ಕ್ಷೇತ್ರ_ಮೌಲ್ಯ");
                 Collections.addAll(ಸಾಲು,"call " + ಚಿಹ್ನೆ("init",ಉಲ್ಲೇಖ.ಮಾಲೀಕ_ಮೌಲ್ಯ),(ಆಜ್ಞೆ == 178 ? "pushl " : "popl ") + ಚಿಹ್ನೆ("field",ಉಲ್ಲೇಖ.부분들()));
             } else if (ಆಜ್ಞೆ == 184) {
-                ವಿಧಾನ_ಉಲ್ಲೇಖ ಉಲ್ಲೇಖ = ವರ್ಗ_ಮೌಲ್ಯ_55654bf1.ಉಲ್ಲೇಖ(ಆದೇಶ_ಡೇಟಾ.두바이트()); if (!함수들.containsKey(ಉಲ್ಲೇಖ)) throw new ಅನುವಾದ_ದೋಷ("알 수 없는 ಕಾರ್ಯ_ಮೌಲ್ಯ");
+                ವಿಧಾನ_ಉಲ್ಲೇಖ ಉಲ್ಲೇಖ = ವರ್ಗ_ಮೌಲ್ಯ_55654bf1.ಉಲ್ಲೇಖ(ಆದೇಶ_ಡೇಟಾ.두바이트()); if (!함수들.containsKey(ಉಲ್ಲೇಖ)) throw new ಅನುವಾದ_ದೋಷ("알 ಅಂಕಿ 없는 ಕಾರ್ಯ_ಮೌಲ್ಯ");
                 함수형식 호출형식 = new 함수형식(ಉಲ್ಲೇಖ.서술); Collections.addAll(ಸಾಲು,"call " + ಚಿಹ್ನೆ("init",ಉಲ್ಲೇಖ.ಮಾಲೀಕ_ಮೌಲ್ಯ),"call " + ಚಿಹ್ನೆ("method",ಉಲ್ಲೇಖ.부분들()));
-                if (!호출형식.인수.isEmpty()) ಸಾಲು.add("addl $" + 호출형식.인수.size() * 4 + ", %esp");
+                if (!호출형식.ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.isEmpty()) ಸಾಲು.add("addl $" + 호출형식.ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.size() * 4 + ", %esp");
                 if (!호출형식.반환.equals("V")) ಸಾಲು.add("pushl %eax");
             } else if (ಆಜ್ಞೆ == 182) {
                 ವಿಧಾನ_ಉಲ್ಲೇಖ ಉಲ್ಲೇಖ = ವರ್ಗ_ಮೌಲ್ಯ_55654bf1.ಉಲ್ಲೇಖ(ಆದೇಶ_ಡೇಟಾ.두바이트());
@@ -516,8 +516,8 @@ public final class 기계어미리번역 {
             }
             if (원문수 > 0) ಪೂರೈಸು_ಪರಿಕರ(자바명령);
             try (java.util.stream.Stream<Path> ಹಾದಿ_ಪಟ್ಟಿ = Files.walk(ವರ್ಗ_ಹಾದಿ)) { ಹಾದಿ_ಪಟ್ಟಿ.filter(ಮಾರ್ಗ -> ಮಾರ್ಗ.toString().endsWith(".class")).sorted().forEach(바이트코드::add); }
-            기계어미리번역 변환 = new 기계어미리번역(바이트코드,ಲಕ್ಷ್ಯ.equals("user") ? "user" : "kernel",262144,ಸಂಪನ್ಮೂಲ_ಮೌಲ್ಯ);
-            String 조립 = 변환.엑스조립본(ನಮೂದು_ಬಿಂದು,내보냄,ಲಕ್ಷ್ಯ); Files.writeString(임시.resolve("program.s"),조립,StandardCharsets.UTF_8);
+            기계어미리번역 ಮಾರ್ಪಡಿಸು = new 기계어미리번역(바이트코드,ಲಕ್ಷ್ಯ.equals("user") ? "user" : "kernel",262144,ಸಂಪನ್ಮೂಲ_ಮೌಲ್ಯ);
+            String 조립 = ಮಾರ್ಪಡಿಸು.엑스조립본(ನಮೂದು_ಬಿಂದು,내보냄,ಲಕ್ಷ್ಯ); Files.writeString(임시.resolve("program.s"),조립,StandardCharsets.UTF_8);
             Path ಪರಿಕರ_ಹುದ್ದೆ = ಸಂಪನ್ಮೂಲ_ಮೌಲ್ಯ.getParent();
             ಪೂರೈಸು_ಪರಿಕರ(Arrays.asList("as","--32","-o",임시.resolve("program.o").toString(),임시.resolve("program.s").toString()));
             ಪೂರೈಸು_ಪರಿಕರ(Arrays.asList("as","--32","-o",임시.resolve("runtime.o").toString(),ಪರಿಕರ_ಹುದ್ದೆ.resolve("ಸಾಮಾನ್ಯ_ಭಾಷೆಯ_ಚಾಲ್ತಿ_ಸಮಯ_ಬೆಂಬಲ.s").toString()));
@@ -534,7 +534,7 @@ public final class 기계어미리번역 {
             Files.setPosixFilePermissions(ಔಟ್_ಪುಟ್,java.nio.file.attribute.PosixFilePermissions.fromString(ಲಕ್ಷ್ಯ.equals("linux") ? "rwxr-xr-x" : "rw-r--r--"));
             Files.writeString(Paths.get(ಔಟ್_ಪುಟ್ + ".s"),조립,StandardCharsets.UTF_8);
             List<String> ಚಿಹ್ನೆ_ಡೇಟಾ = new ArrayList<>(), ಮೂಲ_ಡೇಟಾ = new ArrayList<>();
-            for (ವಿಧಾನ_ಉಲ್ಲೇಖ ಉಲ್ಲೇಖ : 변환.함수들.keySet()) ಚಿಹ್ನೆ_ಡೇಟಾ.add(ಡೇಟಾ_ಸ್ಟ್ರಿಂಗ್(ಚಿಹ್ನೆ("method",ಉಲ್ಲೇಖ.부분들())) + ":" + ಡೇಟಾ_ಸ್ಟ್ರಿಂಗ್(ಉಲ್ಲೇಖ.ಮಾಲೀಕ_ಮೌಲ್ಯ + "." + ಉಲ್ಲೇಖ.ಹೆಸರು + ಉಲ್ಲೇಖ.서술));
+            for (ವಿಧಾನ_ಉಲ್ಲೇಖ ಉಲ್ಲೇಖ : ಮಾರ್ಪಡಿಸು.함수들.keySet()) ಚಿಹ್ನೆ_ಡೇಟಾ.add(ಡೇಟಾ_ಸ್ಟ್ರಿಂಗ್(ಚಿಹ್ನೆ("method",ಉಲ್ಲೇಖ.부분들())) + ":" + ಡೇಟಾ_ಸ್ಟ್ರಿಂಗ್(ಉಲ್ಲೇಖ.ಮಾಲೀಕ_ಮೌಲ್ಯ + "." + ಉಲ್ಲೇಖ.ಹೆಸರು + ಉಲ್ಲೇಖ.서술));
             for (Path 입력 : 입력들) {
                 byte[] ಹ್ಯಾಶ್_ಫೈಲ್ = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(입력)); StringBuilder ಪಠ್ಯ = new StringBuilder(); for (byte ಮೌಲ್ಯ : ಹ್ಯಾಶ್_ಫೈಲ್) ಪಠ್ಯ.append(String.format(Locale.ROOT,"%02x",ಮೌಲ್ಯ & 255));
                 ಮೂಲ_ಡೇಟಾ.add(ಡೇಟಾ_ಸ್ಟ್ರಿಂಗ್(입력.toAbsolutePath().toString()) + ":" + ಡೇಟಾ_ಸ್ಟ್ರಿಂಗ್(ಪಠ್ಯ.toString()));
@@ -544,28 +544,28 @@ public final class 기계어미리번역 {
             try (java.util.stream.Stream<Path> ಹಾದಿ_ಪಟ್ಟಿ = Files.walk(임시)) { for (Path ಮಾರ್ಗ : (Iterable<Path>)ಹಾದಿ_ಪಟ್ಟಿ.sorted(Comparator.reverseOrder())::iterator) Files.deleteIfExists(ಮಾರ್ಗ); }
         }
     }
-    public static void main(String[] 인수) {
+    public static void main(String[] ಆರ್ಗ್ಯುಮೆಂಟುಗಳು) {
         try {
             String ನಮೂದು_ಬಿಂದು = null, ಲಕ್ಷ್ಯ = "kernel", X_ಬಟನ್_86_ಲಕ್ಷ್ಯ = null; Path 출력경로 = null; int 낱말수 = 262144; boolean 범용표기 = false;
             List<String> 내보냄 = new ArrayList<>(); List<Path> ಹಾದಿ_ಪಟ್ಟಿ = new ArrayList<>();
-            for (int 순번 = 0; 순번 < 인수.length; 순번++) {
-                String ಮೌಲ್ಯ = 인수[순번];
+            for (int 순번 = 0; 순번 < ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.length; 순번++) {
+                String ಮೌಲ್ಯ = ಆರ್ಗ್ಯುಮೆಂಟುಗಳು[순번];
                 switch (ಮೌಲ್ಯ) {
-                    case "--target": X_ಬಟನ್_86_ಲಕ್ಷ್ಯ = 인수[++순번]; break;
+                    case "--target": X_ಬಟನ್_86_ಲಕ್ಷ್ಯ = ಆರ್ಗ್ಯುಮೆಂಟುಗಳು[++순번]; break;
                     case "--help": case "-h": System.out.println("사용법: --entry ವರ್ಗ_ಮೌಲ್ಯ_55654bf1.ಕಾರ್ಯ_ಮೌಲ್ಯ -o ಔಟ್_ಪುಟ್ [--target linux|kernel|user] [--profile kernel|user] [--export ಚಿಹ್ನೆ=ವರ್ಗ_ಮೌಲ್ಯ_55654bf1.ಕಾರ್ಯ_ಮೌಲ್ಯ] 클래스파일 또는 Java원문"); return;
-                    case "--entry": ನಮೂದು_ಬಿಂದು = 인수[++순번]; break;
-                    case "--profile": ಲಕ್ಷ್ಯ = 인수[++순번]; break;
-                    case "--heap-words": 낱말수 = Integer.parseInt(인수[++순번]); break;
-                    case "--export": 내보냄.add(인수[++순번]); break;
-                    case "-o": 출력경로 = Paths.get(인수[++순번]); break;
+                    case "--entry": ನಮೂದು_ಬಿಂದು = ಆರ್ಗ್ಯುಮೆಂಟುಗಳು[++순번]; break;
+                    case "--profile": ಲಕ್ಷ್ಯ = ಆರ್ಗ್ಯುಮೆಂಟುಗಳು[++순번]; break;
+                    case "--heap-words": 낱말수 = Integer.parseInt(ಆರ್ಗ್ಯುಮೆಂಟುಗಳು[++순번]); break;
+                    case "--export": 내보냄.add(ಆರ್ಗ್ಯುಮೆಂಟುಗಳು[++순번]); break;
+                    case "-o": 출력경로 = Paths.get(ಆರ್ಗ್ಯುಮೆಂಟುಗಳು[++순번]); break;
                     case "--ucn": 범용표기 = true; break;
-                    default: if (ಮೌಲ್ಯ.startsWith("-")) throw new ಅನುವಾದ_ದೋಷ("알 수 없는 옵션: " + ಮೌಲ್ಯ); ಹಾದಿ_ಪಟ್ಟಿ.add(Paths.get(ಮೌಲ್ಯ));
+                    default: if (ಮೌಲ್ಯ.startsWith("-")) throw new ಅನುವಾದ_ದೋಷ("알 ಅಂಕಿ 없는 옵션: " + ಮೌಲ್ಯ); ಹಾದಿ_ಪಟ್ಟಿ.add(Paths.get(ಮೌಲ್ಯ));
                 }
             }
             if (ನಮೂದು_ಬಿಂದು == null || 출력경로 == null || ಹಾದಿ_ಪಟ್ಟಿ.isEmpty()) throw new ಅನುವಾದ_ದೋಷ("--entry, -o, ವರ್ಗ_ಮೌಲ್ಯ_55654bf1 파일이 필요합니다");
             Path ಸಂಪನ್ಮೂಲ_ಮೌಲ್ಯ = Paths.get(System.getProperty("jkoros.compiler.resources"));
             if (X_ಬಟನ್_86_ಲಕ್ಷ್ಯ != null) {
-                if (!Arrays.asList("linux","kernel","user").contains(X_ಬಟನ್_86_ಲಕ್ಷ್ಯ)) throw new ಅನುವಾದ_ದೋಷ("알 수 없는 ಪೂರೈಸು_ಆದೇಶ ಲಕ್ಷ್ಯ");
+                if (!Arrays.asList("linux","kernel","user").contains(X_ಬಟನ್_86_ಲಕ್ಷ್ಯ)) throw new ಅನುವಾದ_ದೋಷ("알 ಅಂಕಿ 없는 ಪೂರೈಸು_ಆದೇಶ ಲಕ್ಷ್ಯ");
                 X_ಬಟನ್_86_ಅನುವಾದ(ಹಾದಿ_ಪಟ್ಟಿ,X_ಬಟನ್_86_ಲಕ್ಷ್ಯ,ನಮೂದು_ಬಿಂದು,내보냄,출력경로,ಸಂಪನ್ಮೂಲ_ಮೌಲ್ಯ); return;
             }
             String ಮೂಲ = new 기계어미리번역(ಹಾದಿ_ಪಟ್ಟಿ, ಲಕ್ಷ್ಯ, 낱말수, ಸಂಪನ್ಮೂಲ_ಮೌಲ್ಯ).ರಚಿಸಿ(ನಮೂದು_ಬಿಂದು, 내보냄, 범용표기);

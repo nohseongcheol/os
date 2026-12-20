@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import ελληνικά.자바.*;
+import ελληνικά.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -47,7 +47,7 @@ public class δοκιμή_ενοποίηση {
                     υποδοχή_τιμή.getOutputStream().write(σώμα_κειμένου);
                 } catch (IOException ΣΦΑΛΜΑ) { throw new UncheckedIOException(ΣΦΑΛΜΑ); }
             });
-            επαληθεύω(통신.가져오기(URI.create("http://127.0.0.1:" + διακομιστής_τιμή.getLocalPort()), Duration.ofSeconds(30)).body().equals(Κείμενο), "HTTP_TCP");
+            επαληθεύω(συνεννόηση.가져오기(URI.create("http://127.0.0.1:" + διακομιστής_τιμή.getLocalPort()), Duration.ofSeconds(30)).body().equals(Κείμενο), "HTTP_TCP");
             απαντώ.get(30, TimeUnit.SECONDS);
         } finally { 일꾼.shutdownNow(); }
         επαληθεύω(new ProcessBuilder("/bin/echo", "διεργασία_τιμή").start().waitFor() == 0, "PROCESS");

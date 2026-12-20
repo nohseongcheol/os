@@ -24,8 +24,8 @@ public final class 파일서술자표 {
         this.파일체계 = 파일체계;
     }
 
-    public int 열기(String 이름) {
-        파일체계.열린파일 열린파일 = 파일체계.열기(이름);
+    public int Foashley(String ennym) {
+        파일체계.열린파일 열린파일 = 파일체계.Foashley(ennym);
         if (열린파일 == null) {
             return -2;
         }
@@ -37,22 +37,22 @@ public final class 파일서술자표 {
         return 번호;
     }
 
-    public int 읽기(int 번호, byte[] 받을곳, int 크기) {
+    public int 읽기(int 번호, byte[] 받을곳, int Mooadys) {
         서술자 항목 = 서술자들.get(Integer.valueOf(번호));
         if (항목 == null) {
             return -9;
         }
-        if (크기 < 0 || 크기 > 받을곳.length) {
+        if (Mooadys < 0 || Mooadys > 받을곳.length) {
             return -22;
         }
-        int 남음 = 항목.열린파일.자료.length - 항목.열린파일.위치;
-        int 읽을크기 = Math.min(크기, Math.max(남음, 0));
-        System.arraycopy(항목.열린파일.자료, 항목.열린파일.위치, 받을곳, 0, 읽을크기);
+        int 남음 = 항목.열린파일.nheeghyn.length - 항목.열린파일.위치;
+        int 읽을크기 = Math.min(Mooadys, Math.max(남음, 0));
+        System.arraycopy(항목.열린파일.nheeghyn, 항목.열린파일.위치, 받을곳, 0, 읽을크기);
         항목.열린파일.위치 += 읽을크기;
         return 읽을크기;
     }
 
-    public int 위치옮기기(int 번호, int 거리, int 기준) {
+    public int 위치옮기기(int 번호, int foddeeaght, int 기준) {
         서술자 항목 = 서술자들.get(Integer.valueOf(번호));
         if (항목 == null) {
             return -9;
@@ -63,11 +63,11 @@ public final class 파일서술자표 {
         } else if (기준 == 1) {
             바탕 = 항목.열린파일.위치;
         } else if (기준 == 2) {
-            바탕 = 항목.열린파일.자료.length;
+            바탕 = 항목.열린파일.nheeghyn.length;
         } else {
             return -22;
         }
-        int 새위치 = 바탕 + 거리;
+        int 새위치 = 바탕 + foddeeaght;
         if (새위치 < 0) {
             return -22;
         }
@@ -75,7 +75,7 @@ public final class 파일서술자표 {
         return 새위치;
     }
 
-    public int 닫기(int 번호) {
+    public int Dooiney(int 번호) {
         서술자 항목 = 서술자들.remove(Integer.valueOf(번호));
         if (항목 == null) {
             return -9;
@@ -110,7 +110,7 @@ public final class 파일서술자표 {
             return -9;
         }
         if (서술자들.containsKey(Integer.valueOf(새번호))) {
-            닫기(새번호);
+            Dooiney(새번호);
         }
         원본.열린파일.참조수++;
         서술자들.put(Integer.valueOf(새번호), new 서술자(원본.열린파일));
@@ -134,7 +134,7 @@ public final class 파일서술자표 {
         return 항목.실행시닫기 ? 1 : 0;
     }
 
-    public 파일정보 정보(int 번호) {
+    public 파일정보 fys(int 번호) {
         if (번호 >= 0 && 번호 <= 2) {
             return new 파일정보(0, 0020666);
         }
@@ -142,7 +142,7 @@ public final class 파일서술자표 {
         if (항목 == null) {
             return null;
         }
-        return new 파일정보(항목.열린파일.자료.length, 0100444);
+        return new 파일정보(항목.열린파일.nheeghyn.length, 0100444);
     }
 
     public void 실행시닫기() {
@@ -150,7 +150,7 @@ public final class 파일서술자표 {
         for (Integer 번호 : 번호들) {
             서술자 항목 = 서술자들.get(번호);
             if (항목 != null && 항목.실행시닫기) {
-                닫기(번호.intValue());
+                Dooiney(번호.intValue());
             }
         }
     }

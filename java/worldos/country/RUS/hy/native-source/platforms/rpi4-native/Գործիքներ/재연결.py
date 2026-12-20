@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""배포 묶음에서 libassh/TinyCC를 교체하고 자체 커널을 다시 연결한다."""
+"""Բաշխում 묶음에서 libassh/TinyCC를 교체하고 자체 커널을 다시 연결한다."""
 import argparse
 import hashlib
 import json
@@ -19,10 +19,10 @@ def կատարել_հրաման(Բառ_Գրվածք):
 def Գործարկել():
     해석기 = argparse.ArgumentParser(description=__doc__)
     해석기.add_argument('--verify', action='store_true', help='원래 이미지와 동일한 SHA256인지 հաստատել')
-    해석기.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a 사용')
+    해석기.add_argument('--libassh-archive', type=Path, help='별도로 Ձեւափոխել·컴파일한 libassh.a 사용')
     해석기.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 다시 컴파일하고 커널에 탑재')
     해석기.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
-    인수 = 해석기.parse_args()
+    արգումենտ = 해석기.parse_args()
     명세 = json.loads((արձակել_արմատ / 'relink.json').read_text())
     կառուցել_համակարգ = արձակել_արմատ / 'build'
     새묶음 = կառուցել_համակարգ / 'relinked'
@@ -32,8 +32,8 @@ def Գործարկել():
     Պահոց_գործիք = os.environ.get('ARM64_AR', 'aarch64-linux-gnu-ar')
     հեռակա_Կարգավորումներ = json.loads((կառուցել_համակարգ / 'remote/libassh-build.json').read_text())
     Նախընտրանքներ = հեռակա_Կարգավորումներ['flags']
-    if 인수.libassh_archive:
-        Անվտանգություն_փաթեթ = 인수.libassh_archive.resolve()
+    if արգումենտ.libassh_archive:
+        Անվտանգություն_փաթեթ = արգումենտ.libassh_archive.resolve()
     else:
         목적들 = []
         포함 = ['-I', արձակել_արմատ / 'հեռակա_արժեք', '-I', արձակել_արմատ / 'vendor/libassh/src', '-isystem', '/usr/include/newlib']
@@ -47,18 +47,18 @@ def Գործարկել():
             임시묶음 = Path(임시) / 'libassh.a'
             կատարել_հրաման([Պահոց_գործիք, 'rcs', 임시묶음] + 목적들)
             임시묶음.replace(Անվտանգություն_փաթեթ)
-    if 인수.tinycc:
-        if not 인수.sdk:
+    if արգումենտ.tinycc:
+        if not արգումենտ.sdk:
             해석기.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = 인수.sdk.resolve()
-        산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
-        if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
+        զարգացում = արգումենտ.sdk.resolve()
+        산술 = sorted((զարգացում / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
+        if not 산술 or not (զարգացում / 'usr/include/stdio.h').is_file():
             해석기.error('SDK must contain ARM64 musl headers and libgcc.a')
         설정시 = [ընտրվածք_արժեք for ընտրվածք_արժեք in Նախընտրանքներ if ընտրվածք_արժեք != '-mgeneral-regs-only']
         նպատակակետ_արժեք = 새묶음 / '번역기.o'
         կատարել_հրաման([번역기] + 설정시 + ['-ffunction-sections', '-fdata-sections',
              '-I', արձակել_արմատ / '시언어번역기', '-I', արձակել_արմատ / 'vendor/tinycc', '-I', արձակել_արմատ / 'օգտվող',
-             '-I', կառուցել_համակարգ / 'ccompiler', '-isystem', 개발 / 'usr/include', '-c', արձակել_արմատ / '시언어번역기/번역기.c', '-o', նպատակակետ_արժեք])
+             '-I', կառուցել_համակարգ / 'ccompiler', '-isystem', զարգացում / 'usr/include', '-c', արձակել_արմատ / '시언어번역기/번역기.c', '-o', նպատակակետ_արժեք])
         կատարել_հրաման([Կապակցիչ, '--gc-sections', '-T', արձակել_արմատ / 'օգտվող/կապ_Դասավորություն.ld', '-z', 'max-page-size=4096',
              '-o', կառուցել_համակարգ / 'user/cc.elf', կառուցել_համակարգ / 'user/start.o', կառուցել_համակարգ / 'user/runtime.o', նպատակակետ_արժեք] +
              [կառուցել_համակարգ / 'ccompiler' / (Անուն + '.o') for Անուն in ('սովորական_լեզվի_աշխատաժամանակ_Աջակցում', 'Գործարկել', '미리번역', 'վերադարձնել_կամուրջ')] +
@@ -73,7 +73,7 @@ def Գործարկել():
          [Անվտանգություն_փաթեթ if Ճանապարհ == 'objects/libassh.a' else արձակել_արմատ / Ճանապարհ for Ճանապարհ in 명세['libraries']] + ['--end-group'])
     կատարել_հրաման([os.environ.get('ARM64_OBJCOPY', 'aarch64-linux-gnu-objcopy'), '-O', 'binary', 새묶음 / 'kernel.elf', 새묶음 / 'kernel8.img'])
     պատահական_տվյալներ_նիշք = hashlib.sha256((새묶음 / 'kernel8.img').read_bytes()).hexdigest()
-    if 인수.verify and պատահական_տվյալներ_նիշք != 명세['kernel_sha256']:
+    if արգումենտ.verify and պատահական_տվյալներ_նիշք != 명세['kernel_sha256']:
         raise SystemExit('재연결 결과가 원본과 다릅니다. 의도적으로 라이브러리를 수정했다면 --verify 없이 실행하세요. SHA256=' + պատահական_տվյալներ_նիշք)
     print('RELINK PASS', պատահական_տվյալներ_նիշք, 새묶음 / 'kernel8.img')
 

@@ -57,3 +57,6 @@ int main(void){
     printf("PASS: 80 moves, 40 resizes, 4 overlapping windows; %.3f ms/move; %llu framebuffer writes/move\n",tiempoMovimiento*1000/80,(unsigned long long)(diarioMover/80));
     return 0;
 }
+
+extern __typeof__(búferImagenPlaca) board_framebuffer __attribute__((alias("búferImagenPlaca")));
+extern __typeof__(paradaFatalNúcleo) kernel_panic __attribute__((alias("paradaFatalNúcleo")));

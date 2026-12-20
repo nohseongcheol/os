@@ -15,8 +15,8 @@ public final class изходен_поток {
         } catch (java.io.IOException ГРЕШКА) { throw преобразувам_изключение.В_И(ГРЕШКА); }
         catch (RuntimeException ГРЕШКА) { throw преобразувам_изключение.изпълнявам_команда(ГРЕШКА); }
     }
-    public void Писане(byte[] данни, int Стартиране, int 길이) throws В_И_изключение {
-        try { 표준흐름.write(данни, Стартиране, 길이);
+    public void Писане(byte[] данни, int Стартиране, int дължина) throws В_И_изключение {
+        try { 표준흐름.write(данни, Стартиране, дължина);
         } catch (java.io.IOException ГРЕШКА) { throw преобразувам_изключение.В_И(ГРЕШКА); }
         catch (RuntimeException ГРЕШКА) { throw преобразувам_изключение.изпълнявам_команда(ГРЕШКА); }
     }

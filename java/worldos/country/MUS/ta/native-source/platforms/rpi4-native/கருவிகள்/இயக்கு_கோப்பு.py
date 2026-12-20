@@ -30,7 +30,7 @@ def செயல்படுத்துக():
     if வகை_மதிப்பு_4b6d6445 not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         பார்சர்.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(மதிப்புரு_கோவை.arguments) > 7 or any(len(சரம்_தரவு.encode('utf-8')) > 255 or '\n' in சரம்_தரவு or '\r' in சரம்_தரவு for சரம்_தரவு in மதிப்புரு_கோவை.arguments):
-        பார்சர்.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        பார்சர்.error('인수는 அதிகபட்சம் 7개, 각각 UTF-8 255바이트 이하입니다.')
     விருப்பங்கள் = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if மதிப்புரு_கோவை.vnc: விருப்பங்கள் += ['-vnc', மதிப்புரு_கோவை.vnc]
     செயல்பாடு = subprocess.Popen(கட்டளை() + விருப்பங்கள், stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
@@ -64,7 +64,7 @@ def செயல்படுத்துக():
         கோப்பு_பட்டியல் = [(개수, இலக்கு_தரவு) for 개수, இலக்கு_தரவு in கோப்பு_பட்டியல் if 개수 != பெயர்] + [(பெயர், தரவு)]
         for பதிவேற்று_பெயர், பதிவேற்று_தரவு in கோப்பு_பட்டியல்:
             if len(பதிவேற்று_தரவு) > 16384 or len(பதிவேற்று_பெயர்.encode('utf-8')) > 63 or '\n' in பதிவேற்று_பெயர் or '\r' in பதிவேற்று_பெயர்:
-                raise ValueError('추가 파일의 பெயர்/அளவு 제한 초과: ' + பதிவேற்று_பெயர்)
+                raise ValueError('추가 파일의 பெயர்/அளவு வரம்பு 초과: ' + பதிவேற்று_பெயர்)
             அனுப்பு('load ' + shlex.quote(பதிவேற்று_பெயர்), b'hex> ')
             for 순번 in range(0, len(பதிவேற்று_தரவு), 64): அனுப்பு(பதிவேற்று_தரவு[순번:순번+64].hex(), b'hex> ')
             if b'LOADED' not in அனுப்பு('.'): raise RuntimeError('upload failed: ' + பதிவேற்று_பெயர்)

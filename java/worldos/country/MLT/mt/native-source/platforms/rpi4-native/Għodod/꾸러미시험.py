@@ -69,7 +69,7 @@ def serje():
     실물기록 = json.loads((Ħażna_mogħdija/'micropython-bisect==3.3.3.json').read_text())
     assert 실물기록['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for isem, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import sinjal_plus_grassett\n', '검증꾸러미/계산.py': 'def sinjal_plus_grassett(가,나):\n return 가+나\n'}),
             ('jkoros-space', {'space%d.py' % 수: 'VALUE=1\n' for 수 in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         data = 시험휠(isem, 파일들)
@@ -120,7 +120,7 @@ def serje():
         eżegwixxa_kmand('python -m pip list', 'micropython-bisect 3.3.3')
         eżegwixxa_kmand('pip install micropython-bisect==3.3.3 --port '+str(접속번호), '이미 설치됨:')
         eżegwixxa_kmand('pip install jkoros-fixture==1.0 --port '+str(접속번호), 'installa_VALUE 완료: jkoros-fixture')
-        eżegwixxa_kmand('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        eżegwixxa_kmand('python -c \'from 검증꾸러미 import sinjal_plus_grassett; print(sinjal_plus_grassett(20,22))\'', '\n42\n')
         eżegwixxa_kmand('pip install jkoros-syntax==1.0 --port '+str(접속번호), 'lott żball:', 1)
         eżegwixxa_kmand('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 żball 보존")\'', '구문 żball 보존')
         tella_Fajls('공간시험.py', (pprojetta_għerq/'시험/PYTHON/꾸러미공간시험.py').read_bytes())

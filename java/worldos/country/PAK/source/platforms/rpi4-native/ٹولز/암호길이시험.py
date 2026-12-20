@@ -28,8 +28,8 @@ def چلائیں():
             def لکھیں_سیٹنگز(کوائف):
                 سیٹنگز_فائل.write_text(json.dumps(کوائف, ensure_ascii=False) + '\n')
                 سیٹنگز_فائل.chmod(0o600)
-            def تصدیق_کریں_سیٹنگز(شیل, 화면):
-                لکھیں_سیٹنگز({'user': 'user', 'ssh_password': شیل, 'vnc_password': 화면})
+            def تصدیق_کریں_سیٹنگز(شیل, سْکْرِین):
+                لکھیں_سیٹنگز({'user': 'user', 'ssh_password': شیل, 'vnc_password': سْکْرِین})
                 원본 = سیٹنگز_فائل.read_bytes()
                 تیار_کریں(시험터)
                 assert سیٹنگز_فائل.read_bytes() == 원본, 'Settings were rewritten'
@@ -37,9 +37,9 @@ def چلائیں():
                 일치 = re.search(r'화면암호\[\] = \{([^}]+)\}', 머리)
                 assert 일치 and len(일치.group(1).split(',')) == 8, 'Native VNC key must be eight bytes'
                 assert (سیٹنگز_راہ / 'پروفائل.h').stat().st_mode & 0o777 == 0o600
-            for شیل, 화면 in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
+            for شیل, سْکْرِین in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
                               ('a' * 15, '12345678'), ('a' * 16, '123456789'), ('a' * 256, 'v' * 1024)]:
-                تصدیق_کریں_سیٹنگز(شیل, 화면)
+                تصدیق_کریں_سیٹنگز(شیل, سْکْرِین)
             رپورٹ_قدر['checks'].append('Configuration accepts empty, one-character, short, long and UTF-8 SSH passwords; VNC key has fixed storage')
             for تبدیل_کریں_قدر, اندراج_قدر in [({'user': 'other'}, 'user'), ({'ssh_password': 1234}, 'ssh_password'),
                                ({'ssh_password': '한' * 86}, 'ssh_password'),
@@ -61,9 +61,9 @@ def چلائیں():
             def نفاذ_کریں_حکم(دلائل, لاگ_صف):
                 subprocess.run(list(map(str, دلائل)), cwd=str(عکس_ڈالنا_روٹ), stdout=لاگ_صف,
                                stderr=subprocess.STDOUT, check=True, timeout=240)
-            for نام, شیل, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
+            for نام, شیل, سْکْرِین in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + نام, flush=True)
-                تصدیق_کریں_سیٹنگز(شیل, 화면)
+                تصدیق_کریں_سیٹنگز(شیل, سْکْرِین)
                 پیمائش = اخراج_کا_مقام / نام
                 پیمائش.mkdir(exist_ok=True)
                 with (پیمائش / 'build.log').open('wb') as لاگ_صف:

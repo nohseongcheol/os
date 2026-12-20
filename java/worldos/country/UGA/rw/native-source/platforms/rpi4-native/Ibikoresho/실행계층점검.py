@@ -184,7 +184,7 @@ public class 수신점검 {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(kubika_umurongo)
                 kohereza('java 창예제\n'.encode())
-                받기('GUI 예제 Gutegura: 창예제\r\n'.encode(), 처음)
+                받기('GUI Urugero Gutegura: 창예제\r\n'.encode(), 처음)
                 처음 = len(kubika_umurongo)
                 kohereza(bytes([30, 2, 1, 0, 0, 0, 0]))
                 받기(처음=처음)

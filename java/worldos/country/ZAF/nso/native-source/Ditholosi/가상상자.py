@@ -103,8 +103,8 @@ class tirišo_sethala_tirišo:
         if boemo_boleng['uuid'] not in 등록됨:
             raise 실행오류('관리 VM이 등록되어 있지 않습니다. 기존 .vbox/machines 안의 VM 등록을 복구하세요. 새 VM으로 덮어쓰지 않습니다.')
         msinfo32_exe = tlhaodi_ya_faele_boleng(self.Taelo(['VBoxManage', 'showvminfo', boemo_boleng['uuid'], '--machinereadable']))
-        위치 = Path(msinfo32_exe.get('CfgFile', '')).resolve()
-        if self.Tsejana('machines').resolve() not in 위치.parents or msinfo32_exe.get('UUID') != boemo_boleng['uuid']:
+        Boemo = Path(msinfo32_exe.get('CfgFile', '')).resolve()
+        if self.Tsejana('machines').resolve() not in Boemo.parents or msinfo32_exe.get('UUID') != boemo_boleng['uuid']:
             raise 실행오류('이 프로젝트의 VM Dipeakanyo Tsejana/UUID와 일치하지 않아 변경하지 않습니다.')
         표식 = self.Taelo(['VBoxManage', 'getextradata', boemo_boleng['uuid'], 'JKOROS/Owner']).strip()
         if 표식 != 'Value: ' + boemo_boleng['owner']:

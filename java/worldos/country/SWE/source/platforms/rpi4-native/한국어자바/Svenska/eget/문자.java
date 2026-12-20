@@ -37,10 +37,10 @@ public final class 문자 {
         for (int Loop_INDEX = 0; Loop_INDEX < byte_värde.length;) {
             int kodpunkt = byte_värde[Loop_INDEX++] & 255, nummer = kodpunkt < 128 ? 0 : kodpunkt >= 194 && kodpunkt < 224 ? 1 : kodpunkt >= 224 && kodpunkt < 240 ? 2 : kodpunkt >= 240 && kodpunkt <= 244 ? 3 : -1;
             if (nummer < 0 || byte_värde.length - Loop_INDEX < nummer) throw new ogiltig_argument_fel("잘못된 UTF-8");
-            int 최소 = nummer == 1 ? 128 : nummer == 2 ? 2048 : nummer == 3 ? 65536 : 0;
+            int minimum = nummer == 1 ? 128 : nummer == 2 ? 2048 : nummer == 3 ? 65536 : 0;
             if (nummer > 0) kodpunkt &= (1 << (6 - nummer)) - 1;
             for (int inre_koppling_placera = 0; inre_koppling_placera < nummer; inre_koppling_placera++) { int BACK_värde = byte_värde[Loop_INDEX++] & 255; if ((BACK_värde & 192) != 128) throw new ogiltig_argument_fel("잘못된 UTF-8"); kodpunkt = kodpunkt << 6 | BACK_värde & 63; }
-            if (kodpunkt < 최소 || kodpunkt > 0x10ffff || kodpunkt >= 0xd800 && kodpunkt <= 0xdfff) throw new ogiltig_argument_fel("잘못된 UTF-8");
+            if (kodpunkt < minimum || kodpunkt > 0x10ffff || kodpunkt >= 0xd800 && kodpunkt <= 0xdfff) throw new ogiltig_argument_fel("잘못된 UTF-8");
             if (kodpunkt < 65536) RESULTAT.append((char)kodpunkt);
             else { kodpunkt -= 65536; RESULTAT.append((char)(0xd800 | kodpunkt >> 10)); RESULTAT.append((char)(0xdc00 | kodpunkt & 1023)); }
         }

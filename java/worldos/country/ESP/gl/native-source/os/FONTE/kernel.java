@@ -10,13 +10,13 @@ public final class kernel {
     static boolean 시험() {
         int[] 값들 = new int[4];
         값들[2] = 합계(10);
-        int 음수 = -7;
-        int 최소 = 0x80000000;
+        int Negativa = -7;
+        int mínimo = 0x80000000;
         int división_medida = -1;
         int ÍNDICE = 기억공간.atribuír_Almacenamento();
         boolean pass_VALOR = 값들[0] == 0 && 값들[2] == 55 && 값들.length == 4
-            && 음수 / 3 == -2 && 음수 % 3 == -1 && 최소 / división_medida == 최소
-            && 최소 % división_medida == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
+            && Negativa / 3 == -2 && Negativa % 3 == -1 && mínimo / división_medida == mínimo
+            && mínimo % división_medida == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
             && ÍNDICE >= 0 && 기억공간.devolver_medida(ÍNDICE) && !기억공간.devolver_medida(ÍNDICE);
         SMS_Terminal.Escritura(pass_VALOR ? "JAVA SELFTEST PASS\n" : "JAVA SELFTEST FAIL\n");
         return pass_VALOR;
@@ -25,7 +25,7 @@ public final class kernel {
     public static void Executar_2() {
         SMS_Terminal.준비();
         SMS_Terminal.Escritura("JKOROS NATIVE JAVA\n");
-        SMS_Terminal.Escritura("자바 기계어 kernel_VALOR Executar_2\n");
+        SMS_Terminal.Escritura("Java 기계어 kernel_VALOR Executar_2\n");
         if (dispositivo_VALOR.부팅표식() != 0x2badb002) {
             SMS_Terminal.Escritura("BAD MULTIBOOT MAGIC\n");
             dispositivo_VALOR.정지();

@@ -72,11 +72,11 @@ def செயல்படுத்துக():
             கூடு('echo recovered | wc -c','10\n')
             கூடு("python -c 'import jkoros; print(jkoros.read("+'"/작업/நிரல்_f5044b9b.txt"'+"))'",'456','exit 0')
             கூடு('cd /; javac Hello.java','Compiled:','exit 0')
-            கூடு('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in கோப்பின்_பெயர்('/작업/자바.txt')
+            கூடு('java Hello > /작업/ஜாவா.txt'); assert '안녕하세요'.encode() in கோப்பின்_பெயர்('/작업/ஜாவா.txt')
             கூடு('cd 작업; echo "echo script > 실행결과" > கட்டளை.sh; echo "false || echo recovered >> 실행결과" >> கட்டளை.sh; sh கட்டளை.sh')
             assert கோப்பின்_பெயர்('실행결과')==b'script\nrecovered\n'
             கூடு('rm 실행결과; echo "exit 7" > முடிவு_நிரல்.sh; sh முடிவு_நிரல்.sh; echo $?','7\n')
-            கூடு('rm முடிவு_நிரல்.sh கட்டளை.sh நிரல்_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            கூடு('rm முடிவு_நிரல்.sh கட்டளை.sh நிரல்_f5044b9b.txt ஜாவா.txt 인사.txt; cd /; rmdir 작업')
             செல்லுபடியாக்கம்_அறிக்கை['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             கூடு('echo history-proof','history-proof')
             அளவிடக்கூடியது=அனுப்பு(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert அளவிடக்கூடியது.count('history-proof')>=2, அளவிடக்கூடியது

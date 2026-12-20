@@ -88,7 +88,7 @@ def เรียกใช้งาน():
             subprocess.check_call(['import','-display',สภาพแวดล้อม['DISPLAY'],'-window',หน้าต่าง,str(เมตริก_ข้อมูล/'remmina-korean.png')])
             누름값('F9','Return')
             기다리기(b'jkoros-native> ',ออฟเซต_ค่า)
-            # ค่าจริง_ข้อมูล Remmina의 화면 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
+            # ค่าจริง_ข้อมูล Remmina의 หน้าจอ 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
             from PIL import Image
             รูปวาด_ค่า=Image.open(str(เมตริก_ข้อมูล/'remmina-korean.png')).convert('RGB')
             แถบชื่อเรื่อง=None

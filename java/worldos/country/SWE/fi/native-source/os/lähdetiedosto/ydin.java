@@ -10,13 +10,13 @@ public final class ydin {
     static boolean testit() {
         int[] 값들 = new int[4];
         값들[2] = summa_ARVO(10);
-        int 음수 = -7;
-        int 최소 = 0x80000000;
+        int Negatiivinen = -7;
+        int minimi = 0x80000000;
         int jako_KR = -1;
         int INDEKSI = Muisti_alue.jakaa_Tallennus();
         boolean välittää_ARVO = 값들[0] == 0 && 값들[2] == 55 && 값들.length == 4
-            && 음수 / 3 == -2 && 음수 % 3 == -1 && 최소 / jako_KR == 최소
-            && 최소 % jako_KR == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
+            && Negatiivinen / 3 == -2 && Negatiivinen % 3 == -1 && minimi / jako_KR == minimi
+            && minimi % jako_KR == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
             && INDEKSI >= 0 && Muisti_alue.palauttaa_KR(INDEKSI) && !Muisti_alue.palauttaa_KR(INDEKSI);
         SMS_Pääte.Kirjoitus(välittää_ARVO ? "JAVA SELFTEST PASS\n" : "JAVA SELFTEST FAIL\n");
         return välittää_ARVO;
@@ -25,7 +25,7 @@ public final class ydin {
     public static void Suorita_2() {
         SMS_Pääte.Valmistele();
         SMS_Pääte.Kirjoitus("JKOROS NATIVE JAVA\n");
-        SMS_Pääte.Kirjoitus("자바 기계어 ydin_ARVO Suorita_2\n");
+        SMS_Pääte.Kirjoitus("Java 기계어 ydin_ARVO Suorita_2\n");
         if (laite_ARVO.부팅표식() != 0x2badb002) {
             SMS_Pääte.Kirjoitus("BAD MULTIBOOT MAGIC\n");
             laite_ARVO.정지();

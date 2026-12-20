@@ -20,8 +20,8 @@ public final class 수신창구 {
         catch (RuntimeException ПАМЫЛКА) { throw 예외변환.выканаць_каманда(ПАМЫЛКА); }
     }
     public int нумар_порта() { return 표준창구.getLocalPort(); }
-    public void 대기시간(int 밀리초) throws увод_вывад_выключэнне {
-        try { 표준창구.setSoTimeout(밀리초);
+    public void 대기시간(int мілісекунда) throws увод_вывад_выключэнне {
+        try { 표준창구.setSoTimeout(мілісекунда);
         } catch (java.io.IOException ПАМЫЛКА) { throw 예외변환.увод_вывад(ПАМЫЛКА); }
         catch (RuntimeException ПАМЫЛКА) { throw 예외변환.выканаць_каманда(ПАМЫЛКА); }
     }

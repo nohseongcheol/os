@@ -14,20 +14,20 @@ public final class SystemCalls {
     public static RandomAccessFile Vierç(String Percors, String Mût) throws IOException {
         return new RandomAccessFile(Percors, Mût);
     }
-    public static int Lei(RandomAccessFile file, byte[] data) throws IOException {
-        return file.read(data);
+    public static int Lei(RandomAccessFile Figure, byte[] data) throws IOException {
+        return Figure.read(data);
     }
-    public static void Scrivi(RandomAccessFile file, byte[] data) throws IOException {
-        file.write(data);
+    public static void Scrivi(RandomAccessFile Figure, byte[] data) throws IOException {
+        Figure.write(data);
     }
-    public static void seek(RandomAccessFile file, long Posizion) throws IOException {
-        file.seek(Posizion);
+    public static void seek(RandomAccessFile Figure, long Posizion) throws IOException {
+        Figure.seek(Posizion);
     }
-    public static void sync(RandomAccessFile file) throws IOException {
-        file.getFD().sync();
+    public static void sync(RandomAccessFile Figure) throws IOException {
+        Figure.getFD().sync();
     }
-    public static void Siere(RandomAccessFile file) throws IOException {
-        file.close();
+    public static void Siere(RandomAccessFile Figure) throws IOException {
+        Figure.close();
     }
     public static void Gjave(String Percors) throws IOException {
         Files.delete(Paths.get(Percors));

@@ -7,8 +7,8 @@ public final class Almacenamento_dispositivo_conexión {
         for (int ÍNDICE = 0; ÍNDICE < 4; ÍNDICE++) dispositivo_VALOR.입출력바이트읽기(0x3f6);
     }
     static int 준비기다리기(boolean 자료필요) {
-        int Executar_2 = dispositivo_VALOR.밀리초();
-        while (dispositivo_VALOR.밀리초() - Executar_2 < 500) {
+        int Executar_2 = dispositivo_VALOR.milisegundo();
+        while (dispositivo_VALOR.milisegundo() - Executar_2 < 500) {
             int Estado_VALOR = dispositivo_VALOR.입출력바이트읽기(0x1f7);
             if (Estado_VALOR == 0 || Estado_VALOR == 255) return -19;
             if ((Estado_VALOR & 128) == 0) {

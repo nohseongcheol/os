@@ -18,13 +18,13 @@ class 실행오류(RuntimeError):
     pass
 
 
-def ಪೂರೈಸು_ಶೆಲ್_ಆದೇಶ(인수):
-    환경 = dict(os.environ, LC_ALL='C')
-    ಮಾಪನ = subprocess.run([str(ಮೌಲ್ಯ) for ಮೌಲ್ಯ in 인수], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                         env=환경, timeout=180)
+def ಪೂರೈಸು_ಶೆಲ್_ಆದೇಶ(ಆರ್ಗ್ಯುಮೆಂಟುಗಳು):
+    ಪರಿಸರ = dict(os.environ, LC_ALL='C')
+    ಮಾಪನ = subprocess.run([str(ಮೌಲ್ಯ) for ಮೌಲ್ಯ in ಆರ್ಗ್ಯುಮೆಂಟುಗಳು], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                         env=ಪರಿಸರ, timeout=180)
     ವಿಷಯ_ಮೌಲ್ಯ = ಮಾಪನ.stdout.decode('utf-8', 'replace')
     if ಮಾಪನ.returncode:
-        raise 실행오류('ಆಜ್ಞೆ ವೈಫಲ್ಯ_ಮೌಲ್ಯ: ' + ' '.join(str(ಮೌಲ್ಯ) for ಮೌಲ್ಯ in 인수) + '\n' + ವಿಷಯ_ಮೌಲ್ಯ[-10000:])
+        raise 실행오류('ಆಜ್ಞೆ ವೈಫಲ್ಯ_ಮೌಲ್ಯ: ' + ' '.join(str(ಮೌಲ್ಯ) for ಮೌಲ್ಯ in ಆರ್ಗ್ಯುಮೆಂಟುಗಳು) + '\n' + ವಿಷಯ_ಮೌಲ್ಯ[-10000:])
     return ವಿಷಯ_ಮೌಲ್ಯ
 
 
@@ -68,7 +68,7 @@ class ಅಪ್ಲಿ_ಲಾಂಚರ್:
         self.ಹೆಸರು, self.ವಿಧಾನ_ಮೋಡ್, self.ಆಜ್ಞೆ = ಹೆಸರು, ವಿಧಾನ_ಮೋಡ್, ಆಜ್ಞೆ
         self.보관 = self.ಮೂಲ_ಮೌಲ್ಯ / '.vbox'
         if not re.fullmatch(r'[\w .()-]{1,80}', ಹೆಸರು) or ಹೆಸರು in ('.', '..'):
-            raise 실행오류('VM 이름은 문자·ಅಂಕೆ_ಮೌಲ್ಯ·공백·밑줄·괄호·마침표·하이픈만 사용할 수 있습니다.')
+            raise 실행오류('VM 이름은 문자·ಅಂಕೆ_ಮೌಲ್ಯ·공백·밑줄·괄호·마침표·하이픈만 사용할 ಅಂಕಿ 있습니다.')
         if ವಿಧಾನ_ಮೋಡ್ not in ('gui', 'headless'): raise 실행오류('VBOX_TYPE은 gui 또는 headless여야 합니다.')
 
     def ಮಾರ್ಗ(self, ಪೀರ್_ಮೌಲ್ಯ):
@@ -220,7 +220,7 @@ def ಚಲಾಯಿಸು_2():
         return
     if shutil.which('VBoxManage') is None: raise 실행오류('VBoxManage가 없습니다. VirtualBox 설치를 확인하세요.')
     if sys.platform.startswith('linux') and not Path('/dev/vboxdrv').exists():
-        raise 실행오류('/dev/vboxdrv에 접근할 수 없습니다. ಹೋಸ್ಟ್ 드라이버 또는 샌드박스 권한을 확인하세요. 자동 재설치/ಅನುಮತಿ_ಮೌಲ್ಯ 변경은 하지 않습니다.')
+        raise 실행오류('/dev/vboxdrv에 접근할 ಅಂಕಿ 없습니다. ಹೋಸ್ಟ್ 드라이버 또는 샌드박스 권한을 확인하세요. 자동 재설치/ಅನುಮತಿ_ಮೌಲ್ಯ 변경은 하지 않습니다.')
     os.umask(0o077)
     ಪೂರೈಸು_ಆದೇಶ.ಮಾರ್ಗ('lock').parent.mkdir(parents=True, exist_ok=True)
     with ಪೂರೈಸು_ಆದೇಶ.ಮಾರ್ಗ('lock').open('a') as 잠금:

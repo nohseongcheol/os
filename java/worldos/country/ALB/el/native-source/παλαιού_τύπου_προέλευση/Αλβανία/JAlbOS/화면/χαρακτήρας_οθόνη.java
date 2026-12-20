@@ -5,9 +5,9 @@ import java.util.Arrays;
 
 /** VGA 문자 방식과 같은 80x25 문자 화면 모형이다. */
 public final class χαρακτήρας_οθόνη {
-    public static final int 너비 = 80;
+    public static final int πλάτος = 80;
     public static final int ύψος_τιμή = 25;
-    private final char[] 문자들 = new char[너비 * ύψος_τιμή];
+    private final char[] 문자들 = new char[πλάτος * ύψος_τιμή];
     private int 가로;
     private int τομέας_θέση;
 
@@ -24,7 +24,7 @@ public final class χαρακτήρας_οθόνη {
             } else {
                 εκτυπώνω_χαρακτήρας(가로++, τομέας_θέση, 문자);
             }
-            if (가로 >= 너비) {
+            if (가로 >= πλάτος) {
                 가로 = 0;
                 τομέας_θέση++;
             }
@@ -36,7 +36,7 @@ public final class χαρακτήρας_οθόνη {
 
     public char 문자(int 가로, int τομέας_θέση) {
         επαληθεύω_θέση(가로, τομέας_θέση);
-        return 문자들[τομέας_θέση * 너비 + 가로];
+        return 문자들[τομέας_θέση * πλάτος + 가로];
     }
 
     public void διαγράφω_καταχώρηση() {
@@ -47,17 +47,17 @@ public final class χαρακτήρας_οθόνη {
 
     private void εκτυπώνω_χαρακτήρας(int 가로, int τομέας_θέση, char 문자) {
         επαληθεύω_θέση(가로, τομέας_θέση);
-        문자들[τομέας_θέση * 너비 + 가로] = 문자;
+        문자들[τομέας_θέση * πλάτος + 가로] = 문자;
     }
 
     private void 위로밀기() {
-        System.arraycopy(문자들, 너비, 문자들, 0, 너비 * (ύψος_τιμή - 1));
-        Arrays.fill(문자들, 너비 * (ύψος_τιμή - 1), 문자들.length, ' ');
+        System.arraycopy(문자들, πλάτος, 문자들, 0, πλάτος * (ύψος_τιμή - 1));
+        Arrays.fill(문자들, πλάτος * (ύψος_τιμή - 1), 문자들.length, ' ');
         τομέας_θέση = ύψος_τιμή - 1;
     }
 
     private void επαληθεύω_θέση(int 가로, int τομέας_θέση) {
-        if (가로 < 0 || 가로 >= 너비 || τομέας_θέση < 0 || τομέας_θέση >= ύψος_τιμή) {
+        if (가로 < 0 || 가로 >= πλάτος || τομέας_θέση < 0 || τομέας_θέση >= ύψος_τιμή) {
             throw new IllegalArgumentException("화면 위치가 올바르지 않습니다.");
         }
     }

@@ -139,7 +139,7 @@ void 사용자체계준비(void) {
     masin_bindu(dog_UC_jaarukaay + 4) = 0xff;
     masin_bindu(dog_UC_jaarukaay + 8) = 0;
     // Security 확장이 없는 GICv2는 Secure 뷰로 보인다. Group1 enable과
-    // AckCtl을 함께 설정해야 IRQ 30을 IAR에서 정상 확인할 수 있다.
+    // AckCtl을 함께 설정해야 IRQ 30을 IAR에서 정상 확인할 lim 있다.
     int kaarànge = (masin_bindu(dog_séddalekat + 4) & (1u << 10)) != 0;
     masin_bindu(dog_séddalekat) = kaarànge ? 1 : 3;
     masin_bindu(dog_UC_jaarukaay) = kaarànge ? 1 : 7;
@@ -147,7 +147,7 @@ void 사용자체계준비(void) {
 }
 
 typedef struct {
-    unsigned char 형식식별[16]; uint16_t xeet_ngiir, masin_xeet; uint32_t 판번호;
+    unsigned char 형식식별[16]; uint16_t xeet_ngiir, masin_xeet; uint32_t Sumb;
     uint64_t dugal_xabaar_Tomb, jëfekaay_Tur_Randal, dog_Tur_Randal; uint32_t 설정비트;
     uint16_t 실행머리크기, jëfekaay_Tur_dugal_xabaar_tolluwaay, 프로그램머리개수, dog_Tur_dugal_xabaar_tolluwaay, 구역머리개수, dog_tur_àlluwa_àlluwa_tur;
 } 실행파일머리;
@@ -167,9 +167,9 @@ static int 부가정보검사(const unsigned char *자료위치, size_t tolluwaa
         const unsigned char tur_253d1510[] = {'J','K','O','R','O','S',0};
         int 일치 = 낱말들[0] == sizeof(tur_253d1510) && 낱말들[1] == 4 && 낱말들[2] == 1;
         if (일치) for (unsigned 순번 = 0; 순번 < sizeof(tur_253d1510); 순번++) if (자료위치[현재위치 + 순번] != tur_253d1510[순번]) 일치 = 0;
-        uint32_t 판번호 = 0;
-        if (일치) memcpy(&판번호, 자료위치 + 현재위치 + 이름영역크기, 4);
-        if (일치 && 판번호 == 1) return 1;
+        uint32_t Sumb = 0;
+        if (일치) memcpy(&Sumb, 자료위치 + 현재위치 + 이름영역크기, 4);
+        if (일치 && Sumb == 1) return 1;
         현재위치 += 이름영역크기 + 설명크기;
     }
     return 0;
@@ -179,7 +179,7 @@ static int 실행파일검사(const unsigned char *mbir, size_t tolluwaay, int �
     실행파일머리 실행머리; memcpy(&실행머리, mbir, sizeof(실행머리));
     if (실행머리.형식식별[0] != 127 || 실행머리.형식식별[1] != 'E' || 실행머리.형식식별[2] != 'L' || 실행머리.형식식별[3] != 'F' ||
         실행머리.형식식별[4] != 2 || 실행머리.형식식별[5] != 1 || 실행머리.형식식별[6] != 1 || (실행머리.형식식별[7] != 0 && (!리눅스방식 || 실행머리.형식식별[7] != 3)) ||
-        실행머리.xeet_ngiir != 2 || 실행머리.masin_xeet != 183 || 실행머리.판번호 != 1 || 실행머리.설정비트 || 실행머리.실행머리크기 != sizeof(실행머리) ||
+        실행머리.xeet_ngiir != 2 || 실행머리.masin_xeet != 183 || 실행머리.Sumb != 1 || 실행머리.설정비트 || 실행머리.실행머리크기 != sizeof(실행머리) ||
         실행머리.jëfekaay_Tur_dugal_xabaar_tolluwaay != sizeof(실행파일구획) || !실행머리.프로그램머리개수 || 실행머리.프로그램머리개수 > 16 ||
         실행머리.jëfekaay_Tur_Randal < sizeof(실행머리) || !포함된범위(실행머리.jëfekaay_Tur_Randal, (uint64_t)실행머리.프로그램머리개수 * sizeof(실행파일구획), tolluwaay)) return 사용자실행파일오류;
     uint8_t 사용량[(kiy_jariñoo_internet_nataal_jeexal - 사용자바탕) / dayob_xët] = {0};
@@ -446,7 +446,7 @@ static intptr_t 자체체계호출(kiy_jariñoo_internet_kadar *bara_denc_dugal_
 }
 #include "리눅스호환.inc"
 static intptr_t 체계호출(kiy_jariñoo_internet_kadar *bara_denc_dugal_xabaar) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(bara_denc_dugal_xabaar) : 자체체계호출(bara_denc_dugal_xabaar);
 }
 static void 커널돌아가기(kiy_jariñoo_internet_kadar *bara_denc_dugal_xabaar, int 결과) {
@@ -581,3 +581,14 @@ uintptr_t 보드사용자검사(void) {
         if (사용자실행파일검사(잘못된실행항목들[순번].mbir, 잘못된실행항목들[순번].tolluwaay) != 사용자실행파일오류) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(보드사용자검사) board_user_validate __attribute__((alias("보드사용자검사")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드사용자실행) board_user_run __attribute__((alias("보드사용자실행")));
+extern __typeof__(보드사용자제어) board_user_control __attribute__((alias("보드사용자제어")));
+extern __typeof__(보드사용자파일) board_user_file __attribute__((alias("보드사용자파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자예외) user_exception __attribute__((alias("사용자예외")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

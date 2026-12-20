@@ -37,9 +37,9 @@ public final class periferie_sběrnice_Správce {
     }
 
     public mobilní_HODNOTA NAJÍT_položka(int dodavatel_identifikátor, int mobilní_identifikátor) {
-        for (mobilní_HODNOTA 후보 : Zařízení_Seznam) {
-            if (후보.dodavatel_identifikátor == dodavatel_identifikátor && 후보.mobilní_identifikátor == mobilní_identifikátor) {
-                return 후보;
+        for (mobilní_HODNOTA kandidát : Zařízení_Seznam) {
+            if (kandidát.dodavatel_identifikátor == dodavatel_identifikátor && kandidát.mobilní_identifikátor == mobilní_identifikátor) {
+                return kandidát;
             }
         }
         return null;

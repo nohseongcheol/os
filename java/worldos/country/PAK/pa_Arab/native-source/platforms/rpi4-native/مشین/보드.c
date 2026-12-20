@@ -66,7 +66,7 @@ static unsigned 직렬이전글자;
     return قدر & 255;
 }
 مشین_لفظ 보드글자읽기(void) {
-    network_poll();
+    통신망살피기();
     static unsigned 꾸러미안쪽,사용량; static unsigned char پیکٹ_کوائف[6];
     if(터미널대기())return (uint32_t)-4096;
     if(흐름목록){int32_t کیریکٹر_کوڈ=자바셸입력();if(کیریکٹر_کوڈ!=-3)return (uint32_t)کیریکٹر_کوڈ;}
@@ -132,15 +132,15 @@ void 보드준비(void) {
     기억장벽();
     직렬글출력("JKOROS AARCH64 BARE METAL\r\n");
     사용자체계준비();
-    network_init();
+    تیاری_کرو_نیٹ_ورک();
 }
-مشین_لفظ 보드파일전송(مشین_لفظ کم) { return (uint32_t)ftp_control((int)کم); }
+مشین_لفظ 보드파일전송(مشین_لفظ کم) { return (uint32_t)فائل_منتقلی_کنٹرول((int)کم); }
 مشین_لفظ 보드망상태(مشین_لفظ داخلہ_قدر, مشین_لفظ اشاریہ) { return 망상태읽기(داخلہ_قدر, اشاریہ); }
 مشین_لفظ 보드망설정(مشین_لفظ کم, مشین_لفظ پتا, مشین_لفظ 가림, مشین_لفظ 관문) { return (uint32_t)تشکیل_دو_نیٹ_ورک(کم, پتا, 가림, 관문); }
 مشین_لفظ 보드응답보내기(مشین_لفظ پتا, مشین_لفظ ترتیب_قدر) { return (uint32_t)응답시험시작(پتا, ترتیب_قدر); }
 مشین_لفظ 보드응답읽기(مشین_لفظ داخلہ_قدر) { return (uint32_t)응답시험읽기(داخلہ_قدر); }
 مشین_لفظ 보드전원끄기(void) {
-    ftp_control(0);
+    فائل_منتقلی_کنٹرول(0);
     for (unsigned اشاریہ=0; اشاریہ<32; اشاریہ++) بند_کرو_نیٹ_ورک(اشاریہ);
     for (unsigned اشاریہ=0; اشاریہ<4; اشاریہ++) 보드사용자제어(32+اشاریہ);
     __asm__ volatile("msr daifset, #15; dsb sy" ::: "memory");
@@ -207,7 +207,7 @@ static int 현재작업;
 extern void سیاق_سوئچ_کرو(سیاق *, سیاق *);
 extern void 자바작업(int32_t);
 مشین_لفظ 보드양보(void) {
-    network_poll();
+    통신망살피기();
     int 이전 = 현재작업, 다음 = (이전 + 1) % 3;
     while (다음 != 이전 && !실행중[다음]) 다음 = (다음 + 1) % 3;
     if (다음 != 이전) {
@@ -248,3 +248,20 @@ extern unsigned char 커널쌓임공간끝[];
     return 0;
 }
 int *pk_errno_location(void) { static int 오류들[3]; return &오류들[현재작업]; }
+
+extern __typeof__(보드글자쓰기) board_putc __attribute__((alias("보드글자쓰기")));
+extern __typeof__(보드글자읽기) board_getc __attribute__((alias("보드글자읽기")));
+extern __typeof__(보드멈추기) board_stop __attribute__((alias("보드멈추기")));
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));
+extern __typeof__(보드양보) board_yield __attribute__((alias("보드양보")));
+extern __typeof__(보드예외) board_exception __attribute__((alias("보드예외")));
+extern __typeof__(보드예외수준) board_el __attribute__((alias("보드예외수준")));
+extern __typeof__(보드원시글자읽기) board_raw_getc __attribute__((alias("보드원시글자읽기")));
+extern __typeof__(보드작업만들기) board_task_create __attribute__((alias("보드작업만들기")));
+extern __typeof__(보드작업상태) board_task_state __attribute__((alias("보드작업상태")));
+extern __typeof__(보드준비) board_init __attribute__((alias("보드준비")));
+extern __typeof__(보드통로) board_channel __attribute__((alias("보드통로")));
+extern __typeof__(보드파일전송) board_ftp __attribute__((alias("보드파일전송")));
+extern __typeof__(보드화면기억공간) board_framebuffer __attribute__((alias("보드화면기억공간")));
+extern __typeof__(보드흐름설정) board_streams __attribute__((alias("보드흐름설정")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

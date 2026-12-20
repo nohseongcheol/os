@@ -34,7 +34,7 @@ def Sebenzisa():
             기다리기(b'jkoros-native> ',0)
             isihumushi_miyalelo('terminal');isibambo_isigameko(.3)
             isihumushi_miyalelo('mkdir first; cd first; export NAME=one')
-            Thumela('vi 첫째.py\n'.encode(),b'NORMAL')
+            Thumela('vi okokuqala.py\n'.encode(),b'NORMAL')
             Thumela('i값 = 21\nprint(inani * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             yekisa_I_ofisethi=time.monotonic()+3
@@ -42,22 +42,22 @@ def Sebenzisa():
             Thumela(ukunqamulela_inani(1),b'TERMINAL FOCUS 2');isibambo_isigameko(.2)
             assert b'/\r\n' in isihumushi_miyalelo('pwd')
             isihumushi_miyalelo('export NAME=two')
-            Thumela('vi 둘째.txt\n'.encode(),b'NORMAL')
+            Thumela('vi okwesibili.txt\n'.encode(),b'NORMAL')
             Thumela('i두 번째 ifasitela\n'.encode(),b'INSERT')
             Thumela(qhafaza_inkinobho(180,12),b'TERMINAL FOCUS 1');isibambo_isigameko(.2)
             umyalo_inqubo();Thumela(b':wq\r')
             assert b'one:/first' in isihumushi_miyalelo('echo "$NAME:$PWD"')
-            assert 'inani = 21\r\nprint(inani * 2)'.encode() in isihumushi_miyalelo('cat 첫째.py')
-            결과=isihumushi_miyalelo('python 첫째.py');assert b'42\r\n' in 결과,결과
+            assert 'inani = 21\r\nprint(inani * 2)'.encode() in isihumushi_miyalelo('cat okokuqala.py')
+            결과=isihumushi_miyalelo('python okokuqala.py');assert b'42\r\n' in 결과,결과
             # Close the first shell with its actual title-bar X; second editor resumes.
             Thumela(qhafaza_inkinobho(560,63),b'TERMINAL FOCUS 2');isibambo_isigameko(.2)
             umyalo_inqubo();Thumela(b':wq\r')
             assert b'two:/' in isihumushi_miyalelo('echo "$NAME:$PWD"')
-            assert '두 번째 ifasitela'.encode() in isihumushi_miyalelo('cat 둘째.txt')
+            assert '두 번째 ifasitela'.encode() in isihumushi_miyalelo('cat okwesibili.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            Thumela('vi 둘째.txt\n'.encode(),b'NORMAL');Thumela(b'xu',b'NORMAL')
+            Thumela('vi okwesibili.txt\n'.encode(),b'NORMAL');Thumela(b'xu',b'NORMAL')
             Thumela(b'iX',b'INSERT');umyalo_inqubo();Thumela(b':q\r',b'Unsaved')
-            Thumela(b':q!\r');assert '두 번째 ifasitela'.encode() in isihumushi_miyalelo('cat 둘째.txt')
+            Thumela(b':q!\r');assert '두 번째 ifasitela'.encode() in isihumushi_miyalelo('cat okwesibili.txt')
             Thumela(ukunqamulela_inani(1),b'TERMINAL FOCUS 1');isibambo_isigameko(.2)
             Thumela(ukunqamulela_inani(1),b'TERMINAL FOCUS 3');isibambo_isigameko(.2)
             Thumela(ukunqamulela_inani(1),b'TERMINAL FOCUS 4');isibambo_isigameko(.2)

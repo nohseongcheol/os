@@ -1,8 +1,8 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** COM1 직렬 출력과 VGA 80x25 문자 화면. 한글은 직렬 단말에 UTF-8로 출력한다. */
+/** COM1 직렬 출력과 VGA 80x25 문자 képernyő. 한글은 직렬 단말에 UTF-8로 출력한다. */
 public final class SMS_Terminál {
     static int tárolóhely_bejegyzés = 0;
-    static int 색 = 7;
+    static int szín = 7;
 
     static void Előkészítés() {
         mobil_ÉRTÉK.입출력바이트쓰기(0x3f9, 0);
@@ -24,7 +24,7 @@ public final class SMS_Terminál {
     static void töröl_bejegyzés() {
         for (int INDEX = 0; INDEX < 2000; INDEX++) {
             mobil_ÉRTÉK.ír_Memória(0xb8000 + INDEX * 2, 32);
-            mobil_ÉRTÉK.ír_Memória(0xb8001 + INDEX * 2, 색);
+            mobil_ÉRTÉK.ír_Memória(0xb8001 + INDEX * 2, szín);
         }
         tárolóhely_bejegyzés = 0;
         kurzor_ÉRTÉK();
@@ -48,7 +48,7 @@ public final class SMS_Terminál {
             }
         } else {
             mobil_ÉRTÉK.ír_Memória(0xb8000 + tárolóhely_bejegyzés * 2, ÉRTÉK < 128 ? ÉRTÉK : '?');
-            mobil_ÉRTÉK.ír_Memória(0xb8001 + tárolóhely_bejegyzés * 2, 색);
+            mobil_ÉRTÉK.ír_Memória(0xb8001 + tárolóhely_bejegyzés * 2, szín);
             tárolóhely_bejegyzés++;
         }
         if (tárolóhely_bejegyzés >= 2000) {
@@ -56,7 +56,7 @@ public final class SMS_Terminál {
                 mobil_ÉRTÉK.ír_Memória(0xb8000 + INDEX, mobil_ÉRTÉK.기억읽기(0xb80a0 + INDEX));
             for (int INDEX = 1920; INDEX < 2000; INDEX++) {
                 mobil_ÉRTÉK.ír_Memória(0xb8000 + INDEX * 2, 32);
-                mobil_ÉRTÉK.ír_Memória(0xb8001 + INDEX * 2, 색);
+                mobil_ÉRTÉK.ír_Memória(0xb8001 + INDEX * 2, szín);
             }
             tárolóhely_bejegyzés = 1920;
         }

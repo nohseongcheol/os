@@ -38,5 +38,433 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Параметраш",
+      "오류": "ГӀалат",
+      "이름": "ЦӀе",
+      "크기": "Барам",
+      "파일": "Файл",
+      "도구": "ГӀирсаш",
+      "취소": "Йухайаккха",
+      "파일명": "Файлан_цӀе",
+      "값": "МаьӀна",
+      "글쇠판": "компьютеран_пиллигаш",
+      "둘": "шиъ",
+      "밀리초": "миллисекунд",
+      "설명": "Цуьнах_лаьцна",
+      "성공": "аьтто",
+      "암호": "Пароль",
+      "언어": "Мотт",
+      "오른쪽": "аьтту",
+      "왼쪽": "аьрру",
+      "접두": "Префикс",
+      "첫째": "хьалхара",
+      "초": "секунд",
+      "판번호": "Верси",
+      "하나": "цхьаъ",
+      "까닭": "бахьана",
+      "나라": "мохк",
+      "넷째": "доьалгІа",
+      "높이": "дегӏ",
+      "다섯째": "пхоьалгІа",
+      "단어": "дош",
+      "도움": "гӏо",
+      "둘째": "шолгІа",
+      "색": "бос",
+      "셋째": "кхоалгІа",
+      "수": "номер",
+      "시간": "хан",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_낱말": "test_дош",
+      "test_언어": "test_Мотт",
+      "계속": "кхидӀа_а_дӀадахьар",
+      "내려받기": "тӀейаккха",
+      "다음": "Хьалха",
+      "닫기": "ДӀакъовла",
+      "뒤로": "Юха",
+      "저장": "Ӏалашде",
+      "찾기": "Лехам"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "МаьӀна",
+      "mw/redirect-value"
+    ],
+    "계속": [
+      "кхидӀа а дӀадахьар",
+      "commonvoice/ce/pages/contribute/common.ftl#continue"
+    ],
+    "글쇠판": [
+      "компьютеран пиллигаш",
+      "wd/Q250"
+    ],
+    "까닭": [
+      "бахьана",
+      "plm/28592122/che-000"
+    ],
+    "나라": [
+      "мохк",
+      "plm/27872404/che-000",
+      {
+        "entry_language_code": "ce",
+        "form": "*moxḳ",
+        "language": "cau-nkh-pro",
+        "relation": "inherited"
+      }
+    ],
+    "내려받기": [
+      "тӀейаккха",
+      "commonvoice/ce/pages/profile/download.ftl#download-request-button"
+    ],
+    "넷째": [
+      "доьалгІа",
+      "number-tables/chechen.htm"
+    ],
+    "높이": [
+      "дегӏ",
+      "wikt-native/Chechen",
+      {
+        "entry_language": "Chechen",
+        "form": "*deʁ",
+        "language": "cau-nkh-pro",
+        "relation": "inherited"
+      }
+    ],
+    "다섯째": [
+      "пхоьалгІа",
+      "number-tables/chechen.htm"
+    ],
+    "다음": [
+      "Хьалха",
+      "commonvoice/ce/pages/demo.ftl#card-button-next"
+    ],
+    "단어": [
+      "дош",
+      "wikt-native/Chechen",
+      {
+        "entry_language": "Chechen",
+        "form": "*doš",
+        "language": "cau-nkh-pro",
+        "relation": "inherited"
+      }
+    ],
+    "닫기": [
+      "ДӀакъовла",
+      "commonvoice/ce/pages/common.ftl#close"
+    ],
+    "도구": [
+      "ГӀирсаш",
+      "mw/toolbox"
+    ],
+    "도움": [
+      "гӏо",
+      "wikt-native/Chechen"
+    ],
+    "둘": [
+      "шиъ",
+      "wikt/two",
+      {
+        "entry_language": "Chechen",
+        "form": "*ši",
+        "language": "cau-nkh-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "шолгІа",
+      "number-tables/chechen.htm"
+    ],
+    "뒤로": [
+      "Юха",
+      "commonvoice/ce/pages/demo.ftl#card-button-back"
+    ],
+    "밀리초": [
+      "миллисекунд",
+      "cldr/duration-millisecond"
+    ],
+    "색": [
+      "бос",
+      "wikt-native/Chechen",
+      {
+        "entry_language": "Chechen",
+        "form": "*bos",
+        "language": "cau-nkh-pro",
+        "relation": "inherited"
+      }
+    ],
+    "설명": [
+      "Цуьнах лаьцна",
+      "mw/listfiles_description"
+    ],
+    "성공": [
+      "аьтто",
+      "wikt/success"
+    ],
+    "셋째": [
+      "кхоалгІа",
+      "number-tables/chechen.htm"
+    ],
+    "수": [
+      "номер",
+      "plm/37301377/che-000"
+    ],
+    "시간": [
+      "хан",
+      "plm/27951667/che-000",
+      {
+        "entry_language_code": "ce",
+        "form": "ხანი",
+        "language": "ka-mid",
+        "relation": "borrowed"
+      }
+    ],
+    "암호": [
+      "Пароль",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Мотт",
+      "mw/pagelang-language"
+    ],
+    "오른쪽": [
+      "аьтту",
+      "wikt/right",
+      {
+        "entry_language_code": "ce",
+        "form": "*aaṭṭiᶰ",
+        "language": "cau-nkh-pro",
+        "relation": "inherited"
+      }
+    ],
+    "왼쪽": [
+      "аьрру",
+      "wikt/left"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "저장": [
+      "Ӏалашде",
+      "commonvoice/ce/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "접두": [
+      "Префикс",
+      "mw/interwiki-prefix-label"
+    ],
+    "찾기": [
+      "Лехам",
+      "commonvoice/ce/pages/common.ftl#searchbox-default-aria-label"
+    ],
+    "첫째": [
+      "хьалхара",
+      "wikt/first"
+    ],
+    "초": [
+      "секунд",
+      "cldr/duration-second"
+    ],
+    "크기": [
+      "Барам",
+      "commonvoice/ce/pages/datasets.ftl#size"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Верси",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "цхьаъ",
+      "wikt/one",
+      {
+        "entry_language": "Chechen",
+        "form": "*cħa",
+        "language": "cau-nkh-pro",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "commonvoice/ce/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ce/pages/contribute/common.ftl"
+    },
+    "wd/Q250": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q250.json",
+      "revision": 2582093251
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "commonvoice/ce/pages/profile/download.ftl#download-request-button": {
+      "key": "download-request-button",
+      "english": "Download",
+      "korean": "다운로드",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ce/pages/profile/download.ftl"
+    },
+    "number-tables/chechen.htm": {
+      "language": "Chechen",
+      "sha256": "d99858ef4c4ca21c39e7058b7a1ac21919514d321e37a4f93a193e60b1788806",
+      "url": "https://www.omniglot.com/language/numbers/chechen.htm"
+    },
+    "wikt-native/Chechen/дегӏ": {
+      "url": "https://en.wiktionary.org/wiki/%D0%B4%D0%B5%D0%B3%D3%8F#Chechen",
+      "language": "ce"
+    },
+    "commonvoice/ce/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ce/pages/demo.ftl"
+    },
+    "wikt-native/Chechen/дош": {
+      "url": "https://en.wiktionary.org/wiki/%D0%B4%D0%BE%D1%88#Chechen",
+      "language": "ce"
+    },
+    "commonvoice/ce/pages/common.ftl#close": {
+      "key": "close",
+      "english": "Close",
+      "korean": "닫기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ce/pages/common.ftl"
+    },
+    "wikt-native/Chechen/гӏо": {
+      "url": "https://en.wiktionary.org/wiki/%D0%B3%D3%8F%D0%BE#Chechen",
+      "language": "ce"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "commonvoice/ce/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ce/pages/demo.ftl"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt-native/Chechen/бос": {
+      "url": "https://en.wiktionary.org/wiki/%D0%B1%D0%BE%D1%81#Chechen",
+      "language": "ce"
+    },
+    "wikt/success": {
+      "url": "https://en.wiktionary.org/wiki/success#English"
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/ce/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ce/pages/profile/info.ftl"
+    },
+    "commonvoice/ce/pages/common.ftl#searchbox-default-aria-label": {
+      "key": "searchbox-default-aria-label",
+      "english": "Search",
+      "korean": "검색",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ce/pages/common.ftl"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "commonvoice/ce/pages/datasets.ftl#size": {
+      "key": "size",
+      "english": "Size",
+      "korean": "크기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ce/pages/datasets.ftl"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_дош",
+      "subject_role": "단어",
+      "attestation": [
+        "дош",
+        "wikt-native/Chechen",
+        {
+          "entry_language": "Chechen",
+          "form": "*doš",
+          "language": "cau-nkh-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Chechen/дош": {
+          "url": "https://en.wiktionary.org/wiki/%D0%B4%D0%BE%D1%88#Chechen",
+          "language": "ce"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Мотт",
+      "subject_role": "언어",
+      "attestation": [
+        "Мотт",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

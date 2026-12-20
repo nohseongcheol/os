@@ -251,3 +251,11 @@ void 端末操作キー(unsigned 押下済み値){if(押下済み値==1)入口�
     if(動作==3){再描画();return 0;}端末入口=&窓一覧一覧[出力結果];if(!端末入口->判定生存中)return 0;
     if(動作==4)内容消去();if(動作==5||動作==6){unsigned 前回項目=ボタン一覧;端末ポインタ(動作==5?8:16,0,0);ボタン一覧=前回項目;}return 1;
 }
+
+extern __typeof__(基板端末) board_terminal __attribute__((alias("基板端末")));
+extern __typeof__(端末バイト) terminal_byte __attribute__((alias("端末バイト")));
+extern __typeof__(端末ポインタ) terminal_pointer __attribute__((alias("端末ポインタ")));
+extern __typeof__(端末入力方式) terminal_input_mode __attribute__((alias("端末入力方式")));
+extern __typeof__(端末字形) terminal_glyph __attribute__((alias("端末字形")));
+extern __typeof__(端末操作キー) terminal_hotkey __attribute__((alias("端末操作キー")));
+extern __typeof__(端末未処理) terminal_pending __attribute__((alias("端末未処理")));

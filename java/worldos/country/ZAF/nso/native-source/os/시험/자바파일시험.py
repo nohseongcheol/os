@@ -5,14 +5,14 @@ from pathlib import Path
 import re
 import subprocess
 import tempfile
-from 사용자통신시험 import sethalwa_motšhene, 위치
+from 사용자통신시험 import sethalwa_motšhene, Boemo
 from 자바시험 import rulaganya_boleng, moeng_faele
 
 def phethagatša_taelo():
     결과 = {}
-    mohlodi = (위치.parent / 'posix-kor/자바예제/FileDemo.java').read_text()
+    mohlodi = (Boemo.parent / 'posix-kor/자바예제/FileDemo.java').read_text()
     for 종류 in ('elf', 'iso'):
-        motšhene = sethalwa_motšhene(위치 / ('build/kernel.' + 종류), 종류, Netweke_boleng=False)
+        motšhene = sethalwa_motšhene(Boemo / ('build/kernel.' + 종류), 종류, Netweke_boleng=False)
         try:
             rulaganya_boleng(motšhene, 'FileDemo.java', mohlodi)
             motšhene.Taelo('javac FileDemo.java', ['Compiled: FileDemo.class', 'Exit: 0'])
@@ -42,7 +42,7 @@ public class FileDemo {
         finally:
             motšhene.Tswalela()
         print('PASS:', 종류, '게스트 Java Faele 생성/이어쓰기/paete_boleng/EOF/닫힘/go_palelwa_boleng/OpenJDK 교차 phethagatša_taelo', flush=True)
-    (위치 / 'build/자바파일시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))
+    (Boemo / 'build/자바파일시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))
 
 if __name__ == '__main__':
     phethagatša_taelo()

@@ -3,7 +3,7 @@
 #include "파일규약.h"
 #define 편집용량 16384
 static unsigned char SMS[편집용량],réckgängeg_maachen_Daten[편집용량],복사자료[편집용량],Mooss_Daten[1024];
-static int Längt_VALUE,INDEX_VALUE,맨위,왼쪽,변경됨,asetzen,réckgängeg_maachen_Längt,위쪽,réckgängeg_maachen_Ännerungen,되돌림있음,Instanz_Längt,사용량,COLUMNS=68,ROW_COUNT=19;
+static int Längt_VALUE,INDEX_VALUE,맨위,lénks,변경됨,asetzen,réckgängeg_maachen_Längt,위쪽,réckgängeg_maachen_Ännerungen,되돌림있음,Instanz_Längt,사용량,COLUMNS=68,ROW_COUNT=19;
 static char Fichier_Agab_Numm[64],Befeel[128],FIND_Agab[128];
 static const char *알림문="NORMAL  i:insert  :w:save  :q:quit";
 static unsigned ausstoend_Tast;
@@ -17,24 +17,24 @@ static int 이전항목(int Daten_positionéieren){if(Daten_positionéieren){Dat
 static int Weider_Element(int Daten_positionéieren){if(Daten_positionéieren<Längt_VALUE){Daten_positionéieren++;while(Daten_positionéieren<Längt_VALUE&&(SMS[Daten_positionéieren]&192)==128)Daten_positionéieren++;}return Daten_positionéieren;}
 static int Laf(int Daten_positionéieren){while(Daten_positionéieren>0&&SMS[Daten_positionéieren-1]!='\n')Daten_positionéieren--;return Daten_positionéieren;}
 static int bëennegen_OFFSET(int Daten_positionéieren){while(Daten_positionéieren<Längt_VALUE&&SMS[Daten_positionéieren]!='\n')Daten_positionéieren++;return Daten_positionéieren;}
-static int 너비(unsigned Zeechecode){return Zeechecode>=196?2:1;}
-static int COLUMN(int Daten_positionéieren){int Zeechecode=0;for(int 순번=Laf(Daten_positionéieren);순번<Daten_positionéieren;순번=Weider_Element(순번))Zeechecode+=SMS[순번]=='\t'?4-Zeechecode%4:너비(SMS[순번]);return Zeechecode;}
+static int Breet(unsigned Zeechecode){return Zeechecode>=196?2:1;}
+static int COLUMN(int Daten_positionéieren){int Zeechecode=0;for(int 순번=Laf(Daten_positionéieren);순번<Daten_positionéieren;순번=Weider_Element(순번))Zeechecode+=SMS[순번]=='\t'?4-Zeechecode%4:Breet(SMS[순번]);return Zeechecode;}
 static void Kontrollpunkt(void){for(int 순번=0;순번<Längt_VALUE;순번++)réckgängeg_maachen_Daten[순번]=SMS[순번];réckgängeg_maachen_Längt=Längt_VALUE;위쪽=INDEX_VALUE;réckgängeg_maachen_Ännerungen=변경됨;되돌림있음=1;}
 static void 바이트지우기(int 출발위치,int 도착위치){Kontrollpunkt();for(int 순번=도착위치;순번<Längt_VALUE;순번++)SMS[출발위치+순번-도착위치]=SMS[순번];Längt_VALUE-=도착위치-출발위치;INDEX_VALUE=출발위치;변경됨=1;}
 static int 덧붙이기(const unsigned char *Zeechefolleg_Daten,int Element_COUNT){if(Element_COUNT>편집용량-Längt_VALUE){알림문="File full (16384 bytes)";return 0;}Kontrollpunkt();for(int 순번=Längt_VALUE-1;순번>=INDEX_VALUE;순번--)SMS[순번+Element_COUNT]=SMS[순번];for(int 순번=0;순번<Element_COUNT;순번++)SMS[INDEX_VALUE+순번]=Zeechefolleg_Daten[순번];Längt_VALUE+=Element_COUNT;INDEX_VALUE+=Element_COUNT;변경됨=1;return 1;}
-static void Vertikal(int 차이){int COLUMN_positionéieren=COLUMN(INDEX_VALUE),Daten_positionéieren=Laf(INDEX_VALUE);if(차이<0){if(!Daten_positionéieren)return;Daten_positionéieren=Laf(Daten_positionéieren-1);}else{Daten_positionéieren=bëennegen_OFFSET(Daten_positionéieren);if(Daten_positionéieren==Längt_VALUE)return;Daten_positionéieren++;}int Zeechecode=0;while(Daten_positionéieren<Längt_VALUE&&SMS[Daten_positionéieren]!='\n'&&Zeechecode<COLUMN_positionéieren){Zeechecode+=SMS[Daten_positionéieren]=='\t'?4-Zeechecode%4:너비(SMS[Daten_positionéieren]);Daten_positionéieren=Weider_Element(Daten_positionéieren);}INDEX_VALUE=Daten_positionéieren;}
+static void Vertikal(int 차이){int COLUMN_positionéieren=COLUMN(INDEX_VALUE),Daten_positionéieren=Laf(INDEX_VALUE);if(차이<0){if(!Daten_positionéieren)return;Daten_positionéieren=Laf(Daten_positionéieren-1);}else{Daten_positionéieren=bëennegen_OFFSET(Daten_positionéieren);if(Daten_positionéieren==Längt_VALUE)return;Daten_positionéieren++;}int Zeechecode=0;while(Daten_positionéieren<Längt_VALUE&&SMS[Daten_positionéieren]!='\n'&&Zeechecode<COLUMN_positionéieren){Zeechecode+=SMS[Daten_positionéieren]=='\t'?4-Zeechecode%4:Breet(SMS[Daten_positionéieren]);Daten_positionéieren=Weider_Element(Daten_positionéieren);}INDEX_VALUE=Daten_positionéieren;}
 static void 화면그리기(void){
     if(INDEX_VALUE>Längt_VALUE)INDEX_VALUE=Längt_VALUE;if(맨위>INDEX_VALUE)맨위=Laf(INDEX_VALUE);맨위=Laf(맨위);
     int ROW_positionéieren=0;for(int 순번=맨위;순번<INDEX_VALUE;순번++)if(SMS[순번]=='\n')ROW_positionéieren++;
     while(ROW_positionéieren>=ROW_COUNT-1){맨위=bëennegen_OFFSET(맨위);if(맨위<Längt_VALUE)맨위++;ROW_positionéieren--;}
-    int COLUMN_positionéieren=COLUMN(INDEX_VALUE);if(COLUMN_positionéieren<왼쪽)왼쪽=COLUMN_positionéieren;if(COLUMN_positionéieren-왼쪽>=COLUMNS-1)왼쪽=COLUMN_positionéieren-COLUMNS+2;
+    int COLUMN_positionéieren=COLUMN(INDEX_VALUE);if(COLUMN_positionéieren<lénks)lénks=COLUMN_positionéieren;if(COLUMN_positionéieren-lénks>=COLUMNS-1)lénks=COLUMN_positionéieren-COLUMNS+2;
     글내보내기("\033[?25l");int Daten_positionéieren=맨위;
     for(int 반환값=0;반환값<ROW_COUNT-1;반환값++){
         verréckelen_VALUE(반환값+1,1);글내보내기("\033[0m\033[2K");int Zeechecode=0,그려진상태=0;
         if(Daten_positionéieren>=Längt_VALUE&&반환값>ROW_positionéieren){글내보내기("\033[90m~\033[0m");continue;}
         while(Daten_positionéieren<Längt_VALUE&&SMS[Daten_positionéieren]!='\n'){
-            int Weider_OFFSET=Weider_Element(Daten_positionéieren),너비값=SMS[Daten_positionéieren]=='\t'?4-Zeechecode%4:너비(SMS[Daten_positionéieren]);
-            if(Zeechecode>=왼쪽&&Zeechecode-왼쪽+너비값<COLUMNS){
+            int Weider_OFFSET=Weider_Element(Daten_positionéieren),너비값=SMS[Daten_positionéieren]=='\t'?4-Zeechecode%4:Breet(SMS[Daten_positionéieren]);
+            if(Zeechecode>=lénks&&Zeechecode-lénks+너비값<COLUMNS){
                 if(SMS[Daten_positionéieren]=='\t'){for(int 안쪽순번=0;안쪽순번<너비값;안쪽순번++)Byte_Daten(' ');}else if(SMS[Daten_positionéieren]<32||SMS[Daten_positionéieren]==127){Byte_Daten('?');}else for(int 안쪽순번=Daten_positionéieren;안쪽순번<Weider_OFFSET;안쪽순번++)Byte_Daten(SMS[안쪽순번]);그려진상태+=너비값;
             }Zeechecode+=너비값;Daten_positionéieren=Weider_OFFSET;
         }
@@ -45,7 +45,7 @@ static void 화면그리기(void){
     글내보내기("L");int Zeil=1;for(int 순번=0;순번<INDEX_VALUE;순번++)if(SMS[순번]=='\n')Zeil++;수치(Zeil);글내보내기(" ");
     // A second status is printed only when it fits; command/message is ASCII.
     if(알림문){int Element_COUNT=0;글내보내기(" | ");while(알림문[Element_COUNT]&&Element_COUNT<20)Byte_Daten(알림문[Element_COUNT++]);}
-    Status_Bild=0;글내보내기("\033[0m");verréckelen_VALUE(ROW_positionéieren+1,COLUMN_positionéieren-왼쪽+1);글내보내기("\033[?25h");출력비우기();
+    Status_Bild=0;글내보내기("\033[0m");verréckelen_VALUE(ROW_positionéieren+1,COLUMN_positionéieren-lénks+1);글내보내기("\033[?25h");출력비우기();
 }
 static int 누름값(void){
     if(ausstoend_Tast){int 셋째순번=ausstoend_Tast;ausstoend_Tast=0;return 셋째순번;}

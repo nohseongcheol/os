@@ -9,9 +9,9 @@ public final class bara_denc {
         try {
         FileInputStream dawal_xëyma = new FileInputStream(tur_253d1510);
         try {
-            byte[] 임시 = new byte[16384]; int 수 = 0, xëyma;
-            while ((xëyma = dawal_xëyma.read()) != -1) { if (수 == 임시.length) throw new 입출력예외("bara_denc tolluwaay 제한"); 임시[수++] = (byte)xëyma; }
-            byte[] 결과 = new byte[수]; System.arraycopy(임시, 0, 결과, 0, 수); return 결과;
+            byte[] 임시 = new byte[16384]; int lim = 0, xëyma;
+            while ((xëyma = dawal_xëyma.read()) != -1) { if (lim == 임시.length) throw new 입출력예외("bara_denc tolluwaay 제한"); 임시[lim++] = (byte)xëyma; }
+            byte[] 결과 = new byte[lim]; System.arraycopy(임시, 0, 결과, 0, lim); return 결과;
         } finally { dawal_xëyma.close(); }
         } catch (java.io.IOException njumte) { throw 예외변환.D_G(njumte); }
         catch (RuntimeException njumte) { throw 예외변환.def_ndigel(njumte); }

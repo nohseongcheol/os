@@ -1,4 +1,4 @@
-"""ڕاستەکی_دەیتا ELF جێبەجێکردن_فەرمان + OpenJDK 결과 대조. 임시 시험 자료만 생성한다."""
+"""ڕاستەکی_دەیتا ELF جێبەجێکردن_فەرمان + OpenJDK ئەنجام 대조. 임시 시험 자료만 생성한다."""
 from pathlib import Path
 import subprocess
 import sys
@@ -14,7 +14,7 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.ڕێبەرنامە_نرخ = Path(self.임시.name)
 
-    def دروست_کردن_ژێدەر(self, ژێدەر, 추가=None, 성공=True, مەبەست='linux', 내보냄=None):
+    def دروست_کردن_ژێدەر(self, ژێدەر, 추가=None, سەرکەوتن=True, مەبەست='linux', 내보냄=None):
         گوزەر_لیست = []
         for ناو, ناوەرۆک_نرخ in dict({'시험': ژێدەر}, **(추가 or {})).items():
             گوزەر = self.ڕێبەرنامە_نرخ / (ناو + '.java')
@@ -22,14 +22,14 @@ class 네이티브시험(unittest.TestCase):
             گوزەر_لیست.append(str(گوزەر))
         فەرمان = [sys.executable, str(컴파일러), '--target', مەبەست, '--entry', '시험.ڕادان', '-o', str(self.ڕێبەرنامە_نرخ / 'native')]
         if 내보냄 is not None: فەرمان += ['--export', 내보냄]
-        결과 = subprocess.run(فەرمان + گوزەر_لیست,
+        ئەنجام = subprocess.run(فەرمان + گوزەر_لیست,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
-            self.assertEqual(결과.returncode, 0, 결과.stderr.decode('utf-8'))
+        if سەرکەوتن:
+            self.assertEqual(ئەنجام.returncode, 0, ئەنجام.stderr.decode('utf-8'))
         else:
-            self.assertNotEqual(결과.returncode, 0)
-            self.assertIn('دروست_کردن_ژێدەر هەڵە'.encode(), 결과.stderr)
-        return 결과
+            self.assertNotEqual(ئەنجام.returncode, 0)
+            self.assertIn('دروست_کردن_ژێدەر هەڵە'.encode(), ئەنجام.stderr)
+        return ئەنجام
 
     def 실행결과(self):
         return subprocess.run([str(self.ڕێبەرنامە_نرخ / 'native')], timeout=5).returncode
@@ -52,14 +52,14 @@ class 네이티브시험(unittest.TestCase):
                     + (가 << 나) + (가 >> 나) + (가 >>> 나);
             }
             public static int ڕادان() {
-                int 합 = 7;
+                int کۆ = 7;
                 int نرخ = 12345;
                 for (int پێرست = -65; پێرست <= 65; پێرست++) {
                     نرخ = نرخ * 1664525 + 1013904223;
-                    합 = 합 * 31 + 섞기(نرخ, پێرست);
-                    합 += (byte)نرخ + (short)نرخ + (char)نرخ;
+                    کۆ = کۆ * 31 + 섞기(نرخ, پێرست);
+                    کۆ += (byte)نرخ + (short)نرخ + (char)نرخ;
                 }
-                return (합 & 0x7fffffff) % 251;
+                return (کۆ & 0x7fffffff) % 251;
             }
         }''')
 
@@ -67,11 +67,11 @@ class 네이티브시험(unittest.TestCase):
         self.자바대조('''public class 시험 {
             static int[] نرخ = {0, 1, -1, 7, -7, 2147483647, -2147483648};
             public static int ڕادان() {
-                int 합 = 13;
+                int کۆ = 13;
                 for (int 가 = 0; 가 < نرخ.length; 가++)
                     for (int 나 = 1; 나 < نرخ.length; 나++)
-                        합 = 합 * 31 + نرخ[가] / نرخ[나] + نرخ[가] % نرخ[나];
-                return (합 & 0x7fffffff) % 251;
+                        کۆ = کۆ * 31 + نرخ[가] / نرخ[나] + نرخ[가] % نرخ[나];
+                return (کۆ & 0x7fffffff) % 251;
             }
         }''')
 
@@ -133,7 +133,7 @@ class 네이티브시험(unittest.TestCase):
         선언 = '\n'.join('int نرخ{} = {};'.format(پێرست, پێرست) for پێرست in range(270))
         덧셈 = '+'.join('نرخ{}'.format(پێرست) for پێرست in range(270))
         self.자바대조('public class 시험 { public static int ڕادان() {' + 선언 +
-                    'نرخ_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'نرخ269 += 300; return (' + 덧셈 + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,19 +163,19 @@ class 네이티브시험(unittest.TestCase):
         ]
         for 몸체 in 경우들:
             with self.subTest(몸체=몸체):
-                self.دروست_کردن_ژێدەر('public class 시험 { ' + 몸체 + ' }', 성공=False)
+                self.دروست_کردن_ژێدەر('public class 시험 { ' + 몸체 + ' }', سەرکەوتن=False)
 
     def test_실패시기존출력보존(self):
-        출력 = self.ڕێبەرنامە_نرخ / 'native'
-        출력.write_bytes(b'original-output')
-        self.دروست_کردن_ژێدەر('public class 시험 { public static int ڕادان() { return missing; } }', 성공=False)
-        self.assertEqual(출력.read_bytes(), b'original-output')
+        دەرخستە = self.ڕێبەرنامە_نرخ / 'native'
+        دەرخستە.write_bytes(b'original-output')
+        self.دروست_کردن_ژێدەر('public class 시험 { public static int ڕادان() { return missing; } }', سەرکەوتن=False)
+        self.assertEqual(دەرخستە.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
         self.دروست_کردن_ژێدەر('public class 시험 { public static int ڕادان() { return 37; } }')
         self.assertEqual((self.ڕێبەرنامە_نرخ / 'native').read_bytes()[:5], b'\x7fELF\x01')
-        표 = subprocess.check_output(['readelf', '-l', str(self.ڕێبەرنامە_نرخ / 'native')])
-        self.assertNotIn(b'INTERP', 표)
+        خشتە = subprocess.check_output(['readelf', '-l', str(self.ڕێبەرنامە_نرخ / 'native')])
+        self.assertNotIn(b'INTERP', خشتە)
         self.assertEqual(self.실행결과(), 37)
 
     def test_사용자ELF와ABI분리(self):
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.ڕێبەرنامە_نرخ / 'native')]))
         # بەکارهێنەر ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.دروست_کردن_ژێدەر('public class 시험 { public static int ڕادان() { return ئامێر_نرخ.포트읽기(1); } }',
-                    {'ئامێر_نرخ': 'public class ئامێر_نرخ { public static native int 포트읽기(int نرخ); }'}, 성공=False, مەبەست='user')
+                    {'ئامێر_نرخ': 'public class ئامێر_نرخ { public static native int 포트읽기(int نرخ); }'}, سەرکەوتن=False, مەبەست='user')
 
     def test_내보내기검증(self):
         ژێدەر = 'public class 시험 { public static int ڕادان() { return 0; } static int 호출(int نرخ) { return نرخ; } }'
         self.دروست_کردن_ژێدەر(ژێدەر, مەبەست='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.ڕێبەرنامە_نرخ / 'native')]))
-        self.دروست_کردن_ژێدەر(ژێدەر, 성공=False, 내보냄='bad;name=시험.호출')
-        self.دروست_کردن_ژێدەر(ژێدەر, 성공=False, 내보냄='missing=시험.없음')
+        self.دروست_کردن_ژێدەر(ژێدەر, سەرکەوتن=False, 내보냄='bad;name=시험.호출')
+        self.دروست_کردن_ژێدەر(ژێدەر, سەرکەوتن=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

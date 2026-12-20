@@ -7,8 +7,8 @@ public final class salvesti_ühendus {
         for (int INDEX = 0; INDEX < 4; INDEX++) seade_VALUE.입출력바이트읽기(0x3f6);
     }
     static int 준비기다리기(boolean 자료필요) {
-        int Käivita_2 = seade_VALUE.밀리초();
-        while (seade_VALUE.밀리초() - Käivita_2 < 500) {
+        int Käivita_2 = seade_VALUE.millisekund();
+        while (seade_VALUE.millisekund() - Käivita_2 < 500) {
             int Olek_VALUE = seade_VALUE.입출력바이트읽기(0x1f7);
             if (Olek_VALUE == 0 || Olek_VALUE == 255) return -19;
             if ((Olek_VALUE & 128) == 0) {

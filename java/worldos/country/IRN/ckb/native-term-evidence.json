@@ -55,5 +55,825 @@
     "verified_lexeme_history": null,
     "whole_roles": 1106,
     "pending_roles": 2550
+  },
+  "residual_names": {
+    "global_roles": {
+      "가운데": "ناوەند",
+      "개발": "ئاواکردنەوە",
+      "거리": "دووری",
+      "경계": "سِنور",
+      "높이": "بەرزی",
+      "둘": "دوو",
+      "둘째": "دوەم",
+      "색": "ڕەنگ",
+      "설명": "وەسف",
+      "성공": "سەرکەوتن",
+      "셋째": "سێیەم",
+      "예제": "نمونە",
+      "오른쪽": "راست",
+      "위치": "شوێن",
+      "접두": "پێشگر",
+      "첫째": "یەکەم",
+      "초": "چرکە",
+      "판번호": "وەشان",
+      "하나": "یەک",
+      "한쌍": "جووت",
+      "너비": "پانی",
+      "변환": "ـگۆڕین",
+      "수": "زمارە",
+      "왼쪽": "چەپ",
+      "지금": "ئێستا",
+      "간격": "بۆشای_جێهێشتن",
+      "거짓": "هەڵەیە",
+      "결과": "ئەنجام",
+      "깊이": "قووڵی",
+      "방향": "ئاڕاستە",
+      "배포": "دابەشکردن",
+      "새라이브러리": "کتێبخانەی_نوێ",
+      "새이름": "ناوێكی_نوێ",
+      "수정": "دەستکاریکردن",
+      "아래": "خوارەوە",
+      "오류값": "کۆدی_هەڵە",
+      "위": "سەرەوە",
+      "음수": "سالب",
+      "이후": "دوواتر",
+      "입력": "تێخستە",
+      "자바": "جاڤا",
+      "참": "راستە",
+      "최대": "زۆرترین",
+      "최소": "کەمترین",
+      "출력": "دەرخستە",
+      "파이썬": "پایتۆن",
+      "표": "خشتە",
+      "플래그": "ئاڵاكان",
+      "합": "کۆ",
+      "test_낱말": "test_وشه",
+      "test_언어": "test_زمان",
+      "계속": "بەردەوام",
+      "다음": "دواتر",
+      "뒤로": "دواوە"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "ناوەند",
+      "wikt/middle"
+    ],
+    "간격": [
+      "بۆشای جێهێشتن",
+      "ui/libreoffice/e94cca7ab8b39a8e"
+    ],
+    "값": [
+      "نرخ",
+      "mw/redirect-value"
+    ],
+    "개발": [
+      "ئاواکردنەوە",
+      "wikt/development"
+    ],
+    "거리": [
+      "دووری",
+      "wikt/distance"
+    ],
+    "거짓": [
+      "هەڵەیە",
+      "ui/libreoffice/6b1ce6e34b2305b9"
+    ],
+    "결과": [
+      "ئەنجام",
+      "ui/libreoffice/6323aada9addc500"
+    ],
+    "경계": [
+      "سِنور",
+      "wikt/boundary"
+    ],
+    "계속": [
+      "بەردەوام",
+      "commonvoice/ckb/pages/contribute/common.ftl#continue"
+    ],
+    "깊이": [
+      "قووڵی",
+      "ui/libreoffice/81f12a100b2e348a"
+    ],
+    "내려받기": [
+      "داگرتن",
+      "commonvoice/ckb/pages/datasets.ftl#download"
+    ],
+    "너비": [
+      "پانی",
+      "ui/gtk/d8431b59d8094cdf"
+    ],
+    "높이": [
+      "بەرزی",
+      "wd/P2048"
+    ],
+    "다음": [
+      "دواتر",
+      "commonvoice/ckb/pages/demo.ftl#card-button-next"
+    ],
+    "닫기": [
+      "داخستن",
+      "ui/gtk/5aed754f0aa692e2"
+    ],
+    "도구": [
+      "ئامرازەکان",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "دوو",
+      "wikt/two"
+    ],
+    "둘째": [
+      "دوەم",
+      "wikt/second"
+    ],
+    "뒤로": [
+      "دواوە",
+      "commonvoice/ckb/pages/demo.ftl#card-button-back"
+    ],
+    "라이브러리": [
+      "کتێبخانە",
+      "ui/libreoffice/cb76cac3151e6a0b"
+    ],
+    "방향": [
+      "ئاڕاستە",
+      "ui/libreoffice/ea475fb1bd14024f"
+    ],
+    "배포": [
+      "دابەشکردن",
+      "ui/libreoffice/955a34cb783ae2f2"
+    ],
+    "변환": [
+      "ـگۆڕین",
+      "ui/gtk/c3d9f540b5890330"
+    ],
+    "보내기": [
+      "ناردن",
+      "ui/libreoffice/1bac23feaf43a440"
+    ],
+    "사용자": [
+      "بەکارهێنەر",
+      "ui/libreoffice/9cd3d59b8cc3afb0"
+    ],
+    "새라이브러리": [
+      "کتێبخانەی نوێ",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "새이름": [
+      "ناوێكی نوێ",
+      "ui/libreoffice/4db13c920910af6d"
+    ],
+    "색": [
+      "ڕەنگ",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "وەسف",
+      "mw/listfiles_description",
+      {
+        "entry_language_code": "ckb",
+        "form": "وَصْف",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "성공": [
+      "سەرکەوتن",
+      "wikt/success"
+    ],
+    "셋째": [
+      "سێیەم",
+      "wikt/third"
+    ],
+    "수": [
+      "زمارە",
+      "plm/37301377/ckb-000"
+    ],
+    "수정": [
+      "دەستکاریکردن",
+      "ui/libreoffice/c9c4ca6370b242f4"
+    ],
+    "아래": [
+      "خوارەوە",
+      "ui/libreoffice/140db5c02f36512e"
+    ],
+    "언어": [
+      "زمان",
+      "mw/pagelang-language",
+      {
+        "entry_language": "Central Kurdish",
+        "form": "*hijwáH",
+        "language": "ira-pro",
+        "relation": "inherited"
+      }
+    ],
+    "예제": [
+      "نمونە",
+      "wikt/example"
+    ],
+    "오류": [
+      "هەڵە",
+      "ui/gtk/dc45e90c35588b8b"
+    ],
+    "오류값": [
+      "کۆدی هەڵە",
+      "ui/libreoffice/a676c1110a71c34f"
+    ],
+    "오른쪽": [
+      "راست",
+      "wikt/right"
+    ],
+    "왼쪽": [
+      "چەپ",
+      "ui/gtk/ee2d65d716bcff19"
+    ],
+    "위": [
+      "سەرەوە",
+      "ui/libreoffice/249f07f66cac5ce9"
+    ],
+    "위치": [
+      "شوێن",
+      "wikt/position"
+    ],
+    "음수": [
+      "سالب",
+      "ui/libreoffice/39372842516ea1ca"
+    ],
+    "이름": [
+      "ناو",
+      "wd/Q82799",
+      {
+        "entry_language": "Central Kurdish",
+        "form": "*Hnā́ma",
+        "language": "ira-pro",
+        "relation": "inherited"
+      }
+    ],
+    "이후": [
+      "دوواتر",
+      "ui/libreoffice/b47c51753ad55bac"
+    ],
+    "입력": [
+      "تێخستە",
+      "ui/libreoffice/5cae4a7f052f6bef"
+    ],
+    "자바": [
+      "جاڤا",
+      "wd/Q251"
+    ],
+    "접두": [
+      "پێشگر",
+      "mw/interwiki-prefix-label"
+    ],
+    "주소": [
+      "ناونیشان",
+      "ui/gtk/aa70ae276ed11a54"
+    ],
+    "지금": [
+      "ئێستا",
+      "ui/gtk/14b30289393fb03b"
+    ],
+    "참": [
+      "راستە",
+      "ui/libreoffice/9f9fa95c9ef33971"
+    ],
+    "창": [
+      "پەنجەرە",
+      "ui/libreoffice/a808b3d31c394191"
+    ],
+    "첫째": [
+      "یەکەم",
+      "wikt/first"
+    ],
+    "초": [
+      "چرکە",
+      "wd/Q11574"
+    ],
+    "최대": [
+      "زۆرترین",
+      "ui/libreoffice/d9b6bb85e0bebf57"
+    ],
+    "최소": [
+      "کەمترین",
+      "ui/libreoffice/5ff2eba703adde53"
+    ],
+    "출력": [
+      "دەرخستە",
+      "ui/libreoffice/5da14f20831f17a5"
+    ],
+    "파이썬": [
+      "پایتۆن",
+      "wd/Q28865"
+    ],
+    "판번호": [
+      "وەشان",
+      "mw/version-software-version"
+    ],
+    "표": [
+      "خشتە",
+      "ui/libreoffice/976fe587f6e22673"
+    ],
+    "플래그": [
+      "ئاڵاكان",
+      "ui/libreoffice/c71b577c9238c294"
+    ],
+    "필드이름": [
+      "ناوی خانە",
+      "ui/libreoffice/776ce4b391d532c3"
+    ],
+    "하나": [
+      "یەک",
+      "wikt/one",
+      {
+        "entry_language_code": "ckb",
+        "form": "*Háywakah",
+        "language": "ira-pro",
+        "relation": "inherited"
+      }
+    ],
+    "한쌍": [
+      "جووت",
+      "wikt/pair"
+    ],
+    "합": [
+      "کۆ",
+      "ui/libreoffice/31cc81ab3ef514dc"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/e94cca7ab8b39a8e": {
+      "component": "svx",
+      "context": "RID_ATTR_NAMES",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/development": {
+      "url": "https://en.wiktionary.org/wiki/development#English"
+    },
+    "wikt/distance": {
+      "url": "https://en.wiktionary.org/wiki/distance#English"
+    },
+    "ui/libreoffice/6b1ce6e34b2305b9": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_FALSE",
+      "korean": "거짓",
+      "msgid": "False",
+      "roles": [
+        "거짓"
+      ]
+    },
+    "ui/libreoffice/6323aada9addc500": {
+      "component": "sc",
+      "context": "SC_OPCODE_IFS_MS",
+      "korean": "결과",
+      "msgid": "Result",
+      "roles": [
+        "결과"
+      ]
+    },
+    "wikt/boundary": {
+      "url": "https://en.wiktionary.org/wiki/boundary#English"
+    },
+    "commonvoice/ckb/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ckb/pages/contribute/common.ftl"
+    },
+    "ui/libreoffice/81f12a100b2e348a": {
+      "component": "svx",
+      "context": "extrustiondepthdialog|label2",
+      "korean": "깊이",
+      "msgid": "Depth",
+      "roles": [
+        "깊이"
+      ]
+    },
+    "commonvoice/ckb/pages/datasets.ftl#download": {
+      "key": "download",
+      "english": "Download",
+      "korean": "다운로드",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ckb/pages/datasets.ftl"
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/d8431b59d8094cdf": {
+      "component": "po",
+      "context": "",
+      "korean": "너비",
+      "msgid": "Width",
+      "roles": [
+        "너비"
+      ]
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "commonvoice/ckb/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ckb/pages/demo.ftl"
+    },
+    "ui/gtk/5aed754f0aa692e2": {
+      "component": "po",
+      "context": "",
+      "korean": "닫기",
+      "msgid": "Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "commonvoice/ckb/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ckb/pages/demo.ftl"
+    },
+    "ui/libreoffice/cb76cac3151e6a0b": {
+      "component": "cui",
+      "context": "STR_LIBRARY",
+      "korean": "라이브러리",
+      "msgid": "Library",
+      "roles": [
+        "라이브러리"
+      ]
+    },
+    "ui/libreoffice/ea475fb1bd14024f": {
+      "component": "svx",
+      "context": "findreplacedialog|searchdir",
+      "korean": "방향:",
+      "msgid": "Direction:",
+      "roles": [
+        "방향"
+      ]
+    },
+    "ui/libreoffice/955a34cb783ae2f2": {
+      "component": "sc",
+      "context": "randomnumbergenerator|distribution-label",
+      "korean": "배포:",
+      "msgid": "Distribution:",
+      "roles": [
+        "배포"
+      ]
+    },
+    "ui/gtk/c3d9f540b5890330": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "변환(_C)",
+      "msgid": "_Convert",
+      "roles": [
+        "변환"
+      ]
+    },
+    "ui/libreoffice/1bac23feaf43a440": {
+      "component": "sfx2",
+      "context": "STR_PDF_EXPORT_SEND",
+      "korean": "보내기",
+      "msgid": "Send",
+      "roles": [
+        "보내기"
+      ]
+    },
+    "ui/libreoffice/9cd3d59b8cc3afb0": {
+      "component": "svx",
+      "context": "RID_SVXSTRARY_PAPERSIZE_DRAW",
+      "korean": "사용자",
+      "msgid": "User",
+      "roles": [
+        "사용자"
+      ]
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "ui/libreoffice/4db13c920910af6d": {
+      "component": "sc",
+      "context": "movecopysheet|newNameLabel",
+      "korean": "새 이름(_N)",
+      "msgid": "New _name",
+      "roles": [
+        "새이름"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt/success": {
+      "url": "https://en.wiktionary.org/wiki/success#English"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "ui/libreoffice/c9c4ca6370b242f4": {
+      "component": "svx",
+      "context": "chinesedictionary|modify",
+      "korean": "수정(_M)",
+      "msgid": "_Modify",
+      "roles": [
+        "수정"
+      ]
+    },
+    "ui/libreoffice/140db5c02f36512e": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "아래",
+      "msgid": "Bottom",
+      "roles": [
+        "아래"
+      ]
+    },
+    "wikt/example": {
+      "url": "https://en.wiktionary.org/wiki/example#English"
+    },
+    "ui/gtk/dc45e90c35588b8b": {
+      "component": "po",
+      "context": "",
+      "korean": "오류",
+      "msgid": "Error",
+      "roles": [
+        "오류"
+      ]
+    },
+    "ui/libreoffice/a676c1110a71c34f": {
+      "component": "dbaccess",
+      "context": "STR_EXCEPTION_ERRORCODE",
+      "korean": "오류 코드",
+      "msgid": "Error code",
+      "roles": [
+        "오류값"
+      ]
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "ui/gtk/ee2d65d716bcff19": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "왼쪽(_L)",
+      "msgid": "_Left",
+      "roles": [
+        "왼쪽"
+      ]
+    },
+    "ui/libreoffice/249f07f66cac5ce9": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "위",
+      "msgid": "Top",
+      "roles": [
+        "위"
+      ]
+    },
+    "wikt/position": {
+      "url": "https://en.wiktionary.org/wiki/position#English"
+    },
+    "ui/libreoffice/39372842516ea1ca": {
+      "component": "sc",
+      "context": "databaroptions|label7",
+      "korean": "음수:",
+      "msgid": "Negative:",
+      "roles": [
+        "음수"
+      ]
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "ui/libreoffice/b47c51753ad55bac": {
+      "component": "cui",
+      "context": "numberingoptionspage|suffixft",
+      "korean": "이후:",
+      "msgid": "After:",
+      "roles": [
+        "이후"
+      ]
+    },
+    "ui/libreoffice/5cae4a7f052f6bef": {
+      "component": "sc",
+      "context": "STR_UNDO_ENTERDATA",
+      "korean": "입력",
+      "msgid": "Input",
+      "roles": [
+        "입력"
+      ]
+    },
+    "wd/Q251": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q251.json",
+      "revision": 2582093256
+    },
+    "ui/gtk/aa70ae276ed11a54": {
+      "component": "po",
+      "context": "",
+      "korean": "주소",
+      "msgid": "Address",
+      "roles": [
+        "주소"
+      ]
+    },
+    "ui/gtk/14b30289393fb03b": {
+      "component": "po",
+      "context": "",
+      "korean": "지금(_N)",
+      "msgid": "_Now",
+      "roles": [
+        "지금"
+      ]
+    },
+    "ui/libreoffice/9f9fa95c9ef33971": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_TRUE",
+      "korean": "참",
+      "msgid": "True",
+      "roles": [
+        "참"
+      ]
+    },
+    "ui/libreoffice/a808b3d31c394191": {
+      "component": "sc",
+      "context": "tpviewpage|label5",
+      "korean": "창",
+      "msgid": "Window",
+      "roles": [
+        "창"
+      ]
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "ui/libreoffice/d9b6bb85e0bebf57": {
+      "component": "svx",
+      "context": "RID_RSC_SQL_INTERNATIONAL",
+      "korean": "최대",
+      "msgid": "Maximum",
+      "roles": [
+        "최대"
+      ]
+    },
+    "ui/libreoffice/5ff2eba703adde53": {
+      "component": "svx",
+      "context": "RID_RSC_SQL_INTERNATIONAL",
+      "korean": "최소",
+      "msgid": "Minimum",
+      "roles": [
+        "최소"
+      ]
+    },
+    "ui/libreoffice/5da14f20831f17a5": {
+      "component": "dbaccess",
+      "context": "directsqldialog|label3",
+      "korean": "출력",
+      "msgid": "Output",
+      "roles": [
+        "출력"
+      ]
+    },
+    "wd/Q28865": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q28865.json",
+      "revision": 2579905709
+    },
+    "ui/libreoffice/976fe587f6e22673": {
+      "component": "svx",
+      "context": "RID_RSC_TABWIN_PREFIX",
+      "korean": "표",
+      "msgid": "Table",
+      "roles": [
+        "표"
+      ]
+    },
+    "ui/libreoffice/c71b577c9238c294": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_FLAGS",
+      "korean": "플래그",
+      "msgid": "Flags",
+      "roles": [
+        "플래그"
+      ]
+    },
+    "ui/libreoffice/776ce4b391d532c3": {
+      "component": "sc",
+      "context": "pivotfilterdialog|label3",
+      "korean": "필드명",
+      "msgid": "Field name",
+      "roles": [
+        "필드이름"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    },
+    "ui/libreoffice/31cc81ab3ef514dc": {
+      "component": "svx",
+      "context": "functionmenu|sum",
+      "korean": "합",
+      "msgid": "Sum",
+      "roles": [
+        "합"
+      ]
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_وشه",
+      "subject_role": "단어",
+      "attestation": [
+        "وشه",
+        "plm/27961480/ckb-000"
+      ],
+      "sources": {
+        "plm": {
+          "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+          "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_زمان",
+      "subject_role": "언어",
+      "attestation": [
+        "زمان",
+        "mw/pagelang-language",
+        {
+          "entry_language": "Central Kurdish",
+          "form": "*hijwáH",
+          "language": "ira-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

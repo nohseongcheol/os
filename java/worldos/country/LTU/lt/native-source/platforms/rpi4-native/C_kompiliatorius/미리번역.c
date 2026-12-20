@@ -8,13 +8,13 @@
 #include <stdarg.h>
 #include <string.h>
 #include <stdint.h>
-static unsigned char duomenys[16384];static unsigned 길이,dabartinis_padėtis;static int informacinės_technologijos_neleistinas;
+static unsigned char duomenys[16384];static unsigned ilgis,dabartinis_padėtis;static int informacinės_technologijos_neleistinas;
 static unsigned Žymės_Sąrašas[512],첫째값[512],SECOND_VALUE[512],konstanta_telkinys,dabartinis_klasė;
 static char Tekstas[65536];static unsigned Teksto_dydis;
 typedef struct {unsigned konfigūracija_foninio_intelektualiojo_perdavimo_tarnyba,Pavadinimas_2,서술값,명령열,Dydis,지역변수들,eilė_Saugykla;} metodas_įrašas;
 static metodas_įrašas 메소드목록[64];static unsigned 메소드개수;
 static unsigned lauko_pavadinimas[64],필드서술[64],laukas_konstanta[64],필드개수;
-static unsigned TAKE_VALUE(unsigned prekė_COUNT){if(dabartinis_padėtis>길이||prekė_COUNT>길이-dabartinis_padėtis){informacinės_technologijos_neleistinas=1;return 0;}unsigned duomenys_padėtis=dabartinis_padėtis;dabartinis_padėtis+=prekė_COUNT;return duomenys_padėtis;}
+static unsigned TAKE_VALUE(unsigned prekė_COUNT){if(dabartinis_padėtis>ilgis||prekė_COUNT>ilgis-dabartinis_padėtis){informacinės_technologijos_neleistinas=1;return 0;}unsigned duomenys_padėtis=dabartinis_padėtis;dabartinis_padėtis+=prekė_COUNT;return duomenys_padėtis;}
 static unsigned baitas_duomenys(void){unsigned duomenys_padėtis=TAKE_VALUE(1);return informacinės_technologijos_neleistinas?0:duomenys[duomenys_padėtis];}
 static unsigned 절반값(void){unsigned x_koordinatė=baitas_duomenys();return x_koordinatė<<8|baitas_duomenys();}
 static uint32_t 가득참(void){uint32_t x_koordinatė=절반값();return x_koordinatė<<16|절반값();}
@@ -61,7 +61,7 @@ static int 해석하기(void){
         metodas_įrašas*Grupė_dydis=메소드목록+순번;Grupė_dydis->konfigūracija_foninio_intelektualiojo_perdavimo_tarnyba=절반값();Grupė_dydis->Pavadinimas_2=절반값();Grupė_dydis->서술값=절반값();unsigned įrašas_COUNT=절반값();
         for(unsigned 안쪽순번=0;안쪽순번<įrašas_COUNT&&!informacinės_technologijos_neleistinas;안쪽순번++){
             unsigned Pavadinimas_2=절반값(),Dydis=가득참(),Paleisti=dabartinis_padėtis;
-            if(Dydis>길이-dabartinis_padėtis)return -1;
+            if(Dydis>ilgis-dabartinis_padėtis)return -1;
             if(UNICODE_VALUE(Pavadinimas_2,"Code")){
                 Grupė_dydis->eilė_Saugykla=절반값();Grupė_dydis->지역변수들=절반값();Grupė_dydis->Dydis=가득참();Grupė_dydis->명령열=TAKE_VALUE(Grupė_dydis->Dydis);
                 if(Grupė_dydis->eilė_Saugykla>128||Grupė_dydis->지역변수들>128||Grupė_dydis->Dydis>8192||절반값())return -1;duomenys_ee823f36();
@@ -70,7 +70,7 @@ static int 해석하기(void){
         }
         if(!UNICODE_VALUE(Grupė_dydis->Pavadinimas_2,"<init>")&&(!(Grupė_dydis->konfigūracija_foninio_intelektualiojo_perdavimo_tarnyba&8)||(Grupė_dydis->konfigūracija_foninio_intelektualiojo_perdavimo_tarnyba&(0x100|0x20))||!Grupė_dydis->Dydis))return -1;
     }
-    duomenys_ee823f36();return informacinės_technologijos_neleistinas||dabartinis_padėtis!=길이?-1:0;
+    duomenys_ee823f36();return informacinės_technologijos_neleistinas||dabartinis_padėtis!=ilgis?-1:0;
 }
 static void konstanta_VALUE(unsigned identifikatorius_VALUE){
     if(!identifikatorius_VALUE||identifikatorius_VALUE>=konstanta_telkinys){informacinės_technologijos_neleistinas=1;return;}
@@ -102,8 +102,8 @@ static void kompiliuoti_metodas(unsigned LOOKUP_INDEX){
     내보내기("static W m%u(",LOOKUP_INDEX);for(int 순번=0;순번<prekė_COUNT;순번++)내보내기(순번?",W a%d":"W a%d",순번);if(!prekė_COUNT)내보내기("void");
     if((unsigned)prekė_COUNT>Grupė_dydis->지역변수들){informacinės_technologijos_neleistinas=1;return;}
     내보내기("){W v[%u]={0},s[128],x[16];int sp=0;W q,r;\n",Grupė_dydis->지역변수들?Grupė_dydis->지역변수들:1);for(int 순번=0;순번<prekė_COUNT;순번++)내보내기("v[%d]=a%d;",순번,순번);
-    unsigned 저장값=길이;길이=Grupė_dydis->명령열+Grupė_dydis->Dydis;dabartinis_padėtis=Grupė_dydis->명령열;
-    while(dabartinis_padėtis<길이&&!informacinės_technologijos_neleistinas){unsigned komanda_padėtis=dabartinis_padėtis-Grupė_dydis->명령열,operacija_VALUE=baitas_duomenys();내보내기("L%u:;",komanda_padėtis);
+    unsigned 저장값=ilgis;ilgis=Grupė_dydis->명령열+Grupė_dydis->Dydis;dabartinis_padėtis=Grupė_dydis->명령열;
+    while(dabartinis_padėtis<ilgis&&!informacinės_technologijos_neleistinas){unsigned komanda_padėtis=dabartinis_padėtis-Grupė_dydis->명령열,operacija_VALUE=baitas_duomenys();내보내기("L%u:;",komanda_padėtis);
         if(operacija_VALUE==0){}
         else if(operacija_VALUE==1)내보내기("P(0);");
         else if(operacija_VALUE>=2&&operacija_VALUE<=8)내보내기("P(%uU);",operacija_VALUE-3);
@@ -140,7 +140,7 @@ static void kompiliuoti_metodas(unsigned LOOKUP_INDEX){
         if(informacinės_technologijos_neleistinas)printf("jaot: method %u bytecode %u at %u unsupported or malformed\n",LOOKUP_INDEX,operacija_VALUE,komanda_padėtis);
         내보내기("\n");
     }
-    길이=저장값;내보내기("jfail();return 0;}\n");
+    ilgis=저장값;내보내기("jfail();return 0;}\n");
 }
 static unsigned eilutė_pamoka(unsigned *duomenys_padėtis,unsigned baigti_pokalbį_OFFSET){
     if(*duomenys_padėtis>=baigti_pokalbį_OFFSET){informacinės_technologijos_neleistinas=1;return 0;}unsigned simbolio_kodas=duomenys[(*duomenys_padėtis)++];
@@ -165,8 +165,8 @@ const char *자바미리번역원문(const char*Pavadinimas_2){
     size_t prekė_COUNT=strlen(Pavadinimas_2);
     if(prekė_COUNT>4&&!strcmp(Pavadinimas_2+prekė_COUNT-4,".jar")){
         if(꾸러미열기(Pavadinimas_2)<0){printf("jaot: invalid JAR/Main-Class\n");return 0;}char KELIAS[256];const char*įrašas_metodas=꾸러미진입클래스();prekė_COUNT=strlen(įrašas_metodas);if(prekė_COUNT+6>=sizeof(KELIAS))return 0;
-        for(unsigned 순번=0;순번<prekė_COUNT;순번++)KELIAS[순번]=įrašas_metodas[순번]=='.'?'/':įrašas_metodas[순번];strcpy(KELIAS+prekė_COUNT,".class");int įrašas_COUNT=꾸러미읽기(KELIAS,duomenys,sizeof(duomenys));if(įrašas_COUNT<0)return 0;길이=įrašas_COUNT;
-    }else{intptr_t Failas_rodyklė=사용자호출(3,(uintptr_t)Pavadinimas_2,0,0,0,0,0);if(Failas_rodyklė<0)return 0;intptr_t įrašas_COUNT=사용자호출(9,Failas_rodyklė,0,0,0,0,0);if(įrašas_COUNT<0||įrašas_COUNT>sizeof(duomenys)){사용자호출(4,Failas_rodyklė,0,0,0,0,0);return 0;}intptr_t RECEIVED_COUNT=사용자호출(2,Failas_rodyklė,(uintptr_t)duomenys,įrašas_COUNT,0,0,0);사용자호출(4,Failas_rodyklė,0,0,0,0,0);if(RECEIVED_COUNT!=įrašas_COUNT)return 0;길이=įrašas_COUNT;}
+        for(unsigned 순번=0;순번<prekė_COUNT;순번++)KELIAS[순번]=įrašas_metodas[순번]=='.'?'/':įrašas_metodas[순번];strcpy(KELIAS+prekė_COUNT,".class");int įrašas_COUNT=꾸러미읽기(KELIAS,duomenys,sizeof(duomenys));if(įrašas_COUNT<0)return 0;ilgis=įrašas_COUNT;
+    }else{intptr_t Failas_rodyklė=사용자호출(3,(uintptr_t)Pavadinimas_2,0,0,0,0,0);if(Failas_rodyklė<0)return 0;intptr_t įrašas_COUNT=사용자호출(9,Failas_rodyklė,0,0,0,0,0);if(įrašas_COUNT<0||įrašas_COUNT>sizeof(duomenys)){사용자호출(4,Failas_rodyklė,0,0,0,0,0);return 0;}intptr_t RECEIVED_COUNT=사용자호출(2,Failas_rodyklė,(uintptr_t)duomenys,įrašas_COUNT,0,0,0);사용자호출(4,Failas_rodyklė,0,0,0,0,0);if(RECEIVED_COUNT!=įrašas_COUNT)return 0;ilgis=įrašas_COUNT;}
     if(해석하기()<0){printf("jaot: requires static Java 8 int/reference subset without exceptions\n");return 0;}
     내보내기("typedef unsigned long W; extern void jfail(void);extern void jpush(W*,int*,W);extern W jpop(W*,int*);extern W jarray(int);extern W*jindex(W,int);extern int jlength(W),jdivide(int,int,int);extern void jprint(W,int,int);extern W jfread(W),jfwrite(W,W);static W fields[64];\n#define P(x) jpush(s,&sp,(W)(x))\n#define Q() jpop(s,&sp)\n");
     for(unsigned 순번=1;순번<konstanta_telkinys&&!informacinės_technologijos_neleistinas;순번++)if(Žymės_Sąrašas[순번]==8)eilutė_konstanta(순번);
@@ -186,3 +186,5 @@ const char *자바미리번역원문(const char*Pavadinimas_2){
     if(초기값>=0)내보내기("m%d();",초기값);내보내기("m%d((W)a);return 0;}\n",įrašas_p);
     return informacinės_technologijos_neleistinas?0:Tekstas;
 }
+
+extern __typeof__(자바미리번역원문) jaot_source __attribute__((alias("자바미리번역원문")));

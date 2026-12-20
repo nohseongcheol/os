@@ -22,10 +22,10 @@ def Жүргүзүү():
     해석기=argparse.ArgumentParser();해석기.add_argument('--edition',type=Path);해석기.add_argument('--output',type=Path);해석기.add_argument('--poweroff-only',action='store_true');인수=해석기.parse_args()
     기준=Path(__file__).resolve().parents[1];Орнотуулар={};аты_жадыбал={}
     if 인수.edition:
-        나라=인수.edition.resolve();Орнотуулар=json.loads((나라/'native.json').read_text());аты_жадыбал=Орнотуулар['identifiers'];기준=나라/Орнотуулар['source']/Орнотуулар['native']
+        өлкө=인수.edition.resolve();Орнотуулар=json.loads((өлкө/'native.json').read_text());аты_жадыбал=Орнотуулар['identifiers'];기준=өлкө/Орнотуулар['source']/Орнотуулар['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
-        subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
-        кабылдоо=나라/'host/qemu'
+        subprocess.check_call([sys.executable,str(өлкө/'native-edition.py'),'check'])
+        кабылдоо=өлкө/'host/qemu'
         if кабылдоо.is_file():os.environ['QEMU_AARCH64']=str(кабылдоо)
     Куралдар=기준/Path(Орнотуулар.get('runner','Куралдар/аткаруу_буйрук.py')).parent
     sys.path.insert(0,str(Куралдар))
@@ -107,7 +107,7 @@ def Жүргүзүү():
                     전=저장값(тууралыгын_аныктоо('df','RAM only'));тууралыгын_аныктоо('echo disk-proof > sys-state.txt');후=저장값(тууралыгын_аныктоо(жашырын_ат_маани['df'],'RAM only'))
                     assert 후[1]-전[1]==16384 and 후[4]-전[4]==1 and 후[3]-전[3]==11,(전,후)
                     тууралыгын_аныктоо('rm sys-state.txt');assert 저장값(сырты('df'))==전
-                    эс_маани=тууралыгын_аныктоо(жашырын_ат_маани['free'],'AOT heap KiB total/used/free:','EL0 mapped KiB: 0');량=list(map(int,re.search(r'total/used/free: (\d+)/(\d+)/(\d+)',эс_маани).groups()));assert 0<량[1]<=량[0] and 량[1]+량[2]==량[0]
+                    эс_маани=тууралыгын_аныктоо(жашырын_ат_маани['free'],'AOT heap KiB total/used/free:','EL0 mapped KiB: 0');сан=list(map(int,re.search(r'total/used/free: (\d+)/(\d+)/(\d+)',эс_маани).groups()));assert 0<сан[1]<=сан[0] and сан[1]+сан[2]==сан[0]
                     тууралыгын_аныктоо(жашырын_ат_маани['ps'],'kernel/shell');тууралыгын_аныктоо(жашырын_ат_маани['uptime'],'seconds')
                     абал_маалымат=тууралыгын_аныктоо(жашырын_ат_маани['top']+' -n 2','kernel/shell');assert абал_маалымат.count('PID SLOT STATE')==2,абал_маалымат
                     # Park a real EL0 editor in terminal 0, inspect it from terminal 1.

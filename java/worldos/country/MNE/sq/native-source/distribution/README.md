@@ -16,21 +16,21 @@ make -C /원하는/새/POZICIONI/jkoros rpi-image
 
 vlerë_e_parazgjedhur 동작은 arkiv_VALUE liroj_hapësira_ruajtëse 후 의존성 자동 다운로드와 준비까지다. Ubuntu ndërtoj_sistem 도구가
 없으면 `sudo apt-get`으로 설치하며 menaxher_VALUE 암호가 필요할 수 있다. 외부 소스의
-SHA-256을 확인하고 ARM64 SDK/Linux zbatoj_komandë 환경, pritës 도구와 JRE를 준비한다.
+SHA-256을 확인하고 ARM64 SDK/Linux zbatoj_komandë ajër, pritës 도구와 JRE를 준비한다.
 새 폴더의 위치를 기준으로 실행하므로 `/home/user` 경로를 만들 필요가 없다.
 
-자체 ARM64 커널만 개발한다면 `--profile native`로 GUI/Linux zbatoj_komandë 환경 준비를
+자체 ARM64 커널만 개발한다면 `--profile native`로 GUI/Linux zbatoj_komandë ajër 준비를
 생략할 수 있다. ndërtoj_sistem 도구가 이미 설치되어 있으면 `--no-host-install`을 추가한다.
 `--no-prepare`는 다운로드하지 않고 소스만 검사할 때 쓰는 명시적 선택이다.
 
 Përgatit 도중 네트워크 오류가 나면 풀린 폴더에서 `./unpack.sh --prepare`를 다시 실행한다.
-기존 출력 direktori_VALUE 위에는 압축을 풀지 않는다. 개인 수정 파일을 덮어쓰지 않으며,
+기존 출력 direktori_VALUE 위에는 압축을 풀지 않는다. 개인 Ndrysho 파일을 덮어쓰지 않으며,
 복원 objektiv 파일의 내용이 예상 해시와 다르면 중단한다.
 
 압축에서 `build`, `dist`, `llogaritje`, `.vbox`, Python 캐시, LOG_VALUE, përdorues 디스크와
 lidhje_e05f319b 키를 제외한다. Alpine 패키지 캐시는 외부에서 필요한 패키지만 다시 받는다.
 libassh, BearSSL, lwIP, uzlib, MicroPython 중 고정 URL/해시로 복구할 수 있는 원본은
-제외하지만 로컬 수정 파일은 포함한다. 정확한 재다운로드 주소를 고정하지 못한
+제외하지만 로컬 Ndrysho 파일은 포함한다. 정확한 재다운로드 주소를 고정하지 못한
 TinyCC 스냅샷, 자체 font_VALUE, 프로젝트 소스와 라이선스 고지는 포함한다.
 
 인터넷과 Ubuntu 패키지 depo_rrënjë 및 Alpine 3.24 depo_rrënjë 접근이 필요하다.

@@ -51,10 +51,10 @@ public final class 파일서술자관리 {
     // C 경로는 NUL 끝 bayiti_agaciro 문자열이다. 루트의 한 이름만 지원한다.
     static int 경로읽기(int aderesi) {
         if (!실행관리.kiripu(aderesi, 1)) return -14;
-        int 위치 = igendanwa_agaciro.기억읽기(aderesi) == '/' ? 1 : 0;
+        int umwanya = igendanwa_agaciro.기억읽기(aderesi) == '/' ? 1 : 0;
         for (int uburebure_agaciro = 0; uburebure_agaciro < 64; uburebure_agaciro++) {
-            if (!실행관리.kiripu(aderesi + 위치 + uburebure_agaciro, 1)) return -14;
-            int agaciro = igendanwa_agaciro.기억읽기(aderesi + 위치 + uburebure_agaciro);
+            if (!실행관리.kiripu(aderesi + umwanya + uburebure_agaciro, 1)) return -14;
+            int agaciro = igendanwa_agaciro.기억읽기(aderesi + umwanya + uburebure_agaciro);
             inzira_izina[uburebure_agaciro] = agaciro;
             if (agaciro == 0) return uburebure_agaciro == 0 ? -2 : (ububiko_sisitemu_ya_dosiye.sheki_izina(inzira_izina, uburebure_agaciro) ? uburebure_agaciro : -22);
             if (agaciro == '/') return -20;
@@ -72,8 +72,8 @@ public final class 파일서술자관리 {
         int 서술자 = 빈서술자(0), 기술 = irimo_ubusa_umukondo();
         if (서술자 < 0 || 기술 < 0) return -24;
         if (Idosiye == -2) {
-            int 결과 = ububiko_sisitemu_ya_dosiye.Store_agaciro(inzira_izina, uburebure_agaciro, inzira_izina, 0);
-            if (결과 < 0) return 결과;
+            int Igisubizo = ububiko_sisitemu_ya_dosiye.Store_agaciro(inzira_izina, uburebure_agaciro, inzira_izina, 0);
+            if (Igisubizo < 0) return Igisubizo;
             Idosiye = ububiko_sisitemu_ya_dosiye.gushaka_icyinjizwa(inzira_izina, uburebure_agaciro);
             ububiko_sisitemu_ya_dosiye.허가들[Idosiye] = 허가 & 511;
         }
@@ -105,10 +105,10 @@ public final class 파일서술자관리 {
             }
             return 받은수;
         }
-        int Idosiye = gusimbuza_igishya[기술], 위치 = 파일위치[기술];
-        if (위치 >= ububiko_sisitemu_ya_dosiye.ingano_Urutonde[Idosiye]) return 0;
-        if (uburebure_agaciro > ububiko_sisitemu_ya_dosiye.ingano_Urutonde[Idosiye] - 위치) uburebure_agaciro = ububiko_sisitemu_ya_dosiye.ingano_Urutonde[Idosiye] - 위치;
-        int 원본주소 = igendanwa_agaciro.dosiye_ububiko() + Idosiye * ububiko_sisitemu_ya_dosiye.최대크기 + 위치;
+        int Idosiye = gusimbuza_igishya[기술], umwanya = 파일위치[기술];
+        if (umwanya >= ububiko_sisitemu_ya_dosiye.ingano_Urutonde[Idosiye]) return 0;
+        if (uburebure_agaciro > ububiko_sisitemu_ya_dosiye.ingano_Urutonde[Idosiye] - umwanya) uburebure_agaciro = ububiko_sisitemu_ya_dosiye.ingano_Urutonde[Idosiye] - umwanya;
+        int 원본주소 = igendanwa_agaciro.dosiye_ububiko() + Idosiye * ububiko_sisitemu_ya_dosiye.최대크기 + umwanya;
         for (int umugerekashakiro = 0; umugerekashakiro < uburebure_agaciro; umugerekashakiro++) igendanwa_agaciro.kwandika_ububiko(amakurushingiro_aderesi + umugerekashakiro, igendanwa_agaciro.기억읽기(원본주소 + umugerekashakiro));
         파일위치[기술] += uburebure_agaciro;
         return uburebure_agaciro;
@@ -129,14 +129,14 @@ public final class 파일서술자관리 {
             return uburebure_agaciro;
         }
         int Idosiye = gusimbuza_igishya[기술], Ingano = ububiko_sisitemu_ya_dosiye.ingano_Urutonde[Idosiye];
-        int 위치 = (kurema_Amagenamiterere[기술] & 이어쓰기) != 0 ? Ingano : 파일위치[기술];
-        if (위치 >= ububiko_sisitemu_ya_dosiye.최대크기) return -27;
-        if (uburebure_agaciro > ububiko_sisitemu_ya_dosiye.최대크기 - 위치) uburebure_agaciro = ububiko_sisitemu_ya_dosiye.최대크기 - 위치;
+        int umwanya = (kurema_Amagenamiterere[기술] & 이어쓰기) != 0 ? Ingano : 파일위치[기술];
+        if (umwanya >= ububiko_sisitemu_ya_dosiye.최대크기) return -27;
+        if (uburebure_agaciro > ububiko_sisitemu_ya_dosiye.최대크기 - umwanya) uburebure_agaciro = ububiko_sisitemu_ya_dosiye.최대크기 - umwanya;
         int aho_ijya_aderesi = igendanwa_agaciro.dosiye_ububiko() + Idosiye * ububiko_sisitemu_ya_dosiye.최대크기;
-        for (int umugerekashakiro = Ingano; umugerekashakiro < 위치; umugerekashakiro++) igendanwa_agaciro.kwandika_ububiko(aho_ijya_aderesi + umugerekashakiro, 0);
-        for (int umugerekashakiro = 0; umugerekashakiro < uburebure_agaciro; umugerekashakiro++) igendanwa_agaciro.kwandika_ububiko(aho_ijya_aderesi + 위치 + umugerekashakiro, igendanwa_agaciro.기억읽기(amakurushingiro_aderesi + umugerekashakiro));
-        파일위치[기술] = 위치 + uburebure_agaciro;
-        if (위치 + uburebure_agaciro > Ingano) ububiko_sisitemu_ya_dosiye.ingano_Urutonde[Idosiye] = 위치 + uburebure_agaciro;
+        for (int umugerekashakiro = Ingano; umugerekashakiro < umwanya; umugerekashakiro++) igendanwa_agaciro.kwandika_ububiko(aho_ijya_aderesi + umugerekashakiro, 0);
+        for (int umugerekashakiro = 0; umugerekashakiro < uburebure_agaciro; umugerekashakiro++) igendanwa_agaciro.kwandika_ububiko(aho_ijya_aderesi + umwanya + umugerekashakiro, igendanwa_agaciro.기억읽기(amakurushingiro_aderesi + umugerekashakiro));
+        파일위치[기술] = umwanya + uburebure_agaciro;
+        if (umwanya + uburebure_agaciro > Ingano) ububiko_sisitemu_ya_dosiye.ingano_Urutonde[Idosiye] = umwanya + uburebure_agaciro;
         return uburebure_agaciro;
     }
     static int 파일위치옮기기(int 서술자, int Ofuseti_agaciro, int 기준) {
@@ -231,22 +231,22 @@ public final class 파일서술자관리 {
     static int BIND_aderesi(int 서술자, int aderesi, int uburebure_agaciro) {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
-        int 결과 = sheki_aderesi(aderesi, uburebure_agaciro);
-        if (결과 < 0) return 결과;
+        int Igisubizo = sheki_aderesi(aderesi, uburebure_agaciro);
+        if (Igisubizo < 0) return Igisubizo;
         if (Urusobemiyoboro_umukondo[기술] != 0) return -22;
         int Urusobemiyoboro_aderesi = aderesi_32(aderesi + 4);
         if (Urusobemiyoboro_aderesi != 0 && Urusobemiyoboro_aderesi != Urusobemiyoboro_Ikirundo.내주소) return -99;
         int 접속번호 = igendanwa_agaciro.기억읽기(aderesi + 2) << 8 | igendanwa_agaciro.기억읽기(aderesi + 3);
-        결과 = Urusobemiyoboro_Ikirundo.Gufungura(접속번호);
-        if (결과 < 0) return 결과;
-        Urusobemiyoboro_umukondo[기술] = 결과; gusimbuza_igishya[기술] = Urusobemiyoboro_aderesi;
+        Igisubizo = Urusobemiyoboro_Ikirundo.Gufungura(접속번호);
+        if (Igisubizo < 0) return Igisubizo;
+        Urusobemiyoboro_umukondo[기술] = Igisubizo; gusimbuza_igishya[기술] = Urusobemiyoboro_aderesi;
         return 0;
     }
     static int 자동묶기(int 기술) {
         if (Urusobemiyoboro_umukondo[기술] != 0) return 0;
-        int 결과 = Urusobemiyoboro_Ikirundo.Gufungura(0);
-        if (결과 < 0) return 결과;
-        Urusobemiyoboro_umukondo[기술] = 결과;
+        int Igisubizo = Urusobemiyoboro_Ikirundo.Gufungura(0);
+        if (Igisubizo < 0) return Igisubizo;
+        Urusobemiyoboro_umukondo[기술] = Igisubizo;
         return 0;
     }
     // sendto/recvfrom의 마지막 두 인자는 8바이트 요청 구조체로 전달한다.
@@ -258,12 +258,12 @@ public final class 파일서술자관리 {
         if (uburebure_agaciro != 0 && !실행관리.kiripu(amakurushingiro_aderesi, uburebure_agaciro)) return -14;
         if (!실행관리.kiripu(요청주소, 8)) return -14;
         int aderesi = 실행관리.수(요청주소);
-        int 결과 = sheki_aderesi(aderesi, 실행관리.수(요청주소 + 4));
-        if (결과 < 0) return 결과;
+        int Igisubizo = sheki_aderesi(aderesi, 실행관리.수(요청주소 + 4));
+        if (Igisubizo < 0) return Igisubizo;
         int 접속번호 = igendanwa_agaciro.기억읽기(aderesi + 2) << 8 | igendanwa_agaciro.기억읽기(aderesi + 3);
         if (접속번호 == 0) return -22;
-        결과 = 자동묶기(기술);
-        if (결과 < 0) return 결과;
+        Igisubizo = 자동묶기(기술);
+        if (Igisubizo < 0) return Igisubizo;
         for (int umugerekashakiro = 0; umugerekashakiro < uburebure_agaciro; umugerekashakiro++) iyimura_amakurushingiro[umugerekashakiro] = igendanwa_agaciro.기억읽기(amakurushingiro_aderesi + umugerekashakiro);
         return Urusobemiyoboro_Ikirundo.kohereza(Urusobemiyoboro_umukondo[기술], aderesi_32(aderesi + 4), 접속번호, iyimura_amakurushingiro, uburebure_agaciro);
     }
@@ -294,25 +294,25 @@ public final class 파일서술자관리 {
                 if (!실행관리.kiripu(aderesi, aderesi_uburebure < 16 ? aderesi_uburebure : 16)) return -14;
             }
         }
-        int 결과 = 자동묶기(기술);
-        if (결과 < 0) return 결과;
-        int ihuriro = igendanwa_agaciro.밀리초();
+        int Igisubizo = 자동묶기(기술);
+        if (Igisubizo < 0) return Igisubizo;
+        int ihuriro = igendanwa_agaciro.milisegonda();
         while (true) {
-            결과 = Urusobemiyoboro_Ikirundo.받기(Urusobemiyoboro_umukondo[기술], iyimura_amakurushingiro, 1024, 0);
-            if (결과 != -11) break;
+            Igisubizo = Urusobemiyoboro_Ikirundo.받기(Urusobemiyoboro_umukondo[기술], iyimura_amakurushingiro, 1024, 0);
+            if (Igisubizo != -11) break;
             if ((Amagenamiterere & 64) != 0 || (kurema_Amagenamiterere[기술] & 기다리지않기) != 0) return -11;
-            if (수신대기밀리초[기술] > 0 && igendanwa_agaciro.밀리초() - ihuriro >= 수신대기밀리초[기술]) return -11;
+            if (수신대기밀리초[기술] > 0 && igendanwa_agaciro.milisegonda() - ihuriro >= 수신대기밀리초[기술]) return -11;
             if (igendanwa_agaciro.사용자남은밀리초() <= 10) return -11;
             igendanwa_agaciro.잠시양보();
         }
-        if (결과 < 0) return 결과;
-        if (결과 > uburebure_agaciro) 결과 = uburebure_agaciro;
-        for (int umugerekashakiro = 0; umugerekashakiro < 결과; umugerekashakiro++) igendanwa_agaciro.kwandika_ububiko(amakurushingiro_aderesi + umugerekashakiro, iyimura_amakurushingiro[umugerekashakiro]);
+        if (Igisubizo < 0) return Igisubizo;
+        if (Igisubizo > uburebure_agaciro) Igisubizo = uburebure_agaciro;
+        for (int umugerekashakiro = 0; umugerekashakiro < Igisubizo; umugerekashakiro++) igendanwa_agaciro.kwandika_ububiko(amakurushingiro_aderesi + umugerekashakiro, iyimura_amakurushingiro[umugerekashakiro]);
         if (aderesi != 0) {
             kwandika_aderesi(aderesi, aderesi_uburebure, Urusobemiyoboro_Ikirundo.Mugenzi_aderesi(Urusobemiyoboro_umukondo[기술]), Urusobemiyoboro_Ikirundo.상대접속번호(Urusobemiyoboro_umukondo[기술]));
             실행관리.수쓰기(aderesi_uburebure_aderesi, 16);
         }
-        return 결과;
+        return Igisubizo;
     }
     static int 통신주소읽기(int 서술자, int aderesi, int uburebure_aderesi) {
         int 기술 = 종단점기술(서술자);
@@ -326,11 +326,11 @@ public final class 파일서술자관리 {
         실행관리.수쓰기(uburebure_aderesi, 16);
         return 0;
     }
-    static int 수신대기정하기(int 서술자, int 밀리초) {
+    static int 수신대기정하기(int 서술자, int milisegonda) {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
-        if (밀리초 < 0 || 밀리초 > 2000) return -22;
-        수신대기밀리초[기술] = 밀리초;
+        if (milisegonda < 0 || milisegonda > 2000) return -22;
+        수신대기밀리초[기술] = milisegonda;
         return 0;
     }
 }

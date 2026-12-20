@@ -54,7 +54,7 @@ def 시작():
                 else:
                     raise AssertionError('Invalid configuration accepted: ' + 항목)
             보고['checks'].append('Remaining user/type/encoding/server-size errors identify the actual field')
-            설정 = json.loads((기준 / 'build/remote/libassh-build.json').read_text())['flags']
+            ᬧᬗᬢᬸᬭᬦ᭄ = json.loads((기준 / 'build/remote/libassh-build.json').read_text())['flags']
             번역기 = os.environ.get('ARM64_CC', 'clang')
             연결기 = os.environ.get('ARM64_LD', 'aarch64-linux-gnu-ld')
             묶음도구 = os.environ.get('ARM64_AR', 'aarch64-linux-gnu-ar')
@@ -70,7 +70,7 @@ def 시작():
                     목적들 = []
                     for 원본 in sorted((기준 / '원격').glob('*.c')):
                         목적 = 시험터 / (원본.stem + '.o')
-                        실행([번역기] + 설정 + ['-std=c11', '-DNDEBUG', '-ffunction-sections', '-fdata-sections',
+                        실행([번역기] + ᬧᬗᬢᬸᬭᬦ᭄ + ['-std=c11', '-DNDEBUG', '-ffunction-sections', '-fdata-sections',
                              '-I', 설정경로, '-I', 기준 / '원격', '-I', 기준 / 'vendor/libassh/src',
                              '-I', 기준 / 'vendor/bearssl/inc', '-I', 기준 / 'vendor/bearssl/src',
                              '-isystem', '/usr/include/newlib', '-c', 원본, '-o', 목적], 기록)

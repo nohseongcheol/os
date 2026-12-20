@@ -59,9 +59,9 @@ public final class 실행관리 {
         boolean 실행가능 = false;
         for (int wá_atọ̀ka_àkóónú = 0; wá_atọ̀ka_àkóónú < 개수; wá_atọ̀ka_àkóónú++) {
             int 표 = Fáìlì + 표위치 + wá_atọ̀ka_àkóónú * 32;
-            int 종류 = 수(표);
-            if (종류 == 2 || 종류 == 3) return -8; // 동적 Darapọ̀/해석기 미지원
-            if (종류 != 1) continue;
+            int ẹka = 수(표);
+            if (ẹka == 2 || ẹka == 3) return -8; // 동적 Darapọ̀/해석기 미지원
+            if (ẹka != 1) continue;
             int 위치 = 수(표 + 4), àdírẹ́ẹ̀sì = 수(표 + 8), fáìlì_ìwọn = 수(표 + 16), ibi_ìpamọ́_ìwọn = 수(표 + 20);
             int mu_dọ́gba_iye = 수(표 + 28);
             if (àdírẹ́ẹ̀sì < bẹ̀rẹ̀_aṣàmúlò_àtòjọ_ètò || àdírẹ́ẹ̀sì >= àwòrán_parí_àdírẹ́ẹ̀sì || ibi_ìpamọ́_ìwọn < 0 || ibi_ìpamọ́_ìwọn > àwòrán_parí_àdírẹ́ẹ̀sì - àdírẹ́ẹ̀sì

@@ -7,7 +7,7 @@ def လုပ်ဆောင်():
     ရလဒ်ဒေတာ=စီမံကိန်းအမြစ်/'build/verification/coding';ရလဒ်ဒေတာ.mkdir(parents=True,exist_ok=True)
     검증기록={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((စီမံကိန်းအမြစ်/'build/kernel8.img').read_bytes()).hexdigest(),'checks':[]}
     try:
-        subprocess.check_call(['python3',str(စီမံကိန်းအမြစ်/'ကိရိယာစု/개발꾸러미내보내기.py')])
+        subprocess.check_call(['python3',str(စီမံကိန်းအမြစ်/'ကိရိယာစု/ဖွံ့ဖြိုးရေးကိရိယာစုထုတ်ယူ.py')])
         with tarfile.open(str(စီမံကိန်းအမြစ်/'dist/jkoros-native-aarch64-sdk.tar.gz')) as 압축묶음:압축묶음.extractall(str(ရလဒ်ဒေတာ))
         개발꾸러미=ရလဒ်ဒေတာ/'jkoros-native-sdk'
         သင်္ကေတများစာရင်း=subprocess.check_output(['aarch64-linux-gnu-nm','--defined-only',str(개발꾸러미/'lib/libposix-kor-user.a')]).decode()

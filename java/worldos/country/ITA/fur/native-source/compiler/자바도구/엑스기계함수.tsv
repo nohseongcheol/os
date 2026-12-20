@@ -30,7 +30,7 @@ user	파일서술자닫기	(I)I	us_fd_close
 user	파일저장확정	(I)I	us_fd_sync
 user	Scrivi	(Ljava/lang/String;)I	us_write
 user	인수개수	()I	us_argc
-user	인수	(I)Ljava/lang/String;	us_argv
+user	Argoments	(I)Ljava/lang/String;	us_argv
 user	통신열기	(I)I	us_open
 user	자료보내기	(III[II)I	us_send
 user	자료받기	(I[II)I	us_recv

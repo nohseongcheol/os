@@ -123,7 +123,7 @@ public final class 전체시험 {
         확인(ayaakuaa_ajutuu.achuwalaa_ejepüsee() == 0x04001000, "ELF 시작 ejepüsee");
         확인(ayaakuaa_ajutuu.구역들().size() == 1 && ayaakuaa_ajutuu.구역들().get(0).종류() == 8, "ELF 빈 atijaaya alüjalee_ajutuu");
         int 서술자 = keetnerü_ajutuu.체계호출().열기(keetnerü_ajutuu.첫과정(), "시험", 체계호출.읽기만);
-        확인(keetnerü_ajutuu.체계호출().anaajaalaa_aa_inmajia(keetnerü_ajutuu.첫과정(), 서술자, 2, 1) == 0, "실행 시 asürülaa 설정");
+        확인(keetnerü_ajutuu.체계호출().anaajaalaa_aa_inmajia(keetnerü_ajutuu.첫과정(), 서술자, 2, 1) == 0, "실행 시 asürülaa Apansajaa");
         확인(keetnerü_ajutuu.체계호출().실행(keetnerü_ajutuu.첫과정(), atijaaya, new String[] {"시험", "값"}, new String[] {"anüikii_komputatooralujatü=한국어"}) == 0, "ELF 실행 ayaakuaa_ajutuu 적재");
         확인(keetnerü_ajutuu.첫과정().실행시작주소() == 0x04001000, "실행 시작 ejepüsee 반영");
         확인(keetnerü_ajutuu.첫과정().실행인자().length == 2 && keetnerü_ajutuu.첫과정().환경값().length == 1, "실행 인자와 환경");
@@ -229,11 +229,11 @@ public final class 전체시험 {
         atijaaya[위치 + 1] = (byte) (ajutuu >>> 8);
     }
 
-    private static void 확인(boolean mülein, String 이름) {
+    private static void 확인(boolean mülein, String anülia) {
         if (!mülein) {
-            throw new AssertionError("ajachitia_ajutuu: " + 이름);
+            throw new AssertionError("ajachitia_ajutuu: " + anülia);
         }
         통과수++;
-        System.out.println("통과: " + 이름);
+        System.out.println("통과: " + anülia);
     }
 }

@@ -23,25 +23,25 @@ public class systeemeigen_build_test {
             throw new AssertionError("numeric");
         try (ServerSocket server_WAARDE = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Throwable[] fout = new Throwable[1];
-            Thread 작업 = new Thread(() -> {
+            Thread voerTaakUit = new Thread(() -> {
                 try (Socket Verbinden = new Socket(InetAddress.getLoopbackAddress(), server_WAARDE.getLocalPort())) {
                     new DataOutputStream(Verbinden.getOutputStream()).writeUTF("한글 socket_WAARDE");
                 } catch (Throwable e) { fout[0] = e; }
             });
-            server_WAARDE.setSoTimeout(10000); 작업.start();
+            server_WAARDE.setSoTimeout(10000); voerTaakUit.start();
             try (Socket 받은연결 = server_WAARDE.accept()) {
                 받은연결.setSoTimeout(10000);
                 if (!new DataInputStream(받은연결.getInputStream()).readUTF().equals("한글 socket_WAARDE"))
                     throw new AssertionError("socket");
             }
-            작업.join(10000);
-            if (작업.isAlive() || fout[0] != null) throw new AssertionError("thread", fout[0]);
+            voerTaakUit.join(10000);
+            if (voerTaakUit.isAlive() || fout[0] != null) throw new AssertionError("thread", fout[0]);
         }
         SwingUtilities.invokeAndWait(() -> {
-            boolean[] 눌림 = {false};
+            boolean[] isIngedrukt = {false};
             JButton knop = new JButton("한글 knop");
-            knop.addActionListener(e -> 눌림[0] = true); knop.doClick();
-            if (!눌림[0] || !SwingUtilities.isEventDispatchThread()) throw new AssertionError("Swing");
+            knop.addActionListener(e -> isIngedrukt[0] = true); knop.doClick();
+            if (!isIngedrukt[0] || !SwingUtilities.isEventDispatchThread()) throw new AssertionError("Swing");
             if (argumenten.length != 0) {
                 JFrame Venster = new JFrame("OpenJDK Eigen bouwen tests");
                 Venster.add(knop); Venster.pack(); Venster.setVisible(true); Venster.dispose();

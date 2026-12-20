@@ -32,13 +32,13 @@ class 가짜상자:
         if 동작 == 'list':
             return '\n'.join('"{}" {{{}}}'.format(값['name'], 번호) for 번호, 값 in self.가상기계들.items())
         if 동작 == 'createvm':
-            번호, 이름 = 인수[인수.index('--uuid') + 1], 인수[인수.index('--name') + 1]
-            self.가상기계들[번호] = {'UUID': 번호, 'name': 이름, 'VMState': 'poweroff',
-                'CfgFile': str(self.뿌리 / '.vbox/machines' / 이름 / (이름 + '.vbox')), 'owner': None}
+            번호, ات = 인수[인수.index('--uuid') + 1], 인수[인수.index('--name') + 1]
+            self.가상기계들[번호] = {'UUID': 번호, 'name': ات, 'VMState': 'poweroff',
+                'CfgFile': str(self.뿌리 / '.vbox/machines' / ات / (ات + '.vbox')), 'owner': None}
             return ''
         기계 = self.가상기계들[인수[2]]
         if 동작 == 'showvminfo':
-            return '\n'.join('{}={}'.format(json.dumps(이름), json.dumps(값)) for 이름, 값 in 기계.items() if 이름 != 'owner')
+            return '\n'.join('{}={}'.format(json.dumps(ات), json.dumps(값)) for ات, 값 in 기계.items() if ات != 'owner')
         if 동작 == 'getextradata': return 'Value: ' + 기계['owner'] if 기계['owner'] else 'No value set!'
         if 동작 == 'setextradata': 기계['owner'] = 인수[4]
         elif 동작 == 'storagectl': 기계['storagecontrollername0'] = 'JKOROS IDE'

@@ -3,7 +3,7 @@ package ଭାରତ.JIndOS.କେନ୍ଦ୍ରିକ;
 
 import ଭାରତ.JIndOS.기억공간.ମୋମରୀ_ପରିଚାଳକ;
 import ଭାରତ.JIndOS.기억공간.ପେଜ୍_ପରିଚାଳକ;
-import ଭାରତ.JIndOS.입력.입력관리자;
+import ଭାରତ.JIndOS.ଇନପୁଟ.입력관리자;
 import ଭାରତ.JIndOS.작업.ପ୍ରୋସେସ୍_ମୂଲ୍ୟ;
 import ଭାରତ.JIndOS.작업.ସିଡ୍ୟୁଲର୍;
 import ଭାରତ.JIndOS.체계호출.체계호출;

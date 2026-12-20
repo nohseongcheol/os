@@ -49,8 +49,8 @@ def Gweithredu_2():
                     LOG_rhes.extend(data)
             edefyn_VALUE = threading.Thread(target=수집, daemon=True)
             edefyn_VALUE.start()
-            def aros_cyflwr(Word_SMS, 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def aros_cyflwr(Word_SMS, 처음=0, Terfyn=60):
+                끝 = time.monotonic() + Terfyn
                 while Word_SMS not in LOG_rhes[처음:]:
                     if time.monotonic()>끝 or Proses_VALUE.poll() is not None:
                         raise AssertionError('Missing '+repr(Word_SMS)+'\n'+LOG_rhes[처음:].decode('utf-8','replace'))
@@ -59,14 +59,14 @@ def Gweithredu_2():
             도우미 = Path(임시)/'askpass'
             도우미.write_text('#!/usr/bin/python3\nimport os\nprint(os.environ["JKOROS_TEST_PASSWORD"])\n')
             도우미.chmod(0o700)
-            환경 = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
+            amgylchedd = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
             def diogel_cragen(cyfrinair_VALUE, cyfarwyddyd_VALUE, 추가=()):
-                환경['JKOROS_TEST_PASSWORD']=cyfrinair_VALUE
+                amgylchedd['JKOROS_TEST_PASSWORD']=cyfrinair_VALUE
                 인수=['ssh','-v']+list(추가)+['-p',str(cragen_porth),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
                     '-o','ConnectTimeout=20','user@127.0.0.5',cyfarwyddyd_VALUE]
                 mesur=subprocess.run(인수,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
-                                    env=환경,start_new_session=True,timeout=50)
+                                    env=amgylchedd,start_new_session=True,timeout=50)
                 return mesur
             mesur=diogel_cragen('!' + Gosodiadau['ssh_password'], 'echo SHOULD_NOT_RUN')
             (Allbwn/'ssh-rejected.log').write_bytes(mesur.stderr)
@@ -98,12 +98,12 @@ def Gweithredu_2():
             time.sleep(.3)
             대화인수=['ssh','-tt','-p',str(cragen_porth),'-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                 '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1','user@127.0.0.5']
-            rhyngweithiol_sesiwn=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=환경,start_new_session=True,bufsize=0)
+            rhyngweithiol_sesiwn=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=amgylchedd,start_new_session=True,bufsize=0)
             대화기록=bytearray();dewisiad_VALUE=selectors.DefaultSelector();dewisiad_VALUE.register(rhyngweithiol_sesiwn.stdout,selectors.EVENT_READ)
             def 대화읽기(sioe_VALUE):
-                마감=time.monotonic()+30
+                dyddiad_cau=time.monotonic()+30
                 while sioe_VALUE not in 대화기록:
-                    if time.monotonic()>마감 or rhyngweithiol_sesiwn.poll() is not None:raise AssertionError('SSH interactive missing '+repr(sioe_VALUE)+' '+repr(bytes(대화기록)))
+                    if time.monotonic()>dyddiad_cau or rhyngweithiol_sesiwn.poll() is not None:raise AssertionError('SSH interactive missing '+repr(sioe_VALUE)+' '+repr(bytes(대화기록)))
                     for cofnod_VALUE,_ in dewisiad_VALUE.select(.1):
                         조각=cofnod_VALUE.fileobj.read(4096)
                         if 조각:대화기록.extend(조각)
@@ -139,22 +139,22 @@ def Gweithredu_2():
             adrodd_VALUE['checks'].append('VNC incorrect password rejected')
             Cysylltu,cyflwr_VALUE=화면인증(Gosodiadau['vnc_password']);assert cyflwr_VALUE==0
             with Cysylltu:
-                Cysylltu.sendall(b'\x01');초기=정확히(Cysylltu,24);너비,높이=struct.unpack('!HH',초기[:4]);Enw=정확히(Cysylltu,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==Enw
-                def 화면(증분=0):
-                    Cysylltu.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(Cysylltu,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    lluniad_VALUE=bytearray(너비*높이*4)
+                Cysylltu.sendall(b'\x01');초기=정확히(Cysylltu,24);lled,uchder=struct.unpack('!HH',초기[:4]);Enw=정확히(Cysylltu,struct.unpack('!I',초기[20:24])[0])
+                assert (lled,uchder)==(640,480) and b'jkoros native'==Enw
+                def Sgrin(증분=0):
+                    Cysylltu.sendall(struct.pack('!BBHHHH',3,증분,0,0,lled,uchder));머리=정확히(Cysylltu,4);수=struct.unpack('!H',머리[2:])[0];합계=0
+                    lluniad_VALUE=bytearray(lled*uchder*4)
                     for _ in range(수):
-                        cyfesuryn_x,Y_cyfesuryn,영역너비,영역높이,dull_MODE=struct.unpack('!HHHHi',정확히(Cysylltu,12));assert dull_MODE==0 and cyfesuryn_x+영역너비<=너비 and Y_cyfesuryn+영역높이<=높이
+                        cyfesuryn_x,Y_cyfesuryn,영역너비,영역높이,dull_MODE=struct.unpack('!HHHHi',정확히(Cysylltu,12));assert dull_MODE==0 and cyfesuryn_x+영역너비<=lled and Y_cyfesuryn+영역높이<=uchder
                         pel=정확히(Cysylltu,영역너비*영역높이*4);합계+=len(pel)
-                        for llinell in range(영역높이):lluniad_VALUE[((Y_cyfesuryn+llinell)*너비+cyfesuryn_x)*4:((Y_cyfesuryn+llinell)*너비+cyfesuryn_x+영역너비)*4]=pel[llinell*영역너비*4:(llinell+1)*영역너비*4]
+                        for llinell in range(영역높이):lluniad_VALUE[((Y_cyfesuryn+llinell)*lled+cyfesuryn_x)*4:((Y_cyfesuryn+llinell)*lled+cyfesuryn_x+영역너비)*4]=pel[llinell*영역너비*4:(llinell+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(lluniad_VALUE),'raw','BGRX').save(str(Allbwn/'native-vnc.png'))
+                        Image.frombytes('RGB',(lled,uchder),bytes(lluniad_VALUE),'raw','BGRX').save(str(Allbwn/'native-vnc.png'))
                     return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                수,합계=Sgrin();assert 수>0 and 합계==lled*uchder*4
                 adrodd_VALUE['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                수,합계=Sgrin(1);assert 합계<lled*uchder*4
                 adrodd_VALUE['checks'].append('RFB incremental update')
                 처음=len(LOG_rhes)
                 for nod_VALUE in 'echo VNC_NATIVE_PASS\r':
@@ -162,12 +162,12 @@ def Gweithredu_2():
                     Cysylltu.sendall(struct.pack('!BBHI',4,1,0,symbol));Cysylltu.sendall(struct.pack('!BBHI',4,0,0,symbol))
                 aros_cyflwr(b'VNC_NATIVE_PASS',처음)
                 adrodd_VALUE['checks'].append('Authenticated VNC keyboard executes guest shell command')
-                def 글쇠(symbol,pwyso_VALUE=1):Cysylltu.sendall(struct.pack('!BBHI',4,pwyso_VALUE,0,symbol))
+                def allwedd(symbol,pwyso_VALUE=1):Cysylltu.sendall(struct.pack('!BBHI',4,pwyso_VALUE,0,symbol))
                 처음=len(LOG_rhes)
-                for nod_VALUE in 'echo ':글쇠(ord(nod_VALUE))
-                글쇠(0xffc6)
-                for nod_VALUE in 'gksrmf':글쇠(ord(nod_VALUE))
-                글쇠(0xffc6);글쇠(0xff0d)
+                for nod_VALUE in 'echo ':allwedd(ord(nod_VALUE))
+                allwedd(0xffc6)
+                for nod_VALUE in 'gksrmf':allwedd(ord(nod_VALUE))
+                allwedd(0xffc6);allwedd(0xff0d)
                 aros_cyflwr('\r\n한글\r\n'.encode(),처음)
                 adrodd_VALUE['checks'].append('Native VNC F9 two-set Hangul composition')
                 Cysylltu.sendall(struct.pack('!BBHH',5,0,120,100))

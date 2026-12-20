@@ -46,7 +46,7 @@ class 수신흐름:
         détà = bytearray()
         while len(détà) < gígùn_iye:
             if OS.ticks_ms() - 자신.Rọ́ọ̀nù > 90000:
-                raise ValueError("àkópọ̀ 중계 Fèsì 시간 초과")
+                raise ValueError("àkópọ̀ 중계 Fèsì ìgbà 초과")
             if not 자신.남은자료:
                 try:
                     자신.남은자료 = OS.tcp_read(자신.종단, 512)
@@ -90,7 +90,7 @@ def gbígbà_ẹ̀dà_fáìlì(요청, 접속번호):
                     raise
                 OS.sleep_ms(10)
                 if OS.ticks_ms() - Rọ́ọ̀nù > 10000:
-                    raise ValueError("àkópọ̀ 요청 ṣàgbélọ_iye 시간 초과")
+                    raise ValueError("àkópọ̀ 요청 ṣàgbélọ_iye ìgbà 초과")
         Stream_iye = 수신흐름(종단)
         머리 = Stream_iye.정확히읽기(8)
         if 머리[:4] != b"JKP1":
@@ -150,11 +150,11 @@ def ṣàgbékalẹ̀_iye(요청, 접속번호):
             부분들 = ọ̀nà.split("/")
             for 수 in range(2, len(부분들)):
                 àkójọpọ̀_fáìlì_iye = "/".join(부분들[:수])
-                종류 = OS.path_kind(àkójọpọ̀_fáìlì_iye)
-                if 종류 == 0:
+                ẹka = OS.path_kind(àkójọpọ̀_fáìlì_iye)
+                if ẹka == 0:
                     OS.mkdir(àkójọpọ̀_fáìlì_iye)
                     만든폴더.append(àkójọpọ̀_fáìlì_iye)
-                elif 종류 != 2:
+                elif ẹka != 2:
                     raise ValueError("àkójọpọ̀_fáìlì_iye 경로에 파일이 있습니다: " + àkójọpọ̀_fáìlì_iye)
             만든파일.append(ọ̀nà)
             kọ_àkọsílẹ̀_ìṣe(ọ̀nà, détà)

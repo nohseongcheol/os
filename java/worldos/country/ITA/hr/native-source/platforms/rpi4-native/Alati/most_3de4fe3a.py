@@ -73,10 +73,10 @@ class most_3de4fe3a:
     def 실행틀(자신, paket_podaci):
         자신.odjel_informacijske_tehnologije_na_čekanju[1] += struct.pack('!I', len(paket_podaci)) + paket_podaci
 
-    def trag_paket(자신, 방향, paket_podaci):
+    def trag_paket(자신, Smjer, paket_podaci):
         if not 자신.snimiti or len(paket_podaci)<20: return
         pomak_VALUE=(paket_podaci[0]&15)*4
-        unos_VALUE={'time':time.monotonic(),'direction':방향,'bytes':len(paket_podaci),'protocol':paket_podaci[9]}
+        unos_VALUE={'time':time.monotonic(),'direction':Smjer,'bytes':len(paket_podaci),'protocol':paket_podaci[9]}
         if paket_podaci[9]==6 and len(paket_podaci)>=pomak_VALUE+20:
             원본자료,odredište_podaci_adresa,순서번호,확인번호,konfiguracija_Pozadinski_pametni_servis_za_transfer,Prozor=struct.unpack_from('!HHIIHH',paket_podaci,pomak_VALUE)
             unos_VALUE.update(source=원본자료,destination=odredište_podaci_adresa,seq=순서번호,ack=확인번호,flags=konfiguracija_Pozadinski_pametni_servis_za_transfer&255,window=Prozor,

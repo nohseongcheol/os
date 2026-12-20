@@ -20,8 +20,8 @@ public final class motta_port {
         catch (RuntimeException feil) { throw KONVERTER_unntak.Utfør_kommando(feil); }
     }
     public int portnummer() { return Standard_port.getLocalPort(); }
-    public void TIMEOUT(int 밀리초) throws I_U_unntak {
-        try { Standard_port.setSoTimeout(밀리초);
+    public void TIMEOUT(int millisekund) throws I_U_unntak {
+        try { Standard_port.setSoTimeout(millisekund);
         } catch (java.io.IOException feil) { throw KONVERTER_unntak.I_U(feil); }
         catch (RuntimeException feil) { throw KONVERTER_unntak.Utfør_kommando(feil); }
     }

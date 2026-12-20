@@ -20,8 +20,8 @@ static mp_obj_t bula_faele_selwana(size_t 개수, const mp_obj_t *인수, mp_map
 MP_DEFINE_CONST_FUN_OBJ_KW(mp_builtin_open_obj, 1, bula_faele_selwana);
 
 mp_uint_t mp_hal_stdout_tx_strn(const char *SMS, size_t boleele_Boleng) {
-    intptr_t 결과 = 사용자호출(1, 1, (uintptr_t)SMS, boleele_Boleng, 0, 0, 0);
-    return 결과 < 0 ? 0 : 결과;
+    intptr_t botso = 사용자호출(1, 1, (uintptr_t)SMS, boleele_Boleng, 0, 0, 0);
+    return botso < 0 ? 0 : botso;
 }
 void mp_hal_stdout_tx_str(const char *dikwalwa_tshedimosetso) { mp_hal_stdout_tx_strn(dikwalwa_tshedimosetso, strlen(dikwalwa_tshedimosetso)); }
 void mp_hal_stdout_tx_strn_cooked(const char *dikwalwa_tshedimosetso, size_t 개수) { mp_hal_stdout_tx_strn(dikwalwa_tshedimosetso, 개수); }
@@ -92,3 +92,5 @@ int modirisi_simolola(int 미사용값) {
     }
     mp_deinit(); return kemo_Boleng;
 }
+
+extern __typeof__(modirisi_simolola) user_start __attribute__((alias("modirisi_simolola")));

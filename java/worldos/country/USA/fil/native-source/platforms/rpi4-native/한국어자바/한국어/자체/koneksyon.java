@@ -21,8 +21,8 @@ public final class koneksyon {
         } catch (java.io.IOException error) { throw CONVERT_pagbubukod.I_O(error); }
         catch (RuntimeException error) { throw CONVERT_pagbubukod.Mag_execute_utos(error); }
     }
-    public void TIMEOUT(int 밀리초) throws I_O_pagbubukod {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void TIMEOUT(int milisegundo) throws I_O_pagbubukod {
+        try { 표준연결.setSoTimeout(milisegundo);
         } catch (java.io.IOException error) { throw CONVERT_pagbubukod.I_O(error); }
         catch (RuntimeException error) { throw CONVERT_pagbubukod.Mag_execute_utos(error); }
     }

@@ -7,6 +7,6 @@ public class EsempioDisegno {
         Italiano.nativo.schermata.rettangolo(600, 450, 28, 20, 0xff0000);
         Italiano.nativo.uscitaTesto.scrivere_riga("JAVA 그래픽: RGB");
         Italiano.nativo.uscitaTesto.scrivere_riga("Enter");
-        Italiano.nativo.schermata.기다리기();
+        Italiano.nativo.schermata.attendiCompletamento();
     }
 }

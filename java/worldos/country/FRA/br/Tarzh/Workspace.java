@@ -12,19 +12,19 @@ import javax.swing.*;
 
 /** WorldOS project-owned source. Standard Java API names are preserved. */
 public final class Workspace {
-    private final JFrame window = new JFrame();
+    private final JFrame Prenestr = new JFrame();
     private final JTextArea Tarzh = new JTextArea();
     private final JTextArea Ec_hankad = new JTextArea();
     private final JTextField TREUG = new JTextField("Tarzh.java", 26);
     private final JTextField Anv = new JTextField("Tarzh", 15);
     private final JTextField Arventennoù = new JTextField(25);
-    private final Properties messages = new Properties();
+    private final Properties Roll_kemennoù_ar_reizhiad = new Properties();
     private final Path Renkell = Paths.get(System.getProperty("user.home"), "workspace");
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private volatile Process process;
 
     private String Skritellig(String key) {
-        return messages.getProperty(key, key);
+        return Roll_kemennoù_ar_reizhiad.getProperty(key, key);
     }
 
     private void append(String Testenn) {
@@ -110,9 +110,9 @@ public final class Workspace {
         catch (Exception exception) { Fazi(exception); }
     }
 
-    private void choose() {
+    private void Diuzañ_ur_restr() {
         JFileChooser chooser = new JFileChooser(Renkell.toFile());
-        if (chooser.showOpenDialog(window) == JFileChooser.APPROVE_OPTION) {
+        if (chooser.showOpenDialog(Prenestr) == JFileChooser.APPROVE_OPTION) {
             TREUG.setText(chooser.getSelectedFile().getAbsolutePath());
             Kargañ();
         }
@@ -120,12 +120,12 @@ public final class Workspace {
 
     private void initialize() {
         try (Reader reader = new InputStreamReader(Workspace.class.getResourceAsStream("/messages.properties"), StandardCharsets.UTF_8)) {
-            messages.load(reader);
+            Roll_kemennoù_ar_reizhiad.load(reader);
             Files.createDirectories(Renkell);
         } catch (Exception exception) { throw new IllegalStateException(exception); }
-        window.setTitle(Skritellig("workspace") + " · WorldOS " + Skritellig("identity"));
-        window.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-        window.addWindowListener(new WindowAdapter() {
+        Prenestr.setTitle(Skritellig("workspace") + " · WorldOS " + Skritellig("identity"));
+        Prenestr.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+        Prenestr.addWindowListener(new WindowAdapter() {
             @Override public void windowClosed(WindowEvent event) {
                 Harz(); worker.shutdownNow(); System.exit(0);
             }
@@ -139,7 +139,7 @@ public final class Workspace {
         Restr.add(new JLabel(Skritellig("file"))); Restr.add(TREUG);
         Penel_lankañ.add(Restr);
         JPanel Barrenn_ostilhoù = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        button(Barrenn_ostilhoù, "open", () -> choose());
+        button(Barrenn_ostilhoù, "open", () -> Diuzañ_ur_restr());
         button(Barrenn_ostilhoù, "save", () -> Enrollañ());
         button(Barrenn_ostilhoù, "compile", () -> compile(false));
         button(Barrenn_ostilhoù, "run", () -> compile(true));
@@ -152,17 +152,17 @@ public final class Workspace {
         Penel_lankañ.add(Arventennoù_2);
         JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(Tarzh), new JScrollPane(Ec_hankad));
         split.setResizeWeight(0.72);
-        window.add(Penel_lankañ, BorderLayout.NORTH);
-        window.add(split, BorderLayout.CENTER);
+        Prenestr.add(Penel_lankañ, BorderLayout.NORTH);
+        Prenestr.add(split, BorderLayout.CENTER);
         Penel_lankañ.applyComponentOrientation(ComponentOrientation.getOrientation(Locale.forLanguageTag(Skritellig("locale"))));
         split.applyComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         // Source code has its own bidirectional ordering; do not reverse the source editor.
         Tarzh.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         Ec_hankad.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         Dimension Ment = Toolkit.getDefaultToolkit().getScreenSize();
-        window.setSize(Math.min(1240, Ment.width - 40), Math.min(760, Ment.height - 60));
-        window.setLocationRelativeTo(null);
-        window.setVisible(true);
+        Prenestr.setSize(Math.min(1240, Ment.width - 40), Math.min(760, Ment.height - 60));
+        Prenestr.setLocationRelativeTo(null);
+        Prenestr.setVisible(true);
         Kargañ();
         split.setDividerLocation(0.72);
         append("OpenJDK " + System.getProperty("java.version") + " · " + System.getProperty("os.name") + "\n");

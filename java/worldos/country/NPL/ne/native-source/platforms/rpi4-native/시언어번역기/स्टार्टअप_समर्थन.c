@@ -11,11 +11,13 @@ int प्रयोगकर्ता_सुरु(int 미사용값){
 void *memset(void*लगत_राख्नुहोस्,int वर्ण_सङ्केत,size_t 개수){unsigned char*गन्तव्य_लगत=लगत_राख्नुहोस्;while(개수--)*गन्तव्य_लगत++=वर्ण_सङ्केत;return लगत_राख्नुहोस्;}
 void *memcpy(void*गन्तव्य_लगत,const void*स्ट्रिङ_लगत,size_t 개수){unsigned char*첫째값=गन्तव्य_लगत;const unsigned char*둘째값=स्ट्रिङ_लगत;while(개수--)*첫째값++=*둘째값++;return गन्तव्य_लगत;}
 /* 게스트 ELF는 16 KiB 이하: 두 이름이 같은 SVC 본문을 복제하지 않게 한다. */
-__attribute__((noinline)) int pk_rectangle(unsigned x_समन्वय,unsigned 세로좌표,unsigned 너비,unsigned 높이,unsigned 색상){return 화면사각형(x_समन्वय,세로좌표,너비,높이,색상);}
+__attribute__((noinline)) int pk_rectangle(unsigned x_समन्वय,unsigned 세로좌표,unsigned चौडाई,unsigned उचाई,unsigned 색상){return 화면사각형(x_समन्वय,세로좌표,चौडाई,उचाई,색상);}
 __attribute__((noinline)) unsigned pk_ticks_ms(void){return 사용자호출(7,0,0,0,0,0,0);}
 __attribute__((noinline)) int pk_graphics_wait(void){return 화면키기다리기();}
-int 네모그리기(unsigned 가로,unsigned ठाडो_राख्नुहोस्,unsigned 너비,unsigned 높이,unsigned 색상){return pk_rectangle(가로,ठाडो_राख्नुहोस्,너비,높이,색상);}
-unsigned 밀리초(void){return pk_ticks_ms();}
+int 네모그리기(unsigned 가로,unsigned ठाडो_राख्नुहोस्,unsigned चौडाई,unsigned उचाई,unsigned 색상){return pk_rectangle(가로,ठाडो_राख्नुहोस्,चौडाई,उचाई,색상);}
+unsigned मिली_सेकेन्ड(void){return pk_ticks_ms();}
 int 그림기다리기(void){return pk_graphics_wait();}
 int 화면너비(void){return 화면너비읽기();}
 int 화면높이(void){return 화면높이읽기();}
+
+extern __typeof__(प्रयोगकर्ता_सुरु) user_start __attribute__((alias("प्रयोगकर्ता_सुरु")));

@@ -2,7 +2,7 @@
 #define собственный_C_стандартные_операции_ввода_вывода_Заголовок
 #include <stddef.h>
 #include <stdarg.h>
-typedef struct { int дескриптор_файла, ошибка, 사용량; } FILE;
+typedef struct { int дескриптор_файла, ошибка, занятаяЁмкость; } FILE;
 extern FILE *stdout, *stderr;
 #define EOF (-1)
 #define SEEK_SET 0

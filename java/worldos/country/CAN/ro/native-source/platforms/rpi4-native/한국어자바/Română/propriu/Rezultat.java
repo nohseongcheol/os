@@ -5,5 +5,5 @@ public final class Rezultat {
     private Rezultat() {}
     public static void Scriere(String SMS) { System.out.print(SMS); }
     public static void scriere_linie(String SMS) { System.out.println(SMS); }
-    public static void 수쓰기(int 수) { System.out.println(수); }
+    public static void 수쓰기(int număr) { System.out.println(număr); }
 }

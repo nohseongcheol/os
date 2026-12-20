@@ -31,7 +31,7 @@ def validar_camiño(Nome, instalación_camiño=True):
     if '\\' in Nome or any(ord(carácter_VALOR) < 32 or ord(carácter_VALOR) == 127 for carácter_VALOR in Nome):
         raise ValueError('잘못된 paquete CAMIÑO 문자')
     if instalación_camiño and (len(('/lib/' + Nome).encode()) > 63 or Nome in ('Galego.py', 'paquete.py')):
-        raise ValueError('paquete CAMIÑO 제한 또는 valor_predefinido biblioteca 충돌: ' + Nome)
+        raise ValueError('paquete CAMIÑO Límite 또는 valor_predefinido biblioteca 충돌: ' + Nome)
     return Nome
 
 
@@ -43,7 +43,7 @@ def 압축풀기(Ficheiro_introdución_nome, datos, Nome, versión_VALOR):
         if CAMIÑO in 파일들:
             raise ValueError('중복 paquete CAMIÑO: ' + CAMIÑO)
         if len(Contido_VALOR) > 16384:
-            raise ValueError('파일당 16 KiB 제한 초과: ' + CAMIÑO)
+            raise ValueError('파일당 16 KiB Límite 초과: ' + CAMIÑO)
         Contido_VALOR.decode('utf-8')
         파일들[CAMIÑO] = Contido_VALOR
         if len(파일들) > 16 or sum(map(len, 파일들.values())) > 65536:
@@ -52,7 +52,7 @@ def 압축풀기(Ficheiro_introdución_nome, datos, Nome, versión_VALOR):
         with zipfile.ZipFile(io.BytesIO(datos)) as paquete:
             항목들 = paquete.infolist()
             if len(항목들) > 256 or sum(introdución_VALOR.file_size for introdución_VALOR in 항목들) > 1048576:
-                raise ValueError('Arquivo_VALOR liberar_Almacenamento Tamaño 제한 초과')
+                raise ValueError('Arquivo_VALOR liberar_Almacenamento Tamaño Límite 초과')
             caso_Lista = [introdución_VALOR for introdución_VALOR in 항목들 if introdución_VALOR.filename.endswith('.dist-info/WHEEL')]
             if len(caso_Lista) != 1:
                 raise ValueError('wheel caso_VALOR 명세가 필요합니다.')
@@ -83,7 +83,7 @@ def 압축풀기(Ficheiro_introdución_nome, datos, Nome, versión_VALOR):
                 introdución_CONTAR += 1
                 전체크기 += introdución_VALOR.size
                 if introdución_CONTAR > 256 or 전체크기 > 1048576:
-                    raise ValueError('Arquivo_VALOR liberar_Almacenamento Tamaño 제한 초과')
+                    raise ValueError('Arquivo_VALOR liberar_Almacenamento Tamaño Límite 초과')
                 validar_camiño(introdución_VALOR.name, False)
                 부분들 = introdución_VALOR.name.split('/')
                 뿌리들.add(부분들[0])
@@ -104,10 +104,10 @@ def 압축풀기(Ficheiro_introdución_nome, datos, Nome, versión_VALOR):
     else:
         raise ValueError('순수 Python wheel 또는 micropython-* fonte_árbore 배포형이 필요합니다.')
     if not 파일들 or len(명세들) != 1:
-        raise ValueError('소스와 배포 메타데이터가 필요합니다.')
+        raise ValueError('소스와 Distribución 메타데이터가 필요합니다.')
     명세 = email.parser.Parser().parsestr(명세들[0])
     if analizar_solicitude(명세.get('Name', ''))[0] != Nome or 명세.get('Version') != versión_VALOR:
-        raise ValueError('배포 메타데이터의 Nome·버전 불일치')
+        raise ValueError('Distribución 메타데이터의 Nome·버전 불일치')
     if 명세.get_all('Requires-Dist') or 명세.get_all('Requires'):
         raise ValueError('자동 의존성 해결은 아직 지원하지 않습니다. 의존성 없는 호환 꾸러미를 사용하십시오.')
     return 파일들
@@ -115,13 +115,13 @@ def 압축풀기(Ficheiro_introdución_nome, datos, Nome, versión_VALOR):
 
 def 웹읽기(ENDEREZO, 한도):
     if not ENDEREZO.startswith(('https://pypi.org/', 'https://files.pythonhosted.org/')):
-        raise ValueError('PyPI HTTPS 배포 주소만 허용합니다.')
+        raise ValueError('PyPI HTTPS Distribución 주소만 허용합니다.')
     with urllib.request.urlopen(ENDEREZO, timeout=30) as resposta:
         if not resposta.geturl().startswith(('https://pypi.org/', 'https://files.pythonhosted.org/')):
-            raise ValueError('예상하지 않은 배포 ENDEREZO mover_VALOR')
+            raise ValueError('예상하지 않은 Distribución ENDEREZO mover_VALOR')
         datos = resposta.read(한도 + 1)
     if len(datos) > 한도:
-        raise ValueError('배포 Ficheiro Tamaño 제한 초과')
+        raise ValueError('Distribución Ficheiro Tamaño Límite 초과')
     return datos
 
 
@@ -150,7 +150,7 @@ class paquete_repositorio:
             LOG_fila = json.loads(LOG_camiño.read_text())
             datos = 배포경로.read_bytes()
             if hashlib.sha256(datos).hexdigest() != LOG_fila['sha256']:
-                raise ValueError('저장된 배포 파일의 SHA-256 불일치')
+                raise ValueError('저장된 Distribución 파일의 SHA-256 불일치')
         else:
             if 자신.Tecnoloxía_da_información_TI_Desconectado:
                 raise ValueError('Tecnoloxía_da_información_TI_Desconectado 저장소에 없는 paquete: ' + solicitude)
@@ -158,15 +158,15 @@ class paquete_repositorio:
             msinfo32_exe = json.loads(웹읽기(ENDEREZO, 4194304).decode())
             if msinfo32_exe['info'].get('requires_dist'):
                 raise ValueError('자동 의존성 해결은 아직 지원하지 않습니다.')
-            후보 = [introdución_VALOR for introdución_VALOR in msinfo32_exe['urls'] if not introdución_VALOR.get('yanked') and introdución_VALOR['filename'].endswith('-none-any.whl')]
-            if not 후보 and Nome.startswith('micropython-'):
-                후보 = [introdución_VALOR for introdución_VALOR in msinfo32_exe['urls'] if not introdución_VALOR.get('yanked') and introdución_VALOR['filename'].endswith('.tar.gz')]
-            if not 후보:
-                raise ValueError('지원되는 순수 Python 배포 파일이 없습니다.')
-            selección_VALOR = 후보[0]
+            candidato = [introdución_VALOR for introdución_VALOR in msinfo32_exe['urls'] if not introdución_VALOR.get('yanked') and introdución_VALOR['filename'].endswith('-none-any.whl')]
+            if not candidato and Nome.startswith('micropython-'):
+                candidato = [introdución_VALOR for introdución_VALOR in msinfo32_exe['urls'] if not introdución_VALOR.get('yanked') and introdución_VALOR['filename'].endswith('.tar.gz')]
+            if not candidato:
+                raise ValueError('지원되는 순수 Python Distribución 파일이 없습니다.')
+            selección_VALOR = candidato[0]
             datos = 웹읽기(selección_VALOR['url'], 4194304)
             if hashlib.sha256(datos).hexdigest() != selección_VALOR['digests']['sha256']:
-                raise ValueError('PyPI 배포 Ficheiro SHA-256 불일치')
+                raise ValueError('PyPI Distribución Ficheiro SHA-256 불일치')
             LOG_fila = {'name': Nome, 'version': msinfo32_exe['info']['version'], 'filename': selección_VALOR['filename'],
                     'url': selección_VALOR['url'], 'sha256': selección_VALOR['digests']['sha256']}
             # 검사가 끝나기 전에는 저장하지 않는다.
@@ -185,10 +185,10 @@ class paquete_solicitude(socketserver.BaseRequestHandler):
         try:
             solicitude = bytearray()
             while b'\n' not in solicitude and len(solicitude) < 100:
-                조각 = 자신.request.recv(100 - len(solicitude))
-                if not 조각:
+                fragmento = 자신.request.recv(100 - len(solicitude))
+                if not fragmento:
                     return
-                solicitude.extend(조각)
+                solicitude.extend(fragmento)
             if not solicitude.endswith(b'\n') or solicitude.count(b'\n') != 1:
                 raise ValueError('잘못된 paquete solicitude')
             resposta = 자신.server.repositorio_raíz.준비(solicitude[:-1].decode('ascii'))
@@ -226,7 +226,7 @@ def Executar_2():
     analizador_48ee4b1b.add_argument('--port', type=int, default=8027)
     analizador_48ee4b1b.add_argument('--cache', type=Path, default=Project_raíz/'build/pip-cache')
     analizador_48ee4b1b.add_argument('--offline', action='store_true')
-    analizador_48ee4b1b.add_argument('--fetch', help='executar_comando 없이 호환 배포 파일을 내려받아 검사·Store_VALOR')
+    analizador_48ee4b1b.add_argument('--fetch', help='executar_comando 없이 호환 Distribución 파일을 내려받아 검사·Store_VALOR')
     Argumentos = analizador_48ee4b1b.parse_args()
     if Argumentos.fetch:
         datos = paquete_repositorio(Argumentos.cache, Argumentos.offline).준비(Argumentos.fetch)

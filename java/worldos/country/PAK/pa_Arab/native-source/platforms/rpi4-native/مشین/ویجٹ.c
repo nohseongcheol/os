@@ -74,3 +74,11 @@ int 화면호출(int مالک_آبجیکٹ,unsigned کم,int شناخت_کرنڑ
     if(이전표시||표시됨(مالک_آبجیکٹ,너비값))보드터미널(3);return 0;
 }
 int 화면글(int مالک_آبجیکٹ,int شناخت_کرنڑ_آلا_قدر,const uint32_t *کوائف,unsigned 개수){ویجٹ_حالت *너비값=عنصر_قدر(مالک_آبجیکٹ,شناخت_کرنڑ_آلا_قدر);if(!너비값)return -9;if(개수>127)return -22;for(unsigned 순번=0;순번<개수;순번++){unsigned کریکٹر_ضابطہ_ربائی=کوائف[순번];if(کریکٹر_ضابطہ_ربائی>0x10ffff||(کریکٹر_ضابطہ_ربائی>=0xd800&&کریکٹر_ضابطہ_ربائی<=0xdfff))return -22;}for(unsigned 순번=0;순번<개수;순번++)너비값->متن[순번]=کوائف[순번];너비값->لمبائی_قدر=개수;if(표시됨(مالک_آبجیکٹ,너비값))보드터미널(3);return 0;}
+
+extern __typeof__(화면가리킴) gui_pointer __attribute__((alias("화면가리킴")));
+extern __typeof__(화면글) gui_text __attribute__((alias("화면글")));
+extern __typeof__(화면누름) gui_key __attribute__((alias("화면누름")));
+extern __typeof__(화면다시그림) gui_redraw __attribute__((alias("화면다시그림")));
+extern __typeof__(화면보임) gui_visible __attribute__((alias("화면보임")));
+extern __typeof__(화면초기화) gui_reset __attribute__((alias("화면초기화")));
+extern __typeof__(화면호출) gui_call __attribute__((alias("화면호출")));

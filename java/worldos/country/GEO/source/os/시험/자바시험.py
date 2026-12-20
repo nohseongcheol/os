@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 შესრულება_ბრძანება, მარცხი_მნიშვნელობა/რესურსი_მნიშვნელობა 경계 시험."""
+"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 შესრულება_ბრძანება, მარცხი_მნიშვნელობა/რესურსი_მნიშვნელობა მიჯნა 시험."""
 import argparse
 import hashlib
 import json
@@ -48,8 +48,8 @@ def სტუმარი_ფაილი(კომპიუტერი, სლ
     raise AssertionError('guest file export failed')
 
 
-def 실행시험(종류):
-    კომპიუტერი = ვირტუალური_კომპიუტერი(პოზიცია / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, ქსელი_მნიშვნელობა=False)
+def 실행시험(ტიპი):
+    კომპიუტერი = ვირტუალური_კომპიუტერი(პოზიცია / ('build/kernel.elf' if ტიპი == 'elf' else 'build/kernel.iso'), ტიპი, ქსელი_მნიშვნელობა=False)
     გაზომვა = {}
     try:
         კომპიუტერი.ბრძანება('javac -version', ['subset compiler; not OpenJDK', 'Exit: 0'])
@@ -98,8 +98,8 @@ def 실행시험(종류):
         კომპიუტერი.ბრძანება('javac Calc.java', ['Compiled: Calc.class', 'Exit: 0'])
         기대 = ['720', '21', '0', 'true', 'false', 'true', '-2147483648', 'guest', '5', '2',
                 'sum=21', '12xfalse', 'logic=true', 'b', 'letter=b', '20']
-        출력 = კომპიუტერი.ბრძანება('java Calc 6 guest', ['\r\n' + '\r\n'.join(기대) + '\r\n', 'Exit: 0'])
-        გაზომვა['guest_output'] = 출력
+        გამოტანა = კომპიუტერი.ბრძანება('java Calc 6 guest', ['\r\n' + '\r\n'.join(기대) + '\r\n', 'Exit: 0'])
+        გაზომვა['guest_output'] = გამოტანა
         შენატანი_სია = კომპიუტერი.ბრძანება('ls', ['Calc.class'])
         ზომა = int(re.search(r'Calc\.class\s+(\d+) bytes', შენატანი_სია).group(1))
         with tempfile.TemporaryDirectory(prefix='jkoros-java-cross-') as საქაღალდე_მნიშვნელობა:
@@ -157,7 +157,7 @@ def 실행시험(종류):
         კომპიუტერი.ბრძანება('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         assert 'PANIC' not in კომპიუტერი.ჟურნალი_ჩაწერა.decode('utf-8', 'replace')
         გაზომვა['serial'] = კომპიუტერი.ჟურნალი_ჩაწერა.decode('utf-8', 'replace')
-        print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(종류))
+        print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(ტიპი))
         return გაზომვა
     finally:
         კომპიუტერი.დახურვა()
@@ -178,15 +178,15 @@ def 주코드(მონაცემები):
         return მნიშვნელობა
     문자들 = {}
     for 수 in range(1, 짧()):
-        종류 = მონაცემები[პოზიცია_მნიშვნელობა]
+        ტიპი = მონაცემები[პოზიცია_მნიშვნელობა]
         პოზიცია_მნიშვნელობა += 1
-        if 종류 == 1:
+        if ტიპი == 1:
             სიგრძე_მნიშვნელობა = 짧()
             문자들[수] = მონაცემები[პოზიცია_მნიშვნელობა:პოზიცია_მნიშვნელობა + სიგრძე_მნიშვნელობა]
             პოზიცია_მნიშვნელობა += სიგრძე_მნიშვნელობა
-        elif 종류 in (7, 8): პოზიცია_მნიშვნელობა += 2
-        elif 종류 in (3, 9, 10, 12): პოზიცია_მნიშვნელობა += 4
-        else: raise AssertionError(종류)
+        elif ტიპი in (7, 8): პოზიცია_მნიშვნელობა += 2
+        elif ტიპი in (3, 9, 10, 12): პოზიცია_მნიშვნელობა += 4
+        else: raise AssertionError(ტიპი)
     პოზიცია_მნიშვნელობა += 6
     개수 = 짧()
     პოზიცია_მნიშვნელობა += 개수 * 2
@@ -258,7 +258,7 @@ def 적재시험():
 if __name__ == '__main__':
     ანალიზი_მნიშვნელობა = argparse.ArgumentParser()
     ანალიზი_მნიშვნელობა.add_argument('--boot', choices=('elf', 'iso', 'both'), default='both')
-    인수 = ანალიზი_მნიშვნელობა.parse_args()
-    გაზომვა = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
+    არგუმენტები = ანალიზი_მნიშვნელობა.parse_args()
+    გაზომვა = {ტიპი: 실행시험(ტიპი) for ტიპი in (('elf', 'iso') if არგუმენტები.boot == 'both' else (არგუმენტები.boot,))}
     გაზომვა['import'] = 적재시험()
     (პოზიცია / 'build/자바시험.json').write_text(json.dumps(გაზომვა, ensure_ascii=False, indent=2) + '\n')

@@ -38,5 +38,296 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "둘": "тӏу",
+      "암호": "Пароль",
+      "언어": "бзэ",
+      "이름": "цӏэ",
+      "하나": "зы",
+      "나라": "къэрал",
+      "단어": "псалъэ",
+      "뜻": "мыхьэнэ",
+      "색": "фэ",
+      "셋째": "ещанэ",
+      "수": "номыр",
+      "시간": "зэман",
+      "예제": "щапхъэ",
+      "test_낱말": "test_псалъэ",
+      "test_언어": "test_бзэ",
+      "계속": "АдэкӀэ",
+      "길이": "Кӏыхьагъ",
+      "다음": "Адэкӏэ",
+      "닫기": "Хуэщӏ",
+      "도움말": "дэӀэпыкъуныгъэ",
+      "뒤로": "Щӏыбагъкӏэ",
+      "성공": "Хьэзырщ",
+      "자바": "Java",
+      "크기": "Инагъ",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "계속": [
+      "АдэкӀэ",
+      "commonvoice/kbd/pages/contribute/common.ftl#continue"
+    ],
+    "길이": [
+      "Кӏыхьагъ",
+      "commonvoice/kbd/pages/guidelines.ftl#adding-sentences-subheader-length"
+    ],
+    "나라": [
+      "къэрал",
+      "wikt-native/East Circassian"
+    ],
+    "다음": [
+      "Адэкӏэ",
+      "commonvoice/kbd/pages/demo.ftl#card-button-next"
+    ],
+    "단어": [
+      "псалъэ",
+      "wikt-native/East Circassian"
+    ],
+    "닫기": [
+      "Хуэщӏ",
+      "commonvoice/kbd/pages/profile/info.ftl#profile-close"
+    ],
+    "도움말": [
+      "дэӀэпыкъуныгъэ",
+      "commonvoice/kbd/pages/common.ftl#help"
+    ],
+    "둘": [
+      "тӏу",
+      "wikt/two",
+      {
+        "entry_language_code": "kbd",
+        "form": "*tʷʼə",
+        "language": "cau-cir-pro",
+        "relation": "derived"
+      }
+    ],
+    "뒤로": [
+      "Щӏыбагъкӏэ",
+      "commonvoice/kbd/pages/demo.ftl#card-button-back"
+    ],
+    "뜻": [
+      "мыхьэнэ",
+      "wikt-native/East Circassian",
+      {
+        "entry_language": "East Circassian",
+        "form": "مَعْنًى",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "색": [
+      "фэ",
+      "wikt-native/East Circassian",
+      {
+        "entry_language": "East Circassian",
+        "form": "*ɕʷa",
+        "language": "cau-cir-pro",
+        "relation": "inherited"
+      }
+    ],
+    "성공": [
+      "Хьэзырщ",
+      "commonvoice/kbd/pages/contribute/common.ftl#success"
+    ],
+    "셋째": [
+      "ещанэ",
+      "plm/28612062/kbd-000"
+    ],
+    "수": [
+      "номыр",
+      "plm/37301377/kbd-000"
+    ],
+    "시간": [
+      "зэман",
+      "plm/28534963/kbd-000"
+    ],
+    "암호": [
+      "Пароль",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "бзэ",
+      "wikt/language"
+    ],
+    "예제": [
+      "щапхъэ",
+      "wikt-native/East Circassian"
+    ],
+    "이름": [
+      "цӏэ",
+      "wikt/name"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "크기": [
+      "Инагъ",
+      "commonvoice/kbd/pages/datasets.ftl#size"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "зы",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "commonvoice/kbd/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/kbd/pages/contribute/common.ftl"
+    },
+    "commonvoice/kbd/pages/guidelines.ftl#adding-sentences-subheader-length": {
+      "key": "adding-sentences-subheader-length",
+      "english": "Length",
+      "korean": "길이",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/kbd/pages/guidelines.ftl"
+    },
+    "wikt-native/East Circassian/къэрал": {
+      "url": "https://en.wiktionary.org/wiki/%D0%BA%D1%8A%D1%8D%D1%80%D0%B0%D0%BB#East_Circassian",
+      "language": "kbd"
+    },
+    "commonvoice/kbd/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/kbd/pages/demo.ftl"
+    },
+    "wikt-native/East Circassian/псалъэ": {
+      "url": "https://en.wiktionary.org/wiki/%D0%BF%D1%81%D0%B0%D0%BB%D1%8A%D1%8D#East_Circassian",
+      "language": "kbd"
+    },
+    "commonvoice/kbd/pages/profile/info.ftl#profile-close": {
+      "key": "profile-close",
+      "english": "Close",
+      "korean": "닫기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/kbd/pages/profile/info.ftl"
+    },
+    "commonvoice/kbd/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/kbd/pages/common.ftl"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "commonvoice/kbd/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/kbd/pages/demo.ftl"
+    },
+    "wikt-native/East Circassian/мыхьэнэ": {
+      "url": "https://en.wiktionary.org/wiki/%D0%BC%D1%8B%D1%85%D1%8C%D1%8D%D0%BD%D1%8D#East_Circassian",
+      "language": "kbd"
+    },
+    "wikt-native/East Circassian/фэ": {
+      "url": "https://en.wiktionary.org/wiki/%D1%84%D1%8D#East_Circassian",
+      "language": "kbd"
+    },
+    "commonvoice/kbd/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/kbd/pages/contribute/common.ftl"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "wikt-native/East Circassian/щапхъэ": {
+      "url": "https://en.wiktionary.org/wiki/%D1%89%D0%B0%D0%BF%D1%85%D1%8A%D1%8D#East_Circassian",
+      "language": "kbd"
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/kbd/pages/datasets.ftl#size": {
+      "key": "size",
+      "english": "Size",
+      "korean": "크기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/kbd/pages/datasets.ftl"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_псалъэ",
+      "subject_role": "단어",
+      "attestation": [
+        "псалъэ",
+        "wikt-native/East Circassian"
+      ],
+      "sources": {
+        "wikt-native/East Circassian/псалъэ": {
+          "url": "https://en.wiktionary.org/wiki/%D0%BF%D1%81%D0%B0%D0%BB%D1%8A%D1%8D#East_Circassian",
+          "language": "kbd"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_бзэ",
+      "subject_role": "언어",
+      "attestation": [
+        "бзэ",
+        "wikt/language"
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        }
+      }
+    }
   }
 }

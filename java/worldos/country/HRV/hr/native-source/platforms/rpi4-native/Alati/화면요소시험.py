@@ -7,7 +7,7 @@ from Izvrši_naredba import akcija_korijen,Naredba
 def Pokreni():
     odredište_VALUE_položaj=akcija_korijen/'build/verification/swing';odredište_VALUE_položaj.mkdir(parents=True,exist_ok=True)
     poduka_put=akcija_korijen/'build/verification/new-java';poduka_put.mkdir(parents=True,exist_ok=True)
-    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(akcija_korijen/'dist/jkoros-native-korean.jar'),'-d',str(poduka_put),str(akcija_korijen/'시험/자바/스윙시험.java'),str(akcija_korijen/'시험/자바/한글창시험.java')])
+    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(akcija_korijen/'dist/jkoros-native-korean.jar'),'-d',str(poduka_put),str(akcija_korijen/'Testovi/Java/스윙시험.java'),str(akcija_korijen/'Testovi/Java/한글창시험.java')])
     provjera_izvješće={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((akcija_korijen/'build/kernel8.img').read_bytes()).hexdigest()};LOG_zapis=bytearray()
     with tempfile.TemporaryDirectory(prefix='native-windows-') as 작업경로:
         모의제어접속=Path(작업경로)/'qmp.sock'

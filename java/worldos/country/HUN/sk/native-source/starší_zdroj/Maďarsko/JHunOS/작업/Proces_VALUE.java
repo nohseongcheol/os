@@ -67,10 +67,10 @@ public final class Proces_VALUE {
         program_prerušiť = 새끝;
     }
 
-    public void 실행문맥설정(int START_adresa, String[] parameter_argument, String[] 환경) {
+    public void 실행문맥설정(int START_adresa, String[] parameter_argument, String[] Prostredie) {
         실행시작주소 = START_adresa;
         실행인자 = parameter_argument.clone();
-        환경값 = 환경.clone();
+        환경값 = Prostredie.clone();
     }
 
     public int 실행시작주소() { return 실행시작주소; }

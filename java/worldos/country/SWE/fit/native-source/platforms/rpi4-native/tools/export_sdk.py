@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""기존 경로 호환 진입점. 실제 구현: ../도구/개발꾸러미내보내기.py"""
+"""기존 경로 호환 진입점. 실제 구현: ../Työneuvot/개발꾸러미내보내기.py"""
 import importlib as 가져오기
 import sys as 체계
 from pathlib import Path as 경로
-체계.path.insert(0, str(경로(__file__).resolve().parents[1] / '도구'))
+체계.path.insert(0, str(경로(__file__).resolve().parents[1] / 'Työneuvot'))
 if __name__ == '__main__':
     import runpy as 실행기
     실행기.run_module('개발꾸러미내보내기', run_name='__main__', alter_sys=True)

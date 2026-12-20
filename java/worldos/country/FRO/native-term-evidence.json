@@ -38,5 +38,924 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "도구": "Tól",
+      "취소": "Ógilda",
+      "파일명": "Fílunavn",
+      "값": "Virði",
+      "결과": "úrslit",
+      "글쇠판": "knappaborð",
+      "기계": "maskina",
+      "기억": "minni",
+      "길이": "longd",
+      "너비": "breidd",
+      "넷째": "fjórði",
+      "높이": "hædd",
+      "다섯째": "fimti",
+      "둘": "tveir",
+      "면적": "vídd",
+      "모양": "skap",
+      "밀리초": "millisekund",
+      "사각형": "rætthyrningur",
+      "색": "litur",
+      "설명": "Frágreiðing",
+      "성공": "gott_úrslit",
+      "소유자": "eigari",
+      "암호": "Loyniorð",
+      "언어": "tungumál",
+      "오른쪽": "høgra",
+      "왼쪽": "vinstra",
+      "위치": "støða",
+      "자료": "dáta",
+      "정수": "heiltal",
+      "첫째": "fyrsti",
+      "초": "sekund",
+      "판": "útgáva",
+      "판번호": "Útgáva",
+      "하나": "ein",
+      "화소": "skíggjadeplar",
+      "거리": "skeið",
+      "계층": "lag",
+      "글꼴": "Stavasnið",
+      "까닭": "mál",
+      "나누기": "deila",
+      "단계": "pallur",
+      "단어": "orð",
+      "닫기": "Lat_aftur",
+      "더하기": "pluss",
+      "도움": "náð",
+      "둘째": "annar",
+      "뜻": "meining",
+      "바꾸기": "Set_í_staðin",
+      "보기": "Sýn",
+      "복사": "Avrita",
+      "붙여넣기": "Set_inn",
+      "빼기": "minus",
+      "속도": "ferð",
+      "압축": "Skjalasavn",
+      "연결": "Sambind",
+      "연결끊기": "Kopla_frá",
+      "열기": "Opna",
+      "예제": "Dømi",
+      "운영체제": "Stýrikervi",
+      "정보": "upplýsing",
+      "최근": "Seinastu",
+      "파일열기": "Opna_fílu",
+      "패턴": "Mynstur",
+      "폴더": "skjalalummi",
+      "풀기": "Avstúgva",
+      "프로그램": "Forrit",
+      "환경": "umhvørvi",
+      "후보": "evni",
+      "규칙": "regla",
+      "수": "tal",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_낱말": "test_orð",
+      "test_언어": "test_tungumál",
+      "도움말": "Hjálp",
+      "설정": "Stillingar",
+      "저장": "Goym"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Virði",
+      "mw/redirect-value"
+    ],
+    "거리": [
+      "skeið",
+      "wikt-native/Faroese",
+      {
+        "entry_language": "Faroese",
+        "form": "skeið",
+        "language": "non",
+        "relation": "derived"
+      }
+    ],
+    "결과": [
+      "úrslit",
+      "wikt/result"
+    ],
+    "계층": [
+      "lag",
+      "wikt-native/Faroese",
+      {
+        "entry_language": "Faroese",
+        "form": "lag",
+        "language": "non",
+        "relation": "inherited"
+      }
+    ],
+    "규칙": [
+      "regla",
+      "wikt-fr/40062121/1"
+    ],
+    "글꼴": [
+      "Stavasnið",
+      "ui/nautilus/ad2dbca791c67614"
+    ],
+    "글쇠판": [
+      "knappaborð",
+      "cldr/keyboard"
+    ],
+    "기계": [
+      "maskina",
+      "wikt/machine"
+    ],
+    "기억": [
+      "minni",
+      "wikt/memory"
+    ],
+    "길이": [
+      "longd",
+      "wd/P2043",
+      {
+        "entry_language_code": "fo",
+        "form": "lengd",
+        "language": "non",
+        "relation": "derived"
+      }
+    ],
+    "까닭": [
+      "mál",
+      "wikt-native/Faroese",
+      {
+        "entry_language": "Faroese",
+        "form": "mál",
+        "language": "non",
+        "relation": "derived"
+      }
+    ],
+    "나누기": [
+      "deila",
+      "cldr/annotation-➗"
+    ],
+    "너비": [
+      "breidd",
+      "wd/P2049"
+    ],
+    "넷째": [
+      "fjórði",
+      "wikt/fourth",
+      {
+        "entry_language": "Faroese",
+        "form": "fjórði",
+        "language": "non",
+        "relation": "derived"
+      }
+    ],
+    "높이": [
+      "hædd",
+      "wd/P2048",
+      {
+        "entry_language": "Faroese",
+        "form": "hæð",
+        "language": "non",
+        "relation": "inherited"
+      }
+    ],
+    "다섯째": [
+      "fimti",
+      "wikt/fifth",
+      {
+        "entry_language": "Faroese",
+        "form": "fimmti",
+        "language": "non",
+        "relation": "inherited"
+      }
+    ],
+    "단계": [
+      "pallur",
+      "wikt-native/Faroese",
+      {
+        "entry_language": "Faroese",
+        "form": "pallr",
+        "language": "non",
+        "relation": "inherited"
+      }
+    ],
+    "단어": [
+      "orð",
+      "wikt-native/Faroese",
+      {
+        "entry_language": "Faroese",
+        "form": "orð",
+        "language": "non",
+        "relation": "derived"
+      }
+    ],
+    "닫기": [
+      "Lat aftur",
+      "ui/nautilus/7034d1f8cb1ea033"
+    ],
+    "더하기": [
+      "pluss",
+      "cldr/annotation-➕"
+    ],
+    "도구": [
+      "Tól",
+      "mw/toolbox"
+    ],
+    "도움": [
+      "náð",
+      "wikt-native/Faroese",
+      {
+        "entry_language": "Faroese",
+        "form": "náð",
+        "language": "non",
+        "relation": "derived"
+      }
+    ],
+    "도움말": [
+      "Hjálp",
+      "commonvoice/fo/pages/common.ftl#help"
+    ],
+    "둘": [
+      "tveir",
+      "wikt/two",
+      {
+        "entry_language": "Faroese",
+        "form": "tveir",
+        "language": "non",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "annar",
+      "wikt-native/Faroese",
+      {
+        "entry_language": "Faroese",
+        "form": "annarr",
+        "language": "non",
+        "relation": "derived"
+      }
+    ],
+    "뜻": [
+      "meining",
+      "wikt-native/Faroese"
+    ],
+    "면적": [
+      "vídd",
+      "wikt/area"
+    ],
+    "모양": [
+      "skap",
+      "wikt/shape"
+    ],
+    "밀리초": [
+      "millisekund",
+      "cldr/duration-millisecond"
+    ],
+    "바꾸기": [
+      "Set í staðin",
+      "ui/nautilus/51c7679061863427"
+    ],
+    "보기": [
+      "Sýn",
+      "ui/nautilus/1e47823200252a28"
+    ],
+    "복사": [
+      "Avrita",
+      "ui/nautilus/093d48b73a22664b"
+    ],
+    "붙여넣기": [
+      "Set inn",
+      "ui/nautilus/904cbda2b513d8df"
+    ],
+    "빼기": [
+      "minus",
+      "cldr/annotation-➖"
+    ],
+    "사각형": [
+      "rætthyrningur",
+      "wikt/rectangle"
+    ],
+    "색": [
+      "litur",
+      "wd/Q1075",
+      {
+        "entry_language": "Faroese",
+        "form": "litr",
+        "language": "non",
+        "relation": "inherited"
+      }
+    ],
+    "설명": [
+      "Frágreiðing",
+      "mw/listfiles_description"
+    ],
+    "설정": [
+      "Stillingar",
+      "commonvoice/fo/pages/profile/info.ftl#settings"
+    ],
+    "성공": [
+      "gott úrslit",
+      "wikt/success"
+    ],
+    "소유자": [
+      "eigari",
+      "wikt/owner"
+    ],
+    "속도": [
+      "ferð",
+      "wikt-native/Faroese",
+      {
+        "entry_language": "Faroese",
+        "form": "ferð",
+        "language": "non",
+        "relation": "inherited"
+      }
+    ],
+    "수": [
+      "tal",
+      "wikt-fr/39864643/0"
+    ],
+    "암호": [
+      "Loyniorð",
+      "mw/userlogin-yourpassword"
+    ],
+    "압축": [
+      "Skjalasavn",
+      "ui/nautilus/4e642b4da3cc3aaa"
+    ],
+    "언어": [
+      "tungumál",
+      "wd/Q34770"
+    ],
+    "연결": [
+      "Sambind",
+      "ui/nautilus/7ad0a10383c08f86"
+    ],
+    "연결끊기": [
+      "Kopla frá",
+      "ui/nautilus/70056d64bcdbfcce"
+    ],
+    "열기": [
+      "Opna",
+      "ui/nautilus/d704d29068fbb8ba"
+    ],
+    "예제": [
+      "Dømi",
+      "ui/nautilus/9538a137951cd508"
+    ],
+    "오른쪽": [
+      "høgra",
+      "panlex/207/fao-000/199"
+    ],
+    "왼쪽": [
+      "vinstra",
+      "wikt/left"
+    ],
+    "운영체제": [
+      "Stýrikervi",
+      "ui/nautilus/520c20785188294a"
+    ],
+    "위치": [
+      "støða",
+      "wikt/position"
+    ],
+    "자료": [
+      "dáta",
+      "wikt/data",
+      {
+        "entry_language_code": "fo",
+        "form": "data",
+        "language": "en",
+        "relation": "derived"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "저장": [
+      "Goym",
+      "commonvoice/fo/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "정보": [
+      "upplýsing",
+      "wikt-native/Faroese"
+    ],
+    "정수": [
+      "heiltal",
+      "wd/Q12503"
+    ],
+    "중지": [
+      "Steðga",
+      "ui/nautilus/8b0b46deea110962"
+    ],
+    "첫째": [
+      "fyrsti",
+      "wikt/first"
+    ],
+    "초": [
+      "sekund",
+      "cldr/duration-second",
+      {
+        "entry_language": "Faroese",
+        "form": "seconde",
+        "language": "fro",
+        "relation": "derived"
+      }
+    ],
+    "최근": [
+      "Seinastu",
+      "ui/nautilus/010719367df85f87"
+    ],
+    "크기": [
+      "Stødd",
+      "ui/nautilus/00d9ea57eea249ec"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "Fílunavn",
+      "ui/nautilus/9d6603df6f365288"
+    ],
+    "파일열기": [
+      "Opna fílu",
+      "ui/nautilus/bb6e6b5c05b9dc6d"
+    ],
+    "판": [
+      "útgáva",
+      "wikt/version"
+    ],
+    "판번호": [
+      "Útgáva",
+      "mw/version-software-version"
+    ],
+    "패턴": [
+      "Mynstur",
+      "ui/nautilus/21b58d0e37688fa4"
+    ],
+    "폴더": [
+      "skjalalummi",
+      "cldr/annotation-📁"
+    ],
+    "풀기": [
+      "Avstúgva",
+      "ui/nautilus/1fe92e9817463eb4"
+    ],
+    "프로그램": [
+      "Forrit",
+      "ui/nautilus/8a960605601e9239"
+    ],
+    "하나": [
+      "ein",
+      "wikt/one",
+      {
+        "entry_language": "Faroese",
+        "form": "einn",
+        "language": "non",
+        "relation": "inherited"
+      }
+    ],
+    "화소": [
+      "skíggjadeplar",
+      "cldr/graphics-pixel"
+    ],
+    "환경": [
+      "umhvørvi",
+      "wikt-native/Faroese"
+    ],
+    "후보": [
+      "evni",
+      "wikt-native/Faroese",
+      {
+        "entry_language": "Faroese",
+        "form": "efni",
+        "language": "non",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Faroese/skeið": {
+      "url": "https://en.wiktionary.org/wiki/skei%C3%B0#Faroese",
+      "language": "fo"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt/result": {
+      "url": "https://en.wiktionary.org/wiki/result#English"
+    },
+    "wikt-native/Faroese/lag": {
+      "url": "https://en.wiktionary.org/wiki/lag#Faroese",
+      "language": "fo"
+    },
+    "wikt-fr/40062121/1": {
+      "entry": "règle",
+      "role": "규칙",
+      "translation_section": 1,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40062121"
+    },
+    "ui/nautilus": {
+      "sha256": "cda3f3ef758c682259cec0be96bc6515c03ecd298b798073ad6f03b0faa7c710",
+      "url": "https://download.gnome.org/sources/nautilus/47/nautilus-47.6.tar.xz"
+    },
+    "ui/nautilus/ad2dbca791c67614": {
+      "component": "po",
+      "context": "",
+      "korean": "글꼴",
+      "msgid": "Font",
+      "roles": [
+        "글꼴"
+      ]
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt/machine": {
+      "url": "https://en.wiktionary.org/wiki/machine#English"
+    },
+    "wikt/memory": {
+      "url": "https://en.wiktionary.org/wiki/memory#English"
+    },
+    "wd/P2043": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2043.json",
+      "revision": 2581058780
+    },
+    "wikt-native/Faroese/mál": {
+      "url": "https://en.wiktionary.org/wiki/m%C3%A1l#Faroese",
+      "language": "fo"
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "wikt-native/Faroese/pallur": {
+      "url": "https://en.wiktionary.org/wiki/pallur#Faroese",
+      "language": "fo"
+    },
+    "wikt-native/Faroese/orð": {
+      "url": "https://en.wiktionary.org/wiki/or%C3%B0#Faroese",
+      "language": "fo"
+    },
+    "ui/nautilus/7034d1f8cb1ea033": {
+      "component": "po",
+      "context": "",
+      "korean": "닫기(_C)",
+      "msgid": "_Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "wikt-native/Faroese/náð": {
+      "url": "https://en.wiktionary.org/wiki/n%C3%A1%C3%B0#Faroese",
+      "language": "fo"
+    },
+    "commonvoice/fo/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/fo/pages/common.ftl"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt-native/Faroese/annar": {
+      "url": "https://en.wiktionary.org/wiki/annar#Faroese",
+      "language": "fo"
+    },
+    "wikt-native/Faroese/meining": {
+      "url": "https://en.wiktionary.org/wiki/meining#Faroese",
+      "language": "fo"
+    },
+    "wikt/area": {
+      "url": "https://en.wiktionary.org/wiki/area#English"
+    },
+    "wikt/shape": {
+      "url": "https://en.wiktionary.org/wiki/shape#English"
+    },
+    "ui/nautilus/51c7679061863427": {
+      "component": "po",
+      "context": "",
+      "korean": "바꾸기(_R)",
+      "msgid": "_Replace",
+      "roles": [
+        "바꾸기"
+      ]
+    },
+    "ui/nautilus/1e47823200252a28": {
+      "component": "po",
+      "context": "shortcut window",
+      "korean": "보기",
+      "msgid": "View",
+      "roles": [
+        "보기"
+      ]
+    },
+    "ui/nautilus/093d48b73a22664b": {
+      "component": "po",
+      "context": "",
+      "korean": "복사(_C)",
+      "msgid": "_Copy",
+      "roles": [
+        "복사"
+      ]
+    },
+    "ui/nautilus/904cbda2b513d8df": {
+      "component": "po",
+      "context": "",
+      "korean": "붙여넣기(_P)",
+      "msgid": "_Paste",
+      "roles": [
+        "붙여넣기"
+      ]
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "commonvoice/fo/pages/profile/info.ftl#settings": {
+      "key": "settings",
+      "english": "Settings",
+      "korean": "설정",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/fo/pages/profile/info.ftl"
+    },
+    "wikt/success": {
+      "url": "https://en.wiktionary.org/wiki/success#English"
+    },
+    "wikt/owner": {
+      "url": "https://en.wiktionary.org/wiki/owner#English"
+    },
+    "wikt-native/Faroese/ferð": {
+      "url": "https://en.wiktionary.org/wiki/fer%C3%B0#Faroese",
+      "language": "fo"
+    },
+    "wikt-fr/39864643/0": {
+      "entry": "nombre",
+      "role": "수",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39864643"
+    },
+    "ui/nautilus/4e642b4da3cc3aaa": {
+      "component": "po",
+      "context": "",
+      "korean": "압축",
+      "msgid": "Archive",
+      "roles": [
+        "압축"
+      ]
+    },
+    "wd/Q34770": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+      "revision": 2581487674
+    },
+    "ui/nautilus/7ad0a10383c08f86": {
+      "component": "po",
+      "context": "",
+      "korean": "연결(_N)",
+      "msgid": "Con_nect",
+      "roles": [
+        "연결"
+      ]
+    },
+    "ui/nautilus/70056d64bcdbfcce": {
+      "component": "po",
+      "context": "",
+      "korean": "연결 끊기",
+      "msgid": "Disconnect",
+      "roles": [
+        "연결끊기"
+      ]
+    },
+    "ui/nautilus/d704d29068fbb8ba": {
+      "component": "po",
+      "context": "",
+      "korean": "열기",
+      "msgid": "Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "ui/nautilus/9538a137951cd508": {
+      "component": "po",
+      "context": "",
+      "korean": "예제: ",
+      "msgid": "Examples: ",
+      "roles": [
+        "예제"
+      ]
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "ui/nautilus/520c20785188294a": {
+      "component": "po",
+      "context": "",
+      "korean": "운영체제",
+      "msgid": "Operating System",
+      "roles": [
+        "운영체제",
+        "체계"
+      ]
+    },
+    "wikt/position": {
+      "url": "https://en.wiktionary.org/wiki/position#English"
+    },
+    "wikt/data": {
+      "url": "https://en.wiktionary.org/wiki/data#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/fo/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/fo/pages/profile/info.ftl"
+    },
+    "wikt-native/Faroese/upplýsing": {
+      "url": "https://en.wiktionary.org/wiki/uppl%C3%BDsing#Faroese",
+      "language": "fo"
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "ui/nautilus/8b0b46deea110962": {
+      "component": "po",
+      "context": "",
+      "korean": "중지(_O)",
+      "msgid": "St_op",
+      "roles": [
+        "중지"
+      ]
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "ui/nautilus/010719367df85f87": {
+      "component": "po",
+      "context": "",
+      "korean": "최근",
+      "msgid": "Recent",
+      "roles": [
+        "최근"
+      ]
+    },
+    "ui/nautilus/00d9ea57eea249ec": {
+      "component": "po",
+      "context": "",
+      "korean": "크기",
+      "msgid": "Size",
+      "roles": [
+        "크기"
+      ]
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "ui/nautilus/9d6603df6f365288": {
+      "component": "po",
+      "context": "",
+      "korean": "파일 이름",
+      "msgid": "File Name",
+      "roles": [
+        "파일명"
+      ]
+    },
+    "ui/nautilus/bb6e6b5c05b9dc6d": {
+      "component": "po",
+      "context": "",
+      "korean": "파일 열기",
+      "msgid": "Open File",
+      "roles": [
+        "파일열기"
+      ]
+    },
+    "wikt/version": {
+      "url": "https://en.wiktionary.org/wiki/version#English"
+    },
+    "ui/nautilus/21b58d0e37688fa4": {
+      "component": "po",
+      "context": "",
+      "korean": "패턴",
+      "msgid": "Pattern",
+      "roles": [
+        "패턴"
+      ]
+    },
+    "ui/nautilus/1fe92e9817463eb4": {
+      "component": "po",
+      "context": "",
+      "korean": "풀기",
+      "msgid": "Extract",
+      "roles": [
+        "풀기"
+      ]
+    },
+    "ui/nautilus/8a960605601e9239": {
+      "component": "po",
+      "context": "",
+      "korean": "프로그램",
+      "msgid": "Program",
+      "roles": [
+        "프로그램"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt-native/Faroese/umhvørvi": {
+      "url": "https://en.wiktionary.org/wiki/umhv%C3%B8rvi#Faroese",
+      "language": "fo"
+    },
+    "wikt-native/Faroese/evni": {
+      "url": "https://en.wiktionary.org/wiki/evni#Faroese",
+      "language": "fo"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_orð",
+      "subject_role": "단어",
+      "attestation": [
+        "orð",
+        "wikt-native/Faroese",
+        {
+          "entry_language": "Faroese",
+          "form": "orð",
+          "language": "non",
+          "relation": "derived"
+        }
+      ],
+      "sources": {
+        "wikt-native/Faroese/orð": {
+          "url": "https://en.wiktionary.org/wiki/or%C3%B0#Faroese",
+          "language": "fo"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_tungumál",
+      "subject_role": "언어",
+      "attestation": [
+        "tungumál",
+        "wd/Q34770"
+      ],
+      "sources": {
+        "wd/Q34770": {
+          "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+          "revision": 2581487674
+        }
+      }
+    }
   }
 }

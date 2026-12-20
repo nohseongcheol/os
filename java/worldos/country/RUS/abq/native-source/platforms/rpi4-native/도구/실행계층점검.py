@@ -27,7 +27,7 @@ def 시작():
         '권한점검': '''public class 권한점검 {
  public static void main(String[] 인수) {
   System.out.println("EL0_PROBE_READY");
-  int 수 = 0; while (true) { 수++; }
+  int номер = 0; while (true) { номер++; }
  }
 }''',
         '통신점검': '''import java.net.*;
@@ -66,10 +66,10 @@ public class 수신점검 {
  }
 }''',
     }
-    for 이름, 원문 in 원문들.items():
-        (출력 / (이름 + '.java')).write_text(원문, encoding='utf-8')
+    for хьзы, 원문 in 원문들.items():
+        (출력 / (хьзы + '.java')).write_text(원문, encoding='utf-8')
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(출력)] +
-                          [str(출력 / (이름 + '.java')) for 이름 in 원문들])
+                          [str(출력 / (хьзы + '.java')) for хьзы in 원문들])
     기록 = bytearray()
     def 빈접속번호(유형=socket.SOCK_STREAM):
         with socket.socket(socket.AF_INET, 유형) as 탐색:
@@ -143,8 +143,8 @@ public class 수신점검 {
                     전송.encoding = 'utf-8'
                     전송.connect('127.0.0.4', 파일접속번호, timeout=20)
                     전송.login()
-                    for 이름 in 원문들:
-                        전송.storbinary('STOR ' + 이름 + '.class', io.BytesIO((출력 / (이름 + '.class')).read_bytes()))
+                    for хьзы in 원문들:
+                        전송.storbinary('STOR ' + хьзы + '.class', io.BytesIO((출력 / (хьзы + '.class')).read_bytes()))
                 처음 = len(기록)
                 보내기('java 권한점검\n'.encode())
                 받기(b'EL0_PROBE_READY\r\n', 처음)

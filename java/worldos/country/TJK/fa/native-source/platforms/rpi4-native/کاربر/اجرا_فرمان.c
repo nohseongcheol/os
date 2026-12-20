@@ -11,3 +11,5 @@ int کاربر_شروع(int 전달값) {
 }
 void *memset(void *داده_ها_مرتب_کردن, int مقدار, size_t 항목수) { unsigned char *مقصد_داده_ها = داده_ها_مرتب_کردن; while (항목수--) *مقصد_داده_ها++ = مقدار; return داده_ها_مرتب_کردن; }
 void *memcpy(void *مقصد_داده_ها, const void *رشته_داده_ها, size_t 항목수) { unsigned char *첫째값 = مقصد_داده_ها; const unsigned char *둘째값 = رشته_داده_ها; while (항목수--) *첫째값++ = *둘째값++; return مقصد_داده_ها; }
+
+extern __typeof__(کاربر_شروع) user_start __attribute__((alias("کاربر_شروع")));

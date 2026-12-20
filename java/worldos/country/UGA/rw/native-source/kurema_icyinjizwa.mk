@@ -1,7 +1,7 @@
 자바컴파일러 ?= javac
 자바실행기 ?= java
 umurage_inkomoko_Dosiye := $(shell find umurage_inkomoko -type f -name '*.java' | sort)
-클래스위치 := 결과/icyiciro_agaciro_55654bf1
+클래스위치 := Igisubizo/icyiciro_agaciro_55654bf1
 완료표시 := $(클래스위치)/.완료
 
 .PHONY: 모두 검사 gucumbikira 한글검사 정리 gusohora_ishusho
@@ -28,4 +28,4 @@ gusohora_ishusho:
 	$(MAKE) -C os iso
 
 정리:
-	rm -rf 결과
+	rm -rf Igisubizo

@@ -186,3 +186,5 @@ const char *fuenteCompilaciónJavaAnticipada(const char*nombre){
     if(valorInicialValor>=0)emitirValor("m%d();",valorInicialValor);emitirValor("m%d((W)a);return 0;}\n",puntoEntradaElemento);
     return esInválido?0:texto;
 }
+
+extern __typeof__(fuenteCompilaciónJavaAnticipada) jaot_source __attribute__((alias("fuenteCompilaciónJavaAnticipada")));

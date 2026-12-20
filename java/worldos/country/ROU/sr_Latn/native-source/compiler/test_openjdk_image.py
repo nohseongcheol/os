@@ -13,7 +13,7 @@ import java.net.*;
 import java.io.*;
 import javax.swing.*;
 public class 자체빌드시험 {
-    public static void main(String[] 인수) throws Exception {
+    public static void main(String[] Argumenti) throws Exception {
         Path 문서 = Files.createTempFile("한글-", ".txt");
         Files.writeString(문서, "안녕하세요 😀", StandardCharsets.UTF_8);
         if (!Files.readString(문서).equals("안녕하세요 😀")) throw new AssertionError("file");
@@ -42,7 +42,7 @@ public class 자체빌드시험 {
             JButton taster = new JButton("한글 taster");
             taster.addActionListener(e -> 눌림[0] = true); taster.doClick();
             if (!눌림[0] || !SwingUtilities.isEventDispatchThread()) throw new AssertionError("Swing");
-            if (인수.length != 0) {
+            if (Argumenti.length != 0) {
                 JFrame prozor = new JFrame("OpenJDK 자체 verzija_sistem 시험");
                 prozor.add(taster); prozor.pack(); prozor.setVisible(true); prozor.dispose();
             }

@@ -4,13 +4,13 @@ package Lietuvių.savas;
 public final class valdiklis {
     private valdiklis() {}
     public static void 나중에실행(실행할일 užduotis_gavinys) { įvykis_eilė.나중에실행(užduotis_gavinys); }
-    public static Pavadinimas žyma_VALUE(String Tekstas, int 가로, int segmentas_padėtis, int 폭, int 높이) {
-        return new Pavadinimas(Tekstas, 가로, segmentas_padėtis, 폭, 높이);
+    public static Pavadinimas žyma_VALUE(String Tekstas, int 가로, int segmentas_padėtis, int 폭, int aukštis) {
+        return new Pavadinimas(Tekstas, 가로, segmentas_padėtis, 폭, aukštis);
     }
-    public static mygtukas mygtukas(String Tekstas, int 가로, int segmentas_padėtis, int 폭, int 높이, 동작받이 받이) {
-        return new mygtukas(Tekstas, 가로, segmentas_padėtis, 폭, 높이, 받이);
+    public static mygtukas mygtukas(String Tekstas, int 가로, int segmentas_padėtis, int 폭, int aukštis, 동작받이 받이) {
+        return new mygtukas(Tekstas, 가로, segmentas_padėtis, 폭, aukštis, 받이);
     }
-    public static teksto_laukas teksto_laukas(String Tekstas, int 가로, int segmentas_padėtis, int 폭, int 높이) {
-        return new teksto_laukas(Tekstas, 가로, segmentas_padėtis, 폭, 높이);
+    public static teksto_laukas teksto_laukas(String Tekstas, int 가로, int segmentas_padėtis, int 폭, int aukštis) {
+        return new teksto_laukas(Tekstas, 가로, segmentas_padėtis, 폭, aukštis);
     }
 }

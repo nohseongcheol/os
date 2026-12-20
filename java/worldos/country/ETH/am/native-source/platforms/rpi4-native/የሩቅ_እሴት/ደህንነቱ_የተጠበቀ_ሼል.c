@@ -31,12 +31,12 @@ static struct assh_session_s *ግንኙነት_e05f319b;
 static struct assh_channel_s *ሰርጥ_ምዝግብ;
 static int 듣는곳=-1,አቻ_እሴት=-1,인증됨,셸시작됨,ትእዛዝ_ተይብ,ጨርስ_ዞን=-1,닫을예정,መጀመር_ስህተት,ሼል_መጠበቅ;
 static uintptr_t ግንኙነት_ጊዜ,재접속시각,닫는시각;
-static unsigned char 입력줄[8192],출력줄[65536];
+static unsigned char መስመር_ማስገቢያ[8192],출력줄[65536];
 static unsigned 입력앞,입력수,출력앞,출력수,이전출력;
 static void 진단(const char *ቃል_ጽሁፍ,unsigned እሴት) {
     while(*ቃል_ጽሁፍ)보드글자쓰기(*ቃል_ጽሁፍ++);
-    char 숫자[12];unsigned 수=0;do{숫자[수++]='0'+እሴት%10;እሴት/=10;}while(እሴት);
-    while(수)보드글자쓰기(숫자[--수]);보드글자쓰기(10);
+    char 숫자[12];unsigned ቁጥር=0;do{숫자[ቁጥር++]='0'+እሴት%10;እሴት/=10;}while(እሴት);
+    while(ቁጥር)보드글자쓰기(숫자[--ቁጥር]);보드글자쓰기(10);
 }
 static assh_status_t አዘጋጅ_ማስቀመጫ(void *ውሂብ,void **አድራሻ,size_t መጠን,enum assh_alloc_type_e 종류) {
     (void)ውሂብ;(void)종류;
@@ -60,12 +60,12 @@ static void ዝጋ_ግንኙነት(void) {
     if(አቻ_እሴት>=0)ዝጋ_መረብ(አቻ_እሴት);አቻ_እሴት=-1;ትእዛዝ_ተይብ=0;ጨርስ_ዞን=-1;닫을예정=0;
     입력앞=입력수=출력앞=출력수=이전출력=0;재접속시각=보드밀리초()+250;
 }
-int 원격입력넣기(const unsigned char *ውሂብ,unsigned 수) {
-    if(수>sizeof(입력줄)-입력수)return -11;
-    for(unsigned 순번=0;순번<수;순번++)입력줄[(입력앞+입력수++)%sizeof(입력줄)]=ውሂብ[순번];return 수;
+int 원격입력넣기(const unsigned char *ውሂብ,unsigned ቁጥር) {
+    if(ቁጥር>sizeof(መስመር_ማስገቢያ)-입력수)return -11;
+    for(unsigned 순번=0;순번<ቁጥር;순번++)መስመር_ማስገቢያ[(입력앞+입력수++)%sizeof(መስመር_ማስገቢያ)]=ውሂብ[순번];return ቁጥር;
 }
 int 원격입력(void) {
-    if(!입력수)return -1;int ቁምፊ_እሴት=입력줄[입력앞];입력앞=(입력앞+1)%sizeof(입력줄);입력수--;return ቁምፊ_እሴት;
+    if(!입력수)return -1;int ቁምፊ_እሴት=መስመር_ማስገቢያ[입력앞];입력앞=(입력앞+1)%sizeof(መስመር_ማስገቢያ);입력수--;return ቁምፊ_እሴት;
 }
 void 원격출력(unsigned char ቁምፊ_እሴት) {
     if(!셸시작됨||닫을예정)return;
@@ -137,7 +137,7 @@ static void 요청처리(struct assh_event_request_s *ፍጻሜ) {
         for(unsigned 순번=0;순번<ርዝመት_እሴት;순번++)if(!ትእዛዝ[순번])return;
         ትእዛዝ_ተይብ=1;
     }else if(!같은말(&ፍጻሜ->type,"shell")||ፍጻሜ->rq_data.size)return;
-    if(sizeof(입력줄)-입력수<ርዝመት_እሴት+2)return;
+    if(sizeof(መስመር_ማስገቢያ)-입력수<ርዝመት_እሴት+2)return;
     const unsigned char 지움=21,끝=13;
     원격입력넣기(&지움,1);if(ርዝመት_እሴት)원격입력넣기(ትእዛዝ,ርዝመት_እሴት);원격입력넣기(&끝,1);
     셸시작됨=1;ፍጻሜ->reply=ASSH_CONNECTION_REPLY_SUCCESS;
@@ -152,9 +152,9 @@ void 원격살피기(void) {
         if(ስህተት){ግንኙነት_e05f319b=0;진단("SSH session error ",ስህተት);ዝጋ_ግንኙነት();return;}}
     if((!인증됨&&አሁን_እሴት-ግንኙነት_ጊዜ>30000)||닫을예정==2||(닫을예정&&አሁን_እሴት>=닫는시각)){ዝጋ_ግንኙነት();return;}
     if(ሰርጥ_ምዝግብ&&셸시작됨&&!닫을예정) {
-        if(출력수){size_t 수=sizeof(출력줄)-출력앞;if(수>출력수)수=출력수;if(수>2048)수=2048;
-            assh_status_t ስህተት=assh_channel_data(ሰርጥ_ምዝግብ,출력줄+출력앞,&수);
-            if(!ስህተት){출력앞=(출력앞+수)%sizeof(출력줄);출력수-=수;}
+        if(출력수){size_t ቁጥር=sizeof(출력줄)-출력앞;if(ቁጥር>출력수)ቁጥር=출력수;if(ቁጥር>2048)ቁጥር=2048;
+            assh_status_t ስህተት=assh_channel_data(ሰርጥ_ምዝግብ,출력줄+출력앞,&ቁጥር);
+            if(!ስህተት){출력앞=(출력앞+ቁጥር)%sizeof(출력줄);출력수-=ቁጥር;}
             else if(ስህተት!=ASSH_NO_DATA){ዝጋ_ግንኙነት();return;}
         }
         if(ጨርስ_ዞን>=0&&!출력수){unsigned char ዞን_እሴት[4];assh_store_u32(ዞን_እሴት,(uint32_t)ጨርስ_ዞን);
@@ -168,15 +168,15 @@ void 원격살피기(void) {
         assh_status_t ስህተት=ASSH_OK;int 쉬기=0,끊기=0;
         switch(ፍጻሜ.id) {
         case ASSH_EVENT_READ: {
-            int 수=통신읽기(አቻ_እሴት,ፍጻሜ.transport.read.buf.data,ፍጻሜ.transport.read.buf.size);
-            if(수>0)ፍጻሜ.transport.read.transferred=수;
-            else if(수==-11)쉬기=1;else 끊기=1;
+            int ቁጥር=통신읽기(አቻ_እሴት,ፍጻሜ.transport.read.buf.data,ፍጻሜ.transport.read.buf.size);
+            if(ቁጥር>0)ፍጻሜ.transport.read.transferred=ቁጥር;
+            else if(ቁጥር==-11)쉬기=1;else 끊기=1;
             break;
         }
         case ASSH_EVENT_WRITE: {
-            int 수=통신쓰기(አቻ_እሴት,ፍጻሜ.transport.write.buf.data,ፍጻሜ.transport.write.buf.size);
-            if(수>0)ፍጻሜ.transport.write.transferred=수;
-            else if(수==-11)쉬기=1;else 끊기=1;
+            int ቁጥር=통신쓰기(አቻ_እሴት,ፍጻሜ.transport.write.buf.data,ፍጻሜ.transport.write.buf.size);
+            if(ቁጥር>0)ፍጻሜ.transport.write.transferred=ቁጥር;
+            else if(ቁጥር==-11)쉬기=1;else 끊기=1;
             break;
         }
         case ASSH_EVENT_USERAUTH_SERVER_METHODS:
@@ -203,10 +203,10 @@ void 원격살피기(void) {
         case ASSH_EVENT_CHANNEL_DATA: {
             struct assh_event_channel_data_s *ውሂብ=&ፍጻሜ.connection.channel_data;
             if(!셸시작됨||ውሂብ->ch!=ሰርጥ_ምዝግብ||ውሂብ->ext){끊기=1;break;}
-            unsigned 수=ውሂብ->data.size;if(수>sizeof(입력줄)-입력수)수=sizeof(입력줄)-입력수;
-            for(unsigned 순번=0;순번<수;순번++)if(ውሂብ->data.data[순번]==4){ጨርስ_ዞን=0;수=순번;ውሂብ->transferred=ውሂብ->data.size;break;}
-            원격입력넣기(ውሂብ->data.data,수);if(!ውሂብ->transferred)ውሂብ->transferred=수;
-            if(!수&&ጨርስ_ዞን<0)쉬기=1;
+            unsigned ቁጥር=ውሂብ->data.size;if(ቁጥር>sizeof(መስመር_ማስገቢያ)-입력수)ቁጥር=sizeof(መስመር_ማስገቢያ)-입력수;
+            for(unsigned 순번=0;순번<ቁጥር;순번++)if(ውሂብ->data.data[순번]==4){ጨርስ_ዞን=0;ቁጥር=순번;ውሂብ->transferred=ውሂብ->data.size;break;}
+            원격입력넣기(ውሂብ->data.data,ቁጥር);if(!ውሂብ->transferred)ውሂብ->transferred=ቁጥር;
+            if(!ቁጥር&&ጨርስ_ዞን<0)쉬기=1;
             break;
         }
         case ASSH_EVENT_CHANNEL_EOF: break; /* stdin EOF does not close stdout. */

@@ -38,5 +38,239 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "파일": "फाइल",
+      "도구": "ज्याब्व_सन्दुक",
+      "색": "रङ्ग",
+      "언어": "भाय्",
+      "이름": "नां",
+      "정수": "पूवंगु_ल्याः",
+      "초": "सेकेन्द",
+      "화소": "पिक्सेल",
+      "나라": "देय्",
+      "단어": "खँग्वः",
+      "동작": "चेष्टा",
+      "둘": "ने",
+      "하나": "छ",
+      "test_낱말": "test_खँग्वः",
+      "test_언어": "test_भाय्",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "나라": [
+      "देय्",
+      "wikt-native/Newar",
+      {
+        "entry_language": "Newar",
+        "form": "𑐡𑐾𑐱",
+        "language": "nwc",
+        "relation": "derived"
+      }
+    ],
+    "단어": [
+      "खँग्वः",
+      "wikt-native/Newar"
+    ],
+    "도구": [
+      "ज्याब्व सन्दुक",
+      "mw/toolbox"
+    ],
+    "동작": [
+      "चेष्टा",
+      "wikt-native/Newar",
+      {
+        "entry_language": "Newar",
+        "form": "चेष्टा",
+        "language": "sa",
+        "relation": "learned borrowing"
+      }
+    ],
+    "둘": [
+      "ने",
+      "wikt-native/Newar",
+      {
+        "entry_language": "Newar",
+        "form": "*kV-ni-s",
+        "language": "sit-pro",
+        "relation": "inherited"
+      }
+    ],
+    "색": [
+      "रङ्ग",
+      "wd/Q1075",
+      {
+        "entry_language": "Newar",
+        "form": "रङ्ग",
+        "language": "sa",
+        "relation": "derived"
+      }
+    ],
+    "언어": [
+      "भाय्",
+      "wikt/language",
+      {
+        "entry_language": "Newar",
+        "form": "भाय्",
+        "language": "nwc",
+        "relation": "inherited"
+      }
+    ],
+    "이름": [
+      "नां",
+      "wd/Q82799",
+      {
+        "entry_language": "Newar",
+        "form": "नाम",
+        "language": "sa",
+        "relation": "derived"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "정수": [
+      "पूवंगु ल्याः",
+      "wd/Q12503"
+    ],
+    "초": [
+      "सेकेन्द",
+      "wd/Q11574"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "छ",
+      "wikt-native/Newar"
+    ],
+    "화소": [
+      "पिक्सेल",
+      "wd/Q355198"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Newar/देय्": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A4%A6%E0%A5%87%E0%A4%AF%E0%A5%8D#Newar",
+      "language": "new"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Newar/खँग्वः": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A4%96%E0%A4%81%E0%A4%97%E0%A5%8D%E0%A4%B5%E0%A4%83#Newar",
+      "language": "new"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Newar/चेष्टा": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A4%9A%E0%A5%87%E0%A4%B7%E0%A5%8D%E0%A4%9F%E0%A4%BE#Newar",
+      "language": "new"
+    },
+    "wikt-native/Newar/ने": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A4%A8%E0%A5%87#Newar",
+      "language": "new"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt-native/Newar/छ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A4%9B#Newar",
+      "language": "new"
+    },
+    "wd/Q355198": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q355198.json",
+      "revision": 2576862428
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_खँग्वः",
+      "subject_role": "단어",
+      "attestation": [
+        "खँग्वः",
+        "wikt-native/Newar"
+      ],
+      "sources": {
+        "wikt-native/Newar/खँग्वः": {
+          "url": "https://en.wiktionary.org/wiki/%E0%A4%96%E0%A4%81%E0%A4%97%E0%A5%8D%E0%A4%B5%E0%A4%83#Newar",
+          "language": "new"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_भाय्",
+      "subject_role": "언어",
+      "attestation": [
+        "भाय्",
+        "wikt/language",
+        {
+          "entry_language": "Newar",
+          "form": "भाय्",
+          "language": "nwc",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

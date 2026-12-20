@@ -3,15 +3,15 @@ CC := gcc
 AR ?= ar
 AS ?= as
 LD ?= ld
-원문목록 := $(shell rg --files kaynakKod)
-구현이름 := Dosya_G_Ç yuva_uç_nokta bayt_dize kullanıcı_girmek
-nesne_dosyası_Liste := $(addprefix build/,$(addsuffix .o,$(구현이름))) build/işletim_sistemi_Çağrılar.o
-시험이름 := Dosya_ABI_test veri_birimi_test STDIN_test 파일보존시험
-test_listesi := $(addprefix build/,$(addsuffix .elf,$(시험이름)))
+kaynaklar := $(shell rg --files kaynakKod)
+gerçekleştirimAdları := Dosya_G_Ç yuva_uç_nokta bayt_dize kullanıcı_girmek
+nesne_dosyası_Liste := $(addprefix build/,$(addsuffix .o,$(gerçekleştirimAdları))) build/işletim_sistemi_Çağrılar.o
+adlarıSına := Dosya_ABI_test veri_birimi_test STDIN_test DosyaKorumaSınaması
+test_listesi := $(addprefix build/,$(addsuffix .elf,$(adlarıSına)))
 CFLAGS := -m32 -std=c11 -O2 -ffreestanding -fno-builtin -fno-pie -fno-pic -fno-stack-protector -fno-asynchronous-unwind-tables -fextended-identifiers -nostdinc -Wall -Wextra -Werror -Ibuild/kaynakKod/bildirimler
 .PHONY: all test test-tools
 all: build/libposix-kor.a $(test_listesi)
-build/변환완료: $(원문목록) araçlar/tanımlayıcı_dönüştürme.py
+build/변환완료: $(kaynaklar) araçlar/tanımlayıcı_dönüştürme.py
 	mkdir -p build
 	$(PYTHON) araçlar/tanımlayıcı_dönüştürme.py kaynakKod build/kaynakKod
 	touch $@

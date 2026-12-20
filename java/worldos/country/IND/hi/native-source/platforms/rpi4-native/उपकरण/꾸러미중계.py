@@ -63,7 +63,7 @@ def असंम्पिड्य(फ़ाइल_एन्ट्री_ना�
                 पथ = एन्ट्री_मान.filename.rstrip('/')
                 मान्य_करें_पथ(पथ, False)
                 if (एन्ट्री_मान.external_attr >> 16) & 0o170000 == 0o120000:
-                    raise ValueError('심볼릭 링크는 설치할 수 없습니다.')
+                    raise ValueError('심볼릭 링크는 설치할 संख्या 없습니다.')
                 if एन्ट्री_मान.filename.endswith('/'):
                     continue
                 if '.dist-info/' in पथ:
@@ -158,12 +158,12 @@ class बंडल_संग्रह:
             सिस्टम_जानकारी = json.loads(पढें_वेब(पता, 4194304).decode())
             if सिस्टम_जानकारी['info'].get('requires_dist'):
                 raise ValueError('자동 의존성 해결은 아직 지원하지 않습니다.')
-            후보 = [एन्ट्री_मान for एन्ट्री_मान in सिस्टम_जानकारी['urls'] if not एन्ट्री_मान.get('yanked') and एन्ट्री_मान['filename'].endswith('-none-any.whl')]
-            if not 후보 and नाम.startswith('micropython-'):
-                후보 = [एन्ट्री_मान for एन्ट्री_मान in सिस्टम_जानकारी['urls'] if not एन्ट्री_मान.get('yanked') and एन्ट्री_मान['filename'].endswith('.tar.gz')]
-            if not 후보:
+            प्रत्याशी = [एन्ट्री_मान for एन्ट्री_मान in सिस्टम_जानकारी['urls'] if not एन्ट्री_मान.get('yanked') and एन्ट्री_मान['filename'].endswith('-none-any.whl')]
+            if not प्रत्याशी and नाम.startswith('micropython-'):
+                प्रत्याशी = [एन्ट्री_मान for एन्ट्री_मान in सिस्टम_जानकारी['urls'] if not एन्ट्री_मान.get('yanked') and एन्ट्री_मान['filename'].endswith('.tar.gz')]
+            if not प्रत्याशी:
                 raise ValueError('지원되는 순수 Python 배포 파일이 없습니다.')
-            चयन_मान = 후보[0]
+            चयन_मान = प्रत्याशी[0]
             आँकड़े = पढें_वेब(चयन_मान['url'], 4194304)
             if hashlib.sha256(आँकड़े).hexdigest() != चयन_मान['digests']['sha256']:
                 raise ValueError('PyPI 배포 संचिका SHA-256 불일치')
@@ -185,10 +185,10 @@ class बंडल_अनुरोध(socketserver.BaseRequestHandler):
         try:
             अनुरोध = bytearray()
             while b'\n' not in अनुरोध and len(अनुरोध) < 100:
-                조각 = 자신.request.recv(100 - len(अनुरोध))
-                if not 조각:
+                खंडा = 자신.request.recv(100 - len(अनुरोध))
+                if not खंडा:
                     return
-                अनुरोध.extend(조각)
+                अनुरोध.extend(खंडा)
             if not अनुरोध.endswith(b'\n') or अनुरोध.count(b'\n') != 1:
                 raise ValueError('잘못된 बंडल अनुरोध')
             उत्तर = 자신.server.संग्रह_मूल.준비(अनुरोध[:-1].decode('ascii'))

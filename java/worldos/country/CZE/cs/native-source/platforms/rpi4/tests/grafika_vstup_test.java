@@ -41,10 +41,10 @@ public class grafika_vstup_test {
     }
 
     public static void main(String[] argumenty) throws Exception {
-        if (GraphicsEnvironment.isHeadless()) throw new AssertionError("그래픽 화면 없음");
+        if (GraphicsEnvironment.isHeadless()) throw new AssertionError("그래픽 obrazovka 없음");
         SwingUtilities.invokeAndWait(() -> {
             Okno = new JFrame("QEMU 키보드·마우스 zkoušky");
-            JButton tlačítko = new JButton("한글 화면 · 이 단추를 누르고 K를 vstup_HODNOTA");
+            JButton tlačítko = new JButton("한글 obrazovka · 이 단추를 누르고 K를 vstup_HODNOTA");
             tlačítko.addActionListener(Události -> { 누름 = true; ověřit(); });
             Okno.getRootPane().getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW)
                     .put(KeyStroke.getKeyStroke('k'), "키시험");

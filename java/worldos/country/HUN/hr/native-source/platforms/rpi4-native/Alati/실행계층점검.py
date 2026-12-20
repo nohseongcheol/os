@@ -27,7 +27,7 @@ def Pokreni():
         '권한점검': '''public class 권한점검 {
  public static void main(String[] Argumenti) {
   System.out.println("EL0_PROBE_READY");
-  int 수 = 0; while (true) { 수++; }
+  int broj = 0; while (true) { broj++; }
  }
 }''',
         '통신점검': '''import java.net.*;
@@ -87,8 +87,8 @@ public class 수신점검 {
                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
             CHOOSE_artikl = selectors.DefaultSelector()
             CHOOSE_artikl.register(Proces_VALUE.stdout, selectors.EVENT_READ)
-            def primiti(emisija_VALUE=b'jkoros-native> ', 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def primiti(emisija_VALUE=b'jkoros-native> ', 처음=0, Ograničenje=60):
+                끝 = time.monotonic() + Ograničenje
                 while emisija_VALUE not in LOG_zapis[처음:]:
                     if time.monotonic() > 끝 or Proces_VALUE.poll() is not None:
                         raise AssertionError('Missing ' + repr(emisija_VALUE) + '\n' + LOG_zapis[처음:].decode('utf-8', 'replace'))
@@ -184,7 +184,7 @@ public class 수신점검 {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(LOG_zapis)
                 slati('java PrimjerProzora\n'.encode())
-                primiti('GUI 예제 Pripremi: PrimjerProzora\r\n'.encode(), 처음)
+                primiti('GUI Primjeri Pripremi: PrimjerProzora\r\n'.encode(), 처음)
                 처음 = len(LOG_zapis)
                 slati(bytes([30, 2, 1, 0, 0, 0, 0]))
                 primiti(처음=처음)

@@ -110,8 +110,8 @@ def 시작():
             try:
                 대화읽기(b'shared native console')
                 대화.stdin.write(b'echo SSH_INTERACTIVE_PASS\r');대화.stdin.flush();대화읽기(b'\r\nSSH_INTERACTIVE_PASS\r\n')
-                대화.stdin.write(b'\x04');대화.stdin.flush();나머지,오류=대화.communicate(timeout=15)
-                assert 대화.returncode==0 and b'PTY allocation request failed' not in 오류,(대화.returncode,오류)
+                대화.stdin.write(b'\x04');대화.stdin.flush();나머지,Pantja=대화.communicate(timeout=15)
+                assert 대화.returncode==0 and b'PTY allocation request failed' not in Pantja,(대화.returncode,Pantja)
                 (출력/'ssh-interactive.txt').write_bytes(대화기록+나머지)
             finally:
                 선택.close()
@@ -139,8 +139,8 @@ def 시작():
             보고['checks'].append('VNC incorrect password rejected')
             연결,상태=화면인증(설정['vnc_password']);assert 상태==0
             with 연결:
-                연결.sendall(b'\x01');초기=정확히(연결,24);너비,높이=struct.unpack('!HH',초기[:4]);이름=정확히(연결,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==이름
+                연결.sendall(b'\x01');초기=정확히(연결,24);너비,높이=struct.unpack('!HH',초기[:4]);Suti=정확히(연결,struct.unpack('!I',초기[20:24])[0])
+                assert (너비,높이)==(640,480) and b'jkoros native'==Suti
                 def 화면(증분=0):
                     연결.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(연결,4);수=struct.unpack('!H',머리[2:])[0];합계=0
                     그림=bytearray(너비*높이*4)

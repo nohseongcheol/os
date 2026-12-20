@@ -23,16 +23,16 @@ def دەرەنجام_فایل(گوزەر):
 def 점검():
     for ناو in ('vendor/wolfssh', 'vendor/wolfssl', 'دوورەدەس_نرخ/user_settings.h'):
         if (기준 / ناو).exists():
-            raise SystemExit('COSL 배포 وەستان: 이전 GPL دوورەدەس_نرخ 구현이 ژێدەر_دار 트리에 남아 있습니다: ' + ناو)
+            raise SystemExit('COSL دابەشکردن وەستان: 이전 GPL دوورەدەس_نرخ 구현이 ژێدەر_دار 트리에 남아 있습니다: ' + ناو)
     유선 = (기준 / 'تۆڕ_ستاك/유선망.c').read_text()
     if 'BSD-2-Clause AND BSD-4-Clause' not in 유선 or 'SPDX-License-Identifier: GPL' in 유선:
-        raise SystemExit('COSL 배포 وەستان: BSD GENET 구현·고지 سەلماندن 필요')
+        raise SystemExit('COSL دابەشکردن وەستان: BSD GENET 구현·고지 سەلماندن 필요')
     for ناو in ('LICENSE', 'THIRD_PARTY_NOTICES.md'):
         if not (저장소 / ناو).is_file():
-            raise SystemExit('COSL 배포 고지 없음: ' + ناو)
+            raise SystemExit('COSL دابەشکردن 고지 없음: ' + ناو)
     سیمبۆل_نرخ = subprocess.check_output(['aarch64-linux-gnu-nm', str(기준 / 'build/kernel.elf')]).decode()
     if re.search(r'\b(?:wolfSSH_|wolfSSL_|wc_[A-Z])\w*', سیمبۆل_نرخ):
-        raise SystemExit('COSL 배포 وەستان: 커널에 이전 GPL نهێنوشە_نرخ/SSH 심볼이 남아 있습니다. 다시 빌드하세요.')
+        raise SystemExit('COSL دابەشکردن وەستان: 커널에 이전 GPL نهێنوشە_نرخ/SSH 심볼이 남아 있습니다. 다시 빌드하세요.')
     for ناو in ('assh_context_create', 'br_des_ct_cbcenc_run', 'br_sha256_init'):
         if not re.search(r'\b' + ناو + r'$', سیمبۆل_نرخ, re.M):
             raise SystemExit('COSL 대체 구현 누락: ' + ناو)
@@ -53,8 +53,8 @@ def 점검():
 
 def 묶기():
     ڕاپۆرت_نرخ = 점검()
-    배포 = 기준 / 'dist'
-    배포.mkdir(exist_ok=True)
+    دابەشکردن = 기준 / 'dist'
+    دابەشکردن.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='cosl-', dir=str(기준 / 'build')) as 임시:
         گروپ_نرخ = Path(임시) / 'jkoros-native-relink'
         گروپ_نرخ.mkdir()
@@ -129,13 +129,13 @@ This is a relink kit for one device image. Objects contain the same embedded dev
 key as that image. Keep personal development images and build/remote credentials
 out of public source uploads; provision appropriate images for recipients.
 ''')
-        مەبەست = 배포 / 'jkoros-native-relink.tar.gz'
+        مەبەست = دابەشکردن / 'jkoros-native-relink.tar.gz'
         임시압축 = Path(임시) / مەبەست.name
         with tarfile.open(str(임시압축), 'w:gz') as ئەرشیف_نرخ:
             ئەرشیف_نرخ.add(str(گروپ_نرخ), arcname=گروپ_نرخ.name)
         임시압축.replace(مەبەست)
     ڕاپۆرت_نرخ['relink_archive_sha256'] = دەرەنجام_فایل(مەبەست)
-    (배포 / 'cosl-distribution.json').write_text(json.dumps(ڕاپۆرت_نرخ, ensure_ascii=False, indent=2) + '\n')
+    (دابەشکردن / 'cosl-distribution.json').write_text(json.dumps(ڕاپۆرت_نرخ, ensure_ascii=False, indent=2) + '\n')
     return مەبەست
 
 

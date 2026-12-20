@@ -14,13 +14,13 @@ class echo_Server:
             def handle(자신):
                 자신.request.settimeout(5);data=bytearray()
                 while b'\n' not in data and len(data)<=512:
-                    조각=자신.request.recv(512)
-                    if not 조각:return
-                    data.extend(조각)
+                    fragmen=자신.request.recv(512)
+                    if not fragmen:return
+                    data.extend(fragmen)
                 수신됨.append(('tcp',bytes(data)));자신.request.sendall(data)
         class 전문요청처리(socketserver.BaseRequestHandler):
             def handle(자신):
-                data,소켓=자신.request;수신됨.append(('udp',data));소켓.sendto(data,자신.client_address)
+                data,Soket=자신.request;수신됨.append(('udp',data));Soket.sendto(data,자신.client_address)
         자신.koneksi_kontrol=socketserver.ThreadingTCPServer(('127.0.0.1',TCP_port),handel_koneksi_permintaan)
         try:자신.전문제어=socketserver.ThreadingUDPServer(('127.0.0.1',UDP_port),전문요청처리)
         except Exception:자신.koneksi_kontrol.server_close();raise

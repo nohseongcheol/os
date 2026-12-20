@@ -22,15 +22,15 @@ def порча():
     해석기=argparse.ArgumentParser();해석기.add_argument('--edition',type=Path);해석기.add_argument('--output',type=Path);해석기.add_argument('--poweroff-only',action='store_true');인수=해석기.parse_args()
     기준=Path(__file__).resolve().parents[1];Танзимот={};ном_ҷадвал={}
     if 인수.edition:
-        나라=인수.edition.resolve();Танзимот=json.loads((나라/'native.json').read_text());ном_ҷадвал=Танзимот['identifiers'];기준=나라/Танзимот['source']/Танзимот['native']
+        кишвар=인수.edition.resolve();Танзимот=json.loads((кишвар/'native.json').read_text());ном_ҷадвал=Танзимот['identifiers'];기준=кишвар/Танзимот['source']/Танзимот['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
-        subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
-        мизбон=나라/'host/qemu'
+        subprocess.check_call([sys.executable,str(кишвар/'native-edition.py'),'check'])
+        мизбон=кишвар/'host/qemu'
         if мизбон.is_file():os.environ['QEMU_AARCH64']=str(мизбон)
     Абзорҳо=기준/Path(Танзимот.get('runner','Абзорҳо/иҷро_кардан_фармон.py')).parent
     sys.path.insert(0,str(Абзорҳо))
     def Хондан(Ном):
-        масир=Абзорҳо/(ном_ҷадвал.get(Ном,Ном)+'.py');кор_қимат=importlib.util.spec_from_file_location('test_'+Ном,str(масир));모듈=importlib.util.module_from_spec(кор_қимат);кор_қимат.loader.exec_module(모듈);return 모듈
+        масир=Абзорҳо/(ном_ҷадвал.get(Ном,Ном)+'.py');кор_қимат=importlib.util.spec_from_file_location('test_'+Ном,str(масир));Модул=importlib.util.module_from_spec(кор_қимат);кор_қимат.loader.exec_module(Модул);return Модул
     실행모듈=Хондан('иҷро_кардан_фармон');망모듈=Хондан('Шабака_кӯпрук');фармон=getattr(실행모듈,ном_ҷадвал.get('фармон','фармон'));кӯпрук_навъ=getattr(망모듈,ном_ҷадвал.get('Шабака_кӯпрук','Шабака_кӯпрук'))
     миёнбур_қимат_0a38607b=Танзимот.get('commands',{}).get('aliases',{'ipconfig':'아이피설정','ip':'суроғаи_IP','ping':'응답시험','route':'경로표','netstat':'통신현황','ps':'작업목록','top':'작업현황','free':'기억현황','df':'저장현황','uptime':'가동시간','poweroff':'전원끄기','help':'намоиш_додан_кӯмак'})
     sys.path.insert(0,str(기준/'tools'))
@@ -107,7 +107,7 @@ def порча():
                     전=저장값(тасдиқ_кардан('df','RAM only'));тасдиқ_кардан('echo disk-proof > sys-state.txt');후=저장값(тасдиқ_кардан(миёнбур_қимат_0a38607b['df'],'RAM only'))
                     assert 후[1]-전[1]==16384 and 후[4]-전[4]==1 and 후[3]-전[3]==11,(전,후)
                     тасдиқ_кардан('rm sys-state.txt');assert 저장값(восит('df'))==전
-                    ҳофиза_қимат=тасдиқ_кардан(миёнбур_қимат_0a38607b['free'],'AOT heap KiB total/used/free:','EL0 mapped KiB: 0');량=list(map(int,re.search(r'total/used/free: (\d+)/(\d+)/(\d+)',ҳофиза_қимат).groups()));assert 0<량[1]<=량[0] and 량[1]+량[2]==량[0]
+                    ҳофиза_қимат=тасдиқ_кардан(миёнбур_қимат_0a38607b['free'],'AOT heap KiB total/used/free:','EL0 mapped KiB: 0');адад=list(map(int,re.search(r'total/used/free: (\d+)/(\d+)/(\d+)',ҳофиза_қимат).groups()));assert 0<адад[1]<=адад[0] and адад[1]+адад[2]==адад[0]
                     тасдиқ_кардан(миёнбур_қимат_0a38607b['ps'],'kernel/shell');тасдиқ_кардан(миёнбур_қимат_0a38607b['uptime'],'seconds')
                     вазъият_маълумот=тасдиқ_кардан(миёнбур_қимат_0a38607b['top']+' -n 2','kernel/shell');assert вазъият_маълумот.count('PID SLOT STATE')==2,вазъият_маълумот
                     # Park a real EL0 editor in terminal 0, inspect it from terminal 1.

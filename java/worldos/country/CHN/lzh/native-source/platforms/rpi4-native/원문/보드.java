@@ -2,7 +2,7 @@
 /** ARM64 기계 경계. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class 보드 {
     public static native int 표시화소읽기(int 가로, int 세로);
-    public static native void 표시화소쓰기(int 가로, int 세로, int 색);
+    public static native void 표시화소쓰기(int 가로, int 세로, int 彩);
     public static native int 원격제어(int 종류, int 동작);
     public static native void 원격명령끝(int 상태);
     public static native void 원격대기(int 상태);
@@ -13,7 +13,7 @@ public final class 보드 {
     public static native int 화면준비();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native void 화면점(int 가로, int 세로, int 색);
+    public static native void 화면점(int 가로, int 세로, int 彩);
     public static native void 양보();
     public static native int 작업만들기(int 번호);
     public static native int 작업상태(int 번호);
@@ -25,7 +25,7 @@ public final class 보드 {
     public static native int 사용자파일실행();
     public static native int 리눅스파일실행();
     public static native int 인수바이트(int 번호, int 위치, int 값);
-    public static native int 터미널(int 동작);
+    public static native int 擬終端器(int 동작);
     public static native int 사용자제어(int 동작);
     public static native void 입출력전환(int 동작);
     public static native int 파일전송서비스(int 동작);

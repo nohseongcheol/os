@@ -38,5 +38,138 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "둘": "zboa",
+      "이름": "nu_m",
+      "하나": "oa_s",
+      "단어": "bourt",
+      "test_낱말": "test_bourt",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "단어": [
+      "bourt",
+      "wikt-native/Mòcheno",
+      {
+        "entry_language": "Mòcheno",
+        "form": "wort",
+        "language": "gmh",
+        "relation": "inherited"
+      }
+    ],
+    "둘": [
+      "zboa",
+      "wikt/two",
+      {
+        "entry_language": "Mòcheno",
+        "form": "zwei",
+        "language": "gmh",
+        "relation": "inherited"
+      }
+    ],
+    "이름": [
+      "nu'm",
+      "wikt/name",
+      {
+        "entry_language": "Mòcheno",
+        "form": "namo",
+        "language": "goh",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "oa's",
+      "wikt/one",
+      {
+        "entry_language": "Mòcheno",
+        "form": "ein",
+        "language": "gmh",
+        "relation": "derived"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Mòcheno/bourt": {
+      "url": "https://en.wiktionary.org/wiki/bourt#M%C3%B2cheno",
+      "language": "mhn"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_bourt",
+      "subject_role": "단어",
+      "attestation": [
+        "bourt",
+        "wikt-native/Mòcheno",
+        {
+          "entry_language": "Mòcheno",
+          "form": "wort",
+          "language": "gmh",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Mòcheno/bourt": {
+          "url": "https://en.wiktionary.org/wiki/bourt#M%C3%B2cheno",
+          "language": "mhn"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

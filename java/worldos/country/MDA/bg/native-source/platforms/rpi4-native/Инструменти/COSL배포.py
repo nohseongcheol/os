@@ -23,19 +23,19 @@ def хеширане_Файл(ПЪТ):
 def 점검():
     for Име in ('vendor/wolfssh', 'vendor/wolfssl', 'отдалечен_стойност/user_settings.h'):
         if (проект_корен / Име).exists():
-            raise SystemExit('COSL 배포 Спиране: 이전 GPL отдалечен_стойност 구현이 източник_дърво 트리에 남아 있습니다: ' + Име)
+            raise SystemExit('COSL Разпределение Спиране: 이전 GPL отдалечен_стойност 구현이 източник_дърво 트리에 남아 있습니다: ' + Име)
     кабелен_стойност = (проект_корен / 'мрежа_стек/кабелен_мрежа.c').read_text()
     if 'BSD-2-Clause AND BSD-4-Clause' not in кабелен_стойност or 'SPDX-License-Identifier: GPL' in кабелен_стойност:
-        raise SystemExit('COSL 배포 Спиране: BSD GENET 구현·고지 проверявам 필요')
+        raise SystemExit('COSL Разпределение Спиране: BSD GENET изпълнение·고지 проверявам 필요')
     for Име in ('LICENSE', 'THIRD_PARTY_NOTICES.md'):
         if not (хранилище_корен / Име).is_file():
-            raise SystemExit('COSL 배포 고지 없음: ' + Име)
+            raise SystemExit('COSL Разпределение 고지 없음: ' + Име)
     символ_стойност = subprocess.check_output(['aarch64-linux-gnu-nm', str(проект_корен / 'build/kernel.elf')]).decode()
     if re.search(r'\b(?:wolfSSH_|wolfSSL_|wc_[A-Z])\w*', символ_стойност):
-        raise SystemExit('COSL 배포 Спиране: 커널에 이전 GPL парола_стойност/SSH 심볼이 남아 있습니다. опитвам_повторно_стойност 빌드하세요.')
+        raise SystemExit('COSL Разпределение Спиране: 커널에 이전 GPL парола_стойност/SSH 심볼이 남아 있습니다. опитвам_повторно_стойност 빌드하세요.')
     for Име in ('assh_context_create', 'br_des_ct_cbcenc_run', 'br_sha256_init'):
         if not re.search(r'\b' + Име + r'$', символ_стойност, re.M):
-            raise SystemExit('COSL 대체 구현 누락: ' + Име)
+            raise SystemExit('COSL 대체 изпълнение 누락: ' + Име)
     with tempfile.TemporaryDirectory(dir=str(проект_корен / 'build')) as 임시:
         снимка_стойност = Path(임시) / 'kernel.img'
         subprocess.check_call(['aarch64-linux-gnu-objcopy', '-O', 'binary', str(проект_корен / 'build/kernel.elf'), str(снимка_стойност)])
@@ -53,8 +53,8 @@ def 점검():
 
 def обвързвам_участник():
     отчет_стойност = 점검()
-    배포 = проект_корен / 'dist'
-    배포.mkdir(exist_ok=True)
+    Разпределение = проект_корен / 'dist'
+    Разпределение.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='cosl-', dir=str(проект_корен / 'build')) as 임시:
         Група_стойност = Path(임시) / 'jkoros-native-relink'
         Група_стойност.mkdir()
@@ -129,13 +129,13 @@ This is a relink kit for one device image. Objects contain the same embedded dev
 key as that image. Keep personal development images and build/remote credentials
 out of public source uploads; provision appropriate images for recipients.
 ''')
-        цел = 배포 / 'jkoros-native-relink.tar.gz'
+        цел = Разпределение / 'jkoros-native-relink.tar.gz'
         임시압축 = Path(임시) / цел.name
         with tarfile.open(str(임시압축), 'w:gz') as Архив_стойност:
             Архив_стойност.add(str(Група_стойност), arcname=Група_стойност.name)
         임시압축.replace(цел)
     отчет_стойност['relink_archive_sha256'] = хеширане_Файл(цел)
-    (배포 / 'cosl-distribution.json').write_text(json.dumps(отчет_стойност, ensure_ascii=False, indent=2) + '\n')
+    (Разпределение / 'cosl-distribution.json').write_text(json.dumps(отчет_стойност, ensure_ascii=False, indent=2) + '\n')
     return цел
 
 

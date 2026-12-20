@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define ochmoq_fayl open
-#define Yaratish_fayl creat
-#define 파일자료읽기 read
-#define yozmoq_fayl_ma_lumotlar write
-#define yopmoq_fayl close
-#define izlamoq_fayl lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define olib_tashlamoq_fayl_kiritish_nom unlink
-#define to_plam_fayl_uzunlik ftruncate
-#define 파일저장확정 fsync
-#define 파일상태읽기 fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int ochmoq_fayl(const char *fayl_kiritish_nom, int ochmoq_Sozlamalar, ...);
+int Yaratish_fayl(const char *fayl_kiritish_nom, mode_t 허가);
+ssize_t 파일자료읽기(int 파일서술자, void *ma_lumotlar, size_t bayt_COUNT);
+ssize_t yozmoq_fayl_ma_lumotlar(int 파일서술자, const void *ma_lumotlar, size_t bayt_COUNT);
+int yopmoq_fayl(int 파일서술자);
+off_t izlamoq_fayl(int 파일서술자, off_t OFFSET_VALUE, int Project_ildiz);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int olib_tashlamoq_fayl_kiritish_nom(const char *fayl_kiritish_nom);
+int to_plam_fayl_uzunlik(int 파일서술자, off_t bayt_COUNT);
+int 파일저장확정(int 파일서술자);
+int 파일상태읽기(int 파일서술자, struct stat *holat_VALUE_e10195a1);
+int 파일서술자제어(int 파일서술자, int Buyruq, ...);
+#ifdef __cplusplus
+}
+#endif
 #define faqat_o_qish_uchun_VALUE O_RDONLY
 #define 쓰기전용 O_WRONLY
 #define o_qish_yozish_mumkin O_RDWR

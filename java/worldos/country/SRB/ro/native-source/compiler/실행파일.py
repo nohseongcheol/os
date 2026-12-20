@@ -14,17 +14,17 @@ def Clasă_intrare_nume(path):
     """Read this_class, accepting all current constant-pool tags."""
     from compilator import 자료읽기, 수정유티에프해독, eroare_la_compilare
     r = 자료읽기(Path(path).read_bytes())
-    if r.수('I') != 0xcafebabe:
+    if r.număr('I') != 0xcafebabe:
         raise eroare_la_compilare('Java Clasă_VALUE 표식이 아님: ' + str(path))
     r.Citire(4)
-    pool = [None] * r.수('H')
+    pool = [None] * r.număr('H')
     i = 1
     while i < len(pool):
-        tag = r.수('B')
+        tag = r.număr('B')
         if tag == 1:
-            pool[i] = 수정유티에프해독(r.Citire(r.수('H')))
+            pool[i] = 수정유티에프해독(r.Citire(r.număr('H')))
         elif tag in (7, 8, 16, 19, 20):
-            pool[i] = r.수('H')
+            pool[i] = r.număr('H')
         elif tag in (3, 4, 9, 10, 11, 12, 17, 18):
             r.Citire(4)
         elif tag in (5, 6):
@@ -33,11 +33,11 @@ def Clasă_intrare_nume(path):
         elif tag == 15:
             r.Citire(3)
         else:
-            raise eroare_la_compilare('알 수 없는 constantă_VALUE 종류: ' + str(tag))
+            raise eroare_la_compilare('알 număr 없는 constantă_VALUE tipar: ' + str(tag))
         i += 1
     r.Citire(2)
     try:
-        name = pool[pool[r.수('H')]]
+        name = pool[pool[r.număr('H')]]
     except (IndexError, TypeError):
         raise eroare_la_compilare('잘못된 Clasă_VALUE Nume referință')
     if not isinstance(name, str) or any(p in ('', '.', '..') for p in name.split('/')) or '\\' in name:
@@ -55,9 +55,9 @@ def crea_intrare(args):
     from compilator import eroare_la_compilare
     output = Path(args.output).absolute()
     if ':' in str(output):
-        raise eroare_la_compilare('executa_comandă Fișier 경로에는 Java Clasă_VALUE Cale 구분자인 콜론(:)을 사용할 수 없음')
+        raise eroare_la_compilare('executa_comandă Fișier 경로에는 Java Clasă_VALUE Cale 구분자인 콜론(:)을 사용할 număr 없음')
     if output.is_symlink():
-        raise eroare_la_compilare('출력은 심볼릭 링크일 수 없음')
+        raise eroare_la_compilare('출력은 심볼릭 링크일 număr 없음')
     inputs = [Path(p).resolve() for p in args.sources]
     dependencies = [Path(p).resolve() for p in args.classpath]
     if output.resolve() in inputs + dependencies:
@@ -86,7 +86,7 @@ def crea_intrare(args):
         for i, p in enumerate(inputs + dependencies):
             if p.is_dir():
                 if p == output.parent or p in output.parents:
-                    raise eroare_la_compilare('Rezultat 디렉터리를 포함한 입력 디렉터리는 사용할 수 없음')
+                    raise eroare_la_compilare('Rezultat 디렉터리를 포함한 intrare 디렉터리는 사용할 număr 없음')
                 dest = lib / ('dependency-' + str(i))
                 shutil.copytree(str(p), str(dest), symlinks=False)
                 paths.append(str(dest.relative_to(app)))
@@ -106,7 +106,7 @@ def crea_intrare(args):
                 shutil.copy2(str(p), str(dest))
                 paths.append(str(dest.relative_to(app)))
             else:
-                raise eroare_la_compilare('suport_VALUE 입력: .java, .class, .jar, Clasă_VALUE/리소스 디렉터리')
+                raise eroare_la_compilare('suport_VALUE intrare: .java, .class, .jar, Clasă_VALUE/리소스 디렉터리')
             if p.is_file():
                 digests[str(p)] = hashlib.sha256(p.read_bytes()).hexdigest()
         if sources:
@@ -120,7 +120,7 @@ def crea_intrare(args):
                 with zipfile.ZipFile(str(app / p)) as z:
                     found = found or entry_file in z.namelist()
         if not found:
-            raise eroare_la_compilare('intrare_p_VALUE 클래스를 찾을 수 없음: ' + args.entry)
+            raise eroare_la_compilare('intrare_p_VALUE 클래스를 찾을 număr 없음: ' + args.entry)
         if args.bundle_runtime:
             runtime = Path(args.bundle_runtime).resolve()
             if not (runtime / 'bin/java').is_file():

@@ -22,10 +22,10 @@ def Skep_afstands(Project_wortel, 번역기, Argief_nutsmiddel, Instellings, uit
     인수 = Instellings + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
                     '-I', Project_wortel / 'afstands_VALUE', '-I', Afvoer, '-I', beveiligde_dop,
                     '-I', wagwoord_VALUE / 'inc', '-I', wagwoord_VALUE / 'src', '-isystem', '/usr/include/newlib']
-    def 묶기(Naam, pad_Lys, 접두):
+    def 묶기(Naam, pad_Lys, Voorvoegsel):
         목적들 = []
         for Pad in pad_Lys:
-            bestemming_VALUE = Afvoer / (접두 + Pad.stem + '.o')
+            bestemming_VALUE = Afvoer / (Voorvoegsel + Pad.stem + '.o')
             uitvoer_bevel([번역기] + 인수 + ['-c', Pad, '-o', bestemming_VALUE])
             목적들.append(bestemming_VALUE)
         with tempfile.TemporaryDirectory(dir=str(Afvoer)) as 임시:

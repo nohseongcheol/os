@@ -4,6 +4,6 @@ package 한국어.자체;
 /** 한국어로 선언·던지기·잡기를 할 수 있는 শৃঙ্খলা_জমা_কৰক_বিফলতা. */
 public class শৃঙ্খলা_জমা_কৰক_বিফলতা extends java.lang.ArrayStoreException {
     public শৃঙ্খলা_জমা_কৰক_বিফলতা() { super(); }
-    public শৃঙ্খলা_জমা_কৰক_বিফলতা(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public শৃঙ্খলা_জমা_কৰক_বিফলতা(String বিৱৰণ) { super(বিৱৰণ); }
+    public String বিৱৰণ() { return getMessage(); }
 }

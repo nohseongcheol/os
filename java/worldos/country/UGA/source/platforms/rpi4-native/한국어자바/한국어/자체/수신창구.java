@@ -20,8 +20,8 @@ public final class 수신창구 {
         catch (RuntimeException kosa) { throw 예외변환.tekeleza_amri(kosa); }
     }
     public int namba_ya_kituo() { return 표준창구.getLocalPort(); }
-    public void 대기시간(int 밀리초) throws I_T_vighairi {
-        try { 표준창구.setSoTimeout(밀리초);
+    public void 대기시간(int millisekunde) throws I_T_vighairi {
+        try { 표준창구.setSoTimeout(millisekunde);
         } catch (java.io.IOException kosa) { throw 예외변환.I_T(kosa); }
         catch (RuntimeException kosa) { throw 예외변환.tekeleza_amri(kosa); }
     }

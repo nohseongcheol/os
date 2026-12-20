@@ -37,19 +37,19 @@ public final class Memorija_Fajlovi {
         Putanja[INDEX] = VALUE; return 0;
     }
     static int FIND_unos() {
-        for (int fajl_INDEX = 0; fajl_INDEX < fajl_COUNT; fajl_INDEX++) if (이름길이[fajl_INDEX] > 0 && 이름길이[fajl_INDEX] == 정규길이 && 접두(Naziv, fajl_INDEX * 64, 이름길이[fajl_INDEX], 정규, 정규길이)) return fajl_INDEX;
+        for (int fajl_INDEX = 0; fajl_INDEX < fajl_COUNT; fajl_INDEX++) if (이름길이[fajl_INDEX] > 0 && 이름길이[fajl_INDEX] == 정규길이 && Prefiks(Naziv, fajl_INDEX * 64, 이름길이[fajl_INDEX], 정규, 정규길이)) return fajl_INDEX;
         return -1;
     }
-    public static int Otvori(int 플래그) {
-        if (put_dužina == 0 || (플래그 & ~0x6c3) != 0 || (플래그 & 3) == 3) return -22;
+    public static int Otvori(int Zastavice) {
+        if (put_dužina == 0 || (Zastavice & ~0x6c3) != 0 || (Zastavice & 3) == 3) return -22;
         for (int Loop_INDEX = 0; Loop_INDEX < put_dužina; Loop_INDEX++) if (Putanja[Loop_INDEX] == 0) return -22;
-        if ((플래그 & 0x200) != 0 && (플래그 & 3) == 0) return -22;
+        if ((Zastavice & 0x200) != 0 && (Zastavice & 3) == 0) return -22;
         int mjera = normalizirati_VALUE(); if (mjera < 0) return mjera;
         if (FIND_Direktorij(정규길이) >= 0) return -21;
         mjera = ček_roditelj(); if (mjera < 0) return mjera;
         int Fajl = FIND_unos();
-        if (Fajl >= 0 && (플래그 & 0xc0) == 0xc0) return -17;
-        if (Fajl < 0 && (플래그 & 0x40) == 0) return -2;
+        if (Fajl >= 0 && (Zastavice & 0xc0) == 0xc0) return -17;
+        if (Fajl < 0 && (Zastavice & 0x40) == 0) return -2;
         int 서술자 = -1;
         for (int Loop_INDEX = 0; Loop_INDEX < 16; Loop_INDEX++) if (사용[Loop_INDEX] == 0) { 서술자 = Loop_INDEX; break; }
         if (서술자 < 0) return -24;
@@ -60,8 +60,8 @@ public final class Memorija_Fajlovi {
             for (int Loop_INDEX = 0; Loop_INDEX < 정규길이; Loop_INDEX++) Naziv[Fajl * 64 + Loop_INDEX] = 정규[Loop_INDEX];
             dužina_VALUE[Fajl] = 0;
         }
-        if ((플래그 & 0x200) != 0) dužina_VALUE[Fajl] = 0;
-        사용[서술자] = 1; cilj[서술자] = Fajl; Pozicija[서술자] = 0; metoda_mod[서술자] = 플래그;
+        if ((Zastavice & 0x200) != 0) dužina_VALUE[Fajl] = 0;
+        사용[서술자] = 1; cilj[서술자] = Fajl; Pozicija[서술자] = 0; metoda_mod[서술자] = Zastavice;
         Reference_COUNT[Fajl]++;
         return 서술자 + 3;
     }
@@ -133,7 +133,7 @@ public final class Memorija_Fajlovi {
     public static int 공개파일크기(int INDEX) { return INDEX >= 0 && INDEX < fajl_COUNT ? dužina_VALUE[INDEX] : -22; }
     static int[] 정규 = new int[64], trenutno_stavka = new int[64], Direktorij_naziv = new int[16 * 64], Direktorij_dužina = new int[16];
     static int 정규길이, trenutno_dužina;
-    static boolean 접두(int[] 이름들, int Pokreni, int put_VALUE, int[] 앞, int prored_put) {
+    static boolean Prefiks(int[] 이름들, int Pokreni, int put_VALUE, int[] 앞, int prored_put) {
         if (put_VALUE < prored_put) return false;
         for (int Loop_INDEX = 0; Loop_INDEX < prored_put; Loop_INDEX++) if (이름들[Pokreni + Loop_INDEX] != 앞[Loop_INDEX]) return false;
         return true;
@@ -160,7 +160,7 @@ public final class Memorija_Fajlovi {
     }
     static int FIND_Direktorij(int unos_COUNT) {
         if (unos_COUNT == 0) return 0;
-        for (int Loop_INDEX = 1; Loop_INDEX < 16; Loop_INDEX++) if (Direktorij_dužina[Loop_INDEX] == unos_COUNT && 접두(Direktorij_naziv, Loop_INDEX * 64, unos_COUNT, 정규, unos_COUNT)) return Loop_INDEX;
+        for (int Loop_INDEX = 1; Loop_INDEX < 16; Loop_INDEX++) if (Direktorij_dužina[Loop_INDEX] == unos_COUNT && Prefiks(Direktorij_naziv, Loop_INDEX * 64, unos_COUNT, 정규, unos_COUNT)) return Loop_INDEX;
         return -1;
     }
     static int ček_roditelj() {
@@ -189,12 +189,12 @@ public final class Memorija_Fajlovi {
     public static int ukloniti_Direktorij() {
         int 처리값 = normalizirati_VALUE(); if (처리값 < 0) return 처리값;
         int 폴더번호 = FIND_Direktorij(정규길이); if (폴더번호 < 0) return -2; if (폴더번호 == 0) return -16;
-        if (trenutno_dužina == 정규길이 && 접두(trenutno_stavka, 0, trenutno_dužina, 정규, 정규길이)) return -16;
+        if (trenutno_dužina == 정규길이 && Prefiks(trenutno_stavka, 0, trenutno_dužina, 정규, 정규길이)) return -16;
         for (int Loop_INDEX = 0; Loop_INDEX < fajl_COUNT; Loop_INDEX++) {
-            if (이름길이[Loop_INDEX] > 정규길이 && 접두(Naziv, Loop_INDEX * 64, 이름길이[Loop_INDEX], 정규, 정규길이) && Naziv[Loop_INDEX * 64 + 정규길이] == '/') return -39;
+            if (이름길이[Loop_INDEX] > 정규길이 && Prefiks(Naziv, Loop_INDEX * 64, 이름길이[Loop_INDEX], 정규, 정규길이) && Naziv[Loop_INDEX * 64 + 정규길이] == '/') return -39;
         }
         for (int Loop_INDEX = 0; Loop_INDEX < 16; Loop_INDEX++) {
-            if (Direktorij_dužina[Loop_INDEX] > 정규길이 && 접두(Direktorij_naziv, Loop_INDEX * 64, Direktorij_dužina[Loop_INDEX], 정규, 정규길이) && Direktorij_naziv[Loop_INDEX * 64 + 정규길이] == '/') return -39;
+            if (Direktorij_dužina[Loop_INDEX] > 정규길이 && Prefiks(Direktorij_naziv, Loop_INDEX * 64, Direktorij_dužina[Loop_INDEX], 정규, 정규길이) && Direktorij_naziv[Loop_INDEX * 64 + 정규길이] == '/') return -39;
         }
         Direktorij_dužina[폴더번호] = 0; return 0;
     }
@@ -208,7 +208,7 @@ public final class Memorija_Fajlovi {
         이름길이[원본번호] = 정규길이; for (int Loop_INDEX = 0; Loop_INDEX < 정규길이; Loop_INDEX++) Naziv[원본번호 * 64 + Loop_INDEX] = 정규[Loop_INDEX]; return 0;
     }
     static int unos_START(int[] podaci_niz, int 시작점, int unos_COUNT) {
-        if (!접두(podaci_niz, 시작점, unos_COUNT, 정규, 정규길이)) return -1;
+        if (!Prefiks(podaci_niz, 시작점, unos_COUNT, 정규, 정규길이)) return -1;
         int START_položaj = 정규길이;
         if (START_položaj > 0) { if (unos_COUNT <= START_položaj || podaci_niz[시작점 + START_položaj] != '/') return -1; START_položaj++; }
         if (unos_COUNT <= START_položaj) return -1;

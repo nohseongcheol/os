@@ -30,3 +30,7 @@ extern "C" uintptr_t 시플플시험(void) {
     if (ଖୋଲିବା_ଫାଇଲ୍("../금지", ରିଡ଼୍_ଓନ୍ଲି_ମୂଲ୍ୟ) != -1) return 19;
     return 0;
 }
+
+extern "C" {
+extern __typeof__(시플플시험) cpp_test __attribute__((alias("시플플시험")));
+}

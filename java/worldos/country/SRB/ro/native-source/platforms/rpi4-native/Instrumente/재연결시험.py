@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""배포 자료만으로 LGPL 재연결과 수정한 TinyCC의 real_date 게스트 실행을 검사한다."""
+"""Distribuție 자료만으로 LGPL 재연결과 수정한 TinyCC의 real_date 게스트 실행을 검사한다."""
 import argparse
 import hashlib
 import json
@@ -71,10 +71,10 @@ def Pornește():
                 return stare_de_așteptare(afișa_VALUE, 처음)
             try:
                 stare_de_așteptare()
-                시험 = '#include <파일규약.h>\n#if JKOROS_RELINK_TEST != 2026\n#error Modified_TinyCC_required\n#endif\nint main(void){const char s[]="LGPL_RELINKED_TINYCC_2026\\n";return scriere_Fișier_date(1,s,sizeof(s)-1)==sizeof(s)-1?0:1;}\n'.encode()
+                Teste = '#include <파일규약.h>\n#if JKOROS_RELINK_TEST != 2026\n#error Modified_TinyCC_required\n#endif\nint main(void){const char s[]="LGPL_RELINKED_TINYCC_2026\\n";return scriere_Fișier_date(1,s,sizeof(s)-1)==sizeof(s)-1?0:1;}\n'.encode()
                 trimite('load /relink.c', b'hex> ')
-                for index_de_poziție in range(0, len(시험), 64):
-                    trimite(시험[index_de_poziție:index_de_poziție+64].hex(), b'hex> ')
+                for index_de_poziție in range(0, len(Teste), 64):
+                    trimite(Teste[index_de_poziție:index_de_poziție+64].hex(), b'hex> ')
                 assert b'LOADED' in trimite('.')
                 KR = trimite('cc /relink.c -o /relink')
                 assert b'Compiled native ARM64 ELF' in KR, KR

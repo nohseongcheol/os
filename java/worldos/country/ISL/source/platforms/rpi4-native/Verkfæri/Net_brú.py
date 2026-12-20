@@ -73,10 +73,10 @@ class Net_brú:
     def 실행틀(자신, pakki_gögn):
         자신.upplýsingatækni_Í_bið[1] += struct.pack('!I', len(pakki_gögn)) + pakki_gögn
 
-    def spor_pakki(자신, 방향, pakki_gögn):
+    def spor_pakki(자신, átt, pakki_gögn):
         if not 자신.fanga or len(pakki_gögn)<20: return
         OFFSET_VALUE=(pakki_gögn[0]&15)*4
-        færsla_VALUE={'time':time.monotonic(),'direction':방향,'bytes':len(pakki_gögn),'protocol':pakki_gögn[9]}
+        færsla_VALUE={'time':time.monotonic(),'direction':átt,'bytes':len(pakki_gögn),'protocol':pakki_gögn[9]}
         if pakki_gögn[9]==6 and len(pakki_gögn)>=OFFSET_VALUE+20:
             원본자료,endastaður_gögn_slóð,röð_númer,확인번호,afbrigði_Background_Intelligent_Transfer_Service,Gluggi=struct.unpack_from('!HHIIHH',pakki_gögn,OFFSET_VALUE)
             færsla_VALUE.update(source=원본자료,destination=endastaður_gögn_slóð,seq=röð_númer,ack=확인번호,flags=afbrigði_Background_Intelligent_Transfer_Service&255,window=Gluggi,

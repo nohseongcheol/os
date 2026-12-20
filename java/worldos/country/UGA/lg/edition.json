@@ -10,7 +10,7 @@
     "NNONO/Workspace.java",
     "NNONO/SystemCalls.java"
   ],
-  "messages": "messages.properties",
+  "messages": "Bubaka_bwa_sisitemu.properties",
   "examples": "Tterekero",
   "posix": "posix-UGA/SystemCalls.h",
   "identifiers": {
@@ -41,7 +41,7 @@
     "label": "Bulambe",
     "line": "line",
     "load": "load",
-    "messages": "messages",
+    "messages": "Bubaka_bwa_sisitemu",
     "mode": "mode",
     "name": "Linnya",
     "open": "Bikkula",
@@ -74,6 +74,16 @@
     "workspace": "Workspace",
     "write": "write"
   },
+  "posix_identifiers": {
+    "open": "Bikkula",
+    "read": "SystemCalls_read",
+    "write": "SystemCalls_write",
+    "close": "Bikka",
+    "seek": "seek",
+    "sync": "SystemCalls_sync",
+    "remove": "Luggyemu",
+    "connect": "SystemCalls_connect"
+  },
   "untranslated": [
     "action",
     "address",
@@ -95,7 +105,6 @@
     "key",
     "line",
     "load",
-    "messages",
     "mode",
     "output",
     "parser",

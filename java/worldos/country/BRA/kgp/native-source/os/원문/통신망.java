@@ -140,9 +140,9 @@ public final class 통신망 {
         int 다음 = (주소 & 망경계) == (내주소 & 망경계) ? 주소 : 관문;
         if (다음 == 찾은주소) return 0;
         찾을주소 = 다음;
-        int 시작 = 장치.밀리초(), 다음요청 = 시작;
-        while (장치.밀리초() - 시작 < 1000) {
-            if (장치.밀리초() - 다음요청 >= 0) { 주소요청(다음); 다음요청 += 300; }
+        int 시작 = 장치.mĩrisigũnu(), 다음요청 = 시작;
+        while (장치.mĩrisigũnu() - 시작 < 1000) {
+            if (장치.mĩrisigũnu() - 다음요청 >= 0) { 주소요청(다음); 다음요청 += 300; }
             확인();
             if (찾은주소 == 다음) return 0;
             장치.잠시양보();
@@ -173,7 +173,7 @@ public final class 통신망 {
     static int 받기(int 손잡이, int[] 자료, int 용량, int 제한) {
         int 칸 = 번호(손잡이);
         if (칸 < 0) return -9;
-        int 시작 = 장치.밀리초();
+        int 시작 = 장치.mĩrisigũnu();
         while (true) {
             확인();
             int 길이 = 받은길이[칸];
@@ -184,7 +184,7 @@ public final class 통신망 {
                 return 길이;
             }
             if (제한 == 0) return -11;
-            if (장치.밀리초() - 시작 >= 제한) return -110;
+            if (장치.mĩrisigũnu() - 시작 >= 제한) return -110;
             장치.잠시양보();
         }
     }

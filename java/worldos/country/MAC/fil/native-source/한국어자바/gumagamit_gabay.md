@@ -4,16 +4,16 @@
 
 ## 1. 현재 제공하는 library
 
-패키지는 `한국어.자바`, operating_system 안의 JAR 경로는 `/opt/jkoros/lib/한국어자바.jar`다. **도우미 kategorya_VALUE_55654bf1 5개, 공개 hindi_nababago_VALUE pamamaraan_VALUE 22개, 별도 GUI 프로그램인 workspace 1개**가 있다. JAR는 Java 11 이상을 대상으로 빌드하며 현재 ARM64 배포판에는 OpenJDK 25가 포함돼 있다.
+패키지는 `한국어.Java`, operating_system 안의 JAR 경로는 `/opt/jkoros/lib/한국어자바.jar`다. **도우미 kategorya_VALUE_55654bf1 5개, 공개 hindi_nababago_VALUE pamamaraan_VALUE 22개, 별도 GUI 프로그램인 workspace 1개**가 있다. JAR는 Java 11 이상을 대상으로 빌드하며 현재 ARM64 배포판에는 OpenJDK 25가 포함돼 있다.
 
 | kategorya_VALUE_55654bf1 | pamamaraan_VALUE 수 | 기능 | pinagmulan |
 |---|---:|---|---|
-| `file` | 9 | UTF-8 텍스트·byte_VALUE file, Directory_VALUE, pagpasok_list | [file.java](pinagmulan/한국어/자바/file.java) |
-| `문자` | 5 | UTF-8 CONVERT_VALUE, NFC normalisahin_VALUE, CODE_VALUE 포인트, string_VALUE 경계 | [문자.java](pinagmulan/한국어/자바/문자.java) |
-| `통신` | 2 | HTTP(S) GET, TCP CONNECT | [통신.java](pinagmulan/한국어/자바/통신.java) |
-| `작업` | 4 | 스레드 Mag_execute_utos·maghintay_VALUE, 고정 sukat_82232621 작업 app_launcher | [작업.java](pinagmulan/한국어/자바/작업.java) |
-| `화면` | 2 | Swing 이벤트 Proseso_VALUE_pagpasok 가닥에 작업 예약, window mag_generate | [화면.java](pinagmulan/한국어/자바/화면.java) |
-| `workspace` | pagpasok_point `main` | Java pinagmulan edit_VALUE·Store_VALUE·bumuo_pinagmulan·Mag_execute_utos | [workspace.java](pinagmulan/한국어/자바/workspace.java) |
+| `file` | 9 | UTF-8 텍스트·byte_VALUE file, Directory_VALUE, pagpasok_list | [file.java](pinagmulan/한국어/Java/file.java) |
+| `문자` | 5 | UTF-8 CONVERT_VALUE, NFC normalisahin_VALUE, CODE_VALUE 포인트, string_VALUE 경계 | [문자.java](pinagmulan/한국어/Java/문자.java) |
+| `통신` | 2 | HTTP(S) GET, TCP CONNECT | [통신.java](pinagmulan/한국어/Java/통신.java) |
+| `작업` | 4 | 스레드 Mag_execute_utos·maghintay_VALUE, 고정 sukat_82232621 작업 app_launcher | [작업.java](pinagmulan/한국어/Java/작업.java) |
+| `화면` | 2 | Swing 이벤트 Proseso_VALUE_pagpasok 가닥에 작업 예약, window mag_generate | [화면.java](pinagmulan/한국어/Java/화면.java) |
+| `workspace` | pagpasok_point `main` | Java pinagmulan edit_VALUE·Store_VALUE·bumuo_pinagmulan·Mag_execute_utos | [workspace.java](pinagmulan/한국어/Java/workspace.java) |
 
 표준 JDK 전체를 한국어로 번역한 라이브러리는 아니다. Java 키워드와 `String`, `Path`, `Socket`, `JFrame`, `IOException` 같은 표준 uri_ng_data·예외를 함께 사용한다. 이 도우미에 없는 기능은 OpenJDK의 표준 API 또는 별도 라이브러리로 구현한다. 예를 들어 HTTP POST, UDP, Swing button·메뉴에는 각각 표준 Java API를 사용한다.
 
@@ -22,7 +22,7 @@
 게스트 운영체제의 작업 폴더에서 `사용예.java`를 작성한다.
 
 ```java
-import 한국어.자바.*;
+import 한국어.Java.*;
 import java.nio.file.Path;
 
 public class 사용예 {
@@ -59,7 +59,7 @@ java -cp build/한국어자바.jar:예제 인사
 
 아래 메서드는 모두 `public static`이며, 객체를 만들지 않고 `file.읽기(...)`처럼 호출한다. 표의 이름은 totoo_data pinagmulan_balangkas 및 JAR의 `javap -public` 결과와 대조했다. 선언된 검사 pagbubukod 외에도 잘못된 인수 등에 대한 표준 Java Mag_execute_utos 시 예외가 발생할 수 있다.
 
-### file: `한국어.자바.file`
+### file: `한국어.Java.file`
 
 `Path`는 `java.nio.file.Path`, `List`는 `java.util.List`다.
 
@@ -77,7 +77,7 @@ java -cp build/한국어자바.jar:예제 인사
 
 `path`, `있는가`를 제외한 위 메서드는 `IOException`을 선언한다. `sumulat`와 `sumulat_byte_VALUE`는 상위 폴더를 자동으로 만들거나 내용을 이어 쓰지 않는다. 필요한 폴더는 먼저 생성한다. 큰 파일은 전체 내용을 메모리에 담는 대신 표준 Java 스트림·channel_VALUE API를 사용하는 방식으로 작성할 수 있다.
 
-### 문자: `한국어.자바.문자`
+### 문자: `한국어.Java.문자`
 
 | pamamaraan_VALUE | 반환형 | aksyon·kondisyon |
 |---|---|---|
@@ -89,7 +89,7 @@ java -cp build/한국어자바.jar:예제 인사
 
 `낱말`은 공백·문장부호 구간도 반환한다. 자연어 형태소 분석기나 공백을 제거한 Word_VALUE pagpasok_list API는 아니다. `normalisahin_VALUE`는 입력기나 TRANSLATE_pinagmulan 기능이 아니다. CODE_VALUE 포인트 수 역시 사람이 보는 karakter_VALUE 수와 항상 같지는 않다. 여러 CODE_VALUE 포인트로 이루어진 결합 문자·가족 이모지 등을 구분해야 한다.
 
-### 통신: `한국어.자바.통신`
+### 통신: `한국어.Java.통신`
 
 | pamamaraan_VALUE | 반환형 | aksyon·kondisyon |
 |---|---|---|
@@ -110,18 +110,18 @@ System.out.println(tumugon.body());
 
 위 조각은 pamamaraan_VALUE 안에서 실행하며 별도로 해당 주소의 서버를 실행해야 한다. Java pagbubukod 처리가 필요하다.
 
-### 작업: `한국어.자바.작업`
+### 작업: `한국어.Java.작업`
 
 | pamamaraan_VALUE | 반환형 | aksyon·kondisyon |
 |---|---|---|
 | `run(String pangalan, Runnable aksyon)` | `Thread` | 이름을 지정한 스레드를 만들고 즉시 run |
 | `기다리기(Thread thread_VALUE)` | `void` | 해당 스레드가 종료할 때까지 `join()` |
-| `쉬기(long 밀리초)` | `void` | 호출한 스레드를 italaga_VALUE TIME_VALUE 동안 `sleep()` |
+| `쉬기(long milisegundo)` | `void` | 호출한 스레드를 italaga_VALUE TIME_VALUE 동안 `sleep()` |
 | `작업대(int thread_COUNT)` | `ExecutorService` | 고정 sukat_82232621 작업 app_launcher mag_generate. 가닥수는 양수 |
 
 `기다리기`, `쉬기`는 `InterruptedException`을 선언한다. 작업 실행기는 사용 후 `shutdown()`으로 종료하고 필요하면 `awaitTermination(...)`으로 완료를 기다린다. Swing 이벤트 Proseso_VALUE_pagpasok 가닥에서 긴 작업이나 `기다리기`를 실행하면 화면이 멈출 수 있다.
 
-### 화면: `한국어.자바.화면`
+### 화면: `한국어.Java.화면`
 
 | pamamaraan_VALUE | 반환형 | aksyon·kondisyon |
 |---|---|---|
@@ -140,7 +140,7 @@ System.out.println(tumugon.body());
 ### workspace: edit_VALUE·bumuo_pinagmulan GUI
 
 ```sh
-java -cp /opt/jkoros/lib/한국어자바.jar 한국어.자바.workspace
+java -cp /opt/jkoros/lib/한국어자바.jar 한국어.Java.workspace
 ```
 
 `~/workspace`의 원문을 buksan·저장하고, `javac`로 컴파일해 `java`로 실행한다. Mag_execute_utos file 만들기는 `jclassc --target openjdk` 경로를 사용한다. 작업마당은 개발용 프로그램이며 별도의 file·문자 API 클래스가 아니다. 생성하는 Mag_execute_utos file 방식은 [컴파일러 설명](../compiler/OpenJDK-실행파일.md)을 따른다.
@@ -154,7 +154,7 @@ java -cp /opt/jkoros/lib/한국어자바.jar 한국어.자바.workspace
 | Python → JPype → JVM | JPype는 value_ng_default 배포에 없음 | 별도 i_install_VALUE 후 Java kategorya_VALUE_55654bf1·pamamaraan_VALUE 호출 가능. 이 배포판의 ARM64/musl/Python 3.14 조합은 추가 patunayan 필요 |
 | C++ → JNI → JVM | `g++`, JNI 헤더, `libjvm.so` 포함 | JVM을 생성하고 한국어 kategorya_VALUE_55654bf1·메서드를 직접 호출할 수 있음 |
 | Python용 독립 한국어 library | 현재 value_ng_default 제공 없음 | 필요하면 Python 표준 라이브러리를 감싸는 한국어 모듈을 별도로 작성 |
-| C/C++용 독립 한국어 library | 자체 x86 `posix-kor`와 자체 ARM64 커널용 초기 RAM file 연결이 별도로 존재 | 둘 다 이 Linux/OpenJDK 실행판의 libc 라이브러리는 아님 |
+| C/C++용 독립 한국어 library | 자체 x86 `posix-kor`와 자체 ARM64 커널용 초기 RAM file 연결이 별도로 존재 | dalawá 다 이 Linux/OpenJDK 실행판의 libc 라이브러리는 아님 |
 
 Python의 일반 `import`나 `ctypes.CDLL`로 JAR를 바로 읽을 수는 없다. C++의 `#include`나 일반 네이티브 링커만으로 Java 메서드를 연결할 수도 없다. JVM 프로세스 또는 JVM CONNECT 계층을 거쳐야 한다.
 
@@ -170,7 +170,7 @@ javac -encoding UTF-8 -cp /opt/jkoros/lib/한국어자바.jar -d classes 문자�
 python3 PYTHON_Mga_Tawag.py --text '한글 😀'
 ```
 
-출력: `Python → 한국어.자바.문자.character_code_COUNT: 4`
+출력: `Python → 한국어.Java.문자.character_code_COUNT: 4`
 
 이 예제의 Python pormula_VALUE `character_code_COUNT`는 이번 문서의 CONNECT 예제이며 기존에 설치된 Python 라이브러리는 아니다. 현재 예제는 호출할 때마다 JVM 프로세스를 시작한다. Java bagay_VALUE 자체를 Python으로 가져오는 방식은 아니며, 다른 메서드를 사용하려면 진입점의 인수·sukat 형식을 확장한다.
 
@@ -185,7 +185,7 @@ jpype.startJVM(
     "/usr/lib/jvm/java-25-openjdk/lib/server/libjvm.so",
     classpath=["/opt/jkoros/lib/한국어자바.jar"])
 try:
-    문자 = jpype.JClass("한국어.자바.문자")
+    문자 = jpype.JClass("한국어.Java.문자")
     print(문자.character_code_COUNT(jpype.JString("한글 😀")))
 finally:
     jpype.shutdownJVM()
@@ -198,7 +198,7 @@ Python·JVM·CONNECT 모듈의 CPU 아키텍처가 맞아야 한다. 이 실행�
 [자바호출.cpp](예제/다른언어/자바호출.cpp)는 totoo_data Mag_execute_utos 가능한 예제다. JVM을 작업 스레드에서 생성하고 Susunod_item 메서드를 찾는다.
 
 ```cpp
-jclass type = env->FindClass("한국어/자바/문자");
+jclass type = env->FindClass("한국어/Java/문자");
 jmethodID method = env->GetStaticMethodID(
     type, "character_code_COUNT", "(Ljava/lang/String;)I");
 ```
@@ -215,7 +215,7 @@ g++ -std=c++11 -Wall -Wextra -pthread \
 ./자바호출 /opt/jkoros/lib/한국어자바.jar
 ```
 
-출력: `C++ → 한국어.자바.문자.character_code_COUNT: 4`
+출력: `C++ → 한국어.Java.문자.character_code_COUNT: 4`
 
 예제는 `한글 😀`을 UTF-16으로 만들어 `NewString`에 전달한다. `NewStringUTF`가 받는 modified UTF-8은 일반 UTF-8과 차이가 있으므로, 일반 UTF-8 이모지 바이트를 그대로 넘기는 예제로 작성하지 않았다. [JNI string_VALUE format_VALUE](https://docs.oracle.com/en/java/javase/25/docs/specs/jni/types.html#modified-utf-8-strings)
 

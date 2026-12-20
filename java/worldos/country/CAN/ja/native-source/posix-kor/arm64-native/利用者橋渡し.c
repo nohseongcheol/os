@@ -5,31 +5,31 @@
 static int エラーコード;
 int *pk_errno_location(void) { return &エラーコード; }
 static intptr_t 検査済み(intptr_t 結果) { if (結果 < 0) { エラーコード = -結果; return -1; } return 結果; }
-int pk_open(const char *path, int flags, ...) { return 検査済み(利用者呼出(3, (uintptr_t)path, flags, 0, 0, 0, 0)); }
-入出力結果型 pk_read(int fd, void *p, size_t n) { return 検査済み(利用者呼出(2, fd, (uintptr_t)p, n, 0, 0, 0)); }
-入出力結果型 pk_write(int fd, const void *p, size_t n) { return 検査済み(利用者呼出(1, fd, (uintptr_t)p, n, 0, 0, 0)); }
-int pk_close(int fd) { return 検査済み(利用者呼出(4, fd, 0, 0, 0, 0, 0)); }
-ファイル変位量型 pk_lseek(int fd, ファイル変位量型 offset, int origin) { return 検査済み(利用者呼出(5, fd, offset, origin, 0, 0, 0)); }
-int pk_unlink(const char *path) { return 検査済み(利用者呼出(11, (uintptr_t)path, 0, 0, 0, 0, 0)); }
-int pk_ftruncate(int fd, ファイル変位量型 size) { return 検査済み(利用者呼出(10, fd, size, 0, 0, 0, 0)); }
-int pk_fsync(int fd) { return 検査済み(利用者呼出(12, fd, 0, 0, 0, 0, 0)); }
-int pk_size(int fd) { return 検査済み(利用者呼出(9, fd, 0, 0, 0, 0, 0)); }
-int pk_socket(int domain, int type, int protocol) { return 検査済み(利用者呼出(32, domain, type, protocol, 0, 0, 0)); }
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length) {
-    return 検査済み(利用者呼出(33, fd, (uintptr_t)address, length, 0, 0, 0));
+int pk_open(const char *経路, int 設定値開放, ...) { return 検査済み(利用者呼出(3, (uintptr_t)経路, 設定値開放, 0, 0, 0, 0)); }
+入出力結果型 pk_read(int ファイル記述子, void *データ位置, size_t n) { return 検査済み(利用者呼出(2, ファイル記述子, (uintptr_t)データ位置, n, 0, 0, 0)); }
+入出力結果型 pk_write(int ファイル記述子, const void *データ位置, size_t n) { return 検査済み(利用者呼出(1, ファイル記述子, (uintptr_t)データ位置, n, 0, 0, 0)); }
+int pk_close(int ファイル記述子) { return 検査済み(利用者呼出(4, ファイル記述子, 0, 0, 0, 0, 0)); }
+ファイル変位量型 pk_lseek(int ファイル記述子, ファイル変位量型 変位量値, int 原点位置移動) { return 検査済み(利用者呼出(5, ファイル記述子, 変位量値, 原点位置移動, 0, 0, 0)); }
+int pk_unlink(const char *経路) { return 検査済み(利用者呼出(11, (uintptr_t)経路, 0, 0, 0, 0, 0)); }
+int pk_ftruncate(int ファイル記述子, ファイル変位量型 容量) { return 検査済み(利用者呼出(10, ファイル記述子, 容量, 0, 0, 0, 0)); }
+int pk_fsync(int ファイル記述子) { return 検査済み(利用者呼出(12, ファイル記述子, 0, 0, 0, 0, 0)); }
+int pk_size(int ファイル記述子) { return 検査済み(利用者呼出(9, ファイル記述子, 0, 0, 0, 0, 0)); }
+int pk_socket(int 番地体系, int 通信方式, int 転送通信規約) { return 検査済み(利用者呼出(32, 番地体系, 通信方式, 転送通信規約, 0, 0, 0)); }
+int pk_bind(int ファイル記述子, const struct pk_sockaddr *番地, pk_socklen_t 長さ) {
+    return 検査済み(利用者呼出(33, ファイル記述子, (uintptr_t)番地, 長さ, 0, 0, 0));
 }
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length) {
-    return 検査済み(利用者呼出(34, fd, (uintptr_t)buffer, count, flags, (uintptr_t)address, length));
+intptr_t pk_sendto(int ファイル記述子, const void *データ, size_t バイト個数, int 設定値, const struct pk_sockaddr *番地, pk_socklen_t 長さ) {
+    return 検査済み(利用者呼出(34, ファイル記述子, (uintptr_t)データ, バイト個数, 設定値, (uintptr_t)番地, 長さ));
 }
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length) {
-    return 検査済み(利用者呼出(35, fd, (uintptr_t)buffer, count, flags, (uintptr_t)address, (uintptr_t)length));
+intptr_t pk_recvfrom(int ファイル記述子, void *データ, size_t バイト個数, int 設定値, struct pk_sockaddr *番地, pk_socklen_t *長さ) {
+    return 検査済み(利用者呼出(35, ファイル記述子, (uintptr_t)データ, バイト個数, 設定値, (uintptr_t)番地, (uintptr_t)長さ));
 }
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length) {
-    return 検査済み(利用者呼出(36, fd, (uintptr_t)address, (uintptr_t)length, 0, 0, 0));
+int pk_getsockname(int ファイル記述子, struct pk_sockaddr *番地, pk_socklen_t *長さ) {
+    return 検査済み(利用者呼出(36, ファイル記述子, (uintptr_t)番地, (uintptr_t)長さ, 0, 0, 0));
 }
-int pk_connect(int fd,const struct pk_sockaddr *address,pk_socklen_t length){return 検査済み(利用者呼出(37,fd,(uintptr_t)address,length,0,0,0));}
-int pk_listen(int fd,int backlog){return 検査済み(利用者呼出(38,fd,backlog,0,0,0,0));}
-int pk_accept(int fd,struct pk_sockaddr *address,pk_socklen_t *length){return 検査済み(利用者呼出(39,fd,(uintptr_t)address,(uintptr_t)length,0,0,0));}
+int pk_connect(int ファイル記述子,const struct pk_sockaddr *番地,pk_socklen_t 長さ){return 検査済み(利用者呼出(37,ファイル記述子,(uintptr_t)番地,長さ,0,0,0));}
+int pk_listen(int ファイル記述子,int 待機中個数){return 検査済み(利用者呼出(38,ファイル記述子,待機中個数,0,0,0,0));}
+int pk_accept(int ファイル記述子,struct pk_sockaddr *番地,pk_socklen_t *長さ){return 検査済み(利用者呼出(39,ファイル記述子,(uintptr_t)番地,(uintptr_t)長さ,0,0,0));}
 
 /* 日本語 공개 함수의 実際データ EL0 実装. 구조체는 SVC에서 値複写·검증한다. */
 int 通信端点作成(int 番地体系,int 通信方式,int 転送通信規約) {

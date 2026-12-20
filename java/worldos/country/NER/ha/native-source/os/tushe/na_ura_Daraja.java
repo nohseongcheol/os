@@ -21,7 +21,7 @@ public final class na_ura_Daraja {
     public static native void Shirya_Mai_anfani_da_kwamfuta_Shiri();
     public static native void Mai_anfani_da_kwamfuta_Share_TOC();
     public static native int Gudanar_da_Mai_anfani_da_kwamfuta_Shiri(int Mashigar_bayanai_imel, int 스택주소);
-    public static native int 밀리초();
+    public static native int millisakan();
     public static native int 사용자남은밀리초();
     public static native int 실행묶음();
     public static native int 실행묶음크기();

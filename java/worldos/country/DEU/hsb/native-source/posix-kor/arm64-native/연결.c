@@ -24,12 +24,12 @@ static int path_set(const char *path) {
         if (result(jfs_path_byte(i, (unsigned char)path[i])) < 0) return -1;
     return 0;
 }
-int pk_open(const char *path, int flags, ...) {
+int Dataju_wočinić(const char *path, int flags, ...) {
     // 현재 파일에는 접근권한 메타데이터가 없다. 가변 mode 인수는 저장하지 않는다.
     if (path_set(path) < 0) return -1;
     return result(jfs_open(flags));
 }
-입출력결과형 pk_read(int fd, void *buffer, size_t count) {
+입출력결과형 파일자료읽기(int fd, void *buffer, size_t count) {
     if (count > INTPTR_MAX) return result(-22);
     if (!buffer && count) return result(-14);
     if (!count) return result(jfs_seek(fd, 0, 1)) < 0 ? -1 : 0;
@@ -43,7 +43,7 @@ int pk_open(const char *path, int flags, ...) {
     }
     return done;
 }
-입출력결과형 pk_write(int fd, const void *buffer, size_t count) {
+입출력결과형 파일자료쓰기(int fd, const void *buffer, size_t count) {
     if (count > INTPTR_MAX) return result(-22);
     if (!buffer && count) return result(-14);
     if (!count) return result(jfs_seek(fd, 0, 1)) < 0 ? -1 : 0;
@@ -56,29 +56,29 @@ int pk_open(const char *path, int flags, ...) {
     }
     return done;
 }
-int pk_close(int fd) { return result(jfs_close(fd)); }
-파일위치형 pk_lseek(int fd, 파일위치형 offset, int origin) {
+int 파일닫기(int fd) { return result(jfs_close(fd)); }
+파일위치형 파일위치옮기기(int fd, 파일위치형 offset, int origin) {
     if (offset < -16384 || offset > 16384) return result(-22);
     return result(jfs_seek(fd, (int32_t)offset, origin));
 }
-int pk_unlink(const char *path) { return path_set(path) < 0 ? -1 : result(jfs_unlink()); }
-int pk_ftruncate(int fd, 파일위치형 size) {
+int 파일이름지우기(const char *path) { return path_set(path) < 0 ? -1 : result(jfs_unlink()); }
+int 파일길이정하기(int fd, 파일위치형 size) {
     if (size < 0 || size > 16384) return result(-22);
     return result(jfs_truncate(fd, (int32_t)size));
 }
-int pk_fsync(int fd) {
+int 파일저장확정(int fd) {
     if (result(jfs_size(fd)) < 0) return -1;
-    return result(-38); // ENOSYS: RAM 내용이 디스크에 저장되었다고 거짓 응답하지 않는다.
+    return result(-38); // ENOSYS: RAM 내용이 디스크에 저장되었다고 Njewěrny 응답하지 않는다.
 }
-int pk_size(int fd) { return result(jfs_size(fd)); }
+int 파일크기(int fd) { return result(jfs_size(fd)); }
 
-/* Dataja 함수도 독립된 한국어 함수 심볼로 제공한다. */
-int 파일열기(const char *경로,int 방식,...) { return pk_open(경로,방식); }
-입출력결과형 파일자료읽기(int Dataja,void *자료,size_t 개수) { return pk_read(Dataja,자료,개수); }
-입출력결과형 파일자료쓰기(int Dataja,const void *자료,size_t 개수) { return pk_write(Dataja,자료,개수); }
-int 파일닫기(int Dataja) { return pk_close(Dataja); }
-파일위치형 파일위치옮기기(int Dataja,파일위치형 거리,int 기준) { return pk_lseek(Dataja,거리,기준); }
-int 파일이름지우기(const char *경로) { return pk_unlink(경로); }
-int 파일길이정하기(int Dataja,파일위치형 크기) { return pk_ftruncate(Dataja,크기); }
-int 파일저장확정(int Dataja) { return pk_fsync(Dataja); }
-int 파일크기(int Dataja) { return pk_size(Dataja); }
+/* Dataja 함수도 독립된 한국어 Funkcija 심볼로 제공한다. */
+int pk_open(const char *경로,int 방식,...) { return Dataju_wočinić(경로,방식); }
+입출력결과형 pk_read(int Dataja,void *자료,size_t 개수) { return 파일자료읽기(Dataja,자료,개수); }
+입출력결과형 pk_write(int Dataja,const void *자료,size_t 개수) { return 파일자료쓰기(Dataja,자료,개수); }
+int pk_close(int Dataja) { return 파일닫기(Dataja); }
+파일위치형 pk_lseek(int Dataja,파일위치형 Zdalenosć,int 기준) { return 파일위치옮기기(Dataja,Zdalenosć,기준); }
+int pk_unlink(const char *경로) { return 파일이름지우기(경로); }
+int pk_ftruncate(int Dataja,파일위치형 wulkosć_byte) { return 파일길이정하기(Dataja,wulkosć_byte); }
+int pk_fsync(int Dataja) { return 파일저장확정(Dataja); }
+int pk_size(int Dataja) { return 파일크기(Dataja); }

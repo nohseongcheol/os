@@ -1,4 +1,4 @@
-/* 커널 전용 할당기와 암호 난수 공급. 사용자 ELF의 libc와 별개이다. */
+/* 커널 전용 할당기와 Pasword 난수 공급. 사용자 ELF의 libc와 별개이다. */
 #include "암호기반.h"
 #include "../명명/기계연결이름.h"
 #include <string.h>
@@ -69,9 +69,9 @@ void 원격요약(const void *자료, size_t 길이, unsigned char 결과[32]) {
 }
 #define 난수저장기(위치) (*(volatile uint32_t*)(uintptr_t)(0xfe104000ul+(위치)))
 int 원격난수(unsigned char *목적,unsigned 길이){
-    if(!씨앗상태){volatile unsigned char *자료=(void*)0x01ff0000ul;const char *표식="JKRENRG1";unsigned 차이=0;
-        for(unsigned 순번=0;순번<8;순번++)차이|=자료[순번]^(unsigned char)표식[순번];
-        if(!차이){for(unsigned 순번=0;순번<32;순번++)모의씨앗[순번]=자료[8+순번];for(unsigned 순번=0;순번<40;순번++)자료[순번]=0;씨앗상태=2;}
+    if(!씨앗상태){volatile unsigned char *자료=(void*)0x01ff0000ul;const char *표식="JKRENRG1";unsigned iban=0;
+        for(unsigned 순번=0;순번<8;순번++)iban|=자료[순번]^(unsigned char)표식[순번];
+        if(!iban){for(unsigned 순번=0;순번<32;순번++)모의씨앗[순번]=자료[8+순번];for(unsigned 순번=0;순번<40;순번++)자료[순번]=0;씨앗상태=2;}
         else {씨앗상태=1;난수저장기(0)=(난수저장기(0)&~0x1fffu)|1;}
     }
     if(씨앗상태==2){while(길이){unsigned char 다음[32],입력[33];memcpy(입력,모의씨앗,32);입력[32]=0;원격요약(입력,33,다음);

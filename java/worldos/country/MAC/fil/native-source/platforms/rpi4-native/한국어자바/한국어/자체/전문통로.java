@@ -24,8 +24,8 @@ public final class 전문통로 {
         } catch (java.io.IOException error) { throw CONVERT_pagbubukod.I_O(error); }
         catch (RuntimeException error) { throw CONVERT_pagbubukod.Mag_execute_utos(error); }
     }
-    public void TIMEOUT(int 밀리초) throws I_O_pagbubukod {
-        try { 통신.TIMEOUT(표준종단, 밀리초);
+    public void TIMEOUT(int milisegundo) throws I_O_pagbubukod {
+        try { 통신.TIMEOUT(표준종단, milisegundo);
         } catch (java.io.IOException error) { throw CONVERT_pagbubukod.I_O(error); }
         catch (RuntimeException error) { throw CONVERT_pagbubukod.Mag_execute_utos(error); }
     }

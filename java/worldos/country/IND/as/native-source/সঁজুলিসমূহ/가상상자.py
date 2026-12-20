@@ -18,13 +18,13 @@ class 실행오류(RuntimeError):
     pass
 
 
-def নিষ্পাদন_শ্বেল_আদেশ(인수):
-    환경 = dict(os.environ, LC_ALL='C')
-    পৰিমাপ = subprocess.run([str(মান) for মান in 인수], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                         env=환경, timeout=180)
+def নিষ্পাদন_শ্বেল_আদেশ(তৰ্কসমূহ):
+    পৰিৱেশ = dict(os.environ, LC_ALL='C')
+    পৰিমাপ = subprocess.run([str(মান) for মান in তৰ্কসমূহ], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                         env=পৰিৱেশ, timeout=180)
     সামগ্ৰী_মান = পৰিমাপ.stdout.decode('utf-8', 'replace')
     if পৰিমাপ.returncode:
-        raise 실행오류('কমান্ড বিফলতা_মান: ' + ' '.join(str(মান) for মান in 인수) + '\n' + সামগ্ৰী_মান[-10000:])
+        raise 실행오류('কমান্ড বিফলতা_মান: ' + ' '.join(str(মান) for মান in তৰ্কসমূহ) + '\n' + সামগ্ৰী_মান[-10000:])
     return সামগ্ৰী_মান
 
 

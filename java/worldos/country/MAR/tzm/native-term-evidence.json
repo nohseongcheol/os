@@ -38,5 +38,138 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "오류": "ⴰⵣⴳⵍ",
+      "파일": "Afaylu",
+      "도구": "Imassen",
+      "취소": "Ser",
+      "파일명": "ⴰⵙⵙⴰⵖ_ⵓⵙⴷⴰⵡ",
+      "암호": "Taguri_n_uzeray",
+      "단어": "ameslay",
+      "수": "uṭṭun",
+      "시간": "akud",
+      "언어": "tameslayt",
+      "이름": "isem",
+      "초": "Tusnat",
+      "test_낱말": "test_ameslay",
+      "test_언어": "test_tameslayt",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "단어": [
+      "ameslay",
+      "plm/37301475/tzm-001"
+    ],
+    "도구": [
+      "Imassen",
+      "mw/toolbox"
+    ],
+    "수": [
+      "uṭṭun",
+      "plm/37301377/tzm-001"
+    ],
+    "시간": [
+      "akud",
+      "plm/37301444/tzm-001"
+    ],
+    "암호": [
+      "Taguri n uzeray",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "tameslayt",
+      "plm/37301348/tzm-001"
+    ],
+    "이름": [
+      "isem",
+      "plm/37301370/tzm-001"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "초": [
+      "Tusnat",
+      "cldr/date-field-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ]
+  },
+  "dictionary_sources": {
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_ameslay",
+      "subject_role": "단어",
+      "attestation": [
+        "ameslay",
+        "plm/37301475/tzm-001"
+      ],
+      "sources": {
+        "plm": {
+          "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+          "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_tameslayt",
+      "subject_role": "언어",
+      "attestation": [
+        "tameslayt",
+        "plm/37301348/tzm-001"
+      ],
+      "sources": {
+        "plm": {
+          "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+          "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+        }
+      }
+    }
   }
 }

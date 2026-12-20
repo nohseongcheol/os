@@ -19,7 +19,7 @@ if [ "$stage" = restore ]; then
     test ! -e /etc/motd
     test "$(stat -c %u /etc/jkoros-migration-check)" = 0
     if [ -d /opt/jkoros/tests/packages ]; then apk info -e tree; tree --version; fi
-    su - user -c '. /etc/profile; ~/workspace/package-test/실행'
+    su - user -c '. /etc/profile; ~/workspace/package-test/ВыполнитьСистемнуюКоманду'
     test "$(su - user -c 'sudo -n /usr/bin/id -u')" = 0
     echo JKOROS_RESTORE_PASS
 else
@@ -33,11 +33,11 @@ else
     Xvfb :1 -screen 0 1024x768x24 -nolisten tcp -ac >/var/log/test-xvfb.log 2>&1 &
     n=0
     while [ ! -S /tmp/.X11-unix/X1 ]; do n=$((n+1)); test "$n" -lt 60; sleep 1; done
-    su - user -c 'DISPLAY=:1 java -cp /opt/jkoros/tests:/opt/jkoros/lib/한국어자바.jar тест_интеграция gui'
+    su - user -c 'DISPLAY=:1 java -cp /opt/jkoros/tests:/opt/jkoros/lib/ЛокализованнаяJava.jar тест_интеграция gui'
     su - user -c 'python3 /opt/jkoros/tests/python-test.py'
     gcc -Wall -Werror -pthread /opt/jkoros/tests/thread-test.c -o /tmp/thread-test
     /tmp/thread-test
-    su - user -c '. /etc/profile; set -e; mkdir -p ~/workspace/package-test; cd ~/workspace/package-test; jclassc --target openjdk --entry тест_интеграция --bundle-runtime /usr/lib/jvm/java-25-jre --classpath /opt/jkoros/lib/한국어자바.jar -o 실행 /opt/jkoros/tests/тест_интеграция.java; JAVA_HOME=/missing ./실행'
+    su - user -c '. /etc/profile; set -e; mkdir -p ~/workspace/package-test; cd ~/workspace/package-test; jclassc --target openjdk --entry тест_интеграция --bundle-runtime /usr/lib/jvm/java-25-jre --classpath /opt/jkoros/lib/ЛокализованнаяJava.jar -o ВыполнитьСистемнуюКоманду /opt/jkoros/tests/тест_интеграция.java; JAVA_HOME=/missing ./ВыполнитьСистемнуюКоманду'
     printf 'portable-system-change\n' > /etc/jkoros-migration-check
     printf '#!/bin/sh\necho portable-program-pass\n' > /usr/local/bin/portable-user-program
     chmod 755 /usr/local/bin/portable-user-program

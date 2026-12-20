@@ -11,7 +11,7 @@ void Tavle_Klargjer_teikning(volatile uint32_t *data, unsigned 폭, unsigned len
 int 보드그림범위(int *가로, int *vertikalvising_plassere, int *폭, int *lengd_VALUE);
 int Tavle_START_teikning(int 가로, int vertikalvising_plassere, int 폭, int lengd_VALUE);
 void Tavle_Ferdig_teikning(void);
-void 보드사각그림(int 가로, int vertikalvising_plassere, int 폭, int lengd_VALUE, uint32_t 색);
+void 보드사각그림(int 가로, int vertikalvising_plassere, int 폭, int lengd_VALUE, uint32_t farge);
 /* faktisk_data vise_VALUE_487749b8 메모리에 기록한 piksel 수. peikar 갱신은 제외한다. */
 uint64_t Tavle_teikning_COUNT(void);
 uint32_t 보드화면읽기(unsigned 가로, unsigned vertikalvising_plassere);

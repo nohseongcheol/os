@@ -1,4 +1,4 @@
-/* aktual_data 화면 메모리와 기존 C 호출 규약만 연결한다. 합성 구현은 kodeSumber/화면합성.java. */
+/* aktual_data layar 메모리와 기존 C 호출 규약만 연결한다. 합성 구현은 kodeSumber/화면합성.java. */
 #include "../명명/기계연결이름.h"
 #include "화면정보.h"
 static volatile uint32_t *화소들;
@@ -9,8 +9,8 @@ extern int 자바그림범위(int,int,int,int),자바그림범위값(int),자바
 uintptr_t 보드표시화소읽기(uintptr_t 가로,uintptr_t Vertikal_posisi){
     return 화소들&&가로<화면너비&&Vertikal_posisi<화면높이?화소들[Vertikal_posisi*화면줄낱말수+가로]:0;
 }
-void 보드표시화소쓰기(uintptr_t 가로,uintptr_t Vertikal_posisi,uintptr_t 색){
-    if(화소들&&가로<화면너비&&Vertikal_posisi<화면높이)화소들[Vertikal_posisi*화면줄낱말수+가로]=(uint32_t)색;
+void 보드표시화소쓰기(uintptr_t 가로,uintptr_t Vertikal_posisi,uintptr_t warna){
+    if(화소들&&가로<화면너비&&Vertikal_posisi<화면높이)화소들[Vertikal_posisi*화면줄낱말수+가로]=(uint32_t)warna;
 }
 void Papan_Siapkan_gambar(volatile uint32_t *data,unsigned 폭,unsigned panjang_VALUE,unsigned spasi_baris_VALUE){
     화소들=data;화면너비=폭;화면높이=panjang_VALUE;화면줄낱말수=spasi_baris_VALUE/4;자바그림준비((int)폭,(int)panjang_VALUE);
@@ -25,6 +25,10 @@ int 보드그림범위(int *가로,int *Vertikal_posisi,int *폭,int *panjang_VA
 }
 int Papan_Mulai_gambar(int 가로,int Vertikal_posisi,int 폭,int panjang_VALUE){return 자바그림시작(가로,Vertikal_posisi,폭,panjang_VALUE);}
 void Papan_Selesai_gambar(void){자바그림마침();}
-uintptr_t Papan_elgam(uintptr_t 가로,uintptr_t Vertikal_posisi,uintptr_t 색){return (unsigned)자바그림화소((int)가로,(int)Vertikal_posisi,(int)색);}
-void Papan_persegi_isi(int 가로,int Vertikal_posisi,int 폭,int panjang_VALUE,uint32_t 색){자바사각그림(가로,Vertikal_posisi,폭,panjang_VALUE,(int)색);}
+uintptr_t Papan_elgam(uintptr_t 가로,uintptr_t Vertikal_posisi,uintptr_t warna){return (unsigned)자바그림화소((int)가로,(int)Vertikal_posisi,(int)warna);}
+void Papan_persegi_isi(int 가로,int Vertikal_posisi,int 폭,int panjang_VALUE,uint32_t warna){자바사각그림(가로,Vertikal_posisi,폭,panjang_VALUE,(int)warna);}
 void Papan_pointer(int 가로,int Vertikal_posisi,unsigned bentuk_VALUE){자바포인터(가로,Vertikal_posisi,(int)bentuk_VALUE);}
+
+extern __typeof__(Papan_elgam) board_pixel __attribute__((alias("Papan_elgam")));
+extern __typeof__(보드표시화소쓰기) board_framebuffer_write __attribute__((alias("보드표시화소쓰기")));
+extern __typeof__(보드표시화소읽기) board_framebuffer_read __attribute__((alias("보드표시화소읽기")));

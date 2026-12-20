@@ -38,5 +38,110 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "오류": "Römj",
+      "크기": "Bajlip",
+      "파일": "Ciúchan",
+      "도구": "Caitómam",
+      "취소": "Antajöx",
+      "파일명": "IDde_ciúchan",
+      "설명": "Discripcion",
+      "왼쪽": "iʼsɬīk_īkp",
+      "하나": "tazo",
+      "계속": "Yeen_iiqui_squiin_aha",
+      "성공": "Quiipe_ha",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "계속": [
+      "Yeen iiqui squiin aha",
+      "commonvoice/sei/pages/contribute/common.ftl#continue"
+    ],
+    "도구": [
+      "Caitómam",
+      "mw/toolbox"
+    ],
+    "설명": [
+      "Discripcion",
+      "mw/listfiles_description"
+    ],
+    "성공": [
+      "Quiipe ha",
+      "commonvoice/sei/pages/contribute/common.ftl#success"
+    ],
+    "왼쪽": [
+      "iʼsɬīk īkp",
+      "panlex/207/sei-000/200"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "tazo",
+      "wikt-native/Seri"
+    ]
+  },
+  "dictionary_sources": {
+    "commonvoice/sei/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/sei/pages/contribute/common.ftl"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "commonvoice/sei/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/sei/pages/contribute/common.ftl"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt-native/Seri/tazo": {
+      "url": "https://en.wiktionary.org/wiki/tazo#Seri",
+      "language": "sei"
+    }
   }
 }

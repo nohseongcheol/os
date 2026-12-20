@@ -14,17 +14,17 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.폴더 = Path(self.임시.name)
 
-    def 컴파일(self, 원문, 추가=None, 성공=True, 대상='linux', 내보냄=None):
+    def 컴파일(self, 원문, 추가=None, Rah=True, 대상='linux', 내보냄=None):
         경로들 = []
-        for 이름, 내용 in dict({'시험': 원문}, **(추가 or {})).items():
-            경로 = self.폴더 / (이름 + '.java')
-            경로.write_text(내용, encoding='utf-8')
+        for ennym, cummal in dict({'시험': 원문}, **(추가 or {})).items():
+            경로 = self.폴더 / (ennym + '.java')
+            경로.write_text(cummal, encoding='utf-8')
             경로들.append(str(경로))
         명령 = [sys.executable, str(컴파일러), '--target', 대상, '--entry', '시험.Roie', '-o', str(self.폴더 / 'native')]
         if 내보냄 is not None: 명령 += ['--export', 내보냄]
         결과 = subprocess.run(명령 + 경로들,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if Rah:
             self.assertEqual(결과.returncode, 0, 결과.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(결과.returncode, 0)
@@ -77,7 +77,7 @@ class 네이티브시험(unittest.TestCase):
 
     def test_배열과참조(self):
         self.자바대조('''public class 시험 {
-            static int[] 만들기(int 크기) { return new int[크기]; }
+            static int[] 만들기(int Mooadys) { return new int[Mooadys]; }
             public static int Roie() {
                 int[] 가 = 만들기(8); int[] 나 = 가; int[] 빈것 = new int[0];
                 if (가 != 나 || 가 == null || 빈것.length != 0 || 가[7] != 0) return 99;
@@ -89,10 +89,10 @@ class 네이티브시험(unittest.TestCase):
     def test_정적필드와인수순서(self):
         self.자바대조('''public class 시험 {
             static int 값 = 보조.초기값();
-            static int 계산(int 가, int 나, int 다, int 라, int 마) {
+            static int coontys(int 가, int 나, int 다, int 라, int 마) {
                 return 가 + 나 * 2 + 다 * 3 + 라 * 4 + 마 * 5;
             }
-            public static int Roie() { return 계산(1, 2, 3, 4, 값) + 보조.읽기(); }
+            public static int Roie() { return coontys(1, 2, 3, 4, 값) + 보조.읽기(); }
         }''', {'보조': '''public class 보조 {
             static int 값 = 3;
             static int 초기값() { return ++값; }
@@ -110,10 +110,10 @@ class 네이티브시험(unittest.TestCase):
 
     def test_문자열수정유티에프(self):
         self.자바대조('''public class 시험 {
-            static String 글 = "한글\\u0000😀";
+            static String teks = "한글\\u0000😀";
             public static int Roie() {
-                if (글 != "한글\\u0000😀") return 99;
-                return (글.length() + 글.charAt(2) + 글.charAt(3) + 글.charAt(4)) % 251;
+                if (teks != "한글\\u0000😀") return 99;
+                return (teks.length() + teks.charAt(2) + teks.charAt(3) + teks.charAt(4)) % 251;
             }
         }''')
 
@@ -163,12 +163,12 @@ class 네이티브시험(unittest.TestCase):
         ]
         for 몸체 in 경우들:
             with self.subTest(몸체=몸체):
-                self.컴파일('public class 시험 { ' + 몸체 + ' }', 성공=False)
+                self.컴파일('public class 시험 { ' + 몸체 + ' }', Rah=False)
 
     def test_실패시기존출력보존(self):
         출력 = self.폴더 / 'native'
         출력.write_bytes(b'original-output')
-        self.컴파일('public class 시험 { public static int Roie() { return missing; } }', 성공=False)
+        self.컴파일('public class 시험 { public static int Roie() { return missing; } }', Rah=False)
         self.assertEqual(출력.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -181,21 +181,21 @@ class 네이티브시험(unittest.TestCase):
     def test_사용자ELF와ABI분리(self):
         self.컴파일('public class 시험 { public static int Roie() { return 사용자.실행권한(); } }',
                     {'사용자': 'public class 사용자 { public static native int 실행권한(); }'}, 대상='user')
-        자료 = (self.폴더 / 'native').read_bytes()
-        self.assertEqual(자료[:5], b'\x7fELF\x01')
+        nheeghyn = (self.폴더 / 'native').read_bytes()
+        self.assertEqual(nheeghyn[:5], b'\x7fELF\x01')
         import struct
-        self.assertGreaterEqual(struct.unpack_from('<I', 자료, 24)[0], 0x04000000)
+        self.assertGreaterEqual(struct.unpack_from('<I', nheeghyn, 24)[0], 0x04000000)
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.폴더 / 'native')]))
         # 사용자 ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.컴파일('public class 시험 { public static int Roie() { return 장치.포트읽기(1); } }',
-                    {'장치': 'public class 장치 { public static native int 포트읽기(int 값); }'}, 성공=False, 대상='user')
+                    {'장치': 'public class 장치 { public static native int 포트읽기(int 값); }'}, Rah=False, 대상='user')
 
     def test_내보내기검증(self):
         원문 = 'public class 시험 { public static int Roie() { return 0; } static int 호출(int 값) { return 값; } }'
         self.컴파일(원문, 대상='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.폴더 / 'native')]))
-        self.컴파일(원문, 성공=False, 내보냄='bad;name=시험.호출')
-        self.컴파일(원문, 성공=False, 내보냄='missing=시험.없음')
+        self.컴파일(원문, Rah=False, 내보냄='bad;name=시험.호출')
+        self.컴파일(원문, Rah=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

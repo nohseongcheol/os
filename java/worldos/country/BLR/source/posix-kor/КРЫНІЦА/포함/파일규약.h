@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define адкрыць_файл open
-#define стварыць_файл creat
-#define 파일자료읽기 read
-#define напісаць_файл_дадзеныя write
-#define закрыць_файл close
-#define шукаць_файл lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define выдаліць_файл_увядзенне_імя unlink
-#define набор_файл_даўжыня ftruncate
-#define 파일저장확정 fsync
-#define 파일상태읽기 fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int адкрыць_файл(const char *файл_увядзенне_імя, int адкрыць_Налады, ...);
+int стварыць_файл(const char *файл_увядзенне_імя, mode_t 허가);
+ssize_t 파일자료읽기(int 파일서술자, void *дадзеныя, size_t 바이트수);
+ssize_t напісаць_файл_дадзеныя(int 파일서술자, const void *дадзеныя, size_t 바이트수);
+int закрыць_файл(int 파일서술자);
+off_t шукаць_файл(int 파일서술자, off_t Зрух_значэнне, int 기준);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int выдаліць_файл_увядзенне_імя(const char *файл_увядзенне_імя);
+int набор_файл_даўжыня(int 파일서술자, off_t 바이트수);
+int 파일저장확정(int 파일서술자);
+int 파일상태읽기(int 파일서술자, struct stat *стан_значэнне);
+int 파일서술자제어(int 파일서술자, int Загад, ...);
+#ifdef __cplusplus
+}
+#endif
 #define толькі_для_чытання_значэнне O_RDONLY
 #define 쓰기전용 O_WRONLY
 #define для_чытання_для_запісу O_RDWR

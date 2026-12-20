@@ -13,9 +13,9 @@ import time
 from 사용자통신시험 import 가상기계, 위치
 
 
-def 편집(기계, 이름, 내용, 저장=True):
+def 편집(기계, नालो, 내용, 저장=True):
     시작 = len(기계.기록)
-    기계.직렬.sendall(('edit ' + 이름 + '\n').encode())
+    기계.직렬.sendall(('edit ' + नालो + '\n').encode())
     기계.기다림('...> ', 시작)
     for 줄 in 내용.splitlines():
         assert len(줄) <= 128
@@ -24,13 +24,13 @@ def 편집(기계, 이름, 내용, 저장=True):
         기계.기다림('...> ', 시작)
     시작 = len(기계.기록)
     기계.직렬.sendall(b'.save\n' if 저장 else b'.cancel\n')
-    결과 = 기계.기다림('jkoros> ', 시작)
-    assert ('Saved:' if 저장 else 'Cancelled; original preserved') in 결과, 결과
+    फलु = 기계.기다림('jkoros> ', 시작)
+    assert ('Saved:' if 저장 else 'Cancelled; original preserved') in फलु, फलु
 
 
 def 파일주소():
-    결과 = subprocess.check_output(['nm', '-n', str(위치 / 'build/kernel.elf')], universal_newlines=True)
-    for 줄 in 결과.splitlines():
+    फलु = subprocess.check_output(['nm', '-n', str(위치 / 'build/kernel.elf')], universal_newlines=True)
+    for 줄 in फलु.splitlines():
         if 줄.endswith(' ram_files'):
             return int(줄.split()[0], 16)
     raise AssertionError('ram_files symbol missing')
@@ -50,7 +50,7 @@ def 게스트파일(기계, 슬롯, 크기, 경로):
 
 def 실행시험(종류):
     기계 = 가상기계(위치 / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, 망=False)
-    결과 = {}
+    फलु = {}
     try:
         기계.명령('javac -version', ['subset compiler; not OpenJDK', 'Exit: 0'])
         기계.명령('java -version', ['class 45..52 subset; not OpenJDK', 'Exit: 0'])
@@ -99,7 +99,7 @@ def 실행시험(종류):
         기대 = ['720', '21', '0', 'true', 'false', 'true', '-2147483648', 'guest', '5', '2',
                 'sum=21', '12xfalse', 'logic=true', 'b', 'letter=b', '20']
         출력 = 기계.명령('java Calc 6 guest', ['\r\n' + '\r\n'.join(기대) + '\r\n', 'Exit: 0'])
-        결과['guest_output'] = 출력
+        फलु['guest_output'] = 출력
         목록 = 기계.명령('ls', ['Calc.class'])
         크기 = int(re.search(r'Calc\.class\s+(\d+) bytes', 목록).group(1))
         with tempfile.TemporaryDirectory(prefix='jkoros-java-cross-') as 폴더:
@@ -107,8 +107,8 @@ def 실행시험(종류):
             자료 = 게스트파일(기계, 3, 크기, 경로)
             실제 = subprocess.check_output(['java', '-Xverify:all', '-cp', 폴더, 'Calc', '6', 'guest'], universal_newlines=True)
             assert 실제.splitlines() == 기대, 실제
-            결과['class_sha256'] = hashlib.sha256(자료).hexdigest()
-            결과['openjdk_output'] = 실제
+            फलु['class_sha256'] = hashlib.sha256(자료).hexdigest()
+            फलु['openjdk_output'] = 실제
         # 실패한 편집/컴파일은 기존 class를 보존한다.
         편집(기계, 'Calc.java', 'not Java at all', 저장=False)
         기계.명령('javac Calc.java', ['Compiled:', 'Exit: 0'])
@@ -156,15 +156,15 @@ def 실행시험(종류):
         기계.명령('javac Full.java', ['cannot save class: -28', 'Exit: 1'])
         기계.명령('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         assert 'PANIC' not in 기계.기록.decode('utf-8', 'replace')
-        결과['serial'] = 기계.기록.decode('utf-8', 'replace')
+        फलु['serial'] = 기계.기록.decode('utf-8', 'replace')
         print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(종류))
-        return 결과
+        return फलु
     finally:
         기계.닫기()
 
 
 def 주코드(자료):
-    """손상 시험용 main Code의 실제 파일 오프셋/길이만 읽는다."""
+    """손상 시험용 main Code의 실제 धारिका 오프셋/길이만 읽는다."""
     위치값 = 8
     def 짧():
         nonlocal 위치값
@@ -193,12 +193,12 @@ def 주코드(자료):
     assert 짧() == 0
     for 수 in range(짧()):
         짧()
-        이름 = 짧()
+        नालो = 짧()
         짧()
         for 수 in range(짧()):
             속성 = 짧()
             크기 = 정()
-            if 문자들[이름] == b'main' and 문자들[속성] == b'Code':
+            if 문자들[नालो] == b'main' and 문자들[속성] == b'Code':
                 return 위치값 + 8, struct.unpack_from('>I', 자료, 위치값 + 4)[0]
             위치값 += 크기
     raise AssertionError('main Code missing')
@@ -229,12 +229,12 @@ def 적재시험():
         자료[코드:코드 + 3] = b'\xa7\x00\x01'; 자료[코드 + 길이 - 1] = 177; 변형['BadJump'] = 자료
         자료 = bytearray(원본); 자료[코드:코드 + 길이] = bytes(길이)
         자료[코드] = 87; 자료[코드 + 길이 - 1] = 177; 변형['BadStack'] = 자료
-        # 이름 검사를 통과시켜 실제 실행 중의 스택 오류까지 검사한다.
+        # नालो 검사를 통과시켜 실제 실행 중의 스택 오류까지 검사한다.
         변형['BadStack'] = 변형['BadStack'].replace(b'Imported', b'BadStack')
         항목 = ['Imported.class=' + str(폴더 / 'Imported.class'), 'Imported.java=' + str(원문)]
-        for 이름, 자료 in 변형.items():
-            경로 = 폴더 / (이름 + '.class'); 경로.write_bytes(자료)
-            항목.append(이름 + '.class=' + str(경로))
+        for नालो, 자료 in 변형.items():
+            경로 = 폴더 / (नालो + '.class'); 경로.write_bytes(자료)
+            항목.append(नालो + '.class=' + str(경로))
         묶음 = 폴더 / 'build/java-files.bin'
         subprocess.run([sys.executable, str(위치 / '도구/자바파일묶기.py'), '-o', str(묶음)] + 항목, check=True)
         subprocess.run(['as', '--32', '-o', str(폴더 / 'user.o'), str(위치 / '부팅/사용자.s')], cwd=str(폴더), check=True)
@@ -245,9 +245,9 @@ def 적재시험():
         try:
             기계.명령('java Imported guest', ['from OpenJDK: 12', '\r\nu\r\n', '한글', 'Exit: 0'])
             기계.명령('cat Imported.java', ['int[] values = new int[3]'])
-            for 이름, 문구 in [('BadMagic', 'not a class file'), ('BadVer', 'supported class versions'),
+            for नालो, 문구 in [('BadMagic', 'not a class file'), ('BadVer', 'supported class versions'),
                                  ('BadPool', 'constant pool limit'), ('BadJump', 'invalid branch target'), ('BadStack', 'operand stack underflow')]:
-                기계.명령('java ' + 이름, [문구, 'Exit: 1'])
+                기계.명령('java ' + नालो, [문구, 'Exit: 1'])
                 기계.명령('java Imported again', ['from OpenJDK: 12', 'Exit: 0'])
             print('PASS: OpenJDK -> guest class loading, int arrays, UTF-8, malformed classes')
             return 기계.기록.decode('utf-8', 'replace')
@@ -259,6 +259,6 @@ if __name__ == '__main__':
     해석 = argparse.ArgumentParser()
     해석.add_argument('--boot', choices=('elf', 'iso', 'both'), default='both')
     인수 = 해석.parse_args()
-    결과 = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
-    결과['import'] = 적재시험()
-    (위치 / 'build/자바시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n')
+    फलु = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
+    फलु['import'] = 적재시험()
+    (위치 / 'build/자바시험.json').write_text(json.dumps(फलु, ensure_ascii=False, indent=2) + '\n')

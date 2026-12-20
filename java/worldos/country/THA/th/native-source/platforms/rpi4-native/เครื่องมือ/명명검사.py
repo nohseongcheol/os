@@ -22,7 +22,7 @@ def เรียกใช้งาน():
     가변매개함수 = set()
     나무들 = {}
     공용번역기들 = [ที่เก็บ_ราก/'compiler/คอมไพเลอร์.py', ที่เก็บ_ราก/'compiler/기계어미리번역.py']
-    for เส้นทาง in list((แสดง_ราก/'เครื่องมือ').glob('*.py')) + list((แสดง_ราก/'예제').rglob('*.py')) + 공용번역기들:
+    for เส้นทาง in list((แสดง_ราก/'เครื่องมือ').glob('*.py')) + list((แสดง_ราก/'ตัวอย่าง').rglob('*.py')) + 공용번역기들:
         if เส้นทาง.name.endswith(('이름반영.py', '이름분석.py')): continue
         파일수 += 1
         나무 = ast.parse(เส้นทาง.read_text()); 나무들[เส้นทาง] = 나무
@@ -52,9 +52,9 @@ def เรียกใช้งาน():
         이전, ปัจจุบัน_รายการ, กระบวนการ_ค่า_รายการ = บรรทัด.split('\t')
         if not (แสดง_ราก/ปัจจุบัน_รายการ).is_file(): 실패들.append('ขยับ_ค่า แฟ้ม 없음: '+ปัจจุบัน_รายการ)
         if กระบวนการ_ค่า_รายการ == '호환진입점유지' and not (แสดง_ราก/이전).is_file(): 실패들.append('호환 จุดเข้าใช้งาน 없음: '+이전)
-    예제 = (แสดง_ราก.parents[1]/'example/java/เครือข่าย.java').read_text()
+    ตัวอย่าง = (แสดง_ราก.parents[1]/'example/java/เครือข่าย.java').read_text()
     for 금지호출 in ('java.net.', '.getOutputStream(', '.getInputStream(', '.write(', '.read(', '.close('):
-        if 금지호출 in 예제: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
+        if 금지호출 in ตัวอย่าง: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
     # 사용자가 읽는 Java 예제는 예약어/리터럴을 제외한 식별자도 모두 한국어다.
     예약어 = set('abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while true false null'.split())
     for เส้นทาง in sorted((แสดง_ราก.parents[1]/'example/java').glob('*.java')):
@@ -69,14 +69,14 @@ def เรียกใช้งาน():
             실패들.append(ชื่อ+': ไทย 직접 구현에 표준 วัตถุ_ค่า 래퍼가 남았습니다.')
     시언어예제 = (แสดง_ราก.parents[1]/'example/c/เครือข่าย.c').read_text()
     for ชื่อ in ('AF_INET', 'SOCK_DGRAM', 'IPPROTO_UDP', 'pk_sockaddr', 'sin_family', 'sin_port', 'sin_addr', 's_addr'):
-        if ชื่อ in 시언어예제: 실패들.append('C 통신 예제에 남은 표준 ชื่อ: '+ชื่อ)
+        if ชื่อ in 시언어예제: 실패들.append('C การสื่อสาร 예제에 남은 표준 ชื่อ: '+ชื่อ)
     파이썬예제 = (แสดง_ราก.parents[1]/'example/python/เครือข่าย.py').read_text()
-    if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python 통신 예제에 남은 표준 ข้อยกเว้น 직접 ใช้_ค่า')
+    if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python การสื่อสาร 예제에 남은 표준 ข้อยกเว้น 직접 ใช้_ค่า')
     머리 = (แสดง_ราก.parents[1]/'posix-kor/arm64-native/포함/통신규약.h').read_text()
     for ชื่อ in ('คลาวด์_กลุ่ม', 'เดตาแกรมซ็อกเก็ต', 'เดตาแกรม_โพรโทคอล', '통신주소', '인터넷통신주소', 'เปิด_ปลายทาง', 'ส่ง_เดตาแกรม_ข้อมูล'):
         if re.search(r'^#define\s+'+ชื่อ+r'\b', 머리, re.M): 실패들.append('C 직접 구현 대신 แมโคร_ค่า ใช้_ค่า: '+ชื่อ)
     자바파일수 = 0
-    for ราก_ค่า in ('รหัสต้นฉบับ', 'ผู้ใช้/자바', '한국어자바'):
+    for ราก_ค่า in ('รหัสต้นฉบับ', 'ผู้ใช้/ภาษาจาวา', '한국어자바'):
         for เส้นทาง in (แสดง_ราก/ราก_ค่า).rglob('*.java'):
             자바파일수 += 1
             รหัสต้นฉบับ = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/', ' ', เส้นทาง.read_text())
@@ -112,6 +112,6 @@ def เรียกใช้งาน():
     ปลายทาง_ค่า_a0fbc067 = แสดง_ราก/'build/verification/naming'; ปลายทาง_ค่า_a0fbc067.mkdir(parents=True, exist_ok=True)
     (ปลายทาง_ค่า_a0fbc067/'report.json').write_text(json.dumps(บันทึก_สถิติ, ensure_ascii=False, indent=2)+'\n')
     if 실패들: raise SystemExit('\n'.join(실패들))
-    print('PASS: ไทย การประกาศ·แฟ้ม เส้นทาง·호환 จุดเข้าใช้งาน·통신 예제')
+    print('PASS: ไทย การประกาศ·แฟ้ม เส้นทาง·호환 จุดเข้าใช้งาน·การสื่อสาร ตัวอย่าง')
 
 if __name__ == '__main__': เรียกใช้งาน()

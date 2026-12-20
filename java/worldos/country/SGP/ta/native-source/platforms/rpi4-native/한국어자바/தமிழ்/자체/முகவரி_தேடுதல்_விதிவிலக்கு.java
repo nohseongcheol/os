@@ -4,6 +4,6 @@ package தமிழ்.자체;
 /** 한국어로 அறிவிப்பு·던지기·잡기를 할 수 있는 முகவரி_தேடுதல்_விதிவிலக்கு. */
 public class முகவரி_தேடுதல்_விதிவிலக்கு extends உள்ளீடு_வெளியீடு_விதிவிலக்கு {
     public முகவரி_தேடுதல்_விதிவிலக்கு() { super(); }
-    public முகவரி_தேடுதல்_விதிவிலக்கு(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public முகவரி_தேடுதல்_விதிவிலக்கு(String விளக்கம்) { super(விளக்கம்); }
+    public String விளக்கம்() { return getMessage(); }
 }

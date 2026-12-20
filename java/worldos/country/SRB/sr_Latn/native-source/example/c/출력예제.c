@@ -1,2 +1,2 @@
 #include "예제규약.h"
-int main(void) { return 출력("C 출력: sr_Latn 😀\n"); }
+int main(void) { return izlaz("C izlaz: sr_Latn 😀\n"); }

@@ -34,15 +34,15 @@ def Bitir():
                 except (SyntaxError, UnicodeError) as Hata:
                     girizmeklik_baha['parse_error'] = str(Hata)
             hasaba_alyş_setir.append(girizmeklik_baha)
-    결과 = {'scope': 'first-party Java/C/C++/Python, entire jkoros repository',
+    netije = {'scope': 'first-party Java/C/C++/Python, entire jkoros repository',
           'excluded_directory_names': sorted(제외), 'files': hasaba_alyş_setir,
           'file_count': len(hasaba_alyş_setir), 'ascii_filename_count': sum(girizmeklik_baha['ascii_filename'] for girizmeklik_baha in hasaba_alyş_setir),
           'python_files_with_ascii_declarations': sum(bool(girizmeklik_baha.get('ascii_python_declarations')) for girizmeklik_baha in hasaba_alyş_setir),
           'all_repository_identifiers_korean': False,
           'note': '표준 Birikme 계약과 호환 진입점도 목록에 포함한다. ASCII가 곧 결함이라는 뜻은 아니다. C 의미 분석은 naming/report.json을 본다.'}
     barylmaly_ýer_baha = 기준/'build/verification/naming'; barylmaly_ýer_baha.mkdir(parents=True, exist_ok=True)
-    (barylmaly_ýer_baha/'source-review.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2)+'\n')
-    print('Çeşme', 결과['file_count'], '개; ASCII faýl_at_SMS', 결과['ascii_filename_count'],
-          '개; 영어 선언이 남은 Python Faýl', 결과['python_files_with_ascii_declarations'], '개')
+    (barylmaly_ýer_baha/'source-review.json').write_text(json.dumps(netije, ensure_ascii=False, indent=2)+'\n')
+    print('Çeşme', netije['file_count'], '개; ASCII faýl_at_SMS', netije['ascii_filename_count'],
+          '개; 영어 선언이 남은 Python Faýl', netije['python_files_with_ascii_declarations'], '개')
 
 if __name__ == '__main__': Bitir()

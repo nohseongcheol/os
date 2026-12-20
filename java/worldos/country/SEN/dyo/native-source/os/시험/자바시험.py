@@ -10,7 +10,7 @@ import subprocess
 import sys
 import tempfile
 import time
-from 사용자통신시험 import 가상기계, 위치
+from 사용자통신시험 import 가상기계, baab
 
 
 def 편집(기계, 이름, 내용, 저장=True):
@@ -29,7 +29,7 @@ def 편집(기계, 이름, 내용, 저장=True):
 
 
 def 파일주소():
-    결과 = subprocess.check_output(['nm', '-n', str(위치 / 'build/kernel.elf')], universal_newlines=True)
+    결과 = subprocess.check_output(['nm', '-n', str(baab / 'build/kernel.elf')], universal_newlines=True)
     for 줄 in 결과.splitlines():
         if 줄.endswith(' ram_files'):
             return int(줄.split()[0], 16)
@@ -49,7 +49,7 @@ def 게스트파일(기계, 슬롯, 크기, 경로):
 
 
 def 실행시험(종류):
-    기계 = 가상기계(위치 / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, 망=False)
+    기계 = 가상기계(baab / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, 망=False)
     결과 = {}
     try:
         기계.명령('javac -version', ['subset compiler; not OpenJDK', 'Exit: 0'])
@@ -236,11 +236,11 @@ def 적재시험():
             경로 = 폴더 / (이름 + '.class'); 경로.write_bytes(자료)
             항목.append(이름 + '.class=' + str(경로))
         묶음 = 폴더 / 'build/java-files.bin'
-        subprocess.run([sys.executable, str(위치 / '도구/자바파일묶기.py'), '-o', str(묶음)] + 항목, check=True)
-        subprocess.run(['as', '--32', '-o', str(폴더 / 'user.o'), str(위치 / '부팅/사용자.s')], cwd=str(폴더), check=True)
+        subprocess.run([sys.executable, str(baab / '도구/자바파일묶기.py'), '-o', str(묶음)] + 항목, check=True)
+        subprocess.run(['as', '--32', '-o', str(폴더 / 'user.o'), str(baab / '부팅/사용자.s')], cwd=str(폴더), check=True)
         커널 = 폴더 / 'kernel.elf'
-        subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치 / '부팅/배치.ld'), '-o', str(커널),
-                        str(위치 / 'build/boot.o'), str(위치 / 'build/java.o'), str(폴더 / 'user.o'), str(위치 / 'build/apps.o')], check=True)
+        subprocess.run(['ld', '-m', 'elf_i386', '-T', str(baab / '부팅/배치.ld'), '-o', str(커널),
+                        str(baab / 'build/boot.o'), str(baab / 'build/java.o'), str(폴더 / 'user.o'), str(baab / 'build/apps.o')], check=True)
         기계 = 가상기계(커널, 망=False)
         try:
             기계.명령('java Imported guest', ['from OpenJDK: 12', '\r\nu\r\n', '한글', 'Exit: 0'])
@@ -261,4 +261,4 @@ if __name__ == '__main__':
     인수 = 해석.parse_args()
     결과 = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
     결과['import'] = 적재시험()
-    (위치 / 'build/자바시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n')
+    (baab / 'build/자바시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n')

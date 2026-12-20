@@ -38,5 +38,459 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "إعدادات",
+      "오류": "غلطه",
+      "크기": "حجم",
+      "파일": "فايل",
+      "도구": "علبة_العده",
+      "취소": "كانسل",
+      "파일명": "اسم_الملف",
+      "거리": "بعد",
+      "기계": "آلة",
+      "길이": "طول",
+      "까닭": "سبب",
+      "너비": "العرض",
+      "넷째": "رابع",
+      "높이": "ارتفاع",
+      "다섯째": "خامس",
+      "둘": "اتنين",
+      "색": "لون",
+      "설명": "وصف",
+      "셋째": "تالت",
+      "소유자": "صاحب",
+      "암호": "الباسورد",
+      "언어": "لغه",
+      "오른쪽": "يمين",
+      "왼쪽": "شمال",
+      "위치": "مكان",
+      "이름": "اسم",
+      "접두": "بادئة",
+      "정수": "عدد_صحيح",
+      "초": "ثانيه",
+      "판번호": "النسخه",
+      "한쌍": "جوز",
+      "계층": "وش",
+      "나라": "بلد",
+      "단어": "كلمة",
+      "둘째": "تاني",
+      "목표": "جون",
+      "시간": "ساعة",
+      "정보": "معلومة",
+      "첫째": "أول",
+      "하나": "واحد",
+      "나눗셈": "قسمه",
+      "자바": "جافا",
+      "파이썬": "Python",
+      "test_낱말": "test_كلمة",
+      "test_언어": "test_لغه"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "거리": [
+      "بعد",
+      "wikt/distance",
+      {
+        "entry_language": "Egyptian Arabic",
+        "form": "بُعْد",
+        "language": "ar",
+        "relation": "inherited"
+      }
+    ],
+    "계층": [
+      "وش",
+      "wikt-native/Egyptian Arabic"
+    ],
+    "기계": [
+      "آلة",
+      "wikt/machine"
+    ],
+    "길이": [
+      "طول",
+      "wikt/length",
+      {
+        "entry_language_code": "arz",
+        "form": "طُول",
+        "language": "ar",
+        "relation": "inherited"
+      }
+    ],
+    "까닭": [
+      "سبب",
+      "wikt/cause"
+    ],
+    "나눗셈": [
+      "قسمه",
+      "wikt-fr/40102092/2"
+    ],
+    "나라": [
+      "بلد",
+      "wikt-native/Egyptian Arabic",
+      {
+        "entry_language": "Egyptian Arabic",
+        "form": "بَلَد",
+        "language": "ar",
+        "relation": "inherited"
+      }
+    ],
+    "너비": [
+      "العرض",
+      "wd/P2049"
+    ],
+    "넷째": [
+      "رابع",
+      "wikt/fourth"
+    ],
+    "높이": [
+      "ارتفاع",
+      "wikt/height"
+    ],
+    "다섯째": [
+      "خامس",
+      "wikt/fifth",
+      {
+        "entry_language": "Egyptian Arabic",
+        "form": "خَامِس",
+        "language": "ar",
+        "relation": "inherited"
+      }
+    ],
+    "단어": [
+      "كلمة",
+      "wikt-native/Egyptian Arabic",
+      {
+        "entry_language": "Egyptian Arabic",
+        "form": "كَلِمَة",
+        "language": "ar",
+        "relation": "inherited"
+      }
+    ],
+    "도구": [
+      "علبة العده",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "اتنين",
+      "panlex/207/arz-000/23",
+      {
+        "entry_language": "Egyptian Arabic",
+        "form": "اثنان",
+        "language": "ar",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "تاني",
+      "wikt-native/Egyptian Arabic"
+    ],
+    "목표": [
+      "جون",
+      "wikt-native/Egyptian Arabic",
+      {
+        "entry_language": "Egyptian Arabic",
+        "form": "goal",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "색": [
+      "لون",
+      "wd/Q1075",
+      {
+        "entry_language": "Egyptian Arabic",
+        "form": "لَوْن",
+        "language": "ar",
+        "relation": "inherited"
+      }
+    ],
+    "설명": [
+      "وصف",
+      "mw/listfiles_description"
+    ],
+    "셋째": [
+      "تالت",
+      "wikt/third"
+    ],
+    "소유자": [
+      "صاحب",
+      "wikt/owner"
+    ],
+    "시간": [
+      "ساعة",
+      "plm/27951677/arz-000",
+      {
+        "entry_language_code": "arz",
+        "form": "سَاعَة",
+        "language": "ar",
+        "relation": "inherited"
+      }
+    ],
+    "암호": [
+      "الباسورد",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "لغه",
+      "wd/Q34770"
+    ],
+    "오른쪽": [
+      "يمين",
+      "panlex/207/arz-000/199"
+    ],
+    "왼쪽": [
+      "شمال",
+      "panlex/207/arz-000/200"
+    ],
+    "위치": [
+      "مكان",
+      "wikt/position"
+    ],
+    "이름": [
+      "اسم",
+      "wd/Q82799",
+      {
+        "entry_language": "Egyptian Arabic",
+        "form": "اِسْم",
+        "language": "ar",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "جافا",
+      "wd/Q251"
+    ],
+    "접두": [
+      "بادئة",
+      "mw/interwiki-prefix-label"
+    ],
+    "정보": [
+      "معلومة",
+      "plm/27901406/arz-000"
+    ],
+    "정수": [
+      "عدد صحيح",
+      "wd/Q12503"
+    ],
+    "첫째": [
+      "أول",
+      "wikt-native/Egyptian Arabic",
+      {
+        "entry_language": "Egyptian Arabic",
+        "form": "أَوَّل",
+        "language": "ar",
+        "relation": "inherited"
+      }
+    ],
+    "초": [
+      "ثانيه",
+      "wd/Q11574"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "النسخه",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "واحد",
+      "wikt-native/Egyptian Arabic",
+      {
+        "entry_language": "Egyptian Arabic",
+        "form": "وَاحِد",
+        "language": "ar",
+        "relation": "inherited"
+      }
+    ],
+    "한쌍": [
+      "جوز",
+      "wikt/pair",
+      {
+        "entry_language_code": "arz",
+        "form": "زَوْج",
+        "language": "ar",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/distance": {
+      "url": "https://en.wiktionary.org/wiki/distance#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Egyptian Arabic/وش": {
+      "url": "https://en.wiktionary.org/wiki/%D9%88%D8%B4#Egyptian_Arabic",
+      "language": "arz"
+    },
+    "wikt/machine": {
+      "url": "https://en.wiktionary.org/wiki/machine#English"
+    },
+    "wikt/length": {
+      "url": "https://en.wiktionary.org/wiki/length#English"
+    },
+    "wikt/cause": {
+      "url": "https://en.wiktionary.org/wiki/cause#English"
+    },
+    "wikt-fr/40102092/2": {
+      "entry": "division",
+      "role": "나눗셈",
+      "translation_section": 2,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40102092"
+    },
+    "wikt-native/Egyptian Arabic/بلد": {
+      "url": "https://en.wiktionary.org/wiki/%D8%A8%D9%84%D8%AF#Egyptian_Arabic",
+      "language": "arz"
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wikt/height": {
+      "url": "https://en.wiktionary.org/wiki/height#English"
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "wikt-native/Egyptian Arabic/كلمة": {
+      "url": "https://en.wiktionary.org/wiki/%D9%83%D9%84%D9%85%D8%A9#Egyptian_Arabic",
+      "language": "arz"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "wikt-native/Egyptian Arabic/تاني": {
+      "url": "https://en.wiktionary.org/wiki/%D8%AA%D8%A7%D9%86%D9%8A#Egyptian_Arabic",
+      "language": "arz"
+    },
+    "wikt-native/Egyptian Arabic/جون": {
+      "url": "https://en.wiktionary.org/wiki/%D8%AC%D9%88%D9%86#Egyptian_Arabic",
+      "language": "arz"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "wikt/owner": {
+      "url": "https://en.wiktionary.org/wiki/owner#English"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wd/Q34770": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+      "revision": 2581487674
+    },
+    "wikt/position": {
+      "url": "https://en.wiktionary.org/wiki/position#English"
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "wd/Q251": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q251.json",
+      "revision": 2582093256
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "wikt-native/Egyptian Arabic/أول": {
+      "url": "https://en.wiktionary.org/wiki/%D8%A3%D9%88%D9%84#Egyptian_Arabic",
+      "language": "arz"
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt-native/Egyptian Arabic/واحد": {
+      "url": "https://en.wiktionary.org/wiki/%D9%88%D8%A7%D8%AD%D8%AF#Egyptian_Arabic",
+      "language": "arz"
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_كلمة",
+      "subject_role": "단어",
+      "attestation": [
+        "كلمة",
+        "wikt-native/Egyptian Arabic",
+        {
+          "entry_language": "Egyptian Arabic",
+          "form": "كَلِمَة",
+          "language": "ar",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Egyptian Arabic/كلمة": {
+          "url": "https://en.wiktionary.org/wiki/%D9%83%D9%84%D9%85%D8%A9#Egyptian_Arabic",
+          "language": "arz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_لغه",
+      "subject_role": "언어",
+      "attestation": [
+        "لغه",
+        "wd/Q34770"
+      ],
+      "sources": {
+        "wd/Q34770": {
+          "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+          "revision": 2581487674
+        }
+      }
+    }
   }
 }

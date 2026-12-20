@@ -59,13 +59,13 @@ run-gui:
 	$(MAKE) -C os run-gui
 
 vbox:
-	$(PYTHON) ابزارها/가상상자.py run
+	$(PYTHON) ابزارها/مدیر_VirtualBox.py run
 
 vbox-status:
-	$(PYTHON) ابزارها/가상상자.py status
+	$(PYTHON) ابزارها/مدیر_VirtualBox.py status
 
 test-vbox:
-	$(PYTHON) -m unittest discover -s ابزارها/시험 -p 'test_*.py' -v
+	$(PYTHON) -m unittest discover -s ابزارها/آزمونها -p 'test_*.py' -v
 
 test:
 	$(MAKE) -C compiler test

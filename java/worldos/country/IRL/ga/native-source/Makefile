@@ -59,13 +59,13 @@ run-gui:
 	$(MAKE) -C os run-gui
 
 vbox:
-	$(PYTHON) Uirlisí/가상상자.py run
+	$(PYTHON) Uirlisí/BainisteoirVirtualBox.py run
 
 vbox-status:
-	$(PYTHON) Uirlisí/가상상자.py status
+	$(PYTHON) Uirlisí/BainisteoirVirtualBox.py status
 
 test-vbox:
-	$(PYTHON) -m unittest discover -s Uirlisí/시험 -p 'test_*.py' -v
+	$(PYTHON) -m unittest discover -s Uirlisí/Tástálacha -p 'test_*.py' -v
 
 test:
 	$(MAKE) -C compiler test

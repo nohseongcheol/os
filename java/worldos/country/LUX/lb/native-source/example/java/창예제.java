@@ -26,7 +26,7 @@ public class 창예제 implements 실행할일, 동작받이 {
         인사창.derbäisetzen_Element(인사말);
         인사창.derbäisetzen_Element(new Numm_5ce2bd6f("F9 / Shift+Space | X", 20, 204, 420, 28));
         인사창.Show_Fënster();
-        출력.schreiwen_Zeil("GUI 예제 Préparéieren: 창예제");
+        출력.schreiwen_Zeil("GUI Beispill Préparéieren: 창예제");
     }
 
     public void 인사하기() {

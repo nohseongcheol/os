@@ -88,7 +88,7 @@ def ක්_රියාත්මක_කරන්න_2():
             subprocess.check_call(['import','-display',환경['DISPLAY'],'-window',කවුළුව,str(결과자료/'remmina-korean.png')])
             누름값('F9','Return')
             기다리기(b'jkoros-native> ',ඕෆ්සෙට්_අගය)
-            # තථ්_ය_දත්ත Remmina의 화면 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
+            # තථ්_ය_දත්ත Remmina의 තිරය 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
             from PIL import Image
             චිත්_රය_අගය=Image.open(str(결과자료/'remmina-korean.png')).convert('RGB')
             නාම_තීරුව=None
@@ -116,10 +116,10 @@ def ක්_රියාත්මක_කරන්න_2():
             화상기다리기('remmina-resized.png',[
                 ((නාම_තීරුව[0]+447,නාම_තීරුව[1]+279),(39,49,64)),((가로,세로),(24,32,48))])
             if shutil.which('dpkg-query'):
-                판번호=subprocess.check_output(['dpkg-query','-W','-f','${Version}','remmina']).decode().strip()
+                අනුවාදය=subprocess.check_output(['dpkg-query','-W','-f','${Version}','remmina']).decode().strip()
             else:
-                판번호=subprocess.check_output(['remmina','--version'],env=환경,stderr=subprocess.STDOUT).decode('utf-8','replace')
-            වලංගුකරණය_වාර්තාව.update(passed=True,display=환경['DISPLAY'],remmina_version=판번호,
+                අනුවාදය=subprocess.check_output(['remmina','--version'],env=환경,stderr=subprocess.STDOUT).decode('utf-8','replace')
+            වලංගුකරණය_වාර්තාව.update(passed=True,display=환경['DISPLAY'],remmina_version=අනුවාදය,
                 checks=['actual Remmina VNC client, isolated X display and D-Bus',
                         'English ASCII keys -> F9 -> Korean composition -> English',
                         'Shift+Space toggles with compound vowels/final splitting',

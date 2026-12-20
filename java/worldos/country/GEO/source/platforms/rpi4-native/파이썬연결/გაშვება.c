@@ -13,8 +13,8 @@ static char 원본자료[16385];
 static char 전달인수[8][256];
 
 // JSON이 사용하는 StringIO/BytesIO를 제공한다. 디스크 FileIO는 기존 한국어 API를 쓴다.
-static mp_obj_t გახსნა_ფაილი_ობიექტი(size_t 개수, const mp_obj_t *인수, mp_map_t *მონიშნული_ობიექტი_მნიშვნელობა) {
-    (void)개수; (void)인수; (void)მონიშნული_ობიექტი_მნიშვნელობა;
+static mp_obj_t გახსნა_ფაილი_ობიექტი(size_t 개수, const mp_obj_t *არგუმენტები, mp_map_t *მონიშნული_ობიექტი_მნიშვნელობა) {
+    (void)개수; (void)არგუმენტები; (void)მონიშნული_ობიექტი_მნიშვნელობა;
     mp_raise_msg(&mp_type_NotImplementedError, MP_ERROR_TEXT("use jkoros.read/write or Korean file API"));
 }
 MP_DEFINE_CONST_FUN_OBJ_KW(mp_builtin_open_obj, 1, გახსნა_ფაილი_ობიექტი);
@@ -33,8 +33,8 @@ void nlr_jump_fail(void *მნიშვნელობა) {
 void abort(void) { nlr_jump_fail(NULL); }
 void gc_collect(void) { gc_collect_start(); gc_helper_collect_regs_and_stack(); gc_collect_end(); }
 mp_import_stat_t mp_import_stat(const char *გეზი) {
-    intptr_t 종류 = 사용자호출(18, (uintptr_t)გეზი, 0, 0, 0, 0, 0);
-    return 종류 == 2 ? MP_IMPORT_STAT_DIR : 종류 == 1 ? MP_IMPORT_STAT_FILE : MP_IMPORT_STAT_NO_EXIST;
+    intptr_t ტიპი = 사용자호출(18, (uintptr_t)გეზი, 0, 0, 0, 0, 0);
+    return ტიპი == 2 ? MP_IMPORT_STAT_DIR : ტიპი == 1 ? MP_IMPORT_STAT_FILE : MP_IMPORT_STAT_NO_EXIST;
 }
 mp_lexer_t *mp_lexer_new_from_file(qstr ფაილი_შენატანი_სახელი) {
     intptr_t ფაილი_სახელური = 사용자호출(3, (uintptr_t)qstr_str(ფაილი_შენატანი_სახელი), 0, 0, 0, 0, 0);
@@ -92,3 +92,5 @@ int მომხმარებელი_დაწყება(int 미사용값)
     }
     mp_deinit(); return სტატუსი_მნიშვნელობა;
 }
+
+extern __typeof__(მომხმარებელი_დაწყება) user_start __attribute__((alias("მომხმარებელი_დაწყება")));

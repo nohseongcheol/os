@@ -59,14 +59,14 @@ def ચલાવો_2():
             도우미 = Path(임시)/'askpass'
             도우미.write_text('#!/usr/bin/python3\nimport os\nprint(os.environ["JKOROS_TEST_PASSWORD"])\n')
             도우미.chmod(0o700)
-            환경 = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
+            પર્યાવરણ = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
             def સુરક્ષિત_શેલ(પાસવર્ડ_મૂલ્ય, સૂચના_મૂલ્ય, 추가=()):
-                환경['JKOROS_TEST_PASSWORD']=પાસવર્ડ_મૂલ્ય
+                પર્યાવરણ['JKOROS_TEST_PASSWORD']=પાસવર્ડ_મૂલ્ય
                 દલીલો=['ssh','-v']+list(추가)+['-p',str(શેલ_પૉર્ટ),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
                     '-o','ConnectTimeout=20','user@127.0.0.5',સૂચના_મૂલ્ય]
                 પરિમાણ=subprocess.run(દલીલો,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
-                                    env=환경,start_new_session=True,timeout=50)
+                                    env=પર્યાવરણ,start_new_session=True,timeout=50)
                 return પરિમાણ
             પરિમાણ=સુરક્ષિત_શેલ('!' + સુયોજના['ssh_password'], 'echo SHOULD_NOT_RUN')
             (આઉટપુટ/'ssh-rejected.log').write_bytes(પરિમાણ.stderr)
@@ -98,7 +98,7 @@ def ચલાવો_2():
             time.sleep(.3)
             대화인수=['ssh','-tt','-p',str(શેલ_પૉર્ટ),'-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                 '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1','user@127.0.0.5']
-            સહભાગી_સત્ર=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=환경,start_new_session=True,bufsize=0)
+            સહભાગી_સત્ર=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=પર્યાવરણ,start_new_session=True,bufsize=0)
             대화기록=bytearray();ચયન_મૂલ્ય=selectors.DefaultSelector();ચયન_મૂલ્ય.register(સહભાગી_સત્ર.stdout,selectors.EVENT_READ)
             def 대화읽기(શૉ_મૂલ્ય):
                 마감=time.monotonic()+30
@@ -117,10 +117,10 @@ def ચલાવો_2():
                 ચયન_મૂલ્ય.close()
                 if સહભાગી_સત્ર.poll() is None:સહભાગી_સત્ર.kill();સહભાગી_સત્ર.wait()
             અહેવાલ_મૂલ્ય['checks'].append('SSH interactive terminal request, command, Ctrl-D disconnect')
-            def 정확히(સંપર્ક_કરો, 수):
+            def 정확히(સંપર્ક_કરો, નંબર):
                 ડેટા=bytearray()
-                while len(ડેટા)<수:
-                    덩이=સંપર્ક_કરો.recv(수-len(ડેટા))
+                while len(ડેટા)<નંબર:
+                    덩이=સંપર્ક_કરો.recv(નંબર-len(ડેટા))
                     if not 덩이: raise AssertionError('RFB EOF')
                     ડેટા.extend(덩이)
                 return bytes(ડેટા)
@@ -130,7 +130,7 @@ def ચલાવો_2():
                 સંપર્ક_કરો.sendall(b'RFB 003.008\n');assert 정확히(સંપર્ક_કરો,2)==b'\x01\x02'
                 સંપર્ક_કરો.sendall(b'\x02');ચેલેન્જ_મૂલ્ય=정확히(સંપર્ક_કરો,16)
                 입력암호=પાસવર્ડ_મૂલ્ય.encode('ascii')[:8].ljust(8, b'\0')
-                열쇠=bytes(int('{:08b}'.format(수)[::-1],2) for 수 in 입력암호)
+                열쇠=bytes(int('{:08b}'.format(નંબર)[::-1],2) for નંબર in 입력암호)
                 સંપર્ક_કરો.sendall(DES.new(열쇠,DES.MODE_ECB).encrypt(ચેલેન્જ_મૂલ્ય))
                 સ્થિતિ_મૂલ્ય_e10195a1=struct.unpack('!I',정확히(સંપર્ક_કરો,4))[0]
                 return સંપર્ક_કરો,સ્થિતિ_મૂલ્ય_e10195a1
@@ -139,22 +139,22 @@ def ચલાવો_2():
             અહેવાલ_મૂલ્ય['checks'].append('VNC incorrect password rejected')
             સંપર્ક_કરો,સ્થિતિ_મૂલ્ય_e10195a1=화면인증(સુયોજના['vnc_password']);assert સ્થિતિ_મૂલ્ય_e10195a1==0
             with સંપર્ક_કરો:
-                સંપર્ક_કરો.sendall(b'\x01');초기=정확히(સંપર્ક_કરો,24);너비,높이=struct.unpack('!HH',초기[:4]);નામ=정확히(સંપર્ક_કરો,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==નામ
-                def 화면(증분=0):
-                    સંપર્ક_કરો.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(સંપર્ક_કરો,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    રેખાંકન_મૂલ્ય=bytearray(너비*높이*4)
-                    for _ in range(수):
-                        x_યામ,세로좌표,영역너비,영역높이,પદ્ધતિ_મોડ=struct.unpack('!HHHHi',정확히(સંપર્ક_કરો,12));assert પદ્ધતિ_મોડ==0 and x_યામ+영역너비<=너비 and 세로좌표+영역높이<=높이
+                સંપર્ક_કરો.sendall(b'\x01');초기=정확히(સંપર્ક_કરો,24);પહોળાઈ,ઉંચાઈ=struct.unpack('!HH',초기[:4]);નામ=정확히(સંપર્ક_કરો,struct.unpack('!I',초기[20:24])[0])
+                assert (પહોળાઈ,ઉંચાઈ)==(640,480) and b'jkoros native'==નામ
+                def સ્ક્રીન(증분=0):
+                    સંપર્ક_કરો.sendall(struct.pack('!BBHHHH',3,증분,0,0,પહોળાઈ,ઉંચાઈ));머리=정확히(સંપર્ક_કરો,4);નંબર=struct.unpack('!H',머리[2:])[0];합계=0
+                    રેખાંકન_મૂલ્ય=bytearray(પહોળાઈ*ઉંચાઈ*4)
+                    for _ in range(નંબર):
+                        x_યામ,세로좌표,영역너비,영역높이,પદ્ધતિ_મોડ=struct.unpack('!HHHHi',정확히(સંપર્ક_કરો,12));assert પદ્ધતિ_મોડ==0 and x_યામ+영역너비<=પહોળાઈ and 세로좌표+영역높이<=ઉંચાઈ
                         પેલ=정확히(સંપર્ક_કરો,영역너비*영역높이*4);합계+=len(પેલ)
-                        for લાઇન in range(영역높이):રેખાંકન_મૂલ્ય[((세로좌표+લાઇન)*너비+x_યામ)*4:((세로좌표+લાઇન)*너비+x_યામ+영역너비)*4]=પેલ[લાઇન*영역너비*4:(લાઇન+1)*영역너비*4]
+                        for લાઇન in range(영역높이):રેખાંકન_મૂલ્ય[((세로좌표+લાઇન)*પહોળાઈ+x_યામ)*4:((세로좌표+લાઇન)*પહોળાઈ+x_યામ+영역너비)*4]=પેલ[લાઇન*영역너비*4:(લાઇન+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(રેખાંકન_મૂલ્ય),'raw','BGRX').save(str(આઉટપુટ/'native-vnc.png'))
-                    return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                        Image.frombytes('RGB',(પહોળાઈ,ઉંચાઈ),bytes(રેખાંકન_મૂલ્ય),'raw','BGRX').save(str(આઉટપુટ/'native-vnc.png'))
+                    return નંબર,합계
+                નંબર,합계=સ્ક્રીન();assert નંબર>0 and 합계==પહોળાઈ*ઉંચાઈ*4
                 અહેવાલ_મૂલ્ય['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                નંબર,합계=સ્ક્રીન(1);assert 합계<પહોળાઈ*ઉંચાઈ*4
                 અહેવાલ_મૂલ્ય['checks'].append('RFB incremental update')
                 처음=len(લૉગ_પંક્તિ)
                 for વર્ણ_મૂલ્ય in 'echo VNC_NATIVE_PASS\r':

@@ -13,7 +13,7 @@ import time
 from 사용자통신시험 import 가상기계, 위치
 
 
-def 편집(기계, 이름, 내용, 저장=True):
+def 편집(기계, 이름, 내용, Kan=True):
     시작 = len(기계.기록)
     기계.직렬.sendall(('edit ' + 이름 + '\n').encode())
     기계.기다림('...> ', 시작)
@@ -23,9 +23,9 @@ def 편집(기계, 이름, 내용, 저장=True):
         기계.직렬.sendall((줄 + '\n').encode())
         기계.기다림('...> ', 시작)
     시작 = len(기계.기록)
-    기계.직렬.sendall(b'.save\n' if 저장 else b'.cancel\n')
+    기계.직렬.sendall(b'.save\n' if Kan else b'.cancel\n')
     결과 = 기계.기다림('jkoros> ', 시작)
-    assert ('Saved:' if 저장 else 'Cancelled; original preserved') in 결과, 결과
+    assert ('Saved:' if Kan else 'Cancelled; original preserved') in 결과, 결과
 
 
 def 파일주소():
@@ -36,13 +36,13 @@ def 파일주소():
     raise AssertionError('ram_files symbol missing')
 
 
-def 게스트파일(기계, 슬롯, 크기, 경로):
+def 게스트파일(기계, 슬롯, Duong, 경로):
     # 시험 VM의 메모리에서 실제 생성한 파일을 읽어 독립 OpenJDK로 검증한다.
     주소 = 파일주소() + 슬롯 * 16384
-    기계.감시.sendall(('pmemsave 0x{:x} {} "{}"\n'.format(주소, 크기, 경로)).encode())
+    기계.감시.sendall(('pmemsave 0x{:x} {} "{}"\n'.format(주소, Duong, 경로)).encode())
     끝 = time.monotonic() + 5
     while time.monotonic() < 끝:
-        if 경로.exists() and 경로.stat().st_size == 크기:
+        if 경로.exists() and 경로.stat().st_size == Duong:
             return 경로.read_bytes()
         time.sleep(0.03)
     raise AssertionError('guest file export failed')
@@ -101,16 +101,16 @@ def 실행시험(종류):
         출력 = 기계.명령('java Calc 6 guest', ['\r\n' + '\r\n'.join(기대) + '\r\n', 'Exit: 0'])
         결과['guest_output'] = 출력
         목록 = 기계.명령('ls', ['Calc.class'])
-        크기 = int(re.search(r'Calc\.class\s+(\d+) bytes', 목록).group(1))
+        Duong = int(re.search(r'Calc\.class\s+(\d+) bytes', 목록).group(1))
         with tempfile.TemporaryDirectory(prefix='jkoros-java-cross-') as 폴더:
             경로 = Path(폴더) / 'Calc.class'
-            자료 = 게스트파일(기계, 3, 크기, 경로)
+            자료 = 게스트파일(기계, 3, Duong, 경로)
             실제 = subprocess.check_output(['java', '-Xverify:all', '-cp', 폴더, 'Calc', '6', 'guest'], universal_newlines=True)
             assert 실제.splitlines() == 기대, 실제
             결과['class_sha256'] = hashlib.sha256(자료).hexdigest()
             결과['openjdk_output'] = 실제
         # 실패한 편집/컴파일은 기존 class를 보존한다.
-        편집(기계, 'Calc.java', 'not Java at all', 저장=False)
+        편집(기계, 'Calc.java', 'not Java at all', Kan=False)
         기계.명령('javac Calc.java', ['Compiled:', 'Exit: 0'])
         for 잘못 in [
             'public class Calc { public static void main(String[] args) { int x = ; } }',
@@ -160,7 +160,7 @@ def 실행시험(종류):
         print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(종류))
         return 결과
     finally:
-        기계.닫기()
+        기계.Lor()
 
 
 def 주코드(자료):
@@ -181,9 +181,9 @@ def 주코드(자료):
         종류 = 자료[위치값]
         위치값 += 1
         if 종류 == 1:
-            길이 = 짧()
-            문자들[수] = 자료[위치값:위치값 + 길이]
-            위치값 += 길이
+            Bor = 짧()
+            문자들[수] = 자료[위치값:위치값 + Bor]
+            위치값 += Bor
         elif 종류 in (7, 8): 위치값 += 2
         elif 종류 in (3, 9, 10, 12): 위치값 += 4
         else: raise AssertionError(종류)
@@ -197,10 +197,10 @@ def 주코드(자료):
         짧()
         for 수 in range(짧()):
             속성 = 짧()
-            크기 = 정()
+            Duong = 정()
             if 문자들[이름] == b'main' and 문자들[속성] == b'Code':
                 return 위치값 + 8, struct.unpack_from('>I', 자료, 위치값 + 4)[0]
-            위치값 += 크기
+            위치값 += Duong
     raise AssertionError('main Code missing')
 
 
@@ -220,15 +220,15 @@ def 적재시험():
 }''')
         subprocess.run(['javac', '--release', '8', '-encoding', 'UTF-8', str(원문)], check=True)
         원본 = (폴더 / 'Imported.class').read_bytes()
-        코드, 길이 = 주코드(원본)
+        코드, Bor = 주코드(원본)
         변형 = {}
         자료 = bytearray(원본); 자료[0] = 0; 변형['BadMagic'] = 자료
         자료 = bytearray(원본); 자료[7] = 61; 변형['BadVer'] = 자료
         자료 = bytearray(원본); 자료[8:10] = b'\xff\xff'; 변형['BadPool'] = 자료
-        자료 = bytearray(원본); 자료[코드:코드 + 길이] = bytes(길이)
-        자료[코드:코드 + 3] = b'\xa7\x00\x01'; 자료[코드 + 길이 - 1] = 177; 변형['BadJump'] = 자료
-        자료 = bytearray(원본); 자료[코드:코드 + 길이] = bytes(길이)
-        자료[코드] = 87; 자료[코드 + 길이 - 1] = 177; 변형['BadStack'] = 자료
+        자료 = bytearray(원본); 자료[코드:코드 + Bor] = bytes(Bor)
+        자료[코드:코드 + 3] = b'\xa7\x00\x01'; 자료[코드 + Bor - 1] = 177; 변형['BadJump'] = 자료
+        자료 = bytearray(원본); 자료[코드:코드 + Bor] = bytes(Bor)
+        자료[코드] = 87; 자료[코드 + Bor - 1] = 177; 변형['BadStack'] = 자료
         # 이름 검사를 통과시켜 실제 실행 중의 스택 오류까지 검사한다.
         변형['BadStack'] = 변형['BadStack'].replace(b'Imported', b'BadStack')
         항목 = ['Imported.class=' + str(폴더 / 'Imported.class'), 'Imported.java=' + str(원문)]
@@ -252,7 +252,7 @@ def 적재시험():
             print('PASS: OpenJDK -> guest class loading, int arrays, UTF-8, malformed classes')
             return 기계.기록.decode('utf-8', 'replace')
         finally:
-            기계.닫기()
+            기계.Lor()
 
 
 if __name__ == '__main__':

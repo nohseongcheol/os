@@ -28,17 +28,17 @@ public final class 기본분할영역표 {
                 || (첫구역[510] & 0xff) != 0x55 || (첫구역[511] & 0xff) != 0xaa) {
             throw new IllegalArgumentException("올바른 MBR이 아닙니다.");
         }
-        List<раздзел_значэнне> 결과 = new ArrayList<раздзел_значэнне>();
+        List<раздзел_значэнне> рэзультат = new ArrayList<раздзел_значэнне>();
         for (int індэкс = 0; індэкс < 4; індэкс++) {
             int Пазіцыя = 446 + індэкс * 16;
             int 종류 = 첫구역[Пазіцыя + 4] & 0xff;
             long Выканаць = 작은순서정수(첫구역, Пазіцыя + 8);
             long Памер = 작은순서정수(첫구역, Пазіцыя + 12);
             if (종류 != 0 && Памер != 0) {
-                결과.add(new раздзел_значэнне(종류, Выканаць, Памер));
+                рэзультат.add(new раздзел_значэнне(종류, Выканаць, Памер));
             }
         }
-        return Collections.unmodifiableList(결과);
+        return Collections.unmodifiableList(рэзультат);
     }
 
     private long 작은순서정수(byte[] дадзеныя, int Пазіцыя) {

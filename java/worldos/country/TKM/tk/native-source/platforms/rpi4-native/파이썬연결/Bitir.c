@@ -20,8 +20,8 @@ static mp_obj_t aç_faýl_obýekt(size_t 개수, const mp_obj_t *인수, mp_map_
 MP_DEFINE_CONST_FUN_OBJ_KW(mp_builtin_open_obj, 1, aç_faýl_obýekt);
 
 mp_uint_t mp_hal_stdout_tx_strn(const char *Metin, size_t dowamlylyk_baha) {
-    intptr_t 결과 = 사용자호출(1, 1, (uintptr_t)Metin, dowamlylyk_baha, 0, 0, 0);
-    return 결과 < 0 ? 0 : 결과;
+    intptr_t netije = 사용자호출(1, 1, (uintptr_t)Metin, dowamlylyk_baha, 0, 0, 0);
+    return netije < 0 ? 0 : netije;
 }
 void mp_hal_stdout_tx_str(const char *setir_maglumat) { mp_hal_stdout_tx_strn(setir_maglumat, strlen(setir_maglumat)); }
 void mp_hal_stdout_tx_strn_cooked(const char *setir_maglumat, size_t 개수) { mp_hal_stdout_tx_strn(setir_maglumat, 개수); }
@@ -92,3 +92,5 @@ int ulanyjy_başlat(int 미사용값) {
     }
     mp_deinit(); return ýagdaý_baha;
 }
+
+extern __typeof__(ulanyjy_başlat) user_start __attribute__((alias("ulanyjy_başlat")));

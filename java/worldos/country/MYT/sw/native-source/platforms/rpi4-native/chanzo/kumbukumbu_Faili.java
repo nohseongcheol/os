@@ -37,16 +37,16 @@ public final class kumbukumbu_Faili {
         njia[kielezo] = thamani; return 0;
     }
     static int gundua_ingizo() {
-        for (int faili_kielezo = 0; faili_kielezo < 파일수; faili_kielezo++) if (이름길이[faili_kielezo] > 0 && 이름길이[faili_kielezo] == 정규길이 && 접두(Jina, faili_kielezo * 64, 이름길이[faili_kielezo], 정규, 정규길이)) return faili_kielezo;
+        for (int faili_kielezo = 0; faili_kielezo < 파일수; faili_kielezo++) if (이름길이[faili_kielezo] > 0 && 이름길이[faili_kielezo] == 정규길이 && kiambishi_awali(Jina, faili_kielezo * 64, 이름길이[faili_kielezo], 정규, 정규길이)) return faili_kielezo;
         return -1;
     }
     public static int unda(int 플래그) {
         if (njia_urefu == 0 || (플래그 & ~0x6c3) != 0 || (플래그 & 3) == 3) return -22;
         for (int kitanzi_kielezo = 0; kitanzi_kielezo < njia_urefu; kitanzi_kielezo++) if (njia[kitanzi_kielezo] == 0) return -22;
         if ((플래그 & 0x200) != 0 && (플래그 & 3) == 0) return -22;
-        int 결과 = kawaidisha_thamani(); if (결과 < 0) return 결과;
+        int tokeo = kawaidisha_thamani(); if (tokeo < 0) return tokeo;
         if (gundua_Saraka(정규길이) >= 0) return -21;
-        결과 = 부모확인(); if (결과 < 0) return 결과;
+        tokeo = 부모확인(); if (tokeo < 0) return tokeo;
         int faili = gundua_ingizo();
         if (faili >= 0 && (플래그 & 0xc0) == 0xc0) return -17;
         if (faili < 0 && (플래그 & 0x40) == 0) return -2;
@@ -86,11 +86,11 @@ public final class kumbukumbu_Faili {
         if (urefu_thamani[faili] < 위치[Sloti_ingizo]) urefu_thamani[faili] = 위치[Sloti_ingizo];
         return 1;
     }
-    public static int 옮기기(int 서술자, int 거리, int 기준) {
+    public static int 옮기기(int 서술자, int umbali, int 기준) {
         int Sloti_ingizo = thibitisha(서술자);
         if (Sloti_ingizo < 0) return -9;
-        if (기준 < 0 || 기준 > 2 || 거리 < -16384 || 거리 > 16384) return -22;
-        int 새위치 = 거리 + (기준 == 0 ? 0 : 기준 == 1 ? 위치[Sloti_ingizo] : urefu_thamani[lengo[Sloti_ingizo]]);
+        if (기준 < 0 || 기준 > 2 || umbali < -16384 || umbali > 16384) return -22;
+        int 새위치 = umbali + (기준 == 0 ? 0 : 기준 == 1 ? 위치[Sloti_ingizo] : urefu_thamani[lengo[Sloti_ingizo]]);
         if (새위치 < 0 || 새위치 > 16384) return -22;
         위치[Sloti_ingizo] = 새위치; return 새위치;
     }
@@ -112,9 +112,9 @@ public final class kumbukumbu_Faili {
     }
     public static int futa_ingizo() {
         if (njia_urefu == 0) return -22;
-        int 결과 = kawaidisha_thamani(); if (결과 < 0) return 결과;
+        int tokeo = kawaidisha_thamani(); if (tokeo < 0) return tokeo;
         if (gundua_Saraka(정규길이) >= 0) return -21;
-        결과 = 부모확인(); if (결과 < 0) return 결과;
+        tokeo = 부모확인(); if (tokeo < 0) return tokeo;
         int faili = gundua_ingizo();
         if (faili < 0) return -2;
         이름길이[faili] = 0; return 0; // 열려 있는 파일은 마지막 close까지 유지
@@ -133,7 +133,7 @@ public final class kumbukumbu_Faili {
     public static int 공개파일크기(int kielezo) { return kielezo >= 0 && kielezo < 파일수 ? urefu_thamani[kielezo] : -22; }
     static int[] 정규 = new int[64], 현재 = new int[64], Saraka_jina = new int[16 * 64], Saraka_urefu = new int[16];
     static int 정규길이, 현재길이;
-    static boolean 접두(int[] 이름들, int endesha, int njia_thamani, int[] mbele_thamani, int inayoongoza_njia) {
+    static boolean kiambishi_awali(int[] 이름들, int endesha, int njia_thamani, int[] mbele_thamani, int inayoongoza_njia) {
         if (njia_thamani < inayoongoza_njia) return false;
         for (int kitanzi_kielezo = 0; kitanzi_kielezo < inayoongoza_njia; kitanzi_kielezo++) if (이름들[endesha + kitanzi_kielezo] != mbele_thamani[kitanzi_kielezo]) return false;
         return true;
@@ -160,7 +160,7 @@ public final class kumbukumbu_Faili {
     }
     static int gundua_Saraka(int 항목수) {
         if (항목수 == 0) return 0;
-        for (int kitanzi_kielezo = 1; kitanzi_kielezo < 16; kitanzi_kielezo++) if (Saraka_urefu[kitanzi_kielezo] == 항목수 && 접두(Saraka_jina, kitanzi_kielezo * 64, 항목수, 정규, 항목수)) return kitanzi_kielezo;
+        for (int kitanzi_kielezo = 1; kitanzi_kielezo < 16; kitanzi_kielezo++) if (Saraka_urefu[kitanzi_kielezo] == 항목수 && kiambishi_awali(Saraka_jina, kitanzi_kielezo * 64, 항목수, 정규, 항목수)) return kitanzi_kielezo;
         return -1;
     }
     static int 부모확인() {
@@ -189,12 +189,12 @@ public final class kumbukumbu_Faili {
     public static int ondoa_Saraka() {
         int 처리값 = kawaidisha_thamani(); if (처리값 < 0) return 처리값;
         int 폴더번호 = gundua_Saraka(정규길이); if (폴더번호 < 0) return -2; if (폴더번호 == 0) return -16;
-        if (현재길이 == 정규길이 && 접두(현재, 0, 현재길이, 정규, 정규길이)) return -16;
+        if (현재길이 == 정규길이 && kiambishi_awali(현재, 0, 현재길이, 정규, 정규길이)) return -16;
         for (int kitanzi_kielezo = 0; kitanzi_kielezo < 파일수; kitanzi_kielezo++) {
-            if (이름길이[kitanzi_kielezo] > 정규길이 && 접두(Jina, kitanzi_kielezo * 64, 이름길이[kitanzi_kielezo], 정규, 정규길이) && Jina[kitanzi_kielezo * 64 + 정규길이] == '/') return -39;
+            if (이름길이[kitanzi_kielezo] > 정규길이 && kiambishi_awali(Jina, kitanzi_kielezo * 64, 이름길이[kitanzi_kielezo], 정규, 정규길이) && Jina[kitanzi_kielezo * 64 + 정규길이] == '/') return -39;
         }
         for (int kitanzi_kielezo = 0; kitanzi_kielezo < 16; kitanzi_kielezo++) {
-            if (Saraka_urefu[kitanzi_kielezo] > 정규길이 && 접두(Saraka_jina, kitanzi_kielezo * 64, Saraka_urefu[kitanzi_kielezo], 정규, 정규길이) && Saraka_jina[kitanzi_kielezo * 64 + 정규길이] == '/') return -39;
+            if (Saraka_urefu[kitanzi_kielezo] > 정규길이 && kiambishi_awali(Saraka_jina, kitanzi_kielezo * 64, Saraka_urefu[kitanzi_kielezo], 정규, 정규길이) && Saraka_jina[kitanzi_kielezo * 64 + 정규길이] == '/') return -39;
         }
         Saraka_urefu[폴더번호] = 0; return 0;
     }
@@ -208,7 +208,7 @@ public final class kumbukumbu_Faili {
         이름길이[원본번호] = 정규길이; for (int kitanzi_kielezo = 0; kitanzi_kielezo < 정규길이; kitanzi_kielezo++) Jina[원본번호 * 64 + kitanzi_kielezo] = 정규[kitanzi_kielezo]; return 0;
     }
     static int ingizo_Anza(int[] data_ARRAY, int 시작점, int 항목수) {
-        if (!접두(data_ARRAY, 시작점, 항목수, 정규, 정규길이)) return -1;
+        if (!kiambishi_awali(data_ARRAY, 시작점, 항목수, 정규, 정규길이)) return -1;
         int 시작자리 = 정규길이;
         if (시작자리 > 0) { if (항목수 <= 시작자리 || data_ARRAY[시작점 + 시작자리] != '/') return -1; 시작자리++; }
         if (항목수 <= 시작자리) return -1;

@@ -48,8 +48,8 @@ def gæst_fil(maskine, udvidelsesstik_VÆRDI, Størrelse, Sti):
     raise AssertionError('guest file export failed')
 
 
-def testkørsel(종류):
-    maskine = VM(Placering / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, netværk_VÆRDI=False)
+def testkørsel(art):
+    maskine = VM(Placering / ('build/kernel.elf' if art == 'elf' else 'build/kernel.iso'), art, netværk_VÆRDI=False)
     KR = {}
     try:
         maskine.Kommando('javac -version', ['subset compiler; not OpenJDK', 'Exit: 0'])
@@ -157,7 +157,7 @@ def testkørsel(종류):
         maskine.Kommando('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         assert 'PANIC' not in maskine.LOG_post.decode('utf-8', 'replace')
         KR['serial'] = maskine.LOG_post.decode('utf-8', 'replace')
-        print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(종류))
+        print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(art))
         return KR
     finally:
         maskine.Luk()
@@ -178,15 +178,15 @@ def 주코드(data):
         return VÆRDI
     문자들 = {}
     for tal in range(1, 짧()):
-        종류 = data[placere_VÆRDI]
+        art = data[placere_VÆRDI]
         placere_VÆRDI += 1
-        if 종류 == 1:
+        if art == 1:
             varighed_VÆRDI = 짧()
             문자들[tal] = data[placere_VÆRDI:placere_VÆRDI + varighed_VÆRDI]
             placere_VÆRDI += varighed_VÆRDI
-        elif 종류 in (7, 8): placere_VÆRDI += 2
-        elif 종류 in (3, 9, 10, 12): placere_VÆRDI += 4
-        else: raise AssertionError(종류)
+        elif art in (7, 8): placere_VÆRDI += 2
+        elif art in (3, 9, 10, 12): placere_VÆRDI += 4
+        else: raise AssertionError(art)
     placere_VÆRDI += 6
     vare_TÆL = 짧()
     placere_VÆRDI += vare_TÆL * 2
@@ -259,6 +259,6 @@ if __name__ == '__main__':
     opdele_tekst_VÆRDI = argparse.ArgumentParser()
     opdele_tekst_VÆRDI.add_argument('--boot', choices=('elf', 'iso', 'both'), default='both')
     Argumenter = opdele_tekst_VÆRDI.parse_args()
-    KR = {종류: testkørsel(종류) for 종류 in (('elf', 'iso') if Argumenter.boot == 'both' else (Argumenter.boot,))}
+    KR = {art: testkørsel(art) for art in (('elf', 'iso') if Argumenter.boot == 'both' else (Argumenter.boot,))}
     KR['import'] = 적재시험()
     (Placering / 'build/자바시험.json').write_text(json.dumps(KR, ensure_ascii=False, indent=2) + '\n')

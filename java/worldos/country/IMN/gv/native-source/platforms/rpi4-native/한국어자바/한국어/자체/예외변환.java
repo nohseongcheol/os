@@ -6,10 +6,10 @@ final class 예외변환 {
     private 예외변환() {}
     public static 입출력예외 입출력(java.io.IOException Doilleid) {
         if (Doilleid instanceof 입출력예외) return (입출력예외)Doilleid;
-        if (Doilleid instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("통신 대기시간을 넘었습니다.");
-        if (Doilleid instanceof java.net.UnknownHostException) return new 주소확인예외("주소를 확인할 수 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
-        if (Doilleid instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 열 수 없습니다.");
-        if (Doilleid instanceof java.net.SocketException) return new 통신예외("통신 연결 작업 실패: " + Doilleid.getMessage());
+        if (Doilleid instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("coraa 대기시간을 넘었습니다.");
+        if (Doilleid instanceof java.net.UnknownHostException) return new 주소확인예외("주소를 확인할 earroo 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
+        if (Doilleid instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 열 earroo 없습니다.");
+        if (Doilleid instanceof java.net.SocketException) return new 통신예외("coraa Cochiangley 작업 실패: " + Doilleid.getMessage());
         return new 입출력예외("입출력 작업 실패: " + Doilleid.getMessage());
     }
     public static RuntimeException 실행(RuntimeException Doilleid) {

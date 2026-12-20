@@ -22,10 +22,10 @@ def រត់():
     មុខងារ_ញែក_48ee4b1b=argparse.ArgumentParser();មុខងារ_ញែក_48ee4b1b.add_argument('--edition',type=Path);មុខងារ_ញែក_48ee4b1b.add_argument('--output',type=Path);មុខងារ_ញែក_48ee4b1b.add_argument('--poweroff-only',action='store_true');អាគុយម៉ង់=មុខងារ_ញែក_48ee4b1b.parse_args()
     បញ្ចាំង_ឬស=Path(__file__).resolve().parents[1];ការកំណត់={};ឈ្មោះ_តារាង={}
     if អាគុយម៉ង់.edition:
-        나라=អាគុយម៉ង់.edition.resolve();ការកំណត់=json.loads((나라/'native.json').read_text());ឈ្មោះ_តារាង=ការកំណត់['identifiers'];បញ្ចាំង_ឬស=나라/ការកំណត់['source']/ការកំណត់['native']
+        បុរី=អាគុយម៉ង់.edition.resolve();ការកំណត់=json.loads((បុរី/'native.json').read_text());ឈ្មោះ_តារាង=ការកំណត់['identifiers'];បញ្ចាំង_ឬស=បុរី/ការកំណត់['source']/ការកំណត់['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
-        subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
-        ហូស=나라/'host/qemu'
+        subprocess.check_call([sys.executable,str(បុរី/'native-edition.py'),'check'])
+        ហូស=បុរី/'host/qemu'
         if ហូស.is_file():os.environ['QEMU_AARCH64']=str(ហូស)
     ឧបករណ៍=បញ្ចាំង_ឬស/Path(ការកំណត់.get('runner','ឧបករណ៍/អនុវត្ត_ពាក្យបញ្ជា.py')).parent
     sys.path.insert(0,str(ឧបករណ៍))

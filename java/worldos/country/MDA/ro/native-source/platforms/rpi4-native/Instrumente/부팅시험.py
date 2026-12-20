@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""real_date raspi4b 부팅, UART 입력, 재실행, framebuffer 픽셀을 검사한다."""
+"""real_date raspi4b 부팅, UART intrare, 재실행, framebuffer 픽셀을 검사한다."""
 import hashlib
 import json
 from pathlib import Path
@@ -47,15 +47,15 @@ def Pornește():
                        '안녕하세요 · 日本語 · العربية · 😀'.encode('utf-8'), b'NATIVE READY']
             for marcaj in 확인표시들:
                 assert marcaj in transcriere, marcaj
-            # GTK 없는 curent_element 호스트에서도 VNC로 real_date GUI를 볼 수 있어야 한다.
+            # GTK 없는 curent_element 호스트에서도 VNC로 real_date GUI를 볼 număr 있어야 한다.
             with socket.socket(socket.AF_UNIX) as 화면접속자:
                 화면접속자.settimeout(5); 화면접속자.connect(str(Path(작업경로) / 'vnc.sock'))
                 def EXACT_VALUE(Mărime):
                     KR = b''
                     while len(KR) < Mărime:
-                        조각 = 화면접속자.recv(Mărime - len(KR))
-                        if not 조각: raise AssertionError('VNC disconnected')
-                        KR += 조각
+                        crâmpei = 화면접속자.recv(Mărime - len(KR))
+                        if not crâmpei: raise AssertionError('VNC disconnected')
+                        KR += crâmpei
                     return KR
                 assert EXACT_VALUE(12) == b'RFB 003.008\n'
                 화면접속자.sendall(b'RFB 003.008\n')
@@ -68,7 +68,7 @@ def Pornește():
             for comandă_byte, marcaj in [(b'c', b'C++ POSIX-KOR PASS')] * 20 + [(b't', b'TASK PASS')] * 3 + [
                     (b'e', b'ELF DEMO PASS')] * 20 + [(b'n', b'EL0 UDP LOOPBACK PASS')] * 12 + [
                     (b'u', b'USER PROTECTION PASS'),
-                    (b'f', '시험.txt'.encode('utf-8')), (b'i', b'Java subset + MicroPython; no full OpenJDK/CPython/Swing.')]:
+                    (b'f', 'Teste.txt'.encode('utf-8')), (b'i', b'Java subset + MicroPython; no full OpenJDK/CPython/Swing.')]:
                 OFFSET_VALUE = len(transcriere)
                 Proces.stdin.write(comandă_byte + b'\n')
                 Proces.stdin.flush()
@@ -192,9 +192,9 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             shell('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             desen_cale = 출력결과 / 'java-framebuffer'; desen_cale.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(Project_rădăcină / 'dist/jkoros-native-korean.jar'), '-d', str(desen_cale), str(Project_rădăcină / '시험/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(Project_rădăcină / 'dist/jkoros-native-korean.jar'), '-d', str(desen_cale), str(Project_rădăcină / 'Teste/Java/화면시험.java')])
             Upload_Fișiere('화면시험.class', (desen_cale / '화면시험.class').read_bytes())
-            shell('java 화면시험', ['화면 clip respinge_VALUE', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
+            shell('java 화면시험', ['ecran clip respinge_VALUE', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             shell('rm 화면시험.class', [])
             with socket.socket(socket.AF_UNIX) as client:
                 client.settimeout(10)

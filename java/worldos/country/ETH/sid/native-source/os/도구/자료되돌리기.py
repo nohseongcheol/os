@@ -4,7 +4,7 @@ import argparse
 import socket
 
 def 실행():
-    해석 = argparse.ArgumentParser(description='jkoros 사용자 UDP 예제의 로컬 되돌림 서버')
+    해석 = argparse.ArgumentParser(description='jkoros Horonsiraancho UDP 예제의 로컬 되돌림 서버')
     해석.add_argument('--port', type=int, default=9000)
     인자 = 해석.parse_args()
     if not 1 <= 인자.port <= 65535: 해석.error('창구 번호는 1..65535')

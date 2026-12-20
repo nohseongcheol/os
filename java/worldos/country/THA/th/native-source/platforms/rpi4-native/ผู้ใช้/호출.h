@@ -2,7 +2,7 @@
 #define ดั้งเดิม_ผู้ใช้_โทร_ส่วนหัว
 #include <stdint.h>
 #include <stddef.h>
-// JKOROS ABI v1: x8=호출 ดัชนี, x0..x5=อาร์กิวเมนต์, x0=ผลลัพธ์/음수 ข้อผิดพลาด. Linux ABI 아님.
+// JKOROS ABI v1: x8=호출 ดัชนี, x0..x5=อาร์กิวเมนต์, x0=ผลลัพธ์/ค่าลบ ข้อผิดพลาด. Linux ABI 아님.
 static inline intptr_t 사용자호출(uintptr_t ดัชนี, uintptr_t 가, uintptr_t 나, uintptr_t 다,
                                 uintptr_t 라, uintptr_t 마, uintptr_t 바) {
     register uintptr_t ทะเบียน_ศูนย์ __asm__("x0") = 가;

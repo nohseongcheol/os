@@ -30,16 +30,16 @@ def ڕادان():
         نگار_جێمەبەست = جێمەبەست_نرخ/'نگار_نرخ.o'
         subprocess.check_call(['clang', '-std=c11', '-O2', '-c', str(جێمەبەست_نرخ/'نگار_نرخ.c'), '-o', str(نگار_جێمەبەست)])
         subprocess.check_call(فەرمان+[str(نگار_جێمەبەست), 'build/terminal-font.S', '-o', str(جێمەبەست_نرخ/'화면갱신시험')], cwd=str(기준))
-        결과 = subprocess.check_output([str(جێمەبەست_نرخ/'화면갱신시험')], timeout=30).decode()
-        (جێمەبەست_نرخ/'ڕەوایی.log').write_text(결과)
-        맞음 = re.search(r'([\d.]+) ms/move; (\d+) framebuffer writes/move', 결과)
-        assert 맞음 and 'PASS:' in 결과, 결과
+        ئەنجام = subprocess.check_output([str(جێمەبەست_نرخ/'화면갱신시험')], timeout=30).decode()
+        (جێمەبەست_نرخ/'ڕەوایی.log').write_text(ئەنجام)
+        맞음 = re.search(r'([\d.]+) ms/move; (\d+) framebuffer writes/move', ئەنجام)
+        assert 맞음 and 'PASS:' in ئەنجام, ئەنجام
         تۆمار_ڕزن.update(passed=True, move_count=80, resize_count=40, window_count=4,
                    host_cpu_ms_per_move=float(맞음[1]), mean_framebuffer_writes_per_move=int(맞음[2]),
                    full_redraw_reference_equal=True, untouched_outside_damage=True,
                    unchanged_pixels_not_written=True, repeated_position_not_repainted=True,
                    padded_stride_preserved=True)
-        print(결과, end='')
+        print(ئەنجام, end='')
     finally:
         (جێمەبەست_نرخ/'report.json').write_text(json.dumps(تۆمار_ڕزن, ensure_ascii=False, indent=2)+'\n')
 

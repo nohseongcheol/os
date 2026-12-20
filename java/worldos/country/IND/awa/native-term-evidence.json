@@ -38,5 +38,130 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "सेटिङ्ग",
+      "오류": "त्रुटि",
+      "이름": "नाँव",
+      "크기": "आकार",
+      "파일": "फ़ाइल",
+      "도구": "औजार_कय_बक्सा",
+      "취소": "रद्द_करा_जाय",
+      "파일명": "फ़ाइल_कय_नाँव",
+      "값": "मूल्य",
+      "설명": "विवरण",
+      "언어": "भाषा",
+      "판번호": "संस्करण",
+      "첫째": "पहिला",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_언어": "test_भाषा"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "मूल्य",
+      "mw/redirect-value"
+    ],
+    "도구": [
+      "औजार कय बक्सा",
+      "mw/toolbox"
+    ],
+    "설명": [
+      "विवरण",
+      "mw/listfiles_description"
+    ],
+    "언어": [
+      "भाषा",
+      "mw/pagelang-language"
+    ],
+    "이름": [
+      "नाँव",
+      "wikt-native/Awadhi",
+      {
+        "entry_language": "Awadhi",
+        "form": "नामन्",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "पहिला",
+      "wikt-native/Awadhi"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "संस्करण",
+      "mw/version-software-version"
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Awadhi/नाँव": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A4%A8%E0%A4%BE%E0%A4%81%E0%A4%B5#Awadhi",
+      "language": "awa"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Awadhi/पहिला": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A4%AA%E0%A4%B9%E0%A4%BF%E0%A4%B2%E0%A4%BE#Awadhi",
+      "language": "awa"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_भाषा",
+      "subject_role": "언어",
+      "attestation": [
+        "भाषा",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

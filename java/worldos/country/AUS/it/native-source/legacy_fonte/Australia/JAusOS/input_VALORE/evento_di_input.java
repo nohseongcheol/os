@@ -3,20 +3,20 @@ package Australia.JAusOS.input_VALORE;
 
 public final class evento_di_input {
     public enum Kind_VALORE {
-        키누름,
-        키놓음,
-        쥐이동,
-        쥐단추누름,
-        쥐단추놓음
+        tastoPremuto,
+        tastoRilasciato,
+        movimentoDelMouse,
+        pulsanteDelMousePremuto,
+        pulsanteDelMouseRilasciato
     }
 
     private final Kind_VALORE tipo_di_evento;
-    private final int 첫째값;
+    private final int primoValore;
     private final int SECONDO_VALORE;
 
-    public evento_di_input(Kind_VALORE tipo_di_evento, int 첫째값, int SECONDO_VALORE) {
+    public evento_di_input(Kind_VALORE tipo_di_evento, int primoValore, int SECONDO_VALORE) {
         this.tipo_di_evento = tipo_di_evento;
-        this.첫째값 = 첫째값;
+        this.primoValore = primoValore;
         this.SECONDO_VALORE = SECONDO_VALORE;
     }
 
@@ -24,8 +24,8 @@ public final class evento_di_input {
         return tipo_di_evento;
     }
 
-    public int 첫째값() {
-        return 첫째값;
+    public int primoValore() {
+        return primoValore;
     }
 
     public int SECONDO_VALORE() {

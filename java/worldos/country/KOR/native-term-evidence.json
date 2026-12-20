@@ -47,5 +47,13 @@
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
   },
   "naming_scope": "First-party identifiers and paths; language keywords, external APIs, dependency archives, legal clauses, copyright and literal character values retain their specified identities.",
-  "unverified_terms": "native-pending.tsv; terms absent from language dictionaries are not certified translations."
+  "unverified_terms": "native-pending.tsv; terms absent from language dictionaries are not certified translations.",
+  "posix_arm64_review": {
+    "date": "2026-11-27",
+    "guide": "원문/posix-kor/arm64-native/명명안내.md",
+    "references": [
+      "https://cm-bell-labs.github.io/who/dmr/cacm.html"
+    ],
+    "evidence_scope": "UNIX file descriptor, file name removal and file-position behavior. New Korean compounds are project proposals, not historically attested terminology."
+  }
 }

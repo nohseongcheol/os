@@ -18,3 +18,14 @@ void Java表示(機械語 データ位置,int 数値値,int 改行){
 }
 機械語 Javaファイル書込(機械語 経路,機械語 値){const char*文字列データ=(const char*)値;unsigned 項目個数=長さ(文字列データ);int ファイル取扱い=ファイル開放((const char*)経路,専用値書込|作成条件未存在|切詰め内容,0600);if(ファイル取扱い<0)Java失敗();int 返却済み値=ファイルデータ書込(ファイル取扱い,文字列データ,項目個数);ファイル閉鎖(ファイル取扱い);if(返却済み値!=(int)項目個数)Java失敗();return 0;}
 機械語 Javaファイル読込(機械語 経路){int ファイル取扱い=ファイル開放((const char*)経路,専用値読取,0);if(ファイル取扱い<0)Java失敗();int 項目個数=ファイル容量(ファイル取扱い);if(項目個数<0||項目個数>16384||(unsigned)(項目個数+8)/8>8192-使用済み容積)Java失敗();char*データ位置=(char*)(ヒープ記憶装置+使用済み容積);使用済み容積+=(項目個数+8)/8;int 返却済み値=ファイルデータ読取(ファイル取扱い,データ位置,項目個数);ファイル閉鎖(ファイル取扱い);if(返却済み値!=項目個数)Java失敗();データ位置[項目個数]=0;return (機械語)データ位置;}
+
+extern __typeof__(Javaファイル書込) jfwrite __attribute__((alias("Javaファイル書込")));
+extern __typeof__(Javaファイル読込) jfread __attribute__((alias("Javaファイル読込")));
+extern __typeof__(Java取出し値) jpop __attribute__((alias("Java取出し値")));
+extern __typeof__(Java失敗) jfail __attribute__((alias("Java失敗")));
+extern __typeof__(Java添字) jindex __attribute__((alias("Java添字")));
+extern __typeof__(Java積載) jpush __attribute__((alias("Java積載")));
+extern __typeof__(Java表示) jprint __attribute__((alias("Java表示")));
+extern __typeof__(Java配列) jarray __attribute__((alias("Java配列")));
+extern __typeof__(Java長さ) jlength __attribute__((alias("Java長さ")));
+extern __typeof__(Java除算) jdivide __attribute__((alias("Java除算")));

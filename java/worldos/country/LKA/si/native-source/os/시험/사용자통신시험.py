@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""තථ්_ය_දත්ත ring 3 ELF/ධාරකය UDP 왕복/ආරක්ෂා_කරන්න_අගය දෝෂය/시간 제한/잘못된 ELF를 검증한다."""
+"""තථ්_ය_දත්ත ring 3 ELF/ධාරකය UDP 왕복/ආරක්ෂා_කරන්න_අගය දෝෂය/කල 제한/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -36,7 +36,7 @@ class අතථ්_ය_යන්ත්_රය:
             while not (직렬경로.exists() and මොනිටරය_පෙත.exists()):
                 if self.ක්_රියාවලිය_අගය.poll() is not None:
                     raise AssertionError(self.ක්_රියාවලිය_අගය.stderr.read().decode())
-                if time.monotonic() > 끝: raise AssertionError('QEMU ක්_රියාත්මක_කරන්න_2 시간 초과')
+                if time.monotonic() > 끝: raise AssertionError('QEMU ක්_රියාත්මක_කරන්න_2 කල 초과')
                 time.sleep(0.03)
             self.직렬.connect(str(직렬경로))
             self.මොනිටරය_අගය.connect(str(මොනිටරය_පෙත))
@@ -151,8 +151,8 @@ def 보호커널(නාමාවලිය_අගය):
     잘못 = bytearray(정상); 잘못[0] = 0; 변형들['badelf'] = 잘못
     잘못 = bytearray(정상); struct.pack_into('<I', 잘못, 24, 0x00100000); 변형들['badentry'] = 잘못
     잘못 = bytearray(정상); struct.pack_into('<I', 잘못, 28, 0x7fffffff); 변형들['badtable'] = 잘못
-    잘못 = bytearray(정상); 표 = struct.unpack_from('<I', 잘못, 28)[0]
-    struct.pack_into('<I', 잘못, 표 + 20, 0x7fffffff); 변형들['badsize'] = 잘못
+    잘못 = bytearray(정상); වගුව = struct.unpack_from('<I', 잘못, 28)[0]
+    struct.pack_into('<I', 잘못, වගුව + 20, 0x7fffffff); 변형들['badsize'] = 잘못
     for නම, දත්ත in 변형들.items():
         ගොනු = නාමාවලිය_අගය / (නම + '.elf'); ගොනු.write_bytes(දත්ත)
         항목들.append(නම + '=' + str(ගොනු))
@@ -199,7 +199,7 @@ def ක්_රියාත්මක_කරන්න_විධානය():
                 යන්ත්_රය.විධානය('run udp 10.0.2.2 {} drop-me'.format(තොට_අගය), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
                 යන්ත්_රය.විධානය('run hello recovered', ['arg: recovered', 'Exit: 0'])
                 결과[종류] = යන්ත්_රය.ලොගය_පේළිය.decode('utf-8', 'replace')
-                print('PASS: {} පරිශීලක ELF/ring 3/විස්තාරක/UDP ධාරකය 왕복/시간 초과/කවචය 복귀'.format(종류), flush=True)
+                print('PASS: {} පරිශීලක ELF/ring 3/විස්තාරක/UDP ධාරකය 왕복/කල 초과/කවචය 복귀'.format(종류), flush=True)
             finally:
                 try: යන්ත්_රය.විධානය('net', [])
                 except Exception: pass

@@ -49,8 +49,8 @@ def Exekutatu_2():
                     LOG_marka.extend(datuak)
             hari_balio = threading.Thread(target=수집, daemon=True)
             hari_balio.start()
-            def itxaron_Egoera(Word_SMS, 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def itxaron_Egoera(Word_SMS, 처음=0, Muga=60):
+                끝 = time.monotonic() + Muga
                 while Word_SMS not in LOG_marka[처음:]:
                     if time.monotonic()>끝 or prozesu_balio.poll() is not None:
                         raise AssertionError('Missing '+repr(Word_SMS)+'\n'+LOG_marka[처음:].decode('utf-8','replace'))
@@ -59,14 +59,14 @@ def Exekutatu_2():
             도우미 = Path(임시)/'askpass'
             도우미.write_text('#!/usr/bin/python3\nimport os\nprint(os.environ["JKOROS_TEST_PASSWORD"])\n')
             도우미.chmod(0o700)
-            환경 = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
+            Ingurunea = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
             def seguru_shell(pasahitz_balio, instrukzio_balio_4c26ea1b, Erantsi_sarrera=()):
-                환경['JKOROS_TEST_PASSWORD']=pasahitz_balio
+                Ingurunea['JKOROS_TEST_PASSWORD']=pasahitz_balio
                 Argumentuak=['ssh','-v']+list(Erantsi_sarrera)+['-p',str(shell_ataka),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
                     '-o','ConnectTimeout=20','user@127.0.0.5',instrukzio_balio_4c26ea1b]
                 EMAITZA=subprocess.run(Argumentuak,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
-                                    env=환경,start_new_session=True,timeout=50)
+                                    env=Ingurunea,start_new_session=True,timeout=50)
                 return EMAITZA
             EMAITZA=seguru_shell('!' + Ezarpenak['ssh_password'], 'echo SHOULD_NOT_RUN')
             (Irteera/'ssh-rejected.log').write_bytes(EMAITZA.stderr)
@@ -98,7 +98,7 @@ def Exekutatu_2():
             time.sleep(.3)
             대화인수=['ssh','-tt','-p',str(shell_ataka),'-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                 '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1','user@127.0.0.5']
-            interaktibo_saio=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=환경,start_new_session=True,bufsize=0)
+            interaktibo_saio=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=Ingurunea,start_new_session=True,bufsize=0)
             대화기록=bytearray();hautapen_balio=selectors.DefaultSelector();hautapen_balio.register(interaktibo_saio.stdout,selectors.EVENT_READ)
             def 대화읽기(erakutsi_balio):
                 마감=time.monotonic()+30
@@ -139,22 +139,22 @@ def Exekutatu_2():
             txosten_balio['checks'].append('VNC incorrect password rejected')
             Konektatu,Egoera_balio=화면인증(Ezarpenak['vnc_password']);assert Egoera_balio==0
             with Konektatu:
-                Konektatu.sendall(b'\x01');초기=정확히(Konektatu,24);너비,높이=struct.unpack('!HH',초기[:4]);Izena=정확히(Konektatu,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==Izena
+                Konektatu.sendall(b'\x01');초기=정확히(Konektatu,24);zabalera,altuera=struct.unpack('!HH',초기[:4]);Izena=정확히(Konektatu,struct.unpack('!I',초기[20:24])[0])
+                assert (zabalera,altuera)==(640,480) and b'jkoros native'==Izena
                 def 화면(증분=0):
-                    Konektatu.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(Konektatu,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    그림=bytearray(너비*높이*4)
+                    Konektatu.sendall(struct.pack('!BBHHHH',3,증분,0,0,zabalera,altuera));머리=정확히(Konektatu,4);수=struct.unpack('!H',머리[2:])[0];합계=0
+                    Marrazkia=bytearray(zabalera*altuera*4)
                     for _ in range(수):
-                        X_koordenatu,Y_koordenatu,영역너비,영역높이,방식=struct.unpack('!HHHHi',정확히(Konektatu,12));assert 방식==0 and X_koordenatu+영역너비<=너비 and Y_koordenatu+영역높이<=높이
+                        X_koordenatu,Y_koordenatu,영역너비,영역높이,방식=struct.unpack('!HHHHi',정확히(Konektatu,12));assert 방식==0 and X_koordenatu+영역너비<=zabalera and Y_koordenatu+영역높이<=altuera
                         pixel=정확히(Konektatu,영역너비*영역높이*4);합계+=len(pixel)
-                        for Marra in range(영역높이):그림[((Y_koordenatu+Marra)*너비+X_koordenatu)*4:((Y_koordenatu+Marra)*너비+X_koordenatu+영역너비)*4]=pixel[Marra*영역너비*4:(Marra+1)*영역너비*4]
+                        for Marra in range(영역높이):Marrazkia[((Y_koordenatu+Marra)*zabalera+X_koordenatu)*4:((Y_koordenatu+Marra)*zabalera+X_koordenatu+영역너비)*4]=pixel[Marra*영역너비*4:(Marra+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(그림),'raw','BGRX').save(str(Irteera/'native-vnc.png'))
+                        Image.frombytes('RGB',(zabalera,altuera),bytes(Marrazkia),'raw','BGRX').save(str(Irteera/'native-vnc.png'))
                     return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                수,합계=화면();assert 수>0 and 합계==zabalera*altuera*4
                 txosten_balio['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                수,합계=화면(1);assert 합계<zabalera*altuera*4
                 txosten_balio['checks'].append('RFB incremental update')
                 처음=len(LOG_marka)
                 for karaktere_balio in 'echo VNC_NATIVE_PASS\r':
@@ -162,12 +162,12 @@ def Exekutatu_2():
                     Konektatu.sendall(struct.pack('!BBHI',4,1,0,ikur));Konektatu.sendall(struct.pack('!BBHI',4,0,0,ikur))
                 itxaron_Egoera(b'VNC_NATIVE_PASS',처음)
                 txosten_balio['checks'].append('Authenticated VNC keyboard executes guest shell command')
-                def 글쇠(ikur,sakatu_balio=1):Konektatu.sendall(struct.pack('!BBHI',4,sakatu_balio,0,ikur))
+                def tekla(ikur,sakatu_balio=1):Konektatu.sendall(struct.pack('!BBHI',4,sakatu_balio,0,ikur))
                 처음=len(LOG_marka)
-                for karaktere_balio in 'echo ':글쇠(ord(karaktere_balio))
-                글쇠(0xffc6)
-                for karaktere_balio in 'gksrmf':글쇠(ord(karaktere_balio))
-                글쇠(0xffc6);글쇠(0xff0d)
+                for karaktere_balio in 'echo ':tekla(ord(karaktere_balio))
+                tekla(0xffc6)
+                for karaktere_balio in 'gksrmf':tekla(ord(karaktere_balio))
+                tekla(0xffc6);tekla(0xff0d)
                 itxaron_Egoera('\r\n한글\r\n'.encode(),처음)
                 txosten_balio['checks'].append('Native VNC F9 two-set Hangul composition')
                 Konektatu.sendall(struct.pack('!BBHH',5,0,120,100))

@@ -127,3 +127,5 @@ int sprintf(char*ergebnisDaten,const char*dateiEintrag,...){va_list ersterWert;v
 int vfprintf(FILE*datenstromWert,const char*dateiEintrag,va_list ersterWert){char zweiterWert[2048];int elementeintragAnzahl=vsnprintf(zweiterWert,sizeof(zweiterWert),dateiEintrag,ersterWert);if(elementeintragAnzahl>2047)elementeintragAnzahl=2047;return fwrite(zweiterWert,1,elementeintragAnzahl,datenstromWert)==(size_t)elementeintragAnzahl?elementeintragAnzahl:-1;}
 int fprintf(FILE*datenstromWert,const char*dateiEintrag,...){va_list ersterWert;va_start(ersterWert,dateiEintrag);int zurückgegebenWert=vfprintf(datenstromWert,dateiEintrag,ersterWert);va_end(ersterWert);return zurückgegebenWert;}
 int printf(const char*dateiEintrag,...){va_list ersterWert;va_start(ersterWert,dateiEintrag);int zurückgegebenWert=vfprintf(stdout,dateiEintrag,ersterWert);va_end(ersterWert);return zurückgegebenWert;}
+
+extern __typeof__(cAusgabe) cc_output __attribute__((alias("cAusgabe")));

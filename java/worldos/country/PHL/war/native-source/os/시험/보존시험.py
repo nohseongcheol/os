@@ -9,13 +9,13 @@ import tempfile
 from 사용자통신시험 import 가상기계
 
 위치 = Path(__file__).resolve().parents[1]
-명세 = importlib.util.spec_from_file_location('매체도구', 위치 / '도구/저장매체만들기.py')
+명세 = importlib.util.spec_from_file_location('매체도구', 위치 / 'Mga_higamit/저장매체만들기.py')
 매체도구 = importlib.util.module_from_spec(명세)
 명세.loader.exec_module(매체도구)
 
-def 편집(기계, 내용):
+def 편집(기계, unod):
     시작 = len(기계.기록)
-    기계.직렬.sendall(('edit note.txt\n' + 내용 + '\n.save\n').encode())
+    기계.직렬.sendall(('edit note.txt\n' + unod + '\n.save\n').encode())
     return 기계.기다림('jkoros> ', 시작)
 
 def 실행():

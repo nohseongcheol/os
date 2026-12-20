@@ -73,12 +73,12 @@ image: build
 sdk: build
 	$(PYTHON) Eines/개발꾸러미내보내기.py
 
-.PHONY: 모두 generar_sistema Executa_ordre 시험 통신 escriptori_visualitzar IMATGE_VALOR 개발꾸러미
+.PHONY: 모두 generar_sistema Executa_ordre 시험 comunicació escriptori_visualitzar IMATGE_VALOR 개발꾸러미
 모두: all
 generar_sistema: build
 Executa_ordre: run
 시험: test
-통신: network
+comunicació: network
 escriptori_visualitzar: desktop
 IMATGE_VALOR: image
 개발꾸러미: sdk

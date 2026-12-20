@@ -12,9 +12,9 @@ public final class titikutaak_aaqqigiariji {
         for(int 자리=시작자리;자리<끝자리;자리++) {
             int immikkuuqtumut_nalunaikkut=Iliniku_Titiqpalliagaq.charAt(자리);
             if(immikkuuqtumut_nalunaikkut>=0xd800 && immikkuuqtumut_nalunaikkut<=0xdbff && 자리+1<끝자리)immikkuuqtumut_nalunaikkut=0x10000+((immikkuuqtumut_nalunaikkut-0xd800)<<10)+Iliniku_Titiqpalliagaq.charAt(++자리)-0xdc00;
-            int 수=immikkuuqtumut_nalunaikkut<128?1:immikkuuqtumut_nalunaikkut<2048?2:immikkuuqtumut_nalunaikkut<65536?3:4;
-            if(바이트수+수>62)return;
-            for(int 차례=수-1;차례>=0;차례--)명령후보[바이트수++]=수==1?immikkuuqtumut_nalunaikkut:차례==수-1?(수==2?0xc0:수==3?0xe0:0xf0)|(immikkuuqtumut_nalunaikkut>>(6*차례)):0x80|((immikkuuqtumut_nalunaikkut>>(6*차례))&63);
+            int ᓈᓴᐅᑦ=immikkuuqtumut_nalunaikkut<128?1:immikkuuqtumut_nalunaikkut<2048?2:immikkuuqtumut_nalunaikkut<65536?3:4;
+            if(바이트수+ᓈᓴᐅᑦ>62)return;
+            for(int 차례=ᓈᓴᐅᑦ-1;차례>=0;차례--)명령후보[바이트수++]=ᓈᓴᐅᑦ==1?immikkuuqtumut_nalunaikkut:차례==ᓈᓴᐅᑦ-1?(ᓈᓴᐅᑦ==2?0xc0:ᓈᓴᐅᑦ==3?0xe0:0xf0)|(immikkuuqtumut_nalunaikkut>>(6*차례)):0x80|((immikkuuqtumut_nalunaikkut>>(6*차례))&63);
         }
         if(바이트수<입력길이)return;
         for(int 자리=0;자리<입력길이;자리++)if(명령후보[자리]!=명령해석기.titikutaak[자리])return;
@@ -40,11 +40,11 @@ public final class titikutaak_aaqqigiariji {
         while (폭(pigiarli_igalaangujaq, pigiarut_atuutilik) > 보이는폭()) pigiarli_igalaangujaq = Utimut_atuutilik(pigiarli_igalaangujaq);
         int 끝자리 = pigiarli_igalaangujaq;
         while (끝자리 < anininga && 폭(pigiarli_igalaangujaq, Utimut_atuutilik(끝자리)) <= 보이는폭()) 끝자리 = Utimut_atuutilik(끝자리);
-        단말.titiraq("\r\u001b["); 단말.수(piqujivik ? 16 : 7); 단말.titiraq("G\u001b[K");
+        단말.titiraq("\r\u001b["); 단말.ᓈᓴᐅᑦ(piqujivik ? 16 : 7); 단말.titiraq("G\u001b[K");
         if (pigiarli_igalaangujaq > 0) 단말.문자('<');
         for (int piliqqittaajuq_nalunaiqsimavik = pigiarli_igalaangujaq; piliqqittaajuq_nalunaiqsimavik < 끝자리; piliqqittaajuq_nalunaiqsimavik++) 보드.직렬쓰기(명령해석기.titikutaak[piliqqittaajuq_nalunaiqsimavik]);
         단말.문자(끝자리 < anininga ? '>' : ' ');
-        단말.titiraq("\u001b["); 단말.수(폭(pigiarut_atuutilik, 끝자리) + 1); 단말.문자('D');
+        단말.titiraq("\u001b["); 단말.ᓈᓴᐅᑦ(폭(pigiarut_atuutilik, 끝자리) + 1); 단말.문자('D');
         가로보기 = pigiarli_igalaangujaq > 0 || 끝자리 < anininga || 폭(0, anininga) > 보이는폭();
     }
     static void 기록넣기() {
@@ -67,7 +67,7 @@ public final class titikutaak_aaqqigiariji {
     }
     static void saqqilli_papattivik() {
         for (int 항목수 = 0; 항목수 < 기록수; 항목수++) {
-            int 보관칸 = (papattivik_sanimukutaak_isulittuq + 16 - 기록수 + 항목수) % 16; 단말.수(항목수 + 1); 단말.titiraq("  ");
+            int 보관칸 = (papattivik_sanimukutaak_isulittuq + 16 - 기록수 + 항목수) % 16; 단말.ᓈᓴᐅᑦ(항목수 + 1); 단말.titiraq("  ");
             for (int piliqqittaajuq_nalunaiqsimavik = 0; piliqqittaajuq_nalunaiqsimavik < papattivik_takininga[보관칸]; piliqqittaajuq_nalunaiqsimavik++) 보드.직렬쓰기(papattivik_sanimukutaak[보관칸 * 1024 + piliqqittaajuq_nalunaiqsimavik]); 단말.문자(10);
         }
     }

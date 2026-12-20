@@ -52,7 +52,7 @@ public final class 파일서술자표 {
         return 읽을크기;
     }
 
-    public int помаћи_позиција(int индекс, int 거리, int пројектовати_корен) {
+    public int помаћи_позиција(int индекс, int даљина, int пројектовати_корен) {
         서술자 унос_вриједност = 서술자들.get(Integer.valueOf(индекс));
         if (унос_вриједност == null) {
             return -9;
@@ -67,7 +67,7 @@ public final class 파일서술자표 {
         } else {
             return -22;
         }
-        int 새위치 = постер_вриједност + 거리;
+        int 새위치 = постер_вриједност + даљина;
         if (새위치 < 0) {
             return -22;
         }

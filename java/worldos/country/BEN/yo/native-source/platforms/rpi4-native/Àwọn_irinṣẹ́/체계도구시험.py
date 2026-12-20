@@ -22,10 +22,10 @@ def Rọ́ọ̀nù():
     해석기=argparse.ArgumentParser();해석기.add_argument('--edition',type=Path);해석기.add_argument('--output',type=Path);해석기.add_argument('--poweroff-only',action='store_true');인수=해석기.parse_args()
     기준=Path(__file__).resolve().parents[1];Àwọn_ààtò={};orúkọ_atọ́ka={}
     if 인수.edition:
-        나라=인수.edition.resolve();Àwọn_ààtò=json.loads((나라/'native.json').read_text());orúkọ_atọ́ka=Àwọn_ààtò['identifiers'];기준=나라/Àwọn_ààtò['source']/Àwọn_ààtò['native']
+        ilu=인수.edition.resolve();Àwọn_ààtò=json.loads((ilu/'native.json').read_text());orúkọ_atọ́ka=Àwọn_ààtò['identifiers'];기준=ilu/Àwọn_ààtò['source']/Àwọn_ààtò['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
-        subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
-        olùpèsè=나라/'host/qemu'
+        subprocess.check_call([sys.executable,str(ilu/'native-edition.py'),'check'])
+        olùpèsè=ilu/'host/qemu'
         if olùpèsè.is_file():os.environ['QEMU_AARCH64']=str(olùpèsè)
     Àwọn_irinṣẹ́=기준/Path(Àwọn_ààtò.get('runner','Àwọn_irinṣẹ́/ṣiṣẹ́_àṣẹ.py')).parent
     sys.path.insert(0,str(Àwọn_irinṣẹ́))

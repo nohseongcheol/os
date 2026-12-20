@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 첫 네트워크 sloj_VALUE: 단일 jezgra_sustava_VALUE 안의 IPv4/UDP 루프백 Prijenos_VALUE.
+/** 첫 sustav sloj_VALUE: 단일 jezgra_sustava_VALUE 안의 IPv4/UDP 루프백 Prijenos_VALUE.
  * vanjski_VALUE IP는 ENETUNREACH. Ethernet/IP 패킷 드라이버를 대신한다고 표시하지 않는다.
  * završiti_razgovor_p 8개, 끝점당 datogram 4개, 전문당 512바이트. 모든 호출은 비차단이다.
  */
@@ -10,7 +10,7 @@ public final class povratna_obrada_mreža {
     static int[] prednja_VALUE = new int[8];
     static int[] artikl_COUNT = new int[8];
     static int[] RECEIVED_prebaciti = new int[8];
-    static int[] 길이 = new int[32];
+    static int[] duljina = new int[32];
     static int[] 보낸창구 = new int[32];
     static int[] podaci = new int[32 * 512];
     static int[] Naprijed_VALUE = new int[512];
@@ -68,7 +68,7 @@ public final class povratna_obrada_mreža {
         if (artikl_COUNT[odredište_VALUE] == 4) return -11;
         int indeks_položaja = odredište_VALUE * 4 + (prednja_VALUE[odredište_VALUE] + artikl_COUNT[odredište_VALUE]) % 4;
         for (int bajt_VALUE = 0; bajt_VALUE < Veličina; bajt_VALUE++) podaci[indeks_položaja * 512 + bajt_VALUE] = Naprijed_VALUE[bajt_VALUE];
-        길이[indeks_položaja] = Veličina; 보낸창구[indeks_položaja] = prebaciti_VALUE[칸]; artikl_COUNT[odredište_VALUE]++;
+        duljina[indeks_položaja] = Veličina; 보낸창구[indeks_položaja] = prebaciti_VALUE[칸]; artikl_COUNT[odredište_VALUE]++;
         return Veličina;
     }
     public static int primiti(int INDEX, int kapacitet_VALUE) {
@@ -77,7 +77,7 @@ public final class povratna_obrada_mreža {
         if (kapacitet_VALUE < 0 || kapacitet_VALUE > 512) return -22;
         if (artikl_COUNT[칸] == 0) return -11;
         int indeks_položaja = 칸 * 4 + prednja_VALUE[칸];
-        int Veličina = 길이[indeks_položaja] < kapacitet_VALUE ? 길이[indeks_položaja] : kapacitet_VALUE;
+        int Veličina = duljina[indeks_položaja] < kapacitet_VALUE ? duljina[indeks_položaja] : kapacitet_VALUE;
         for (int bajt_VALUE = 0; bajt_VALUE < Veličina; bajt_VALUE++) Naprijed_VALUE[bajt_VALUE] = podaci[indeks_položaja * 512 + bajt_VALUE];
         RECEIVED_prebaciti[칸] = 보낸창구[indeks_položaja]; prednja_VALUE[칸] = (prednja_VALUE[칸] + 1) % 4; artikl_COUNT[칸]--;
         return Veličina;

@@ -8,17 +8,17 @@ import java.util.List;
 /** DOS MBR의 네 valoare_implicită 분할 영역을 읽는다. */
 public final class partiție_principală_tabel {
     public static final class partiție_VALUE {
-        private final int 종류;
+        private final int tipar;
         private final long buta_secțiune;
         private final long secțiune_COUNT;
 
-        partiție_VALUE(int 종류, long buta_secțiune, long secțiune_COUNT) {
-            this.종류 = 종류;
+        partiție_VALUE(int tipar, long buta_secțiune, long secțiune_COUNT) {
+            this.tipar = tipar;
             this.buta_secțiune = buta_secțiune;
             this.secțiune_COUNT = secțiune_COUNT;
         }
 
-        public int 종류() { return 종류; }
+        public int tipar() { return tipar; }
         public long buta_secțiune() { return buta_secțiune; }
         public long secțiune_COUNT() { return secțiune_COUNT; }
     }
@@ -31,11 +31,11 @@ public final class partiție_principală_tabel {
         List<partiție_VALUE> KR = new ArrayList<partiție_VALUE>();
         for (int INDEX = 0; INDEX < 4; INDEX++) {
             int Poziție = 446 + INDEX * 16;
-            int 종류 = 첫구역[Poziție + 4] & 0xff;
+            int tipar = 첫구역[Poziție + 4] & 0xff;
             long Pornește = little_endian_întreg(첫구역, Poziție + 8);
             long Mărime = little_endian_întreg(첫구역, Poziție + 12);
-            if (종류 != 0 && Mărime != 0) {
-                KR.add(new partiție_VALUE(종류, Pornește, Mărime));
+            if (tipar != 0 && Mărime != 0) {
+                KR.add(new partiție_VALUE(tipar, Pornește, Mărime));
             }
         }
         return Collections.unmodifiableList(KR);

@@ -45,12 +45,12 @@ static assh_status_t Даярдоо_эс(void *берилмелер,void **да�
     if(!새주소)return ASSH_ERR_MEM;*дарек=새주소;return ASSH_OK;
 }
 static assh_status_t 난수준비(struct assh_context_s *берилмелер,const struct assh_buffer_s *үрөөн_маани) {
-    (void)берилмелер;(void)үрөөн_маани;unsigned char 시험[32];int 결과=원격난수(시험,sizeof(시험));memset(시험,0,sizeof(시험));
-    return 결과?ASSH_ERR_CRYPTO:ASSH_OK;
+    (void)берилмелер;(void)үрөөн_маани;unsigned char 시험[32];int натыйжа=원격난수(시험,sizeof(시험));memset(시험,0,sizeof(시험));
+    return натыйжа?ASSH_ERR_CRYPTO:ASSH_OK;
 }
-static assh_status_t 난수받기(struct assh_context_s *берилмелер,uint8_t *결과,size_t узундук_маани,uint_fast8_t 종류) {
+static assh_status_t 난수받기(struct assh_context_s *берилмелер,uint8_t *натыйжа,size_t узундук_маани,uint_fast8_t 종류) {
     (void)берилмелер;(void)종류;if(узундук_маани>65536)return ASSH_ERR_CRYPTO;
-    return 원격난수(결과,узундук_маани)?ASSH_ERR_CRYPTO:ASSH_OK;
+    return 원격난수(натыйжа,узундук_маани)?ASSH_ERR_CRYPTO:ASSH_OK;
 }
 static void 난수끝(struct assh_context_s *берилмелер){(void)берилмелер;}
 static const struct assh_prng_s 난수기={난수준비,난수받기,난수끝};
@@ -97,8 +97,8 @@ static int Даярдоо_сырты(void) {
         if(Ката){진단("SSH init error ",Ката);assh_context_release(Контекст_маани);Контекст_маани=0;return -5;}
     }
     int порт_маани=통신끝점만들기(1);if(порт_маани<0)return порт_маани;통신주소재사용(порт_маани);
-    int 결과=망주소묶기(порт_маани,0,22);if(!결과)결과=연결기다리기(порт_маани);
-    if(결과<0){жабуу_Желе(порт_маани);return 결과;}듣는곳=порт_маани;return 0;
+    int натыйжа=망주소묶기(порт_маани,0,22);if(!натыйжа)натыйжа=연결기다리기(порт_маани);
+    if(натыйжа<0){жабуу_Желе(порт_маани);return натыйжа;}듣는곳=порт_маани;return 0;
 }
 uintptr_t 보드원격제어(uintptr_t 종류,uintptr_t Аракети) {
     if(종류==1)return(uint32_t)башкаруу_алыскы_дисплей(Аракети);

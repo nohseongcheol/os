@@ -24,7 +24,7 @@ def Bido():
         상대경로 = 'report.json' if Aha == 'boot' else Aha+'/report.json'
         datà = json.loads((nkwèputaonòdù_ụzọ_ozi/상대경로).read_text())
         if not datà.get('passed') or datà.get('kernel_sha256') != mkpụrụobī_kọmpùta_di_ike:
-            raise SystemExit('현재 커널에 대한 성공 기록이 필요합니다: '+상대경로)
+            raise SystemExit('현재 커널에 대한 Ọ́_gàrà_ǹkè_ọ́má 기록이 필요합니다: '+상대경로)
         기록들[Aha] = {'passed': True, 'report': 상대경로}
     cheèk_akara_ahà = json.loads((nkwèputaonòdù_ụzọ_ozi/'naming/report.json').read_text())
     if not cheèk_akara_ahà['passed'] or not cheèk_akara_ahà['c_semantic_checked']: raise SystemExit('C 선언을 포함한 명명 검사 필요')
@@ -53,14 +53,14 @@ def Bido():
     if sorted(cheèk_ụcha_ngosịpụta['resolutions']) != [[640,480], [1280,720], [1920,1080]]:
         raise SystemExit('640×480, 1280×720, 1920×1080 ǹdịnezie_datà 화면 시험 필요')
     if 자바검사['korean_library_sha256'] != di_ike_ọbọakwụkwọ(기준/'dist/jkoros-native-korean.jar'):
-        raise SystemExit('자바 시험 Àzụ_valuu 라이브러리가 바뀌었습니다.')
+        raise SystemExit('Java 시험 Àzụ_valuu 라이브러리가 바뀌었습니다.')
     for Aha in ('한국어통신시험','한국어예외시험'):
         if not any(ndebà_valuu['name']==Aha and ndebà_valuu.get('openjdk_output_equal') for ndebà_valuu in 자바검사['tests']):
             raise SystemExit('OpenJDK 대조 시험 필요: '+Aha)
     예외들 = sorted(ụzọ_ozi.stem for ụzọ_ozi in (기준/'한국어자바/한국어/자체').glob('*예외.java'))
     예외기록 = (nkwèputaonòdù_ụzọ_ozi/'jvm/한국어예외시험.log').read_text().replace('\r\n','\n')
     for Aha in 예외들:
-        if '\n'+Aha+'\n' not in 예외기록: raise SystemExit('예외 생성·잡기·설명 시험 필요: '+Aha)
+        if '\n'+Aha+'\n' not in 예외기록: raise SystemExit('예외 생성·잡기·Nkówá 시험 필요: '+Aha)
     명세 = json.loads((기준/'dist/manifest.json').read_text())
     if 명세['image_sha256'] != di_ike_ọbọakwụkwọ(기준/'dist/jkoros-native-rpi4.img'):
         raise SystemExit('배포 foto_valuu di_ike_ọbọakwụkwọ 불일치')

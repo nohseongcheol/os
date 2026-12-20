@@ -16,8 +16,8 @@ public final class rangkaian_lapisan {
     private final Map<Integer, 자료처리기> 사용자자료단위처리기 = new HashMap<Integer, 자료처리기>();
     private final Map<Integer, 자료처리기> 전송제어처리기 = new HashMap<Integer, 자료처리기>();
 
-    public void daftar_Ethernet(int 종류, 자료처리기 처리기) {
-        이더넷처리기.put(Integer.valueOf(종류 & 0xffff), 처리기);
+    public void daftar_Ethernet(int jenis, 자료처리기 처리기) {
+        이더넷처리기.put(Integer.valueOf(jenis & 0xffff), 처리기);
     }
 
     public void daftar_IP(int kes_VALUE, 자료처리기 처리기) {
@@ -36,13 +36,13 @@ public final class rangkaian_lapisan {
         if (!rangkaian_Alat.teknologi_maklumat_Ethernet_bingkai(bingkai_INDEX)) {
             return false;
         }
-        int 종류 = rangkaian_Alat.Ethernet_UPPER_protokol(bingkai_INDEX);
-        자료처리기 직접처리기 = 이더넷처리기.get(Integer.valueOf(종류));
+        int jenis = rangkaian_Alat.Ethernet_UPPER_protokol(bingkai_INDEX);
+        자료처리기 직접처리기 = 이더넷처리기.get(Integer.valueOf(jenis));
         if (직접처리기 != null) {
             직접처리기.Proses_VALUE_pemasukan(bingkai_INDEX, 14, bingkai_INDEX.length - 14);
             return true;
         }
-        return 종류 == 0x0800 && 상호통신망받기(bingkai_INDEX, 14);
+        return jenis == 0x0800 && 상호통신망받기(bingkai_INDEX, 14);
     }
 
     private boolean 상호통신망받기(byte[] data, int Jalan) {

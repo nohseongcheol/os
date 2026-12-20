@@ -25,7 +25,7 @@ public final class 핵심 {
     public static void Alefaso() {
         문자단말.준비();
         문자단말.Manoratra("JKOROS NATIVE JAVA\n");
-        문자단말.Manoratra("자바 기계어 커널 Alefaso\n");
+        문자단말.Manoratra("Java 기계어 커널 Alefaso\n");
         if (장치.부팅표식() != 0x2badb002) {
             문자단말.Manoratra("BAD MULTIBOOT MAGIC\n");
             장치.정지();

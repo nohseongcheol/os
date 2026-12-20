@@ -16,7 +16,7 @@ yerinə_qoymaq = Path(__file__).resolve().parents[1]
 
 
 class virtual_maşın:
-    def __init__(self, Cığır, 종류='elf', Şəbəkə_VALUE=True, 저장매체=None):
+    def __init__(self, Cığır, tip='elf', Şəbəkə_VALUE=True, 저장매체=None):
         self.임시 = tempfile.TemporaryDirectory(prefix='jkoros-user-test-')
         kataloq_VALUE = Path(self.임시.name)
         self.LOG_yaz = bytearray()
@@ -27,7 +27,7 @@ class virtual_maşın:
                 '-serial', 'unix:' + str(직렬경로) + ',server,nowait',
                 '-monitor', 'unix:' + str(monitor_yol) + ',server,nowait']
         Əmr += ['-netdev', 'user,id=net0', '-device', 'rtl8139,netdev=net0'] if Şəbəkə_VALUE else ['-net', 'none']
-        Əmr += ['-kernel', str(Cığır)] if 종류 == 'elf' else ['-cdrom', str(Cığır), '-boot', 'd']
+        Əmr += ['-kernel', str(Cığır)] if tip == 'elf' else ['-cdrom', str(Cığır), '-boot', 'd']
         if 저장매체 is not None:
             Əmr += ['-drive', 'file=' + str(저장매체) + ',format=raw,if=ide,index=0']
         self.Proses_VALUE = subprocess.Popen(Əmr, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
@@ -184,8 +184,8 @@ def icra_etmək_əmr():
     일꾼 = threading.Thread(target=되보내기, daemon=True)
     일꾼.start()
     try:
-        for 종류 in ('elf', 'iso'):
-            maşın = virtual_maşın(yerinə_qoymaq / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류)
+        for tip in ('elf', 'iso'):
+            maşın = virtual_maşın(yerinə_qoymaq / ('build/kernel.elf' if tip == 'elf' else 'build/kernel.iso'), tip)
             try:
                 maşın.Əmr('apps', ['hello', 'udp', 'netcheck', 'stress'])
                 maşın.Əmr('run hello first second', ['separate Java ELF', 'USER MODE ring 3', 'arg: first', 'arg: second', 'Exit: 0'])
@@ -198,8 +198,8 @@ def icra_etmək_əmr():
                 maşın.Əmr('run stress {}'.format(port_VALUE), ['UDP STRESS PASS', 'Exit: 0'])
                 maşın.Əmr('run udp 10.0.2.2 {} drop-me'.format(port_VALUE), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
                 maşın.Əmr('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                ölçü[종류] = maşın.LOG_yaz.decode('utf-8', 'replace')
-                print('PASS: {} istifadəçi ELF/ring 3/인수/UDP host 왕복/TIME_VALUE 초과/örtük 복귀'.format(종류), flush=True)
+                ölçü[tip] = maşın.LOG_yaz.decode('utf-8', 'replace')
+                print('PASS: {} istifadəçi ELF/ring 3/인수/UDP host 왕복/TIME_VALUE 초과/örtük 복귀'.format(tip), flush=True)
             finally:
                 try: maşın.Əmr('net', [])
                 except Exception: pass

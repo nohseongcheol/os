@@ -48,7 +48,7 @@ public final class файлавая_сістэма {
         if (Назва == null) {
             throw new NullPointerException("Файл 이름이 없습니다.");
         }
-        String 결과 = Назва.startsWith("/") ? Назва.substring(1) : Назва;
-        return 결과.toUpperCase(Locale.ROOT);
+        String рэзультат = Назва.startsWith("/") ? Назва.substring(1) : Назва;
+        return рэзультат.toUpperCase(Locale.ROOT);
     }
 }

@@ -74,9 +74,9 @@ public final class sistem_alatka {
         }
         단말.Piši("TCP queue: bytes; UDP queue: datagrams. IPv4 endpoints.\n");
     }
-    static boolean čekaj_stanje(int 밀리초) {
-        int Pokreni=ploča.밀리초();
-        while(ploča.밀리초()-Pokreni<밀리초) {
+    static boolean čekaj_stanje(int milisekunda) {
+        int Pokreni=ploča.milisekunda();
+        while(ploča.milisekunda()-Pokreni<milisekunda) {
             if(셸입출력.odjel_za_informacijske_tehnologije_interaktivno()!=0){int znak_VALUE=ploča.직렬읽기();if(znak_VALUE==3 || znak_VALUE=='q' || znak_VALUE=='Q' || znak_VALUE==27 || znak_VALUE==-4096)return false;}
             ploča.YIELD_CPU();
         }
@@ -87,7 +87,7 @@ public final class sistem_alatka {
         for(int položaj_INDEX=1;položaj_INDEX<stavka_COUNT();položaj_INDEX++) {
             if(같음(položaj_INDEX,"-c")){횟수=cifra_VALUE(++položaj_INDEX,100);if(횟수<1){neuspjeh_VALUE("ping: -c 1..100");return;}}
             else if(같음(položaj_INDEX,"-W")){제한=cifra_VALUE(++položaj_INDEX,10);if(제한<1){neuspjeh_VALUE("ping: -W 1..10 seconds");return;}제한*=1000;}
-            else if(cilj<0)cilj=položaj_INDEX;else{neuspjeh_VALUE("사용법: ping [-c 횟수] [-W 초] IPv4");return;}
+            else if(cilj<0)cilj=položaj_INDEX;else{neuspjeh_VALUE("사용법: ping [-c 횟수] [-W sekunda] IPv4");return;}
         }
         if(cilj<0 || !주소읽기(cilj)){neuspjeh_VALUE("ping: an IPv4 address is required (DNS is not configured)");return;}
         int adresa=adresa_VALUE, 보낸수=0, RECEIVED_COUNT=0, 누적=0, 최솟값=100000, 최댓값=0;
@@ -96,8 +96,8 @@ public final class sistem_alatka {
         for(int redoslijed_VALUE=1;redoslijed_VALUE<=횟수 && 계속;redoslijed_VALUE++) {
             int 처리값=ploča.응답보내기(adresa,redoslijed_VALUE);
             if(처리값<0){GRESKA(처리값);break;}보낸수++;
-            int Pokreni=ploča.밀리초();
-            while(ploča.응답읽기(0)==-11 && ploča.밀리초()-Pokreni<제한)if(!čekaj_stanje(1)){계속=false;break;}
+            int Pokreni=ploča.milisekunda();
+            while(ploča.응답읽기(0)==-11 && ploča.milisekunda()-Pokreni<제한)if(!čekaj_stanje(1)){계속=false;break;}
             if(!계속)break;
             if(ploča.응답읽기(0)==0){
                 int TIME_VALUE=ploča.응답읽기(1);RECEIVED_COUNT++;누적+=TIME_VALUE;if(TIME_VALUE<최솟값)최솟값=TIME_VALUE;if(TIME_VALUE>최댓값)최댓값=TIME_VALUE;
@@ -109,7 +109,7 @@ public final class sistem_alatka {
         if(RECEIVED_COUNT>0){단말.Piši("rtt min/avg/max = ");단말.수(최솟값);단말.문자('/');단말.수(누적/RECEIVED_COUNT);단말.문자('/');단말.수(최댓값);단말.Piši(" ms\n");}
         명령해석기.mjera=계속?(RECEIVED_COUNT==0?1:0):130;
     }
-    static void program_Aktivnost() { 단말.Piši("up ");단말.수(ploča.밀리초()/1000);단말.Piši(" seconds\n"); }
+    static void program_Aktivnost() { 단말.Piši("up ");단말.수(ploča.milisekunda()/1000);단말.Piši(" seconds\n"); }
     static void program_Memorija() {
         수항목("ARM RAM KiB (firmware): ",ploča.upit_sistem(0,0));
         수항목("Kernel image+BSS+stack KiB: ",ploča.upit_sistem(1,0));
@@ -123,7 +123,7 @@ public final class sistem_alatka {
     }
     static void program_Tasks() {
         단말.Piši("PID SLOT STATE MAPPED_KiB RUN_ms AGE_ms COMMAND\n");
-        단말.Piši("1 - RUN - - ");단말.수(ploča.밀리초());단말.Piši(" kernel/shell\n");
+        단말.Piši("1 - RUN - - ");단말.수(ploča.milisekunda());단말.Piši(" kernel/shell\n");
         for(int INDEX=1;INDEX<3;INDEX++)if(ploča.zadatak_stanje(INDEX)>0){단말.수(INDEX+1);단말.Piši(" - READY 64 - - kernel-task\n");}
         for(int INDEX=0;INDEX<4;INDEX++){
             int stanje_VALUE=ploča.upit_sistem(20,INDEX);if(stanje_VALUE==0)continue;
@@ -153,7 +153,7 @@ public final class sistem_alatka {
     }
     static void program_pomoć() {
         단말.Piši("--- Network / system commands ---\n");
-        for(int INDEX=0;INDEX<12;INDEX++){단말.Piši(표준말(INDEX));단말.Piši(" / ");단말.Piši(관리명령.Word_SMS(INDEX));단말.Piši(" : ");단말.Piši(관리명령.설명(INDEX));단말.문자(10);}
+        for(int INDEX=0;INDEX<12;INDEX++){단말.Piši(표준말(INDEX));단말.Piši(" / ");단말.Piši(관리명령.Word_SMS(INDEX));단말.Piši(" : ");단말.Piši(관리명령.Opis(INDEX));단말.문자(10);}
         단말.Piši("ipconfig set ADDRESS NETMASK GATEWAY | ip addr show | ip route show\n");
         단말.Piši("ip link set dev sl0 up|down | ping -c 4 -W 1 IPv4 | top -n 1\n");
         단말.Piši("ifconfig: ipconfig alias; ss: netstat alias. --network enables external QEMU SLIP.\n");

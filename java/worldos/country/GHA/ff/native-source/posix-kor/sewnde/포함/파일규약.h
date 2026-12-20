@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define udditde_fiilde open
-#define 파일만들기 creat
-#define 파일자료읽기 read
-#define winndude_fiilde_keɓe write
-#define uddude_fiilde close
-#define 파일위치옮기기 lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define ittude_fiilde_naatnugol_innde unlink
-#define 파일길이정하기 ftruncate
-#define 파일저장확정 fsync
-#define 파일상태읽기 fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int udditde_fiilde(const char *fiilde_naatnugol_innde, int 열기설정, ...);
+int 파일만들기(const char *fiilde_naatnugol_innde, mode_t 허가);
+ssize_t 파일자료읽기(int 파일서술자, void *keɓe, size_t 바이트수);
+ssize_t winndude_fiilde_keɓe(int 파일서술자, const void *keɓe, size_t 바이트수);
+int uddude_fiilde(int 파일서술자);
+off_t 파일위치옮기기(int 파일서술자, off_t 변위, int 기준);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int ittude_fiilde_naatnugol_innde(const char *fiilde_naatnugol_innde);
+int 파일길이정하기(int 파일서술자, off_t 바이트수);
+int 파일저장확정(int 파일서술자);
+int 파일상태읽기(int 파일서술자, struct stat *ngonka_njaru);
+int 파일서술자제어(int 파일서술자, int ginol, ...);
+#ifdef __cplusplus
+}
+#endif
 #define janngotooɗo_tan_njaru O_RDONLY
 #define 쓰기전용 O_WRONLY
 #define tar_winndu O_RDWR

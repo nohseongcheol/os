@@ -27,12 +27,12 @@ def запустить():
         subprocess.check_call([sys.executable,str(кантри_ЗНАЧЕН/'native-edition.py'),'check'])
         узел=кантри_ЗНАЧЕН/'host/qemu'
         if узел.is_file():os.environ['QEMU_AARCH64']=str(узел)
-    инструменты=задача_корень/Path(Настройки.get('runner','инструменты/실행.py')).parent
+    инструменты=задача_корень/Path(Настройки.get('runner','инструменты/ВыполнитьСистемнуюКоманду.py')).parent
     sys.path.insert(0,str(инструменты))
     def Чтение(Название):
         путь=инструменты/(имя_таблица.get(Название,Название)+'.py');сумма_контракта=importlib.util.spec_from_file_location('test_'+Название,str(путь));модуль_ЗНАЧЕН=importlib.util.module_from_spec(сумма_контракта);сумма_контракта.loader.exec_module(модуль_ЗНАЧЕН);return модуль_ЗНАЧЕН
-    выполнение_модуль=Чтение('실행');сеть_модуль=Чтение('мост_3de4fe3a');команда=getattr(выполнение_модуль,имя_таблица.get('команда','команда'));мост_ТИП=getattr(сеть_модуль,имя_таблица.get('мост_3de4fe3a','мост_3de4fe3a'))
-    ярлык_ЗНАЧЕН_0a38607b=Настройки.get('commands',{}).get('aliases',{'ipconfig':'아이피설정','ip':'IP_адрес','ping':'тест_ответ','route':'경로표','netstat':'통신현황','ps':'작업목록','top':'작업현황','free':'기억현황','df':'저장현황','uptime':'가동시간','poweroff':'전원끄기','help':'показать_справку'})
+    выполнение_модуль=Чтение('ВыполнитьСистемнуюКоманду');сеть_модуль=Чтение('мост_3de4fe3a');команда=getattr(выполнение_модуль,имя_таблица.get('команда','команда'));мост_ТИП=getattr(сеть_модуль,имя_таблица.get('мост_3de4fe3a','мост_3de4fe3a'))
+    ярлык_ЗНАЧЕН_0a38607b=Настройки.get('commands',{}).get('aliases',{'ipconfig':'아이피설정','ip':'IP_адрес','ping':'тест_ответ','route':'경로표','netstat':'통신현황','ps':'작업목록','top':'작업현황','free':'기억현황','df':'저장현황','uptime':'가동시간','poweroff':'выключитьПитание','help':'показать_справку'})
     sys.path.insert(0,str(задача_корень/'tools'))
     from ip_config import read_config
     import ipaddress
@@ -46,18 +46,18 @@ def запустить():
     текстовыйВывод=аргументы.output or задача_корень/'build/verification/system-tools';текстовыйВывод.mkdir(parents=True,exist_ok=True)
     Отчет_ЗНАЧЕН={'passed':False,'country':Настройки.get('country','jkoros'),'linux_loaded':False,'kernel_sha256':hashlib.sha256((задача_корень/'build/kernel8.img').read_bytes()).hexdigest(),'checks':[]}
     LOG_ЗАПИСЬ=bytearray();ПОСЛЕД_ЗНАЧЕН=[0]
-    with tempfile.TemporaryDirectory(prefix='native-system-') as 임시:
-        управление_путь=Path(임시)/'qmp.sock'
+    with tempfile.TemporaryDirectory(prefix='native-system-') as временноеЗначение:
+        управление_путь=Path(временноеЗначение)/'qmp.sock'
         while True:
             with socket.socket() as ПОИСК_ЗНАЧЕН:ПОИСК_ЗНАЧЕН.bind(('127.0.0.1',0));номер_порта=ПОИСК_ЗНАЧЕН.getsockname()[1]
             if not 50000<=номер_порта<=50007:break
         with мост_ТИП(номер_порта,Сбор=True,гость_АДРЕС=ipTestText('10.0.2.20'),адрес_узла='127.0.0.2') as мост_ЗНАЧЕН:
-            Процесс_ЗНАЧЕН=subprocess.Popen(команда()+['-display','none','-monitor','none','-serial','stdio','-qmp','unix:{},server=on,wait=off'.format(управление_путь)]+мост_ЗНАЧЕН.전달인수(),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0,start_new_session=True)
+            Процесс_ЗНАЧЕН=subprocess.Popen(команда()+['-display','none','-monitor','none','-serial','stdio','-qmp','unix:{},server=on,wait=off'.format(управление_путь)]+мост_ЗНАЧЕН.пересланныйАргумент(),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0,start_new_session=True)
             ВЫБОР_товар=selectors.DefaultSelector();ВЫБОР_товар.register(Процесс_ЗНАЧЕН.stdout,selectors.EVENT_READ)
-            def получить(выпуск_ЗНАЧЕН,запустить=0,제한=45):
-                끝=time.monotonic()+제한
+            def получить(выпуск_ЗНАЧЕН,запустить=0,предельноеЗначение=45):
+                конец=time.monotonic()+предельноеЗначение
                 while выпуск_ЗНАЧЕН not in LOG_ЗАПИСЬ[запустить:]:
-                    if time.monotonic()>끝 or Процесс_ЗНАЧЕН.poll() is not None:raise AssertionError('Missing '+repr(выпуск_ЗНАЧЕН)+'\n'+LOG_ЗАПИСЬ[запустить:].decode('utf-8','replace'))
+                    if time.monotonic()>конец or Процесс_ЗНАЧЕН.poll() is not None:raise AssertionError('Missing '+repr(выпуск_ЗНАЧЕН)+'\n'+LOG_ЗАПИСЬ[запустить:].decode('utf-8','replace'))
                     for Ключ_ЗНАЧЕН,_ in ВЫБОР_товар.select(.1):
                         данные=Ключ_ЗНАЧЕН.fileobj.read(65536)
                         if данные:LOG_ЗАПИСЬ.extend(данные)
@@ -71,9 +71,9 @@ def запустить():
                 элемент_позиция=LOG_ЗАПИСЬ.index(элемент_метка,запустить)+len(элемент_метка)
                 получить(b'jkoros-native> ',элемент_позиция)
                 return LOG_ЗАПИСЬ[запустить:].decode('utf-8','replace').replace('\r\n','\n')
-            def проверять(текст,*값들):
+            def проверять(текст,*наборЗначений):
                 ответ=оболочка(текст)
-                for ЗНАЧЕН in 값들:assert ipTestText(ЗНАЧЕН) in ответ,(текст,ЗНАЧЕН,ответ)
+                for ЗНАЧЕН in наборЗначений:assert ipTestText(ЗНАЧЕН) in ответ,(текст,ЗНАЧЕН,ответ)
                 return ответ
             try:
                 получить(b'jkoros-native> ')
@@ -102,19 +102,19 @@ def запустить():
                         клиент_ЗНАЧЕН.storbinary('STOR net-state.txt',io.BytesIO(данные));ПОЛУЧЕНО_данные=bytearray();клиент_ЗНАЧЕН.retrbinary('RETR net-state.txt',ПОЛУЧЕНО_данные.extend);assert ПОЛУЧЕНО_данные==данные;клиент_ЗНАЧЕН.delete('net-state.txt')
                     проверять('ftpd stop','FTP stopped');проверять('ipconfig set 10.0.2.15 255.255.255.0 10.0.2.2','inet 10.0.2.15')
                     Отчет_ЗНАЧЕН['checks'].append('IPv4 validation, real address/link/route changes, ICMP success/timeout, FTP after IP change, socket table')
-                    def 저장값(текст):
-                        찾음=re.search(r'\nramfs (\d+) (\d+) (\d+) (\d+) (\d+)/64 /',текст);assert 찾음,текст;return tuple(map(int,찾음.groups()))
-                    전=저장값(проверять('df','RAM only'));проверять('echo disk-proof > sys-state.txt');후=저장값(проверять(ярлык_ЗНАЧЕН_0a38607b['df'],'RAM only'))
-                    assert 후[1]-전[1]==16384 and 후[4]-전[4]==1 and 후[3]-전[3]==11,(전,후)
-                    проверять('rm sys-state.txt');assert 저장값(оболочка('df'))==전
+                    def сохранено(текст):
+                        найденноеЗначение=re.search(r'\nramfs (\d+) (\d+) (\d+) (\d+) (\d+)/64 /',текст);assert найденноеЗначение,текст;return tuple(map(int,найденноеЗначение.groups()))
+                    значениеДоИзменения=сохранено(проверять('df','RAM only'));проверять('echo disk-proof > sys-state.txt');последующееСостояние=сохранено(проверять(ярлык_ЗНАЧЕН_0a38607b['df'],'RAM only'))
+                    assert последующееСостояние[1]-значениеДоИзменения[1]==16384 and последующееСостояние[4]-значениеДоИзменения[4]==1 and последующееСостояние[3]-значениеДоИзменения[3]==11,(значениеДоИзменения,последующееСостояние)
+                    проверять('rm sys-state.txt');assert сохранено(оболочка('df'))==значениеДоИзменения
                     Память_ЗНАЧЕН=проверять(ярлык_ЗНАЧЕН_0a38607b['free'],'AOT heap KiB total/used/free:','EL0 mapped KiB: 0');количество_ЗНАЧЕН=list(map(int,re.search(r'total/used/free: (\d+)/(\d+)/(\d+)',Память_ЗНАЧЕН).groups()));assert 0<количество_ЗНАЧЕН[1]<=количество_ЗНАЧЕН[0] and количество_ЗНАЧЕН[1]+количество_ЗНАЧЕН[2]==количество_ЗНАЧЕН[0]
                     проверять(ярлык_ЗНАЧЕН_0a38607b['ps'],'kernel/shell');проверять(ярлык_ЗНАЧЕН_0a38607b['uptime'],'seconds')
                     статус_сведения=проверять(ярлык_ЗНАЧЕН_0a38607b['top']+' -n 2','kernel/shell');assert статус_сведения.count('PID SLOT STATE')==2,статус_сведения
                     # Park a real EL0 editor in terminal 0, inspect it from terminal 1.
                     проверять('terminal','TERMINAL READY');запустить=len(LOG_ЗАПИСЬ);написать(b'vi process.txt\n');получить(b'NORMAL',запустить)
                     запустить=len(LOG_ЗАПИСЬ);написать(bytes([30,2,1,0,0,0,0]));получить(b'jkoros-native> ',запустить)
-                    ввод_Список=проверять('ps','SUSPENDED','vi process.txt');찾음=re.search(r'\n(\d+) 0 SUSPENDED (\d+) (\d+) (\d+) vi process.txt',ввод_Список);assert 찾음 and int(찾음.group(2))>0,ввод_Список
-                    проверять('free','EL0 mapped KiB: '+찾음.group(2))
+                    ввод_Список=проверять('ps','SUSPENDED','vi process.txt');найденноеЗначение=re.search(r'\n(\d+) 0 SUSPENDED (\d+) (\d+) (\d+) vi process.txt',ввод_Список);assert найденноеЗначение and int(найденноеЗначение.group(2))>0,ввод_Список
+                    проверять('free','EL0 mapped KiB: '+найденноеЗначение.group(2))
                     запустить=len(LOG_ЗАПИСЬ);написать(b'top\n');получить(b'PID SLOT STATE',запустить);написать(b'q');получить(b'jkoros-native> ',запустить)
                     # Test a multibyte prefix through the real shell completion path.
                     if ярлык_ЗНАЧЕН_0a38607b['df']!='df':

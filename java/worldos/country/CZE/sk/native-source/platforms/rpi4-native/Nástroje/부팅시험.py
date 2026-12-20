@@ -47,7 +47,7 @@ def Spustiť_2():
                        '안녕하세요 · 日本語 · العربية · 😀'.encode('utf-8'), b'NATIVE READY']
             for fixka in 확인표시들:
                 assert fixka in prepis, fixka
-            # GTK 없는 v_termíne_splatnosti_položka 호스트에서도 VNC로 skutočný_údaje GUI를 볼 수 있어야 한다.
+            # GTK 없는 v_termíne_splatnosti_položka 호스트에서도 VNC로 skutočný_údaje GUI를 볼 číslo 있어야 한다.
             with socket.socket(socket.AF_UNIX) as 화면접속자:
                 화면접속자.settimeout(5); 화면접속자.connect(str(Path(작업경로) / 'vnc.sock'))
                 def EXACT_VALUE(Veľkosť):
@@ -192,9 +192,9 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             셸('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             kresba_cesta = 출력결과 / 'java-framebuffer'; kresba_cesta.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(akcia_koreň / 'dist/jkoros-native-korean.jar'), '-d', str(kresba_cesta), str(akcia_koreň / '시험/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(akcia_koreň / 'dist/jkoros-native-korean.jar'), '-d', str(kresba_cesta), str(akcia_koreň / '시험/Java/화면시험.java')])
             nahrať_Súbory('화면시험.class', (kresba_cesta / '화면시험.class').read_bytes())
-            셸('java 화면시험', ['화면 klip odmietnuť_VALUE', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
+            셸('java 화면시험', ['obrazovka klip odmietnuť_VALUE', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             셸('rm 화면시험.class', [])
             with socket.socket(socket.AF_UNIX) as klient:
                 klient.settimeout(10)

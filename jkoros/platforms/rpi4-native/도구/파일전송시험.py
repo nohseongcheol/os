@@ -89,6 +89,10 @@ def 시작():
             글 = 셸('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in 글 and 'exit 0' in 글, 글
             글 = 셸('run 한글.elf'); assert 'CC NATIVE PASS' in 글 and 'exit 0' in 글, 글
             assert 'CC NATIVE PASS' in 셸('cat cc.txt')
+            try: 파일전송접속.retrbinary('RETR 한글.elf', lambda 자료: None)
+            except ftplib.error_perm as 오류: assert str(오류).startswith('550')
+            else: raise AssertionError('private administrator file exposed through FTP')
+            셸('publish 한글.elf')
             실행파일 = bytearray(); 파일전송접속.retrbinary('RETR 한글.elf', 실행파일.extend)
             assert 실행파일[:4] == b'\x7fELF' and 실행파일[18:20] == b'\xb7\x00'
             파일전송접속.storbinary('STOR 복사.elf', io.BytesIO(실행파일)); 글 = 셸('run 복사.elf'); assert 'CC NATIVE PASS' in 글 and 'exit 0' in 글, 글
@@ -102,7 +106,7 @@ def 시작():
             글=셸('./리눅스인사');assert 'exit -8' in 글,글
             글=셸('run --linux 리눅스인사 한글인수');assert 예상결과+'exit 0' in 글,글
             assert 'LINUX ELF FILE IO' in 셸('cat linux.txt')
-            파일전송접속.delete('리눅스인사');파일전송접속.delete('linux.txt')
+            파일전송접속.delete('리눅스인사');셸('rm linux.txt')
             파일전송접속.storbinary('STOR 거짓.elf',io.BytesIO(b'plain text'))
             assert '실행할 수 없습니다:' in 셸('./거짓.elf');파일전송접속.delete('거짓.elf')
             검증기록['checks'].append('ELF header detection independent of suffix, extensionless and .txt native binaries; same extensionless Linux ARM64 ELF uploaded and run through explicit Linux ABI')
@@ -119,11 +123,11 @@ public class 바깥통신 { public static void main(String[] args) throws Except
  한국어.자체.통신.보내기(종단, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
  if (!한국어.자체.통신.받기(종단).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
  종단.close(); System.out.println(InetAddress.getByName("10.0.2.2").getHostAddress()); System.out.println("EXTERNAL TCP UDP PASS");
-} }''', encoding='utf-8')
+} }'''.replace('10.0.2.2', 연결다리.ip_config['GATEWAY']), encoding='utf-8')
                 subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(기준/'build/java-library/classes'),'-d',str(결과자료),str(통신원문)])
                 파일전송접속.storbinary('STOR 바깥통신.class', io.BytesIO((결과자료/'바깥통신.class').read_bytes()))
                 글 = 셸('java 바깥통신 {} {}'.format(되돌림서버항목.연결접속번호, 되돌림서버항목.전문접속번호))
-                assert 'EXTERNAL TCP UDP PASS' in 글 and '10.0.2.2' in 글 and 'exit 0' in 글, 글
+                assert 'EXTERNAL TCP UDP PASS' in 글 and 연결다리.ip_config['GATEWAY'] in 글 and 'exit 0' in 글, 글
                 assert 되돌림서버항목.수신됨 == {'tcp':'TCP 한글\n'.encode(), 'udp':'UDP 한글'.encode()}, 되돌림서버항목.수신됨
                 assert not 되돌림서버항목.오류들, 되돌림서버항목.오류들
             검증기록['checks'].append('guest Java/Korean Socket and DatagramSocket send real IPv4 TCP/UDP to independent host peers')
@@ -153,6 +157,7 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             글 = 셸('javac 빛.java'); assert 'exit 0' in 글 and 'Compiled:' in 글, 글
             글 = 셸('jaot 빛.class -o 빛.elf'); assert 'AOT compiled native ARM64 ELF:' in 글 and 'exit 0' in 글, 글
             글 = 셸('run 빛.elf'); assert '\n55\n' in 글 and '한글 AOT 파일 😀' in 글 and 'exit 0' in 글, 글
+            셸('publish 빛.elf; publish 빛.class')
             자체실행파일 = bytearray(); 파일전송접속.retrbinary('RETR 빛.elf', 자체실행파일.extend)
             글 = 셸('jaot 인사.jar -o 빛.elf'); assert 'exit 1' in 글 and 'unsupported' in 글, 글
             보존자료 = bytearray(); 파일전송접속.retrbinary('RETR 빛.elf', 보존자료.extend); assert 자체실행파일 == 보존자료
@@ -179,7 +184,7 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             파일전송접속.storbinary('STOR 정적시험.class',io.BytesIO((결과자료/'정적시험.class').read_bytes()))
             글=셸('jaot 정적시험.class -o 정적시험.elf');assert 'exit 0' in 글,글
             글=셸('run 정적시험.elf 한글인수');assert '\n58\n한글인수\nexit 0' in 글,글
-            파일전송접속.delete('정적시험.class');파일전송접속.delete('정적시험.elf')
+            파일전송접속.delete('정적시험.class');셸('rm 정적시험.elf')
             검증기록['checks'].append('native AOT static initialization, recursion, arrays and Unicode arguments')
             손상자료=bytearray(압축꾸러미.getvalue());손상자료[14]^=1
             파일전송접속.storbinary('STOR 인사.jar',io.BytesIO(손상자료))

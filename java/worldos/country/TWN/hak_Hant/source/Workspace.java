@@ -159,8 +159,8 @@ public final class Workspace {
         // Source code has its own bidirectional ordering; do not reverse the source editor.
         source.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         output.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
-        Dimension size = Toolkit.getDefaultToolkit().getScreenSize();
-        window.setSize(Math.min(1240, size.width - 40), Math.min(760, size.height - 60));
+        Dimension 大細 = Toolkit.getDefaultToolkit().getScreenSize();
+        window.setSize(Math.min(1240, 大細.width - 40), Math.min(760, 大細.height - 60));
         window.setLocationRelativeTo(null);
         window.setVisible(true);
         load();

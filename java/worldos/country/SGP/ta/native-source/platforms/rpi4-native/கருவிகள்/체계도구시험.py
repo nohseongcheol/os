@@ -22,10 +22,10 @@ def செயல்படுத்துக():
     பார்சர்_48ee4b1b=argparse.ArgumentParser();பார்சர்_48ee4b1b.add_argument('--edition',type=Path);பார்சர்_48ee4b1b.add_argument('--output',type=Path);பார்சர்_48ee4b1b.add_argument('--poweroff-only',action='store_true');செயலுருபுகள்=பார்சர்_48ee4b1b.parse_args()
     திட்டப்பணி_மூலம்=Path(__file__).resolve().parents[1];அமைப்புகள்={};பெயர்_அட்டவணை={}
     if செயலுருபுகள்.edition:
-        나라=செயலுருபுகள்.edition.resolve();அமைப்புகள்=json.loads((나라/'native.json').read_text());பெயர்_அட்டவணை=அமைப்புகள்['identifiers'];திட்டப்பணி_மூலம்=나라/அமைப்புகள்['source']/அமைப்புகள்['native']
+        வளாகம்=செயலுருபுகள்.edition.resolve();அமைப்புகள்=json.loads((வளாகம்/'native.json').read_text());பெயர்_அட்டவணை=அமைப்புகள்['identifiers'];திட்டப்பணி_மூலம்=வளாகம்/அமைப்புகள்['source']/அமைப்புகள்['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
-        subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
-        ஓம்பு=나라/'host/qemu'
+        subprocess.check_call([sys.executable,str(வளாகம்/'native-edition.py'),'check'])
+        ஓம்பு=வளாகம்/'host/qemu'
         if ஓம்பு.is_file():os.environ['QEMU_AARCH64']=str(ஓம்பு)
     கருவிகள்=திட்டப்பணி_மூலம்/Path(அமைப்புகள்.get('runner','கருவிகள்/இயக்கு_கட்டளை.py')).parent
     sys.path.insert(0,str(கருவிகள்))
@@ -54,8 +54,8 @@ def செயல்படுத்துக():
         with பிரிட்ஜ்_வகை(முனைய_எண்,பிடிப்பு=True,விருந்தினர்_முகவரி=ipTestText('10.0.2.20'),ஓம்பு_முகவரி='127.0.0.2') as பிரிட்ஜ்_மதிப்பு:
             செயலகம்_மதிப்பு=subprocess.Popen(கட்டளை()+['-display','none','-monitor','none','-serial','stdio','-qmp','unix:{},server=on,wait=off'.format(கட்டுப்பாடு_பாதை)]+பிரிட்ஜ்_மதிப்பு.전달인수(),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0,start_new_session=True)
             தேர்வுசெய்_உருப்படி=selectors.DefaultSelector();தேர்வுசெய்_உருப்படி.register(செயலகம்_மதிப்பு.stdout,selectors.EVENT_READ)
-            def 받기(காட்சி_மதிப்பு_487749b8,செயல்படுத்துக=0,제한=45):
-                끝=time.monotonic()+제한
+            def 받기(காட்சி_மதிப்பு_487749b8,செயல்படுத்துக=0,வரம்பு=45):
+                끝=time.monotonic()+வரம்பு
                 while காட்சி_மதிப்பு_487749b8 not in பதிவு_பதிவு[செயல்படுத்துக:]:
                     if time.monotonic()>끝 or செயலகம்_மதிப்பு.poll() is not None:raise AssertionError('Missing '+repr(காட்சி_மதிப்பு_487749b8)+'\n'+பதிவு_பதிவு[செயல்படுத்துக:].decode('utf-8','replace'))
                     for சாவி_மதிப்பு,_ in தேர்வுசெய்_உருப்படி.select(.1):

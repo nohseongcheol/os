@@ -19,14 +19,14 @@ def Կերտի_ր_հեռակա(արձակել_արմատ, 번역기, Պահոց_
     원본들 += [անվտանգ_խեցի / (Անուն + '.c') for Անուն in (
         'ecc_weierstrass', 'cipher_builtin_aes', 'cipher_builtin_arc4', 'cipher_builtin_chachapoly',
         'mac_builtin', 'compress_none', 'cipher_none', 'mac_none', 'sign_none', 'key_none')]
-    인수 = Նախընտրանքներ + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
+    արգումենտ = Նախընտրանքներ + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
                     '-I', արձակել_արմատ / 'հեռակա_արժեք', '-I', Ելք, '-I', անվտանգ_խեցի,
                     '-I', գաղտնաբառ_արժեք / 'inc', '-I', գաղտնաբառ_արժեք / 'src', '-isystem', '/usr/include/newlib']
-    def 묶기(Անուն, ուղի_Ցուցակ, 접두):
+    def 묶기(Անուն, ուղի_Ցուցակ, նախածանց):
         목적들 = []
         for Ճանապարհ in ուղի_Ցուցակ:
-            նպատակակետ_արժեք = Ելք / (접두 + Ճանապարհ.stem + '.o')
-            կատարել_հրաման([번역기] + 인수 + ['-c', Ճանապարհ, '-o', նպատակակետ_արժեք])
+            նպատակակետ_արժեք = Ելք / (նախածանց + Ճանապարհ.stem + '.o')
+            կատարել_հրաման([번역기] + արգումենտ + ['-c', Ճանապարհ, '-o', նպատակակետ_արժեք])
             목적들.append(նպատակակետ_արժեք)
         with tempfile.TemporaryDirectory(dir=str(Ելք)) as 임시:
             խումբ_արժեք = Path(임시) / Անուն

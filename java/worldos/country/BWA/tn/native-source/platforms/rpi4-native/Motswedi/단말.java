@@ -15,9 +15,9 @@ public final class 단말 {
         for (int tshupane = 0; tshupane < SMS.length(); tshupane++) {
             int Boleng = SMS.charAt(tshupane);
             if (Boleng >= 0xd800 && Boleng <= 0xdbff && tshupane + 1 < SMS.length()) {
-                int 아래 = SMS.charAt(tshupane + 1);
-                if (아래 >= 0xdc00 && 아래 <= 0xdfff) {
-                    Boleng = 0x10000 + ((Boleng - 0xd800) << 10) + 아래 - 0xdc00; tshupane++;
+                int Botlase = SMS.charAt(tshupane + 1);
+                if (Botlase >= 0xdc00 && Botlase <= 0xdfff) {
+                    Boleng = 0x10000 + ((Boleng - 0xd800) << 10) + Botlase - 0xdc00; tshupane++;
                 }
             }
             if (Boleng >= 0xd800 && Boleng <= 0xdfff) Boleng = 0xfffd;

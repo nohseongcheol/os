@@ -15,9 +15,9 @@ static int 파일끝(void *미사용값) { (void)미사용값; return -1; }
 static int 속성값(const char *줄,unsigned 사용량,int *진입점있음) {
     if(사용량>=12 && 같음((const unsigned char*)줄,(const unsigned char*)"Class-Path: ",12))return -95;
     if(사용량>=12 && 같음((const unsigned char*)줄,(const unsigned char*)"Main-Class: ",12)) {
-        unsigned 값=사용량-12;if(*진입점있음||!값||값>=sizeof(시작클래스))return -8;
-        for(unsigned 순번=0;순번<값;순번++){unsigned char 문자값=줄[12+순번];if(문자값<=32||문자값=='/'||문자값=='\\')return -8;시작클래스[순번]=문자값;}
-        시작클래스[값]=0;*진입점있음=1;
+        unsigned Ma_uhiga=사용량-12;if(*진입점있음||!Ma_uhiga||Ma_uhiga>=sizeof(시작클래스))return -8;
+        for(unsigned 순번=0;순번<Ma_uhiga;순번++){unsigned char 문자값=줄[12+순번];if(문자값<=32||문자값=='/'||문자값=='\\')return -8;시작클래스[순번]=문자값;}
+        시작클래스[Ma_uhiga]=0;*진입점있음=1;
     }
     return 0;
 }
@@ -94,3 +94,7 @@ int 꾸러미열기(const char *파일이름) {
     int 결과=속성값(논리크기,사용량,&진입점있음);if(결과)return 결과;
     return 진입점있음?0:-8;
 }
+
+extern __typeof__(꾸러미열기) jar_open __attribute__((alias("꾸러미열기")));
+extern __typeof__(꾸러미읽기) jar_read __attribute__((alias("꾸러미읽기")));
+extern __typeof__(꾸러미진입클래스) jar_main __attribute__((alias("꾸러미진입클래스")));

@@ -25,9 +25,9 @@ def ئىجرا_قىل_2():
             ئىجرا_قىلىش_بۇيرۇق('korean-'+뒷부분,실행파일,[],'posix-kor 호출')
         실행파일=ئۆلچەم_مەلۇمات/'ئېقىم_قىممىتى.elf'
         subprocess.check_call(['python3',str(개발꾸러미/'compile.py'),str(개발꾸러미/'examples/ئېقىم_قىممىتى.c'),'-o',str(실행파일)])
-        ئىجرا_قىلىش_بۇيرۇق('c-stream-queues',실행파일,[],'C posix-kor 연결형 통신 PASS')
-        ئىجرا_قىلىش_بۇيرۇق('korean-python',كۆرسىتىش_يىلتىز/'예제/한글코딩/인사.py',['--include',str(كۆرسىتىش_يىلتىز/'예제/한글코딩/한국어.py')],'안녕하세요 누리')
-        ئىجرا_قىلىش_بۇيرۇق('guest-korean-javac',كۆرسىتىش_يىلتىز/'예제/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
+        ئىجرا_قىلىش_بۇيرۇق('c-stream-queues',실행파일,[],'C posix-kor 연결형 ئالاقە PASS')
+        ئىجرا_قىلىش_بۇيرۇق('korean-python',كۆرسىتىش_يىلتىز/'مىسال/한글코딩/인사.py',['--include',str(كۆرسىتىش_يىلتىز/'مىسال/한글코딩/한국어.py')],'안녕하세요 누리')
+        ئىجرا_قىلىش_بۇيرۇق('guest-korean-javac',كۆرسىتىش_يىلتىز/'مىسال/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
         دەلىللەش_خەۋەر['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(ئۆلچەم_مەلۇمات/'report.json').write_text(json.dumps(دەلىللەش_خەۋەر,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':ئىجرا_قىل_2()

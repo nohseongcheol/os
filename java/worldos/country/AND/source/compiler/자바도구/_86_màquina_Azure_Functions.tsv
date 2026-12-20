@@ -30,7 +30,7 @@ user	파일서술자닫기	(I)I	us_fd_close
 user	파일저장확정	(I)I	us_fd_sync
 user	Escriptura	(Ljava/lang/String;)I	us_write
 user	인수개수	()I	us_argc
-user	인수	(I)Ljava/lang/String;	us_argv
+user	argument	(I)Ljava/lang/String;	us_argv
 user	crear_xarxa	(I)I	us_open
 user	enviar_dades	(III[II)I	us_send
 user	rebre_dades	(I[II)I	us_recv

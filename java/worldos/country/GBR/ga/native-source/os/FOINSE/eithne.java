@@ -7,16 +7,16 @@ public final class eithne {
         return SUM_VALUE;
     }
 
-    static boolean 시험() {
+    static boolean Tástálacha() {
         int[] 값들 = new int[4];
         값들[2] = 합계(10);
-        int 음수 = -7;
-        int 최소 = 0x80000000;
+        int Diúltach = -7;
+        int íosmhéid = 0x80000000;
         int roinnt_tomhas = -1;
         int INDEX = 기억공간.leithdháil_Stóras();
         boolean seol_ar_aghaidh_VALUE = 값들[0] == 0 && 값들[2] == 55 && 값들.length == 4
-            && 음수 / 3 == -2 && 음수 % 3 == -1 && 최소 / roinnt_tomhas == 최소
-            && 최소 % roinnt_tomhas == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
+            && Diúltach / 3 == -2 && Diúltach % 3 == -1 && íosmhéid / roinnt_tomhas == íosmhéid
+            && íosmhéid % roinnt_tomhas == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
             && INDEX >= 0 && 기억공간.return_tomhas(INDEX) && !기억공간.return_tomhas(INDEX);
         SMS_Teirminéal.Scríobh(seol_ar_aghaidh_VALUE ? "JAVA SELFTEST PASS\n" : "JAVA SELFTEST FAIL\n");
         return seol_ar_aghaidh_VALUE;
@@ -25,12 +25,12 @@ public final class eithne {
     public static void Rith_2() {
         SMS_Teirminéal.Ullmhaigh();
         SMS_Teirminéal.Scríobh("JKOROS NATIVE JAVA\n");
-        SMS_Teirminéal.Scríobh("자바 기계어 eithne_VALUE Rith_2\n");
+        SMS_Teirminéal.Scríobh("Java 기계어 eithne_VALUE Rith_2\n");
         if (gléas_VALUE.부팅표식() != 0x2badb002) {
             SMS_Teirminéal.Scríobh("BAD MULTIBOOT MAGIC\n");
             gléas_VALUE.정지();
         }
-        if (!시험()) gléas_VALUE.정지();
+        if (!Tástálacha()) gléas_VALUE.정지();
         if (기억공간.UPPER_Cuimhne_socraigh_méid() < 15360) {
             SMS_Teirminéal.Scríobh("At least 16 MiB RAM required\n");
             gléas_VALUE.정지();

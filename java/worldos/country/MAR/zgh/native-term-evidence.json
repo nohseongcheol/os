@@ -38,5 +38,292 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "ⵜⵉⵙⵖⴰⵍ",
+      "오류": "ⵜⴰⵣⴳⵍⵜ",
+      "이름": "ⵉⵙⵎ",
+      "파일": "ⴰⴼⴰⵢⵍⵓ",
+      "도구": "ⵉⵎⴰⵙⵙⵏ",
+      "취소": "ⵙⵙⵔ",
+      "값": "ⴰⵣⴰⵍ",
+      "높이": "ⵜⵉⴷⴷⵉ",
+      "색": "ⵉⴽⵡⵍⴰⵏ",
+      "암호": "ⵜⴰⴳⵓⵔⵉ_ⵏ_ⵓⵣⵔⴰⵢ",
+      "언어": "ⵜⵓⵜⵍⴰⵢⵜ",
+      "파일명": "ⵉⵙⵎ_ⵏ_ⵓⴼⴰⵢⵍⵓ",
+      "나라": "ⵜⴰⵎⵓⵔⵜ",
+      "뜻": "ⴰⵏⴰⵎⴽ",
+      "초": "ⵜⴰⵙⵉⵏⵜ",
+      "test_언어": "test_ⵜⵓⵜⵍⴰⵢⵜ",
+      "계속": "ⵙⵎⴷ_ⵙⵓⵍ",
+      "길이": "ⵜⵉⵖⵣⵉ",
+      "내려받기": "ⴰⴳⵎ",
+      "다음": "ⵓⴹⴼⵉⵕ",
+      "닫기": "ⵔⴳⵍ",
+      "도움말": "ⵜⵉⵡⵉⵙⵉ",
+      "뒤로": "ⴰⵖⵓⵍ",
+      "성공": "ⴰⵎⵓⵔⵙ",
+      "자바": "Java",
+      "저장": "ⵃⴹⵓ",
+      "파이썬": "Python",
+      "판번호": "ⵜⴰⵍⵇⵇⵎⵜ"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "ⴰⵣⴰⵍ",
+      "mw/redirect-value"
+    ],
+    "계속": [
+      "ⵙⵎⴷ ⵙⵓⵍ",
+      "commonvoice/zgh/pages/contribute/common.ftl#continue"
+    ],
+    "길이": [
+      "ⵜⵉⵖⵣⵉ",
+      "commonvoice/zgh/pages/guidelines.ftl#adding-sentences-subheader-length"
+    ],
+    "나라": [
+      "ⵜⴰⵎⵓⵔⵜ",
+      "wikt-native/Moroccan Amazigh"
+    ],
+    "내려받기": [
+      "ⴰⴳⵎ",
+      "commonvoice/zgh/pages/datasets.ftl#download"
+    ],
+    "높이": [
+      "ⵜⵉⴷⴷⵉ",
+      "wd/P2048"
+    ],
+    "다음": [
+      "ⵓⴹⴼⵉⵕ",
+      "commonvoice/zgh/pages/demo.ftl#card-button-next"
+    ],
+    "닫기": [
+      "ⵔⴳⵍ",
+      "commonvoice/zgh/pages/profile/info.ftl#profile-close"
+    ],
+    "도구": [
+      "ⵉⵎⴰⵙⵙⵏ",
+      "mw/toolbox"
+    ],
+    "도움말": [
+      "ⵜⵉⵡⵉⵙⵉ",
+      "commonvoice/zgh/pages/common.ftl#help"
+    ],
+    "뒤로": [
+      "ⴰⵖⵓⵍ",
+      "commonvoice/zgh/pages/demo.ftl#card-button-back"
+    ],
+    "뜻": [
+      "ⴰⵏⴰⵎⴽ",
+      "wikt-native/Moroccan Amazigh",
+      {
+        "entry_language": "Moroccan Amazigh",
+        "form": "anamek",
+        "language": "kab",
+        "relation": "learned borrowing"
+      }
+    ],
+    "색": [
+      "ⵉⴽⵯⵍⴰⵏ",
+      "wd/Q1075"
+    ],
+    "설정": [
+      "ⵜⵉⵙⵖⴰⵍ",
+      "commonvoice/zgh/pages/profile/info.ftl#settings"
+    ],
+    "성공": [
+      "ⴰⵎⵓⵔⵙ",
+      "commonvoice/zgh/pages/contribute/common.ftl#success"
+    ],
+    "암호": [
+      "ⵜⴰⴳⵓⵔⵉ ⵏ ⵓⵣⵔⴰⵢ",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "ⵜⵓⵜⵍⴰⵢⵜ",
+      "mw/pagelang-language",
+      {
+        "entry_language": "Moroccan Amazigh",
+        "form": "tutlayt",
+        "language": "kab",
+        "relation": "learned borrowing"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "저장": [
+      "ⵃⴹⵓ",
+      "commonvoice/zgh/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "초": [
+      "ⵜⴰⵙⵉⵏⵜ",
+      "cldr/date-field-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "ⵉⵙⵎ ⵏ ⵓⴼⴰⵢⵍⵓ",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "판번호": [
+      "ⵜⴰⵍⵇⵇⵎⵜ",
+      "commonvoice/zgh/pages/datasets.ftl#dataset-version"
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "commonvoice/zgh/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/zgh/pages/contribute/common.ftl"
+    },
+    "commonvoice/zgh/pages/guidelines.ftl#adding-sentences-subheader-length": {
+      "key": "adding-sentences-subheader-length",
+      "english": "Length",
+      "korean": "길이",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/zgh/pages/guidelines.ftl"
+    },
+    "wikt-native/Moroccan Amazigh/ⵜⴰⵎⵓⵔⵜ": {
+      "url": "https://en.wiktionary.org/wiki/%E2%B5%9C%E2%B4%B0%E2%B5%8E%E2%B5%93%E2%B5%94%E2%B5%9C#Moroccan_Amazigh",
+      "language": "zgh"
+    },
+    "commonvoice/zgh/pages/datasets.ftl#download": {
+      "key": "download",
+      "english": "Download",
+      "korean": "다운로드",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/zgh/pages/datasets.ftl"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "commonvoice/zgh/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/zgh/pages/demo.ftl"
+    },
+    "commonvoice/zgh/pages/profile/info.ftl#profile-close": {
+      "key": "profile-close",
+      "english": "Close",
+      "korean": "닫기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/zgh/pages/profile/info.ftl"
+    },
+    "commonvoice/zgh/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/zgh/pages/common.ftl"
+    },
+    "commonvoice/zgh/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/zgh/pages/demo.ftl"
+    },
+    "wikt-native/Moroccan Amazigh/ⴰⵏⴰⵎⴽ": {
+      "url": "https://en.wiktionary.org/wiki/%E2%B4%B0%E2%B5%8F%E2%B4%B0%E2%B5%8E%E2%B4%BD#Moroccan_Amazigh",
+      "language": "zgh"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "commonvoice/zgh/pages/profile/info.ftl#settings": {
+      "key": "settings",
+      "english": "Settings",
+      "korean": "설정",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/zgh/pages/profile/info.ftl"
+    },
+    "commonvoice/zgh/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/zgh/pages/contribute/common.ftl"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/zgh/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/zgh/pages/profile/info.ftl"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "commonvoice/zgh/pages/datasets.ftl#dataset-version": {
+      "key": "dataset-version",
+      "english": "Version",
+      "korean": "버전",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/zgh/pages/datasets.ftl"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_ⵜⵓⵜⵍⴰⵢⵜ",
+      "subject_role": "언어",
+      "attestation": [
+        "ⵜⵓⵜⵍⴰⵢⵜ",
+        "mw/pagelang-language",
+        {
+          "entry_language": "Moroccan Amazigh",
+          "form": "tutlayt",
+          "language": "kab",
+          "relation": "learned borrowing"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

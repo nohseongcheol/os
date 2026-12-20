@@ -11,7 +11,7 @@ def BIND_päätepiste():
     jäsentää_ARVO.add_argument('files', nargs='+', help='Nimi=ELF경로')
     parametri_argumentti = jäsentää_ARVO.parse_args()
     if len(parametri_argumentti.files) > 32:
-        jäsentää_ARVO.error('ohjelma_f5044b9b 최대 32개')
+        jäsentää_ARVO.error('ohjelma_f5044b9b maksimi 32개')
     항목들 = []
     이름들 = set()
     for merkintä_ARVO_962f286b in parametri_argumentti.files:

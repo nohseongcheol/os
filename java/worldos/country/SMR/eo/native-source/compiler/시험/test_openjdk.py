@@ -6,7 +6,7 @@ import sys
 import tempfile
 import unittest
 
-COMPILER = Path(__file__).resolve().parents[1] / '컴파일러.py'
+COMPILER = Path(__file__).resolve().parents[1] / 'tradukilo.py'
 
 
 class OpenJDKPackaging(unittest.TestCase):
@@ -21,8 +21,8 @@ class OpenJDKPackaging(unittest.TestCase):
         self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
         return result.stdout
 
-    def package(self, inputs, entry='예제.Main', extra=()):
-        output = self.root / '배포 폴더' / '프로그램'
+    def package(self, inputs, entry='ekzemplo.Main', extra=()):
+        output = self.root / 'Distribuo dosierujo' / 'Programo'
         self.run_command([sys.executable, COMPILER, '--target', 'openjdk', '--entry', entry,
                           '-o', output] + list(extra) + list(inputs))
         self.assertEqual(output.read_bytes()[:4], b'\x7fELF')
@@ -30,7 +30,7 @@ class OpenJDKPackaging(unittest.TestCase):
 
     def test_objects_lambdas_reflection_threads_resources_and_relocation(self):
         source = self.root / 'Main.java'
-        source.write_text('''package 예제;
+        source.write_text('''package ekzemplo;
 import java.nio.charset.StandardCharsets;
 import java.util.concurrent.*;
 interface Number { double value(); }
@@ -38,18 +38,18 @@ class Base { protected long value = 42; }
 public class Main extends Base implements Number {
  public double value() { return value + 0.5; }
  public static void main(String[] args) throws Exception {
-  Number x = (Number)Class.forName("예제.Main").getConstructor().newInstance();
+  Number x = (Number)Class.forName("ekzemplo.Main").getConstructor().newInstance();
   ExecutorService e = Executors.newSingleThreadExecutor();
   try {
    double v = e.submit(() -> x.value()).get();
-   String text = new String(Main.class.getResourceAsStream("/자료.txt").readAllBytes(), StandardCharsets.UTF_8);
+   String text = new String(Main.class.getResourceAsStream("/datumo.txt").readAllBytes(), StandardCharsets.UTF_8);
    System.out.println(text + ":" + v + ":" + args[0]);
   } finally { e.shutdown(); }
  }
 }''')
         classes = self.root / 'classes'
         self.run_command(['javac', '-encoding', 'UTF-8', '-d', classes, source])
-        (classes / '자료.txt').write_text('한글😀')
+        (classes / 'datumo.txt').write_text('한글😀')
         output = self.package([classes])
         moved = self.root / '다른 장소'
         output.parent.rename(moved)

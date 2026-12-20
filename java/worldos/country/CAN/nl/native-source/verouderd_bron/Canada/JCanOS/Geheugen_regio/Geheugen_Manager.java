@@ -9,7 +9,7 @@ import java.util.TreeMap;
 public final class Geheugen_Manager {
     private final byte[] Geheugen_regio;
     private final TreeMap<Integer, Integer> leeg_regio = new TreeMap<Integer, Integer>();
-    private final TreeMap<Integer, Integer> 사용영역 = new TreeMap<Integer, Integer>();
+    private final TreeMap<Integer, Integer> gebruiktGebied = new TreeMap<Integer, Integer>();
 
     public Geheugen_Manager(int totaal_formaat_wijzigen) {
         if (totaal_formaat_wijzigen < 8192) {
@@ -20,38 +20,38 @@ public final class Geheugen_Manager {
     }
 
     public synchronized int toewijzen_Opslag(int Grootte) {
-        return 정렬할당(Grootte, 1);
+        return reserveerUitgelijndGeheugen(Grootte, 1);
     }
 
-    public synchronized int 정렬할당(int Grootte, int uitlijnen_WAARDE) {
+    public synchronized int reserveerUitgelijndGeheugen(int Grootte, int uitlijnen_WAARDE) {
         if (Grootte <= 0 || uitlijnen_WAARDE <= 0 || (uitlijnen_WAARDE & (uitlijnen_WAARDE - 1)) != 0) {
             throw new IllegalArgumentException("크기와 정렬이 올바르지 않습니다.");
         }
         for (Map.Entry<Integer, Integer> invoer_WAARDE_962f286b : leeg_regio.entrySet()) {
             int starten = invoer_WAARDE_962f286b.getKey().intValue();
             int regio_formaat_wijzigen = invoer_WAARDE_962f286b.getValue().intValue();
-            int 정렬시작 = (starten + uitlijnen_WAARDE - 1) & -uitlijnen_WAARDE;
-            int voorkant_WAARDE_formaat_wijzigen = 정렬시작 - starten;
-            int 끝크기 = regio_formaat_wijzigen - voorkant_WAARDE_formaat_wijzigen - Grootte;
-            if (끝크기 < 0) {
+            int uitgelijndBegin = (starten + uitlijnen_WAARDE - 1) & -uitlijnen_WAARDE;
+            int voorkant_WAARDE_formaat_wijzigen = uitgelijndBegin - starten;
+            int eindgrootte = regio_formaat_wijzigen - voorkant_WAARDE_formaat_wijzigen - Grootte;
+            if (eindgrootte < 0) {
                 continue;
             }
             leeg_regio.remove(Integer.valueOf(starten));
             if (voorkant_WAARDE_formaat_wijzigen > 0) {
                 leeg_regio.put(Integer.valueOf(starten), Integer.valueOf(voorkant_WAARDE_formaat_wijzigen));
             }
-            if (끝크기 > 0) {
-                leeg_regio.put(Integer.valueOf(정렬시작 + Grootte), Integer.valueOf(끝크기));
+            if (eindgrootte > 0) {
+                leeg_regio.put(Integer.valueOf(uitgelijndBegin + Grootte), Integer.valueOf(eindgrootte));
             }
-            사용영역.put(Integer.valueOf(정렬시작), Integer.valueOf(Grootte));
-            Arrays.fill(Geheugen_regio, 정렬시작, 정렬시작 + Grootte, (byte) 0);
-            return 정렬시작;
+            gebruiktGebied.put(Integer.valueOf(uitgelijndBegin), Integer.valueOf(Grootte));
+            Arrays.fill(Geheugen_regio, uitgelijndBegin, uitgelijndBegin + Grootte, (byte) 0);
+            return uitgelijndBegin;
         }
         throw new OutOfMemoryError("물리 기억공간이 부족합니다.");
     }
 
     public synchronized void versie_Opslag(int ADRES) {
-        Integer formaat_wijzigen_object = 사용영역.remove(Integer.valueOf(ADRES));
+        Integer formaat_wijzigen_object = gebruiktGebied.remove(Integer.valueOf(ADRES));
         if (formaat_wijzigen_object == null) {
             throw new IllegalArgumentException("할당되지 않은 주소입니다.");
         }
@@ -71,7 +71,7 @@ public final class Geheugen_Manager {
         leeg_regio.put(Integer.valueOf(starten), Integer.valueOf(Grootte));
     }
 
-    public synchronized byte 바이트읽기(int ADRES) {
+    public synchronized byte leesByteWaarde(int ADRES) {
         cheque_bereik(ADRES, 1);
         return Geheugen_regio[ADRES];
     }
@@ -85,9 +85,9 @@ public final class Geheugen_Manager {
         return Geheugen_regio.length;
     }
 
-    public synchronized int 사용크기() {
+    public synchronized int gebruikteGrootte() {
         int totaal_WAARDE = 0;
-        for (Integer Grootte : 사용영역.values()) {
+        for (Integer Grootte : gebruiktGebied.values()) {
             totaal_WAARDE += Grootte.intValue();
         }
         return totaal_WAARDE;

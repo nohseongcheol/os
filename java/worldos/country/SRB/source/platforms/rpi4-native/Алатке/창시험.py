@@ -34,7 +34,7 @@ def Покрени():
             기다리기(b'jkoros-native> ',0)
             љуска('terminal');хватиште_догађај(.3)
             љуска('mkdir first; cd first; export NAME=one')
-            послати('vi 첫째.py\n'.encode(),b'NORMAL')
+            послати('vi први.py\n'.encode(),b'NORMAL')
             послати('i값 = 21\nprint(вриједност * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             завршити_Помак=time.monotonic()+3
@@ -42,22 +42,22 @@ def Покрени():
             послати(пречица_вриједност(1),b'TERMINAL FOCUS 2');хватиште_догађај(.2)
             assert b'/\r\n' in љуска('pwd')
             љуска('export NAME=two')
-            послати('vi 둘째.txt\n'.encode(),b'NORMAL')
+            послати('vi други.txt\n'.encode(),b'NORMAL')
             послати('i두 번째 Прозор\n'.encode(),b'INSERT')
             послати(клик_дугме(180,12),b'TERMINAL FOCUS 1');хватиште_догађај(.2)
             команда_мод();послати(b':wq\r')
             assert b'one:/first' in љуска('echo "$NAME:$PWD"')
-            assert 'вриједност = 21\r\nprint(вриједност * 2)'.encode() in љуска('cat 첫째.py')
-            ИСХОД=љуска('python 첫째.py');assert b'42\r\n' in ИСХОД,ИСХОД
+            assert 'вриједност = 21\r\nprint(вриједност * 2)'.encode() in љуска('cat први.py')
+            ИСХОД=љуска('python први.py');assert b'42\r\n' in ИСХОД,ИСХОД
             # Close the first shell with its actual title-bar X; second editor resumes.
             послати(клик_дугме(560,63),b'TERMINAL FOCUS 2');хватиште_догађај(.2)
             команда_мод();послати(b':wq\r')
             assert b'two:/' in љуска('echo "$NAME:$PWD"')
-            assert '두 번째 Прозор'.encode() in љуска('cat 둘째.txt')
+            assert '두 번째 Прозор'.encode() in љуска('cat други.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            послати('vi 둘째.txt\n'.encode(),b'NORMAL');послати(b'xu',b'NORMAL')
+            послати('vi други.txt\n'.encode(),b'NORMAL');послати(b'xu',b'NORMAL')
             послати(b'iX',b'INSERT');команда_мод();послати(b':q\r',b'Unsaved')
-            послати(b':q!\r');assert '두 번째 Прозор'.encode() in љуска('cat 둘째.txt')
+            послати(b':q!\r');assert '두 번째 Прозор'.encode() in љуска('cat други.txt')
             послати(пречица_вриједност(1),b'TERMINAL FOCUS 1');хватиште_догађај(.2)
             послати(пречица_вриједност(1),b'TERMINAL FOCUS 3');хватиште_догађај(.2)
             послати(пречица_вриједност(1),b'TERMINAL FOCUS 4');хватиште_догађај(.2)

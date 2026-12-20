@@ -45,12 +45,12 @@ static assh_status_t 기억마련(void *자료,void **주소,size_t 크기,enum 
     if(!새주소)return ASSH_ERR_MEM;*주소=새주소;return ASSH_OK;
 }
 static assh_status_t 난수준비(struct assh_context_s *자료,const struct assh_buffer_s *씨앗) {
-    (void)자료;(void)씨앗;unsigned char 시험[32];int 결과=원격난수(시험,sizeof(시험));memset(시험,0,sizeof(시험));
-    return 결과?ASSH_ERR_CRYPTO:ASSH_OK;
+    (void)자료;(void)씨앗;unsigned char 시험[32];int ख़ंजपा=원격난수(시험,sizeof(시험));memset(시험,0,sizeof(시험));
+    return ख़ंजपा?ASSH_ERR_CRYPTO:ASSH_OK;
 }
-static assh_status_t 난수받기(struct assh_context_s *자료,uint8_t *결과,size_t 길이,uint_fast8_t 종류) {
+static assh_status_t 난수받기(struct assh_context_s *자료,uint8_t *ख़ंजपा,size_t 길이,uint_fast8_t 종류) {
     (void)자료;(void)종류;if(길이>65536)return ASSH_ERR_CRYPTO;
-    return 원격난수(결과,길이)?ASSH_ERR_CRYPTO:ASSH_OK;
+    return 원격난수(ख़ंजपा,길이)?ASSH_ERR_CRYPTO:ASSH_OK;
 }
 static void 난수끝(struct assh_context_s *자료){(void)자료;}
 static const struct assh_prng_s 난수기={난수준비,난수받기,난수끝};
@@ -97,8 +97,8 @@ static int 셸준비(void) {
         if(오류){진단("SSH init error ",오류);assh_context_release(문맥);문맥=0;return -5;}
     }
     int 창구=통신끝점만들기(1);if(창구<0)return 창구;통신주소재사용(창구);
-    int 결과=망주소묶기(창구,0,22);if(!결과)결과=연결기다리기(창구);
-    if(결과<0){통신닫기(창구);return 결과;}듣는곳=창구;return 0;
+    int ख़ंजपा=망주소묶기(창구,0,22);if(!ख़ंजपा)ख़ंजपा=연결기다리기(창구);
+    if(ख़ंजपा<0){통신닫기(창구);return ख़ंजपा;}듣는곳=창구;return 0;
 }
 uintptr_t 보드원격제어(uintptr_t 종류,uintptr_t 동작) {
     if(종류==1)return(uint32_t)원격화면제어(동작);

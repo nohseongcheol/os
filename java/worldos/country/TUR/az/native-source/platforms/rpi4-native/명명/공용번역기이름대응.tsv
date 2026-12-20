@@ -47,10 +47,10 @@ compiler/기계어미리번역.py	128	profile	실행대상
 compiler/기계어미리번역.py	128	heap_words	동적기억낱말수
 compiler/기계어미리번역.py	128	profile	실행대상
 compiler/기계어미리번역.py	128	heap_words	동적기억낱말수
-compiler/기계어미리번역.py	133	tag	종류
+compiler/기계어미리번역.py	133	tag	tip
 compiler/기계어미리번역.py	133	value	sabit_verilənlər
-compiler/기계어미리번역.py	134	tag	종류
-compiler/기계어미리번역.py	136	tag	종류
+compiler/기계어미리번역.py	134	tag	tip
+compiler/기계어미리번역.py	136	tag	tip
 compiler/기계어미리번역.py	141	args	인수
 compiler/기계어미리번역.py	147	cls	Sinif_verilənlər
 compiler/기계어미리번역.py	147	name	Ad
@@ -124,7 +124,7 @@ compiler/기계어미리번역.py	299	state	초기화상태
 compiler/기계어미리번역.py	301	body	함수원문
 compiler/기계어미리번역.py	304	cls	Sinif_verilənlər
 compiler/기계어미리번역.py	304	name	Ad
-compiler/기계어미리번역.py	305	r	후보
+compiler/기계어미리번역.py	305	r	namizəd
 compiler/기계어미리번역.py	308	candidates	후보들
 compiler/기계어미리번역.py	309	params	매개변수들
 compiler/기계어미리번역.py	309	ret	반환형식
@@ -177,7 +177,7 @@ compiler/기계어미리번역.py	300	name	Ad
 compiler/기계어미리번역.py	300	self	자신
 compiler/기계어미리번역.py	302	bodies	함수본문들
 compiler/기계어미리번역.py	304	target	대상함수
-compiler/기계어미리번역.py	305	r	후보
+compiler/기계어미리번역.py	305	r	namizəd
 compiler/기계어미리번역.py	309	ref	İstinad
 compiler/기계어미리번역.py	310	ret	반환형식
 compiler/기계어미리번역.py	310	is_entry	진입점여부
@@ -255,7 +255,7 @@ compiler/기계어미리번역.py	293	self	자신
 compiler/기계어미리번역.py	294	ref	İstinad
 compiler/기계어미리번역.py	301	self	자신
 compiler/기계어미리번역.py	301	name	Ad
-compiler/기계어미리번역.py	305	r	후보
+compiler/기계어미리번역.py	305	r	namizəd
 compiler/기계어미리번역.py	305	name	Ad
 compiler/기계어미리번역.py	310	p	Cığır
 compiler/기계어미리번역.py	310	p	Cığır

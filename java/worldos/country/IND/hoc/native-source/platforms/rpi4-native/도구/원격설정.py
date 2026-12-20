@@ -14,21 +14,21 @@ import subprocess
 def 준비(기준=기준):
     경로 = 기준 / 'build/remote'
     경로.mkdir(parents=True, exist_ok=True)
-    설정 = 경로 / 'access.json'
+    𑢾𑣈𑣒𑣂𑣊_𑣌𑣉 = 경로 / 'access.json'
     키 = 경로 / 'host-key.der'
     if not 키.exists():
         with 키.open('xb') as 파일:
             os.chmod(str(키), 0o600)
             subprocess.check_call(['openssl', 'ecparam', '-name', 'prime256v1', '-genkey',
                                    '-noout', '-outform', 'DER'], stdout=파일)
-    if not 설정.exists():
+    if not 𑢾𑣈𑣒𑣂𑣊_𑣌𑣉.exists():
         자료 = {'user': 'user', 'ssh_password': secrets.token_urlsafe(24),
                 'vnc_password': ''.join(secrets.choice('ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789') for _ in range(8))}
-        with 설정.open('x') as 파일:
-            os.chmod(str(설정), 0o600)
+        with 𑢾𑣈𑣒𑣂𑣊_𑣌𑣉.open('x') as 파일:
+            os.chmod(str(𑢾𑣈𑣒𑣂𑣊_𑣌𑣉), 0o600)
             json.dump(자료, 파일, ensure_ascii=False, indent=2)
             파일.write('\n')
-    자료 = json.loads(설정.read_text())
+    자료 = json.loads(𑢾𑣈𑣒𑣂𑣊_𑣌𑣉.read_text())
     if not isinstance(자료, dict):
         raise SystemExit('access.json: JSON 객체가 필요합니다.')
     if 자료.get('user') != 'user':
@@ -65,4 +65,4 @@ if __name__ == '__main__':
     if 인수.동작 == 'show':
         print(json.dumps(자료, ensure_ascii=False, indent=2))
     else:
-        print('장치별 원격 접속 설정 준비됨. 암호 확인: python3 도구/원격설정.py show')
+        print('장치별 원격 접속 𑢾𑣈𑣒𑣂𑣊_𑣌𑣉 준비됨. 암호 확인: python3 도구/원격설정.py show')

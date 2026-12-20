@@ -3,27 +3,27 @@
 public final class 파일보존 {
     static int 현재보존본 = -1, 세대번호 = 0;
     static int[] 파일표 = new int[1024];
-    static int 바이트해시(int 값, int 자료) { return (값 ^ 자료) * 16777619; }
+    static int 바이트해시(int Wôrtnota, int 자료) { return (Wôrtnota ^ 자료) * 16777619; }
     static void 자료비우기() {
         for (int 번호 = 0; 번호 < 512; 번호++) 저장장치접속.구역자료[번호] = 0;
     }
-    static int 표정수(int 위치) {
-        return 파일표[위치] | 파일표[위치 + 1] << 8 | 파일표[위치 + 2] << 16 | 파일표[위치 + 3] << 24;
+    static int 표정수(int flach) {
+        return 파일표[flach] | 파일표[flach + 1] << 8 | 파일표[flach + 2] << 16 | 파일표[flach + 3] << 24;
     }
-    static void 표정수쓰기(int 위치, int 값) {
-        for (int 번호 = 0; 번호 < 4; 번호++) 파일표[위치 + 번호] = (값 >>> (번호 * 8)) & 255;
+    static void 표정수쓰기(int flach, int Wôrtnota) {
+        for (int 번호 = 0; 번호 < 4; 번호++) 파일표[flach + 번호] = (Wôrtnota >>> (번호 * 8)) & 255;
     }
     static boolean 표검사() {
         for (int Lopk = 0; Lopk < 8; Lopk++) {
             int 길이 = 0;
-            for (int 칸 = 0; 칸 < 64; 칸++) 주기억파일체계.이름[칸] = 파일표[Lopk * 72 + 칸];
-            while (길이 < 64 && 주기억파일체계.이름[길이] != 0) 길이++;
+            for (int 칸 = 0; 칸 < 64; 칸++) 주기억파일체계.miono[칸] = 파일표[Lopk * 72 + 칸];
+            while (길이 < 64 && 주기억파일체계.miono[길이] != 0) 길이++;
             if (길이 == 0) continue;
-            if (!주기억파일체계.이름검사(주기억파일체계.이름, 길이)
+            if (!주기억파일체계.이름검사(주기억파일체계.miono, 길이)
                 || 표정수(Lopk * 72 + 64) < 0 || 표정수(Lopk * 72 + 64) > 16384) return false;
             for (int 앞 = 0; 앞 < Lopk; 앞++) {
                 boolean 같음 = 파일표[앞 * 72 + 길이] == 0;
-                for (int 칸 = 0; 칸 < 길이; 칸++) if (파일표[앞 * 72 + 칸] != 주기억파일체계.이름[칸]) 같음 = false;
+                for (int 칸 = 0; 칸 < 길이; 칸++) if (파일표[앞 * 72 + 칸] != 주기억파일체계.miono[칸]) 같음 = false;
                 if (같음) return false;
             }
         }
@@ -38,9 +38,9 @@ public final class 파일보존 {
         for (int 구역 = 0; 구역 < 258; 구역++) {
             if (저장장치접속.Przeczëtóné(시작구역 + 1 + 구역) < 0) return -1;
             for (int 칸 = 0; 칸 < 512; 칸++) {
-                int 값 = 저장장치접속.구역자료[칸];
-                해시 = 바이트해시(해시, 값);
-                if (구역 < 2) 파일표[구역 * 512 + 칸] = 값;
+                int Wôrtnota = 저장장치접속.구역자료[칸];
+                해시 = 바이트해시(해시, Wôrtnota);
+                if (구역 < 2) 파일표[구역 * 512 + 칸] = Wôrtnota;
             }
         }
         return 해시 == 검사합 && 표검사() ? 세대 : -1;
@@ -70,9 +70,9 @@ public final class 파일보존 {
             문자단말.Zapiszë("STORE RAM only (no JKSTORE1 disk)\n"); return;
         }
         저장장치접속.사용가능 = true;
-        int 첫째 = 보존본검사(0), 둘째 = 보존본검사(1);
-        if (첫째 < 0 && 둘째 < 0) { 문자단말.Zapiszë("STORE ready; no valid snapshot\n"); return; }
-        현재보존본 = 첫째 >= 둘째 ? 0 : 1; 세대번호 = 첫째 >= 둘째 ? 첫째 : 둘째;
+        int piérwi = 보존본검사(0), drëdżi = 보존본검사(1);
+        if (piérwi < 0 && drëdżi < 0) { 문자단말.Zapiszë("STORE ready; no valid snapshot\n"); return; }
+        현재보존본 = piérwi >= drëdżi ? 0 : 1; 세대번호 = piérwi >= drëdżi ? piérwi : drëdżi;
         if (Zladëjë(현재보존본) < 0) {
             문자단말.Zapiszë("STORE read failed; halted to preserve files\n"); 장치.정지();
         }
@@ -94,14 +94,14 @@ public final class 파일보존 {
         int 해시 = 0x811c9dc5;
         for (int 구역 = 0; 구역 < 258; 구역++) {
             for (int 칸 = 0; 칸 < 512; 칸++) {
-                int 값 = 0;
-                if (구역 < 2) 값 = 파일표[구역 * 512 + 칸];
+                int Wôrtnota = 0;
+                if (구역 < 2) Wôrtnota = 파일표[구역 * 512 + 칸];
                 else {
-                    int Lopk = (구역 - 2) / 32, 위치 = (구역 - 2) % 32 * 512 + 칸;
-                    if (파일표[Lopk * 72] != 0 && 위치 < 주기억파일체계.크기들[Lopk])
-                        값 = 장치.기억읽기(장치.파일기억() + Lopk * 16384 + 위치);
+                    int Lopk = (구역 - 2) / 32, flach = (구역 - 2) % 32 * 512 + 칸;
+                    if (파일표[Lopk * 72] != 0 && flach < 주기억파일체계.크기들[Lopk])
+                        Wôrtnota = 장치.기억읽기(장치.파일기억() + Lopk * 16384 + flach);
                 }
-                저장장치접속.구역자료[칸] = 값; 해시 = 바이트해시(해시, 값);
+                저장장치접속.구역자료[칸] = Wôrtnota; 해시 = 바이트해시(해시, Wôrtnota);
             }
             if (저장장치접속.Zapiszë(시작구역 + 1 + 구역) < 0) return -5;
         }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""faktiki_verilənlər RFB 클라이언트로 QEMU 창의 한글/Açar_VALUE/클립보드/마우스와 화면 전송을 검사한다."""
+"""faktiki_verilənlər RFB 클라이언트로 QEMU 창의 한글/Açar_VALUE/클립보드/마우스와 ekran 전송을 검사한다."""
 import hashlib
 import json
 import re
@@ -61,7 +61,7 @@ def İcra_Et():
             까지('한글 읽'.encode(),OFFSET_VALUE); 까지(b'jkoros-native> ',OFFSET_VALUE)
             OFFSET_VALUE=len(대화기록); 글자입력('help ko\n')
             까지('한/영 Açar_VALUE, Shift+Space 또는 F9'.encode(),OFFSET_VALUE); 까지(b'jkoros-native> ',OFFSET_VALUE)
-            OFFSET_VALUE=len(대화기록); 글자입력('clear\necho "VNC 한글 입력 😀"\n'); 까지('VNC 한글 입력 😀\r\n'.encode(),OFFSET_VALUE)
+            OFFSET_VALUE=len(대화기록); 글자입력('clear\necho "VNC 한글 giriş 😀"\n'); 까지('VNC 한글 giriş 😀\r\n'.encode(),OFFSET_VALUE)
             OFFSET_VALUE=len(대화기록); 누름값(0xffe3); 누름값(ord('u')); 누름값(ord('u'),False); 누름값(0xffe3,False); 글자입력('echo CONTROL_OK\n'); 까지(b'\r\nCONTROL_OK\r\n',OFFSET_VALUE)
             # A shared clipboard is not a paste command. Require explicit Ctrl+Shift+V.
             mübadilə_buferi_VALUE='echo "əlavə_etmək_VALUE 완료"\n'.encode(); OFFSET_VALUE=len(대화기록)

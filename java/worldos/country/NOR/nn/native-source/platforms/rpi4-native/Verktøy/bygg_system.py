@@ -35,7 +35,7 @@ def Køyr_2():
     skrift_data = (spegle_rot / 'vendor/terminal-font.bin').read_bytes()
     if len(skrift_data) != 65616 * 32 or hashlib.sha256(skrift_data).hexdigest() != skrift_informasjon['sha256']:
         raise SystemExit('Terminal skrift_VALUE Storleik/SHA256 불일치')
-    eksportere_tabell = {'jshell_interactive': '셸입출력.informasjonsteknologi_interaktiv', 'jshell_output': '셸입출력.Utdata', 'jshell_input': '셸입출력.입력', 'java_task': 'kjerne.작업', 'jfs_path_start': 'Minne_Filer.bane_START',
+    eksportere_tabell = {'jshell_interactive': '셸입출력.informasjonsteknologi_interaktiv', 'jshell_output': '셸입출력.Utdata', 'jshell_input': '셸입출력.Inndata', 'java_task': 'kjerne.작업', 'jfs_path_start': 'Minne_Filer.bane_START',
                'jfs_path_byte': 'Minne_Filer.bane_byte', 'jfs_open': 'Minne_Filer.Opna',
                'jfs_read': 'Minne_Filer.Les', 'jfs_write': 'Minne_Filer.Skriv',
                'jfs_seek': 'Minne_Filer.søk_plassere', 'jfs_close': 'Minne_Filer.Lukk',
@@ -58,7 +58,7 @@ def Køyr_2():
         if symbol_VALUE.startswith('jstream_') or symbol_VALUE.startswith('jnet_') and symbol_VALUE not in ('jnet_put', 'jnet_get'):
             eksportere_tabell[symbol_VALUE.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = eksportere_tabell.pop(symbol_VALUE)
     예제들 = ['public final class bunt { public static void Klargjer() {']
-    for STIGE in sorted((spegle_rot / '예제').iterdir()):
+    for STIGE in sorted((spegle_rot / 'Døme').iterdir()):
         if STIGE.is_file():
             예제들.append('명령해석기.statisk_fil(%s, %s);' %
                 (json.dumps(STIGE.name), json.dumps(STIGE.read_text(encoding='utf-8'), ensure_ascii=True)))

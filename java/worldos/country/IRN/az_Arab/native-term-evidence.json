@@ -38,5 +38,126 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "목록": "سیاهه",
+      "언어": "ديل",
+      "단어": "واژه",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_낱말": "test_واژه",
+      "test_언어": "test_ديل"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "단어": [
+      "واژه",
+      "wikt-native/Azerbaijani",
+      {
+        "entry_language": "Azerbaijani",
+        "form": "واژه",
+        "language": "fa-cls",
+        "relation": "borrowed"
+      }
+    ],
+    "목록": [
+      "سیاهه",
+      "wikt/list"
+    ],
+    "언어": [
+      "ديل",
+      "wikt/language"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Azerbaijani/واژه": {
+      "url": "https://en.wiktionary.org/wiki/%D9%88%D8%A7%DA%98%D9%87#Azerbaijani",
+      "language": "az_Arab"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt/list": {
+      "url": "https://en.wiktionary.org/wiki/list#English"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_واژه",
+      "subject_role": "단어",
+      "attestation": [
+        "واژه",
+        "wikt-native/Azerbaijani",
+        {
+          "entry_language": "Azerbaijani",
+          "form": "واژه",
+          "language": "fa-cls",
+          "relation": "borrowed"
+        }
+      ],
+      "sources": {
+        "wikt-native/Azerbaijani/واژه": {
+          "url": "https://en.wiktionary.org/wiki/%D9%88%D8%A7%DA%98%D9%87#Azerbaijani",
+          "language": "az_Arab"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_ديل",
+      "subject_role": "언어",
+      "attestation": [
+        "ديل",
+        "wikt/language"
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        }
+      }
+    }
   }
 }

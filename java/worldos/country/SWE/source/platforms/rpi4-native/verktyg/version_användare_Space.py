@@ -34,7 +34,7 @@ def Skapa_användare_Space(rot_väg, centrallager_väg, C_kompilerare, 시플플
         Kurs_väg = Path(작업경로)
         köra_kommando(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', Kurs_väg, '-sourcepath', Kurs_väg, '-d', Kurs_väg] +
-            [data_placera for data_placera in sorted((centrallager_väg / 'os/användarutrymme/자바').glob('*.java')) if data_placera.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [data_placera for data_placera in sorted((centrallager_väg / 'os/användarutrymme/Java').glob('*.java')) if data_placera.name != '자바가상기계.java'] + sorted((원본자료 / 'Java').glob('*.java')))
         köra_kommando(['sh', centrallager_väg / 'compiler/미리번역.sh', '--entry', 'verktyg_post.Kör',
              '--profile', 'user', '--heap-words', '1048576', '-o', utleverans / 'java-tools.c'] + sorted(Kurs_väg.glob('*.class')))
     압축해제경로 = rot_väg / 'vendor/uzlib'

@@ -14,14 +14,14 @@ int main(int 인수수,char **인수) {
     long 미지원=호출(6,99,0,0,0);
     if(미지원!=-38 && 미지원!=-14)return 3; /* Linux: EFAULT; subset: ENOSYS */
     if(호출(64,1,0x80000,1,0)!=-14)return 4;
-    const char 내용[]="LINUX ELF FILE IO\n";
+    const char unod[]="LINUX ELF FILE IO\n";
     long 문서=호출(56,-100,(long)"linux.txt",578,0600);
     if(문서<0)return 5;
-    if(호출(64,문서,(long)내용,sizeof(내용)-1,0)!=sizeof(내용)-1)return 6;
+    if(호출(64,문서,(long)unod,sizeof(unod)-1,0)!=sizeof(unod)-1)return 6;
     if(호출(62,문서,0,0,0)!=0)return 7;
-    char 읽은글[sizeof(내용)]={0};
-    if(호출(63,문서,(long)읽은글,sizeof(내용)-1,0)!=sizeof(내용)-1)return 8;
-    for(unsigned 순번=0;순번<sizeof(내용);순번++)if(내용[순번]!=읽은글[순번])return 9;
+    char 읽은글[sizeof(unod)]={0};
+    if(호출(63,문서,(long)읽은글,sizeof(unod)-1,0)!=sizeof(unod)-1)return 8;
+    for(unsigned 순번=0;순번<sizeof(unod);순번++)if(unod[순번]!=읽은글[순번])return 9;
     if(호출(57,문서,0,0,0))return 10;
     long 시간[2];if(호출(113,1,(long)시간,0,0) || 시간[1]<0 || 시간[1]>=1000000000)return 11;
     if(!출력("LINUX ARM64 ELF PASS\n") || !출력(인수[1]) || !출력("\n"))return 12;

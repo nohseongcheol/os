@@ -6,10 +6,10 @@ final class CONVERT_izuzetak {
     private CONVERT_izuzetak() {}
     public static U_I_izuzetak U_I(java.io.IOException GRESKA) {
         if (GRESKA instanceof U_I_izuzetak) return (U_I_izuzetak)GRESKA;
-        if (GRESKA instanceof java.net.SocketTimeoutException) return new čekaj_TIMEOUT_izuzetak("통신 대기시간을 넘었습니다.");
+        if (GRESKA instanceof java.net.SocketTimeoutException) return new čekaj_TIMEOUT_izuzetak("Komunikacija 대기시간을 넘었습니다.");
         if (GRESKA instanceof java.net.UnknownHostException) return new adresa_LOOKUP_izuzetak("주소를 확인할 수 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
         if (GRESKA instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 COLUMN_VALUE 수 없습니다.");
-        if (GRESKA instanceof java.net.SocketException) return new 통신예외("통신 Spoji_se 작업 neuspjeh_VALUE: " + GRESKA.getMessage());
+        if (GRESKA instanceof java.net.SocketException) return new 통신예외("Komunikacija Spoji_se 작업 neuspjeh_VALUE: " + GRESKA.getMessage());
         return new U_I_izuzetak("U_I 작업 neuspjeh_VALUE: " + GRESKA.getMessage());
     }
     public static RuntimeException Izvrši_komanda(RuntimeException GRESKA) {

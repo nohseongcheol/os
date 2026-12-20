@@ -5,7 +5,7 @@ import java.nio.file.*;
 import java.security.MessageDigest;
 import java.util.*;
 
-/** 독립 국가판의 의존성 검사·복원·جوړول_غونډال·실행을 맡는 کوربه Java 도구. */
+/** 독립 국가판의 의존성 검사·복원·جوړول_غونډال·실행을 맡는 کوربه Java توکي. */
 public final class 국가실행기 {
     static final class 자료해석기 {
         final String سرچينه; int ځای;
@@ -14,34 +14,34 @@ public final class 국가실행기 {
         Object لوستل() {
             빈칸(); char لوښه_ارزښت = سرچينه.charAt(ځای++);
             if (لوښه_ارزښت == '{') {
-                Map<String,Object> 결과 = new LinkedHashMap<>(); 빈칸();
-                if (سرچينه.charAt(ځای) == '}') { ځای++; return 결과; }
+                Map<String,Object> نتيجه = new LinkedHashMap<>(); 빈칸();
+                if (سرچينه.charAt(ځای) == '}') { ځای++; return نتيجه; }
                 while (true) {
                     String نوم = (String)لوستل(); 빈칸(); if (سرچينه.charAt(ځای++) != ':') throw new IllegalArgumentException("اومتوک راچاپېرل_ارزښت تېروتنه");
-                    결과.put(نوم, لوستل()); 빈칸(); char راچاپېرل_ارزښت = سرچينه.charAt(ځای++);
-                    if (راچاپېرل_ارزښت == '}') return 결과; if (راچاپېرل_ارزښت != ',') throw new IllegalArgumentException("اومتوک راچاپېرل_ارزښت تېروتنه");
+                    نتيجه.put(نوم, لوستل()); 빈칸(); char راچاپېرل_ارزښت = سرچينه.charAt(ځای++);
+                    if (راچاپېرل_ارزښت == '}') return نتيجه; if (راچاپېرل_ارزښت != ',') throw new IllegalArgumentException("اومتوک راچاپېرل_ارزښت تېروتنه");
                 }
             }
             if (لوښه_ارزښت == '[') {
-                List<Object> 결과 = new ArrayList<>(); 빈칸();
-                if (سرچينه.charAt(ځای) == ']') { ځای++; return 결과; }
+                List<Object> نتيجه = new ArrayList<>(); 빈칸();
+                if (سرچينه.charAt(ځای) == ']') { ځای++; return نتيجه; }
                 while (true) {
-                    결과.add(لوستل()); 빈칸(); char راچاپېرل_ارزښت = سرچينه.charAt(ځای++);
-                    if (راچاپېرل_ارزښت == ']') return 결과; if (راچاپېرل_ارزښت != ',') throw new IllegalArgumentException("اومتوک راچاپېرل_ارزښت تېروتنه");
+                    نتيجه.add(لوستل()); 빈칸(); char راچاپېرل_ارزښت = سرچينه.charAt(ځای++);
+                    if (راچاپېرل_ارزښت == ']') return نتيجه; if (راچاپېرل_ارزښت != ',') throw new IllegalArgumentException("اومتوک راچاپېرل_ارزښت تېروتنه");
                 }
             }
             if (لوښه_ارزښت == '"') {
-                StringBuilder 결과 = new StringBuilder();
+                StringBuilder نتيجه = new StringBuilder();
                 while (true) {
-                    char 다음 = سرچينه.charAt(ځای++); if (다음 == '"') return 결과.toString();
-                    if (다음 == '\\') {
-                        다음 = سرچينه.charAt(ځای++);
-                        if (다음 == 'u') { 결과.append((char)Integer.parseInt(سرچينه.substring(ځای, ځای + 4),16)); ځای += 4; continue; }
-                        if (다음 == 'n') 다음 = '\n'; else if (다음 == 'r') 다음 = '\r'; else if (다음 == 't') 다음 = '\t';
-                        else if (다음 == 'b') 다음 = '\b'; else if (다음 == 'f') 다음 = '\f';
-                        else if (다음 != '"' && 다음 != '\\' && 다음 != '/') throw new IllegalArgumentException("문자 이스케이프 تېروتنه");
+                    char بل = سرچينه.charAt(ځای++); if (بل == '"') return نتيجه.toString();
+                    if (بل == '\\') {
+                        بل = سرچينه.charAt(ځای++);
+                        if (بل == 'u') { نتيجه.append((char)Integer.parseInt(سرچينه.substring(ځای, ځای + 4),16)); ځای += 4; continue; }
+                        if (بل == 'n') بل = '\n'; else if (بل == 'r') بل = '\r'; else if (بل == 't') بل = '\t';
+                        else if (بل == 'b') بل = '\b'; else if (بل == 'f') بل = '\f';
+                        else if (بل != '"' && بل != '\\' && بل != '/') throw new IllegalArgumentException("문자 이스케이프 تېروتنه");
                     }
-                    결과.append(다음);
+                    نتيجه.append(بل);
                 }
             }
             int ځغلول = ځای - 1;
@@ -60,18 +60,18 @@ public final class 국가실행기 {
         StringBuilder ليکنه = new StringBuilder(); for (byte ارزښت : اومتوک) ليکنه.append(String.format(Locale.ROOT,"%02x",ارزښت & 255)); return ليکنه.toString();
     }
     static Path 내부경로(Path 기준, String نوم) {
-        Path 결과 = 기준.resolve(نوم).normalize();
-        if (نوم.isEmpty() || Paths.get(نوم).isAbsolute() || !결과.startsWith(기준) || نوم.indexOf('\\') >= 0)
+        Path نتيجه = 기준.resolve(نوم).normalize();
+        if (نوم.isEmpty() || Paths.get(نوم).isAbsolute() || !نتيجه.startsWith(기준) || نوم.indexOf('\\') >= 0)
             throw new IllegalArgumentException("범위를 벗어난 يونلور: " + نوم);
         for (Path 부분 : Paths.get(نوم)) if (부분.toString().equals("..")) throw new IllegalArgumentException("상위 يونلور 금지: " + نوم);
-        for (Path 현재 = 결과; 현재 != null && 현재.startsWith(기준); 현재 = 현재.getParent())
+        for (Path 현재 = نتيجه; 현재 != null && 현재.startsWith(기준); 현재 = 현재.getParent())
             if (Files.isSymbolicLink(현재)) throw new IllegalArgumentException("의존성 경로의 링크 금지: " + نوم);
-        return 결과;
+        return نتيجه;
     }
     static String 명령출력(List<String> بولۍ) throws Exception {
         Process 과정 = new ProcessBuilder(بولۍ).redirectError(ProcessBuilder.Redirect.INHERIT).start();
-        String 결과 = new String(과정.getInputStream().readAllBytes(),StandardCharsets.UTF_8);
-        if (과정.waitFor() != 0) throw new IOException("بولۍ پاتېينه_ارزښت: " + بولۍ.get(0)); return 결과;
+        String نتيجه = new String(과정.getInputStream().readAllBytes(),StandardCharsets.UTF_8);
+        if (과정.waitFor() != 0) throw new IOException("بولۍ پاتېينه_ارزښت: " + بولۍ.get(0)); return نتيجه;
     }
     static void 풀기(Path ارشیف_ارزښت, Path موخه_ارزښت) throws Exception {
         for (String نوم : 명령출력(Arrays.asList("tar","-tzf",ارشیف_ارزښت.toString())).split("\n")) 내부경로(موخه_ارزښت, نوم);
@@ -81,10 +81,10 @@ public final class 국가실행기 {
         int انکړ_ارزښت = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",ارشیف_ارزښت.toString(),"-C",موخه_ارزښت.toString()).inheritIO().start().waitFor();
         if (انکړ_ارزښت != 0) throw new IOException("의존성 ارشیف_ارزښت 해제 پاتېينه_ارزښت");
     }
-    static void 호출(Path 작업경로, Path 도구, List<String> 인수, Map<String,String> 환경) throws Exception {
-        List<String> بولۍ = new ArrayList<>(Arrays.asList("python3", 도구.toString())); بولۍ.addAll(인수);
+    static void 호출(Path 작업경로, Path توکي, List<String> 인수, Map<String,String> 환경) throws Exception {
+        List<String> بولۍ = new ArrayList<>(Arrays.asList("python3", توکي.toString())); بولۍ.addAll(인수);
         ProcessBuilder 실행 = new ProcessBuilder(بولۍ).directory(작업경로.toFile()).inheritIO(); 실행.environment().putAll(환경);
-        int انکړ_ارزښت = 실행.start().waitFor(); if (انکړ_ارزښت != 0) throw new IOException("도구 پاتېينه_ارزښت: " + 도구 + " (" + انکړ_ارزښت + ")");
+        int انکړ_ارزښت = 실행.start().waitFor(); if (انکړ_ارزښت != 0) throw new IOException("توکي پاتېينه_ارزښت: " + توکي + " (" + انکړ_ارزښت + ")");
     }
     @SuppressWarnings("unchecked")
     public static void main(String[] 인수) throws Exception {

@@ -25,7 +25,7 @@ def Izpildīt_komanda():
     # ģenerēt AOT C·어셈블리·공개 SDK가 공유하는 바이너리 Savienoties 이름만 유지한다.
     머리 = ['/* Latviešu avots_koks 이름과 기존 mašīna Savienoties līguma_vērtība. 자동 ģenerēt: 명명/시언어이름.json */',
            '#ifndef 자체기계연결이름머리', '#define 자체기계연결이름머리']
-    머리 += ['#define '+새이름+' '+옛이름 for 옛이름,새이름 in sorted(paziņa_tabula.items())]
+    머리 += ['#define '+Jauns_nosaukums+' '+옛이름 for 옛이름,Jauns_nosaukums in sorted(paziņa_tabula.items())]
     머리 += ['#endif','']
     (Project_sakne/'명명/기계연결이름.h').write_text('\n'.join(머리))
     Izmaiņas_Saraksts = defaultdict(dict)
@@ -36,12 +36,12 @@ def Izpildīt_komanda():
     ignorēt_VALUE = []
     for Fails,mainīt_VALUE in Izmaiņas_Saraksts.items():
         CEĻŠ = Path(Fails); 원본 = CEĻŠ.read_bytes(); dati = 원본
-        for Nobīde_VALUE,(옛이름,새이름) in sorted(mainīt_VALUE.items(),reverse=True):
+        for Nobīde_VALUE,(옛이름,Jauns_nosaukums) in sorted(mainīt_VALUE.items(),reverse=True):
             끝 = Nobīde_VALUE+len(옛이름.encode())
             if 원본[Nobīde_VALUE:끝] != 옛이름.encode():
                 ignorēt_VALUE.append((str(CEĻŠ.relative_to(Project_sakne)),Nobīde_VALUE,옛이름));continue
-            dati = dati[:Nobīde_VALUE]+새이름.encode()+dati[끝:]
-            LOG_RECORD.append('{}\t{}\t{}\t{}'.format(CEĻŠ.relative_to(Project_sakne),Nobīde_VALUE,옛이름,새이름))
+            dati = dati[:Nobīde_VALUE]+Jauns_nosaukums.encode()+dati[끝:]
+            LOG_RECORD.append('{}\t{}\t{}\t{}'.format(CEĻŠ.relative_to(Project_sakne),Nobīde_VALUE,옛이름,Jauns_nosaukums))
         CEĻŠ.write_bytes(dati)
     # 전처리 매개변수는 AST의 선언으로 나타나지 않는다. 전처리 줄만 보완한다.
     낱말 = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/|\b[A-Za-z_]\w*\b')

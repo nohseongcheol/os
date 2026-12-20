@@ -25,7 +25,7 @@ public final class کرنل {
     public static void چلاؤ() {
         문자단말.تیاری_کرو();
         문자단말.لکھو("JKOROS NATIVE JAVA\n");
-        문자단말.لکھو("자바 기계어 کرنل_قدر چلاؤ\n");
+        문자단말.لکھو("Java 기계어 کرنل_قدر چلاؤ\n");
         if (آلہ_قدر.부팅표식() != 0x2badb002) {
             문자단말.لکھو("BAD MULTIBOOT MAGIC\n");
             آلہ_قدر.정지();

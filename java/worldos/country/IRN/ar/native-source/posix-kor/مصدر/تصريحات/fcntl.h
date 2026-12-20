@@ -19,6 +19,6 @@
 #define F_DUPFD_CLOEXEC 1030
 #define FD_CLOEXEC 1
 int open(const char *ملف_إدخال_اسم, int فتح_إعدادات, ...);
-int creat(const char *ملف_إدخال_اسم, mode_t 허가);
-int fcntl(int 파일서술자, int أمر, ...);
+int creat(const char *ملف_إدخال_اسم, mode_t منح_الإذن);
+int fcntl(int واصف_الملف, int أمر, ...);
 #endif

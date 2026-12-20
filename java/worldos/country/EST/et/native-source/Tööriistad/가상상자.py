@@ -19,9 +19,9 @@ class 실행오류(RuntimeError):
 
 
 def Täida_kest_käsk(Argumendid):
-    환경 = dict(os.environ, LC_ALL='C')
+    keskkond = dict(os.environ, LC_ALL='C')
     TULEMUS = subprocess.run([str(VALUE) for VALUE in Argumendid], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                         env=환경, timeout=180)
+                         env=keskkond, timeout=180)
     Sisu_VALUE = TULEMUS.stdout.decode('utf-8', 'replace')
     if TULEMUS.returncode:
         raise 실행오류('Käsk tõrge_VALUE: ' + ' '.join(str(VALUE) for VALUE in Argumendid) + '\n' + Sisu_VALUE[-10000:])

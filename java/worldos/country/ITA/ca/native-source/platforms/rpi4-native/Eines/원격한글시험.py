@@ -66,10 +66,10 @@ def Executa_2():
             while time.monotonic()<마감시각:
                 Cerca_mesura=subprocess.run(['xdotool','search','--onlyvisible','--name','JKOROS_KOREAN_TEST'],env=entorn,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
                 if Cerca_mesura.returncode==0:
-                    후보=Cerca_mesura.stdout.splitlines()[-1].decode()
+                    candidat=Cerca_mesura.stdout.splitlines()[-1].decode()
                     time.sleep(.5)
-                    Prioritaris=subprocess.run(['xdotool','windowfocus','--sync',후보],env=entorn,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
-                    if Prioritaris.returncode==0:Finestra=후보;break
+                    Prioritaris=subprocess.run(['xdotool','windowfocus','--sync',candidat],env=entorn,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+                    if Prioritaris.returncode==0:Finestra=candidat;break
                 time.sleep(.1)
             assert Finestra,'Remmina window not found'
             # Click the VNC surface, away from its toolbar and title bar.
@@ -99,12 +99,12 @@ def Executa_2():
             가로,Vertical_càrrec=barra_de_títol[0]+564,barra_de_títol[1]+356
             가상입력도구('mousemove','--window',Finestra,str(가로),str(Vertical_càrrec))
             def 화상기다리기(Nom,점들):
-                마감=time.monotonic()+15
+                termini=time.monotonic()+15
                 while True:
                     subprocess.check_call(['import','-display',entorn['DISPLAY'],'-window',Finestra,str(mesura_dades/Nom)])
                     mapa_de_bits_IMATGE=Image.open(str(mesura_dades/Nom)).convert('RGB')
                     if all(mapa_de_bits_IMATGE.getpixel(Posició)==빛 for Posició,빛 in 점들):return
-                    assert time.monotonic()<마감,'Remmina framebuffer did not settle: '+Nom
+                    assert time.monotonic()<termini,'Remmina framebuffer did not settle: '+Nom
                     time.sleep(.1)
             화상기다리기('remmina-resize-cursor.png',[
                 ((가로-7,Vertical_càrrec-7),(255,255,255)),((가로+7,Vertical_càrrec+7),(255,255,255))])
@@ -116,10 +116,10 @@ def Executa_2():
             화상기다리기('remmina-resized.png',[
                 ((barra_de_títol[0]+447,barra_de_títol[1]+279),(39,49,64)),((가로,Vertical_càrrec),(24,32,48))])
             if shutil.which('dpkg-query'):
-                판번호=subprocess.check_output(['dpkg-query','-W','-f','${Version}','remmina']).decode().strip()
+                Versió=subprocess.check_output(['dpkg-query','-W','-f','${Version}','remmina']).decode().strip()
             else:
-                판번호=subprocess.check_output(['remmina','--version'],env=entorn,stderr=subprocess.STDOUT).decode('utf-8','replace')
-            validació_informe.update(passed=True,display=entorn['DISPLAY'],remmina_version=판번호,
+                Versió=subprocess.check_output(['remmina','--version'],env=entorn,stderr=subprocess.STDOUT).decode('utf-8','replace')
+            validació_informe.update(passed=True,display=entorn['DISPLAY'],remmina_version=Versió,
                 checks=['actual Remmina VNC client, isolated X display and D-Bus',
                         'English ASCII keys -> F9 -> Korean composition -> English',
                         'Shift+Space toggles with compound vowels/final splitting',

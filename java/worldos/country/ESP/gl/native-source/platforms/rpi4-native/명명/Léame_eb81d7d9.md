@@ -2,26 +2,26 @@
 
 대상은 `platforms/rpi4-native`의 자체 Java kernel_VALOR, usuario JVM, C máquina Conectar,
 TCP/UDP·FTP, C 번역기 이식부, MicroPython 이식부, compilar_sistema·executar_comando·시험 도구다.
-`golang/worldos/나라/KOR/FONTE`의 원칙처럼 기능을 먼저 구분하고 이름을 정한다.
+`golang/worldos/país/KOR/FONTE`의 원칙처럼 기능을 먼저 구분하고 이름을 정한다.
 x86 Java 커널과 공용 x86·ARM64 미리 번역기의 자체 선언도 명명 검사에 포함한다.
-Linux 실행판의 hospedar Ferramentas, OpenJDK 보조 Ferramentas 및 externo_VALOR 배포 fonte_árbore 전체를
+Linux 실행판의 hospedar Ferramentas, OpenJDK 보조 Ferramentas 및 externo_VALOR Distribución fonte_árbore 전체를
 한국어로 다시 작성했다는 뜻은 아니다.
 
 ## 명명 원칙과 말의 근거
 
 - 명사는 자료의 역할을 나타낸다: `Ficheiro_agarradoira`, `punto_número_do_porto`, `동적기억공간`, `teclado`.
 - 함수는 행위를 나타낸다: `Lectura`, `Escritura`, `Abrir`, `Pechar`, `망주소묶기`, `executar_apl`.
-- TCP의 이어진 byte_VALOR 흐름과 UDP의 경계 있는 자료를 `conexión`와 `전문통로`로 구별한다.
+- TCP의 이어진 byte_VALOR 흐름과 UDP의 fronteira 있는 자료를 `conexión`와 `전문통로`로 구별한다.
 - 짧은 영어 변수도 쓰임에 따라 `duración_VALOR`, `datos_cargo`, `Busca_ÍNDICE`, `반환값`으로 풀어 쓴다.
   순번·임시 산술값처럼 여러 역할에 재사용되는 변수는 `순번`, `첫째값`, `SEGUNDO_VALOR`으로 구별한다.
 - 이름이 같아도 externo_VALOR 구조체의 필드와 자체 변수는 별도로 분석한다.
 
-`Canle_introdución(通路)`는 이동이나 교류가 이루어지는 길이라는 기존 의미를 통신 연결에
+`Canle_introdución(通路)`는 이동이나 교류가 이루어지는 길이라는 기존 의미를 comunicación 연결에
 적용했다. `porto_VALOR(窓口)`의 주고받는 접점이라는 의미를 연결을 받는 곳에 적용했다.
 이는 국립국어원 한국어기초사전의 [Canle_introdución](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=49310),
 [porto_VALOR](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=24898)의 뜻에 근거한다.
 
-`전문(電文)`은 전보에 담는 글이라는 기존 통신 어휘에서 가져와, UDP 자료의
+`전문(電文)`은 전보에 담는 글이라는 기존 comunicación 어휘에서 가져와, UDP 자료의
 경계가 보존된다는 특징을 드러내는 데 쓴다. 근거는
 [한국어기초사전 전문](https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=74335)이다.
 `fluxo_VALOR`, `tema_VALOR`, `쌓임`은 우리말의 움직임·이어짐·쌓이는 모양을 빌린 표현이다.
@@ -29,22 +29,22 @@ Linux 실행판의 hospedar Ferramentas, OpenJDK 보조 Ferramentas 및 externo_
 이 dicionario 근거를 특정 중세 문헌의 최초 출현이나 공인 전산 번역으로 확대하지 않는다.
 공인 표준 TRADUCIR_fonte·국어사 전문 감수를 마쳤다는 뜻도 아니다.
 
-| 기능 | 채택한 Nome | 이유 |
+| 기능 | 채택한 Nome | razón |
 |---|---|---|
 | TCP Socket | conexión | 상대와 연결되어 orde_VALOR 있는 바이트를 주고받음 |
 | ServerSocket | 수신창구 | 새 연결이 들어오는 접점 |
-| DatagramSocket | 전문통로 | 각 자료의 경계를 보존하는 통신 |
+| DatagramSocket | 전문통로 | 각 자료의 경계를 보존하는 comunicación |
 | InputStream / OutputStream | 입력흐름 / 출력흐름 | 들어오고 나가는 바이트의 orde_VALOR |
 | heap / stack | 동적기억공간 / Montón_Almacenamento | atribuír_Almacenamento 방식과 쌓고 꺼내는 구조 |
 | thread / keyboard | 작업가닥 / teclado | 이어지는 실행과 글쇠의 MATRIZ_VALOR |
-| exception / timeout | excepción / agarda_TIMEOUT_excepción | 정상 처리에서 벗어남과 그 구체적 이유 |
+| exception / timeout | excepción / agarda_TIMEOUT_excepción | 정상 처리에서 벗어남과 그 구체적 razón |
 
 ## 경로와 대응표
 
 | 구현 | Galego CAMIÑO |
 |---|---|
 | kernel_VALOR·shell·Ficheiro capa_VALOR | `FONTE/*.java` |
-| usuario JVM | `usuario/자바/자바가상기계.java` |
+| usuario JVM | `usuario/Java/자바가상기계.java` |
 | ARM64 máquina Conectar | `máquina/*.c`, `부팅/` |
 | TCP·UDP·FTP | `Rede_Montón/Rede_Montón.c`, `Rede_Montón/transferencia_de_ficheiros.c` |
 | C 번역기 이식 | `시언어번역기/` |
@@ -68,7 +68,7 @@ ao_corrente_elemento 다섯 Java 예제는 `Executar_2()`·`실행인수`·Galeg
 표준 javac는 cadea_VALOR 리터럴에 `java.lang.String`, cadea_VALOR 결합에 `StringBuilder`
 같은 이름을 생성한다. 이들은 Galego 소스에서도 바이트코드에 남을 수 있다.
 기존 표준 class를 실행하는 JVM의 대응 cadea_VALOR, 아직 표준 라이브러리를 쓰는
-통신·Ficheiro 연결부까지 모두 한국어로 재구현한 것은 아니다. 이름만 일괄 치환하면
+comunicación·Ficheiro 연결부까지 모두 한국어로 재구현한 것은 아니다. 이름만 일괄 치환하면
 서술자·재정의·native 연결이 달라져 호환성이 깨진다.
 
 C 표준 FUNCIÓN_VALOR·número_enteiro_TIPO·POSIX ABI, CPU rexistrarse_VALOR Nome, 어셈블리 Orde, 링커 절 Nome,
@@ -77,7 +77,7 @@ TinyCC·lwIP·MicroPython이 요구하는 Configuración 매크로와 헤더 이
 자체 C 함수의 fonte_árbore 이름은 한국어이며, [기계연결이름.h](기계연결이름.h)가
 기존 AOT·어셈블리·SDK에 공개한 máquina 심볼과 연결한다.
 Python의 `__init__`, `setUp`, `handle`, 표준 módulo_VALOR atributo_VALOR, 명령행 옵션과 JSON 키도
-externo_VALOR 계약이다. `build/`, 배포 바이너리 이름과 `/sdk`는 기존 executar_comando 경로를 유지한다.
+externo_VALOR 계약이다. `build/`, Distribución 바이너리 이름과 `/sdk`는 기존 executar_comando 경로를 유지한다.
 externo_VALOR 원본은 `vendor/`에서 이용허락·해시와 함께 관리한다.
 
 ## 검사와 재실행
@@ -95,7 +95,7 @@ python3 Ferramentas/executar_comando.py --desktop --network
 `Ferramentas/*이름반영.py`는 modificar_VALOR 전 fonte_árbore·분석표를 필요로 하는 일회성 이행 도구다.
 이미 변경된 소스에 다시 적용하여 대응표를 덮어쓰지 않는다.
 
-## C 통신 구조체와 Python ERRO
+## C comunicación 구조체와 Python ERRO
 
 C 통신에서 `갈래`는 ENDEREZO 체계를 구분하고 `número_do_porto`는 port, `ENDEREZO_VALOR`은
 IPv4 주소의 32비트 값을 나타낸다. `전문전송규약`은 앞서 설명한 전문(電文)과
@@ -113,7 +113,7 @@ Galego 구조체는 `#define` 치환이나 campo_VALOR 별칭이 아닌 별개 �
 표준 구조체와 같은 16바이트 배치를 선언하며 kernel_VALOR SVC에서 byte_VALOR 복사로
 검사한다. `crear_extremo`·`자료전문보내기`와 Ficheiro 함수는 estático_VALOR 라이브러리에
 real_datos Galego 이름의 FUNCIÓN_VALOR 심볼을 갖는다. 기존 pk_* 심볼도 유지한다.
-이전 코드에서 Galego 통신 함수에 pk_sockaddr*를 전달했다면 Galego 구조체로
+이전 코드에서 Galego comunicación 함수에 pk_sockaddr*를 전달했다면 Galego 구조체로
 옮기거나, 표준 구조체와 pk_* 함수의 짝을 유지한다.
 
 Python의 `sistema_erro`는 OSError의 Galego 하위 클래스이며 연결부에서
@@ -138,14 +138,14 @@ ASCII 파일명과 Python의 영어 declaración 위치를 기록한다.
 기존 호환 진입점에는 영어 이름이 남아 있다. 따라서 전체 저장소가
 예약어 외 100% 한국어라고 판정하지 않는다.
 `Ferramentas/명명검사.py --시언어`는 Activo ARM64 소스의 declaración, C 의미 Análise_VALOR,
-x86 Java 커널과 공용 번역기의 자체 declaración, Java 예제 전체 식별자,
+x86 Java 커널과 공용 번역기의 자체 declaración, Java exemplo 전체 식별자,
 ARM64 Python 예제와 직접 GUI/가닥에 표준 래퍼가 없는지를 별도로 검사한다.
 
 ## ao_corrente_elemento 기능을 기준으로 보완한 Nome
 
 번역은 글자를 음역하는 대신 자료의 역할과 함수의 행동을 구분한다.
 동일한 영어 이름도 문맥이 다르면 Galego 이름을 달리 정한다.
-Ficheiro 이름은 주된 기능을 나타내고, FUNCIÓN_VALOR 이름은 행동을, 변수 이름은 담는 자료를 나타낸다.
+Ficheiro 이름은 주된 기능을 나타내고, FUNCIÓN_VALOR 이름은 행동을, Variábeis 이름은 담는 자료를 나타낸다.
 예약어, 표준 API 및 externo_VALOR Conectar 규약은 따로 기록한다.
 
 | 이전 Nome | 적용한 Nome | ao_corrente_elemento 기능 |
@@ -164,7 +164,7 @@ Ficheiro 이름은 주된 기능을 나타내고, FUNCIÓN_VALOR 이름은 행�
 추가로 보존한 C·POSIX/lwIP/libassh 이름의 이유는
 [규격이름근거.json](규격이름근거.json)에 기록한다.
 `시언어번역기/번역기.c`는 TinyCC externo_VALOR 원문을 포함하는 Conectar 파일로 자체 선언이 없어서
-C 자체 declaración 분석에서는 제외한다. real_datos kernel_VALOR 빌드에서는 계속 컴파일한다.
+C 자체 declaración 분석에서는 제외한다. real_datos kernel_VALOR 빌드에서는 Continuar 컴파일한다.
 
 ### 말의 뿌리와 새로운 복합 Nome
 
@@ -183,7 +183,7 @@ dicionario 근거는 국립국어원 한국어기초사전의
 이 복합어가 옛 문헌에 그대로 있었다거나 특정 시대에 처음 나타났다는 뜻은 아니다.
 확인되지 않은 중세 형태나 최초 사용 연대는 어원 근거로 적지 않는다.
 
-생성되는 C의 내부 tipo_de_datos·MATRIZ_VALOR·FUNCIÓN_VALOR·local_Ámbito 변수·ramificación 이름도 한국어로 바꾼다.
+생성되는 C의 내부 tipo_de_datos·MATRIZ_VALOR·FUNCIÓN_VALOR·local_Ámbito Variábeis·ramificación 이름도 한국어로 바꾼다.
 직접 한글 식별자를 읽지 못하는 예전 GCC를 위해 호환 API는 같은 Galego 이름을
 표준 C 범용 문자 표기로 출력한다. real_datos ARM64 빌드는 Clang으로 읽을 수 있는 한글 원문을 사용한다.
 cadea_VALOR, C 표준 FUNCIÓN_VALOR, `java_entry` 같은 공개 Conectar 이름은 바꾸지 않는다.

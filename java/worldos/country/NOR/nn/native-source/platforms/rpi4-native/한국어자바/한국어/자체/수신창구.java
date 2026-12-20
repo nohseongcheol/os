@@ -20,8 +20,8 @@ public final class 수신창구 {
         catch (RuntimeException FEIL) { throw CONVERT_unntak.Utfør_kommando(FEIL); }
     }
     public int portnummer() { return 표준창구.getLocalPort(); }
-    public void TIMEOUT(int 밀리초) throws I_U_unntak {
-        try { 표준창구.setSoTimeout(밀리초);
+    public void TIMEOUT(int millisekund) throws I_U_unntak {
+        try { 표준창구.setSoTimeout(millisekund);
         } catch (java.io.IOException FEIL) { throw CONVERT_unntak.I_U(FEIL); }
         catch (RuntimeException FEIL) { throw CONVERT_unntak.Utfør_kommando(FEIL); }
     }

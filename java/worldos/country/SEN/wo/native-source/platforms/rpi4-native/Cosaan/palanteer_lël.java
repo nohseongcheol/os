@@ -29,13 +29,13 @@ public final class palanteer_lël {
         int 다음자리 = (사건번호 & 15) - 1; if (다음자리 < 0) 다음자리 = 0;
         if (jël_matuwaay[다음자리] == 0) for (int wërngël_àlluwa_tur = 0; wërngël_àlluwa_tur < 30000; wërngël_àlluwa_tur++) 보관[다음자리 * 30000 + wërngël_àlluwa_tur] = 0;
         현재 = 다음자리; 옮기기(현재, false); 보드.터미널(100 + 현재); 이어읽기 = true;
-        단말.biir("\nTERMINAL FOCUS "); 단말.수(현재 + 1); 단말.문자(10);
+        단말.biir("\nTERMINAL FOCUS "); 단말.lim(현재 + 1); 단말.문자(10);
     }
     static boolean 재개() {
         if (보드.Saytu_doxinu_ordinateur_kiy_jariñoo_internet_jëfekaay(16 + 현재) == 0) return false;
         셸입출력.Maye_duglante = true; 셸입출력.daw(false, false); 보드.입출력전환(1);
         int 처리값 = 보드.Saytu_doxinu_ordinateur_kiy_jariñoo_internet_jëfekaay(현재); 셸입출력.끝();
-        if (처리값 != -1005) { 이어읽기 = false; Wëreef_tëgg_waxin.nekkin_xëyma = 처리값 < 0 ? 126 : 처리값; 단말.biir("exit "); 단말.수(처리값); 단말.문자(10); 보드.터미널(3); }
+        if (처리값 != -1005) { 이어읽기 = false; Wëreef_tëgg_waxin.nekkin_xëyma = 처리값 < 0 ? 126 : 처리값; 단말.biir("exit "); 단말.lim(처리값); 단말.문자(10); 보드.터미널(3); }
         return true;
     }
 }

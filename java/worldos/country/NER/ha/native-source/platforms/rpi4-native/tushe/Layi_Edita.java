@@ -110,8 +110,8 @@ public final class Layi_Edita {
         Ɗan_jagora_Daraja = Girma; 다시();
     }
     static int 탈출읽기() {
-        int 시작점 = 보드.밀리초();
-        while (보드.밀리초() - 시작점 < 80) { int bayit_Tarin_bayani = 보드.직렬읽기(); if (bayit_Tarin_bayani >= 0) return bayit_Tarin_bayani; 보드.ɗan_tsai_da_CPU(); }
+        int 시작점 = 보드.millisakan();
+        while (보드.millisakan() - 시작점 < 80) { int bayit_Tarin_bayani = 보드.직렬읽기(); if (bayit_Tarin_bayani >= 0) return bayit_Tarin_bayani; 보드.ɗan_tsai_da_CPU(); }
         return -1;
     }
     static void 탈출() {

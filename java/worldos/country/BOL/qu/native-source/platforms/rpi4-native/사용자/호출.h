@@ -2,7 +2,7 @@
 #define 자체사용자호출머리
 #include <stdint.h>
 #include <stddef.h>
-// JKOROS ABI v1: x8=호출 번호, x0..x5=인수, x0=결과/음수 오류. Linux ABI 아님.
+// JKOROS ABI v1: x8=호출 번호, x0..x5=인수, x0=결과/음수 Pantasqa. Linux ABI 아님.
 static inline intptr_t 사용자호출(uintptr_t 번호, uintptr_t 가, uintptr_t 나, uintptr_t 다,
                                 uintptr_t 라, uintptr_t 마, uintptr_t 바) {
     register uintptr_t 저장기영 __asm__("x0") = 가;
@@ -29,7 +29,7 @@ static inline intptr_t 화면키기다리기(void) {
     return 결과;
 }
 static inline intptr_t 사용자인수개수(void) { return 사용자호출(15, UINTPTR_MAX, 0, 0, 0, 0, 0); }
-static inline intptr_t 사용자인수(unsigned 번호, char *내용, size_t 크기) {
-    return 사용자호출(15, 번호, (uintptr_t)내용, 크기, 0, 0, 0);
+static inline intptr_t 사용자인수(unsigned 번호, char *내용, size_t Hatun_kay) {
+    return 사용자호출(15, 번호, (uintptr_t)내용, Hatun_kay, 0, 0, 0);
 }
 #endif

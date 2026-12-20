@@ -73,12 +73,12 @@ image: build
 sdk: build
 	$(PYTHON) Ditholosi/개발꾸러미내보내기.py
 
-.PHONY: 모두 aga_lenaneo phethagatša_taelo 시험 통신 teskethopo_pogelo seswantšho_boleng 개발꾸러미
+.PHONY: 모두 aga_lenaneo phethagatša_taelo 시험 Poledišano teskethopo_pogelo seswantšho_boleng 개발꾸러미
 모두: all
 aga_lenaneo: build
 phethagatša_taelo: run
 시험: test
-통신: network
+Poledišano: network
 teskethopo_pogelo: desktop
 seswantšho_boleng: image
 개발꾸러미: sdk

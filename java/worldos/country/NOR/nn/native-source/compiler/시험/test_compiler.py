@@ -5,7 +5,7 @@ import sys
 import tempfile
 import unittest
 
-컴파일러 = Path(__file__).resolve().parents[1] / '컴파일러.py'
+kompilator = Path(__file__).resolve().parents[1] / 'kompilator.py'
 
 
 class 네이티브시험(unittest.TestCase):
@@ -14,17 +14,17 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.katalog_VALUE = Path(self.임시.name)
 
-    def byggje_kjelde(self, KJELDE, 추가=None, 성공=True, mål='linux', 내보냄=None):
+    def byggje_kjelde(self, KJELDE, 추가=None, suksess=True, mål='linux', 내보냄=None):
         bane_Liste = []
         for Namn, Innhald_VALUE in dict({'시험': KJELDE}, **(추가 or {})).items():
             STIGE = self.katalog_VALUE / (Namn + '.java')
             STIGE.write_text(Innhald_VALUE, encoding='utf-8')
             bane_Liste.append(str(STIGE))
-        Kommando = [sys.executable, str(컴파일러), '--target', mål, '--entry', '시험.Køyr_2', '-o', str(self.katalog_VALUE / 'native')]
+        Kommando = [sys.executable, str(kompilator), '--target', mål, '--entry', '시험.Køyr_2', '-o', str(self.katalog_VALUE / 'native')]
         if 내보냄 is not None: Kommando += ['--export', 내보냄]
         forretningsmål = subprocess.run(Kommando + bane_Liste,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if suksess:
             self.assertEqual(forretningsmål.returncode, 0, forretningsmål.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(forretningsmål.returncode, 0)
@@ -42,7 +42,7 @@ class 네이티브시험(unittest.TestCase):
                        [str(STIGE) for STIGE in self.katalog_VALUE.glob('*.java')], check=True, timeout=30)
         기대 = subprocess.run(['java', '-cp', str(self.katalog_VALUE), 'vert'], timeout=5).returncode
         faktisk_data = self.실행결과()
-        self.assertGreaterEqual(faktisk_data, 0, '신호로 종료됨 (샌드박스의 32비트 syscall 제한 여부 stadfeste)')
+        self.assertGreaterEqual(faktisk_data, 0, '신호로 종료됨 (샌드박스의 32비트 syscall Avgrensing 여부 stadfeste)')
         self.assertEqual(faktisk_data, 기대)
 
     def test_정수연산과이동(self):
@@ -131,9 +131,9 @@ class 네이티브시험(unittest.TestCase):
 
     def test_wide지역변수(self):
         erklæring = '\n'.join('int VALUE{} = {};'.format(INDEX, INDEX) for INDEX in range(270))
-        덧셈 = '+'.join('VALUE{}'.format(INDEX) for INDEX in range(270))
+        addisjon = '+'.join('VALUE{}'.format(INDEX) for INDEX in range(270))
         self.자바대조('public class 시험 { public static int Køyr_2() {' + erklæring +
-                    'VALUE_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'VALUE269 += 300; return (' + addisjon + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,12 +163,12 @@ class 네이티브시험(unittest.TestCase):
         ]
         for brødtekst_VALUE in 경우들:
             with self.subTest(brødtekst_VALUE=brødtekst_VALUE):
-                self.byggje_kjelde('public class 시험 { ' + brødtekst_VALUE + ' }', 성공=False)
+                self.byggje_kjelde('public class 시험 { ' + brødtekst_VALUE + ' }', suksess=False)
 
     def test_실패시기존출력보존(self):
         Utdata = self.katalog_VALUE / 'native'
         Utdata.write_bytes(b'original-output')
-        self.byggje_kjelde('public class 시험 { public static int Køyr_2() { return missing; } }', 성공=False)
+        self.byggje_kjelde('public class 시험 { public static int Køyr_2() { return missing; } }', suksess=False)
         self.assertEqual(Utdata.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.katalog_VALUE / 'native')]))
         # brukar ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.byggje_kjelde('public class 시험 { public static int Køyr_2() { return mobil_VALUE.포트읽기(1); } }',
-                    {'mobil_VALUE': 'public class mobil_VALUE { public static native int 포트읽기(int VALUE); }'}, 성공=False, mål='user')
+                    {'mobil_VALUE': 'public class mobil_VALUE { public static native int 포트읽기(int VALUE); }'}, suksess=False, mål='user')
 
     def test_내보내기검증(self):
         KJELDE = 'public class 시험 { public static int Køyr_2() { return 0; } static int 호출(int VALUE) { return VALUE; } }'
         self.byggje_kjelde(KJELDE, mål='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.katalog_VALUE / 'native')]))
-        self.byggje_kjelde(KJELDE, 성공=False, 내보냄='bad;name=시험.호출')
-        self.byggje_kjelde(KJELDE, 성공=False, 내보냄='missing=시험.없음')
+        self.byggje_kjelde(KJELDE, suksess=False, 내보냄='bad;name=시험.호출')
+        self.byggje_kjelde(KJELDE, suksess=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

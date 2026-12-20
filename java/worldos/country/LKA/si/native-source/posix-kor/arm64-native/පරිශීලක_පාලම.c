@@ -5,31 +5,31 @@
 static int දොස්_කේතය;
 int *pk_errno_location(void) { return &දොස්_කේතය; }
 static intptr_t 결과검사(intptr_t 결과) { if (결과 < 0) { දොස්_කේතය = -결과; return -1; } return 결과; }
-int pk_open(const char *path, int flags, ...) { return 결과검사(사용자호출(3, (uintptr_t)path, flags, 0, 0, 0, 0)); }
+int pk_open(const char *මාර්_ගය, int සාදන්න_පසුතල, ...) { return 결과검사(사용자호출(3, (uintptr_t)මාර්_ගය, සාදන්න_පසුතල, 0, 0, 0, 0)); }
 입출력결과형 pk_read(int fd, void *p, size_t n) { return 결과검사(사용자호출(2, fd, (uintptr_t)p, n, 0, 0, 0)); }
 입출력결과형 pk_write(int fd, const void *p, size_t n) { return 결과검사(사용자호출(1, fd, (uintptr_t)p, n, 0, 0, 0)); }
 int pk_close(int fd) { return 결과검사(사용자호출(4, fd, 0, 0, 0, 0, 0)); }
-ගොනුව_ඕෆ්සෙට්_ටයිප්_කරන්න pk_lseek(int fd, ගොනුව_ඕෆ්සෙට්_ටයිප්_කරන්න offset, int origin) { return 결과검사(사용자호출(5, fd, offset, origin, 0, 0, 0)); }
-int pk_unlink(const char *path) { return 결과검사(사용자호출(11, (uintptr_t)path, 0, 0, 0, 0, 0)); }
-int pk_ftruncate(int fd, ගොනුව_ඕෆ්සෙට්_ටයිප්_කරන්න size) { return 결과검사(사용자호출(10, fd, size, 0, 0, 0, 0)); }
+ගොනුව_ඕෆ්සෙට්_ටයිප්_කරන්න pk_lseek(int fd, ගොනුව_ඕෆ්සෙට්_ටයිප්_කරන්න ඕෆ්සෙට්_අගය, int origin) { return 결과검사(사용자호출(5, fd, ඕෆ්සෙට්_අගය, origin, 0, 0, 0)); }
+int pk_unlink(const char *මාර්_ගය) { return 결과검사(사용자호출(11, (uintptr_t)මාර්_ගය, 0, 0, 0, 0, 0)); }
+int pk_ftruncate(int fd, ගොනුව_ඕෆ්සෙට්_ටයිප්_කරන්න ප්_රමාණය) { return 결과검사(사용자호출(10, fd, ප්_රමාණය, 0, 0, 0, 0)); }
 int pk_fsync(int fd) { return 결과검사(사용자호출(12, fd, 0, 0, 0, 0, 0)); }
 int pk_size(int fd) { return 결과검사(사용자호출(9, fd, 0, 0, 0, 0, 0)); }
-int pk_socket(int domain, int type, int protocol) { return 결과검사(사용자호출(32, domain, type, protocol, 0, 0, 0)); }
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length) {
-    return 결과검사(사용자호출(33, fd, (uintptr_t)address, length, 0, 0, 0));
+int pk_socket(int යොමුව_පවුල, int type, int මාරුව_ප්_රොටොකෝලය) { return 결과검사(사용자호출(32, යොමුව_පවුල, type, මාරුව_ප්_රොටොකෝලය, 0, 0, 0)); }
+int pk_bind(int fd, const struct pk_sockaddr *යොමුව, pk_socklen_t දිග_අගය) {
+    return 결과검사(사용자호출(33, fd, (uintptr_t)යොමුව, දිග_අගය, 0, 0, 0));
 }
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length) {
-    return 결과검사(사용자호출(34, fd, (uintptr_t)buffer, count, flags, (uintptr_t)address, length));
+intptr_t pk_sendto(int fd, const void *දත්ත, size_t count, int සැකසුම්, const struct pk_sockaddr *යොමුව, pk_socklen_t දිග_අගය) {
+    return 결과검사(사용자호출(34, fd, (uintptr_t)දත්ත, count, සැකසුම්, (uintptr_t)යොමුව, දිග_අගය));
 }
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length) {
-    return 결과검사(사용자호출(35, fd, (uintptr_t)buffer, count, flags, (uintptr_t)address, (uintptr_t)length));
+intptr_t pk_recvfrom(int fd, void *දත්ත, size_t count, int සැකසුම්, struct pk_sockaddr *යොමුව, pk_socklen_t *දිග_අගය) {
+    return 결과검사(사용자호출(35, fd, (uintptr_t)දත්ත, count, සැකසුම්, (uintptr_t)යොමුව, (uintptr_t)දිග_අගය));
 }
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length) {
-    return 결과검사(사용자호출(36, fd, (uintptr_t)address, (uintptr_t)length, 0, 0, 0));
+int pk_getsockname(int fd, struct pk_sockaddr *යොමුව, pk_socklen_t *දිග_අගය) {
+    return 결과검사(사용자호출(36, fd, (uintptr_t)යොමුව, (uintptr_t)දිග_අගය, 0, 0, 0));
 }
-int pk_connect(int fd,const struct pk_sockaddr *address,pk_socklen_t length){return 결과검사(사용자호출(37,fd,(uintptr_t)address,length,0,0,0));}
+int pk_connect(int fd,const struct pk_sockaddr *යොමුව,pk_socklen_t දිග_අගය){return 결과검사(사용자호출(37,fd,(uintptr_t)යොමුව,දිග_අගය,0,0,0));}
 int pk_listen(int fd,int backlog){return 결과검사(사용자호출(38,fd,backlog,0,0,0,0));}
-int pk_accept(int fd,struct pk_sockaddr *address,pk_socklen_t *length){return 결과검사(사용자호출(39,fd,(uintptr_t)address,(uintptr_t)length,0,0,0));}
+int pk_accept(int fd,struct pk_sockaddr *යොමුව,pk_socklen_t *දිග_අගය){return 결과검사(사용자호출(39,fd,(uintptr_t)යොමුව,(uintptr_t)දිග_අගය,0,0,0));}
 
 /* 한국어 공개 함수의 තථ්_ය_දත්ත EL0 구현. 구조체는 SVC에서 ප්_රස්තාව_අගය·검증한다. */
 int 통신종단점만들기(int යොමුව_පවුල,int 통신방식,int මාරුව_ප්_රොටොකෝලය) {

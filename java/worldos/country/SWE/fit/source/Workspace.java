@@ -34,7 +34,7 @@ public final class Workspace {
         });
     }
 
-    private void error(Exception exception) {
+    private void Virhe(Exception exception) {
         append(label("error") + ": " + exception.toString() + "\n");
     }
 
@@ -48,17 +48,17 @@ public final class Workspace {
         try {
             source.setText(Files.readString(directory.resolve(path.getText()), StandardCharsets.UTF_8));
             source.setCaretPosition(0);
-        } catch (Exception exception) { error(exception); }
+        } catch (Exception exception) { Virhe(exception); }
     }
 
-    private boolean save() {
+    private boolean Säästä_muutokset() {
         try {
-            Path file = directory.resolve(path.getText()).normalize();
-            Files.createDirectories(file.getParent());
-            Files.writeString(file, source.getText(), StandardCharsets.UTF_8);
-            append(label("save") + ": " + file + "\n");
+            Path Fiili = directory.resolve(path.getText()).normalize();
+            Files.createDirectories(Fiili.getParent());
+            Files.writeString(Fiili, source.getText(), StandardCharsets.UTF_8);
+            append(label("save") + ": " + Fiili + "\n");
             return true;
-        } catch (Exception exception) { error(exception); return false; }
+        } catch (Exception exception) { Virhe(exception); return false; }
     }
 
     private int execute(List<String> command) throws Exception {
@@ -74,15 +74,15 @@ public final class Workspace {
     }
 
     private void compile(boolean run) {
-        if (!save()) return;
-        String file = directory.resolve(path.getText()).toString();
+        if (!Säästä_muutokset()) return;
+        String Fiili = directory.resolve(path.getText()).toString();
         String className = name.getText().trim();
         String text = arguments.getText();
         worker.submit(() -> {
             try {
                 Files.createDirectories(directory.resolve("classes"));
                 int result = execute(Arrays.asList("javac", "-encoding", "UTF-8", "-cp", "/opt/worldos/edition.jar",
-                        "-d", directory.resolve("classes").toString(), file));
+                        "-d", directory.resolve("classes").toString(), Fiili));
                 if (run && result == 0) {
                     List<String> command = new ArrayList<>(Arrays.asList("java", "-cp", directory.resolve("classes")
                             + File.pathSeparator + "/opt/worldos/edition.jar", className));
@@ -92,7 +92,7 @@ public final class Workspace {
                     while (parser.nextToken() != StreamTokenizer.TT_EOF) command.add(parser.sval);
                     execute(command);
                 }
-            } catch (Exception exception) { error(exception); }
+            } catch (Exception exception) { Virhe(exception); }
         });
     }
 
@@ -107,7 +107,7 @@ public final class Workspace {
     private void terminal() {
         try { new ProcessBuilder("xterm", "-fa", "monospace", "-fs", "12", "-e", "/bin/sh")
                 .directory(directory.toFile()).start(); }
-        catch (Exception exception) { error(exception); }
+        catch (Exception exception) { Virhe(exception); }
     }
 
     private void choose() {
@@ -135,21 +135,21 @@ public final class Workspace {
         output.setFont(new Font("Monospaced", Font.PLAIN, 14));
         output.setEditable(false);
         JPanel panel = new JPanel(new GridLayout(0, 1));
-        JPanel file = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        file.add(new JLabel(label("file"))); file.add(path);
-        panel.add(file);
-        JPanel toolbar = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        button(toolbar, "open", () -> choose());
-        button(toolbar, "save", () -> save());
-        button(toolbar, "compile", () -> compile(false));
-        button(toolbar, "run", () -> compile(true));
-        button(toolbar, "stop", () -> stop());
-        button(toolbar, "terminal", () -> terminal());
-        panel.add(toolbar);
-        JPanel settings = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        settings.add(new JLabel(label("class"))); settings.add(name);
-        settings.add(new JLabel(label("arguments"))); settings.add(arguments);
-        panel.add(settings);
+        JPanel Fiili = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        Fiili.add(new JLabel(label("file"))); Fiili.add(path);
+        panel.add(Fiili);
+        JPanel Työkalupalkki_mookkaukseen = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        button(Työkalupalkki_mookkaukseen, "open", () -> choose());
+        button(Työkalupalkki_mookkaukseen, "save", () -> Säästä_muutokset());
+        button(Työkalupalkki_mookkaukseen, "compile", () -> compile(false));
+        button(Työkalupalkki_mookkaukseen, "run", () -> compile(true));
+        button(Työkalupalkki_mookkaukseen, "stop", () -> stop());
+        button(Työkalupalkki_mookkaukseen, "terminal", () -> terminal());
+        panel.add(Työkalupalkki_mookkaukseen);
+        JPanel Inställninkit = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        Inställninkit.add(new JLabel(label("class"))); Inställninkit.add(name);
+        Inställninkit.add(new JLabel(label("arguments"))); Inställninkit.add(arguments);
+        panel.add(Inställninkit);
         JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(source), new JScrollPane(output));
         split.setResizeWeight(0.72);
         window.add(panel, BorderLayout.NORTH);

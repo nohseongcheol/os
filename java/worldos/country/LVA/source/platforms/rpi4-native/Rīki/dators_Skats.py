@@ -17,10 +17,10 @@ from Izpildīt_komanda import Komanda
 from local_input import create
 
 
-def EXACT_VALUE(소켓, Izmērs):
+def EXACT_VALUE(Ligzda, Izmērs):
     dati = bytearray()
     while len(dati) < Izmērs:
-        조각 = 소켓.recv(Izmērs - len(dati))
+        조각 = Ligzda.recv(Izmērs - len(dati))
         if not 조각: raise EOFError()
         dati.extend(조각)
     return bytes(dati)
@@ -127,7 +127,7 @@ class saziņa_dators:
         이전단추=0
         try:
             serveris_VALUE.connect(str(CEĻŠ))
-            # sākumstāvoklis 협상은 순서대로 끝낸다. 이후 Izvade 가닥만 클라이언트에 쓴다.
+            # sākumstāvoklis 협상은 순서대로 끝낸다. Pēc Izvade 가닥만 클라이언트에 쓴다.
             klients.sendall(EXACT_VALUE(serveris_VALUE,12))
             versijas_numurs=EXACT_VALUE(klients,12)
             if versijas_numurs not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
@@ -153,10 +153,10 @@ class saziņa_dators:
                             if Slēpts_VALUE:klients.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             klients.sendall(bytes([joma_VALUE])+머리)
                             for _ in range(ievade_COUNT):
-                                taisnstūris=EXACT_VALUE(serveris_VALUE,12);가로,vertikāle_amats,폭,높이,kodēšana_VALUE=struct.unpack('>HHHHi',taisnstūris)
+                                taisnstūris=EXACT_VALUE(serveris_VALUE,12);가로,vertikāle_amats,폭,augstums,kodēšana_VALUE=struct.unpack('>HHHHi',taisnstūris)
                                 if kodēšana_VALUE!=0:raise ValueError('unexpected framebuffer encoding: '+str(kodēšana_VALUE))
                                 klients.sendall(taisnstūris)
-                                남음=폭*높이*화소바이트
+                                남음=폭*augstums*화소바이트
                                 while 남음:
                                     dati=EXACT_VALUE(serveris_VALUE,min(남음,65536));klients.sendall(dati);남음-=len(dati)
                         elif joma_VALUE==1:
@@ -191,10 +191,10 @@ class saziņa_dators:
                     else: 자신.sūtīt(bytes([30,1,단추들,x_koordināta&255,x_koordināta>>8,세로좌표&255,세로좌표>>8]))
                     continue
                 if joma_VALUE==6:
-                    pamatteksts=EXACT_VALUE(klients,7); 길이=struct.unpack('>i',pamatteksts[3:])[0]
-                    if abs(길이)>65536: raise ValueError('clipboard too large')
-                    Teksts=EXACT_VALUE(klients,abs(길이))
-                    if 길이>=0:
+                    pamatteksts=EXACT_VALUE(klients,7); garums=struct.unpack('>i',pamatteksts[3:])[0]
+                    if abs(garums)>65536: raise ValueError('clipboard too large')
+                    Teksts=EXACT_VALUE(klients,abs(garums))
+                    if garums>=0:
                         try: tastatūra_ievade.starpliktuve_VALUE=Teksts.decode('utf-8').encode('utf-8')
                         except UnicodeDecodeError: tastatūra_ievade.starpliktuve_VALUE=Teksts.decode('latin-1').encode('utf-8')
                         tastatūra_ievade.starpliktuve_VALUE=tastatūra_ievade.starpliktuve_VALUE[:65536].decode('utf-8','ignore').encode('utf-8')
@@ -208,7 +208,7 @@ class saziņa_dators:
                     if ievade_COUNT>512: raise ValueError('too many encodings')
                     부호들=struct.unpack('>'+str(ievade_COUNT)+'i',EXACT_VALUE(klients,ievade_COUNT*4))
                     포인터지원=-239 in 부호들
-                    # 로컬 화면 중계는 noklusējuma_vērtība Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
+                    # 로컬 ekrāns 중계는 noklusējuma_vērtība Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
                     pamatteksts=struct.pack('>BHi',0,1,0)
                 elif joma_VALUE in (3,150): pamatteksts=EXACT_VALUE(klients,9)
                 elif joma_VALUE==248:
@@ -225,10 +225,10 @@ class saziņa_dators:
         except (OSError,EOFError,ValueError) as Kļūda:
             if str(Kļūda): print('VNC client:',Kļūda,file=sys.stderr,flush=True)
         finally:
-            for 소켓 in (klients,serveris_VALUE):
-                try: 소켓.shutdown(socket.SHUT_RDWR)
+            for Ligzda in (klients,serveris_VALUE):
+                try: Ligzda.shutdown(socket.SHUT_RDWR)
                 except OSError: pass
-                소켓.close()
+                Ligzda.close()
 
 
 def virkne_dators(porta_numurs=5902, tīkls=False, faila_pārsūtīšana_porta_numurs=2121, 전달규칙들=(), izšķirtspēja_VALUE=(640, 480), viesis_adrese=None, viesot_adrese='127.0.0.1'):

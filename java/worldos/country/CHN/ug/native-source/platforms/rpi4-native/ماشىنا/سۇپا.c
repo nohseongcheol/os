@@ -66,7 +66,7 @@ static unsigned 직렬이전글자;
     return قىممىتى & 255;
 }
 ماشىنا_سۆز 보드글자읽기(void) {
-    network_poll();
+    통신망살피기();
     static unsigned 꾸러미안쪽,사용량; static unsigned char 꾸러미자료[6];
     if(تېرمىنال_كۈتۈك())return (uint32_t)-4096;
     if(흐름목록){int32_t ھەرپ_كودى=자바셸입력();if(ھەرپ_كودى!=-3)return (uint32_t)ھەرپ_كودى;}
@@ -88,8 +88,8 @@ static void 직렬열여섯진출력(ماشىنا_سۆز 개수) { const char *�
     직렬글출력("\r\nHALTED "); 직렬열여섯진출력(ھالەت_قىممىتى); 직렬글출력("\r\n");
     for (;;) __asm__ volatile("wfe");
 }
-void 커널중단(const char *까닭) __attribute__((noreturn));
-void 커널중단(const char *까닭) { 직렬글출력("\r\nPANIC: "); 직렬글출력(까닭); سۇپا_توختاتماق(1); __builtin_unreachable(); }
+void 커널중단(const char *سەۋەپ) __attribute__((noreturn));
+void 커널중단(const char *سەۋەپ) { 직렬글출력("\r\nPANIC: "); 직렬글출력(سەۋەپ); سۇپا_توختاتماق(1); __builtin_unreachable(); }
 void 보드예외(ماشىنا_سۆز 예외상태, ماشىنا_سۆز بۇيرۇق_ئورۇنلاشتۇرۇش, ماشىنا_سۆز ئۈنۈمسىز_ئادرېس) {
     직렬글출력("\r\nEXCEPTION ESR="); 직렬열여섯진출력(예외상태);
     직렬글출력(" PC="); 직렬열여섯진출력(بۇيرۇق_ئورۇنلاشتۇرۇش); 직렬글출력(" FAR="); 직렬열여섯진출력(ئۈنۈمسىز_ئادرېس);
@@ -105,8 +105,8 @@ int سۇپا_ماشىنا_ئادرېس(unsigned char *ئادرېس) {
     خەت_ساندۇقى_مەلۇمات[0]=32;خەت_ساندۇقى_مەلۇمات[1]=0;خەت_ساندۇقى_مەلۇمات[2]=0x10003;خەت_ساندۇقى_مەلۇمات[3]=8;خەت_ساندۇقى_مەلۇمات[4]=0;
     خەت_ساندۇقى_مەلۇمات[5]=خەت_ساندۇقى_مەلۇمات[6]=خەت_ساندۇقى_مەلۇمات[7]=0;
     if(!خەت_ساندۇقى()||(خەت_ساندۇقى_مەلۇمات[4]&0x80000000u)==0||(خەت_ساندۇقى_مەلۇمات[4]&0xffff)!=6)return 0;
-    const unsigned char *مەلۇمات=(const unsigned char*)&خەت_ساندۇقى_مەلۇمات[5];unsigned 합=0;
-    for(unsigned 순번=0;순번<6;순번++){ئادرېس[순번]=مەلۇمات[순번];합|=مەلۇمات[순번];}return 합&&!(ئادرېس[0]&1);
+    const unsigned char *مەلۇمات=(const unsigned char*)&خەت_ساندۇقى_مەلۇمات[5];unsigned يىغىندا=0;
+    for(unsigned 순번=0;순번<6;순번++){ئادرېس[순번]=مەلۇمات[순번];يىغىندا|=مەلۇمات[순번];}return يىغىندا&&!(ئادرېس[0]&1);
 }
 void 보드준비(void) {
     __asm__ volatile("mrs %0, cntfrq_el0" : "=r"(진동수));
@@ -132,15 +132,15 @@ void 보드준비(void) {
     기억장벽();
     직렬글출력("JKOROS AARCH64 BARE METAL\r\n");
     사용자체계준비();
-    network_init();
+    تەييارلىماق_تور();
 }
-ماشىنا_سۆز سۇپا_ھۆججەت_يوللاش_كېلىشىمى(ماشىنا_سۆز مەشغۇلات) { return (uint32_t)ftp_control((int)مەشغۇلات); }
+ماشىنا_سۆز سۇپا_ھۆججەت_يوللاش_كېلىشىمى(ماشىنا_سۆز مەشغۇلات) { return (uint32_t)ھۆججەت_يوللاش_كونترول((int)مەشغۇلات); }
 ماشىنا_سۆز سۇپا_تور_بىكار(ماشىنا_سۆز كىرگۈزۈش_قىممىتى, ماشىنا_سۆز ئىندېكس) { return 망상태읽기(كىرگۈزۈش_قىممىتى, ئىندېكس); }
 ماشىنا_سۆز سۇپا_تور_تەڭشەك(ماشىنا_سۆز مەشغۇلات, ماشىنا_سۆز ئادرېس, ماشىنا_سۆز 가림, ماشىنا_سۆز 관문) { return (uint32_t)سەپلىمەك_تور(مەشغۇلات, ئادرېس, 가림, 관문); }
 ماشىنا_سۆز 보드응답보내기(ماشىنا_سۆز ئادرېس, ماشىنا_سۆز تەرتىپ_قىممىتى) { return (uint32_t)응답시험시작(ئادرېس, تەرتىپ_قىممىتى); }
 ماشىنا_سۆز 보드응답읽기(ماشىنا_سۆز كىرگۈزۈش_قىممىتى) { return (uint32_t)응답시험읽기(كىرگۈزۈش_قىممىتى); }
 ماشىنا_سۆز 보드전원끄기(void) {
-    ftp_control(0);
+    ھۆججەت_يوللاش_كونترول(0);
     for (unsigned ئىندېكس=0; ئىندېكس<32; ئىندېكس++) ئاياغ_تور(ئىندېكس);
     for (unsigned ئىندېكس=0; ئىندېكس<4; ئىندېكس++) سۇپا_ئىشلەتكۈچى_تىزگىنى(32+ئىندېكس);
     __asm__ volatile("msr daifset, #15; dsb sy" ::: "memory");
@@ -177,7 +177,7 @@ void 보드준비(void) {
         0
     };
     for (size_t 순번 = 0; 순번 < sizeof(요청)/4; 순번++) خەت_ساندۇقى_مەلۇمات[순번] = 요청[순번];
-    // 위 메시지의 ھەقىقىي_مەلۇمات 길이를 사용: 태그 추가 시 ئۇزۇنلۇق_قىممىتى 불일치를 방지한다.
+    // ئۇستى 메시지의 ھەقىقىي_مەلۇمات 길이를 사용: 태그 추가 시 ئۇزۇنلۇق_قىممىتى 불일치를 방지한다.
     خەت_ساندۇقى_مەلۇمات[0] = sizeof(요청);
     if (!خەت_ساندۇقى()) return 0;
     const unsigned 응답들[] = {4, 9, 14, 18, 22, 27, 32};
@@ -207,7 +207,7 @@ static int 현재작업;
 extern void كونتېكست_ئۆزگەرتمەك(كونتېكست *, كونتېكست *);
 extern void 자바작업(int32_t);
 ماشىنا_سۆز سۇپا_توڭلىتىش(void) {
-    network_poll();
+    통신망살피기();
     int 이전 = 현재작업, كېيىنكى_تۈر = (이전 + 1) % 3;
     while (كېيىنكى_تۈر != 이전 && !실행중[كېيىنكى_تۈر]) كېيىنكى_تۈر = (كېيىنكى_تۈر + 1) % 3;
     if (كېيىنكى_تۈر != 이전) {
@@ -248,3 +248,20 @@ extern unsigned char 커널쌓임공간끝[];
     return 0;
 }
 int *pk_errno_location(void) { static int 오류들[3]; return &오류들[현재작업]; }
+
+extern __typeof__(سۇپا_توختاتماق) board_stop __attribute__((alias("سۇپا_توختاتماق")));
+extern __typeof__(سۇپا_توڭلىتىش) board_yield __attribute__((alias("سۇپا_توڭلىتىش")));
+extern __typeof__(سۇپا_قانال) board_channel __attribute__((alias("سۇپا_قانال")));
+extern __typeof__(سۇپا_ھۆججەت_يوللاش_كېلىشىمى) board_ftp __attribute__((alias("سۇپا_ھۆججەت_يوللاش_كېلىشىمى")));
+extern __typeof__(سۇپا_ۋەزىپە_قۇرۇش) board_task_create __attribute__((alias("سۇپا_ۋەزىپە_قۇرۇش")));
+extern __typeof__(سۇپا_ۋەزىپە_ھالەت) board_task_state __attribute__((alias("سۇپا_ۋەزىپە_ھالەت")));
+extern __typeof__(보드글자쓰기) board_putc __attribute__((alias("보드글자쓰기")));
+extern __typeof__(보드글자읽기) board_getc __attribute__((alias("보드글자읽기")));
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));
+extern __typeof__(보드예외) board_exception __attribute__((alias("보드예외")));
+extern __typeof__(보드예외수준) board_el __attribute__((alias("보드예외수준")));
+extern __typeof__(보드원시글자읽기) board_raw_getc __attribute__((alias("보드원시글자읽기")));
+extern __typeof__(보드준비) board_init __attribute__((alias("보드준비")));
+extern __typeof__(보드화면기억공간) board_framebuffer __attribute__((alias("보드화면기억공간")));
+extern __typeof__(보드흐름설정) board_streams __attribute__((alias("보드흐름설정")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

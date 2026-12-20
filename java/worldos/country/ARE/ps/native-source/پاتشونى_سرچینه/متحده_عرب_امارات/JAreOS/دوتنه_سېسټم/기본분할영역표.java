@@ -28,17 +28,17 @@ public final class 기본분할영역표 {
                 || (첫구역[510] & 0xff) != 0x55 || (첫구역[511] & 0xff) != 0xaa) {
             throw new IllegalArgumentException("올바른 MBR이 아닙니다.");
         }
-        List<وېش_ارزښت> 결과 = new ArrayList<وېش_ارزښت>();
+        List<وېش_ارزښت> نتيجه = new ArrayList<وېش_ارزښت>();
         for (int لړیال = 0; لړیال < 4; لړیال++) {
             int ځای = 446 + لړیال * 16;
             int 종류 = 첫구역[ځای + 4] & 0xff;
             long ځغلول = 작은순서정수(첫구역, ځای + 8);
             long کچ = 작은순서정수(첫구역, ځای + 12);
             if (종류 != 0 && کچ != 0) {
-                결과.add(new وېش_ارزښت(종류, ځغلول, کچ));
+                نتيجه.add(new وېش_ارزښت(종류, ځغلول, کچ));
             }
         }
-        return Collections.unmodifiableList(결과);
+        return Collections.unmodifiableList(نتيجه);
     }
 
     private long 작은순서정수(byte[] اومتوک, int ځای) {

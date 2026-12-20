@@ -113,7 +113,7 @@ def 시작():
     try:
         기다리기()
         실행('pip --help', 'MicroPython извор_стабло 설치기')
-        올리기('오류시험.py', (기준/'시험/파이썬/한국어오류시험.py').read_bytes())
+        올리기('오류시험.py', (기준/'시험/Python/한국어오류시험.py').read_bytes())
         실행('python 오류시험.py', '한국어 фајл 예외 потврдити')
         실행('pip install micropython-bisect==3.3.3 --port '+str(접속번호), 'инсталирати_вриједност 완료: micropython-bisect 3.3.3')
         실행('python -c \'from bisect import insort as 순서대로넣기; вриједност=[1,5]; 순서대로넣기(вриједност,3); print(вриједност)\'', '[1, 3, 5]')
@@ -123,7 +123,7 @@ def 시작():
         실행('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
         실행('pip install jkoros-syntax==1.0 --port '+str(접속번호), 'пакет грешка:', 1)
         실행('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 грешка 보존")\'', '구문 грешка 보존')
-        올리기('공간시험.py', (기준/'시험/파이썬/꾸러미공간시험.py').read_bytes())
+        올리기('공간시험.py', (기준/'시험/Python/꾸러미공간시험.py').read_bytes())
         실행('python 공간시험.py '+str(접속번호), 'пакет 공간 부족 되돌림 потврдити')
         실행('pip uninstall jkoros-fixture', 'уклонити_унос 완료: jkoros-fixture')
         실행('pip uninstall micropython-bisect', 'уклонити_унос 완료: micropython-bisect')

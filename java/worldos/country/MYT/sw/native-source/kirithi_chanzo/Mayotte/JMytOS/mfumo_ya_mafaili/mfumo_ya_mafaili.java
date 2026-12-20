@@ -48,7 +48,7 @@ public final class mfumo_ya_mafaili {
         if (Jina == null) {
             throw new NullPointerException("faili 이름이 없습니다.");
         }
-        String 결과 = Jina.startsWith("/") ? Jina.substring(1) : Jina;
-        return 결과.toUpperCase(Locale.ROOT);
+        String tokeo = Jina.startsWith("/") ? Jina.substring(1) : Jina;
+        return tokeo.toUpperCase(Locale.ROOT);
     }
 }

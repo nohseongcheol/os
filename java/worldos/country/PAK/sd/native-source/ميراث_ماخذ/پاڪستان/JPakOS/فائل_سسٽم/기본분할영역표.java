@@ -8,17 +8,17 @@ import java.util.List;
 /** DOS MBR의 네 طئي_ٿيل_ملهه 분할 영역을 읽는다. */
 public final class 기본분할영역표 {
     public static final class ورڇ_قدر {
-        private final int 종류;
+        private final int قسم;
         private final long شروع_سيڪشن;
         private final long 구역수;
 
-        ورڇ_قدر(int 종류, long شروع_سيڪشن, long 구역수) {
-            this.종류 = 종류;
+        ورڇ_قدر(int قسم, long شروع_سيڪشن, long 구역수) {
+            this.قسم = قسم;
             this.شروع_سيڪشن = شروع_سيڪشن;
             this.구역수 = 구역수;
         }
 
-        public int 종류() { return 종류; }
+        public int قسم() { return قسم; }
         public long شروع_سيڪشن() { return شروع_سيڪشن; }
         public long 구역수() { return 구역수; }
     }
@@ -28,24 +28,24 @@ public final class 기본분할영역표 {
                 || (첫구역[510] & 0xff) != 0x55 || (첫구역[511] & 0xff) != 0xaa) {
             throw new IllegalArgumentException("올바른 MBR이 아닙니다.");
         }
-        List<ورڇ_قدر> 결과 = new ArrayList<ورڇ_قدر>();
+        List<ورڇ_قدر> نتيجو = new ArrayList<ورڇ_قدر>();
         for (int ابتدائي = 0; ابتدائي < 4; ابتدائي++) {
-            int 위치 = 446 + ابتدائي * 16;
-            int 종류 = 첫구역[위치 + 4] & 0xff;
-            long هلائڻ = 작은순서정수(첫구역, 위치 + 8);
-            long سائيز = 작은순서정수(첫구역, 위치 + 12);
-            if (종류 != 0 && سائيز != 0) {
-                결과.add(new ورڇ_قدر(종류, هلائڻ, سائيز));
+            int بيهڪ = 446 + ابتدائي * 16;
+            int قسم = 첫구역[بيهڪ + 4] & 0xff;
+            long هلائڻ = 작은순서정수(첫구역, بيهڪ + 8);
+            long سائيز = 작은순서정수(첫구역, بيهڪ + 12);
+            if (قسم != 0 && سائيز != 0) {
+                نتيجو.add(new ورڇ_قدر(قسم, هلائڻ, سائيز));
             }
         }
-        return Collections.unmodifiableList(결과);
+        return Collections.unmodifiableList(نتيجو);
     }
 
-    private long 작은순서정수(byte[] ڪوائف, int 위치) {
-        return (ڪوائف[위치] & 0xffL)
-                | ((ڪوائف[위치 + 1] & 0xffL) << 8)
-                | ((ڪوائف[위치 + 2] & 0xffL) << 16)
-                | ((ڪوائف[위치 + 3] & 0xffL) << 24);
+    private long 작은순서정수(byte[] ڪوائف, int بيهڪ) {
+        return (ڪوائف[بيهڪ] & 0xffL)
+                | ((ڪوائف[بيهڪ + 1] & 0xffL) << 8)
+                | ((ڪوائف[بيهڪ + 2] & 0xffL) << 16)
+                | ((ڪوائف[بيهڪ + 3] & 0xffL) << 24);
     }
 }
 

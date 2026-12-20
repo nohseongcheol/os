@@ -5,5 +5,5 @@ public final class Výstup {
     private Výstup() {}
     public static void Zápis(String Spracovanie_textu) { System.out.print(Spracovanie_textu); }
     public static void zapísať_linka(String Spracovanie_textu) { System.out.println(Spracovanie_textu); }
-    public static void 수쓰기(int 수) { System.out.println(수); }
+    public static void 수쓰기(int číslo) { System.out.println(číslo); }
 }

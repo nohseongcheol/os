@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PyPI 실물 배포와 부정 입력·RAM 되돌림을 เอง 커널에서 검사한다."""
+"""PyPI 실물 배포와 부정 ป้อนค่า·RAM 되돌림을 เอง 커널에서 검사한다."""
 import argparse
 import hashlib
 import io
@@ -46,9 +46,9 @@ def เช็ค_โฮสต์():
 
 
 def 빈접속번호():
-    with socket.socket() as 소켓:
-        소켓.bind(('127.0.0.1', 0))
-        return 소켓.getsockname()[1]
+    with socket.socket() as ซ็อกเก็ต:
+        ซ็อกเก็ต.bind(('127.0.0.1', 0))
+        return ซ็อกเก็ต.getsockname()[1]
 
 
 def เรียกใช้งาน():
@@ -69,7 +69,7 @@ def เรียกใช้งาน():
     ฮาร์ดแวร์_บันทึก = json.loads((ที่เก็บ_พาธ_02e62bb7/'micropython-bisect==3.3.3.json').read_text())
     assert ฮาร์ดแวร์_บันทึก['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for ชื่อ, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import บวก\n', '검증꾸러미/계산.py': 'def บวก(가,나):\n return 가+나\n'}),
             ('jkoros-space', {'space%d.py' % หมายเลข: 'ค่า=1\n' for หมายเลข in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         ข้อมูล = การทดสอบ_วงล้อ(ชื่อ, 파일들)
@@ -113,17 +113,17 @@ def เรียกใช้งาน():
     try:
         기다리기()
         ดําเนินการ_คําสั่ง('pip --help', 'MicroPython แหล่ง_ทรี 설치기')
-        อัปโหลด_ไฟล์('오류시험.py', (แสดง_ราก/'시험/파이썬/한국어오류시험.py').read_bytes())
+        อัปโหลด_ไฟล์('오류시험.py', (แสดง_ราก/'시험/ภาษาไพทอน/한국어오류시험.py').read_bytes())
         ดําเนินการ_คําสั่ง('python 오류시험.py', 'ไทย แฟ้ม ข้อยกเว้น ยืนยัน')
         ดําเนินการ_คําสั่ง('pip install micropython-bisect==3.3.3 --port '+str(หมายเลขพอร์ต), 'ติดตั้ง_ค่า 완료: micropython-bisect 3.3.3')
         ดําเนินการ_คําสั่ง('python -c \'from bisect import insort as 순서대로넣기; ค่า=[1,5]; 순서대로넣기(ค่า,3); print(ค่า)\'', '[1, 3, 5]')
         ดําเนินการ_คําสั่ง('python -m pip list', 'micropython-bisect 3.3.3')
         ดําเนินการ_คําสั่ง('pip install micropython-bisect==3.3.3 --port '+str(หมายเลขพอร์ต), '이미 설치됨:')
         ดําเนินการ_คําสั่ง('pip install jkoros-fixture==1.0 --port '+str(หมายเลขพอร์ต), 'ติดตั้ง_ค่า 완료: jkoros-fixture')
-        ดําเนินการ_คําสั่ง('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        ดําเนินการ_คําสั่ง('python -c \'from 검증꾸러미 import บวก; print(บวก(20,22))\'', '\n42\n')
         ดําเนินการ_คําสั่ง('pip install jkoros-syntax==1.0 --port '+str(หมายเลขพอร์ต), 'รวม ข้อผิดพลาด:', 1)
         ดําเนินการ_คําสั่ง('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 ข้อผิดพลาด 보존")\'', '구문 ข้อผิดพลาด 보존')
-        อัปโหลด_ไฟล์('공간시험.py', (แสดง_ราก/'시험/파이썬/รวม_Namespace_บริการ_การทดสอบ.py').read_bytes())
+        อัปโหลด_ไฟล์('공간시험.py', (แสดง_ราก/'시험/ภาษาไพทอน/รวม_Namespace_บริการ_การทดสอบ.py').read_bytes())
         ดําเนินการ_คําสั่ง('python 공간시험.py '+str(หมายเลขพอร์ต), 'รวม อีเมล_ขอบเขต 부족 ส่งคืน_บริดจ์ ยืนยัน')
         ดําเนินการ_คําสั่ง('pip uninstall jkoros-fixture', 'นําออก_รายการ 완료: jkoros-fixture')
         ดําเนินการ_คําสั่ง('pip uninstall micropython-bisect', 'นําออก_รายการ 완료: micropython-bisect')

@@ -33,9 +33,9 @@ def 준비(기준=기준):
         raise SystemExit('access.json: JSON 객체가 필요합니다.')
     if 자료.get('user') != 'user':
         raise SystemExit('access.json: user는 현재 "user"만 지원합니다.')
-    for 이름 in ('ssh_password', 'vnc_password'):
-        if not isinstance(자료.get(이름), str):
-            raise SystemExit('access.json: ' + 이름 + '는 문자열이어야 합니다.')
+    for edin in ('ssh_password', 'vnc_password'):
+        if not isinstance(자료.get(edin), str):
+            raise SystemExit('access.json: ' + edin + '는 문자열이어야 합니다.')
     셸암호 = 자료['ssh_password'].encode('utf-8')
     if len(셸암호) > 256:
         raise SystemExit('access.json: ssh_password가 SSH 서버의 UTF-8 256바이트 상한을 넘습니다.')
@@ -46,8 +46,8 @@ def 준비(기준=기준):
     # RFB 3.8 VNC Authentication (RFC 6143, 7.2.2): truncate or zero-pad.
     # The native DES code must always receive exactly eight bytes, even for "".
     화면열쇠 = 화면암호[:8].ljust(8, b'\0')
-    def 배열(이름, 값):
-        return 'static const unsigned char '+이름+'[] = {'+','.join(str(수) for 수 in 값)+'};\n'
+    def 배열(edin, 값):
+        return 'static const unsigned char '+edin+'[] = {'+','.join(str(수) for 수 in 값)+'};\n'
     머리 = 배열('장치열쇠', 키.read_bytes())
     머리 += 배열('셸암호요약', hashlib.sha256(셸암호).digest())
     머리 += 배열('화면암호', 화면열쇠)
@@ -59,10 +59,10 @@ def 준비(기준=기준):
 
 if __name__ == '__main__':
     해석기 = argparse.ArgumentParser(description=__doc__)
-    해석기.add_argument('동작', choices=['show', 'prepare'], nargs='?', default='prepare')
+    해석기.add_argument('adeyɛ', choices=['show', 'prepare'], nargs='?', default='prepare')
     인수 = 해석기.parse_args()
     자료 = 준비()
-    if 인수.동작 == 'show':
+    if 인수.adeyɛ == 'show':
         print(json.dumps(자료, ensure_ascii=False, indent=2))
     else:
         print('장치별 원격 접속 설정 준비됨. 암호 확인: python3 도구/원격설정.py show')

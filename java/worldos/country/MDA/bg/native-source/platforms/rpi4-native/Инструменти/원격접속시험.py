@@ -49,8 +49,8 @@ def Стартиране():
                     регистрирам_запис.extend(данни)
             нишка_стойност = threading.Thread(target=수집, daemon=True)
             нишка_стойност.start()
-            def състояние_на_изчакване(Игри_с_думи_Текст, 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def състояние_на_изчакване(Игри_с_думи_Текст, 처음=0, Ограничение=60):
+                끝 = time.monotonic() + Ограничение
                 while Игри_с_думи_Текст not in регистрирам_запис[처음:]:
                     if time.monotonic()>끝 or Процес_стойност.poll() is not None:
                         raise AssertionError('Missing '+repr(Игри_с_думи_Текст)+'\n'+регистрирам_запис[처음:].decode('utf-8','replace'))
@@ -59,14 +59,14 @@ def Стартиране():
             도우미 = Path(임시)/'askpass'
             도우미.write_text('#!/usr/bin/python3\nimport os\nprint(os.environ["JKOROS_TEST_PASSWORD"])\n')
             도우미.chmod(0o700)
-            환경 = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
-            def защитен_обвивка(парола_стойност, 명령어, добавям_запис=()):
-                환경['JKOROS_TEST_PASSWORD']=парола_стойност
+            Среда = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
+            def защитен_обвивка(парола_стойност, инструкция, добавям_запис=()):
+                Среда['JKOROS_TEST_PASSWORD']=парола_стойност
                 Параметри=['ssh','-v']+list(добавям_запис)+['-p',str(обвивка_порт),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
-                    '-o','ConnectTimeout=20','user@127.0.0.5',명령어]
+                    '-o','ConnectTimeout=20','user@127.0.0.5',инструкция]
                 РЕЗУЛТАТ=subprocess.run(Параметри,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
-                                    env=환경,start_new_session=True,timeout=50)
+                                    env=Среда,start_new_session=True,timeout=50)
                 return РЕЗУЛТАТ
             РЕЗУЛТАТ=защитен_обвивка('!' + Настройки['ssh_password'], 'echo SHOULD_NOT_RUN')
             (Изход/'ssh-rejected.log').write_bytes(РЕЗУЛТАТ.stderr)
@@ -98,15 +98,15 @@ def Стартиране():
             time.sleep(.3)
             대화인수=['ssh','-tt','-p',str(обвивка_порт),'-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                 '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1','user@127.0.0.5']
-            대화=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=환경,start_new_session=True,bufsize=0)
+            대화=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=Среда,start_new_session=True,bufsize=0)
             препис=bytearray();избор_стойност=selectors.DefaultSelector();избор_стойност.register(대화.stdout,selectors.EVENT_READ)
             def 대화읽기(показвам_стойност):
                 краен_срок_стойност=time.monotonic()+30
                 while показвам_стойност not in препис:
                     if time.monotonic()>краен_срок_стойност or 대화.poll() is not None:raise AssertionError('SSH interactive missing '+repr(показвам_стойност)+' '+repr(bytes(препис)))
                     for запис_стойност,_ in избор_стойност.select(.1):
-                        조각=запис_стойност.fileobj.read(4096)
-                        if 조각:препис.extend(조각)
+                        отломък=запис_стойност.fileobj.read(4096)
+                        if отломък:препис.extend(отломък)
             try:
                 대화읽기(b'shared native console')
                 대화.stdin.write(b'echo SSH_INTERACTIVE_PASS\r');대화.stdin.flush();대화읽기(b'\r\nSSH_INTERACTIVE_PASS\r\n')
@@ -139,22 +139,22 @@ def Стартиране():
             отчет_стойност['checks'].append('VNC incorrect password rejected')
             Свързване,Състояние_стойност=화면인증(Настройки['vnc_password']);assert Състояние_стойност==0
             with Свързване:
-                Свързване.sendall(b'\x01');първоначално_състояние=정확히(Свързване,24);너비,높이=struct.unpack('!HH',първоначално_състояние[:4]);Име=정확히(Свързване,struct.unpack('!I',първоначално_състояние[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==Име
-                def 화면(нарастване_стъпка=0):
-                    Свързване.sendall(struct.pack('!BBHHHH',3,нарастване_стъпка,0,0,너비,높이));머리=정확히(Свързване,4);수=struct.unpack('!H',머리[2:])[0];общо_стойност=0
-                    чертеж_стойност=bytearray(너비*높이*4)
+                Свързване.sendall(b'\x01');първоначално_състояние=정확히(Свързване,24);ширина,височина=struct.unpack('!HH',първоначално_състояние[:4]);Име=정확히(Свързване,struct.unpack('!I',първоначално_състояние[20:24])[0])
+                assert (ширина,височина)==(640,480) and b'jkoros native'==Име
+                def екран(нарастване_стъпка=0):
+                    Свързване.sendall(struct.pack('!BBHHHH',3,нарастване_стъпка,0,0,ширина,височина));머리=정확히(Свързване,4);수=struct.unpack('!H',머리[2:])[0];общо_стойност=0
+                    чертеж_стойност=bytearray(ширина*височина*4)
                     for _ in range(수):
-                        x_координата,세로좌표,영역너비,영역높이,метод_режим=struct.unpack('!HHHHi',정확히(Свързване,12));assert метод_режим==0 and x_координата+영역너비<=너비 and 세로좌표+영역높이<=높이
+                        x_координата,세로좌표,영역너비,영역높이,метод_режим=struct.unpack('!HHHHi',정확히(Свързване,12));assert метод_режим==0 and x_координата+영역너비<=ширина and 세로좌표+영역높이<=височина
                         пиксел=정확히(Свързване,영역너비*영역높이*4);общо_стойност+=len(пиксел)
-                        for ред in range(영역높이):чертеж_стойност[((세로좌표+ред)*너비+x_координата)*4:((세로좌표+ред)*너비+x_координата+영역너비)*4]=пиксел[ред*영역너비*4:(ред+1)*영역너비*4]
+                        for ред in range(영역높이):чертеж_стойност[((세로좌표+ред)*ширина+x_координата)*4:((세로좌표+ред)*ширина+x_координата+영역너비)*4]=пиксел[ред*영역너비*4:(ред+1)*영역너비*4]
                     if not нарастване_стъпка:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(чертеж_стойност),'raw','BGRX').save(str(Изход/'native-vnc.png'))
+                        Image.frombytes('RGB',(ширина,височина),bytes(чертеж_стойност),'raw','BGRX').save(str(Изход/'native-vnc.png'))
                     return 수,общо_стойност
-                수,общо_стойност=화면();assert 수>0 and общо_стойност==너비*높이*4
+                수,общо_стойност=екран();assert 수>0 and общо_стойност==ширина*височина*4
                 отчет_стойност['checks'].append('Native framebuffer RFB full update {} bytes'.format(общо_стойност))
-                수,общо_стойност=화면(1);assert общо_стойност<너비*높이*4
+                수,общо_стойност=екран(1);assert общо_стойност<ширина*височина*4
                 отчет_стойност['checks'].append('RFB incremental update')
                 처음=len(регистрирам_запис)
                 for знак_стойност in 'echo VNC_NATIVE_PASS\r':

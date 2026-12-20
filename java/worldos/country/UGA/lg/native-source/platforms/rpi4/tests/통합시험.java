@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import 한국어.자바.*;
+import 한국어.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -21,9 +21,9 @@ public class 통합시험 {
     }
     public static void main(String[] 인수) throws Exception {
         String Bigambo = "한글 日本語 العربية हिन्दी 😀";
-        Path 저장 = Path.of(System.getProperty("user.home"), "검증자료.txt");
-        Fayiro.쓰기(저장, Bigambo);
-        확인(Fayiro.읽기(저장).equals(Bigambo), "UTF8_FILE");
+        Path Seevinga = Path.of(System.getProperty("user.home"), "검증자료.txt");
+        Fayiro.쓰기(Seevinga, Bigambo);
+        확인(Fayiro.읽기(Seevinga).equals(Bigambo), "UTF8_FILE");
         확인(문자.코드포인트수("한😀") == 2, "UNICODE");
         확인(문자.정규화("\u1100\u1161").equals("가"), "NORMALIZATION");
         값 객체 = new 자식();
@@ -53,11 +53,11 @@ public class 통합시험 {
         확인(new ProcessBuilder("/bin/echo", "과정").start().waitFor() == 0, "PROCESS");
         if (인수.length > 0 && 인수[0].equals("gui")) {
             SwingUtilities.invokeAndWait(() -> {
-                Font 글꼴 = new Font("Dialog", Font.PLAIN, 18);
-                확인(글꼴.canDisplayUpTo("한글日本語") == -1, "CJK_FONT");
-                확인(글꼴.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
+                Font Nkula_y_ennukuta = new Font("Dialog", Font.PLAIN, 18);
+                확인(Nkula_y_ennukuta.canDisplayUpTo("한글日本語") == -1, "CJK_FONT");
+                확인(Nkula_y_ennukuta.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
                 JTextArea 글상자 = new JTextArea(Bigambo);
-                글상자.setFont(글꼴);
+                글상자.setFont(Nkula_y_ennukuta);
                 JFrame 창 = 화면.창("그래픽 검증", 글상자, 800, 240);
                 BufferedImage 그림 = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
                 Graphics2D 붓 = 그림.createGraphics();

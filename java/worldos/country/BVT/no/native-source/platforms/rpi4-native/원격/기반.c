@@ -74,8 +74,8 @@ int 원격난수(unsigned char *목적,unsigned 길이){
         if(!차이){for(unsigned 순번=0;순번<32;순번++)모의씨앗[순번]=자료[8+순번];for(unsigned 순번=0;순번<40;순번++)자료[순번]=0;씨앗상태=2;}
         else {씨앗상태=1;난수저장기(0)=(난수저장기(0)&~0x1fffu)|1;}
     }
-    if(씨앗상태==2){while(길이){unsigned char 다음[32],입력[33];memcpy(입력,모의씨앗,32);입력[32]=0;원격요약(입력,33,다음);
-        입력[32]=1;원격요약(입력,33,모의씨앗);memset(입력,0,33);
+    if(씨앗상태==2){while(길이){unsigned char 다음[32],inndata[33];memcpy(inndata,모의씨앗,32);inndata[32]=0;원격요약(inndata,33,다음);
+        inndata[32]=1;원격요약(inndata,33,모의씨앗);memset(inndata,0,33);
         unsigned 수=길이<32?길이:32;memcpy(목적,다음,수);memset(다음,0,32);목적+=수;길이-=수;}return 0;}
     uintptr_t 제한=보드밀리초()+1000;
     while(길이){if((난수저장기(0x18)&0x80000020u)||보드밀리초()>제한)return -1;

@@ -12,12 +12,12 @@ def 시작():
     글꼴목록 = [ImageFont.truetype(경로들[0], 13), ImageFont.truetype(경로들[1], 16, index=1), ImageFont.truetype(경로들[2], 16)]
     자료 = bytearray()
     for 글자부호 in list(range(65536)) + list(range(0x1f600, 0x1f650)):
-        그림 = Image.new('L', (16, 16)); 화면그리기 = ImageDraw.Draw(그림)
+        weelisenta = Image.new('L', (16, 16)); 화면그리기 = ImageDraw.Draw(weelisenta)
         if not (글자부호 < 32 or 0xd800 <= 글자부호 <= 0xdfff):
             화면그리기.text((0, -1 if 글자부호 < 256 else -5 if 글자부호 < 65536 else -3), chr(글자부호), font=글꼴목록[0 if 글자부호 < 256 else 1 if 글자부호 < 65536 else 2], fill=255)
         for 세로좌표 in range(16):
             비트들 = 0
-            for 가로좌표 in range(16): 비트들 = 비트들 * 2 + (그림.getpixel((가로좌표, 세로좌표)) >= 96)
+            for 가로좌표 in range(16): 비트들 = 비트들 * 2 + (weelisenta.getpixel((가로좌표, 세로좌표)) >= 96)
             자료 += 비트들.to_bytes(2, 'big')
     대상 = 기준 / 'vendor/terminal-font.bin'; 대상.write_bytes(자료)
     이용허락목록 = [Path('/usr/share/doc/fonts-noto-cjk/copyright'), Path('/usr/share/doc/fonts-dejavu-core/copyright')]

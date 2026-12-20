@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""배포 묶음에서 libassh/TinyCC를 교체하고 своє 커널을 пробувати_знову_значення 연결한다."""
+"""Розподіл 묶음에서 libassh/TinyCC를 교체하고 своє 커널을 пробувати_знову_значення 연결한다."""
 import argparse
 import hashlib
 import json
@@ -19,7 +19,7 @@ def Виконати_команда(Ігри_в_слова_Текст):
 def запустити():
     аналізатор_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     аналізатор_48ee4b1b.add_argument('--verify', action='store_true', help='원래 이미지와 동일한 SHA256인지 перевіряти')
-    аналізатор_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a використання_значення')
+    аналізатор_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 Змінити·컴파일한 libassh.a використання_значення')
     аналізатор_48ee4b1b.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 пробувати_знову_значення 컴파일하고 커널에 탑재')
     аналізатор_48ee4b1b.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
     аргументи = аналізатор_48ee4b1b.parse_args()
@@ -50,15 +50,15 @@ def запустити():
     if аргументи.tinycc:
         if not аргументи.sdk:
             аналізатор_48ee4b1b.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = аргументи.sdk.resolve()
-        산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
-        if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
+        розвиток = аргументи.sdk.resolve()
+        산술 = sorted((розвиток / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
+        if not 산술 or not (розвиток / 'usr/include/stdio.h').is_file():
             аналізатор_48ee4b1b.error('SDK must contain ARM64 musl headers and libgcc.a')
         설정시 = [вибране_значення for вибране_значення in Налаштування if вибране_значення != '-mgeneral-regs-only']
         місце_значення = 새묶음 / 'компілятор_інструмент.o'
         Виконати_команда([компілятор_інструмент] + 설정시 + ['-ffunction-sections', '-fdata-sections',
              '-I', Дії_корінь / '시언어번역기', '-I', Дії_корінь / 'vendor/tinycc', '-I', Дії_корінь / 'простір_користувача',
-             '-I', збирання / 'ccompiler', '-isystem', 개발 / 'usr/include', '-c', Дії_корінь / '시언어번역기/компілятор_інструмент.c', '-o', місце_значення])
+             '-I', збирання / 'ccompiler', '-isystem', розвиток / 'usr/include', '-c', Дії_корінь / '시언어번역기/компілятор_інструмент.c', '-o', місце_значення])
         Виконати_команда([Конектор, '--gc-sections', '-T', Дії_корінь / 'простір_користувача/схема_компонування.ld', '-z', 'max-page-size=4096',
              '-o', збирання / 'user/cc.elf', збирання / 'user/start.o', збирання / 'user/runtime.o', місце_значення] +
              [збирання / 'ccompiler' / (Назва + '.o') for Назва in ('загальномовне_середовище_виконання_опора', 'запустити', '미리번역', 'повернути_міст')] +

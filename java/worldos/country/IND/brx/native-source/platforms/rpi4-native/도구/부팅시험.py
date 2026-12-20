@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""실제 raspi4b 부팅, UART 입력, 재실행, framebuffer 픽셀을 검사한다."""
+"""실제 raspi4b 부팅, UART इनपुट_खालाम, 재실행, framebuffer 픽셀을 검사한다."""
 import hashlib
 import json
 from pathlib import Path
@@ -50,13 +50,13 @@ def 시작():
             # GTK 없는 현재 호스트에서도 VNC로 실제 GUI를 볼 수 있어야 한다.
             with socket.socket(socket.AF_UNIX) as 화면접속자:
                 화면접속자.settimeout(5); 화면접속자.connect(str(Path(작업경로) / 'vnc.sock'))
-                def 정확한값(크기):
-                    결과 = b''
-                    while len(결과) < 크기:
-                        조각 = 화면접속자.recv(크기 - len(결과))
+                def 정확한값(महर):
+                    फिथाय = b''
+                    while len(फिथाय) < महर:
+                        조각 = 화면접속자.recv(महर - len(फिथाय))
                         if not 조각: raise AssertionError('VNC disconnected')
-                        결과 += 조각
-                    return 결과
+                        फिथाय += 조각
+                    return फिथाय
                 assert 정확한값(12) == b'RFB 003.008\n'
                 화면접속자.sendall(b'RFB 003.008\n')
                 assert 1 in 정확한값(정확한값(1)[0]); 화면접속자.sendall(b'\x01')
@@ -87,9 +87,9 @@ def 시작():
                 실행과정.stdin.write(줄.encode('utf-8') + b'\n'); 실행과정.stdin.flush()
                 표시까지받기(안내문, 변위)
                 return bytes(대화기록[변위:])
-            def 편집(मुं, 내용, 취소=False):
+            def सुजु(मुं, थानाय_आयदा, 취소=False):
                 들어가기('edit ' + मुं, b'edit> ')
-                for 줄 in 내용.splitlines(): 들어가기(줄, b'edit> ')
+                for 줄 in थानाय_आयदा.splitlines(): 들어가기(줄, b'edit> ')
                 if 취소:
                     변위 = len(대화기록)
                     실행과정.stdin.write(b'\x03'); 실행과정.stdin.flush()
@@ -112,20 +112,20 @@ def 시작():
             셸('javac Hello.java', ['Compiled: Hello.class', 'exit 0'])
             셸('java Hello "한글 인수 😀"', ['안녕하세요 · 日本語 · العربية · 😀', 'square=49', '한글 인수 😀', 'exit 0'])
             셸('python --version', ['MicroPython 1.24.1', 'exit 0'])
-            셸('python hello.py', ['squares: [0, 1, 4, 9, 16, 25]', '한글 파일', 'exit 0'])
-            셸('cat python.txt', ['한글 파일'])
+            셸('python hello.py', ['squares: [0, 1, 4, 9, 16, 25]', '한글 फाइल', 'exit 0'])
+            셸('cat python.txt', ['한글 फाइल'])
             # The guest-produced .class must also pass the independent OpenJDK verifier.
             자바클래스 = 출력결과 / 'Hello.class'; 자바클래스.write_bytes(내려받기('Hello.class'))
             예상결과 = subprocess.check_output(['java', '-Xverify:all', '-cp', str(출력결과), 'Hello', '한글 인수 😀']).decode('utf-8')
             assert 예상결과.splitlines() == ['안녕하세요 · 日本語 · العربية · 😀', 'square=49', '한글 인수 😀'], 예상결과
-            편집('인사.java', 'public class 인사 { public static void main(String[] args) { int 값 = 7; System.out.println("한글=" + 값); } }')
+            सुजु('인사.java', 'public class 인사 { public static void main(String[] args) { int बेसेन = 7; System.out.println("한글=" + बेसेन); } }')
             셸('javac 인사.java', ['Compiled: 인사.class', 'exit 0'])
             셸('java 인사', ['한글=7', 'exit 0'])
             (출력결과 / '인사.class').write_bytes(내려받기('인사.class'))
             assert subprocess.check_output(['java', '-Xverify:all', '-cp', str(출력결과), '인사']).decode().strip() == '한글=7'
-            편집('Hello.java', 'broken', 취소=True)
+            सुजु('Hello.java', 'broken', 취소=True)
             셸('javac Hello.java', ['Compiled:', 'exit 0'])
-            편집('Broken.java', 'public class Broken { public static void main(String[] a) { int x = ; } }')
+            सुजु('Broken.java', 'public class Broken { public static void main(String[] a) { int x = ; } }')
             셸('javac Broken.java', ['javac error:', 'exit 1'])
             올리기('Broken.java', b'public class Broken { /*\xc0\xaf*/ }')
             셸('javac Broken.java', ['invalid UTF-8', 'exit 1'])
@@ -136,7 +136,7 @@ def 시작():
             올리기('Imported.class', (출력결과 / 'Imported.class').read_bytes())
             셸('java Imported', ['HOST CLASS 한글 😀', '81', 'exit 0'])
             셸('rm Imported.class', [])
-            편집('Loop.java', 'public class Loop { public static void main(String[] a) { while (true) {} } }')
+            सुजु('Loop.java', 'public class Loop { public static void main(String[] a) { while (true) {} } }')
             셸('javac Loop.java', ['Compiled:', 'exit 0'])
             응답자료 = 셸('java Loop', ['exit '])
             assert b'instruction limit' in 응답자료 or b'exit -1004' in 응답자료
@@ -170,16 +170,16 @@ jkoros.udp_close(a)
 jkoros.udp_close(b)
 print('PY GC UNICODE MPZ CLASS UDP OK')
 """
-            편집('checks.py', 파이썬검사)
+            सुजु('checks.py', 파이썬검사)
             셸('python checks.py', ['PY EXCEPTION OK', 'PY GC UNICODE MPZ CLASS UDP OK', 'exit 0'])
             셸('rm checks.py', [])
-            편집('helper.py', 'value = 321')
+            सुजु('helper.py', 'value = 321')
             셸("python -c 'import helper; print(helper.value)'", ['321', 'exit 0'])
             셸('rm helper.py', [])
             셸("python -c 'print(1 // 0)'", ['ZeroDivisionError', 'exit 1'])
             셸("python -c 'while True: pass'", ['exit -1004'])
             for 순번 in range(4):
-                셸('python hello.py', ['한글 파일', 'exit 0'])
+                셸('python hello.py', ['한글 फाइल', 'exit 0'])
                 셸('java Hello', ['square=49', 'exit 0'])
             # Import a normal SDK-built ELF, run it through the same MMU/ABI checks,
             # and reject a malformed file without losing the console.
@@ -192,7 +192,7 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             셸('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             그림경로 = 출력결과 / 'java-framebuffer'; 그림경로.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(기준 / 'dist/jkoros-native-korean.jar'), '-d', str(그림경로), str(기준 / '시험/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(기준 / 'dist/jkoros-native-korean.jar'), '-d', str(그림경로), str(기준 / '시험/Java/화면시험.java')])
             올리기('화면시험.class', (그림경로 / '화면시험.class').read_bytes())
             셸('java 화면시험', ['화면 범위 거부', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             셸('rm 화면시험.class', [])

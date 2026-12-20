@@ -23,7 +23,7 @@ void *memset(void *ҷои_таъинот_қимат, int қимат, size_t 바�
 }
 int putchar(int 문자) { unsigned char қимат = 문자; return write(1, &қимат, 1) == 1 ? қимат : EOF; }
 int puts(const char *сатр_қимат_6ca8363c) {
-    size_t дарозӣ_қимат = strlen(сатр_қимат_6ca8363c), 위치 = 0;
-    while (위치 < дарозӣ_қимат) { ssize_t 결과 = write(1, сатр_қимат_6ca8363c + 위치, дарозӣ_қимат - 위치); if (결과 <= 0) return EOF; 위치 += 결과; }
+    size_t дарозӣ_қимат = strlen(сатр_қимат_6ca8363c), макон = 0;
+    while (макон < дарозӣ_қимат) { ssize_t натиҷа = write(1, сатр_қимат_6ca8363c + макон, дарозӣ_қимат - макон); if (натиҷа <= 0) return EOF; макон += натиҷа; }
     return putchar('\n') == EOF ? EOF : 0;
 }

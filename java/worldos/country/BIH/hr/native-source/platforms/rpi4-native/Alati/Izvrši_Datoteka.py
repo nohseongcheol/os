@@ -30,7 +30,7 @@ def Pokreni():
     if područje_VALUE not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         analizator.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(argument_ARRAY.arguments) > 7 or any(len(niz_podaci.encode('utf-8')) > 255 or '\n' in niz_podaci or '\r' in niz_podaci for niz_podaci in argument_ARRAY.arguments):
-        analizator.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        analizator.error('인수는 Maksimum 7개, 각각 UTF-8 255바이트 이하입니다.')
     Mogućnosti = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if argument_ARRAY.vnc: Mogućnosti += ['-vnc', argument_ARRAY.vnc]
     Proces = subprocess.Popen(Naredba() + Mogućnosti, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
@@ -64,7 +64,7 @@ def Pokreni():
         Datoteka_Popis = [(artikl_COUNT, odredište_podaci) for artikl_COUNT, odredište_podaci in Datoteka_Popis if artikl_COUNT != Ime] + [(Ime, podaci)]
         for Prijenos_naziv_3f24218e, Prijenos_podaci in Datoteka_Popis:
             if len(Prijenos_podaci) > 16384 or len(Prijenos_naziv_3f24218e.encode('utf-8')) > 63 or '\n' in Prijenos_naziv_3f24218e or '\r' in Prijenos_naziv_3f24218e:
-                raise ValueError('dodati_unos 파일의 Ime/Veličina 제한 초과: ' + Prijenos_naziv_3f24218e)
+                raise ValueError('dodati_unos 파일의 Ime/Veličina Ograničenje 초과: ' + Prijenos_naziv_3f24218e)
             slati('load ' + shlex.quote(Prijenos_naziv_3f24218e), b'hex> ')
             for 순번 in range(0, len(Prijenos_podaci), 64): slati(Prijenos_podaci[순번:순번+64].hex(), b'hex> ')
             if b'LOADED' not in slati('.'): raise RuntimeError('upload failed: ' + Prijenos_naziv_3f24218e)

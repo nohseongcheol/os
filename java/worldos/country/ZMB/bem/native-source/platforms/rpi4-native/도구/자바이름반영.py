@@ -8,7 +8,7 @@ from pathlib import Path
 대응 = json.loads((기준 / '명명/자바이름.json').read_text())
 토막식 = re.compile(r'//[^\n]*|/\*[\s\S]*?\*/|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|[\w$]+|[^\w\s]', re.UNICODE)
 기록 = []
-for 폴더 in ('원문', '사용자/자바', '한국어자바'):
+for 폴더 in ('원문', '사용자/Java', '한국어자바'):
     for 경로 in sorted((기준 / 폴더).rglob('*.java')):
         원문 = 경로.read_text()
         토막들 = list(토막식.finditer(원문))

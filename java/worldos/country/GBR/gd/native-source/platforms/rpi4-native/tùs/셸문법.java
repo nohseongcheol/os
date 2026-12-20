@@ -1,10 +1,10 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 /** 제한된 eadar_ghnìomhach slige 문법. 파이프는 순차 gnìomhaich_àithne, 환경은 같은 셸에서 공유한다. */
 public final class 셸문법 {
-    static int[] tùs = new int[4 * 4096], 종류 = new int[4 * 128], ruith = new int[4 * 128], 끝 = new int[4 * 128];
+    static int[] tùs = new int[4 * 4096], clò = new int[4 * 128], ruith = new int[4 * 128], 끝 = new int[4 * 128];
     static int[] 변수이름 = new int[16 * 32], 변수값 = new int[16 * 256], 이름길이 = new int[16], VALUE_faid = new int[16];
     static int[] sgriobt_VALUE = new int[4 * 16384];
-    static int cor_VALUE, 깊이, 쓴수;
+    static int cor_VALUE, Doimhne, 쓴수;
     static boolean 연결중, sgriobt_crìochnaich, leudachan_mearachd;
     static boolean ainm_caractar(int còd_a_charactair) { return còd_a_charactair >= 'a' && còd_a_charactair <= 'z' || còd_a_charactair >= 'A' && còd_a_charactair <= 'Z' || còd_a_charactair == '_' || còd_a_charactair >= 128; }
     static boolean 이름뒤(int còd_a_charactair) { return ainm_caractar(còd_a_charactair) || còd_a_charactair >= '0' && còd_a_charactair <= '9'; }
@@ -39,16 +39,16 @@ public final class 셸문법 {
                     if (수치) { Mearachd("번호를 지정한 faidhle 서술자 I_O 전환은 지원하지 않습니다"); return -1; }
                 }
             }
-            종류[caractar_sònraichte + 총수] = 자료종류; ruith[caractar_sònraichte + 총수] = Start_suidhich; 끝[caractar_sònraichte + 총수] = 현재자리; 총수++;
+            clò[caractar_sònraichte + 총수] = 자료종류; ruith[caractar_sònraichte + 총수] = Start_suidhich; 끝[caractar_sònraichte + 총수] = 현재자리; 총수++;
         }
         boolean 낱말 = false;
         for (int lùb_INDEX = 0; lùb_INDEX < 총수; lùb_INDEX++) {
-            int 임시값 = 종류[caractar_sònraichte + lùb_INDEX];
+            int 임시값 = clò[caractar_sònraichte + lùb_INDEX];
             if (임시값 == 0) 낱말 = true;
-            else if (임시값 >= 5) { if (++lùb_INDEX == 총수 || 종류[caractar_sònraichte + lùb_INDEX] != 0) { Mearachd("I_O 전환에 faidhle 이름이 필요합니다"); return -1; } }
+            else if (임시값 >= 5) { if (++lùb_INDEX == 총수 || clò[caractar_sònraichte + lùb_INDEX] != 0) { Mearachd("I_O 전환에 faidhle 이름이 필요합니다"); return -1; } }
             else { if (!낱말 || lùb_INDEX == 총수 - 1 && 임시값 != 1) { Mearachd("명령이 빠졌습니다"); return -1; } 낱말 = false; }
         }
-        if (총수 > 0 && !낱말 && 종류[caractar_sònraichte + 총수 - 1] != 1) { Mearachd("명령이 빠졌습니다"); return -1; }
+        if (총수 > 0 && !낱말 && clò[caractar_sònraichte + 총수 - 1] != 1) { Mearachd("명령이 빠졌습니다"); return -1; }
         return 총수;
     }
     static boolean 구간말(int[] dàta_ARRAY, int ionadail_Start, int cur_a_steach_COUNT, String caractar_suidhich) {
@@ -58,7 +58,7 @@ public final class 셸문법 {
         if (쓴수 >= 명령해석기.tòcan_VALUE.length) { if (!leudachan_mearachd) Mearachd("변수를 펼친 명령이 너무 깁니다"); leudachan_mearachd = true; return; }
         명령해석기.tòcan_VALUE[쓴수++] = baidht_dàta;
     }
-    static void 변수(int[] dàta_ARRAY, int Start_suidhich, int cur_a_steach_COUNT) {
+    static void Caochladair(int[] dàta_ARRAY, int Start_suidhich, int cur_a_steach_COUNT) {
         if (구간말(dàta_ARRAY, Start_suidhich, cur_a_steach_COUNT, "PWD")) { 넣기('/'); for (int lùb_INDEX = 0; lùb_INDEX < cuimhne_faidhlichean.현재길이; lùb_INDEX++) 넣기(cuimhne_faidhlichean.현재[lùb_INDEX]); return; }
         if (구간말(dàta_ARRAY, Start_suidhich, cur_a_steach_COUNT, "HOME")) { 넣기('/'); return; }
         if (구간말(dàta_ARRAY, Start_suidhich, cur_a_steach_COUNT, "?")) {
@@ -85,7 +85,7 @@ public final class 셸문법 {
                 else while (읽는자리 < crìochnaich_suidhich && 이름뒤(tùs[BASE_suidhich + 읽는자리])) 읽는자리++;
                 if (중괄호자리 && (읽는자리 == crìochnaich_suidhich || tùs[BASE_suidhich + 읽는자리] != '}')) { Mearachd("변수의 중괄호가 닫히지 않았습니다"); return false; }
                 if (읽는자리 == 처음자리 && !중괄호자리) { 넣기('$'); continue; }
-                변수(tùs, BASE_suidhich + 처음자리, 읽는자리 - 처음자리); if (중괄호자리) 읽는자리++; continue;
+                Caochladair(tùs, BASE_suidhich + 처음자리, 읽는자리 - 처음자리); if (중괄호자리) 읽는자리++; continue;
             }
             넣기(còd_a_charactair);
         }
@@ -126,17 +126,17 @@ public final class 셸문법 {
         int 읽는자리 = 0, 조건성립 = 1;
         while (읽는자리 < 총수) {
             int buidheann_crìochnaich = 읽는자리;
-            while (buidheann_crìochnaich < 총수 && (종류[중첩깊이 * 128 + buidheann_crìochnaich] == 0 || 종류[중첩깊이 * 128 + buidheann_crìochnaich] >= 4)) buidheann_crìochnaich++;
+            while (buidheann_crìochnaich < 총수 && (clò[중첩깊이 * 128 + buidheann_crìochnaich] == 0 || clò[중첩깊이 * 128 + buidheann_crìochnaich] >= 4)) buidheann_crìochnaich++;
             boolean gnìomhaich = 조건성립 == 1 || 조건성립 == 2 && cor_VALUE == 0 || 조건성립 == 3 && cor_VALUE != 0;
             if (gnìomhaich) {
                 boolean 이전자리 = false;
                 while (읽는자리 < buidheann_crìochnaich) {
-                    int air_adhart_suidhich = 읽는자리; while (air_adhart_suidhich < buidheann_crìochnaich && 종류[중첩깊이 * 128 + air_adhart_suidhich] != 4) air_adhart_suidhich++;
+                    int air_adhart_suidhich = 읽는자리; while (air_adhart_suidhich < buidheann_crìochnaich && clò[중첩깊이 * 128 + air_adhart_suidhich] != 4) air_adhart_suidhich++;
                     boolean CONNECT_sruth = air_adhart_suidhich < buidheann_crìochnaich; int 입력쪽 = -1, 출력쪽 = -1, 출력방식 = 0;
                     명령해석기.tòcan_COUNT = 0; 쓴수 = 0; leudachan_mearachd = false;
                     for (int lùb_INDEX = 읽는자리; lùb_INDEX < air_adhart_suidhich; lùb_INDEX++) {
-                        int 자료종류 = 종류[중첩깊이 * 128 + lùb_INDEX];
-                        if (자료종류 >= 5) { if (자료종류 == 7) { if (입력쪽 >= 0) { Mearachd("입력 전환이 겹쳤습니다"); return; } 입력쪽 = ++lùb_INDEX; } else { if (출력쪽 >= 0) { Mearachd("출력 전환이 겹쳤습니다"); return; } 출력쪽 = ++lùb_INDEX; 출력방식 = 자료종류; } continue; }
+                        int 자료종류 = clò[중첩깊이 * 128 + lùb_INDEX];
+                        if (자료종류 >= 5) { if (자료종류 == 7) { if (입력쪽 >= 0) { Mearachd("Innteart 전환이 겹쳤습니다"); return; } 입력쪽 = ++lùb_INDEX; } else { if (출력쪽 >= 0) { Mearachd("às_chur 전환이 겹쳤습니다"); return; } 출력쪽 = ++lùb_INDEX; 출력방식 = 자료종류; } continue; }
                         if (명령해석기.tòcan_COUNT == 32) { Mearachd("인수가 너무 많습니다"); return; }
                         int argamaid_INDEX = 명령해석기.tòcan_COUNT++; 명령해석기.시작점[argamaid_INDEX] = 쓴수;
                         if (!Word_VALUE(lùb_INDEX, 중첩깊이)) return;
@@ -155,7 +155,7 @@ public final class 셸문법 {
                         if (입출력바꿈 == 0) 셸입출력.입력파일 = 처리값; else 셸입출력.faidhle_às_chuir = 처리값;
                     }
                     셸입출력.Ceadaich_eadar_ghnìomhach = 중첩깊이 == 0 && 읽는자리 == 0 && air_adhart_suidhich == 총수;
-                    깊이 = 중첩깊이; 명령해석기.tomhas = 0; bòrd.입출력전환(1);
+                    Doimhne = 중첩깊이; 명령해석기.tomhas = 0; bòrd.입출력전환(1);
                     명령해석기.àithne();
                     bòrd.tèirmineal(3);
                     int 반환값 = 명령해석기.tomhas, sruth_mearachd = 셸입출력.fàilligeadh_VALUE;
@@ -166,13 +166,13 @@ public final class 셸문법 {
                     이전자리 = true; 읽는자리 = air_adhart_suidhich + 1;
                 }
             }
-            if (buidheann_crìochnaich < 총수) 조건성립 = 종류[중첩깊이 * 128 + buidheann_crìochnaich];
+            if (buidheann_crìochnaich < 총수) 조건성립 = clò[중첩깊이 * 128 + buidheann_crìochnaich];
             읽는자리 = buidheann_crìochnaich + 1;
         }
     }
     static void gnìomhaich_faidhle() {
-        if (명령해석기.tòcan_COUNT != 2 || 깊이 >= 3) { 명령해석기.tomhas = 2; 단말.sgrìobh("사용법: sh faidhle (중첩 깊이 <= 3)\n"); return; }
-        int 중첩깊이 = 깊이 + 1, 처리값 = 명령해석기.Slighe(1); if (처리값 >= 0) 처리값 = cuimhne_faidhlichean.fosgail(0);
+        if (명령해석기.tòcan_COUNT != 2 || Doimhne >= 3) { 명령해석기.tomhas = 2; 단말.sgrìobh("사용법: sh faidhle (중첩 Doimhne <= 3)\n"); return; }
+        int 중첩깊이 = Doimhne + 1, 처리값 = 명령해석기.Slighe(1); if (처리값 >= 0) 처리값 = cuimhne_faidhlichean.fosgail(0);
         if (처리값 < 0) { 명령해석기.Mearachd(처리값); return; }
         int cur_a_steach_COUNT = 0, baidht_dàta;
         while ((baidht_dàta = cuimhne_faidhlichean.읽기(처리값)) != 256 && baidht_dàta >= 0 && cur_a_steach_COUNT < 16384) sgriobt_VALUE[중첩깊이 * 16384 + cur_a_steach_COUNT++] = baidht_dàta;
@@ -182,6 +182,6 @@ public final class 셸문법 {
             int 유효길이 = crìochnaich_suidhich - 읽는자리; if (유효길이 > 0 && sgriobt_VALUE[중첩깊이 * 16384 + crìochnaich_suidhich - 1] == 13) 유효길이--;
             gnìomhaich_àithne(sgriobt_VALUE, 중첩깊이 * 16384 + 읽는자리, 유효길이, 중첩깊이); 읽는자리 = crìochnaich_suidhich + 1;
         }
-        명령해석기.tomhas = cor_VALUE; sgriobt_crìochnaich = false; 깊이 = 중첩깊이 - 1;
+        명령해석기.tomhas = cor_VALUE; sgriobt_crìochnaich = false; Doimhne = 중첩깊이 - 1;
     }
 }

@@ -23,6 +23,6 @@ suomi·표준 구조체는 16바이트 ABI 배치를 공유하지만 서로 다�
 lwIP TCP/UDP와 QEMU UART SLIP 연결을 사용한다. todellinen_data Pi 4 GENET 드라이버는 미지원이다.
 소켓도 todellinen_data funktio_ARVO `Sulje_Tiedosto`로 닫는다.
 
-[사용법·구조·한계](../../platforms/rpi4-native/README.md), [käyttäjätila ABI](../../platforms/rpi4-native/USER-ABI.md), [EL0 C++ tiedoston_nimi 예제](../../platforms/rpi4-native/käyttäjätila/Tiedostoesimerkki.cpp), [UDP 루프백 예제](../../platforms/rpi4-native/käyttäjätila/통신예제.cpp), [기존 ydin_ARVO 내부 호출 testit](../../platforms/rpi4-native/testit/Tiedosto_Puhelut.cpp)을 참고한다.
+[사용법·구조·한계](../../platforms/rpi4-native/README.md), [käyttäjätila ABI](../../platforms/rpi4-native/USER-ABI.md), [EL0 C++ tiedoston_nimi esimerkki](../../platforms/rpi4-native/käyttäjätila/Tiedostoesimerkki.cpp), [UDP 루프백 esimerkki](../../platforms/rpi4-native/käyttäjätila/통신예제.cpp), [기존 ydin_ARVO 내부 호출 testit](../../platforms/rpi4-native/testit/Tiedosto_Puhelut.cpp)을 참고한다.
 
-C11/C++11의 한글 tunniste_ARVO·헤더 käyttö_ARVO, SDK kääntää_Järjestelmä, ELF 업로드·Suorita_komento, VIRHE/부분 I_O 처리는 [한글 kehitystuote 매뉴얼](../../platforms/rpi4-native/DEVELOPMENT-KO.md)에 정리했다. [C 연결형 통신 예제](../../platforms/rpi4-native/예제/한글코딩/virta_ARVO.c)도 제공한다.
+C11/C++11의 한글 tunniste_ARVO·헤더 käyttö_ARVO, SDK kääntää_Järjestelmä, ELF 업로드·Suorita_komento, VIRHE/부분 I_O 처리는 [한글 kehitystuote 매뉴얼](../../platforms/rpi4-native/DEVELOPMENT-KO.md)에 정리했다. [C 연결형 kommunikaatio esimerkki](../../platforms/rpi4-native/esimerkki/한글코딩/virta_ARVO.c)도 제공한다.

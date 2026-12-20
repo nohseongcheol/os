@@ -1,179 +1,71 @@
 /* tiếngViệt câyNguồn 이름과 기존 máy nốiKết giáTrịQuyƯớc. 자동 sinh: cáchĐặtTên/cácTênC.json */
 #ifndef đầuMụcCácTênLiênKếtMáyBảnĐịa
 #define đầuMụcCácTênLiênKếtMáyBảnĐịa
-#define bắtĐầuDãyĐốiSốBoMạch board_args_begin
-#define byteDãyĐốiSốBoMạch board_args_byte
-#define kênhBoMạch board_channel
-#define mứcNgoạiLệBoMạch board_el
-#define ngoạiLệBoMạch board_exception
-#define bộĐệmKhungBoMạch board_framebuffer
-#define fTPBoMạch board_ftp
-#define lấyKýTựBoMạch board_getc
-#define khởiTạoGọnBoMạch board_init
-#define miliGiâyGọnBoMạch board_millis
-#define điểmẢnhBoMạch board_pixel
-#define đặtKýTựBoMạch board_putc
-#define lấyKýTựThôBoMạch board_raw_getc
-#define dừngBoMạch board_stop
-#define cácLuồngBoMạch board_streams
-#define tạoTácVụBoMạch board_task_create
-#define trạngTháiTácVụBoMạch board_task_state
-#define thiếtBịCuốiBoMạch board_terminal
-#define điềuKhiểnNgườiDùngBoMạch board_user_control
-#define tệpNgườiDùngBoMạch board_user_file
-#define tệpLinuxNgườiDùngBoMạch board_user_linux_file
-#define chạyNgườiDùngBoMạch board_user_run
-#define thẩmĐịnhNgườiDùngBoMạch board_user_validate
-#define nhườngBoMạch board_yield
-#define đầuRaC cc_output
-#define chuyểnNgữCảnh context_switch
-#define thửCácChươngTrìnhCộngCộng cpp_test
-#define điềuKhiểnChuyểnGiaoTệp ftp_control
-#define xemXétChuyểnGiaoTệp ftp_poll
-#define gọiThựcHiệnMànHình gui_call
-#define nhấnMànHình gui_key
-#define conTrỏMànHình gui_pointer
-#define mànHìnhVẽLại gui_redraw
-#define khởiTạoMànHình gui_reset
-#define vănBảnMànHình gui_text
-#define hiệnĐượcMànHình gui_visible
-#define nguồnBiênDịchTrướcJava jaot_source
-#define chínhJAR jar_main
-#define mởJAR jar_open
-#define đọcJAR jar_read
-#define mảngJava jarray
-#define mụcJava java_entry
-#define tácVụJava java_task
-#define chiaJava jdivide
-#define thấtBạiJava jfail
-#define đọcTệpJava jfread
-#define byteMụcHệTệpJava jfs_entry_byte
-#define sốLượngMụcHệTệpJava jfs_entry_count
-#define độDàiMụcHệTệpJava jfs_entry_length
-#define cỡMụcHệTệpJava jfs_entry_size
-#define ghiTệpJava jfwrite
-#define bắtChạyĐườngDẫnJava jfs_path_start
-#define byteĐườngDẫnJava jfs_path_byte
-#define thưMụcTạoJava jfs_mkdir
-#define thưMụcGỡJava jfs_rmdir
-#define loạiMụcJava jfs_kind
-#define chỉSốJava jindex
-#define độDàiJava jlength
-#define địaChỉMạngVòngJava jloopnet_address
-#define ràngBuộcMạngVòngJava jloopnet_bind
-#define đóngMạngVòngJava jloopnet_close
-#define đốiTácMạngVòngJava jloopnet_peer
-#define cổngMạngVòngJava jloopnet_port
-#define nhậnGọnMạngVòngJava jloopnet_recv
-#define gửiMạngVòngJava jloopnet_send
-#define ổCắmMạngMạngVòngJava jloopnet_socket
-#define chấpNhậnLuồngVòngJava jloopstream_accept
-#define ràngBuộcLuồngVòngJava jloopstream_bind
-#define đóngLuồngVòngJava jloopstream_close
-#define kếtNốiLuồngVòngJava jloopstream_connect
-#define tạoLuồngVòngJava jloopstream_create
-#define lắngNgheLuồngVòngJava jloopstream_listen
-#define đốiTácLuồngVòngJava jloopstream_peer
-#define cổngLuồngVòngJava jloopstream_port
-#define đọcLuồngVòngJava jloopstream_read
-#define ghiLuồngVòngJava jloopstream_write
-#define địaChỉMạngJava jnet_address
-#define ràngBuộcMạngJava jnet_bind
-#define đóngMạngJava jnet_close
-#define lấyMạngJava jnet_get
-#define đốiTácMạngJava jnet_peer
-#define cổngMạngJava jnet_port
-#define đặtMạngJava jnet_put
-#define nhậnGọnMạngJava jnet_recv
-#define từXaMạngJava jnet_remote
-#define gửiMạngJava jnet_send
-#define ổCắmMạngMạngJava jnet_socket
-#define giáTrịLấyĐỉnhJava jpop
-#define inJava jprint
-#define đẩyJava jpush
-#define đầuVàoVỏLệnhJava jshell_input
-#define tươngTácVỏLệnhJava jshell_interactive
-#define đầuRaVỏLệnhJava jshell_output
-#define chấpNhậnLuồngJava jstream_accept
-#define địaChỉLuồngJava jstream_address
-#define ràngBuộcLuồngJava jstream_bind
-#define đóngLuồngJava jstream_close
-#define kếtNốiLuồngJava jstream_connect
-#define tạoLuồngJava jstream_create
-#define lắngNgheLuồngJava jstream_listen
-#define đốiTácLuồngJava jstream_peer
-#define cổngLuồngJava jstream_port
-#define đọcLuồngJava jstream_read
-#define ghiLuồngJava jstream_write
-#define dừngKhẩnNhân kernel_panic
-#define chấpNhậnMạngGọn net_accept
-#define ràngBuộcMạngGọn net_bind
-#define đóngMạng net_close
-#define kếtNốiMạngGọn net_connect
-#define lắngNgheMạngGọn net_listen
-#define địaChỉĐốiTácMạngGọn net_peer_address
-#define sốCổngĐốiTác net_peer_port
-#define sốCổngMạng net_port
-#define đọcMạngGọn net_read
-#define nhậnĐiệnDữLiệu net_recvfrom
-#define địaChỉỔCắmMạngDùngLại net_reuse
-#define gửiĐiệnDữLiệu net_sendto
-#define tạoĐiểmCuốiỔCắmMạng net_socket
-#define ghiMạngGọn net_write
-#define chuẩnBịMạng network_init
-#define xemXétMạng network_poll
-#define byteThiếtBịCuối terminal_byte
-#define phôngChữThiếtBịCuối terminal_font
-#define hìnhChữThiếtBịCuối terminal_glyph
-#define phímTắtThiếtBịCuối terminal_hotkey
-#define chếĐộĐầuVàoThiếtBịCuối terminal_input_mode
-#define đangChờThiếtBịCuối terminal_pending
-#define conTrỏThiếtBịCuối terminal_pointer
-#define sốĐốiSốCôngCụ tool_argc
-#define đốiSốCôngCụ tool_argument
-#define kýTựCôngCụ tool_character
-#define đóngCôngCụ tool_close
-#define kếtNốiCôngCụ tool_connect
-#define chờĐồHọaCôngCụ tool_graphics_wait
-#define giaoDiệnĐồHọaCôngCụ tool_gui
-#define vănBảnGiaoDiệnĐồHọaCôngCụ tool_gui_text
-#define loạiCôngCụ tool_kind
-#define miliGiâyGọnCôngCụ tool_millis
-#define mởCôngCụ tool_open
-#define inCôngCụ tool_print
-#define đọcCôngCụ tool_read
-#define byteĐọcCôngCụ tool_read_byte
-#define hìnhChữNhậtCôngCụ tool_rectangle
-#define luồngCôngCụ tool_stream
-#define mởUDPCôngCụ tool_udp_open
-#define cổngUDPCôngCụ tool_udp_port
-#define nhậnGọnUDPCôngCụ tool_udp_recv
-#define gửiUDPCôngCụ tool_udp_send
-#define địaChỉGửiUDPCôngCụ tool_udp_send_address
-#define ghiCôngCụ tool_write
-#define byteGhiCôngCụ tool_write_byte
-#define vàoNgườiDùng user_enter
-#define ngoạiLệNgườiDùng user_exception
-#define lưuDấuPhẩyĐộngGọnNgườiDùng user_fp_save
-#define tiếpDiễnNgườiDùng user_resume
-#define trảVềNgườiDùng user_return
-#define bắtChạyNgườiDùng user_start
-#define khởiTạoGọnHệThốngNgườiDùng user_system_init
-#define eLFThẩmĐịnhNgườiDùng user_validate_elf
-#define traCứuBộNhớBiênDịchTrước aot_heap_info
-#define ĐỉnhNgănXếp __stack_top
-#define đọcBộĐệmKhungBoMạch board_framebuffer_read
-#define ghiBộĐệmKhungBoMạch board_framebuffer_write
-#define chuẩnBịVẽJava jdraw_prepare
-#define kếtThúcVẽJava jdraw_end
-#define hìnhChữNhậtVẽJava jdraw_rectangle
-#define conTrỏVẽJava jdraw_pointer
-#define rộngVẽJava jdraw_width
-#define caoVẽJava jdraw_height
-#define thấpSốLượngVẽJava jdraw_count_low
-#define caoTrênSốLượngVẽJava jdraw_count_high
-#define cắtXénVẽJava jdraw_clip
-#define giáTrịCắtXénVẽJava jdraw_clip_value
-#define bắtĐầuVẽJava jdraw_begin
-#define điểmẢnhVẽJava jdraw_pixel
+
+#pragma redefine_extname chuyểnNgữCảnh context_switch
+
+#pragma redefine_extname mụcJava java_entry
+#pragma redefine_extname tácVụJava java_task
+
+#pragma redefine_extname byteMụcHệTệpJava jfs_entry_byte
+#pragma redefine_extname sốLượngMụcHệTệpJava jfs_entry_count
+#pragma redefine_extname độDàiMụcHệTệpJava jfs_entry_length
+#pragma redefine_extname cỡMụcHệTệpJava jfs_entry_size
+
+#pragma redefine_extname bắtChạyĐườngDẫnJava jfs_path_start
+#pragma redefine_extname byteĐườngDẫnJava jfs_path_byte
+#pragma redefine_extname thưMụcTạoJava jfs_mkdir
+#pragma redefine_extname thưMụcGỡJava jfs_rmdir
+#pragma redefine_extname loạiMụcJava jfs_kind
+
+#pragma redefine_extname địaChỉMạngVòngJava jloopnet_address
+#pragma redefine_extname ràngBuộcMạngVòngJava jloopnet_bind
+#pragma redefine_extname đóngMạngVòngJava jloopnet_close
+#pragma redefine_extname đốiTácMạngVòngJava jloopnet_peer
+#pragma redefine_extname cổngMạngVòngJava jloopnet_port
+#pragma redefine_extname nhậnGọnMạngVòngJava jloopnet_recv
+#pragma redefine_extname gửiMạngVòngJava jloopnet_send
+#pragma redefine_extname ổCắmMạngMạngVòngJava jloopnet_socket
+#pragma redefine_extname chấpNhậnLuồngVòngJava jloopstream_accept
+#pragma redefine_extname ràngBuộcLuồngVòngJava jloopstream_bind
+#pragma redefine_extname đóngLuồngVòngJava jloopstream_close
+#pragma redefine_extname kếtNốiLuồngVòngJava jloopstream_connect
+#pragma redefine_extname tạoLuồngVòngJava jloopstream_create
+#pragma redefine_extname lắngNgheLuồngVòngJava jloopstream_listen
+#pragma redefine_extname đốiTácLuồngVòngJava jloopstream_peer
+#pragma redefine_extname cổngLuồngVòngJava jloopstream_port
+#pragma redefine_extname đọcLuồngVòngJava jloopstream_read
+#pragma redefine_extname ghiLuồngVòngJava jloopstream_write
+
+#pragma redefine_extname lấyMạngJava jnet_get
+
+#pragma redefine_extname đặtMạngJava jnet_put
+
+#pragma redefine_extname đầuVàoVỏLệnhJava jshell_input
+#pragma redefine_extname tươngTácVỏLệnhJava jshell_interactive
+#pragma redefine_extname đầuRaVỏLệnhJava jshell_output
+
+#pragma redefine_extname phôngChữThiếtBịCuối terminal_font
+
+#pragma redefine_extname vàoNgườiDùng user_enter
+
+#pragma redefine_extname lưuDấuPhẩyĐộngGọnNgườiDùng user_fp_save
+#pragma redefine_extname tiếpDiễnNgườiDùng user_resume
+#pragma redefine_extname trảVềNgườiDùng user_return
+
+#pragma redefine_extname traCứuBộNhớBiênDịchTrước aot_heap_info
+#pragma redefine_extname ĐỉnhNgănXếp __stack_top
+
+#pragma redefine_extname chuẩnBịVẽJava jdraw_prepare
+#pragma redefine_extname kếtThúcVẽJava jdraw_end
+#pragma redefine_extname hìnhChữNhậtVẽJava jdraw_rectangle
+#pragma redefine_extname conTrỏVẽJava jdraw_pointer
+#pragma redefine_extname rộngVẽJava jdraw_width
+#pragma redefine_extname caoVẽJava jdraw_height
+#pragma redefine_extname thấpSốLượngVẽJava jdraw_count_low
+#pragma redefine_extname caoTrênSốLượngVẽJava jdraw_count_high
+#pragma redefine_extname cắtXénVẽJava jdraw_clip
+#pragma redefine_extname giáTrịCắtXénVẽJava jdraw_clip_value
+#pragma redefine_extname bắtĐầuVẽJava jdraw_begin
+#pragma redefine_extname điểmẢnhVẽJava jdraw_pixel
 #endif

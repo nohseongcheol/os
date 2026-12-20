@@ -117,10 +117,10 @@ def ማስኬጃ():
                 የተመረጠ_እሴት.close()
                 if በይነተገናኝ_ክፍለ_ጊዜ.poll() is None:በይነተገናኝ_ክፍለ_ጊዜ.kill();በይነተገናኝ_ክፍለ_ጊዜ.wait()
             ዘገባ_እሴት['checks'].append('SSH interactive terminal request, command, Ctrl-D disconnect')
-            def 정확히(መገናኛ, 수):
+            def 정확히(መገናኛ, ቁጥር):
                 ውሂብ=bytearray()
-                while len(ውሂብ)<수:
-                    덩이=መገናኛ.recv(수-len(ውሂብ))
+                while len(ውሂብ)<ቁጥር:
+                    덩이=መገናኛ.recv(ቁጥር-len(ውሂብ))
                     if not 덩이: raise AssertionError('RFB EOF')
                     ውሂብ.extend(덩이)
                 return bytes(ውሂብ)
@@ -130,7 +130,7 @@ def ማስኬጃ():
                 መገናኛ.sendall(b'RFB 003.008\n');assert 정확히(መገናኛ,2)==b'\x01\x02'
                 መገናኛ.sendall(b'\x02');ተግዳሮት_እሴት=정확히(መገናኛ,16)
                 입력암호=የይለፍ_ቃል_እሴት.encode('ascii')[:8].ljust(8, b'\0')
-                열쇠=bytes(int('{:08b}'.format(수)[::-1],2) for 수 in 입력암호)
+                열쇠=bytes(int('{:08b}'.format(ቁጥር)[::-1],2) for ቁጥር in 입력암호)
                 መገናኛ.sendall(DES.new(열쇠,DES.MODE_ECB).encrypt(ተግዳሮት_እሴት))
                 ዞን_እሴት=struct.unpack('!I',정확히(መገናኛ,4))[0]
                 return መገናኛ,ዞን_እሴት
@@ -139,22 +139,22 @@ def ማስኬጃ():
             ዘገባ_እሴት['checks'].append('VNC incorrect password rejected')
             መገናኛ,ዞን_እሴት=화면인증(ማሰናጃዎች['vnc_password']);assert ዞን_እሴት==0
             with መገናኛ:
-                መገናኛ.sendall(b'\x01');초기=정확히(መገናኛ,24);너비,높이=struct.unpack('!HH',초기[:4]);ስም=정확히(መገናኛ,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==ስም
-                def 화면(증분=0):
-                    መገናኛ.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(መገናኛ,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    ስዕል_እሴት=bytearray(너비*높이*4)
-                    for _ in range(수):
-                        ኤክስ_አስተባባሪ,세로좌표,영역너비,영역높이,ስልት_ሁነታ=struct.unpack('!HHHHi',정확히(መገናኛ,12));assert ስልት_ሁነታ==0 and ኤክስ_አስተባባሪ+영역너비<=너비 and 세로좌표+영역높이<=높이
+                መገናኛ.sendall(b'\x01');초기=정확히(መገናኛ,24);ስፋት,ቁመት=struct.unpack('!HH',초기[:4]);ስም=정확히(መገናኛ,struct.unpack('!I',초기[20:24])[0])
+                assert (ስፋት,ቁመት)==(640,480) and b'jkoros native'==ስም
+                def እስክሪን(증분=0):
+                    መገናኛ.sendall(struct.pack('!BBHHHH',3,증분,0,0,ስፋት,ቁመት));머리=정확히(መገናኛ,4);ቁጥር=struct.unpack('!H',머리[2:])[0];합계=0
+                    ስዕል_እሴት=bytearray(ስፋት*ቁመት*4)
+                    for _ in range(ቁጥር):
+                        ኤክስ_አስተባባሪ,세로좌표,영역너비,영역높이,ስልት_ሁነታ=struct.unpack('!HHHHi',정확히(መገናኛ,12));assert ስልት_ሁነታ==0 and ኤክስ_አስተባባሪ+영역너비<=ስፋት and 세로좌표+영역높이<=ቁመት
                         ፒክስል=정확히(መገናኛ,영역너비*영역높이*4);합계+=len(ፒክስል)
-                        for መስመር in range(영역높이):ስዕል_እሴት[((세로좌표+መስመር)*너비+ኤክስ_አስተባባሪ)*4:((세로좌표+መስመር)*너비+ኤክስ_አስተባባሪ+영역너비)*4]=ፒክስል[መስመር*영역너비*4:(መስመር+1)*영역너비*4]
+                        for መስመር in range(영역높이):ስዕል_እሴት[((세로좌표+መስመር)*ስፋት+ኤክስ_አስተባባሪ)*4:((세로좌표+መስመር)*ስፋት+ኤክስ_አስተባባሪ+영역너비)*4]=ፒክስል[መስመር*영역너비*4:(መስመር+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(ስዕል_እሴት),'raw','BGRX').save(str(ውጤት/'native-vnc.png'))
-                    return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                        Image.frombytes('RGB',(ስፋት,ቁመት),bytes(ስዕል_እሴት),'raw','BGRX').save(str(ውጤት/'native-vnc.png'))
+                    return ቁጥር,합계
+                ቁጥር,합계=እስክሪን();assert ቁጥር>0 and 합계==ስፋት*ቁመት*4
                 ዘገባ_እሴት['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                ቁጥር,합계=እስክሪን(1);assert 합계<ስፋት*ቁመት*4
                 ዘገባ_እሴት['checks'].append('RFB incremental update')
                 처음=len(መዝግብ_ረድፍ)
                 for ቁምፊ_እሴት in 'echo VNC_NATIVE_PASS\r':

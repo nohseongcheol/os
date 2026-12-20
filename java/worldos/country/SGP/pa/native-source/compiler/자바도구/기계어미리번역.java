@@ -9,7 +9,7 @@ import java.util.regex.*;
 /** Java ਸ੍ਰੇਣੀ_ਕੀਮਤ 파일에서 독립 ARM64 커널용 C 원문을 만든다. ਹੋਸਟ JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class ਅਨੁਵਾਦ_ਗਲਤ extends RuntimeException {
-        ਅਨੁਵਾਦ_ਗਲਤ(String 설명) { super(설명); }
+        ਅਨੁਵਾਦ_ਗਲਤ(String ਵੇਰਵਾ) { super(ਵੇਰਵਾ); }
     }
     static final class ਸਮੱਗਰੀ_ਪਾਠਕ {
         final byte[] ਸਮੱਗਰੀ;
@@ -295,7 +295,7 @@ public final class 기계어미리번역 {
         }
         if (ਚੋਣ_ਕੀਮਤ == null || (함수들.get(ਚੋਣ_ਕੀਮਤ).ਐਕਸੈਸ_ਦਾਖਲਾ & 0x100) != 0) throw new ਅਨੁਵਾਦ_ਗਲਤ("내보낼 함수가 없음 또는 native ਫੰਗਸ਼ਨ_ਕੀਮਤ");
         함수형식 ਸਰੂਪ_ਕੀਮਤ = new 함수형식(ਚੋਣ_ਕੀਮਤ.서술);
-        if ((진입점여부 && !ਸਰੂਪ_ਕੀਮਤ.ਆਰਗੂਮੈਂਟ.isEmpty()) || !Arrays.asList("V", "I").contains(ਸਰੂਪ_ਕੀਮਤ.반환)) throw new ਅਨੁਵਾਦ_ਗਲਤ("ਦਾਖਲਾ_ਪੌਇੰਟ_ਕੀਮਤ 또는 C 경계 ਸਰੂਪ_ਕੀਮਤ ਗਲਤੀ");
+        if ((진입점여부 && !ਸਰੂਪ_ਕੀਮਤ.ਆਰਗੂਮੈਂਟ.isEmpty()) || !Arrays.asList("V", "I").contains(ਸਰੂਪ_ਕੀਮਤ.반환)) throw new ਅਨੁਵਾਦ_ਗਲਤ("ਦਾਖਲਾ_ਪੌਇੰਟ_ਕੀਮਤ 또는 C ਸੀਂ ਸਰੂਪ_ਕੀਮਤ ਗਲਤੀ");
         List<String> 인수들 = new ArrayList<>(), 호출인수 = new ArrayList<>();
         for (int 순번 = 0; 순번 < ਸਰੂਪ_ਕੀਮਤ.ਆਰਗੂਮੈਂਟ.size(); 순번++) {
             if (!ਸਰੂਪ_ਕੀਮਤ.ਆਰਗੂਮੈਂਟ.get(순번).equals("I")) throw new ਅਨੁਵਾਦ_ਗਲਤ("C 경계는 int 인수만 ਸਮਰਥਨ_ਕੀਮਤ");
@@ -516,8 +516,8 @@ public final class 기계어미리번역 {
             }
             if (원문수 > 0) ਅਮਲ_ਕਰੋ_ਸਾਧਨ(자바명령);
             try (java.util.stream.Stream<Path> ਰਸਤਾ_ਸੂਚੀ = Files.walk(ਸ੍ਰੇਣੀ_ਰਸਤਾ)) { ਰਸਤਾ_ਸੂਚੀ.filter(ਮਾਰਗ -> ਮਾਰਗ.toString().endsWith(".class")).sorted().forEach(바이트코드::add); }
-            기계어미리번역 변환 = new 기계어미리번역(바이트코드,ਟੀਚਾ.equals("user") ? "user" : "kernel",262144,ਸੰਸਾਧਨ_ਕੀਮਤ);
-            String 조립 = 변환.엑스조립본(ਦਾਖਲਾ_ਪੌਇੰਟ,내보냄,ਟੀਚਾ); Files.writeString(임시.resolve("program.s"),조립,StandardCharsets.UTF_8);
+            기계어미리번역 ਬਦਲੋ = new 기계어미리번역(바이트코드,ਟੀਚਾ.equals("user") ? "user" : "kernel",262144,ਸੰਸਾਧਨ_ਕੀਮਤ);
+            String 조립 = ਬਦਲੋ.엑스조립본(ਦਾਖਲਾ_ਪੌਇੰਟ,내보냄,ਟੀਚਾ); Files.writeString(임시.resolve("program.s"),조립,StandardCharsets.UTF_8);
             Path ਸਾਧਨ_ਸਥਿਤੀ_ਬਦਲੋ = ਸੰਸਾਧਨ_ਕੀਮਤ.getParent();
             ਅਮਲ_ਕਰੋ_ਸਾਧਨ(Arrays.asList("as","--32","-o",임시.resolve("program.o").toString(),임시.resolve("program.s").toString()));
             ਅਮਲ_ਕਰੋ_ਸਾਧਨ(Arrays.asList("as","--32","-o",임시.resolve("runtime.o").toString(),ਸਾਧਨ_ਸਥਿਤੀ_ਬਦਲੋ.resolve("ਸਾਧਾਰਨ_ਭਾਸ਼ਾ_ਰਨਟਾਈਮ_ਸਮਰਥਨ.s").toString()));
@@ -534,7 +534,7 @@ public final class 기계어미리번역 {
             Files.setPosixFilePermissions(ਆਉਟਪੁੱਟ,java.nio.file.attribute.PosixFilePermissions.fromString(ਟੀਚਾ.equals("linux") ? "rwxr-xr-x" : "rw-r--r--"));
             Files.writeString(Paths.get(ਆਉਟਪੁੱਟ + ".s"),조립,StandardCharsets.UTF_8);
             List<String> ਪ੍ਰਤੀਕ_ਸਮੱਗਰੀ = new ArrayList<>(), ਸ੍ਰੋਤ_ਡੇਟਾ = new ArrayList<>();
-            for (ਮੈਥਡ_ਸੰਦਰਭ ਸੰਦਰਭ : 변환.함수들.keySet()) ਪ੍ਰਤੀਕ_ਸਮੱਗਰੀ.add(ਸਮੱਗਰੀ_ਨਿਰਭਰ_ਰਹਿਣ_ਵਾਲਾ(ਪ੍ਰਤੀਕ("method",ਸੰਦਰਭ.부분들())) + ":" + ਸਮੱਗਰੀ_ਨਿਰਭਰ_ਰਹਿਣ_ਵਾਲਾ(ਸੰਦਰਭ.ਮਾਲਕ_ਕੀਮਤ + "." + ਸੰਦਰਭ.ਨਾਂ + ਸੰਦਰਭ.서술));
+            for (ਮੈਥਡ_ਸੰਦਰਭ ਸੰਦਰਭ : ਬਦਲੋ.함수들.keySet()) ਪ੍ਰਤੀਕ_ਸਮੱਗਰੀ.add(ਸਮੱਗਰੀ_ਨਿਰਭਰ_ਰਹਿਣ_ਵਾਲਾ(ਪ੍ਰਤੀਕ("method",ਸੰਦਰਭ.부분들())) + ":" + ਸਮੱਗਰੀ_ਨਿਰਭਰ_ਰਹਿਣ_ਵਾਲਾ(ਸੰਦਰਭ.ਮਾਲਕ_ਕੀਮਤ + "." + ਸੰਦਰਭ.ਨਾਂ + ਸੰਦਰਭ.서술));
             for (Path 입력 : 입력들) {
                 byte[] ਹੈਸ਼_ਲਿਖਤ_ਪੱਤਰ = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(입력)); StringBuilder ਟੈਕਸਟ = new StringBuilder(); for (byte ਕੀਮਤ : ਹੈਸ਼_ਲਿਖਤ_ਪੱਤਰ) ਟੈਕਸਟ.append(String.format(Locale.ROOT,"%02x",ਕੀਮਤ & 255));
                 ਸ੍ਰੋਤ_ਡੇਟਾ.add(ਸਮੱਗਰੀ_ਨਿਰਭਰ_ਰਹਿਣ_ਵਾਲਾ(입력.toAbsolutePath().toString()) + ":" + ਸਮੱਗਰੀ_ਨਿਰਭਰ_ਰਹਿਣ_ਵਾਲਾ(ਟੈਕਸਟ.toString()));

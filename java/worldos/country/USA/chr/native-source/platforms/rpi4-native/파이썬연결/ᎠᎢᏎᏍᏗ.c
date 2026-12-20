@@ -33,8 +33,8 @@ void nlr_jump_fail(void *ᏧᎬᏩᎶᏗᏯ) {
 void abort(void) { nlr_jump_fail(NULL); }
 void gc_collect(void) { gc_collect_start(); gc_helper_collect_regs_and_stack(); gc_collect_end(); }
 mp_import_stat_t mp_import_stat(const char *ᎠᏍᏓᏩᏛᏍᏗ) {
-    intptr_t 종류 = 사용자호출(18, (uintptr_t)ᎠᏍᏓᏩᏛᏍᏗ, 0, 0, 0, 0, 0);
-    return 종류 == 2 ? MP_IMPORT_STAT_DIR : 종류 == 1 ? MP_IMPORT_STAT_FILE : MP_IMPORT_STAT_NO_EXIST;
+    intptr_t ᎢᏳᏍᏗ = 사용자호출(18, (uintptr_t)ᎠᏍᏓᏩᏛᏍᏗ, 0, 0, 0, 0, 0);
+    return ᎢᏳᏍᏗ == 2 ? MP_IMPORT_STAT_DIR : ᎢᏳᏍᏗ == 1 ? MP_IMPORT_STAT_FILE : MP_IMPORT_STAT_NO_EXIST;
 }
 mp_lexer_t *mp_lexer_new_from_file(qstr ᎠᏍᏆᏂᎪᏙᏗ_Ꭵ_ᎧᏁᏉᎢᏍᏙᏗ_ᏚᏙᎥᎢ) {
     intptr_t ᎠᏍᏆᏂᎪᏙᏗ_ᎫᎭᏢ = 사용자호출(3, (uintptr_t)qstr_str(ᎠᏍᏆᏂᎪᏙᏗ_Ꭵ_ᎧᏁᏉᎢᏍᏙᏗ_ᏚᏙᎥᎢ), 0, 0, 0, 0, 0);
@@ -92,3 +92,5 @@ int ᎬᏗᏍᎩ_ᎭᏂᎩᏍᏓ(int 미사용값) {
     }
     mp_deinit(); return ᏄᏍᏗᏓᏅ_ᏧᎬᏩᎶᏗᏯ;
 }
+
+extern __typeof__(ᎬᏗᏍᎩ_ᎭᏂᎩᏍᏓ) user_start __attribute__((alias("ᎬᏗᏍᎩ_ᎭᏂᎩᏍᏓ")));

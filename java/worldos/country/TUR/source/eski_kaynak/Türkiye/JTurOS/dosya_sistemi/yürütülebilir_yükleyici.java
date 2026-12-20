@@ -45,23 +45,23 @@ public final class yürütülebilir_yükleyici {
 
     public static final class RESİM {
         private final int Start_ADRES;
-        private final List<bölüm_değer_366e0bfa> 구역들;
+        private final List<bölüm_değer_366e0bfa> bölümListesi;
 
-        RESİM(int Start_ADRES, List<bölüm_değer_366e0bfa> 구역들) {
+        RESİM(int Start_ADRES, List<bölüm_değer_366e0bfa> bölümListesi) {
             this.Start_ADRES = Start_ADRES;
-            this.구역들 = Collections.unmodifiableList(구역들);
+            this.bölümListesi = Collections.unmodifiableList(bölümListesi);
         }
 
         public int Start_ADRES() {
             return Start_ADRES;
         }
 
-        public List<bölüm_değer_366e0bfa> 구역들() {
-            return 구역들;
+        public List<bölüm_değer_366e0bfa> bölümListesi() {
+            return bölümListesi;
         }
     }
 
-    public RESİM 검사(byte[] veri) {
+    public RESİM Denetimler(byte[] veri) {
         if (veri == null || veri.length < 52
                 || veri[0] != 0x7f || veri[1] != 'E' || veri[2] != 'L' || veri[3] != 'F') {
             throw new IllegalArgumentException("ELF 마법값이 올바르지 않습니다.");
@@ -71,13 +71,13 @@ public final class yürütülebilir_yükleyici {
         }
         int Start_ADRES = ayrıştırmak_bilgi(veri, 24);
         int bölüm_tablo_konum = ayrıştırmak_bilgi(veri, 32);
-        int bölüm_girdi_boyutlandırmak = 짧은정수읽기(veri, 46);
-        int bölüm_BAĞ_DEĞ_SAY = 짧은정수읽기(veri, 48);
+        int bölüm_girdi_boyutlandırmak = kısaTamsayıDeğeriniOku(veri, 46);
+        int bölüm_BAĞ_DEĞ_SAY = kısaTamsayıDeğeriniOku(veri, 48);
         if (bölüm_girdi_boyutlandırmak < 40 || bölüm_tablo_konum < 0
                 || (long) bölüm_tablo_konum + (long) bölüm_girdi_boyutlandırmak * bölüm_BAĞ_DEĞ_SAY > veri.length) {
             throw new IllegalArgumentException("ELF 구역표 범위가 올바르지 않습니다.");
         }
-        List<bölüm_değer_366e0bfa> 구역들 = new ArrayList<bölüm_değer_366e0bfa>();
+        List<bölüm_değer_366e0bfa> bölümListesi = new ArrayList<bölüm_değer_366e0bfa>();
         for (int Dizin = 0; Dizin < bölüm_BAĞ_DEĞ_SAY; Dizin++) {
             int konum = bölüm_tablo_konum + Dizin * bölüm_girdi_boyutlandırmak;
             int Tip_değer = ayrıştırmak_bilgi(veri, konum + 4);
@@ -88,9 +88,9 @@ public final class yürütülebilir_yükleyici {
             if (Boyut < 0 || (Tip_değer != 8 && ((long) Dosya_konum + Boyut > veri.length || Dosya_konum < 0))) {
                 throw new IllegalArgumentException("ELF bölüm_değer_366e0bfa veri 범위가 올바르지 않습니다.");
             }
-            구역들.add(new bölüm_değer_366e0bfa(Tip_değer, bayrak_değer, ADRES, Dosya_konum, Boyut));
+            bölümListesi.add(new bölüm_değer_366e0bfa(Tip_değer, bayrak_değer, ADRES, Dosya_konum, Boyut));
         }
-        return new RESİM(Start_ADRES, 구역들);
+        return new RESİM(Start_ADRES, bölümListesi);
     }
 
     private int ayrıştırmak_bilgi(byte[] veri, int konum) {
@@ -103,7 +103,7 @@ public final class yürütülebilir_yükleyici {
                 | ((veri[konum + 3] & 0xff) << 24);
     }
 
-    private int 짧은정수읽기(byte[] veri, int konum) {
+    private int kısaTamsayıDeğeriniOku(byte[] veri, int konum) {
         if (konum < 0 || konum > veri.length - 2) {
             throw new IllegalArgumentException("ELF 짧은 bilgi 범위를 벗어났습니다.");
         }

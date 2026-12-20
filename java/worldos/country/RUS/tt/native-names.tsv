@@ -1,4 +1,6 @@
 original	localized	status
+test_낱말	test_сүз	functional-proposal
+test_언어	test_Тел	functional-proposal
 가닥	агым_VALUE_5b72a632	functional-proposal
 가닥객체	агым_объект	functional-proposal
 가닥대상	агым_максат_кыйммәт	functional-proposal
@@ -19,8 +21,10 @@ original	localized	status
 가상주소	виртуаль_адрес	functional-proposal
 가상표시장치	виртуаль_дисплей	functional-proposal
 가상호출	виртуаль_CALL	functional-proposal
+가운데	урта	functional-proposal
 가져오기	TAKE_VALUE	functional-proposal
 가지	тармак_VALUE	functional-proposal
+간격	Ара	functional-proposal
 감시	монитор_VALUE	functional-proposal
 감시경로	монитор_юл	functional-proposal
 값	VALUE	functional-proposal
@@ -35,6 +39,7 @@ original	localized	status
 객체	объект_VALUE	functional-proposal
 객체참조	объект_Белешмәлекләр	functional-proposal
 갱신	яңарту	functional-proposal
+거리	ара	functional-proposal
 거짓	FALSE_VALUE	functional-proposal
 검사수	чек_COUNT	functional-proposal
 검사식	чек_аңлатма	functional-proposal
@@ -64,6 +69,7 @@ original	localized	status
 경로이름	юл_исем	functional-proposal
 경로인수	юл_аргумент	functional-proposal
 경로확인	тикшерү_юл	functional-proposal
+계속	Дәвам_итү	functional-proposal
 계승	Факториал	functional-proposal
 계층	дәрәҗә_VALUE	functional-proposal
 고객	клиент_VALUE	functional-proposal
@@ -182,6 +188,7 @@ original	localized	status
 길이주소	озынлык_адрес	functional-proposal
 길이포인터	озынлык_күрсәткеч	functional-proposal
 깃발	тамга_кую_VALUE	functional-proposal
+깊이	Тирәнлек	functional-proposal
 꺼내기	POP_VALUE	functional-proposal
 꼬리	койрык_VALUE	functional-proposal
 꼬리표들	Тамгалар_Исемлек	functional-proposal
@@ -204,11 +211,15 @@ original	localized	status
 내용길이	Эчтәлек_озынлык	functional-proposal
 내용시작	Эчтәлек_Start	functional-proposal
 내용자료	төп_өлеш_мәгълүмат	functional-proposal
+너비	киңлек	functional-proposal
 넘침	сыешмау_VALUE	functional-proposal
 넘침여부	сыешмау	functional-proposal
+넷째	дүртенче	functional-proposal
+높이	Биеклек	functional-proposal
 누르기	чирттерү_төймә	functional-proposal
 다리	күпер_VALUE	functional-proposal
 다리형	күпер_TYPE	functional-proposal
+다섯째	бишенче	functional-proposal
 다음	Киләсе_элемент	functional-proposal
 다음가닥	Киләсе_агым	functional-proposal
 다음과정	Киләсе_Процесс	functional-proposal
@@ -263,6 +274,8 @@ original	localized	status
 되돌림변경	баш_тарту_Үзгәрешләр	functional-proposal
 되돌림자료	баш_тарту_мәгълүмат	functional-proposal
 되돌림저장	контроль_нокта	functional-proposal
+둘	ике	functional-proposal
+둘째	икенче	functional-proposal
 둘째값	SECOND_VALUE	functional-proposal
 둘째글자	SECOND_символ	functional-proposal
 둘째사건	SECOND_вакыйга	functional-proposal
@@ -271,10 +284,12 @@ original	localized	status
 둘째화면	SECOND_GUI	functional-proposal
 뒤	Артка_VALUE	functional-proposal
 뒤길이	Артка_VALUE_озынлык	functional-proposal
+뒤로	Кире	functional-proposal
 뒤형	Артка_VALUE_TYPE	functional-proposal
 들어가기	кертү	functional-proposal
 등록	теркәлү_кертү	functional-proposal
 따옴표	Куштырнаклар	functional-proposal
+뜻	мәгънә	functional-proposal
 라이브러리	библиотека	functional-proposal
 로그	LOG_VALUE	functional-proposal
 마디	төен_VALUE	functional-proposal
@@ -379,6 +394,7 @@ original	localized	status
 문자자료	символ_буфер	functional-proposal
 문자화면	символ_дисплей	functional-proposal
 문장	аңлатма_VALUE	functional-proposal
+밀리초	миллисекунд	functional-proposal
 밀어올리기	әйләндерү	functional-proposal
 밑	BASE_VALUE	functional-proposal
 바꾸기	REPLACE_VALUE	functional-proposal
@@ -413,6 +429,7 @@ original	localized	status
 받음	кабул_итү_тоташу	functional-proposal
 방송	киңтапшыру_VALUE	functional-proposal
 방식	ысул_MODE	functional-proposal
+방향	Юнәлеш	functional-proposal
 배열	МАССИВ_VALUE	functional-proposal
 배열길이	МАССИВ_озынлык	functional-proposal
 배열돌려주기	кайтару_МАССИВ	functional-proposal
@@ -515,6 +532,7 @@ original	localized	status
 빌드하기	төзү	functional-proposal
 뿌리	тамыр_VALUE	functional-proposal
 뿌리주소	тамыр_адрес	functional-proposal
+사각형	турыпочмак	functional-proposal
 사건	вакыйга	functional-proposal
 사건들	Вакыйгалар_Исемлек	functional-proposal
 사건목록	вакыйга_Исемлек	functional-proposal
@@ -583,6 +601,9 @@ original	localized	status
 상태열	халәт_чират	functional-proposal
 상태포트	халәт_порт	functional-proposal
 상호통신망등록	теркәлү_IP_протоколы	functional-proposal
+새라이브러리	Яңа_китапханә	functional-proposal
+새이름	Яңа_исем	functional-proposal
+색	төс	functional-proposal
 색인	Эзләү_INDEX	functional-proposal
 생성	булдыру	functional-proposal
 서버	сервер_VALUE	functional-proposal
@@ -592,6 +613,7 @@ original	localized	status
 선택	тамгаланган_өлеш_VALUE	functional-proposal
 선택기	сайлагыч_a916db4e	functional-proposal
 선택사항	Параметрлар	functional-proposal
+설명	Тасвир	functional-proposal
 설정	Caylaw	functional-proposal
 설정값	Параметрлар_VALUE	functional-proposal
 설정경로	Параметрлар_юл	functional-proposal
@@ -602,9 +624,11 @@ original	localized	status
 설정확인	раслау_Параметрлар	functional-proposal
 설치	урнаштыру_VALUE_6a28baa5	functional-proposal
 설치경로	урнаштыру_юл	functional-proposal
+성공	уңыш	functional-proposal
 세로	Вертикаль_урнаштыру	functional-proposal
 세로이동	Вертикаль	functional-proposal
 셈통	санагыч_VALUE	functional-proposal
+셋째	өченче	functional-proposal
 셸	тышча	functional-proposal
 셸과터미널	тышча_AND_Терминал	functional-proposal
 셸도구	тышча_Кораллар	functional-proposal
@@ -634,6 +658,7 @@ original	localized	status
 수동연결준비	Әзерләү_кулидарәле_тоташу	functional-proposal
 수들	COUNT_Исемлек	functional-proposal
 수문자	сан_символ	functional-proposal
+수정	Үзгәртү	functional-proposal
 순서	тәртипкә_салу_VALUE	functional-proposal
 순서들	тәртипкә_салу_Исемлек	functional-proposal
 순환	Цикл_VALUE	functional-proposal
@@ -700,6 +725,7 @@ original	localized	status
 쓰기위치	язу_урнаштыру	functional-proposal
 씨앗	Башланма_сан_VALUE	functional-proposal
 씨앗상태	Башланма_сан_халәт	functional-proposal
+아래	Аскы_кырый_буенча	functional-proposal
 아이피	IP_адрес	functional-proposal
 안내	Белешмә_файлы_eb81d7d9	functional-proposal
 안내문	тәкъдим	functional-proposal
@@ -743,6 +769,7 @@ original	localized	status
 영상	IMAGE_VALUE	functional-proposal
 영상끝	IMAGE_тәмамлау_адрес	functional-proposal
 영상만들기	Төзү_IMAGE	functional-proposal
+예제	мисал	functional-proposal
 오류	Хата	functional-proposal
 오류값	хата_коды	functional-proposal
 오류수	хата_COUNT	functional-proposal
@@ -756,6 +783,7 @@ original	localized	status
 완충공간	буфер_Саклагыч	functional-proposal
 완충크기	буфер_үлчәмен_үзгәртү	functional-proposal
 왼	LEFT_VALUE	functional-proposal
+왼쪽	сул	functional-proposal
 요소	элемент_VALUE	functional-proposal
 요약	Җыелма_нәтиҗә_VALUE	functional-proposal
 우편자료	почта_әрҗәсе_мәгълүмат	functional-proposal
@@ -790,6 +818,7 @@ original	localized	status
 원소형식	компонент	functional-proposal
 원천	элекке_чыганак	functional-proposal
 원천파일	элекке_чыганак_Файллар	functional-proposal
+위	Өске_кырый_буенча	functional-proposal
 위쪽기억크기	UPPER_Хәтер_үлчәмен_үзгәртү	functional-proposal
 위치	урнаштыру	functional-proposal
 위치값	урнаштыру_VALUE	functional-proposal
@@ -829,6 +858,7 @@ original	localized	status
 이름함수	исем_ысул	functional-proposal
 이름형식	исем_формат	functional-proposal
 이미지	төзү_IMAGE	functional-proposal
+이유	сәбәп	functional-proposal
 인수기억	аргумент_Хәтер	functional-proposal
 인수목록	аргумент_Исемлек	functional-proposal
 인수바이트	аргумент_байт	functional-proposal
@@ -875,6 +905,7 @@ original	localized	status
 자리	урнаштыру_INDEX	functional-proposal
 자리값	INDEX_VALUE	functional-proposal
 자릿값	сан	functional-proposal
+자바	Java	functional-proposal
 자식	бала_VALUE	functional-proposal
 자식공간	бала_өлкә	functional-proposal
 자식식별자	бала_күрсәткеч	functional-proposal
@@ -940,6 +971,7 @@ original	localized	status
 접근	керү_кертү	functional-proposal
 접근값	керү_VALUE	functional-proposal
 접근권한	хокук_бирү	functional-proposal
+접두	Өстәлмә	functional-proposal
 접면수	интерфейс_COUNT	functional-proposal
 접속	тоташу_e05f319b	functional-proposal
 접속설정	Профиль	functional-proposal
@@ -1042,6 +1074,7 @@ original	localized	status
 지역추가	өстәү_локаль	functional-proposal
 지역크기	локаль_үлчәмен_үзгәртү	functional-proposal
 지역형	локаль_TYPE	functional-proposal
+지우기	Бетерү	functional-proposal
 지원	ярдәм_VALUE	functional-proposal
 진동수	FREQUENCY	functional-proposal
 진입	кертү_балл_VALUE	functional-proposal
@@ -1082,10 +1115,12 @@ original	localized	status
 처리	Процесс_VALUE_кертү	functional-proposal
 처리방식	Процесс_MODE	functional-proposal
 첨자	аскы_юл_VALUE	functional-proposal
+첫째	беренче	functional-proposal
 체계	операцион_система_VALUE	functional-proposal
 체계도구	система_чара	functional-proposal
 체계이름	система_исем	functional-proposal
 체계조회	таләп_система	functional-proposal
+초	секунд	functional-proposal
 초기화	инициализацияләү	functional-proposal
 초점	Фокус	functional-proposal
 초점요소	Тупланылган	functional-proposal
@@ -1188,6 +1223,7 @@ original	localized	status
 통신제어블록	тапшыру_идарә_тыю	functional-proposal
 통신주소묶기	BIND_адрес	functional-proposal
 통신창구	Челтәр_порт	functional-proposal
+특수	Махсус	functional-proposal
 특수문자	махсус_символ	functional-proposal
 틀	кадр_INDEX	functional-proposal
 틀명령	кадр_инструкция	functional-proposal
@@ -1246,6 +1282,7 @@ original	localized	status
 파일호출	файл_Шалтыратулар	functional-proposal
 파일흐름호출	файл_агым_CALL	functional-proposal
 판	версия_VALUE	functional-proposal
+판번호	Юрама	functional-proposal
 판이름	версия_исем	functional-proposal
 패턴	бизәк_VALUE	functional-proposal
 편집	төзәтү_VALUE	functional-proposal
@@ -1294,6 +1331,7 @@ original	localized	status
 필드상수	кыр_константа	functional-proposal
 필드수	кыр_COUNT	functional-proposal
 필드이름	кыр_исеме	functional-proposal
+하나	бер	functional-proposal
 한국	Россия	functional-proposal
 한국어	Татарча	functional-proposal
 할당	атап_бирү_Саклагыч	functional-proposal

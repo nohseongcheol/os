@@ -1,4 +1,4 @@
-"""LGPL libassh와 MIT BearSSL을 각각 보존하여 재연결 가능한 정적 묶음을 만든다."""
+"""LGPL libassh와 MIT BearSSL을 각각 보존하여 재연결 가능한 Static 묶음을 만든다."""
 from pathlib import Path
 import json
 import tempfile
@@ -22,10 +22,10 @@ def crea_la_distanță(Project_rădăcină, compilator_instrument, Arhivă_instr
     Argumente = Setări + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
                     '-I', Project_rădăcină / 'la_distanță_VALUE', '-I', Rezultat, '-I', securizat_shell,
                     '-I', parolă_VALUE / 'inc', '-I', parolă_VALUE / 'src', '-isystem', '/usr/include/newlib']
-    def BIND_participant(Nume, cale_Listă, 접두):
+    def BIND_participant(Nume, cale_Listă, Prefix):
         목적들 = []
         for Cale in cale_Listă:
-            destinație_VALUE = Rezultat / (접두 + Cale.stem + '.o')
+            destinație_VALUE = Rezultat / (Prefix + Cale.stem + '.o')
             executa_comandă([compilator_instrument] + Argumente + ['-c', Cale, '-o', destinație_VALUE])
             목적들.append(destinație_VALUE)
         with tempfile.TemporaryDirectory(dir=str(Rezultat)) as 임시:

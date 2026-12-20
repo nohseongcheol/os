@@ -40,16 +40,16 @@ public final class Memorija_Datoteke {
         for (int Datoteka_INDEX = 0; Datoteka_INDEX < Datoteka_COUNT; Datoteka_INDEX++) if (이름길이[Datoteka_INDEX] > 0 && 이름길이[Datoteka_INDEX] == 정규길이 && 접두(ime, Datoteka_INDEX * 64, 이름길이[Datoteka_INDEX], 정규, 정규길이)) return Datoteka_INDEX;
         return -1;
     }
-    public static int otvoren(int 플래그) {
-        if (경로길이 == 0 || (플래그 & ~0x6c3) != 0 || (플래그 & 3) == 3) return -22;
+    public static int otvoren(int Zastave) {
+        if (경로길이 == 0 || (Zastave & ~0x6c3) != 0 || (Zastave & 3) == 3) return -22;
         for (int Loop_INDEX = 0; Loop_INDEX < 경로길이; Loop_INDEX++) if (putanja[Loop_INDEX] == 0) return -22;
-        if ((플래그 & 0x200) != 0 && (플래그 & 3) == 0) return -22;
+        if ((Zastave & 0x200) != 0 && (Zastave & 3) == 0) return -22;
         int KR = normalizovati_VALUE(); if (KR < 0) return KR;
         if (FIND_Imenik(정규길이) >= 0) return -21;
         KR = proveriti_nadređen(); if (KR < 0) return KR;
         int Datoteka = FIND_stavka();
-        if (Datoteka >= 0 && (플래그 & 0xc0) == 0xc0) return -17;
-        if (Datoteka < 0 && (플래그 & 0x40) == 0) return -2;
+        if (Datoteka >= 0 && (Zastave & 0xc0) == 0xc0) return -17;
+        if (Datoteka < 0 && (Zastave & 0x40) == 0) return -2;
         int 서술자 = -1;
         for (int Loop_INDEX = 0; Loop_INDEX < 16; Loop_INDEX++) if (koristiti_VALUE[Loop_INDEX] == 0) { 서술자 = Loop_INDEX; break; }
         if (서술자 < 0) return -24;
@@ -60,8 +60,8 @@ public final class Memorija_Datoteke {
             for (int Loop_INDEX = 0; Loop_INDEX < 정규길이; Loop_INDEX++) ime[Datoteka * 64 + Loop_INDEX] = 정규[Loop_INDEX];
             길이[Datoteka] = 0;
         }
-        if ((플래그 & 0x200) != 0) 길이[Datoteka] = 0;
-        koristiti_VALUE[서술자] = 1; cilj[서술자] = Datoteka; pozicija[서술자] = 0; metod_MODE[서술자] = 플래그;
+        if ((Zastave & 0x200) != 0) 길이[Datoteka] = 0;
+        koristiti_VALUE[서술자] = 1; cilj[서술자] = Datoteka; pozicija[서술자] = 0; metod_MODE[서술자] = Zastave;
         referenca_COUNT[Datoteka]++;
         return 서술자 + 3;
     }

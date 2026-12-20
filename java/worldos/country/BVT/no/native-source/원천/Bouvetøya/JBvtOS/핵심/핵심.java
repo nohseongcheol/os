@@ -3,7 +3,7 @@ package Bouvetøya.JBvtOS.핵심;
 
 import Bouvetøya.JBvtOS.기억공간.기억공간관리자;
 import Bouvetøya.JBvtOS.기억공간.쪽관리자;
-import Bouvetøya.JBvtOS.입력.입력관리자;
+import Bouvetøya.JBvtOS.inndata.입력관리자;
 import Bouvetøya.JBvtOS.작업.과정;
 import Bouvetøya.JBvtOS.작업.배정기;
 import Bouvetøya.JBvtOS.체계호출.체계호출;

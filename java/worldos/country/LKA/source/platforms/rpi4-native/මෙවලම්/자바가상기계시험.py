@@ -13,7 +13,7 @@ def ක්_රියාත්මක_කරන්න_2():
     출력결과 = 기준 / 'build/verification/jvm'
     පන්තිය_පෙත = 출력결과 / 'classes'; පන්තිය_පෙත.mkdir(parents=True, exist_ok=True)
     자바꾸러미 = 기준 / 'dist/jkoros-native-korean.jar'
-    원문목록 = sorted((기준 / '시험/자바').rglob('*.java'))
+    원문목록 = sorted((기준 / '시험/ජාවා').rglob('*.java'))
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(자바꾸러미), '-d', str(පන්තිය_පෙත)] + [str(අනුලකුණු_වැල_දත්ත) for අනුලකුණු_වැල_දත්ත in 원문목록])
     시험목록 = [('객체시험', ['පසුබිම_අගය', 'ශාඛාව_අගය', '계산가능']), ('예외시험', []), ('모음시험', []),
              ('가닥시험', ['ගණකය_අගය', 'කාර්යය_ක්_රියාව', 'පොට_අගය']), ('한글시험', []), ('통신시험', []), ('한국어통신시험', []), ('한국어예외시험', []), ('한글소스', []), ('경계시험', []), ('වලංගු_කරන්න.꾸러미시험', []), ('진입호환시험', [])]
@@ -27,7 +27,7 @@ def ක්_රියාත්මක_කරන්න_2():
             명령인수 = ['python3', str(기준 / 'මෙවලම්/ක්_රියාත්මක_කරන්න_ගොනුව.py'), str(පන්තිය_පෙත / (නම.replace('.', '/') + '.class'))]
             if '.' in නම: 명령인수 += ['--class-name', නම]
             for 포함항목 in 포함인수: 명령인수 += ['--include', str(පන්තිය_පෙත / (포함항목 + '.class'))]
-            if නම == '한글소스': 명령인수[2] = str(기준 / '시험/자바/한글소스.java')
+            if නම == '한글소스': 명령인수[2] = str(기준 / '시험/ජාවා/한글소스.java')
             완료량 = subprocess.run(명령인수, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
             실제결과 = 완료량.stdout.decode('utf-8').replace('\r\n', '\n')
             (출력결과 / (නම + '.log')).write_text(실제결과, encoding='utf-8')

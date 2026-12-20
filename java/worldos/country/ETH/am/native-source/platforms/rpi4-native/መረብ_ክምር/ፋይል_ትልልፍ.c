@@ -177,3 +177,6 @@ void 파일전송살피기(void) {
     }
     if (응답전송량 == መልስ_መጠን_ቀይር) { መልስ_መጠን_ቀይር = 응답전송량 = 0; if (ጨርሰህ_ውጣ_ፕሮግራም) ግንኙነት_አቋርጥ(); }
 }
+
+extern __typeof__(ፋይል_ትልልፍ_ቁጥጥር) ftp_control __attribute__((alias("ፋይል_ትልልፍ_ቁጥጥር")));
+extern __typeof__(파일전송살피기) ftp_poll __attribute__((alias("파일전송살피기")));

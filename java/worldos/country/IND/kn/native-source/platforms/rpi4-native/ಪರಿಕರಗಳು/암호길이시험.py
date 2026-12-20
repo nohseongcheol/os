@@ -58,8 +58,8 @@ def ಚಲಾಯಿಸು_2():
             번역기 = os.environ.get('ARM64_CC', 'clang')
             ಜೋಡಿಸುವವ = os.environ.get('ARM64_LD', 'aarch64-linux-gnu-ld')
             ಅರ್ಖೀವ್_ಪರಿಕರ = os.environ.get('ARM64_AR', 'aarch64-linux-gnu-ar')
-            def ಪೂರೈಸು_ಆದೇಶ(인수, ಲಾಗ್_ದಾಖಲೆ):
-                subprocess.run(list(map(str, 인수)), cwd=str(ಬಿಂಬಿಸು_ಮೂಲ), stdout=ಲಾಗ್_ದಾಖಲೆ,
+            def ಪೂರೈಸು_ಆದೇಶ(ಆರ್ಗ್ಯುಮೆಂಟುಗಳು, ಲಾಗ್_ದಾಖಲೆ):
+                subprocess.run(list(map(str, ಆರ್ಗ್ಯುಮೆಂಟುಗಳು)), cwd=str(ಬಿಂಬಿಸು_ಮೂಲ), stdout=ಲಾಗ್_ದಾಖಲೆ,
                                stderr=subprocess.STDOUT, check=True, timeout=240)
             for ಹೆಸರು, ಶೆಲ್, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + ಹೆಸರು, flush=True)

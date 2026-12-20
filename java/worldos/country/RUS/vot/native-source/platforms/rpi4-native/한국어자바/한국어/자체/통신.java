@@ -36,5 +36,5 @@ public final class 통신 {
         } catch (java.io.IOException 오류) { throw 예외변환.입출력(오류); }
         catch (RuntimeException 오류) { throw 예외변환.실행(오류); }
     }
-    public static void 닫기(DatagramSocket 종단) { 종단.close(); }
+    public static void Kuro(DatagramSocket 종단) { 종단.close(); }
 }

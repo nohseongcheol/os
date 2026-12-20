@@ -7,8 +7,8 @@ public final class Lagring_mobil_kontakt {
         for (int INDEX = 0; INDEX < 4; INDEX++) mobil_VALUE.입출력바이트읽기(0x3f6);
     }
     static int 준비기다리기(boolean 자료필요) {
-        int Køyr_2 = mobil_VALUE.밀리초();
-        while (mobil_VALUE.밀리초() - Køyr_2 < 500) {
+        int Køyr_2 = mobil_VALUE.millisekund();
+        while (mobil_VALUE.millisekund() - Køyr_2 < 500) {
             int status_VALUE = mobil_VALUE.입출력바이트읽기(0x1f7);
             if (status_VALUE == 0 || status_VALUE == 255) return -19;
             if ((status_VALUE & 128) == 0) {

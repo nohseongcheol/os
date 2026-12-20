@@ -2,18 +2,18 @@
 /** ARM64 računalnik 경계. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class Tabla {
     public static native int 표시화소읽기(int 가로, int Navpično_položaj);
-    public static native void pisati_zaslon_slikovna_pika(int 가로, int Navpično_položaj, int 색);
-    public static native int oddaljeni_nadzor(int 종류, int Dejanje);
+    public static native void pisati_zaslon_slikovna_pika(int 가로, int Navpično_položaj, int barva);
+    public static native int oddaljeni_nadzor(int vrsta, int Dejanje);
     public static native void končati_klic_oddaljen_ukaz(int stanje_VALUE);
     public static native void oddaljen_počakaj(int stanje_VALUE);
     public static native void 직렬쓰기(int VALUE);
     public static native int 직렬읽기();
-    public static native int 밀리초();
+    public static native int milisekunda();
     public static native int CPE_pravica_raven();
     public static native int 화면준비();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native void 화면점(int 가로, int Navpično_položaj, int 색);
+    public static native void 화면점(int 가로, int Navpično_položaj, int barva);
     public static native void YIELD_CPE();
     public static native int Ustvari_opravek(int INDEX);
     public static native int opravek_stanje(int INDEX);

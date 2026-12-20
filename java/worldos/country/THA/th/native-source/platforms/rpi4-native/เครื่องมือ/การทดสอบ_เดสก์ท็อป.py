@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ค่าจริง_ข้อมูล RFB 클라이언트로 QEMU 창의 한글/คีย์_ค่า/클립보드/마우스와 화면 전송을 검사한다."""
+"""ค่าจริง_ข้อมูล RFB 클라이언트로 QEMU 창의 한글/คีย์_ค่า/클립보드/마우스와 หน้าจอ 전송을 검사한다."""
 import hashlib
 import json
 import re
@@ -61,7 +61,7 @@ def เรียกใช้งาน():
             까지('한글 읽'.encode(),ออฟเซต_ค่า); 까지(b'jkoros-native> ',ออฟเซต_ค่า)
             ออฟเซต_ค่า=len(การถอดความ); 글자입력('help ko\n')
             까지('한/ศูนย์_ตัวถูกดําเนินการ คีย์_ค่า, Shift+Space 또는 F9'.encode(),ออฟเซต_ค่า); 까지(b'jkoros-native> ',ออฟเซต_ค่า)
-            ออฟเซต_ค่า=len(การถอดความ); 글자입력('clear\necho "VNC 한글 입력 😀"\n'); 까지('VNC 한글 입력 😀\r\n'.encode(),ออฟเซต_ค่า)
+            ออฟเซต_ค่า=len(การถอดความ); 글자입력('clear\necho "VNC 한글 ป้อนค่า 😀"\n'); 까지('VNC 한글 ป้อนค่า 😀\r\n'.encode(),ออฟเซต_ค่า)
             ออฟเซต_ค่า=len(การถอดความ); 누름값(0xffe3); 누름값(ord('u')); 누름값(ord('u'),False); 누름값(0xffe3,False); 글자입력('echo CONTROL_OK\n'); 까지(b'\r\nCONTROL_OK\r\n',ออฟเซต_ค่า)
             # A shared clipboard is not a paste command. Require explicit Ctrl+Shift+V.
             คลิปบอร์ด_ค่า='echo "วาง_ค่า 완료"\n'.encode(); ออฟเซต_ค่า=len(การถอดความ)

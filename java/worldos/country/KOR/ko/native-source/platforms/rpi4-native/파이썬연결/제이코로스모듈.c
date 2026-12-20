@@ -3,7 +3,7 @@
 #include "py/objstr.h"
 #include "py/mperrno.h"
 #include "호출.h"
-#include "통신규약.h"
+#include "통신호출규약.h"
 static intptr_t 결과검사(intptr_t 결과) { if (결과 < 0) mp_raise_OSError(-결과); return 결과; }
 static const char *경로인수(mp_obj_t 값) {
     size_t 개수; const char *경로 = mp_obj_str_get_data(값, &개수);

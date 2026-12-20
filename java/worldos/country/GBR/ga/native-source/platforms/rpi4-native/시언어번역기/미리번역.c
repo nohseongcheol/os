@@ -124,7 +124,7 @@ static void tóg_modh(unsigned LOOKUP_INDEX){
         else if(oibríocht_VALUE==108||oibríocht_VALUE==112)내보내기("q=Q();r=Q();P((unsigned)jdivide((int)r,(int)q,%d));",oibríocht_VALUE==112);
         else if(oibríocht_VALUE==116)내보내기("P(0U-(unsigned)Q());");
         else if(oibríocht_VALUE==122)내보내기("q=Q();r=Q();P((unsigned)((int)r>>((unsigned)q&31)));");
-        else if(oibríocht_VALUE==132){unsigned 순번=beart_sonraí();int 차이=(int8_t)beart_sonraí();if(순번>=Grúpa_socraigh_méid->지역변수들)teicneolaíocht_faisnéise_neamhbhailí=1;내보내기("v[%u]=(unsigned)v[%u]+%uU;",순번,순번,(unsigned)차이);}
+        else if(oibríocht_VALUE==132){unsigned 순번=beart_sonraí();int difríocht=(int8_t)beart_sonraí();if(순번>=Grúpa_socraigh_méid->지역변수들)teicneolaíocht_faisnéise_neamhbhailí=1;내보내기("v[%u]=(unsigned)v[%u]+%uU;",순번,순번,(unsigned)difríocht);}
         else if(oibríocht_VALUE>=145&&oibríocht_VALUE<=147)내보내기("P((unsigned)(%s)Q());",oibríocht_VALUE==145?"signed char":oibríocht_VALUE==146?"unsigned short":"short");
         else if(oibríocht_VALUE>=153&&oibríocht_VALUE<=166){int sprioc=(int)ordú_suíomh+(int16_t)절반값();const char*비교값[]={"==","!=","<",">=",">","<="};if(sprioc<0||sprioc>=(int)Grúpa_socraigh_méid->Méid){teicneolaíocht_faisnéise_neamhbhailí=1;break;}if(oibríocht_VALUE<159)내보내기("if((int)Q()%s0)goto L%d;",비교값[oibríocht_VALUE-153],sprioc);else if(oibríocht_VALUE<165)내보내기("q=Q();r=Q();if((int)r%s(int)q)goto L%d;",비교값[oibríocht_VALUE-159],sprioc);else 내보내기("q=Q();r=Q();if(r%sq)goto L%d;",oibríocht_VALUE==165?"==":"!=",sprioc);}
         else if(oibríocht_VALUE==167){int sprioc=(int)ordú_suíomh+(int16_t)절반값();if(sprioc<0||sprioc>=(int)Grúpa_socraigh_méid->Méid)teicneolaíocht_faisnéise_neamhbhailí=1;내보내기("goto L%d;",sprioc);}
@@ -186,3 +186,5 @@ const char *자바미리번역원문(const char*Ainm){
     if(초기값>=0)내보내기("m%d();",초기값);내보내기("m%d((W)a);return 0;}\n",iontráil_pointe);
     return teicneolaíocht_faisnéise_neamhbhailí?0:Téacs;
 }
+
+extern __typeof__(자바미리번역원문) jaot_source __attribute__((alias("자바미리번역원문")));

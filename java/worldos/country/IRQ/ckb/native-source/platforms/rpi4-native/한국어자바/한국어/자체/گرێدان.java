@@ -11,12 +11,12 @@ public final class گرێدان {
         } catch (java.io.IOException هەڵە) { throw 예외변환.I_O(هەڵە); }
         catch (RuntimeException هەڵە) { throw 예외변환.جێبەجێکردن_فەرمان(هەڵە); }
     }
-    public 입력흐름 입력() throws 입출력예외 {
+    public 입력흐름 تێخستە() throws 입출력예외 {
         try { return new 입력흐름(표준연결.getInputStream());
         } catch (java.io.IOException هەڵە) { throw 예외변환.I_O(هەڵە); }
         catch (RuntimeException هەڵە) { throw 예외변환.جێبەجێکردن_فەرمان(هەڵە); }
     }
-    public 출력흐름 출력() throws 입출력예외 {
+    public 출력흐름 دەرخستە() throws 입출력예외 {
         try { return new 출력흐름(표준연결.getOutputStream());
         } catch (java.io.IOException هەڵە) { throw 예외변환.I_O(هەڵە); }
         catch (RuntimeException هەڵە) { throw 예외변환.جێبەجێکردن_فەرمان(هەڵە); }

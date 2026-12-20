@@ -21,15 +21,15 @@ public final class kontakt {
         } catch (java.io.IOException fel) { throw KONVERTERA_fel.indata_utleverans(fel); }
         catch (RuntimeException fel) { throw KONVERTERA_fel.köra_kommando(fel); }
     }
-    public void TIMEOUT(int 밀리초) throws indata_utleverans_fel {
-        try { Standard_bibliotek_brygga.setSoTimeout(밀리초);
+    public void TIMEOUT(int millisekund) throws indata_utleverans_fel {
+        try { Standard_bibliotek_brygga.setSoTimeout(millisekund);
         } catch (java.io.IOException fel) { throw KONVERTERA_fel.indata_utleverans(fel); }
         catch (RuntimeException fel) { throw KONVERTERA_fel.köra_kommando(fel); }
     }
     public int portnummer() { return Standard_bibliotek_brygga.getPort(); }
     public int lokal_portnummer() { return Standard_bibliotek_brygga.getLocalPort(); }
     public boolean informationsteknik_stängd() { return Standard_bibliotek_brygga.isClosed(); }
-    public boolean 연결됨() { return Standard_bibliotek_brygga.isConnected(); }
+    public boolean Ansluten() { return Standard_bibliotek_brygga.isConnected(); }
     public void Stäng() throws indata_utleverans_fel {
         try { Standard_bibliotek_brygga.close();
         } catch (java.io.IOException fel) { throw KONVERTERA_fel.indata_utleverans(fel); }

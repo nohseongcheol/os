@@ -2,27 +2,27 @@
 package 한국어.자체;
 /** 문자(文字), 부호(符號): UTF-8 바이트와 UTF-16 문자열의 변환. 정규화/조합 입력기는 별개다. */
 public final class 문자 {
-    public static int 바이트수(byte[] 자료) { return 자료.length; }
+    public static int 바이트수(byte[] nheeghyn) { return nheeghyn.length; }
     private 문자() {}
-    public static int 길이(String 글) { return 글.length(); }
+    public static int 길이(String teks) { return teks.length(); }
     public static boolean 같음(String 앞, String 뒤) { return 앞 == null ? 뒤 == null : 앞.equals(뒤); }
     public static String 붙이기(String 앞, String 뒤) { return 앞.concat(뒤); }
-    public static String 자르기(String 글, int Roie, int 끝) { return 글.substring(Roie, 끝); }
-    public static int 정수읽기(String 글) { try { return Integer.parseInt(글); } catch (NumberFormatException Doilleid) { throw new 숫자형식예외("숫자의 형식이나 범위를 확인하십시오."); } }
-    public static String 정수쓰기(int 수) { return Integer.toString(수); }
-    public static int 코드포인트수(String 글) {
-        int 수 = 0;
-        for (int 반복자리 = 0; 반복자리 < 글.length(); 반복자리++, 수++) {
-            int 문자값 = 글.charAt(반복자리);
-            if (문자값 >= 0xd800 && 문자값 <= 0xdbff && 반복자리 + 1 < 글.length() && 글.charAt(반복자리 + 1) >= 0xdc00 && 글.charAt(반복자리 + 1) <= 0xdfff) 반복자리++;
+    public static String 자르기(String teks, int Roie, int 끝) { return teks.substring(Roie, 끝); }
+    public static int 정수읽기(String teks) { try { return Integer.parseInt(teks); } catch (NumberFormatException Doilleid) { throw new 숫자형식예외("숫자의 형식이나 범위를 확인하십시오."); } }
+    public static String 정수쓰기(int earroo) { return Integer.toString(earroo); }
+    public static int 코드포인트수(String teks) {
+        int earroo = 0;
+        for (int 반복자리 = 0; 반복자리 < teks.length(); 반복자리++, earroo++) {
+            int 문자값 = teks.charAt(반복자리);
+            if (문자값 >= 0xd800 && 문자값 <= 0xdbff && 반복자리 + 1 < teks.length() && teks.charAt(반복자리 + 1) >= 0xdc00 && teks.charAt(반복자리 + 1) <= 0xdfff) 반복자리++;
         }
-        return 수;
+        return earroo;
     }
-    public static byte[] 부호화(String 글) {
-        byte[] 임시 = new byte[글.length() * 3]; int 쓴수 = 0;
-        for (int 반복자리 = 0; 반복자리 < 글.length(); 반복자리++) {
-            int 문자값 = 글.charAt(반복자리);
-            if (문자값 >= 0xd800 && 문자값 <= 0xdbff && 반복자리 + 1 < 글.length() && 글.charAt(반복자리 + 1) >= 0xdc00 && 글.charAt(반복자리 + 1) <= 0xdfff) 문자값 = 0x10000 + ((문자값 - 0xd800) << 10) + 글.charAt(++반복자리) - 0xdc00;
+    public static byte[] 부호화(String teks) {
+        byte[] 임시 = new byte[teks.length() * 3]; int 쓴수 = 0;
+        for (int 반복자리 = 0; 반복자리 < teks.length(); 반복자리++) {
+            int 문자값 = teks.charAt(반복자리);
+            if (문자값 >= 0xd800 && 문자값 <= 0xdbff && 반복자리 + 1 < teks.length() && teks.charAt(반복자리 + 1) >= 0xdc00 && teks.charAt(반복자리 + 1) <= 0xdfff) 문자값 = 0x10000 + ((문자값 - 0xd800) << 10) + teks.charAt(++반복자리) - 0xdc00;
             else if (문자값 >= 0xd800 && 문자값 <= 0xdfff) 문자값 = '?';
             if (문자값 < 128) 임시[쓴수++] = (byte)문자값;
             else if (문자값 < 2048) { 임시[쓴수++] = (byte)(192 | 문자값 >> 6); 임시[쓴수++] = (byte)(128 | 문자값 & 63); }
@@ -35,11 +35,11 @@ public final class 문자 {
     public static String 복호화(byte[] 바이트) {
         StringBuilder 결과 = new StringBuilder();
         for (int 반복자리 = 0; 반복자리 < 바이트.length;) {
-            int 문자값 = 바이트[반복자리++] & 255, 수 = 문자값 < 128 ? 0 : 문자값 >= 194 && 문자값 < 224 ? 1 : 문자값 >= 224 && 문자값 < 240 ? 2 : 문자값 >= 240 && 문자값 <= 244 ? 3 : -1;
-            if (수 < 0 || 바이트.length - 반복자리 < 수) throw new 잘못된인수예외("잘못된 UTF-8");
-            int 최소 = 수 == 1 ? 128 : 수 == 2 ? 2048 : 수 == 3 ? 65536 : 0;
-            if (수 > 0) 문자값 &= (1 << (6 - 수)) - 1;
-            for (int 안쪽자리 = 0; 안쪽자리 < 수; 안쪽자리++) { int 뒤 = 바이트[반복자리++] & 255; if ((뒤 & 192) != 128) throw new 잘못된인수예외("잘못된 UTF-8"); 문자값 = 문자값 << 6 | 뒤 & 63; }
+            int 문자값 = 바이트[반복자리++] & 255, earroo = 문자값 < 128 ? 0 : 문자값 >= 194 && 문자값 < 224 ? 1 : 문자값 >= 224 && 문자값 < 240 ? 2 : 문자값 >= 240 && 문자값 <= 244 ? 3 : -1;
+            if (earroo < 0 || 바이트.length - 반복자리 < earroo) throw new 잘못된인수예외("잘못된 UTF-8");
+            int 최소 = earroo == 1 ? 128 : earroo == 2 ? 2048 : earroo == 3 ? 65536 : 0;
+            if (earroo > 0) 문자값 &= (1 << (6 - earroo)) - 1;
+            for (int 안쪽자리 = 0; 안쪽자리 < earroo; 안쪽자리++) { int 뒤 = 바이트[반복자리++] & 255; if ((뒤 & 192) != 128) throw new 잘못된인수예외("잘못된 UTF-8"); 문자값 = 문자값 << 6 | 뒤 & 63; }
             if (문자값 < 최소 || 문자값 > 0x10ffff || 문자값 >= 0xd800 && 문자값 <= 0xdfff) throw new 잘못된인수예외("잘못된 UTF-8");
             if (문자값 < 65536) 결과.append((char)문자값);
             else { 문자값 -= 65536; 결과.append((char)(0xd800 | 문자값 >> 10)); 결과.append((char)(0xdc00 | 문자값 & 1023)); }

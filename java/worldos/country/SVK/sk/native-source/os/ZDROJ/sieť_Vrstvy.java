@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 정적 IPv4/ARP/UDP. 최대 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
+/** 정적 IPv4/ARP/UDP. Maximum 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
 public final class sieť_Vrstvy {
     static final int 내주소 = 0xc0a80064; /* ip.conf:IP */
     static final int sieť_maska = 0xffffff00; /* ip.conf:NETMASK */
@@ -140,9 +140,9 @@ public final class sieť_Vrstvy {
         int Ďalej_položka = (adresa & sieť_maska) == (내주소 & sieť_maska) ? adresa : brána_VALUE;
         if (Ďalej_položka == 찾은주소) return 0;
         찾을주소 = Ďalej_položka;
-        int Spustiť_2 = telefón_VALUE.밀리초(), Ďalej_požiadavka = Spustiť_2;
-        while (telefón_VALUE.밀리초() - Spustiť_2 < 1000) {
-            if (telefón_VALUE.밀리초() - Ďalej_požiadavka >= 0) { požiadavka_adresa(Ďalej_položka); Ďalej_požiadavka += 300; }
+        int Spustiť_2 = telefón_VALUE.milisekunda(), Ďalej_požiadavka = Spustiť_2;
+        while (telefón_VALUE.milisekunda() - Spustiť_2 < 1000) {
+            if (telefón_VALUE.milisekunda() - Ďalej_požiadavka >= 0) { požiadavka_adresa(Ďalej_položka); Ďalej_požiadavka += 300; }
             overiť();
             if (찾은주소 == Ďalej_položka) return 0;
             telefón_VALUE.잠시양보();
@@ -170,10 +170,10 @@ public final class sieť_Vrstvy {
         KR = sieť_ovládač.odoslať(출력틀, dĺžka_VALUE + 42);
         return KR < 0 ? KR : dĺžka_VALUE;
     }
-    static int dostať(int rukoväť_VALUE, int[] údaje, int kapacita_VALUE, int 제한) {
+    static int dostať(int rukoväť_VALUE, int[] údaje, int kapacita_VALUE, int Ohraničenie) {
         int 칸 = INDEX(rukoväť_VALUE);
         if (칸 < 0) return -9;
-        int Spustiť_2 = telefón_VALUE.밀리초();
+        int Spustiť_2 = telefón_VALUE.milisekunda();
         while (true) {
             overiť();
             int dĺžka_VALUE = RECEIVED_dĺžka[칸];
@@ -183,8 +183,8 @@ public final class sieť_Vrstvy {
                 for (int INDEX = 0; INDEX < dĺžka_VALUE; INDEX++) údaje[INDEX] = RECEIVED_údaje[칸 * 1024 + INDEX];
                 return dĺžka_VALUE;
             }
-            if (제한 == 0) return -11;
-            if (telefón_VALUE.밀리초() - Spustiť_2 >= 제한) return -110;
+            if (Ohraničenie == 0) return -11;
+            if (telefón_VALUE.milisekunda() - Spustiť_2 >= Ohraničenie) return -110;
             telefón_VALUE.잠시양보();
         }
     }

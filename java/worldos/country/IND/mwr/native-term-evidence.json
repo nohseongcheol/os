@@ -38,5 +38,137 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "하나": "एक",
+      "거리": "लंब",
+      "단어": "अखर",
+      "색": "रंग",
+      "이름": "नांव",
+      "test_낱말": "test_अखर",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "거리": [
+      "लंब",
+      "wikt-native/Marwari"
+    ],
+    "단어": [
+      "अखर",
+      "wikt-native/Marwari",
+      {
+        "entry_language": "Marwari",
+        "form": "अक्षर",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "색": [
+      "रंग",
+      "wikt-native/Marwari",
+      {
+        "entry_language": "Marwari",
+        "form": "रङ्ग",
+        "language": "sa",
+        "relation": "derived"
+      }
+    ],
+    "이름": [
+      "नांव",
+      "wikt-native/Marwari"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "एक",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Marwari/लंब": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A4%B2%E0%A4%82%E0%A4%AC#Marwari",
+      "language": "mwr"
+    },
+    "wikt-native/Marwari/अखर": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A4%85%E0%A4%96%E0%A4%B0#Marwari",
+      "language": "mwr"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Marwari/रंग": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A4%B0%E0%A4%82%E0%A4%97#Marwari",
+      "language": "mwr"
+    },
+    "wikt-native/Marwari/नांव": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A4%A8%E0%A4%BE%E0%A4%82%E0%A4%B5#Marwari",
+      "language": "mwr"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_अखर",
+      "subject_role": "단어",
+      "attestation": [
+        "अखर",
+        "wikt-native/Marwari",
+        {
+          "entry_language": "Marwari",
+          "form": "अक्षर",
+          "language": "sa",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Marwari/अखर": {
+          "url": "https://en.wiktionary.org/wiki/%E0%A4%85%E0%A4%96%E0%A4%B0#Marwari",
+          "language": "mwr"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

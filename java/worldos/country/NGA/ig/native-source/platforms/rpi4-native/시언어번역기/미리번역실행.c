@@ -18,3 +18,14 @@ void 자바출력(ngwa_komputa_Mkpụrụokwu 자료위치,int 수치,int 줄바
 }
 ngwa_komputa_Mkpụrụokwu 자바파일쓰기(ngwa_komputa_Mkpụrụokwu ụzọ_ozi,ngwa_komputa_Mkpụrụokwu valuu){const char*ùsòròokwū_datà=(const char*)valuu;unsigned 개수=ogologo_valuu(ùsòròokwū_datà);int ọbọakwụkwọ_ebenjìaka=mepee_ọbọakwụkwọ((const char*)ụzọ_ozi,쓰기전용|없으면만들기|내용비우기,0600);if(ọbọakwụkwọ_ebenjìaka<0)자바실패();int 반환값=dee_ọbọakwụkwọ_datà(ọbọakwụkwọ_ebenjìaka,ùsòròokwū_datà,개수);mmechi_ọbọakwụkwọ(ọbọakwụkwọ_ebenjìaka);if(반환값!=(int)개수)자바실패();return 0;}
 ngwa_komputa_Mkpụrụokwu 자바파일읽기(ngwa_komputa_Mkpụrụokwu ụzọ_ozi){int ọbọakwụkwọ_ebenjìaka=mepee_ọbọakwụkwọ((const char*)ụzọ_ozi,ọgụgụ_naanị_valuu,0);if(ọbọakwụkwọ_ebenjìaka<0)자바실패();int 개수=ọbọakwụkwọ_ụha(ọbọakwụkwọ_ebenjìaka);if(개수<0||개수>16384||(unsigned)(개수+8)/8>8192-사용량)자바실패();char*자료위치=(char*)(동적기억공간+사용량);사용량+=(개수+8)/8;int 반환값=파일자료읽기(ọbọakwụkwọ_ebenjìaka,자료위치,개수);mmechi_ọbọakwụkwọ(ọbọakwụkwọ_ebenjìaka);if(반환값!=개수)자바실패();자료위치[개수]=0;return (ngwa_komputa_Mkpụrụokwu)자료위치;}
+
+extern __typeof__(자바길이) jlength __attribute__((alias("자바길이")));
+extern __typeof__(자바꺼내기) jpop __attribute__((alias("자바꺼내기")));
+extern __typeof__(자바나누기) jdivide __attribute__((alias("자바나누기")));
+extern __typeof__(자바배열) jarray __attribute__((alias("자바배열")));
+extern __typeof__(자바색인) jindex __attribute__((alias("자바색인")));
+extern __typeof__(자바실패) jfail __attribute__((alias("자바실패")));
+extern __typeof__(자바쌓기) jpush __attribute__((alias("자바쌓기")));
+extern __typeof__(자바출력) jprint __attribute__((alias("자바출력")));
+extern __typeof__(자바파일쓰기) jfwrite __attribute__((alias("자바파일쓰기")));
+extern __typeof__(자바파일읽기) jfread __attribute__((alias("자바파일읽기")));

@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import Català.자바.*;
+import Català.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -19,7 +19,7 @@ public class 통합시험 {
         if (!condició) throw new AssertionError(Nom);
         System.out.println("PASS " + Nom);
     }
-    public static void main(String[] 인수) throws Exception {
+    public static void main(String[] argument) throws Exception {
         String SMS = "한글 日本語 العربية हिन्दी 😀";
         Path Store_VALOR = Path.of(System.getProperty("user.home"), "validació_dades.txt");
         Fitxer.Escriptura(Store_VALOR, SMS);
@@ -38,20 +38,20 @@ public class 통합시험 {
         ExecutorService 일꾼 = Executors.newSingleThreadExecutor();
         try (ServerSocket servidor_VALOR = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Future<?> resposta = 일꾼.submit(() -> {
-                try (Socket 소켓 = servidor_VALOR.accept()) {
-                    BufferedReader Lectura = new BufferedReader(new InputStreamReader(소켓.getInputStream()));
+                try (Socket Sòcol = servidor_VALOR.accept()) {
+                    BufferedReader Lectura = new BufferedReader(new InputStreamReader(Sòcol.getInputStream()));
                     String línia;
                     while ((línia = Lectura.readLine()) != null && !línia.isEmpty()) {}
                     byte[] text_del_cos = 문자.부호화(SMS);
-                    소켓.getOutputStream().write(("HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: " + text_del_cos.length + "\r\nConnection: close\r\n\r\n").getBytes("US-ASCII"));
-                    소켓.getOutputStream().write(text_del_cos);
+                    Sòcol.getOutputStream().write(("HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: " + text_del_cos.length + "\r\nConnection: close\r\n\r\n").getBytes("US-ASCII"));
+                    Sòcol.getOutputStream().write(text_del_cos);
                 } catch (IOException s_ha_produït_un_error) { throw new UncheckedIOException(s_ha_produït_un_error); }
             });
-            verificar(통신.PREN_VALOR(URI.create("http://127.0.0.1:" + servidor_VALOR.getLocalPort()), Duration.ofSeconds(30)).body().equals(SMS), "HTTP_TCP");
+            verificar(comunicació.PREN_VALOR(URI.create("http://127.0.0.1:" + servidor_VALOR.getLocalPort()), Duration.ofSeconds(30)).body().equals(SMS), "HTTP_TCP");
             resposta.get(30, TimeUnit.SECONDS);
         } finally { 일꾼.shutdownNow(); }
         verificar(new ProcessBuilder("/bin/echo", "Procés_VALOR").start().waitFor() == 0, "PROCESS");
-        if (인수.length > 0 && 인수[0].equals("gui")) {
+        if (argument.length > 0 && argument[0].equals("gui")) {
             SwingUtilities.invokeAndWait(() -> {
                 Font tipus_de_lletra_VALOR = new Font("Dialog", Font.PLAIN, 18);
                 verificar(tipus_de_lletra_VALOR.canDisplayUpTo("한글日本語") == -1, "CJK_FONT");

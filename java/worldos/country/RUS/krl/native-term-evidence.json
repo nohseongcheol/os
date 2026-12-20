@@ -38,5 +38,271 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Ašetukšet",
+      "오류": "Hairahuš",
+      "파일": "Faili",
+      "도구": "Ruatokalut",
+      "취소": "Keškeytä",
+      "둘": "kaksi",
+      "암호": "Šalašana",
+      "언어": "kieli",
+      "이름": "nimi",
+      "하나": "yksi",
+      "계층": "kerroš",
+      "다섯째": "viijes",
+      "단어": "šana",
+      "도움": "abu",
+      "둘째": "toine",
+      "셋째": "kolmaš",
+      "시간": "aigu",
+      "위치": "kohtu",
+      "test_낱말": "test_šana",
+      "test_언어": "test_kieli",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "계층": [
+      "kerroš",
+      "wikt-native/Karelian"
+    ],
+    "다섯째": [
+      "viijes",
+      "wikt-native/Karelian",
+      {
+        "entry_language": "Karelian",
+        "form": "*viidenci",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "단어": [
+      "šana",
+      "wikt-native/Karelian",
+      {
+        "entry_language": "Karelian",
+        "form": "*sana",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "도구": [
+      "Ruatokalut",
+      "mw/toolbox"
+    ],
+    "도움": [
+      "abu",
+      "wikt-native/Karelian",
+      {
+        "entry_language": "Karelian",
+        "form": "*apu",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘": [
+      "kaksi",
+      "wikt/two"
+    ],
+    "둘째": [
+      "toine",
+      "wikt-native/Karelian",
+      {
+        "entry_language": "Karelian",
+        "form": "*toinën",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "셋째": [
+      "kolmaš",
+      "wikt-native/Karelian",
+      {
+        "entry_language": "Karelian",
+        "form": "*kolmanci",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "시간": [
+      "aigu",
+      "plm/28534963/krl-000"
+    ],
+    "암호": [
+      "Šalašana",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "kieli",
+      "wikt/language",
+      {
+        "entry_language": "Karelian",
+        "form": "*keeli",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "위치": [
+      "kohtu",
+      "plm/28568461/krl-000"
+    ],
+    "이름": [
+      "nimi",
+      "wikt/name",
+      {
+        "entry_language": "Karelian",
+        "form": "*nimi",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "yksi",
+      "wikt/one",
+      {
+        "entry_language": "Karelian",
+        "form": "*ükci",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Karelian/kerroš": {
+      "url": "https://en.wiktionary.org/wiki/kerro%C5%A1#Karelian",
+      "language": "krl"
+    },
+    "wikt-native/Karelian/viijes": {
+      "url": "https://en.wiktionary.org/wiki/viijes#Karelian",
+      "language": "krl"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Karelian/šana": {
+      "url": "https://en.wiktionary.org/wiki/%C5%A1ana#Karelian",
+      "language": "krl"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Karelian/abu": {
+      "url": "https://en.wiktionary.org/wiki/abu#Karelian",
+      "language": "krl"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt-native/Karelian/toine": {
+      "url": "https://en.wiktionary.org/wiki/toine#Karelian",
+      "language": "krl"
+    },
+    "wikt-native/Karelian/kolmaš": {
+      "url": "https://en.wiktionary.org/wiki/kolma%C5%A1#Karelian",
+      "language": "krl"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_šana",
+      "subject_role": "단어",
+      "attestation": [
+        "šana",
+        "wikt-native/Karelian",
+        {
+          "entry_language": "Karelian",
+          "form": "*sana",
+          "language": "urj-fin-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Karelian/šana": {
+          "url": "https://en.wiktionary.org/wiki/%C5%A1ana#Karelian",
+          "language": "krl"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_kieli",
+      "subject_role": "언어",
+      "attestation": [
+        "kieli",
+        "wikt/language",
+        {
+          "entry_language": "Karelian",
+          "form": "*keeli",
+          "language": "urj-fin-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

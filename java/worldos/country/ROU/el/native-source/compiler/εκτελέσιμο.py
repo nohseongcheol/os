@@ -14,17 +14,17 @@ def Τάξη_καταχώρηση_όνομα(path):
     """Read this_class, accepting all current constant-pool tags."""
     from πρόγραμμα_μεταγλώττισης import 자료읽기, 수정유티에프해독, σφάλμα_μεταγλώττισης
     r = 자료읽기(Path(path).read_bytes())
-    if r.수('I') != 0xcafebabe:
+    if r.αριθμός('I') != 0xcafebabe:
         raise σφάλμα_μεταγλώττισης('Java Τάξη_τιμή 표식이 아님: ' + str(path))
     r.Ανάγνωση(4)
-    pool = [None] * r.수('H')
+    pool = [None] * r.αριθμός('H')
     i = 1
     while i < len(pool):
-        tag = r.수('B')
+        tag = r.αριθμός('B')
         if tag == 1:
-            pool[i] = 수정유티에프해독(r.Ανάγνωση(r.수('H')))
+            pool[i] = 수정유티에프해독(r.Ανάγνωση(r.αριθμός('H')))
         elif tag in (7, 8, 16, 19, 20):
-            pool[i] = r.수('H')
+            pool[i] = r.αριθμός('H')
         elif tag in (3, 4, 9, 10, 11, 12, 17, 18):
             r.Ανάγνωση(4)
         elif tag in (5, 6):
@@ -33,11 +33,11 @@ def Τάξη_καταχώρηση_όνομα(path):
         elif tag == 15:
             r.Ανάγνωση(3)
         else:
-            raise σφάλμα_μεταγλώττισης('알 수 없는 σταθερά_τιμή 종류: ' + str(tag))
+            raise σφάλμα_μεταγλώττισης('알 αριθμός 없는 σταθερά_τιμή 종류: ' + str(tag))
         i += 1
     r.Ανάγνωση(2)
     try:
-        name = pool[pool[r.수('H')]]
+        name = pool[pool[r.αριθμός('H')]]
     except (IndexError, TypeError):
         raise σφάλμα_μεταγλώττισης('잘못된 Τάξη_τιμή Όνομα Αναφορά')
     if not isinstance(name, str) or any(p in ('', '.', '..') for p in name.split('/')) or '\\' in name:
@@ -55,9 +55,9 @@ def ανοίγω_καταχώρηση(args):
     from πρόγραμμα_μεταγλώττισης import σφάλμα_μεταγλώττισης
     output = Path(args.output).absolute()
     if ':' in str(output):
-        raise σφάλμα_μεταγλώττισης('εκτελώ_εντολή Αρχείο 경로에는 Java Τάξη_τιμή ΔΙΑΔΡΟΜΗ 구분자인 콜론(:)을 사용할 수 없음')
+        raise σφάλμα_μεταγλώττισης('εκτελώ_εντολή Αρχείο 경로에는 Java Τάξη_τιμή ΔΙΑΔΡΟΜΗ 구분자인 콜론(:)을 사용할 αριθμός 없음')
     if output.is_symlink():
-        raise σφάλμα_μεταγλώττισης('출력은 심볼릭 링크일 수 없음')
+        raise σφάλμα_μεταγλώττισης('출력은 심볼릭 링크일 αριθμός 없음')
     inputs = [Path(p).resolve() for p in args.sources]
     dependencies = [Path(p).resolve() for p in args.classpath]
     if output.resolve() in inputs + dependencies:
@@ -86,7 +86,7 @@ def ανοίγω_καταχώρηση(args):
         for i, p in enumerate(inputs + dependencies):
             if p.is_dir():
                 if p == output.parent or p in output.parents:
-                    raise σφάλμα_μεταγλώττισης('Έξοδος 디렉터리를 포함한 είσοδος_τιμή 디렉터리는 사용할 수 없음')
+                    raise σφάλμα_μεταγλώττισης('Έξοδος 디렉터리를 포함한 είσοδος_τιμή 디렉터리는 사용할 αριθμός 없음')
                 dest = lib / ('dependency-' + str(i))
                 shutil.copytree(str(p), str(dest), symlinks=False)
                 paths.append(str(dest.relative_to(app)))
@@ -120,7 +120,7 @@ def ανοίγω_καταχώρηση(args):
                 with zipfile.ZipFile(str(app / p)) as z:
                     found = found or entry_file in z.namelist()
         if not found:
-            raise σφάλμα_μεταγλώττισης('σημείο_εισόδου_τιμή 클래스를 찾을 수 없음: ' + args.entry)
+            raise σφάλμα_μεταγλώττισης('σημείο_εισόδου_τιμή 클래스를 찾을 αριθμός 없음: ' + args.entry)
         if args.bundle_runtime:
             runtime = Path(args.bundle_runtime).resolve()
             if not (runtime / 'bin/java').is_file():

@@ -2,7 +2,7 @@
 #define natív_felhasználó_hív_fejléc
 #include <stdint.h>
 #include <stddef.h>
-// JKOROS ABI v1: x8=호출 INDEX, x0..x5=Argumentumok, x0=KR/음수 HIBA. Linux ABI 아님.
+// JKOROS ABI v1: x8=호출 INDEX, x0..x5=Argumentumok, x0=KR/Negatív HIBA. Linux ABI 아님.
 static inline intptr_t 사용자호출(uintptr_t INDEX, uintptr_t 가, uintptr_t MPERC_operandus, uintptr_t 다,
                                 uintptr_t 라, uintptr_t 마, uintptr_t 바) {
     register uintptr_t jegyzék_nulla __asm__("x0") = 가;

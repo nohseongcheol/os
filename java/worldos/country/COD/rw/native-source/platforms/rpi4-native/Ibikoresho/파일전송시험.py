@@ -54,8 +54,8 @@ def ihuriro():
             dosiye_iyimura_kwihuza = ftplib.FTP(); dosiye_iyimura_kwihuza.encoding = 'utf-8'; dosiye_iyimura_kwihuza.connect('127.0.0.1', 접속번호, timeout=20); dosiye_iyimura_kwihuza.login()
             ibitwarwa_amakurushingiro = bytes(range(256)) * 32
             dosiye_iyimura_kwihuza.storbinary('STOR binary.dat', io.BytesIO(ibitwarwa_amakurushingiro))
-            결과 = bytearray(); dosiye_iyimura_kwihuza.retrbinary('RETR binary.dat', 결과.extend)
-            assert 결과 == ibitwarwa_amakurushingiro; assert dosiye_iyimura_kwihuza.size('binary.dat') == len(ibitwarwa_amakurushingiro)
+            Igisubizo = bytearray(); dosiye_iyimura_kwihuza.retrbinary('RETR binary.dat', Igisubizo.extend)
+            assert Igisubizo == ibitwarwa_amakurushingiro; assert dosiye_iyimura_kwihuza.size('binary.dat') == len(ibitwarwa_amakurushingiro)
             iyemeza_raporo['checks'].append('real TCP PASV binary STOR/RETR and SIZE, 8192 bytes including SLIP escapes')
             dosiye_iyimura_kwihuza.storbinary('STOR 한글.txt', io.BytesIO('안녕하세요 😀\n'.encode()))
             assert '안녕하세요 😀' in insomamabwiriza('cat 한글.txt')
@@ -65,17 +65,17 @@ def ihuriro():
             try: dosiye_iyimura_kwihuza.storbinary('STOR binary.dat', io.BytesIO(b'x' * 16385))
             except ftplib.error_perm as 보조항목: assert str(보조항목).startswith('552'), str(보조항목)
             else: raise AssertionError('oversized upload accepted')
-            결과 = bytearray(); dosiye_iyimura_kwihuza.retrbinary('RETR binary.dat', 결과.extend); assert 결과 == ibitwarwa_amakurushingiro
+            Igisubizo = bytearray(); dosiye_iyimura_kwihuza.retrbinary('RETR binary.dat', Igisubizo.extend); assert Igisubizo == ibitwarwa_amakurushingiro
             iyemeza_raporo['checks'].append('oversized replacement rejected; previous file preserved')
             with dosiye_iyimura_kwihuza.transfercmd('STOR pending.txt') as gukurura_Dosiye:
                 # A control command must not change the active upload's destination.
                 assert dosiye_iyimura_kwihuza.size('binary.dat') == len(ibitwarwa_amakurushingiro)
                 gukurura_Dosiye.sendall(b'UPLOAD TARGET PRESERVED')
             assert dosiye_iyimura_kwihuza.voidresp().startswith('226')
-            결과 = bytearray(); dosiye_iyimura_kwihuza.retrbinary('RETR pending.txt', 결과.extend)
-            assert 결과 == b'UPLOAD TARGET PRESERVED'
-            결과 = bytearray(); dosiye_iyimura_kwihuza.retrbinary('RETR binary.dat', 결과.extend)
-            assert 결과 == ibitwarwa_amakurushingiro
+            Igisubizo = bytearray(); dosiye_iyimura_kwihuza.retrbinary('RETR pending.txt', Igisubizo.extend)
+            assert Igisubizo == b'UPLOAD TARGET PRESERVED'
+            Igisubizo = bytearray(); dosiye_iyimura_kwihuza.retrbinary('RETR binary.dat', Igisubizo.extend)
+            assert Igisubizo == ibitwarwa_amakurushingiro
             dosiye_iyimura_kwihuza.delete('pending.txt')
             iyemeza_raporo['checks'].append('interleaved SIZE cannot change the active STOR destination')
             dosiye_iyimura_kwihuza.storbinary('STOR 인사.jar', io.BytesIO(gushyingura.getvalue()))
@@ -84,7 +84,7 @@ def ihuriro():
             Umwandiko = insomamabwiriza('./인사.jar 세상')
             assert 'JAR gukora_ibwiriza: 세상' in Umwandiko and 'exit 0' in Umwandiko, Umwandiko
             iyemeza_raporo['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct amakurushingiro { int 수; double 비율; };\nint 합(int n) { return n ? n + 합(n-1) : 0; }\nint main(void) { struct amakurushingiro agaciro = {합(10), 1.25}; if (agaciro.수 != 55 || agaciro.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = kurema_dosiye("cc.txt", gusoma_kwandika | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; kwandika_dosiye_amakurushingiro(문서, 인사, sizeof(인사)-1); gufunga_dosiye(문서); kwandika_dosiye_amakurushingiro(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct amakurushingiro { int 수; double 비율; };\nint Igiteranyo(int n) { return n ? n + Igiteranyo(n-1) : 0; }\nint main(void) { struct amakurushingiro agaciro = {Igiteranyo(10), 1.25}; if (agaciro.수 != 55 || agaciro.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = kurema_dosiye("cc.txt", gusoma_kwandika | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; kwandika_dosiye_amakurushingiro(문서, 인사, sizeof(인사)-1); gufunga_dosiye(문서); kwandika_dosiye_amakurushingiro(1, 인사, sizeof(인사)-1); return 0; }\n'
             dosiye_iyimura_kwihuza.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             Umwandiko = insomamabwiriza('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in Umwandiko and 'exit 0' in Umwandiko, Umwandiko
             Umwandiko = insomamabwiriza('run 한글.elf'); assert 'CC NATIVE PASS' in Umwandiko and 'exit 0' in Umwandiko, Umwandiko
@@ -115,9 +115,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
  byte[] Inkomoko = "TCP 한글\\n".getBytes("UTF-8");
  for (int i=0;i<Inkomoko.length;i++) if (Guhuza.getInputStream().read() != (Inkomoko[i]&255)) throw new RuntimeException("TCP mismatch");
  Guhuza.close();
- DatagramSocket 종단 = Ikinyarwanda.자체.통신.Gufungura(0); Ikinyarwanda.자체.통신.대기시간(종단, 500);
- Ikinyarwanda.자체.통신.kohereza(종단, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
- if (!Ikinyarwanda.자체.통신.받기(종단).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
+ DatagramSocket 종단 = Ikinyarwanda.자체.Itumanaho.Gufungura(0); Ikinyarwanda.자체.Itumanaho.대기시간(종단, 500);
+ Ikinyarwanda.자체.Itumanaho.kohereza(종단, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
+ if (!Ikinyarwanda.자체.Itumanaho.받기(종단).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
  종단.close(); System.out.println(InetAddress.getByName("10.0.2.2").getHostAddress()); System.out.println("EXTERNAL TCP UDP PASS");
 } }''', encoding='utf-8')
                 subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(기준/'build/java-library/classes'),'-d',str(결과자료),str(통신원문)])
@@ -148,7 +148,7 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             Umwandiko=수신하기();assert 'INBOUND TCP UDP PASS' in Umwandiko and 'exit 0' in Umwandiko,Umwandiko
             iyemeza_raporo['checks'].append('host initiates TCP/UDP to guest ServerSocket/DatagramSocket through explicit port forwards')
             dosiye_iyimura_kwihuza.delete('서버시험.class')
-            ibwiriza_URUKURIKIRANE = 'public class 빛 { public static void main(String[] 인수) throws Exception { int 합 = 0; int 수 = 1; while (수 <= 10) { 합 = 합 + 수; 수 = 수 + 1; } Ikinyarwanda.자체.출력.수쓰기(합); Ikinyarwanda.자체.Idosiye.kwandika("aot.txt", "한글 AOT Idosiye 😀"); Ikinyarwanda.자체.출력.kwandika_umurongo(Ikinyarwanda.자체.Idosiye.읽기("aot.txt")); } }'
+            ibwiriza_URUKURIKIRANE = 'public class 빛 { public static void main(String[] 인수) throws Exception { int Igiteranyo = 0; int 수 = 1; while (수 <= 10) { Igiteranyo = Igiteranyo + 수; 수 = 수 + 1; } Ikinyarwanda.자체.출력.수쓰기(Igiteranyo); Ikinyarwanda.자체.Idosiye.kwandika("aot.txt", "한글 AOT Idosiye 😀"); Ikinyarwanda.자체.출력.kwandika_umurongo(Ikinyarwanda.자체.Idosiye.읽기("aot.txt")); } }'
             dosiye_iyimura_kwihuza.storbinary('STOR 빛.java', io.BytesIO(ibwiriza_URUKURIKIRANE.encode()))
             Umwandiko = insomamabwiriza('javac 빛.java'); assert 'exit 0' in Umwandiko and 'Compiled:' in Umwandiko, Umwandiko
             Umwandiko = insomamabwiriza('jaot 빛.class -o 빛.elf'); assert 'AOT compiled native ARM64 ELF:' in Umwandiko and 'exit 0' in Umwandiko, Umwandiko
@@ -169,9 +169,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             kitayega_inkomoko=결과자료/'정적시험.java'
             kitayega_inkomoko.write_text('''public class 정적시험 {
  static int 기준 = 3;
- static int 합(int n) { return n == 0 ? 0 : n + 합(n-1); }
+ static int Igiteranyo(int n) { return n == 0 ? 0 : n + Igiteranyo(n-1); }
  public static void main(String[] 인수) {
-  int[] agaciro = new int[] {기준, 합(10)};
+  int[] agaciro = new int[] {기준, Igiteranyo(10)};
   System.out.println(agaciro[0] + agaciro[1]); System.out.println(인수[0]);
  }
 }''',encoding='utf-8')

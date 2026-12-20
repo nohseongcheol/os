@@ -19,7 +19,7 @@ import urllib.request
 ROOT = Path(__file__).resolve().parents[1]
 STATE = '.portable-state.json'
 SKIP_DIRS = {'.git', '.vbox', '__pycache__', '.pytest_cache', '.cache',
-             '.download-cache', 'build', 'dist', '결과'}
+             '.download-cache', 'build', 'dist', 'resultaat'}
 APT = ['build-essential', 'clang', 'binutils-aarch64-linux-gnu', 'libnewlib-dev',
        'default-jdk-headless', 'python3', 'python3-pil', 'curl', 'ca-certificates',
        'xz-utils', 'grub-common', 'grub-pc-bin', 'xorriso', 'mtools', 'dosfstools',

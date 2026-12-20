@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""기존 ПУТАЊА 호환 진입점. 실제 구현: ../도구/파이썬빌드.py"""
+"""기존 ПУТАЊА 호환 진입점. 실제 구현: ../Алати/파이썬빌드.py"""
 import importlib as 가져오기
 import sys as 체계
 from pathlib import Path as ПУТАЊА
-체계.path.insert(0, str(ПУТАЊА(__file__).resolve().parents[1] / '도구'))
+체계.path.insert(0, str(ПУТАЊА(__file__).resolve().parents[1] / 'Алати'))
 if __name__ == '__main__':
     import runpy as 실행기
     실행기.run_module('파이썬빌드', run_name='__main__', alter_sys=True)

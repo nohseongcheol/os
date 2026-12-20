@@ -82,7 +82,7 @@ static struct {
     unsigned char primiti[Loop_COUNT][veličina_međuspremnika];
     unsigned char slati[Loop_COUNT][veličina_međuspremnika];
     uint16_t potrošiti_VALUE, 생산;
-    int 물리주소, Pripremi, 속도;
+    int 물리주소, Pripremi, brzina;
     uint32_t 집계[5];
     uintptr_t provjeriti_Dalje_artikl;
 } ožičen_VALUE __attribute__((aligned(64)));
@@ -92,15 +92,15 @@ static void sinkronizacija(void) {
     __asm__ volatile("dsb sy" ::: "memory");
 #endif
 }
-static void CLEAN_predmemorija(void *podaci, unsigned 길이, int primiti) {
+static void CLEAN_predmemorija(void *podaci, unsigned duljina, int primiti) {
 #ifndef JKOROS_GENET_TEST
-    uintptr_t 끝 = (uintptr_t)podaci + 길이;
+    uintptr_t 끝 = (uintptr_t)podaci + duljina;
     for (uintptr_t adresa = (uintptr_t)podaci & ~(uintptr_t)63; adresa < 끝; adresa += 64) {
         if (primiti) __asm__ volatile("dc ivac, %0" :: "r"(adresa) : "memory");
         else __asm__ volatile("dc cvac, %0" :: "r"(adresa) : "memory");
     }
 #else
-    (void)podaci; (void)길이; (void)primiti;
+    (void)podaci; (void)duljina; (void)primiti;
 #endif
     sinkronizacija();
 }
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *uređaj_VALUE) {
         물리읽기(BRGPHY_MII_BMSR);
         int Stanje_VALUE = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned postupak_MODE = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = postupak_MODE == 7 ? 1000 : postupak_MODE == 5 ? 100 : postupak_MODE == 2 ? 10 : 0;
-        ožičen_VALUE.속도 = Stanje_VALUE >= 0 && (Stanje_VALUE & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (ožičen_VALUE.속도) {
+        int brzina = postupak_MODE == 7 ? 1000 : postupak_MODE == 5 ? 100 : postupak_MODE == 2 ? 10 : 0;
+        ožičen_VALUE.brzina = Stanje_VALUE >= 0 && (Stanje_VALUE & BRGPHY_BMSR_LINK) ? brzina : 0;
+        if (ožičen_VALUE.brzina) {
             uint32_t Postavke = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             Postavke &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = Postavke | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             Postavke = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = Postavke | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = Postavke | (brzina == 1000 ? GENET_UMAC_CMD_SPEED_1000 : brzina == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(uređaj_VALUE)) netif_set_link_up(uređaj_VALUE);
         } else if (netif_is_link_up(uređaj_VALUE)) netif_set_link_down(uređaj_VALUE);
     }
@@ -252,21 +252,21 @@ void 유선망살피기(struct netif *uređaj_VALUE) {
         unsigned indeks_položaja = ožičen_VALUE.potrošiti_VALUE % Loop_COUNT;
         sinkronizacija();
         uint32_t Stanje_VALUE = 유선저장기(GENET_RX_DESC_STATUS(indeks_položaja));
-        unsigned 길이 = (Stanje_VALUE & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
+        unsigned duljina = (Stanje_VALUE & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
         uint32_t 경계 = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
-        if ((Stanje_VALUE & (경계 | GENET_RX_DESC_STATUS_RX_ERROR)) != 경계 || 길이 < 16 || 길이 > 1538) ožičen_VALUE.집계[4]++;
+        if ((Stanje_VALUE & (경계 | GENET_RX_DESC_STATUS_RX_ERROR)) != 경계 || duljina < 16 || duljina > 1538) ožičen_VALUE.집계[4]++;
         else {
-            CLEAN_predmemorija(ožičen_VALUE.primiti[indeks_položaja], 길이, 1);
-            struct pbuf *podaci = pbuf_alloc(PBUF_RAW, 길이 - 2, PBUF_POOL);
+            CLEAN_predmemorija(ožičen_VALUE.primiti[indeks_položaja], duljina, 1);
+            struct pbuf *podaci = pbuf_alloc(PBUF_RAW, duljina - 2, PBUF_POOL);
             if (!podaci) ožičen_VALUE.집계[4]++;
-            else if (pbuf_take(podaci, ožičen_VALUE.primiti[indeks_položaja] + 2, 길이 - 2) != ERR_OK || uređaj_VALUE->input(podaci, uređaj_VALUE) != ERR_OK) {
+            else if (pbuf_take(podaci, ožičen_VALUE.primiti[indeks_položaja] + 2, duljina - 2) != ERR_OK || uređaj_VALUE->input(podaci, uređaj_VALUE) != ERR_OK) {
                 pbuf_free(podaci); ožičen_VALUE.집계[4]++;
-            } else { ožičen_VALUE.집계[0]++; ožičen_VALUE.집계[1] += 길이 - 2; }
+            } else { ožičen_VALUE.집계[0]++; ožičen_VALUE.집계[1] += duljina - 2; }
         }
         받는주소(indeks_položaja); sinkronizacija(); ožičen_VALUE.potrošiti_VALUE++;
         유선저장기(GENET_RX_DMA_CONS_INDEX(고리번호)) = ožičen_VALUE.potrošiti_VALUE;
     }
 }
 uint32_t 유선망집계(unsigned unos_VALUE) {
-    return unos_VALUE < 5 ? ožičen_VALUE.집계[unos_VALUE] : unos_VALUE == 5 ? ožičen_VALUE.속도 : unos_VALUE == 6 ? ožičen_VALUE.Pripremi : 0;
+    return unos_VALUE < 5 ? ožičen_VALUE.집계[unos_VALUE] : unos_VALUE == 5 ? ožičen_VALUE.brzina : unos_VALUE == 6 ? ožičen_VALUE.Pripremi : 0;
 }

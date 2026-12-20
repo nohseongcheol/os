@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define abrirArchivo open
-#define crearArchivo creat
-#define leerDatosArchivo read
-#define escribirDatosArchivo write
-#define cerrarArchivo close
-#define posicionarArchivo lseek
-#define descriptorArchivoDuplicado dup
-#define enPosiciónDescriptorArchivoDuplicado dup2
-#define eliminarNombreEntradaElementoArchivo unlink
-#define establecerLongitudArchivo ftruncate
-#define almacenamientoArchivoConfirmar fsync
-#define leerEstadoArchivo fstat
-#define descriptorArchivoControl fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int abrirArchivo(const char *nombreEntradaElementoArchivo, int abrirAjustes, ...);
+int crearArchivo(const char *nombreEntradaElementoArchivo, mode_t concederPermiso);
+ssize_t leerDatosArchivo(int descriptorArchivo, void *Datos, size_t númeroElementosByte);
+ssize_t escribirDatosArchivo(int descriptorArchivo, const void *Datos, size_t númeroElementosByte);
+int cerrarArchivo(int descriptorArchivo);
+off_t posicionarArchivo(int descriptorArchivo, off_t valorDesfase, int raízProyecto);
+int descriptorArchivoDuplicado(int descriptorArchivo);
+int enPosiciónDescriptorArchivoDuplicado(int descriptorArchivo, int descriptorNuevo);
+int eliminarNombreEntradaElementoArchivo(const char *nombreEntradaElementoArchivo);
+int establecerLongitudArchivo(int descriptorArchivo, off_t númeroElementosByte);
+int almacenamientoArchivoConfirmar(int descriptorArchivo);
+int leerEstadoArchivo(int descriptorArchivo, struct stat *valorEstadoValor);
+int descriptorArchivoControl(int descriptorArchivo, int comando, ...);
+#ifdef __cplusplus
+}
+#endif
 #define leerValorSolamente O_RDONLY
 #define escribirValorSolamente O_WRONLY
 #define EscribirLeer O_RDWR

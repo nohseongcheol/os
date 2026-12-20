@@ -59,8 +59,8 @@ class lìonra_drochaid:
     def 전달인수(자신):
         직렬접속번호, Ethernet_port = [sreang_dàta.getsockname()[1] for sreang_dàta in 자신.수신창구들]
         전달규칙 = 'user,id=wan,' + qemu_network(자신.ip_config, 자신.aoigh_ADDRESS) + ',hostfwd=tcp:127.0.0.1:{}-{}:21'.format(자신.파일전송접속번호, 자신.aoigh_ADDRESS)
-        for 접속번호 in range(50000, 50008):
-            전달규칙 += ',hostfwd=tcp:127.0.0.1:{0}-{1}:{0}'.format(접속번호, 자신.aoigh_ADDRESS)
+        for Àireamh_a_phuirt in range(50000, 50008):
+            전달규칙 += ',hostfwd=tcp:127.0.0.1:{0}-{1}:{0}'.format(Àireamh_a_phuirt, 자신.aoigh_ADDRESS)
         for 통신규약, òstair, aoigh in 자신.전달규칙들:
             전달규칙 += ',hostfwd={}:127.0.0.1:{}-{}:{}'.format(통신규약, òstair, 자신.aoigh_ADDRESS, aoigh)
         전달규칙=전달규칙.replace('127.0.0.1:',자신.òstair_ADDRESS+':')
@@ -73,10 +73,10 @@ class lìonra_drochaid:
     def 실행틀(자신, 꾸러미자료):
         자신.대기중[1] += struct.pack('!I', len(꾸러미자료)) + 꾸러미자료
 
-    def 전문추적(자신, 방향, 꾸러미자료):
+    def 전문추적(자신, Comhair, 꾸러미자료):
         if not 자신.glac or len(꾸러미자료)<20: return
         OFFSET_VALUE=(꾸러미자료[0]&15)*4
-        cur_a_steach_VALUE={'time':time.monotonic(),'direction':방향,'bytes':len(꾸러미자료),'protocol':꾸러미자료[9]}
+        cur_a_steach_VALUE={'time':time.monotonic(),'direction':Comhair,'bytes':len(꾸러미자료),'protocol':꾸러미자료[9]}
         if 꾸러미자료[9]==6 and len(꾸러미자료)>=OFFSET_VALUE+20:
             원본자료,ceann_uidhe_dàta_ADDRESS,순서번호,확인번호,설정비트,uinneag=struct.unpack_from('!HHIIHH',꾸러미자료,OFFSET_VALUE)
             cur_a_steach_VALUE.update(source=원본자료,destination=ceann_uidhe_dàta_ADDRESS,seq=순서번호,ack=확인번호,flags=설정비트&255,window=uinneag,

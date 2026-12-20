@@ -22,8 +22,8 @@ class 기계어번역기:
             if 범용문자표기: حڪم.append('--ucn')
             for 지정 in 내보내기목록: حڪم.extend(['--export', 지정])
             حڪم.extend(str(راههه) for راههه in 자신.راههه_فهرست)
-            결과 = subprocess.run(حڪم, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-            if 결과.returncode: raise 컴파일오류(결과.stderr.decode('utf-8', 'replace'))
+            نتيجو = subprocess.run(حڪم, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            if نتيجو.returncode: raise 컴파일오류(نتيجو.stderr.decode('utf-8', 'replace'))
             return 결과경로.read_text()
 
 def هلائڻ():

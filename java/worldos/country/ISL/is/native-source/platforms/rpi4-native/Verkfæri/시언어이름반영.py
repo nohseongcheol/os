@@ -20,12 +20,12 @@ def keyra_skipun():
     바꿀선언 = {UNIQUE_VALUE:heiti_tafla[færsla_VALUE['Heiti']] for UNIQUE_VALUE,færsla_VALUE in skýrsla_tafla.items()
                 if færsla_VALUE['Heiti'] in heiti_tafla and færsla_VALUE['Heiti'] not in SD}
     tenging_tafla = {færsla_VALUE['Heiti']:heiti_tafla[færsla_VALUE['Heiti']] for færsla_VALUE in skýrsla_tafla.values()
-              if færsla_VALUE.get('Tengjast')==4 and færsla_VALUE['종류'] in (8,9)
+              if færsla_VALUE.get('Tengjast')==4 and færsla_VALUE['stíll'] in (8,9)
               and færsla_VALUE['Heiti'] in heiti_tafla and færsla_VALUE['Heiti'] not in SD}
     # skapa AOT C·어셈블리·공개 SDK가 공유하는 바이너리 Tengjast 이름만 유지한다.
     머리 = ['/* Íslenska uppruni_tré 이름과 기존 vél Tengjast samningsvirði. 자동 skapa: 명명/시언어이름.json */',
            '#ifndef 자체기계연결이름머리', '#define 자체기계연결이름머리']
-    머리 += ['#define '+새이름+' '+옛이름 for 옛이름,새이름 in sorted(tenging_tafla.items())]
+    머리 += ['#define '+Nýtt_heiti+' '+옛이름 for 옛이름,Nýtt_heiti in sorted(tenging_tafla.items())]
     머리 += ['#endif','']
     (verk_rót/'명명/기계연결이름.h').write_text('\n'.join(머리))
     Breytingar_Listi = defaultdict(dict)
@@ -36,17 +36,17 @@ def keyra_skipun():
     hunsa_VALUE = []
     for Skrá,breyta_VALUE_16f64fe4 in Breytingar_Listi.items():
         SLÓÐ = Path(Skrá); 원본 = SLÓÐ.read_bytes(); gögn = 원본
-        for OFFSET_VALUE,(옛이름,새이름) in sorted(breyta_VALUE_16f64fe4.items(),reverse=True):
+        for OFFSET_VALUE,(옛이름,Nýtt_heiti) in sorted(breyta_VALUE_16f64fe4.items(),reverse=True):
             끝 = OFFSET_VALUE+len(옛이름.encode())
             if 원본[OFFSET_VALUE:끝] != 옛이름.encode():
                 hunsa_VALUE.append((str(SLÓÐ.relative_to(verk_rót)),OFFSET_VALUE,옛이름));continue
-            gögn = gögn[:OFFSET_VALUE]+새이름.encode()+gögn[끝:]
-            LOG_lína.append('{}\t{}\t{}\t{}'.format(SLÓÐ.relative_to(verk_rót),OFFSET_VALUE,옛이름,새이름))
+            gögn = gögn[:OFFSET_VALUE]+Nýtt_heiti.encode()+gögn[끝:]
+            LOG_lína.append('{}\t{}\t{}\t{}'.format(SLÓÐ.relative_to(verk_rót),OFFSET_VALUE,옛이름,Nýtt_heiti))
         SLÓÐ.write_bytes(gögn)
     # 전처리 매개변수는 AST의 선언으로 나타나지 않는다. 전처리 줄만 보완한다.
     낱말 = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/|\b[A-Za-z_]\w*\b')
     fjölvi_VALUE = {færsla_VALUE['Heiti']:heiti_tafla[færsla_VALUE['Heiti']] for færsla_VALUE in skýrsla_tafla.values()
-              if færsla_VALUE['종류']==501 and færsla_VALUE['Heiti'] in heiti_tafla and færsla_VALUE['Heiti'] not in SD}
+              if færsla_VALUE['stíll']==501 and færsla_VALUE['Heiti'] in heiti_tafla and færsla_VALUE['Heiti'] not in SD}
     for SLÓÐ in sorted({Path(færsla_VALUE['Skrá']) for færsla_VALUE in skýrsla_tafla.values()}):
         lína_Listi = SLÓÐ.read_text().splitlines(True); 이어짐 = False
         for INDEX,Lína in enumerate(lína_Listi):

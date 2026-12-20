@@ -8,6 +8,6 @@ int main(void) {
     char 읽은글[128]={0};int takininga_atuutilik=파일자료읽기(ini,읽은글,sizeof(읽은글)-1);
     matuli_ini(ini);
     if(takininga_atuutilik!=sizeof(titiqqat)-1)return 4;
-    for(int 수=0;수<takininga_atuutilik;수++)if(titiqqat[수]!=읽은글[수])return 5;
+    for(int ᓈᓴᐅᑦ=0;ᓈᓴᐅᑦ<takininga_atuutilik;ᓈᓴᐅᑦ++)if(titiqqat[ᓈᓴᐅᑦ]!=읽은글[ᓈᓴᐅᑦ])return 5;
     return 출력(읽은글);
 }

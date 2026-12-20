@@ -9,6 +9,6 @@ if __name__ == '__main__':
     പ്രോഗ്രാം_ആപ്പ്_ഡ്രോയർ.run_module('한글입력시험', run_name='__main__', alter_sys=True)
 else:
     구현 = 가져오기.import_module('한글입력시험')
-    대응 = {'expected': '예상결과', 'Keyboard': 'കീബോര്_ഡ്', 'press': '글쇠누르기', 'self': '자신', 'test_modes_repeat_and_commit': 'test_전환반복확정', 'keys': '누름열', 'test_paste_and_unicode': 'test_붙이기유니코드', 'data': 'ഡാറ്റാ', 'key': '누름값', 'send': 'അയയ്ക്കുക', 'test_words': 'test_낱말', 'InputTests': '한글입력시험', 'test_backspace': 'test_앞글자지우기', 'symbol': 'nbsp_ചിഹ്നം_മൂല്യം', 'char': 'പ്രതീക_ഡാറ്റ', 'type': 'ടൈപ്പ്_ചെയ്യുക_വകുപ്പ്'}
+    대응 = {'expected': '예상결과', 'Keyboard': 'കീബോര്_ഡ്', 'press': '글쇠누르기', 'self': '자신', 'test_modes_repeat_and_commit': 'test_전환반복확정', 'keys': '누름열', 'test_paste_and_unicode': 'test_붙이기유니코드', 'data': 'ഡാറ്റാ', 'key': '누름값', 'send': 'അയയ്ക്കുക', 'test_words': 'test_പദം', 'InputTests': '한글입력시험', 'test_backspace': 'test_앞글자지우기', 'symbol': 'nbsp_ചിഹ്നം_മൂല്യം', 'char': 'പ്രതീക_ഡാറ്റ', 'type': 'ടൈപ്പ്_ചെയ്യുക_വകുപ്പ്'}
     for 이전, 현재 in 대응.items():
         if hasattr(구현, 현재): globals()[이전] = getattr(구현, 현재)

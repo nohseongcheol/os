@@ -73,10 +73,10 @@ class 통신다리:
     def 실행틀(자신, ipaki_amakurushingiro):
         자신.대기중[1] += struct.pack('!I', len(ipaki_amakurushingiro)) + ipaki_amakurushingiro
 
-    def 전문추적(자신, 방향, ipaki_amakurushingiro):
+    def 전문추적(자신, Icyerekezo, ipaki_amakurushingiro):
         if not 자신.ishusho_ba7b8054 or len(ipaki_amakurushingiro)<20: return
         Ofuseti_agaciro=(ipaki_amakurushingiro[0]&15)*4
-        icyinjizwa_agaciro={'time':time.monotonic(),'direction':방향,'bytes':len(ipaki_amakurushingiro),'protocol':ipaki_amakurushingiro[9]}
+        icyinjizwa_agaciro={'time':time.monotonic(),'direction':Icyerekezo,'bytes':len(ipaki_amakurushingiro),'protocol':ipaki_amakurushingiro[9]}
         if ipaki_amakurushingiro[9]==6 and len(ipaki_amakurushingiro)>=Ofuseti_agaciro+20:
             원본자료,aho_ijya_amakurushingiro_aderesi,순서번호,확인번호,설정비트,idirishya=struct.unpack_from('!HHIIHH',ipaki_amakurushingiro,Ofuseti_agaciro)
             icyinjizwa_agaciro.update(source=원본자료,destination=aho_ijya_amakurushingiro_aderesi,seq=순서번호,ack=확인번호,flags=설정비트&255,window=idirishya,

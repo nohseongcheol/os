@@ -10,7 +10,7 @@ public final class Failas {
         FileInputStream Stream_VALUE = new FileInputStream(Pavadinimas_2);
         try {
             byte[] 임시 = new byte[16384]; int numeris = 0, VALUE;
-            while ((VALUE = Stream_VALUE.read()) != -1) { if (numeris == 임시.length) throw new Į_I_išimtis("Failas Dydis 제한"); 임시[numeris++] = (byte)VALUE; }
+            while ((VALUE = Stream_VALUE.read()) != -1) { if (numeris == 임시.length) throw new Į_I_išimtis("Failas Dydis Riba"); 임시[numeris++] = (byte)VALUE; }
             byte[] REZULTATAS = new byte[numeris]; System.arraycopy(임시, 0, REZULTATAS, 0, numeris); return REZULTATAS;
         } finally { Stream_VALUE.close(); }
         } catch (java.io.IOException KLAIDA) { throw CONVERT_išimtis.Į_I(KLAIDA); }

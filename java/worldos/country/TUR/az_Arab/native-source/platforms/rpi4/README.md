@@ -12,7 +12,7 @@ Linux 없이 부팅하는 **자체 Java ARM64 커널의 초기 이식판**은 [r
 |---|---|
 | `jkoros-rpi4-system.img` | microSD에 기록할 FAT 부팅 파티션 + 읽기 전용 SquashFS 시스템 |
 | `jkoros-user.img` | 별도 USB 저장장치에 기록할 ext4 사용자 자료 이미지, 4 GiB |
-| `*.img.gz`, `SHA256SUMS` | 전달용 압축 이미지와 SHA256 검증 목록 |
+| `*.img.gz`, `SHA256SUMS` | 전달용 압축 이미지와 SHA256 검증 سیاهه |
 | `openjdk25-jdk-linux-aarch64-musl.tar.gz` | 컴파일된 ARM64 JDK |
 | `openjdk25-jre-linux-aarch64-musl.tar.gz` | jlink로 구성한 컴파일된 ARM64 JRE |
 | `한국어자바.jar` | 한국어 이름으로 파일·문자·통신·작업·화면을 사용하는 Java 라이브러리 |

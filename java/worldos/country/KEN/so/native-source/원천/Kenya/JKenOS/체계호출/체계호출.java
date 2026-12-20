@@ -41,11 +41,11 @@ public final class 체계호출 {
         return 현재과정.부모식별자();
     }
 
-    public int 열기(과정 현재과정, String 이름, int 깃발) {
+    public int 열기(과정 현재과정, String magac, int 깃발) {
         if (깃발 != 읽기만) {
             return -30;
         }
-        return 현재과정.파일서술자().열기(이름);
+        return 현재과정.파일서술자().열기(magac);
     }
 
     public int 읽기(과정 현재과정, int 서술자, byte[] 받을곳, int 크기) {
@@ -54,7 +54,7 @@ public final class 체계호출 {
                 return 0;
             }
             입력사건 사건 = 입력관리.다음사건();
-            if (사건 == null || 사건.사건종류() != 입력사건.종류.키누름) {
+            if (사건 == null || 사건.사건종류() != 입력사건.nooc.키누름) {
                 return -11;
             }
             받을곳[0] = (byte) 사건.첫째값();
@@ -90,8 +90,8 @@ public final class 체계호출 {
         return 현재과정.파일서술자().지정복제(서술자, 새서술자);
     }
 
-    public int 접근가능(String 이름, int 방식) {
-        파일정보 정보 = 파일체계.정보(이름);
+    public int 접근가능(String magac, int 방식) {
+        파일정보 정보 = 파일체계.정보(magac);
         if (정보 == null) {
             return -2;
         }
@@ -104,8 +104,8 @@ public final class 체계호출 {
         return 0;
     }
 
-    public int 작업목록바꾸기(String 이름) {
-        return "/".equals(이름) ? 0 : -20;
+    public int 작업목록바꾸기(String magac) {
+        return "/".equals(magac) ? 0 : -20;
     }
 
     public String 현재작업목록(int 받을크기) {
@@ -149,7 +149,7 @@ public final class 체계호출 {
         return -22;
     }
 
-    public int 만들기(String 이름, int 권한) {
+    public int 만들기(String magac, int 권한) {
         return -30;
     }
 
@@ -161,8 +161,8 @@ public final class 체계호출 {
         return new 체계정보("JKenOS", "JKenOS", "0.1", "Java managed kernel", "i386");
     }
 
-    public 파일정보 파일정보(String 이름) {
-        return 파일체계.정보(이름);
+    public 파일정보 파일정보(String magac) {
+        return 파일체계.정보(magac);
     }
 
     public 과정 과정복제(과정 부모) {
@@ -188,7 +188,7 @@ public final class 체계호출 {
                 int 주소 = 번호 * 쪽관리자.쪽크기;
                 try {
                     쪽관리.바이트읽기(현재과정.주소공간(), 주소);
-                } catch (IllegalStateException 오류) {
+                } catch (IllegalStateException Qalad) {
                     쪽관리.쪽연결(현재과정.주소공간(), 주소, true);
                 }
             }
@@ -211,7 +211,7 @@ public final class 체계호출 {
         실행파일적재기.실행영상 영상;
         try {
             영상 = 적재기.검사(실행파일);
-        } catch (IllegalArgumentException 오류) {
+        } catch (IllegalArgumentException Qalad) {
             return -8;
         }
         if (인자 == null || 환경 == null || 인자.length > 16 || 환경.length > 16) {
@@ -228,12 +228,12 @@ public final class 체계호출 {
                 try {
                     쪽관리.바이트읽기(현재과정.주소공간(), 주소);
                     쪽관리.범위개인쓰기(현재과정.주소공간(), 주소, 쪽관리자.쪽크기);
-                } catch (IllegalStateException 오류) {
+                } catch (IllegalStateException Qalad) {
                     쪽관리.쪽연결(현재과정.주소공간(), 주소, true);
                 }
             }
             for (int 번호 = 0; 번호 < 구역.크기(); 번호++) {
-                byte 값 = 구역.종류() == 8 ? 0 : 실행파일[구역.파일위치() + 번호];
+                byte 값 = 구역.nooc() == 8 ? 0 : 실행파일[구역.파일위치() + 번호];
                 쪽관리.바이트쓰기(현재과정.주소공간(), 구역.주소() + 번호, 값);
             }
         }

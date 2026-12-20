@@ -48,7 +48,7 @@ extern int32_t 자바흐름만들기(void),자바흐름묶기(int32_t,int32_t,in
 static int 통신끝점닫기(unsigned 파일기술자){return 파일기술자<40?자바전문닫기(파일기술자):자바흐름닫기(파일기술자);}
 static uint64_t 진동수, 마감시각;
 static uintptr_t 동적기억끝;
-// 커널 셸이 준비한 UTF-8 인수. EL0에는 복사 호출만 제공한다.
+// 커널 셸이 준비한 UTF-8 인수. EL0에는 نقل_کرو 호출만 제공한다.
 static unsigned 전달인수개수, 전달인수길이[8];
 static unsigned char 전달인수[8][256];
 typedef struct {
@@ -101,17 +101,17 @@ static void 시간제한멈춤(void) {
     __asm__ volatile("dsb sy" ::: "memory");
 }
 static void 시간제한시작(void) {
-    uint64_t 간격 = 진동수 * 2, 활성화 = 1;
-    마감시각 = 시계값() + 간격;
-    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(간격), "r"(활성화) : "memory");
+    uint64_t فئصلئ_دیون = 진동수 * 2, 활성화 = 1;
+    마감시각 = 시계값() + فئصلئ_دیون;
+    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(فئصلئ_دیون), "r"(활성화) : "memory");
 }
 void 사용자체계준비(void) {
     for (unsigned 자료덩이 = 0; 자료덩이 < 4; 자료덩이++) {
         뿌리주소[자료덩이] = (uintptr_t)가운데[자료덩이] | 3;
         for (unsigned 순번 = 0; 순번 < 512; 순번++) {
-            uintptr_t 주소 = ((uintptr_t)자료덩이 << 30) | ((uintptr_t)순번 << 21);
-            가운데[자료덩이][순번] = 주소 | 1 | 접근표시 | 사용자실행금지;
-            if (주소 >= 0xfc000000ul) 가운데[자료덩이][순번] |= 권한실행금지; // Device-nGnRnE
+            uintptr_t ایڈریس = ((uintptr_t)자료덩이 << 30) | ((uintptr_t)순번 << 21);
+            가운데[자료덩이][순번] = ایڈریس | 1 | 접근표시 | 사용자실행금지;
+            if (ایڈریس >= 0xfc000000ul) 가운데[자료덩이][순번] |= 권한실행금지; // Device-nGnRnE
             else 가운데[자료덩이][순번] |= 보통기억; // Normal, non-cacheable
         }
     }
@@ -151,7 +151,7 @@ typedef struct {
     uint64_t 진입점, 프로그램머리변위, 구역머리변위; uint32_t 설정비트;
     uint16_t 실행머리크기, 프로그램머리항목크기, 프로그램머리개수, 구역머리항목크기, 구역머리개수, 구역이름표색인;
 } 실행파일머리;
-typedef struct { uint32_t 유형, 설정비트; uint64_t 변위, 주소, 물리주소, 파일영역크기, 기억영역크기, 맞춤; } 실행파일구획;
+typedef struct { uint32_t 유형, 설정비트; uint64_t 변위, ایڈریس, 물리주소, 파일영역크기, 기억영역크기, 맞춤; } 실행파일구획;
 _Static_assert(sizeof(실행파일머리) == 64 && sizeof(실행파일구획) == 56, "ELF layout");
 _Static_assert(sizeof(사용자실행틀) == 272, "exception assembly layout");
 static int 포함된범위(uint64_t 변위, uint64_t नाप, uint64_t 끝위치) {
@@ -164,9 +164,9 @@ static int 부가정보검사(const unsigned char *자료위치, size_t ना�
         uint64_t 이름영역크기 = ((uint64_t)낱말들[0] + 3) & ~3ul;
         uint64_t 설명크기 = ((uint64_t)낱말들[1] + 3) & ~3ul;
         if (!포함된범위(현재위치, 이름영역크기, नाप) || !포함된범위(현재위치 + 이름영역크기, 설명크기, नाप)) return 0;
-        const unsigned char 이름[] = {'J','K','O','R','O','S',0};
-        int 일치 = 낱말들[0] == sizeof(이름) && 낱말들[1] == 4 && 낱말들[2] == 1;
-        if (일치) for (unsigned 순번 = 0; 순번 < sizeof(이름); 순번++) if (자료위치[현재위치 + 순번] != 이름[순번]) 일치 = 0;
+        const unsigned char ناو[] = {'J','K','O','R','O','S',0};
+        int 일치 = 낱말들[0] == sizeof(ناو) && 낱말들[1] == 4 && 낱말들[2] == 1;
+        if (일치) for (unsigned 순번 = 0; 순번 < sizeof(ناو); 순번++) if (자료위치[현재위치 + 순번] != ناو[순번]) 일치 = 0;
         uint32_t 판번호 = 0;
         if (일치) memcpy(&판번호, 자료위치 + 현재위치 + 이름영역크기, 4);
         if (일치 && 판번호 == 1) return 1;
@@ -195,51 +195,51 @@ static int 실행파일검사(const unsigned char *자료, size_t नाप, int
         if (자료위치.유형 != 1) return 사용자실행파일오류; // PT_INTERP, DYNAMIC, TLS 미지원
         if (!자료위치.기억영역크기) continue;
         if (자료위치.설정비트 & ~7u || !(자료위치.설정비트 & 4) || (자료위치.설정비트 & 3) == 3 || 자료위치.파일영역크기 > 자료위치.기억영역크기 ||
-            (자료위치.파일영역크기 && !포함된범위(자료위치.변위, 자료위치.파일영역크기, नाप)) || 자료위치.주소 < 사용자바탕 ||
-            !포함된범위(자료위치.주소, 자료위치.기억영역크기, 사용자영상끝) ||
-            (!리눅스방식 && ((자료위치.주소 & (쪽크기 - 1)) || (자료위치.변위 & (쪽크기 - 1)) || 자료위치.맞춤 != 쪽크기)) ||
-            (리눅스방식 && (((자료위치.주소 ^ 자료위치.변위) & (쪽크기 - 1)) || !자료위치.맞춤 ||
-                (자료위치.맞춤 & (자료위치.맞춤 - 1)) || 자료위치.맞춤 > 0x200000 || ((자료위치.주소 ^ 자료위치.변위) & (자료위치.맞춤 - 1))))) return 사용자실행파일오류;
-        unsigned 첫항목 = (자료위치.주소 - 사용자바탕) / 쪽크기;
-        unsigned 항목수 = ((자료위치.주소 & (쪽크기 - 1)) + 자료위치.기억영역크기 + 쪽크기 - 1) / 쪽크기;
+            (자료위치.파일영역크기 && !포함된범위(자료위치.변위, 자료위치.파일영역크기, नाप)) || 자료위치.ایڈریس < 사용자바탕 ||
+            !포함된범위(자료위치.ایڈریس, 자료위치.기억영역크기, 사용자영상끝) ||
+            (!리눅스방식 && ((자료위치.ایڈریس & (쪽크기 - 1)) || (자료위치.변위 & (쪽크기 - 1)) || 자료위치.맞춤 != 쪽크기)) ||
+            (리눅스방식 && (((자료위치.ایڈریس ^ 자료위치.변위) & (쪽크기 - 1)) || !자료위치.맞춤 ||
+                (자료위치.맞춤 & (자료위치.맞춤 - 1)) || 자료위치.맞춤 > 0x200000 || ((자료위치.ایڈریس ^ 자료위치.변위) & (자료위치.맞춤 - 1))))) return 사용자실행파일오류;
+        unsigned 첫항목 = (자료위치.ایڈریس - 사용자바탕) / 쪽크기;
+        unsigned 항목수 = ((자료위치.ایڈریس & (쪽크기 - 1)) + 자료위치.기억영역크기 + 쪽크기 - 1) / 쪽크기;
         for (unsigned 쪽 = 첫항목; 쪽 < 첫항목 + 항목수; 쪽++) {
             if (사용량[쪽]) return 사용자실행파일오류;
             사용량[쪽] = 1;
         }
-        if ((자료위치.설정비트 & 1) && 실행머리.진입점 >= 자료위치.주소 && 실행머리.진입점 < 자료위치.주소 + 자료위치.파일영역크기 && !(실행머리.진입점 & 3)) 진입점정상 = 1;
+        if ((자료위치.설정비트 & 1) && 실행머리.진입점 >= 자료위치.ایڈریس && 실행머리.진입점 < 자료위치.ایڈریس + 자료위치.파일영역크기 && !(실행머리.진입점 & 3)) 진입점정상 = 1;
         적재구획++;
     }
     return 진입점정상 && (리눅스방식 ? !호출규약정상 : 호출규약정상) && 적재구획 ? 0 : 사용자실행파일오류;
 }
 int 사용자실행파일검사(const unsigned char *자료, size_t नाप) { return 실행파일검사(자료, नाप, 0); }
-static void 쪽배치(uintptr_t 주소, uint64_t 설정비트, unsigned 접근권한) {
-    unsigned 색인 = (주소 - 사용자바탕) / 쪽크기;
-    쪽목록[색인] = 주소 | 설정비트;
+static void 쪽배치(uintptr_t ایڈریس, uint64_t 설정비트, unsigned 접근권한) {
+    unsigned 색인 = (ایڈریس - 사용자바탕) / 쪽크기;
+    쪽목록[색인] = ایڈریس | 설정비트;
     권한목록[색인] = 접근권한;
 }
-static int 사용자범위(uintptr_t 주소, size_t 항목수, int 쓰는중) {
-    if (주소 < 사용자바탕 || !포함된범위(주소, 항목수, 사용자끝)) return 0;
+static int 사용자범위(uintptr_t ایڈریس, size_t 항목수, int 쓰는중) {
+    if (ایڈریس < 사용자바탕 || !포함된범위(ایڈریس, 항목수, 사용자끝)) return 0;
     if (!항목수) return 1;
-    unsigned 첫항목 = (주소 - 사용자바탕) / 쪽크기, 마지막 = (주소 + 항목수 - 1 - 사용자바탕) / 쪽크기;
+    unsigned 첫항목 = (ایڈریس - 사용자바탕) / 쪽크기, 마지막 = (ایڈریس + 항목수 - 1 - 사용자바탕) / 쪽크기;
     for (unsigned 순번 = 첫항목; 순번 <= 마지막; 순번++) if (!(권한목록[순번] & (쓰는중 ? 2 : 1))) return 0;
     return 1;
 }
-static int 경로복사(uintptr_t 주소, char *경로) {
+static int 경로복사(uintptr_t ایڈریس, char *경로) {
     for (unsigned 순번 = 0; 순번 < 65; 순번++) {
-        if (!사용자범위(주소, 1, 0)) return -14;
-        경로[순번] = *(const char *)주소++;
+        if (!사용자범위(ایڈریس, 1, 0)) return -14;
+        경로[순번] = *(const char *)ایڈریس++;
         if (!경로[순번]) return 0;
     }
     return -36;
 }
-static intptr_t 커널결과(intptr_t 결과) { return 결과 < 0 ? -오류번호 : 결과; }
+static intptr_t 커널결과(intptr_t نتیجئ) { return نتیجئ < 0 ? -오류번호 : نتیجئ; }
 static int 대응파일기술자(uint64_t 파일기술자) { return 파일기술자 >= 3 && 파일기술자 < 19 ? 파일목록[파일기술자 - 3] : -1; }
 static int 통신끝점소유(uint64_t 파일기술자) { return 파일기술자 >= 32 && 파일기술자 < 56 && 통신끝점들[파일기술자 - 32]; }
-static int 주소입력(uintptr_t 가리킴값, size_t 길이, struct pk_sockaddr_in *주소) {
-    if (길이 != sizeof(*주소)) return -22;
-    if (!사용자범위(가리킴값, 길이, 0)) return -14;
-    memcpy(주소, (const void *)가리킴값, sizeof(*주소));
-    return 주소->sin_family == AF_INET ? 0 : -97;
+static int 주소입력(uintptr_t 가리킴값, size_t زیچھَر, struct pk_sockaddr_in *ایڈریس) {
+    if (زیچھَر != sizeof(*ایڈریس)) return -22;
+    if (!사용자범위(가리킴값, زیچھَر, 0)) return -14;
+    memcpy(ایڈریس, (const void *)가리킴값, sizeof(*ایڈریس));
+    return ایڈریس->sin_family == AF_INET ? 0 : -97;
 }
 static int 주소출력검사(uintptr_t 가리킴값, uintptr_t 길이포인터, pk_socklen_t *수용량) {
     if (!사용자범위(길이포인터, sizeof(*수용량), 1)) return -14;
@@ -248,17 +248,17 @@ static int 주소출력검사(uintptr_t 가리킴값, uintptr_t 길이포인터,
     if (*수용량 && !사용자범위(가리킴값, *수용량, 1)) return -14;
     return 0;
 }
-static void 주소출력(uintptr_t 가리킴값, uintptr_t 길이포인터, pk_socklen_t 수용량, int 주소, int 접속번호) {
-    struct pk_sockaddr_in 값; memset(&값, 0, sizeof(값));
-    값.sin_family = AF_INET; 값.sin_port = pk_htons(접속번호); 값.sin_addr.s_addr = pk_htonl(주소);
-    if (수용량) memcpy((void *)가리킴값, &값, 수용량);
-    pk_socklen_t 길이 = sizeof(값); memcpy((void *)길이포인터, &길이, sizeof(길이));
+static void 주소출력(uintptr_t 가리킴값, uintptr_t 길이포인터, pk_socklen_t 수용량, int ایڈریس, int 접속번호) {
+    struct pk_sockaddr_in قئمتھ; memset(&قئمتھ, 0, sizeof(قئمتھ));
+    قئمتھ.sin_family = AF_INET; قئمتھ.sin_port = pk_htons(접속번호); قئمتھ.sin_addr.s_addr = pk_htonl(ایڈریس);
+    if (수용량) memcpy((void *)가리킴값, &قئمتھ, 수용량);
+    pk_socklen_t زیچھَر = sizeof(قئمتھ); memcpy((void *)길이포인터, &زیچھَر, sizeof(زیچھَر));
 }
 extern uintptr_t 보드통로(uintptr_t, uintptr_t);
 static intptr_t 자체체계호출(사용자실행틀 *파일항목) {
     uintptr_t 첫째값 = 파일항목->저장기값[0], 둘째값 = 파일항목->저장기값[1], 문자값 = 파일항목->저장기값[2];
     char 경로[65];
-    int 파일기술자, 결과;
+    int 파일기술자, نتیجئ;
     switch (파일항목->저장기값[8]) {
     case 0: return 1; // 자체 ABI 버전
     case 1: // write: 포인터 전체를 검사한 뒤 출력/फ़ाइल 변경
@@ -291,12 +291,12 @@ static intptr_t 자체체계호출(사용자실행틀 *파일항목) {
             return 개수 ? (intptr_t)개수 : (문자값 ? -11 : 0);
         }
         if(첫째값>=40&&통신끝점소유(첫째값)){
-            결과=자바흐름읽기(첫째값,문자값>512?512:문자값);if(결과>0)for(int 순번=0;순번<결과;순번++)((unsigned char *)둘째값)[순번]=자바전문얻기(순번);return 결과;
+            نتیجئ=자바흐름읽기(첫째값,문자값>512?512:문자값);if(نتیجئ>0)for(int 순번=0;순번<نتیجئ;순번++)((unsigned char *)둘째값)[순번]=자바전문얻기(순번);return نتیجئ;
         }
         파일기술자 = 대응파일기술자(첫째값); if (파일기술자 < 0) return -9;
         return 커널결과(pk_read(파일기술자, (void *)둘째값, 문자값));
     case 3:
-        결과 = 경로복사(첫째값, 경로); if (결과) return 결과;
+        نتیجئ = 경로복사(첫째값, 경로); if (نتیجئ) return نتیجئ;
         if (둘째값 > 0x7ff) return -22;
         for (unsigned 순번 = 0; 순번 < 16; 순번++) if (파일목록[순번] < 0) {
             파일기술자 = pk_open(경로, (int)둘째값, 0600);
@@ -305,10 +305,10 @@ static intptr_t 자체체계호출(사용자실행틀 *파일항목) {
         }
         return -24;
     case 4:
-        if (통신끝점소유(첫째값)) { 결과 = 통신끝점닫기(첫째값); if (!결과) 통신끝점들[첫째값 - 32] = 0; return 결과; }
+        if (통신끝점소유(첫째값)) { نتیجئ = 통신끝점닫기(첫째값); if (!نتیجئ) 통신끝점들[첫째값 - 32] = 0; return نتیجئ; }
         파일기술자 = 대응파일기술자(첫째값); if (파일기술자 < 0) return -9;
-        결과 = pk_close(파일기술자); if (!결과) 파일목록[첫째값 - 3] = -1;
-        return 커널결과(결과);
+        نتیجئ = pk_close(파일기술자); if (!نتیجئ) 파일목록[첫째값 - 3] = -1;
+        return 커널결과(نتیجئ);
     case 5:
         파일기술자 = 대응파일기술자(첫째값); if (파일기술자 < 0) return -9;
         if (문자값 > 2) return -22;
@@ -336,7 +336,7 @@ static intptr_t 자체체계호출(사용자실행틀 *파일항목) {
     case 10:
         파일기술자 = 대응파일기술자(첫째값); return 파일기술자 < 0 ? -9 : 커널결과(pk_ftruncate(파일기술자, (int64_t)둘째값));
     case 11:
-        결과 = 경로복사(첫째값, 경로); return 결과 ? 결과 : 커널결과(pk_unlink(경로));
+        نتیجئ = 경로복사(첫째값, 경로); return نتیجئ ? نتیجئ : 커널결과(pk_unlink(경로));
     case 12:
         파일기술자 = 대응파일기술자(첫째값); return 파일기술자 < 0 ? -9 : 커널결과(pk_fsync(파일기술자));
     case 13: { // 그래픽 기초 API: 사용자 포인터로 MMIO/framebuffer를 직접 노출하지 않음
@@ -348,7 +348,7 @@ static intptr_t 자체체계호출(사용자실행틀 *파일항목) {
         return 0;
     }
     case 14: return (int32_t)보드글자읽기();
-    case 15: // args(-1,0,0)=개수; args(index,buffer,capacity)=UTF-8 길이
+    case 15: // args(-1,0,0)=개수; args(index,buffer,capacity)=UTF-8 زیچھَر
         if (첫째값 == UINTPTR_MAX) return 전달인수개수;
         if (첫째값 >= 전달인수개수) return -22;
         if (문자값 <= 전달인수길이[첫째값]) return -36;
@@ -360,10 +360,10 @@ static intptr_t 자체체계호출(사용자실행틀 *파일항목) {
         if(첫째값==2){대화형=0;return 0;}
         if(첫째값==3)return 보드터미널(13);
         if(첫째값!=1||!대화형)return -22;
-        결과=(int32_t)보드글자읽기();
-        if(결과==-4096)return 결과;
-        시간제한시작();return 결과<0?-11:결과;
-    case 17: { // 유한한 협력 대기: 통신 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
+        نتیجئ=(int32_t)보드글자읽기();
+        if(نتیجئ==-4096)return نتیجئ;
+        시간제한시작();return نتیجئ<0?-11:نتیجئ;
+    case 17: { // 유한한 협력 대기: رئبطہ 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
         if (첫째값 > 100) return -22;
         uint64_t 끝시각 = 시계값() + 진동수 * 첫째값 / 1000;
         do { 통신망살피기(); 파일전송살피기(); __asm__ volatile("yield"); } while (시계값() < 끝시각);
@@ -371,10 +371,10 @@ static intptr_t 자체체계호출(사용자실행틀 *파일항목) {
     }
     case 18: { // kind(0), mkdir(1), rmdir(2); VFS가 경로와 부모·빈 폴더를 검사한다.
         if (둘째값 > 2) return -22;
-        결과 = 경로복사(첫째값, 경로); if (결과) return 결과;
-        unsigned 길이 = 0; while (경로[길이]) 길이++;
-        결과 = 자바경로시작(길이); if (결과 < 0) return 결과;
-        for (unsigned 순번 = 0; 순번 < 길이; 순번++) 자바경로바이트(순번, (unsigned char)경로[순번]);
+        نتیجئ = 경로복사(첫째값, 경로); if (نتیجئ) return نتیجئ;
+        unsigned زیچھَر = 0; while (경로[زیچھَر]) زیچھَر++;
+        نتیجئ = 자바경로시작(زیچھَر); if (نتیجئ < 0) return نتیجئ;
+        for (unsigned 순번 = 0; 순번 < زیچھَر; 순번++) 자바경로바이트(순번, (unsigned char)경로[순번]);
         return 둘째값 == 0 ? 자바항목종류() : 둘째값 == 1 ? 자바폴더만들기() : 자바폴더지우기();
     }
     case 20:
@@ -384,22 +384,22 @@ static intptr_t 자체체계호출(사용자실행틀 *파일항목) {
     case 21:
         if(문자값>127)return -22;if(!사용자범위(둘째값,문자값*sizeof(uint32_t),0))return -14;
         return 화면글(소유자,첫째값,(const uint32_t *)둘째값,문자값);
-    case 22: // 화면 नाप 조회: 0=너비, 1=높이. 사용자에게 주소를 노출하지 않는다.
+    case 22: // 화면 नाप 조회: 0=کھجَر, 1=قَد. 사용자에게 주소를 노출하지 않는다.
         if (첫째값 > 1) return -22;
         if (!보드화면기억공간()) return -19;
         return 첫째값 == 0 ? 보드화면너비() : 보드화면높이();
     case 32:
         if (첫째값 != AF_INET) return -97;
-        if(둘째값==SOCK_STREAM&&(문자값==0||문자값==6))결과=자바흐름만들기();
-        else if(둘째값==SOCK_DGRAM&&(문자값==0||문자값==IPPROTO_UDP))결과=자바전문만들기(첫째값,둘째값,문자값);
+        if(둘째값==SOCK_STREAM&&(문자값==0||문자값==6))نتیجئ=자바흐름만들기();
+        else if(둘째값==SOCK_DGRAM&&(문자값==0||문자값==IPPROTO_UDP))نتیجئ=자바전문만들기(첫째값,둘째값,문자값);
         else return -93;
-        if (결과 >= 32 && 결과 < 56) 통신끝점들[결과 - 32] = 1;
-        return 결과;
+        if (نتیجئ >= 32 && نتیجئ < 56) 통신끝점들[نتیجئ - 32] = 1;
+        return نتیجئ;
     case 33: {
         if (!통신끝점소유(첫째값)) return -9;
-        struct pk_sockaddr_in 주소;
-        결과 = 주소입력(둘째값, 문자값, &주소); if (결과) return 결과;
-        return 첫째값>=40?자바흐름묶기(첫째값,pk_htonl(주소.sin_addr.s_addr),pk_htons(주소.sin_port)):자바전문묶기(첫째값, pk_htonl(주소.sin_addr.s_addr), pk_htons(주소.sin_port));
+        struct pk_sockaddr_in ایڈریس;
+        نتیجئ = 주소입력(둘째값, 문자값, &ایڈریس); if (نتیجئ) return نتیجئ;
+        return 첫째값>=40?자바흐름묶기(첫째값,pk_htonl(ایڈریس.sin_addr.s_addr),pk_htons(ایڈریس.sin_port)):자바전문묶기(첫째값, pk_htonl(ایڈریس.sin_addr.s_addr), pk_htons(ایڈریس.sin_port));
     }
     case 34: {
         if (!통신끝점소유(첫째값)) return -9;
@@ -407,10 +407,10 @@ static intptr_t 자체체계호출(사용자실행틀 *파일항목) {
         if (파일항목->저장기값[3]) return -95;
         if (문자값 > 512) return -90;
         if (문자값 && !사용자범위(둘째값, 문자값, 0)) return -14;
-        struct pk_sockaddr_in 주소;
-        결과 = 주소입력(파일항목->저장기값[4], 파일항목->저장기값[5], &주소); if (결과) return 결과;
+        struct pk_sockaddr_in ایڈریس;
+        نتیجئ = 주소입력(파일항목->저장기값[4], 파일항목->저장기값[5], &ایڈریس); if (نتیجئ) return نتیجئ;
         for (unsigned 순번 = 0; 순번 < 문자값; 순번++) 자바전문넣기(순번, ((const unsigned char *)둘째값)[순번]);
-        return 자바전문보내기(첫째값, pk_htonl(주소.sin_addr.s_addr), pk_htons(주소.sin_port), 문자값);
+        return 자바전문보내기(첫째값, pk_htonl(ایڈریس.sin_addr.s_addr), pk_htons(ایڈریس.sin_port), 문자값);
     }
     case 35: {
         if (!통신끝점소유(첫째값)) return -9;
@@ -419,39 +419,39 @@ static intptr_t 자체체계호출(사용자실행틀 *파일항목) {
         if (문자값 > 512) return -90;
         if (문자값 && !사용자범위(둘째값, 문자값, 1)) return -14;
         pk_socklen_t 수용량 = 0;
-        if (파일항목->저장기값[4]) { 결과 = 주소출력검사(파일항목->저장기값[4], 파일항목->저장기값[5], &수용량); if (결과) return 결과; }
-        결과 = 자바전문받기(첫째값, 문자값); if (결과 < 0) return 결과;
-        for (int 순번 = 0; 순번 < 결과; 순번++) ((unsigned char *)둘째값)[순번] = 자바전문얻기(순번);
+        if (파일항목->저장기값[4]) { نتیجئ = 주소출력검사(파일항목->저장기값[4], 파일항목->저장기값[5], &수용량); if (نتیجئ) return نتیجئ; }
+        نتیجئ = 자바전문받기(첫째값, 문자값); if (نتیجئ < 0) return نتیجئ;
+        for (int 순번 = 0; 순번 < نتیجئ; 순번++) ((unsigned char *)둘째값)[순번] = 자바전문얻기(순번);
         if (파일항목->저장기값[4]) 주소출력(파일항목->저장기값[4], 파일항목->저장기값[5], 수용량, 자바전문원격주소(첫째값), 자바전문상대(첫째값));
-        return 결과;
+        return نتیجئ;
     }
     case 36: {
         if (!통신끝점소유(첫째값)) return -9;
         pk_socklen_t 수용량;
-        결과 = 주소출력검사(둘째값, 문자값, &수용량); if (결과) return 결과;
+        نتیجئ = 주소출력검사(둘째값, 문자값, &수용량); if (نتیجئ) return نتیجئ;
         주소출력(둘째값,문자값,수용량,첫째값>=40?자바흐름주소(첫째값):자바전문주소(첫째값),첫째값>=40?자바흐름접속번호(첫째값):자바전문접속번호(첫째값)); return 0;
     }
     case 37: {
-        if(첫째값<40||!통신끝점소유(첫째값))return -9;struct pk_sockaddr_in 주소;
-        결과=주소입력(둘째값,문자값,&주소);if(결과)return 결과;
-        return 자바흐름연결(첫째값,pk_htonl(주소.sin_addr.s_addr),pk_htons(주소.sin_port));
+        if(첫째값<40||!통신끝점소유(첫째값))return -9;struct pk_sockaddr_in ایڈریس;
+        نتیجئ=주소입력(둘째값,문자값,&ایڈریس);if(نتیجئ)return نتیجئ;
+        return 자바흐름연결(첫째값,pk_htonl(ایڈریس.sin_addr.s_addr),pk_htons(ایڈریس.sin_port));
     }
     case 38: return 첫째값>=40&&통신끝점소유(첫째값)?자바흐름듣기(첫째값,둘째값):-9;
     case 39:
         if(첫째값<40||!통신끝점소유(첫째값))return -9;
-        if(둘째값||문자값)return -95;결과=자바흐름연결받기(첫째값);if(결과>=40&&결과<56)통신끝점들[결과-32]=1;return 결과;
+        if(둘째값||문자값)return -95;نتیجئ=자바흐름연결받기(첫째값);if(نتیجئ>=40&&نتیجئ<56)통신끝점들[نتیجئ-32]=1;return نتیجئ;
     case 40: return 첫째값>=40&&통신끝점소유(첫째값)?자바흐름상대(첫째값):-9;
     default: return -38; // 미지원 기능을 성공으로 가장하지 않음
     }
 }
 #include "리눅스호환.inc"
 static intptr_t 체계호출(사용자실행틀 *파일항목) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(파일항목) : 자체체계호출(파일항목);
 }
-static void 커널돌아가기(사용자실행틀 *파일항목, int 결과) {
+static void 커널돌아가기(사용자실행틀 *파일항목, int نتیجئ) {
     시간제한멈춤();
-    파일항목->저장기값[0] = (uint64_t)(int64_t)결과;
+    파일항목->저장기값[0] = (uint64_t)(int64_t)نتیجئ;
     파일항목->명령위치 = (uintptr_t)사용자복귀;
     파일항목->상태값 = 0x3c5; // EL1h, DAIF masked
 }
@@ -469,11 +469,11 @@ int 사용자예외(사용자실행틀 *파일항목, unsigned 가로채기) {
     if (예외분류 == 0x15 && (예외상태 & 0xffff) == 0) {
         if (리눅스규약 ? 파일항목->저장기값[8] == 93 || 파일항목->저장기값[8] == 94 : 파일항목->저장기값[8] == 6) 커널돌아가기(파일항목, (int)(파일항목->저장기값[0] & 255));
         else {
-            intptr_t 결과=체계호출(파일항목);
-            if(결과==-4096&&대화형){
+            intptr_t نتیجئ=체계호출(파일항목);
+            if(نتیجئ==-4096&&대화형){
                 저장값[소유자].실행틀=*파일항목;저장값[소유자].실행틀.명령위치-=4;
                 사용자실수보관(저장값[소유자].실수저장상태);커널돌아가기(파일항목,사용자중단됨);
-            }else 파일항목->저장기값[0]=(uint64_t)결과;
+            }else 파일항목->저장기값[0]=(uint64_t)نتیجئ;
         }
     } else 커널돌아가기(파일항목, 예외분류 == 0x24 ? 사용자자료오류 : 예외분류 == 0x20 ? 사용자실행오류 : 사용자잘못된명령);
     return 1;
@@ -483,10 +483,10 @@ int 사용자예외(사용자실행틀 *파일항목, unsigned 가로채기) {
 typedef struct { const unsigned char *자료; size_t नाप; unsigned 전달값; } 실행항목;
 #include "programs.h"
 static void *상태갈무리(unsigned 자리){return (void *)(0x04000000ul+자리*(사용자끝-사용자바탕));}
-static int 프로그램마치기(int 결과){
+static int 프로그램마치기(int نتیجئ){
     사용자누적시각[소유자]+=(uint32_t)보드밀리초()-사용자실행시각[소유자];
     시간제한멈춤();활성=0;
-    if(결과==사용자중단됨){
+    if(نتیجئ==사용자중단됨){
         저장된작업 *문자열값=&저장값[소유자];문자열값->멈춤상태=1;문자열값->대화형=대화형;문자열값->리눅스규약=리눅스규약;문자열값->동적기억공간=동적기억끝;문자열값->인수개수=전달인수개수;
         memcpy(문자열값->권한목록,권한목록,sizeof(권한목록));memcpy(문자열값->파일목록,파일목록,sizeof(파일목록));memcpy(문자열값->통신끝점들,통신끝점들,sizeof(통신끝점들));
         memcpy(문자열값->인수배열,전달인수,sizeof(전달인수));memcpy(문자열값->인수길이,전달인수길이,sizeof(전달인수길이));
@@ -496,7 +496,7 @@ static int 프로그램마치기(int 결과){
         for(unsigned 순번=0;순번<16;순번++)if(파일목록[순번]>=0)pk_close(파일목록[순번]);
         for(unsigned 순번=0;순번<24;순번++)if(통신끝점들[순번])통신끝점닫기(순번+32);
     }
-    for(unsigned 순번=0;순번<사용자쪽수;순번++){쪽목록[순번]=0;권한목록[순번]=0;}변환표맞추기();return 결과;
+    for(unsigned 순번=0;순번<사용자쪽수;순번++){쪽목록[순번]=0;권한목록[순번]=0;}변환표맞추기();return نتیجئ;
 }
 uintptr_t 보드사용자제어(uintptr_t 동작){
     unsigned 자리=동작&15;if(자리>=4||활성)return (uint32_t)-22;
@@ -515,13 +515,13 @@ uintptr_t 보드사용자제어(uintptr_t 동작){
     사용자실행시각[소유자]=보드밀리초();
     return (uint32_t)프로그램마치기(사용자재개(&문자열값->실행틀,문자열값->실수저장상태));
 }
-static int 프로그램실행(const unsigned char *자료, size_t नाप, unsigned 전달값, int 리눅스방식, const char *이름) {
+static int 프로그램실행(const unsigned char *자료, size_t नाप, unsigned 전달값, int 리눅스방식, const char *ناو) {
     if (활성) return -16;
     소유자=보드터미널(11);if(소유자<0||소유자>3||저장값[소유자].멈춤상태)return -16;대화형=0;
     int 유효함 = 실행파일검사(자료, नाप, 리눅스방식); if (유효함) return 유효함;
     리눅스규약 = 리눅스방식;
     unsigned 이름자리=0;
-    while (*이름 && 이름자리<31) 사용자명령이름[소유자][이름자리++]=(unsigned char)*이름++;
+    while (*ناو && 이름자리<31) 사용자명령이름[소유자][이름자리++]=(unsigned char)*ناو++;
     if (전달인수개수 && 전달인수길이[0]) {
         if (이름자리) 사용자명령이름[소유자][이름자리++]=' ';
         for (unsigned 자리=0; 자리<전달인수길이[0]; 자리++) 사용자명령이름[소유자][이름자리++]=전달인수[0][자리];
@@ -537,8 +537,8 @@ static int 프로그램실행(const unsigned char *자료, size_t नाप, uns
     for (unsigned 순번 = 0; 순번 < 실행머리.프로그램머리개수; 순번++) {
         실행파일구획 자료위치; memcpy(&자료위치, 자료 + 실행머리.프로그램머리변위 + 순번 * sizeof(자료위치), sizeof(자료위치));
         if (자료위치.유형 != 1 || !자료위치.기억영역크기) continue;
-        if (자료위치.파일영역크기) memcpy((void *)(uintptr_t)자료위치.주소, 자료 + 자료위치.변위, 자료위치.파일영역크기);
-        for (uintptr_t 현재위치 = 자료위치.주소 & ~(쪽크기 - 1); 현재위치 < 자료위치.주소 + 자료위치.기억영역크기; 현재위치 += 쪽크기) {
+        if (자료위치.파일영역크기) memcpy((void *)(uintptr_t)자료위치.ایڈریس, 자료 + 자료위치.변위, 자료위치.파일영역크기);
+        for (uintptr_t 현재위치 = 자료위치.ایڈریس & ~(쪽크기 - 1); 현재위치 < 자료위치.ایڈریس + 자료위치.기억영역크기; 현재위치 += 쪽크기) {
             권한목록[(현재위치 - 사용자바탕) / 쪽크기] = (자료위치.설정비트 & 2) ? 3 : ((자료위치.설정비트 & 1) ? 5 : 1);
         }
     }
@@ -555,13 +555,13 @@ static int 프로그램실행(const unsigned char *자료, size_t नाप, uns
     동적기억끝 = 사용자영상끝;
     활성 = 1; 시간제한시작();
     사용자실행시각[소유자]=보드밀리초();
-    int 결과 = 사용자진입(실행머리.진입점, 초기쌓임공간, 전달값);
-    return 프로그램마치기(결과);
+    int نتیجئ = 사용자진입(실행머리.진입점, 초기쌓임공간, 전달값);
+    return 프로그램마치기(نتیجئ);
 }
 uintptr_t 보드사용자실행(uintptr_t 색인) {
     if (색인 >= sizeof(실행항목들) / sizeof(실행항목들[0])) return (uint32_t)-22;
-    const char *이름=색인==10?"javac":색인==11?"java":색인==12?"python":색인==13?"vi":색인==14?"jar":색인==15?"cc":색인==16?"jaot":"ELF";
-    return (uint32_t)프로그램실행(실행항목들[색인].자료, 실행항목들[색인].नाप, 실행항목들[색인].전달값, 0, 이름);
+    const char *ناو=색인==10?"javac":색인==11?"java":색인==12?"python":색인==13?"vi":색인==14?"jar":색인==15?"cc":색인==16?"jaot":"ELF";
+    return (uint32_t)프로그램실행(실행항목들[색인].자료, 실행항목들[색인].नाप, 실행항목들[색인].전달값, 0, ناو);
 }
 static uintptr_t 파일실행(int 리눅스방식) {
     static unsigned char 실행영상[16384];
@@ -581,3 +581,14 @@ uintptr_t 보드사용자검사(void) {
         if (사용자실행파일검사(잘못된실행항목들[순번].자료, 잘못된실행항목들[순번].नाप) != 사용자실행파일오류) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(보드사용자검사) board_user_validate __attribute__((alias("보드사용자검사")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드사용자실행) board_user_run __attribute__((alias("보드사용자실행")));
+extern __typeof__(보드사용자제어) board_user_control __attribute__((alias("보드사용자제어")));
+extern __typeof__(보드사용자파일) board_user_file __attribute__((alias("보드사용자파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자예외) user_exception __attribute__((alias("사용자예외")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

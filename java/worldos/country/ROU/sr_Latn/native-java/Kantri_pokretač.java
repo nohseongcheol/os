@@ -81,15 +81,15 @@ public final class Kantri_pokretač {
         int Status_VALUE = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",Arhiva_VALUE.toString(),"-C",odredište_VALUE.toString()).inheritIO().start().waitFor();
         if (Status_VALUE != 0) throw new IOException("의존성 Arhiva_VALUE izdanje_Skladište otkazivanje_VALUE");
     }
-    static void 호출(Path 작업경로, Path Alatke, List<String> 인수, Map<String,String> 환경) throws Exception {
-        List<String> komanda = new ArrayList<>(Arrays.asList("python3", Alatke.toString())); komanda.addAll(인수);
-        ProcessBuilder Izvrši_komanda = new ProcessBuilder(komanda).directory(작업경로.toFile()).inheritIO(); Izvrši_komanda.environment().putAll(환경);
+    static void 호출(Path 작업경로, Path Alatke, List<String> Argumenti, Map<String,String> Okruženje) throws Exception {
+        List<String> komanda = new ArrayList<>(Arrays.asList("python3", Alatke.toString())); komanda.addAll(Argumenti);
+        ProcessBuilder Izvrši_komanda = new ProcessBuilder(komanda).directory(작업경로.toFile()).inheritIO(); Izvrši_komanda.environment().putAll(Okruženje);
         int Status_VALUE = Izvrši_komanda.start().waitFor(); if (Status_VALUE != 0) throw new IOException("Alatke otkazivanje_VALUE: " + Alatke + " (" + Status_VALUE + ")");
     }
     @SuppressWarnings("unchecked")
-    public static void main(String[] 인수) throws Exception {
-        if (인수.length < 1) throw new IllegalArgumentException("build, run, desktop, image, check, test-system 중 동작을 지정하세요");
-        String radnja = 인수[0];
+    public static void main(String[] Argumenti) throws Exception {
+        if (Argumenti.length < 1) throw new IllegalArgumentException("build, run, desktop, image, check, test-system 중 동작을 지정하세요");
+        String radnja = Argumenti[0];
         if (!Arrays.asList("build","run","desktop","image","check","test-system").contains(radnja)) throw new IllegalArgumentException("알 수 없는 radnja");
         Path radnja_koren = Paths.get(System.getProperty("worldos.edition.root")).toAbsolutePath().normalize();
         Map<String,Object> Postavke = (Map<String,Object>)new podaci_analizator(Files.readString(radnja_koren.resolve("native.json"),StandardCharsets.UTF_8)).읽기();
@@ -104,40 +104,40 @@ public final class Kantri_pokretač {
         if (!heš_Datoteka(Arhiva_VALUE).equals(기대해시)) throw new IOException("의존성 SHA-256 불일치");
         Path označivač_VALUE = izvor_stablo.resolve(".vendor-sha256");
         if (!Files.isRegularFile(označivač_VALUE) || !Files.readString(označivač_VALUE).trim().equals(기대해시)) { izdvojiti(Arhiva_VALUE, izvor_stablo); Files.writeString(označivač_VALUE,기대해시 + "\n"); }
-        Map<String,String> 환경 = new HashMap<>(System.getenv());
+        Map<String,String> Okruženje = new HashMap<>(System.getenv());
         Path ipConfig = null;
-        if (환경.containsKey("IP_CONFIG")) ipConfig = Paths.get(환경.get("IP_CONFIG")).toAbsolutePath().normalize();
+        if (Okruženje.containsKey("IP_CONFIG")) ipConfig = Paths.get(Okruženje.get("IP_CONFIG")).toAbsolutePath().normalize();
         else for (Path parent = radnja_koren; parent != null; parent = parent.getParent()) {
             if (Files.isRegularFile(parent.resolve("ip.conf"))) { ipConfig = parent.resolve("ip.conf"); break; }
         }
         if (ipConfig == null) ipConfig = izvor_stablo.resolve("ip.conf");
         if (!Files.isRegularFile(ipConfig)) throw new IOException("Missing ip.conf: " + ipConfig);
-        환경.put("IP_CONFIG", ipConfig.toString());
-        if (Arrays.asList("run","desktop","test-system").contains(radnja) && !환경.containsKey("QEMU_AARCH64")) {
+        Okruženje.put("IP_CONFIG", ipConfig.toString());
+        if (Arrays.asList("run","desktop","test-system").contains(radnja) && !Okruženje.containsKey("QEMU_AARCH64")) {
             Path program_pokretač = resurs_VALUE.resolve("host/qemu"), pokretač_označivač = resurs_VALUE.resolve("host/.qemu-sha256");
             String pokretač_heš = (String)Postavke.get("qemu_sha256");
             if (!Files.isRegularFile(program_pokretač) || !Files.isRegularFile(pokretač_označivač) || !Files.readString(pokretač_označivač).trim().equals(pokretač_heš)) {
                 Path pokretač_Arhiva = resurs_VALUE.resolve("qemu-host.tar.gz"); if (!heš_Datoteka(pokretač_Arhiva).equals(pokretač_heš)) throw new IOException("QEMU SHA-256 불일치");
                 izdvojiti(pokretač_Arhiva,resurs_VALUE.resolve("host")); Files.writeString(pokretač_označivač,pokretač_heš + "\n");
             }
-            환경.put("QEMU_AARCH64",program_pokretač.toString());
+            Okruženje.put("QEMU_AARCH64",program_pokretač.toString());
         }
         MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); Collections.sort(소유파일들);
         for (String ime : 소유파일들) { 계산.update(ime.getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(unutrašnji_putanja(izvor_stablo,ime))); }
         계산.update("ip.conf\0".getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(ipConfig));
         String izvor_heš = heš_SMS(계산.digest()); Path verzija_označivač = jezgro_VALUE.resolve("build/worldos-source.sha256");
         if (radnja.equals("build") || !Files.isRegularFile(verzija_označivač) || !Files.readString(verzija_označivač).trim().equals(izvor_heš)) {
-            호출(jezgro_VALUE,unutrašnji_putanja(jezgro_VALUE,(String)Postavke.get("builder")),Collections.emptyList(),환경);
+            호출(jezgro_VALUE,unutrašnji_putanja(jezgro_VALUE,(String)Postavke.get("builder")),Collections.emptyList(),Okruženje);
             Files.writeString(verzija_označivač,izvor_heš + "\n");
         }
-        List<String> 추가인수 = new ArrayList<>(Arrays.asList(인수).subList(1,인수.length));
+        List<String> 추가인수 = new ArrayList<>(Arrays.asList(Argumenti).subList(1,Argumenti.length));
         if (radnja.equals("run") || radnja.equals("desktop")) {
             if (radnja.equals("desktop")) 추가인수.add(0,"--desktop");
-            호출(jezgro_VALUE,unutrašnji_putanja(jezgro_VALUE,(String)Postavke.get("runner")),추가인수,환경);
-        } else if (radnja.equals("image")) 호출(jezgro_VALUE,unutrašnji_putanja(jezgro_VALUE,(String)Postavke.get("image_builder")),추가인수,환경);
+            호출(jezgro_VALUE,unutrašnji_putanja(jezgro_VALUE,(String)Postavke.get("runner")),추가인수,Okruženje);
+        } else if (radnja.equals("image")) 호출(jezgro_VALUE,unutrašnji_putanja(jezgro_VALUE,(String)Postavke.get("image_builder")),추가인수,Okruženje);
         else if (radnja.equals("test-system")) {
             추가인수.add(0,radnja_koren.toString()); 추가인수.add(0,"--edition");
-            호출(jezgro_VALUE,unutrašnji_putanja(jezgro_VALUE,(String)Postavke.get("system_tester")),추가인수,환경);
+            호출(jezgro_VALUE,unutrašnji_putanja(jezgro_VALUE,(String)Postavke.get("system_tester")),추가인수,Okruženje);
         }
     }
 }

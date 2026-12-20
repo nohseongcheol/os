@@ -25,9 +25,9 @@ def Kør_2():
             Udfør_kommando('korean-'+뒷부분,eksekverbar_fil,[],'posix-kor 호출')
         eksekverbar_fil=KR_data/'strøm_VÆRDI.elf'
         subprocess.check_call(['python3',str(Development_Kit/'compile.py'),str(Development_Kit/'examples/strøm_VÆRDI.c'),'-o',str(eksekverbar_fil)])
-        Udfør_kommando('c-stream-queues',eksekverbar_fil,[],'C posix-kor 연결형 통신 PASS')
-        Udfør_kommando('korean-python',To_do_rod/'예제/한글코딩/인사.py',['--include',str(To_do_rod/'예제/한글코딩/Dansk.py')],'안녕하세요 누리')
-        Udfør_kommando('guest-korean-javac',To_do_rod/'예제/한글코딩/인사.java',[],'안녕하세요 · i_alt_VÆRDI=42')
+        Udfør_kommando('c-stream-queues',eksekverbar_fil,[],'C posix-kor 연결형 kommunikation PASS')
+        Udfør_kommando('korean-python',To_do_rod/'Eksempler/한글코딩/인사.py',['--include',str(To_do_rod/'Eksempler/한글코딩/Dansk.py')],'안녕하세요 누리')
+        Udfør_kommando('guest-korean-javac',To_do_rod/'Eksempler/한글코딩/인사.java',[],'안녕하세요 · i_alt_VÆRDI=42')
         validering_rapport['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(KR_data/'report.json').write_text(json.dumps(validering_rapport,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':Kør_2()

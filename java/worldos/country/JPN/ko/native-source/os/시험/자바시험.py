@@ -25,7 +25,7 @@ def 편집(기계, 이름, 내용, 저장=True):
     시작 = len(기계.기록)
     기계.직렬.sendall(b'.save\n' if 저장 else b'.cancel\n')
     결과 = 기계.기다림('jkoros> ', 시작)
-    assert ('Saved:' if 저장 else 'Cancelled; original preserved') in 결과, 결과
+    assert ('보존한 바이트 수:' if 저장 else '취소했습니다. 원래 파일은 그대로입니다') in 결과, 결과
 
 
 def 파일주소():
@@ -101,7 +101,7 @@ def 실행시험(종류):
         출력 = 기계.명령('java Calc 6 guest', ['\r\n' + '\r\n'.join(기대) + '\r\n', 'Exit: 0'])
         결과['guest_output'] = 출력
         목록 = 기계.명령('ls', ['Calc.class'])
-        크기 = int(re.search(r'Calc\.class\s+(\d+) bytes', 목록).group(1))
+        크기 = int(re.search(r'Calc\.class\s+(\d+)바이트', 목록).group(1))
         with tempfile.TemporaryDirectory(prefix='jkoros-java-cross-') as 폴더:
             경로 = Path(폴더) / 'Calc.class'
             자료 = 게스트파일(기계, 3, 크기, 경로)

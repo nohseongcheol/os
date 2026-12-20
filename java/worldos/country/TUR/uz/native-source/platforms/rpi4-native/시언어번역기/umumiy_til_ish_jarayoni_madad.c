@@ -52,7 +52,7 @@ long double strtold(const char*satr_ma_lumotlar,char**to_xtatmoq_OFFSET){
     for(;;){int belgi_kodi=*satr_ma_lumotlar,ko_chirish_joyi_ma_lumotlar=belgi_kodi>='0'&&belgi_kodi<='9'?belgi_kodi-'0':belgi_kodi>='a'&&belgi_kodi<='f'?belgi_kodi-'a'+10:belgi_kodi>='A'&&belgi_kodi<='F'?belgi_kodi-'A'+10:99;
         if(belgi_kodi=='.'&&!소수부){소수부=1;satr_ma_lumotlar++;continue;}if(ko_chirish_joyi_ma_lumotlar>=Fon_VALUE)break;하나라도=1;satr_ma_lumotlar++;임시값=임시값*Fon_VALUE+ko_chirish_joyi_ma_lumotlar;if(소수부)masshtabni_o_zgartirmoq*=Fon_VALUE;
     }임시값/=masshtabni_o_zgartirmoq;
-    if((Fon_VALUE==10&&(*satr_ma_lumotlar=='e'||*satr_ma_lumotlar=='E'))||(Fon_VALUE==16&&(*satr_ma_lumotlar=='p'||*satr_ma_lumotlar=='P'))){const char*ko_rsatmoq_VALUE=satr_ma_lumotlar++;int 빼기=0;if(*satr_ma_lumotlar=='-'||*satr_ma_lumotlar=='+')빼기=*satr_ma_lumotlar++=='-';int element_COUNT=0,kiritish_COUNT=0;while(*satr_ma_lumotlar>='0'&&*satr_ma_lumotlar<='9'){kiritish_COUNT++;if(element_COUNT<20000)element_COUNT=element_COUNT*10+*satr_ma_lumotlar-'0';satr_ma_lumotlar++;}if(!kiritish_COUNT)satr_ma_lumotlar=ko_rsatmoq_VALUE;else{long double koʻpaytuvchi=Fon_VALUE==16?2:10;while(element_COUNT-->0&&element_COUNT<200000)임시값=빼기?임시값/koʻpaytuvchi:임시값*koʻpaytuvchi;}}
+    if((Fon_VALUE==10&&(*satr_ma_lumotlar=='e'||*satr_ma_lumotlar=='E'))||(Fon_VALUE==16&&(*satr_ma_lumotlar=='p'||*satr_ma_lumotlar=='P'))){const char*ko_rsatmoq_VALUE=satr_ma_lumotlar++;int ayiruv=0;if(*satr_ma_lumotlar=='-'||*satr_ma_lumotlar=='+')ayiruv=*satr_ma_lumotlar++=='-';int element_COUNT=0,kiritish_COUNT=0;while(*satr_ma_lumotlar>='0'&&*satr_ma_lumotlar<='9'){kiritish_COUNT++;if(element_COUNT<20000)element_COUNT=element_COUNT*10+*satr_ma_lumotlar-'0';satr_ma_lumotlar++;}if(!kiritish_COUNT)satr_ma_lumotlar=ko_rsatmoq_VALUE;else{long double koʻpaytuvchi=Fon_VALUE==16?2:10;while(element_COUNT-->0&&element_COUNT<200000)임시값=ayiruv?임시값/koʻpaytuvchi:임시값*koʻpaytuvchi;}}
     if(to_xtatmoq_OFFSET)*to_xtatmoq_OFFSET=(char*)(하나라도?satr_ma_lumotlar:Start_OFFSET);return 음수여부?-임시값:임시값;
 }
 double strtod(const char*satr_ma_lumotlar,char**보조항목){return (double)strtold(satr_ma_lumotlar,보조항목);}float strtof(const char*satr_ma_lumotlar,char**보조항목){return (float)strtold(satr_ma_lumotlar,보조항목);}
@@ -71,7 +71,7 @@ int open(const char*Nomi,int tarkibiy_tuzilma_fonda_intellektual_uzatish_xizmati
 }
 int close(int fayl_deskriptor){if(fayl_deskriptor==100){출력열림=0;return 0;}if(fayl_deskriptor>=128&&fayl_deskriptor<152){열림[fayl_deskriptor-128].사용량=0;return 0;}intptr_t 반환값=사용자호출(4,fayl_deskriptor,0,0,0,0,0);if(반환값<0){Xato=-반환값;return -1;}return 0;}
 long read(int fayl_deskriptor,void*ma_lumotlar,size_t element_COUNT){
-    if(fayl_deskriptor>=128&&fayl_deskriptor<152&&열림[fayl_deskriptor-128].사용량){int 순번=fayl_deskriptor-128;const 번역기자원*반환값=&번역기자원들[열림[순번].LOOKUP_INDEX];size_t 왼쪽=반환값->Hajmi-열림[순번].Holati;if(element_COUNT>왼쪽)element_COUNT=왼쪽;memcpy(ma_lumotlar,반환값->ma_lumotlar+열림[순번].Holati,element_COUNT);열림[순번].Holati+=element_COUNT;return element_COUNT;}
+    if(fayl_deskriptor>=128&&fayl_deskriptor<152&&열림[fayl_deskriptor-128].사용량){int 순번=fayl_deskriptor-128;const 번역기자원*반환값=&번역기자원들[열림[순번].LOOKUP_INDEX];size_t soʻl=반환값->Hajmi-열림[순번].Holati;if(element_COUNT>soʻl)element_COUNT=soʻl;memcpy(ma_lumotlar,반환값->ma_lumotlar+열림[순번].Holati,element_COUNT);열림[순번].Holati+=element_COUNT;return element_COUNT;}
     intptr_t 반환값=사용자호출(2,fayl_deskriptor,(uintptr_t)ma_lumotlar,element_COUNT,0,0,0);if(반환값<0){Xato=-반환값;return -1;}return 반환값;
 }
 long write(int fayl_deskriptor,const void*ma_lumotlar,size_t element_COUNT){
@@ -99,8 +99,8 @@ int fputs(const char*satr_ma_lumotlar,FILE*fayl_kiritish){return fwrite(satr_ma_
 static void 넣기(char*o_lchov_ma_lumotlar,size_t 용량한도,size_t*현재위치,char belgi_kodi){if(*현재위치+1<용량한도)o_lchov_ma_lumotlar[*현재위치]=belgi_kodi;(*현재위치)++;}
 int vsnprintf(char*o_lchov_ma_lumotlar,size_t 용량한도,const char*format,va_list 가변인수){
     size_t 현재위치=0;while(*format){if(*format!='%'){넣기(o_lchov_ma_lumotlar,용량한도,&현재위치,*format++);continue;}format++;
-        int 왼쪽=0,영값=0,대체값=0;while(*format=='-'||*format=='0'||*format=='#'||*format=='+'||*format==' '){if(*format=='-')왼쪽=1;if(*format=='0')영값=1;if(*format=='#')대체값=1;format++;}
-        int 너비=0,정밀도=-1;if(*format=='*'){너비=va_arg(가변인수,int);format++;}else while(*format>='0'&&*format<='9')너비=너비*10+*format++-'0';
+        int soʻl=0,영값=0,대체값=0;while(*format=='-'||*format=='0'||*format=='#'||*format=='+'||*format==' '){if(*format=='-')soʻl=1;if(*format=='0')영값=1;if(*format=='#')대체값=1;format++;}
+        int kenglik=0,정밀도=-1;if(*format=='*'){kenglik=va_arg(가변인수,int);format++;}else while(*format>='0'&&*format<='9')kenglik=kenglik*10+*format++-'0';
         if(*format=='.'){format++;정밀도=0;if(*format=='*'){정밀도=va_arg(가변인수,int);format++;}else while(*format>='0'&&*format<='9')정밀도=정밀도*10+*format++-'0';}
         int 넓은글자=0;while(*format=='l'||*format=='z'||*format=='t'||*format=='j'||*format=='h'){if(*format!='h')넓은글자=1;format++;}
         char TYPE_toifa=*format?*format++:0,bufer_Xotira[80];const char*satr_ma_lumotlar=bufer_Xotira;size_t element_COUNT=0;
@@ -115,11 +115,11 @@ int vsnprintf(char*o_lchov_ma_lumotlar,size_t 용량한도,const char*format,va_
             do{raqam_COUNT[사용량++]="0123456789abcdef"[VALUE%Fon_VALUE];VALUE/=Fon_VALUE;}while(VALUE);
             if(음수표시)bufer_Xotira[element_COUNT++]='-';if(TYPE_toifa=='p'||(대체값&&Fon_VALUE==16)){bufer_Xotira[element_COUNT++]='0';bufer_Xotira[element_COUNT++]='x';}
             for(int to_ldirish_VALUE=(int)사용량;정밀도>to_ldirish_VALUE&&element_COUNT<sizeof(bufer_Xotira)-사용량;to_ldirish_VALUE++)bufer_Xotira[element_COUNT++]='0';
-            if(영값&&!왼쪽&&정밀도<0)while(너비>(int)(element_COUNT+사용량)&&element_COUNT<sizeof(bufer_Xotira)-사용량)bufer_Xotira[element_COUNT++]='0';
+            if(영값&&!soʻl&&정밀도<0)while(kenglik>(int)(element_COUNT+사용량)&&element_COUNT<sizeof(bufer_Xotira)-사용량)bufer_Xotira[element_COUNT++]='0';
             while(사용량)bufer_Xotira[element_COUNT++]=raqam_COUNT[--사용량];
         }else{bufer_Xotira[0]='?';element_COUNT=1;}
-        if(너비>4096)너비=4096;while(!왼쪽&&너비>(int)element_COUNT){넣기(o_lchov_ma_lumotlar,용량한도,&현재위치,' ');너비--;}
-        for(size_t 순번=0;순번<element_COUNT;순번++)넣기(o_lchov_ma_lumotlar,용량한도,&현재위치,satr_ma_lumotlar[순번]);while(왼쪽&&너비>(int)element_COUNT){넣기(o_lchov_ma_lumotlar,용량한도,&현재위치,' ');너비--;}
+        if(kenglik>4096)kenglik=4096;while(!soʻl&&kenglik>(int)element_COUNT){넣기(o_lchov_ma_lumotlar,용량한도,&현재위치,' ');kenglik--;}
+        for(size_t 순번=0;순번<element_COUNT;순번++)넣기(o_lchov_ma_lumotlar,용량한도,&현재위치,satr_ma_lumotlar[순번]);while(soʻl&&kenglik>(int)element_COUNT){넣기(o_lchov_ma_lumotlar,용량한도,&현재위치,' ');kenglik--;}
     }if(용량한도)o_lchov_ma_lumotlar[현재위치<용량한도?현재위치:용량한도-1]=0;return 현재위치;
 }
 int snprintf(char*o_lchov_ma_lumotlar,size_t 용량한도,const char*fayl_kiritish,...){va_list 첫째값;va_start(첫째값,fayl_kiritish);int 반환값=vsnprintf(o_lchov_ma_lumotlar,용량한도,fayl_kiritish,첫째값);va_end(첫째값);return 반환값;}
@@ -127,3 +127,5 @@ int sprintf(char*o_lchov_ma_lumotlar,const char*fayl_kiritish,...){va_list 첫�
 int vfprintf(FILE*oqim_VALUE,const char*fayl_kiritish,va_list 첫째값){char SECOND_VALUE[2048];int element_COUNT=vsnprintf(SECOND_VALUE,sizeof(SECOND_VALUE),fayl_kiritish,첫째값);if(element_COUNT>2047)element_COUNT=2047;return fwrite(SECOND_VALUE,1,element_COUNT,oqim_VALUE)==(size_t)element_COUNT?element_COUNT:-1;}
 int fprintf(FILE*oqim_VALUE,const char*fayl_kiritish,...){va_list 첫째값;va_start(첫째값,fayl_kiritish);int 반환값=vfprintf(oqim_VALUE,fayl_kiritish,첫째값);va_end(첫째값);return 반환값;}
 int printf(const char*fayl_kiritish,...){va_list 첫째값;va_start(첫째값,fayl_kiritish);int 반환값=vfprintf(stdout,fayl_kiritish,첫째값);va_end(첫째값);return 반환값;}
+
+extern __typeof__(시언어출력) cc_output __attribute__((alias("시언어출력")));

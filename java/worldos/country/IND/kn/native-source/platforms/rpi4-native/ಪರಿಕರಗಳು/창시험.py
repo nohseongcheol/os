@@ -34,7 +34,7 @@ def ಚಲಾಯಿಸು_2():
             기다리기(b'jkoros-native> ',0)
             ಶೆಲ್('terminal');ಹ್ಯಾಂಡಲ್_ಸಂಗತಿ(.3)
             ಶೆಲ್('mkdir first; cd first; export NAME=one')
-            ಕಳುಹಿಸಿ('vi 첫째.py\n'.encode(),b'NORMAL')
+            ಕಳುಹಿಸಿ('vi ಒಂದನೆಯ.py\n'.encode(),b'NORMAL')
             ಕಳುಹಿಸಿ('i값 = 21\nprint(ಮೌಲ್ಯ * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             ಅಂತ್ಯಗೊಳಿಸು_ಆಫ್_ಸೆಟ್=time.monotonic()+3
@@ -42,22 +42,22 @@ def ಚಲಾಯಿಸು_2():
             ಕಳುಹಿಸಿ(ಕಿರುಹಾದಿ_ಮೌಲ್ಯ(1),b'TERMINAL FOCUS 2');ಹ್ಯಾಂಡಲ್_ಸಂಗತಿ(.2)
             assert b'/\r\n' in ಶೆಲ್('pwd')
             ಶೆಲ್('export NAME=two')
-            ಕಳುಹಿಸಿ('vi 둘째.txt\n'.encode(),b'NORMAL')
+            ಕಳುಹಿಸಿ('vi ಎರಡನೆಯದು.txt\n'.encode(),b'NORMAL')
             ಕಳುಹಿಸಿ('i두 번째 ವಿಂಡೋ\n'.encode(),b'INSERT')
             ಕಳುಹಿಸಿ(ಕ್ಲಿಕ್_ಮಾಡಿ_ಬಟನ್(180,12),b'TERMINAL FOCUS 1');ಹ್ಯಾಂಡಲ್_ಸಂಗತಿ(.2)
             ಆದೇಶ_ಮೋಡ್();ಕಳುಹಿಸಿ(b':wq\r')
             assert b'one:/first' in ಶೆಲ್('echo "$NAME:$PWD"')
-            assert 'ಮೌಲ್ಯ = 21\r\nprint(ಮೌಲ್ಯ * 2)'.encode() in ಶೆಲ್('cat 첫째.py')
-            ಮಾಪನ=ಶೆಲ್('python 첫째.py');assert b'42\r\n' in ಮಾಪನ,ಮಾಪನ
+            assert 'ಮೌಲ್ಯ = 21\r\nprint(ಮೌಲ್ಯ * 2)'.encode() in ಶೆಲ್('cat ಒಂದನೆಯ.py')
+            ಮಾಪನ=ಶೆಲ್('python ಒಂದನೆಯ.py');assert b'42\r\n' in ಮಾಪನ,ಮಾಪನ
             # Close the first shell with its actual title-bar X; second editor resumes.
             ಕಳುಹಿಸಿ(ಕ್ಲಿಕ್_ಮಾಡಿ_ಬಟನ್(560,63),b'TERMINAL FOCUS 2');ಹ್ಯಾಂಡಲ್_ಸಂಗತಿ(.2)
             ಆದೇಶ_ಮೋಡ್();ಕಳುಹಿಸಿ(b':wq\r')
             assert b'two:/' in ಶೆಲ್('echo "$NAME:$PWD"')
-            assert '두 번째 ವಿಂಡೋ'.encode() in ಶೆಲ್('cat 둘째.txt')
+            assert '두 번째 ವಿಂಡೋ'.encode() in ಶೆಲ್('cat ಎರಡನೆಯದು.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            ಕಳುಹಿಸಿ('vi 둘째.txt\n'.encode(),b'NORMAL');ಕಳುಹಿಸಿ(b'xu',b'NORMAL')
+            ಕಳುಹಿಸಿ('vi ಎರಡನೆಯದು.txt\n'.encode(),b'NORMAL');ಕಳುಹಿಸಿ(b'xu',b'NORMAL')
             ಕಳುಹಿಸಿ(b'iX',b'INSERT');ಆದೇಶ_ಮೋಡ್();ಕಳುಹಿಸಿ(b':q\r',b'Unsaved')
-            ಕಳುಹಿಸಿ(b':q!\r');assert '두 번째 ವಿಂಡೋ'.encode() in ಶೆಲ್('cat 둘째.txt')
+            ಕಳುಹಿಸಿ(b':q!\r');assert '두 번째 ವಿಂಡೋ'.encode() in ಶೆಲ್('cat ಎರಡನೆಯದು.txt')
             ಕಳುಹಿಸಿ(ಕಿರುಹಾದಿ_ಮೌಲ್ಯ(1),b'TERMINAL FOCUS 1');ಹ್ಯಾಂಡಲ್_ಸಂಗತಿ(.2)
             ಕಳುಹಿಸಿ(ಕಿರುಹಾದಿ_ಮೌಲ್ಯ(1),b'TERMINAL FOCUS 3');ಹ್ಯಾಂಡಲ್_ಸಂಗತಿ(.2)
             ಕಳುಹಿಸಿ(ಕಿರುಹಾದಿ_ಮೌಲ್ಯ(1),b'TERMINAL FOCUS 4');ಹ್ಯಾಂಡಲ್_ಸಂಗತಿ(.2)

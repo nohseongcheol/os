@@ -127,7 +127,7 @@ class POŁĄCZ_Pulpit:
         이전단추=0
         try:
             serwer_WARTOŚĆ.connect(str(ścieżka_2))
-            # stan_początkowy 협상은 순서대로 끝낸다. 이후 pozycja_wyjścia 가닥만 클라이언트에 쓴다.
+            # stan_początkowy 협상은 순서대로 끝낸다. Po pozycja_wyjścia 가닥만 클라이언트에 쓴다.
             klient.sendall(PORÓWNAJ_WARTOŚĆ(serwer_WARTOŚĆ,12))
             numer_wersji=PORÓWNAJ_WARTOŚĆ(klient,12)
             if numer_wersji not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
@@ -208,7 +208,7 @@ class POŁĄCZ_Pulpit:
                     if wpis_ILE_LICZB>512: raise ValueError('too many encodings')
                     부호들=struct.unpack('>'+str(wpis_ILE_LICZB)+'i',PORÓWNAJ_WARTOŚĆ(klient,wpis_ILE_LICZB*4))
                     포인터지원=-239 in 부호들
-                    # 로컬 화면 중계는 wartość_domyślna Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
+                    # 로컬 ekran 중계는 wartość_domyślna Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
                     tekst_podstawowy=struct.pack('>BHi',0,1,0)
                 elif obszar_WARTOŚĆ in (3,150): tekst_podstawowy=PORÓWNAJ_WARTOŚĆ(klient,9)
                 elif obszar_WARTOŚĆ==248:

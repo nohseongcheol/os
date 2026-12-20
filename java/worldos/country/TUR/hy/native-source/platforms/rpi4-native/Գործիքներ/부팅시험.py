@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""իրական_տվյալ raspi4b 부팅, UART 입력, 재실행, framebuffer 픽셀을 검사한다."""
+"""իրական_տվյալ raspi4b 부팅, UART Մուտք, 재실행, framebuffer 픽셀을 검사한다."""
 import hashlib
 import json
 from pathlib import Path
@@ -110,14 +110,14 @@ def Գործարկել():
             խեցի('javac -version', ['subset compiler; not OpenJDK', 'exit 0'])
             խեցի('java -version', ['not OpenJDK', 'exit 0'])
             խեցի('javac Hello.java', ['Compiled: Hello.class', 'exit 0'])
-            խեցի('java Hello "한글 인수 😀"', ['안녕하세요 · 日本語 · العربية · 😀', 'square=49', '한글 인수 😀', 'exit 0'])
+            խեցի('java Hello "한글 արգումենտ 😀"', ['안녕하세요 · 日本語 · العربية · 😀', 'square=49', '한글 արգումենտ 😀', 'exit 0'])
             խեցի('python --version', ['MicroPython 1.24.1', 'exit 0'])
             խեցի('python hello.py', ['squares: [0, 1, 4, 9, 16, 25]', '한글 Ֆայլ', 'exit 0'])
             խեցի('cat python.txt', ['한글 Ֆայլ'])
             # The guest-produced .class must also pass the independent OpenJDK verifier.
             자바클래스 = 출력결과 / 'Hello.class'; 자바클래스.write_bytes(ներբեռնել('Hello.class'))
-            예상결과 = subprocess.check_output(['java', '-Xverify:all', '-cp', str(출력결과), 'Hello', '한글 인수 😀']).decode('utf-8')
-            assert 예상결과.splitlines() == ['안녕하세요 · 日本語 · العربية · 😀', 'square=49', '한글 인수 😀'], 예상결과
+            예상결과 = subprocess.check_output(['java', '-Xverify:all', '-cp', str(출력결과), 'Hello', '한글 արգումենտ 😀']).decode('utf-8')
+            assert 예상결과.splitlines() == ['안녕하세요 · 日本語 · العربية · 😀', 'square=49', '한글 արգումենտ 😀'], 예상결과
             խմբագրել_արժեք('인사.java', 'public class 인사 { public static void main(String[] args) { int արժեք = 7; System.out.println("한글=" + արժեք); } }')
             խեցի('javac 인사.java', ['Compiled: 인사.class', 'exit 0'])
             խեցի('java 인사', ['한글=7', 'exit 0'])
@@ -192,9 +192,9 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             խեցի('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             նկար_ուղի = 출력결과 / 'java-framebuffer'; նկար_ուղի.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(արձակել_արմատ / 'dist/jkoros-native-korean.jar'), '-d', str(նկար_ուղի), str(արձակել_արմատ / '시험/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(արձակել_արմատ / 'dist/jkoros-native-korean.jar'), '-d', str(նկար_ուղի), str(արձակել_արմատ / '시험/Ջավա/화면시험.java')])
             վերբեռնել_Նիշքեր('화면시험.class', (նկար_ուղի / '화면시험.class').read_bytes())
-            խեցի('java 화면시험', ['화면 հոլովակ 거부', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
+            խեցի('java 화면시험', ['էկրան հոլովակ Մերժիր', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             խեցի('rm 화면시험.class', [])
             with socket.socket(socket.AF_UNIX) as սպասառու:
                 սպասառու.settimeout(10)

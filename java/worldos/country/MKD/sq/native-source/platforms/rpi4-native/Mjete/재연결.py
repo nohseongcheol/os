@@ -19,7 +19,7 @@ def zbatoj_komandë(Word_SMS):
 def Ekzekuto():
     analizues_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     analizues_48ee4b1b.add_argument('--verify', action='store_true', help='원래 이미지와 동일한 SHA256인지 verifikoj')
-    analizues_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a 사용')
+    analizues_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 Ndrysho·컴파일한 libassh.a 사용')
     analizues_48ee4b1b.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 다시 컴파일하고 커널에 탑재')
     analizues_48ee4b1b.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
     Argumente = analizues_48ee4b1b.parse_args()
@@ -50,15 +50,15 @@ def Ekzekuto():
     if Argumente.tinycc:
         if not Argumente.sdk:
             analizues_48ee4b1b.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = Argumente.sdk.resolve()
-        산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
-        if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
+        zhvillim = Argumente.sdk.resolve()
+        산술 = sorted((zhvillim / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
+        if not 산술 or not (zhvillim / 'usr/include/stdio.h').is_file():
             analizues_48ee4b1b.error('SDK must contain ARM64 musl headers and libgcc.a')
         설정시 = [përzgjedhje_VALUE for përzgjedhje_VALUE in Rregullime if përzgjedhje_VALUE != '-mgeneral-regs-only']
         vendmbërritje_VALUE = 새묶음 / '번역기.o'
         zbatoj_komandë([번역기] + 설정시 + ['-ffunction-sections', '-fdata-sections',
              '-I', Project_rrënjë / '시언어번역기', '-I', Project_rrënjë / 'vendor/tinycc', '-I', Project_rrënjë / 'përdorues',
-             '-I', ndërtoj_sistem / 'ccompiler', '-isystem', 개발 / 'usr/include', '-c', Project_rrënjë / '시언어번역기/번역기.c', '-o', vendmbërritje_VALUE])
+             '-I', ndërtoj_sistem / 'ccompiler', '-isystem', zhvillim / 'usr/include', '-c', Project_rrënjë / '시언어번역기/번역기.c', '-o', vendmbërritje_VALUE])
         zbatoj_komandë([bashkues, '--gc-sections', '-T', Project_rrënjë / 'përdorues/lidh_Navigimi.ld', '-z', 'max-page-size=4096',
              '-o', ndërtoj_sistem / 'user/cc.elf', ndërtoj_sistem / 'user/start.o', ndërtoj_sistem / 'user/runtime.o', vendmbërritje_VALUE] +
              [ndërtoj_sistem / 'ccompiler' / (Emër + '.o') for Emër in ('koha_e_ekzekutimit_të_gjuhës_së_zakonshme_Mbështetje', 'Ekzekuto', '미리번역', 'Kthe_urë')] +

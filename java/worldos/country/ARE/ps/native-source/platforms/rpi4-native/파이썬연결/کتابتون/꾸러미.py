@@ -30,10 +30,10 @@ def کتل_يونلور(يونلور):
         raise ValueError("허용하지 않는 꾸러미 يونلور")
     if "\\" in يونلور or any(ord(لوښه_ارزښت) < 32 or ord(لوښه_ارزښت) == 127 for لوښه_ارزښت in يونلور):
         raise ValueError("잘못된 يونلور 문자")
-    결과 = "/lib/" + يونلور
-    if len(결과.encode("utf-8")) > 63 or يونلور in ("한국어.py", "꾸러미.py"):
+    نتيجه = "/lib/" + يونلور
+    if len(نتيجه.encode("utf-8")) > 63 or يونلور in ("한국어.py", "꾸러미.py"):
         raise ValueError("꾸러미 경로가 너무 길거나 تلواله_ارزښت 라이브러리와 겹칩니다.")
-    return 결과
+    return نتيجه
 
 
 class 수신흐름:
@@ -125,11 +125,11 @@ def رالېښل(요청, 접속번호):
 def لګول_ارزښت(요청, 접속번호):
     print("꾸러미 رالېښل:", 요청)
     명세, 파일들 = رالېښل(요청, 접속번호)
-    목록 = 목록읽기()
+    نوملړ = 목록읽기()
     نوم = 명세["name"]
-    if نوم in 목록:
-        if 목록[نوم]["version"] == 명세["version"]:
-            for يونلور, 지문값 in 목록[نوم]["files"].items():
+    if نوم in نوملړ:
+        if نوملړ[نوم]["version"] == 명세["version"]:
+            for يونلور, 지문값 in نوملړ[نوم]["files"].items():
                 if چليز_غونډال.path_kind(يونلور) != 1 or 지문(چليز_غونډال.read(يونلور)) != 지문값:
                     raise ValueError("설치된 꾸러미 파일이 달라졌습니다: " + يونلور)
             print("이미 설치됨:", نوم, 명세["version"])
@@ -138,10 +138,10 @@ def لګول_ارزښت(요청, 접속번호):
     for يونلور in 파일들:
         if چليز_غونډال.path_kind(يونلور):
             raise ValueError("기존 파일을 덮어쓰지 않습니다: " + يونلور)
-    목록[نوم] = {"version": 명세["version"], "files": {يونلور: 지문(اومتوک) for يونلور, اومتوک in 파일들.items()}}
-    새목록 = json.dumps(목록).encode()
+    نوملړ[نوم] = {"version": 명세["version"], "files": {يونلور: 지문(اومتوک) for يونلور, اومتوک in 파일들.items()}}
+    새목록 = json.dumps(نوملړ).encode()
     if len(새목록) > 16384:
-        raise ValueError("꾸러미 목록 کچ 초과")
+        raise ValueError("꾸러미 نوملړ کچ 초과")
     이전목록 = چليز_غونډال.read(목록경로) if چليز_غونډال.path_kind(목록경로) else None
     만든파일 = []
     만든폴더 = []
@@ -174,16 +174,16 @@ def لګول_ارزښت(요청, 접속번호):
 
 
 def 제거(نوم):
-    목록 = 목록읽기()
-    if نوم not in 목록:
+    نوملړ = 목록읽기()
+    if نوم not in نوملړ:
         raise ValueError("설치되지 않은 꾸러미입니다: " + نوم)
-    for يونلور, 지문값 in 목록[نوم]["files"].items():
+    for يونلور, 지문값 in نوملړ[نوم]["files"].items():
         if چليز_غونډال.path_kind(يونلور) != 1 or 지문(چليز_غونډال.read(يونلور)) != 지문값:
             raise ValueError("사용자가 바꾼 파일을 보존합니다: " + يونلور)
-    for يونلور in 목록[نوم]["files"]:
+    for يونلور in نوملړ[نوم]["files"]:
         چليز_غونډال.remove(يونلور)
-    del 목록[نوم]
-    ليکل_خبرال(목록경로, json.dumps(목록).encode())
+    del نوملړ[نوم]
+    ليکل_خبرال(목록경로, json.dumps(نوملړ).encode())
     print("제거 완료:", نوم)
 
 
@@ -202,7 +202,7 @@ def ځغلول(인수):
     elif not 인수 or 인수 in (["--help"], ["--version"]):
         print("jkoros pip 1 / MicroPython سرچینه_ونه 설치기 (PyPA pip 전체가 아님)")
         print("pip install نوم[==버전] [--port 8027] | pip list | pip uninstall نوم")
-        print("کوربه: 도구/실행.py --network --pip; /lib는 재부팅 때 사라지는 RAM입니다.")
+        print("کوربه: توکي/실행.py --network --pip; /lib는 재부팅 때 사라지는 RAM입니다.")
     else:
         raise ValueError("pip --help로 사용법을 확인하십시오.")
 

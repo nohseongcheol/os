@@ -11,3 +11,5 @@ int userStart(int forwardedValue) {
 }
 void *memset(void *dataPosition, int value, size_t entryCount) { unsigned char *destinationData = dataPosition; while (entryCount--) *destinationData++ = value; return dataPosition; }
 void *memcpy(void *destinationData, const void *stringData, size_t entryCount) { unsigned char *firstValue = destinationData; const unsigned char *secondValue = stringData; while (entryCount--) *firstValue++ = *secondValue++; return destinationData; }
+
+extern __typeof__(userStart) user_start __attribute__((alias("userStart")));

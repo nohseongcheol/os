@@ -38,5 +38,84 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "색": "ꢬꢾꢖ꣄ꢔꢸ",
+      "둘": "ꢣꢷ",
+      "자바": "Java",
+      "파이썬": "Python",
+      "하나": "ꢏꢠ꣄ꢜꣁ"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "둘": [
+      "ꢣꢷ",
+      "number-tables/saurashtra.htm"
+    ],
+    "색": [
+      "ꢬꢾꢖ꣄ꢔꢸ",
+      "wikt-native/Saurashtra",
+      {
+        "entry_language": "Saurashtra",
+        "form": "रङ्ग",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "ꢏꢠ꣄ꢜꣁ",
+      "number-tables/saurashtra.htm"
+    ]
+  },
+  "dictionary_sources": {
+    "number-tables/saurashtra.htm": {
+      "language": "Saurashtra",
+      "sha256": "cd7bdf122dfcb09bad989730f6e4dbc19b4c35cf80cadd4315fa5578fc2778b0",
+      "url": "https://www.omniglot.com/language/numbers/saurashtra.htm"
+    },
+    "wikt-native/Saurashtra/ꢬꢾꢖ꣄ꢔꢸ": {
+      "url": "https://en.wiktionary.org/wiki/%EA%A2%AC%EA%A2%BE%EA%A2%96%EA%A3%84%EA%A2%94%EA%A2%B8#Saurashtra",
+      "language": "saz"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
   }
 }

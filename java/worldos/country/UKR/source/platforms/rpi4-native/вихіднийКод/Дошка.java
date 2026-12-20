@@ -1,19 +1,19 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** ARM64 комп_ютер 경계. 포인터를 Java int로 잘라 넘기지 않는다. */
+/** ARM64 комп_ютер кордон. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class Дошка {
     public static native int 표시화소읽기(int 가로, int Вертикаль_посада);
-    public static native void записування_дисплей_елемент_зображення(int 가로, int Вертикаль_посада, int 색);
-    public static native int віддалене_керування(int 종류, int Дія);
+    public static native void записування_дисплей_елемент_зображення(int 가로, int Вертикаль_посада, int колір);
+    public static native int віддалене_керування(int тип, int Дія);
     public static native void завершити_виклик_віддалений_команда(int Стан_значення);
     public static native void віддалений_хвилиноньку_панове(int Стан_значення);
     public static native void 직렬쓰기(int значення);
     public static native int 직렬읽기();
-    public static native int 밀리초();
+    public static native int мілісекунда();
     public static native int ЦП_право_рівень();
     public static native int 화면준비();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native void 화면점(int 가로, int Вертикаль_посада, int 색);
+    public static native void 화면점(int 가로, int Вертикаль_посада, int колір);
     public static native void призупиняти_ЦП();
     public static native int Створення_справа(int індекс);
     public static native int справа_Стан(int індекс);

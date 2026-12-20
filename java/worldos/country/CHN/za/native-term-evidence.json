@@ -38,5 +38,328 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "오류": "Loengloek",
+      "파일": "Vwnzgen",
+      "도구": "Loengx",
+      "취소": "Fwtqfex",
+      "가운데": "cunghyangh",
+      "기계": "gihgi",
+      "길이": "dohraez",
+      "둘": "ngeih",
+      "암호": "Mizmak",
+      "언어": "vah",
+      "오른쪽": "baih",
+      "왼쪽": "swix",
+      "이름": "coh",
+      "정수": "cingjsoq",
+      "체계": "cauhcoz_haehdungj",
+      "초": "miux",
+      "하나": "it",
+      "나라": "guek",
+      "단어": "saw",
+      "정보": "saenqsik",
+      "첫째": "daeuz",
+      "test_낱말": "test_saw",
+      "test_언어": "test_vah",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "cunghyangh",
+      "wikt/middle"
+    ],
+    "기계": [
+      "gihgi",
+      "wikt/machine",
+      {
+        "entry_language": "Zhuang",
+        "form": "-",
+        "language": "cmn",
+        "relation": "borrowed"
+      }
+    ],
+    "길이": [
+      "dohraez",
+      "wikt/length"
+    ],
+    "나라": [
+      "guek",
+      "wikt-native/Zhuang",
+      {
+        "entry_language": "Zhuang",
+        "form": "國",
+        "language": "ltc",
+        "relation": "borrowed"
+      }
+    ],
+    "단어": [
+      "saw",
+      "wikt-native/Zhuang",
+      {
+        "entry_language": "Zhuang",
+        "form": "*sɯːᴬ",
+        "language": "tai-pro",
+        "relation": "inherited"
+      }
+    ],
+    "도구": [
+      "Loengx",
+      "mw/toolbox",
+      {
+        "entry_language_code": "za",
+        "form": "-",
+        "language": "zh",
+        "relation": "borrowed"
+      }
+    ],
+    "둘": [
+      "ngeih",
+      "wikt/two",
+      {
+        "entry_language": "Zhuang",
+        "form": "-",
+        "language": "zh",
+        "relation": "borrowed"
+      }
+    ],
+    "암호": [
+      "Mizmak",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "vah",
+      "wikt/language",
+      {
+        "entry_language_code": "za",
+        "form": "-",
+        "language": "zh",
+        "relation": "borrowed"
+      }
+    ],
+    "오른쪽": [
+      "baih",
+      "wikt/right"
+    ],
+    "왼쪽": [
+      "swix",
+      "wikt/left"
+    ],
+    "이름": [
+      "coh",
+      "wd/Q82799",
+      {
+        "entry_language": "Zhuang",
+        "form": "*ɟɤːᴮ",
+        "language": "tai-pro",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "정보": [
+      "saenqsik",
+      "wikt-native/Zhuang",
+      {
+        "entry_language": "Zhuang",
+        "form": "-",
+        "language": "zh",
+        "relation": "borrowed"
+      }
+    ],
+    "정수": [
+      "cingjsoq",
+      "wikt/integer",
+      {
+        "entry_language": "Zhuang",
+        "form": "-",
+        "language": "zh",
+        "relation": "borrowed"
+      }
+    ],
+    "첫째": [
+      "daeuz",
+      "wikt-native/Zhuang",
+      {
+        "entry_language": "Zhuang",
+        "form": "-",
+        "language": "zh",
+        "relation": "borrowed"
+      }
+    ],
+    "체계": [
+      "cauhcoz haehdungj",
+      "wikt/operating system"
+    ],
+    "초": [
+      "miux",
+      "wd/Q11574",
+      {
+        "entry_language": "Zhuang",
+        "form": "-",
+        "language": "zh",
+        "relation": "borrowed"
+      }
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "it",
+      "wikt/one",
+      {
+        "entry_language": "Zhuang",
+        "form": "-",
+        "language": "zh",
+        "relation": "derived"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "wikt/machine": {
+      "url": "https://en.wiktionary.org/wiki/machine#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt/length": {
+      "url": "https://en.wiktionary.org/wiki/length#English"
+    },
+    "wikt-native/Zhuang/guek": {
+      "url": "https://en.wiktionary.org/wiki/guek#Zhuang",
+      "language": "za"
+    },
+    "wikt-native/Zhuang/saw": {
+      "url": "https://en.wiktionary.org/wiki/saw#Zhuang",
+      "language": "za"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Zhuang/saenqsik": {
+      "url": "https://en.wiktionary.org/wiki/saenqsik#Zhuang",
+      "language": "za"
+    },
+    "wikt/integer": {
+      "url": "https://en.wiktionary.org/wiki/integer#English"
+    },
+    "wikt-native/Zhuang/daeuz": {
+      "url": "https://en.wiktionary.org/wiki/daeuz#Zhuang",
+      "language": "za"
+    },
+    "wikt/operating system": {
+      "url": "https://en.wiktionary.org/wiki/operating%20system#English"
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_saw",
+      "subject_role": "단어",
+      "attestation": [
+        "saw",
+        "wikt-native/Zhuang",
+        {
+          "entry_language": "Zhuang",
+          "form": "*sɯːᴬ",
+          "language": "tai-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Zhuang/saw": {
+          "url": "https://en.wiktionary.org/wiki/saw#Zhuang",
+          "language": "za"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_vah",
+      "subject_role": "언어",
+      "attestation": [
+        "vah",
+        "wikt/language",
+        {
+          "entry_language_code": "za",
+          "form": "-",
+          "language": "zh",
+          "relation": "borrowed"
+        }
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

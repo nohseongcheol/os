@@ -37,9 +37,9 @@ int strncasecmp(const char *가,const char *나,size_t luzera_balio){while(luzer
 int strcasecmp(const char *가,const char *나){return strncasecmp(가,나,(size_t)-1);}
 char *strtok_r(char *Word_SMS,const char *mugatzaile_balio,char **Hurrengoa_elementu){if(!Word_SMS)Word_SMS=*Hurrengoa_elementu;while(*Word_SMS&&strchr(mugatzaile_balio,*Word_SMS))Word_SMS++;if(!*Word_SMS){*Hurrengoa_elementu=Word_SMS;return 0;}char *처음=Word_SMS;while(*Word_SMS&&!strchr(mugatzaile_balio,*Word_SMS))Word_SMS++;if(*Word_SMS)*Word_SMS++=0;*Hurrengoa_elementu=Word_SMS;return 처음;}
 unsigned long strtoul(const char *Word_SMS, char **끝, int BASE_balio) {
-    const char *ITURBURUA=Word_SMS;unsigned long balio=0;int 음수=0,넘침=0;
+    const char *ITURBURUA=Word_SMS;unsigned long balio=0;int Negatiboa=0,넘침=0;
     while(*Word_SMS==' '||(*Word_SMS>=9&&*Word_SMS<=13))Word_SMS++;
-    if(*Word_SMS=='-'||*Word_SMS=='+')음수=*Word_SMS++=='-';
+    if(*Word_SMS=='-'||*Word_SMS=='+')Negatiboa=*Word_SMS++=='-';
     if((BASE_balio==0||BASE_balio==16)&&Word_SMS[0]=='0'&&(Word_SMS[1]=='x'||Word_SMS[1]=='X')&&
        ((Word_SMS[2]>='0'&&Word_SMS[2]<='9')||(Word_SMS[2]>='a'&&Word_SMS[2]<='f')||(Word_SMS[2]>='A'&&Word_SMS[2]<='F'))) {BASE_balio=16;Word_SMS+=2;}
     if(!BASE_balio)BASE_balio=*Word_SMS=='0'?8:10;
@@ -53,7 +53,7 @@ unsigned long strtoul(const char *Word_SMS, char **끝, int BASE_balio) {
         if(!넘침)balio=balio*(unsigned)BASE_balio+수;
     }
     if(끝)*끝=(char*)(Word_SMS==처음?ITURBURUA:Word_SMS);
-    return 넘침?~0ul:음수?0ul-balio:balio;
+    return 넘침?~0ul:Negatiboa?0ul-balio:balio;
 }
 
 /* RNG200: BCM2711 peripheral map, health errors cause fail-closed.
@@ -63,9 +63,9 @@ unsigned long strtoul(const char *Word_SMS, char **끝, int BASE_balio) {
 static unsigned char 모의씨앗[32];
 static int erein_Egoera;
 void 원격요약(const void *datuak, size_t luzera_balio, unsigned char EMAITZA[32]) {
-    br_sha256_context 문맥;
-    br_sha256_init(&문맥); br_sha256_update(&문맥, datuak, luzera_balio); br_sha256_out(&문맥, EMAITZA);
-    memset(&문맥, 0, sizeof(문맥));
+    br_sha256_context Testuingurua;
+    br_sha256_init(&Testuingurua); br_sha256_update(&Testuingurua, datuak, luzera_balio); br_sha256_out(&Testuingurua, EMAITZA);
+    memset(&Testuingurua, 0, sizeof(Testuingurua));
 }
 #define 난수저장기(Posizioa) (*(volatile uint32_t*)(uintptr_t)(0xfe104000ul+(Posizioa)))
 int 원격난수(unsigned char *helburu_balio_a0fbc067,unsigned luzera_balio){
@@ -74,11 +74,11 @@ int 원격난수(unsigned char *helburu_balio_a0fbc067,unsigned luzera_balio){
         if(!차이){for(unsigned 순번=0;순번<32;순번++)모의씨앗[순번]=datuak[8+순번];for(unsigned 순번=0;순번<40;순번++)datuak[순번]=0;erein_Egoera=2;}
         else {erein_Egoera=1;난수저장기(0)=(난수저장기(0)&~0x1fffu)|1;}
     }
-    if(erein_Egoera==2){while(luzera_balio){unsigned char Hurrengoa_elementu[32],입력[33];memcpy(입력,모의씨앗,32);입력[32]=0;원격요약(입력,33,Hurrengoa_elementu);
-        입력[32]=1;원격요약(입력,33,모의씨앗);memset(입력,0,33);
+    if(erein_Egoera==2){while(luzera_balio){unsigned char Hurrengoa_elementu[32],Sarrera[33];memcpy(Sarrera,모의씨앗,32);Sarrera[32]=0;원격요약(Sarrera,33,Hurrengoa_elementu);
+        Sarrera[32]=1;원격요약(Sarrera,33,모의씨앗);memset(Sarrera,0,33);
         unsigned 수=luzera_balio<32?luzera_balio:32;memcpy(helburu_balio_a0fbc067,Hurrengoa_elementu,수);memset(Hurrengoa_elementu,0,32);helburu_balio_a0fbc067+=수;luzera_balio-=수;}return 0;}
-    uintptr_t 제한=보드밀리초()+1000;
-    while(luzera_balio){if((난수저장기(0x18)&0x80000020u)||보드밀리초()>제한)return -1;
+    uintptr_t Muga=보드밀리초()+1000;
+    while(luzera_balio){if((난수저장기(0x18)&0x80000020u)||보드밀리초()>Muga)return -1;
         if(!(난수저장기(0x24)&255))continue;uint32_t balio=난수저장기(0x20);
         for(unsigned 순번=0;순번<4&&luzera_balio;순번++,luzera_balio--){*helburu_balio_a0fbc067++=balio&255;balio>>=8;}}
     return 0;

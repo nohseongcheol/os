@@ -1,4 +1,4 @@
-"""saját 커널의 Fájl·kommunikáció·화면 호출과 magyar kivétel. 표준 이름은 이 연결부에서만 쓴다."""
+"""saját 커널의 Fájl·kommunikáció·képernyő 호출과 magyar kivétel. 표준 이름은 이 연결부에서만 쓴다."""
 import jkoros as operációs_rendszer
 import sys as CLR
 
@@ -13,10 +13,10 @@ egész_szám = int
 다시시도오류 = 11
 
 class rendszerhiba(OSError):
-    def __init__(자신, INDEX, 설명="operációs_rendszer 작업에 실패했습니다."):
-        super().__init__(INDEX, 설명)
+    def __init__(자신, INDEX, Leírás="operációs_rendszer 작업에 실패했습니다."):
+        super().__init__(INDEX, Leírás)
         자신.INDEX = INDEX
-        자신.설명 = 설명
+        자신.Leírás = Leírás
 
 def 운영호출(FÜGGVÉNY_ÉRTÉK, *Argumentumok):
     try:
@@ -64,4 +64,4 @@ def 화면크기():
 def 그림기다리기():
     return 운영호출(operációs_rendszer.wait_key)
 
-밀리초 = operációs_rendszer.ticks_ms
+ezredmásodperc = operációs_rendszer.ticks_ms

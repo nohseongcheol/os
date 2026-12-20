@@ -38,5 +38,269 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "파일": "Janin",
+      "도구": "Minanw",
+      "취소": "A_bali",
+      "언어": "kan",
+      "나라": "Dugu",
+      "넷째": "naaninan",
+      "다섯째": "duurunan",
+      "둘": "fìla",
+      "뜻": "kɔrɔ",
+      "방향": "kuntilenna",
+      "색": "ɲɛ",
+      "성공": "sanga",
+      "셋째": "sabanan",
+      "수량": "hakɛ",
+      "예제": "misali",
+      "이유": "tìɲɛ",
+      "조건": "táalan",
+      "첫째": "fɔlɔ",
+      "초": "sekondi",
+      "하나": "kelen",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_언어": "test_kan",
+      "닫기": "Ka_datugu",
+      "도움말": "Dɛmɛ",
+      "저장": "Ka_mara"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "나라": [
+      "Dugu",
+      "plm/28228169/bam-000"
+    ],
+    "넷째": [
+      "naaninan",
+      "number-tables/bambara.htm"
+    ],
+    "다섯째": [
+      "duurunan",
+      "number-tables/bambara.htm"
+    ],
+    "닫기": [
+      "Ka datugu",
+      "commonvoice/bm/pages/profile/info.ftl#profile-close"
+    ],
+    "도구": [
+      "Minanw",
+      "mw/toolbox"
+    ],
+    "도움말": [
+      "Dɛmɛ",
+      "commonvoice/bm/pages/common.ftl#help"
+    ],
+    "둘": [
+      "fìla",
+      "wikt-native/Bambara"
+    ],
+    "뜻": [
+      "kɔrɔ",
+      "wikt-native/Bambara"
+    ],
+    "방향": [
+      "kuntilenna",
+      "wikt-native/Bambara"
+    ],
+    "색": [
+      "ɲɛ",
+      "wikt-native/Bambara"
+    ],
+    "성공": [
+      "sanga",
+      "wikt-native/Bambara"
+    ],
+    "셋째": [
+      "sabanan",
+      "number-tables/bambara.htm"
+    ],
+    "수량": [
+      "hakɛ",
+      "wikt-native/Bambara",
+      {
+        "entry_language": "Bambara",
+        "form": "حَقّ",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "언어": [
+      "kan",
+      "wikt/language"
+    ],
+    "예제": [
+      "misali",
+      "wikt-native/Bambara",
+      {
+        "entry_language": "Bambara",
+        "form": "مِثَال",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "이유": [
+      "tìɲɛ",
+      "wikt-native/Bambara",
+      {
+        "entry_language": "Bambara",
+        "form": "*tòNya",
+        "language": "dmn-mdw-pro",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "저장": [
+      "Ka mara",
+      "commonvoice/bm/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "조건": [
+      "táalan",
+      "wikt-native/Bambara"
+    ],
+    "첫째": [
+      "fɔlɔ",
+      "number-tables/bambara.htm"
+    ],
+    "초": [
+      "sekondi",
+      "cldr/date-field-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "kelen",
+      "number-tables/bambara.htm"
+    ]
+  },
+  "dictionary_sources": {
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "number-tables/bambara.htm": {
+      "language": "Bambara",
+      "sha256": "77beab284077ac0b0c96d0dda3c62c6791cb833dd8c19a9730506fe0dadf6a72",
+      "url": "https://www.omniglot.com/language/numbers/bambara.htm"
+    },
+    "commonvoice/bm/pages/profile/info.ftl#profile-close": {
+      "key": "profile-close",
+      "english": "Close",
+      "korean": "닫기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/bm/pages/profile/info.ftl"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "commonvoice/bm/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/bm/pages/common.ftl"
+    },
+    "wikt-native/Bambara/fìla": {
+      "url": "https://en.wiktionary.org/wiki/f%C3%ACla#Bambara",
+      "language": "bm"
+    },
+    "wikt-native/Bambara/kɔrɔ": {
+      "url": "https://en.wiktionary.org/wiki/k%C9%94r%C9%94#Bambara",
+      "language": "bm"
+    },
+    "wikt-native/Bambara/kuntilenna": {
+      "url": "https://en.wiktionary.org/wiki/kuntilenna#Bambara",
+      "language": "bm"
+    },
+    "wikt-native/Bambara/ɲɛ": {
+      "url": "https://en.wiktionary.org/wiki/%C9%B2%C9%9B#Bambara",
+      "language": "bm"
+    },
+    "wikt-native/Bambara/sanga": {
+      "url": "https://en.wiktionary.org/wiki/sanga#Bambara",
+      "language": "bm"
+    },
+    "wikt-native/Bambara/hakɛ": {
+      "url": "https://en.wiktionary.org/wiki/hak%C9%9B#Bambara",
+      "language": "bm"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "wikt-native/Bambara/misali": {
+      "url": "https://en.wiktionary.org/wiki/misali#Bambara",
+      "language": "bm"
+    },
+    "wikt-native/Bambara/tìɲɛ": {
+      "url": "https://en.wiktionary.org/wiki/t%C3%AC%C9%B2%C9%9B#Bambara",
+      "language": "bm"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/bm/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/bm/pages/profile/info.ftl"
+    },
+    "wikt-native/Bambara/táalan": {
+      "url": "https://en.wiktionary.org/wiki/t%C3%A1alan#Bambara",
+      "language": "bm"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_kan",
+      "subject_role": "언어",
+      "attestation": [
+        "kan",
+        "wikt/language"
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        }
+      }
+    }
   }
 }

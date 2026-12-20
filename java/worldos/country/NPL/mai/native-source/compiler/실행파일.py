@@ -39,7 +39,7 @@ def 클래스이름(path):
     try:
         name = pool[pool[r.수('H')]]
     except (IndexError, TypeError):
-        raise 컴파일오류('잘못된 클래스 नाम 참조')
+        raise 컴파일오류('잘못된 클래스 नाम संदर्भ')
     if not isinstance(name, str) or any(p in ('', '.', '..') for p in name.split('/')) or '\\' in name:
         raise 컴파일오류('잘못된 클래스 नाम')
     return name
@@ -86,7 +86,7 @@ def 만들기(args):
         for i, p in enumerate(inputs + dependencies):
             if p.is_dir():
                 if p == output.parent or p in output.parents:
-                    raise 컴파일오류('आउटपुट 디렉터리를 포함한 입력 디렉터리는 사용할 수 없음')
+                    raise 컴파일오류('आउटपुट 디렉터리를 포함한 इनपुट 디렉터리는 사용할 수 없음')
                 dest = lib / ('dependency-' + str(i))
                 shutil.copytree(str(p), str(dest), symlinks=False)
                 paths.append(str(dest.relative_to(app)))
@@ -106,7 +106,7 @@ def 만들기(args):
                 shutil.copy2(str(p), str(dest))
                 paths.append(str(dest.relative_to(app)))
             else:
-                raise 컴파일오류('지원 입력: .java, .class, .jar, 클래스/리소스 디렉터리')
+                raise 컴파일오류('지원 इनपुट: .java, .class, .jar, 클래스/리소스 디렉터리')
             if p.is_file():
                 digests[str(p)] = hashlib.sha256(p.read_bytes()).hexdigest()
         if sources:
@@ -149,4 +149,4 @@ def 만들기(args):
             if old.exists():
                 old.rename(bundle)
             raise
-    print('OpenJDK 실행 फाइल 생성: {} (함께 이동: {})'.format(output, bundle))
+    print('OpenJDK 실행 फाइल 생성: {} (함께 घसकाबू: {})'.format(output, bundle))

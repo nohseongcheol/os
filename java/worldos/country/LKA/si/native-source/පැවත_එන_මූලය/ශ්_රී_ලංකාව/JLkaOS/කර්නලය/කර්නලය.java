@@ -3,7 +3,7 @@ package ශ්_රී_ලංකාව.JLkaOS.කර්නලය;
 
 import ශ්_රී_ලංකාව.JLkaOS.기억공간.මතකය_කළමනාකරු;
 import ශ්_රී_ලංකාව.JLkaOS.기억공간.පිටුව_කළමනාකරු;
-import ශ්_රී_ලංකාව.JLkaOS.입력.입력관리자;
+import ශ්_රී_ලංකාව.JLkaOS.ආදානය.입력관리자;
 import ශ්_රී_ලංකාව.JLkaOS.작업.ක්_රියාවලිය_අගය;
 import ශ්_රී_ලංකාව.JLkaOS.작업.배정기;
 import ශ්_රී_ලංකාව.JLkaOS.체계호출.체계호출;

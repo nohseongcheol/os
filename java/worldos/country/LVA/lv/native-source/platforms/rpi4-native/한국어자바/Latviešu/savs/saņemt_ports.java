@@ -20,8 +20,8 @@ public final class saņemt_ports {
         catch (RuntimeException Kļūda) { throw CONVERT_izņēmums.Izpildīt_komanda(Kļūda); }
     }
     public int porta_numurs() { return 표준창구.getLocalPort(); }
-    public void NOILGUMS(int 밀리초) throws ievadizvade_izņēmums {
-        try { 표준창구.setSoTimeout(밀리초);
+    public void NOILGUMS(int milisekunde) throws ievadizvade_izņēmums {
+        try { 표준창구.setSoTimeout(milisekunde);
         } catch (java.io.IOException Kļūda) { throw CONVERT_izņēmums.ievadizvade(Kļūda); }
         catch (RuntimeException Kļūda) { throw CONVERT_izņēmums.Izpildīt_komanda(Kļūda); }
     }

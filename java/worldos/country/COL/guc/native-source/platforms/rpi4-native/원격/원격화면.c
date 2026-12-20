@@ -96,7 +96,7 @@ void 원격화면살피기(void){
         if(!보드터미널(7)){const unsigned char kasachiki[]={30,2,1,0,0,0,0};원격입력넣기(kasachiki,7);}
         memset(출력,0,40);ashajaa_16(출력,너비);ashajaa_16(출력+2,높이);출력[4]=32;출력[5]=24;출력[7]=1;
         ashajaa_16(출력+8,255);ashajaa_16(출력+10,255);ashajaa_16(출력+12,255);출력[14]=16;출력[15]=8;
-        const char *이름="jkoros native";ashajaa_32(출력+20,strlen(이름));memcpy(출력+24,이름,strlen(이름));출력수=24+strlen(이름);보낸수=0;단계=5;return;}
+        const char *anülia="jkoros native";ashajaa_32(출력+20,strlen(anülia));memcpy(출력+24,anülia,strlen(anülia));출력수=24+strlen(anülia);보낸수=0;단계=5;return;}
     if(단계!=5||!입력수)return;
     unsigned 유형=입력[0],필요=유형==0?20:유형==2?4:유형==3?10:유형==4?8:유형==5?6:유형==6?8:0;
     if(!필요){asürülaa();return;}if(입력수<필요)return;

@@ -6,7 +6,7 @@ public final class qarasaujaq_sanajjut {
     static int 개수() { return 명령해석기.토큰수; }
     static void itigaqtuq_atuutilik(String README_eb81d7d9) { 명령해석기.결과=2; 단말.titiraq(README_eb81d7d9); 단말.문자(10); }
     static void tammarniq(int atuutilik) { 명령해석기.tammarniq(atuutilik); }
-    static void 수항목(String atiq, int atuutilik) { 단말.titiraq(atiq); 단말.수(atuutilik); 단말.문자(10); }
+    static void 수항목(String atiq, int atuutilik) { 단말.titiraq(atiq); 단말.ᓈᓴᐅᑦ(atuutilik); 단말.문자(10); }
     static int 숫자(int nalunaiqsimavik, int 한도) {
         if (nalunaiqsimavik>=개수() || 명령해석기.takininga_atuutilik[nalunaiqsimavik]==0) return -1;
         int atuutilik=0;
@@ -29,16 +29,16 @@ public final class qarasaujaq_sanajjut {
         turaarut_atuutilik=(atuutilik<<8)|덩이; return true;
     }
     static void titiraq_turaarut(int atuutilik) {
-        단말.수((atuutilik>>>24)&255); 단말.문자('.'); 단말.수((atuutilik>>>16)&255); 단말.문자('.');
-        단말.수((atuutilik>>>8)&255); 단말.문자('.'); 단말.수(atuutilik&255);
+        단말.ᓈᓴᐅᑦ((atuutilik>>>24)&255); 단말.문자('.'); 단말.ᓈᓴᐅᑦ((atuutilik>>>16)&255); 단말.문자('.');
+        단말.ᓈᓴᐅᑦ((atuutilik>>>8)&255); 단말.문자('.'); 단말.ᓈᓴᐅᑦ(atuutilik&255);
     }
     static void saqqilli_Kasuqatigiitsimajut_qanuilinganiq() {
         단말.titiraq(보드.Kasuqatigiitsimajut_qanuilinganiq(20,0)!=0?"en0: ":"sl0: "); 단말.titiraq(보드.Kasuqatigiitsimajut_qanuilinganiq(3,0)!=0?"UP":"DOWN");
         단말.titiraq(보드.Kasuqatigiitsimajut_qanuilinganiq(20,0)!=0?" IPv4 GENET mtu 1500":" IPv4 SLIP mtu 1500");
         단말.titiraq(보드.Kasuqatigiitsimajut_qanuilinganiq(21,0)!=0?" LINK UP\n  inet ":" LINK DOWN\n  inet "); titiraq_turaarut(보드.Kasuqatigiitsimajut_qanuilinganiq(0,0));
         단말.titiraq(" netmask "); titiraq_turaarut(보드.Kasuqatigiitsimajut_qanuilinganiq(1,0)); 단말.titiraq(" gateway "); titiraq_turaarut(보드.Kasuqatigiitsimajut_qanuilinganiq(2,0)); 단말.문자(10);
-        단말.titiraq("  RX packets "); 단말.수(보드.Kasuqatigiitsimajut_qanuilinganiq(4,0)); 단말.titiraq(" bytes "); 단말.수(보드.Kasuqatigiitsimajut_qanuilinganiq(6,0));
-        단말.titiraq(" TX packets "); 단말.수(보드.Kasuqatigiitsimajut_qanuilinganiq(5,0)); 단말.titiraq(" bytes "); 단말.수(보드.Kasuqatigiitsimajut_qanuilinganiq(7,0)); 단말.문자(10);
+        단말.titiraq("  RX packets "); 단말.ᓈᓴᐅᑦ(보드.Kasuqatigiitsimajut_qanuilinganiq(4,0)); 단말.titiraq(" bytes "); 단말.ᓈᓴᐅᑦ(보드.Kasuqatigiitsimajut_qanuilinganiq(6,0));
+        단말.titiraq(" TX packets "); 단말.ᓈᓴᐅᑦ(보드.Kasuqatigiitsimajut_qanuilinganiq(5,0)); 단말.titiraq(" bytes "); 단말.ᓈᓴᐅᑦ(보드.Kasuqatigiitsimajut_qanuilinganiq(7,0)); 단말.문자(10);
         수항목("  dropped ",보드.Kasuqatigiitsimajut_qanuilinganiq(8,0));
     }
     static void attiqsimaniit_turaarut(int 시작) {
@@ -67,10 +67,10 @@ public final class qarasaujaq_sanajjut {
         단말.titiraq("Proto Local Remote State Queued\n");
         for(int nalunaiqsimavik=0;nalunaiqsimavik<32;nalunaiqsimavik++) {
             int qanuittuuninga_Ataqatigiivvik=보드.Kasuqatigiitsimajut_qanuilinganiq(10,nalunaiqsimavik);if(qanuittuuninga_Ataqatigiivvik==0)continue;
-            단말.titiraq(qanuittuuninga_Ataqatigiivvik==1?"TCP ":"UDP ");titiraq_turaarut(보드.Kasuqatigiitsimajut_qanuilinganiq(16,nalunaiqsimavik));단말.문자(':');단말.수(보드.Kasuqatigiitsimajut_qanuilinganiq(11,nalunaiqsimavik));단말.문자(' ');
-            titiraq_turaarut(보드.Kasuqatigiitsimajut_qanuilinganiq(12,nalunaiqsimavik));단말.문자(':');단말.수(보드.Kasuqatigiitsimajut_qanuilinganiq(13,nalunaiqsimavik));단말.문자(' ');
+            단말.titiraq(qanuittuuninga_Ataqatigiivvik==1?"TCP ":"UDP ");titiraq_turaarut(보드.Kasuqatigiitsimajut_qanuilinganiq(16,nalunaiqsimavik));단말.문자(':');단말.ᓈᓴᐅᑦ(보드.Kasuqatigiitsimajut_qanuilinganiq(11,nalunaiqsimavik));단말.문자(' ');
+            titiraq_turaarut(보드.Kasuqatigiitsimajut_qanuilinganiq(12,nalunaiqsimavik));단말.문자(':');단말.ᓈᓴᐅᑦ(보드.Kasuqatigiitsimajut_qanuilinganiq(13,nalunaiqsimavik));단말.문자(' ');
             int qanuilinganiq_atuutilik=보드.Kasuqatigiitsimajut_qanuilinganiq(14,nalunaiqsimavik);단말.titiraq(qanuittuuninga_Ataqatigiivvik==2?"DATAGRAM":qanuilinganiq_atuutilik==1?"LISTEN":qanuilinganiq_atuutilik==2?"ESTABLISHED":qanuilinganiq_atuutilik==3?"CLOSE_WAIT":qanuilinganiq_atuutilik==4?"ERROR":"UNCONNECTED");
-            단말.문자(' ');단말.수(보드.Kasuqatigiitsimajut_qanuilinganiq(15,nalunaiqsimavik));단말.문자(10);
+            단말.문자(' ');단말.ᓈᓴᐅᑦ(보드.Kasuqatigiitsimajut_qanuilinganiq(15,nalunaiqsimavik));단말.문자(10);
         }
         단말.titiraq("TCP queue: bytes; UDP queue: datagrams. IPv4 endpoints.\n");
     }
@@ -101,20 +101,20 @@ public final class qarasaujaq_sanajjut {
             if(!계속)break;
             if(보드.응답읽기(0)==0){
                 int 시간=보드.응답읽기(1);받은수++;누적+=시간;if(시간<최솟값)최솟값=시간;if(시간>최댓값)최댓값=시간;
-                단말.titiraq("32 bytes from ");titiraq_turaarut(turaarut);단말.titiraq(" seq=");단말.수(agguijjut_atuutilik);단말.titiraq(" ttl=");단말.수(보드.응답읽기(2));단말.titiraq(" time=");단말.수(시간);단말.titiraq(" ms\n");
-            }else{단말.titiraq("Request timeout seq=");단말.수(agguijjut_atuutilik);단말.문자(10);}
+                단말.titiraq("32 bytes from ");titiraq_turaarut(turaarut);단말.titiraq(" seq=");단말.ᓈᓴᐅᑦ(agguijjut_atuutilik);단말.titiraq(" ttl=");단말.ᓈᓴᐅᑦ(보드.응답읽기(2));단말.titiraq(" time=");단말.ᓈᓴᐅᑦ(시간);단말.titiraq(" ms\n");
+            }else{단말.titiraq("Request timeout seq=");단말.ᓈᓴᐅᑦ(agguijjut_atuutilik);단말.문자(10);}
             if(agguijjut_atuutilik<횟수)계속=기다림(200);
         }
-        단말.수(보낸수);단말.titiraq(" transmitted, ");단말.수(받은수);단말.titiraq(" received, ");단말.수(보낸수==0?100:(보낸수-받은수)*100/보낸수);단말.titiraq("% packet loss\n");
-        if(받은수>0){단말.titiraq("rtt min/avg/max = ");단말.수(최솟값);단말.문자('/');단말.수(누적/받은수);단말.문자('/');단말.수(최댓값);단말.titiraq(" ms\n");}
+        단말.ᓈᓴᐅᑦ(보낸수);단말.titiraq(" transmitted, ");단말.ᓈᓴᐅᑦ(받은수);단말.titiraq(" received, ");단말.ᓈᓴᐅᑦ(보낸수==0?100:(보낸수-받은수)*100/보낸수);단말.titiraq("% packet loss\n");
+        if(받은수>0){단말.titiraq("rtt min/avg/max = ");단말.ᓈᓴᐅᑦ(최솟값);단말.문자('/');단말.ᓈᓴᐅᑦ(누적/받은수);단말.문자('/');단말.ᓈᓴᐅᑦ(최댓값);단말.titiraq(" ms\n");}
         명령해석기.결과=계속?(받은수==0?1:0):130;
     }
-    static void saqqilli_suniq() { 단말.titiraq("up ");단말.수(보드.밀리초()/1000);단말.titiraq(" seconds\n"); }
+    static void saqqilli_suniq() { 단말.titiraq("up ");단말.ᓈᓴᐅᑦ(보드.밀리초()/1000);단말.titiraq(" seconds\n"); }
     static void saqqilli_puigujjaikkut() {
         수항목("ARM RAM KiB (firmware): ",보드.kiggusiqarialik_qarasaujaq(0,0));
         수항목("Kernel image+BSS+stack KiB: ",보드.kiggusiqarialik_qarasaujaq(1,0));
         int 총량=보드.kiggusiqarialik_qarasaujaq(2,0), 사용량=보드.kiggusiqarialik_qarasaujaq(3,0);
-        단말.titiraq("AOT heap KiB total/used/free: ");단말.수(총량);단말.문자('/');단말.수(사용량);단말.문자('/');단말.수(총량-사용량);단말.문자(10);
+        단말.titiraq("AOT heap KiB total/used/free: ");단말.ᓈᓴᐅᑦ(총량);단말.문자('/');단말.ᓈᓴᐅᑦ(사용량);단말.문자('/');단말.ᓈᓴᐅᑦ(총량-사용량);단말.문자(10);
         수항목("Framebuffer KiB: ",보드.kiggusiqarialik_qarasaujaq(4,0));
         수항목("EL0 arena+session reserve KiB: ",보드.kiggusiqarialik_qarasaujaq(5,0));
         int 매핑=0;for(int nalunaiqsimavik=0;nalunaiqsimavik<4;nalunaiqsimavik++)매핑+=보드.kiggusiqarialik_qarasaujaq(22,nalunaiqsimavik);
@@ -123,19 +123,19 @@ public final class qarasaujaq_sanajjut {
     }
     static void 작업보기() {
         단말.titiraq("PID SLOT STATE MAPPED_KiB RUN_ms AGE_ms COMMAND\n");
-        단말.titiraq("1 - RUN - - ");단말.수(보드.밀리초());단말.titiraq(" kernel/shell\n");
-        for(int nalunaiqsimavik=1;nalunaiqsimavik<3;nalunaiqsimavik++)if(보드.sujassaq_qanuilinganiq(nalunaiqsimavik)>0){단말.수(nalunaiqsimavik+1);단말.titiraq(" - READY 64 - - kernel-task\n");}
+        단말.titiraq("1 - RUN - - ");단말.ᓈᓴᐅᑦ(보드.밀리초());단말.titiraq(" kernel/shell\n");
+        for(int nalunaiqsimavik=1;nalunaiqsimavik<3;nalunaiqsimavik++)if(보드.sujassaq_qanuilinganiq(nalunaiqsimavik)>0){단말.ᓈᓴᐅᑦ(nalunaiqsimavik+1);단말.titiraq(" - READY 64 - - kernel-task\n");}
         for(int nalunaiqsimavik=0;nalunaiqsimavik<4;nalunaiqsimavik++){
             int qanuilinganiq_atuutilik=보드.kiggusiqarialik_qarasaujaq(20,nalunaiqsimavik);if(qanuilinganiq_atuutilik==0)continue;
-            단말.수(보드.kiggusiqarialik_qarasaujaq(21,nalunaiqsimavik));단말.문자(' ');단말.수(nalunaiqsimavik);단말.titiraq(qanuilinganiq_atuutilik==1?" RUN ":" SUSPENDED ");
-            단말.수(보드.kiggusiqarialik_qarasaujaq(22,nalunaiqsimavik));단말.문자(' ');단말.수(보드.kiggusiqarialik_qarasaujaq(24,nalunaiqsimavik));단말.문자(' ');단말.수(보드.kiggusiqarialik_qarasaujaq(23,nalunaiqsimavik));단말.문자(' ');
+            단말.ᓈᓴᐅᑦ(보드.kiggusiqarialik_qarasaujaq(21,nalunaiqsimavik));단말.문자(' ');단말.ᓈᓴᐅᑦ(nalunaiqsimavik);단말.titiraq(qanuilinganiq_atuutilik==1?" RUN ":" SUSPENDED ");
+            단말.ᓈᓴᐅᑦ(보드.kiggusiqarialik_qarasaujaq(22,nalunaiqsimavik));단말.문자(' ');단말.ᓈᓴᐅᑦ(보드.kiggusiqarialik_qarasaujaq(24,nalunaiqsimavik));단말.문자(' ');단말.ᓈᓴᐅᑦ(보드.kiggusiqarialik_qarasaujaq(23,nalunaiqsimavik));단말.문자(' ');
             for(int 자리=0;자리<288;자리++){int byte_atuutilik=보드.kiggusiqarialik_qarasaujaq(25,nalunaiqsimavik+자리*4);if(byte_atuutilik==0)break;보드.직렬쓰기(byte_atuutilik);}단말.문자(10);
         }
     }
     static void 저장보기() {
         int 칸수=0, 자료수=0;
         for(int nalunaiqsimavik=0;nalunaiqsimavik<기억파일.파일수;nalunaiqsimavik++)if(기억파일.이름길이[nalunaiqsimavik]>0 || 기억파일.참조수[nalunaiqsimavik]>0){칸수++;자료수+=기억파일.takininga_atuutilik[nalunaiqsimavik];}
-        단말.titiraq("Filesystem Total Reserved Available Data Files Mount\nramfs ");단말.수(기억파일.파일수*16384);단말.문자(' ');단말.수(칸수*16384);단말.문자(' ');단말.수((기억파일.파일수-칸수)*16384);단말.문자(' ');단말.수(자료수);단말.문자(' ');단말.수(칸수);단말.문자('/');단말.수(기억파일.파일수);단말.titiraq(" /\nBytes; each occupied slot reserves 16384 bytes. RAM only, not persistent disk.\n");
+        단말.titiraq("Filesystem Total Reserved Available Data Files Mount\nramfs ");단말.ᓈᓴᐅᑦ(기억파일.파일수*16384);단말.문자(' ');단말.ᓈᓴᐅᑦ(칸수*16384);단말.문자(' ');단말.ᓈᓴᐅᑦ((기억파일.파일수-칸수)*16384);단말.문자(' ');단말.ᓈᓴᐅᑦ(자료수);단말.문자(' ');단말.ᓈᓴᐅᑦ(칸수);단말.문자('/');단말.ᓈᓴᐅᑦ(기억파일.파일수);단말.titiraq(" /\nBytes; each occupied slot reserves 16384 bytes. RAM only, not persistent disk.\n");
     }
     static void saqqilli_qanuilinganiq_bf9821b5() {
         int 횟수=셸입출력.대화가능()!=0?0:1;

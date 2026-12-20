@@ -37,9 +37,9 @@ public final class aksesori_bus_Manajer {
     }
 
     public Ponsel_VALUE FIND_entri(int vendor_pengidentifikasi, int Ponsel_pengidentifikasi) {
-        for (Ponsel_VALUE 후보 : Perangkat_Daftar) {
-            if (후보.vendor_pengidentifikasi == vendor_pengidentifikasi && 후보.Ponsel_pengidentifikasi == Ponsel_pengidentifikasi) {
-                return 후보;
+        for (Ponsel_VALUE aspiran : Perangkat_Daftar) {
+            if (aspiran.vendor_pengidentifikasi == vendor_pengidentifikasi && aspiran.Ponsel_pengidentifikasi == Ponsel_pengidentifikasi) {
+                return aspiran;
             }
         }
         return null;

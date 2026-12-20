@@ -17,7 +17,7 @@ public final class stasjonær {
         "0E10101E11110E" + "1F010204080808" + "0E11110E11110E" + "0E11110F01010E" +
         "0004041F040400" + "0000001F000000" + "00000000000C0C" + "000C0C000C0C00";
     static int siffer_VERDI(int tegn_VERDI) { return tegn_VERDI <= '9' ? tegn_VERDI - '0' : tegn_VERDI - 'A' + 10; }
-    static void Tekst(int 가로, int vertikal_plassere, String Innhold_VERDI, int 색) {
+    static void Tekst(int 가로, int vertikal_plassere, String Innhold_VERDI, int farge) {
         for (int tegn_VERDI = 0; tegn_VERDI < Innhold_VERDI.length(); tegn_VERDI++) {
             int 찾음 = -1;
             for (int 후보 = 0; 후보 < 문자들.length(); 후보++) if (문자들.charAt(후보) == Innhold_VERDI.charAt(tegn_VERDI)) 찾음 = 후보;
@@ -26,7 +26,7 @@ public final class stasjonær {
                 int Posisjon = 찾음 * 14 + RAD_VERDI * 2;
                 int bit_VERDI = siffer_VERDI(모양들.charAt(Posisjon)) * 16 + siffer_VERDI(모양들.charAt(Posisjon + 1));
                 for (int spalte_VERDI = 0; spalte_VERDI < 5; spalte_VERDI++) if ((bit_VERDI & (16 >> spalte_VERDI)) != 0)
-                    kjerne.rektangel(가로 + tegn_VERDI * 12 + spalte_VERDI * 2, vertikal_plassere + RAD_VERDI * 2, 2, 2, 색);
+                    kjerne.rektangel(가로 + tegn_VERDI * 12 + spalte_VERDI * 2, vertikal_plassere + RAD_VERDI * 2, 2, 2, farge);
             }
         }
     }

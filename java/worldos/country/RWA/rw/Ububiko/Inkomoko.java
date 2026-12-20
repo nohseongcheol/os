@@ -9,15 +9,15 @@ public class Inkomoko {
         Files.writeString(Idosiye, "Hello from WorldOS!\n");
         System.out.print(Files.readString(Idosiye));
         SwingUtilities.invokeLater(() -> {
-            JFrame window = new JFrame("WorldOS · OpenJDK · Swing");
+            JFrame idirishya = new JFrame("WorldOS · OpenJDK · Swing");
             JButton button = new JButton("Hello / 안녕하세요 / こんにちは / مرحباً");
             button.setFont(new Font("Dialog", Font.PLAIN, 24));
-            button.addActionListener(event -> JOptionPane.showMessageDialog(window, "Swing is running inside Linux."));
-            window.add(button);
-            window.setSize(720, 200);
-            window.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
-            window.setLocationRelativeTo(null);
-            window.setVisible(true);
+            button.addActionListener(icyabaye -> JOptionPane.showMessageDialog(idirishya, "Swing is running inside Linux."));
+            idirishya.add(button);
+            idirishya.setSize(720, 200);
+            idirishya.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+            idirishya.setLocationRelativeTo(null);
+            idirishya.setVisible(true);
         });
     }
 }

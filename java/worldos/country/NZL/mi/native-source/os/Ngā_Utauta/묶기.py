@@ -11,7 +11,7 @@ def 묶기():
     poroporo_uara.add_argument('files', nargs='+', help='Ingoa=ELF경로')
     인자 = poroporo_uara.parse_args()
     if len(인자.files) > 32:
-        poroporo_uara.error('kaupapa_f5044b9b 최대 32개')
+        poroporo_uara.error('kaupapa_f5044b9b mōrahi 32개')
     항목들 = []
     이름들 = set()
     for tāurunga_uara in 인자.files:

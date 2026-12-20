@@ -23,8 +23,8 @@ int 보드기계주소(unsigned char *àdírẹ́ẹ̀sì){const unsigned char i
 void netif_set_link_up(struct netif *ohun_èlò_iye){ohun_èlò_iye->flags|=NETIF_FLAG_LINK_UP;}
 void netif_set_link_down(struct netif *ohun_èlò_iye){ohun_èlò_iye->flags&=~NETIF_FLAG_LINK_UP;}
 err_t etharp_output(struct netif *ohun_èlò_iye,struct pbuf *전문,const ip4_addr_t *àdírẹ́ẹ̀sì){(void)ohun_èlò_iye;(void)전문;(void)àdírẹ́ẹ̀sì;return ERR_OK;}
-struct pbuf *pbuf_alloc(pbuf_layer ìpele_wá_atọ̀ka_àkóónú,u16_t 수,pbuf_type 종류){
-    (void)ìpele_wá_atọ̀ka_àkóónú;(void)종류;struct pbuf *détà=calloc(1,sizeof(*détà)+수);assert(détà);détà->payload=détà+1;détà->len=détà->tot_len=수;return détà;
+struct pbuf *pbuf_alloc(pbuf_layer ìpele_wá_atọ̀ka_àkóónú,u16_t 수,pbuf_type ẹka){
+    (void)ìpele_wá_atọ̀ka_àkóónú;(void)ẹka;struct pbuf *détà=calloc(1,sizeof(*détà)+수);assert(détà);détà->payload=détà+1;détà->len=détà->tot_len=수;return détà;
 }
 u8_t pbuf_free(struct pbuf *détà){free(détà);return 1;}
 err_t pbuf_take(struct pbuf *détà,const void *원본,u16_t 수){assert(수<=détà->len);memcpy(détà->payload,원본,수);return ERR_OK;}
@@ -52,3 +52,5 @@ int main(void){
     물리작동=0;assert(물리전송(1,2,0,0)==-1);
     puts("GENET mock PASS: initialization, DMA wrap, full TX, RX bounds, link, MDIO timeout");return 0;
 }
+
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));

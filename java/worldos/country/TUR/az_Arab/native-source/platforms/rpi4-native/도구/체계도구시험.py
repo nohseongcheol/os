@@ -113,7 +113,7 @@ def 시작():
                     # Park a real EL0 editor in terminal 0, inspect it from terminal 1.
                     확인('terminal','TERMINAL READY');시작=len(기록);보내기(b'vi process.txt\n');받기(b'NORMAL',시작)
                     시작=len(기록);보내기(bytes([30,2,1,0,0,0,0]));받기(b'jkoros-native> ',시작)
-                    목록=확인('ps','SUSPENDED','vi process.txt');찾음=re.search(r'\n(\d+) 0 SUSPENDED (\d+) (\d+) (\d+) vi process.txt',목록);assert 찾음 and int(찾음.group(2))>0,목록
+                    سیاهه=확인('ps','SUSPENDED','vi process.txt');찾음=re.search(r'\n(\d+) 0 SUSPENDED (\d+) (\d+) (\d+) vi process.txt',سیاهه);assert 찾음 and int(찾음.group(2))>0,سیاهه
                     확인('free','EL0 mapped KiB: '+찾음.group(2))
                     시작=len(기록);보내기(b'top\n');받기(b'PID SLOT STATE',시작);보내기(b'q');받기(b'jkoros-native> ',시작)
                     # Test a multibyte prefix through the real shell completion path.

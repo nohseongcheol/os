@@ -58,7 +58,7 @@ def Spustit_2():
         if symbol_HODNOTA.startswith('jstream_') or symbol_HODNOTA.startswith('jnet_') and symbol_HODNOTA not in ('jnet_put', 'jnet_get'):
             exportovat_tabulka[symbol_HODNOTA.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = exportovat_tabulka.pop(symbol_HODNOTA)
     예제들 = ['public final class sada { public static void Připravit() {']
-    for cesta_2 in sorted((akce_kořen / '예제').iterdir()):
+    for cesta_2 in sorted((akce_kořen / 'příklad').iterdir()):
         if cesta_2.is_file():
             예제들.append('příkaz_interpret.statický_Soubor(%s, %s);' %
                 (json.dumps(cesta_2.name), json.dumps(cesta_2.read_text(encoding='utf-8'), ensure_ascii=True)))
@@ -68,7 +68,7 @@ def Spustit_2():
         Třída_cesta = Path(작업경로)
         Provést_příkaz(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', Třída_cesta, '-sourcepath', Třída_cesta, '-d', Třída_cesta] + sorted((akce_kořen / 'zdrojový_soubor').glob('*.java')) + [BLD_cesta / 'sada.java', BLD_cesta / '예제꾸러미.java'])
-        # název_souboru·prostředí·Okno 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
+        # název_souboru·prostředí·Okno 세션·통신과 Java obrazovka 합성 배열을 모두 수용한다.
         argument_pole = ['sh', úložiště_kořen / 'compiler/미리번역.sh', '--entry', 'jádro.Spustit_2', '--heap-words', '1048576', '-o', BLD_cesta / 'kernel-java.c']
         for symbol_HODNOTA, metoda_položka in sorted(exportovat_tabulka.items()):
             argument_pole += ['--export', symbol_HODNOTA + '=' + metoda_položka]

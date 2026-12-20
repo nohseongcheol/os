@@ -16,12 +16,12 @@ Linux 실행판의 vært Værktøjer, OpenJDK 보조 Værktøjer 및 ekstern_VÆ
   순번·임시 산술값처럼 여러 역할에 재사용되는 변수는 `순번`, `첫째값`, `SEKUND_VÆRDI`으로 구별한다.
 - 이름이 같아도 ekstern_VÆRDI 구조체의 필드와 eget 변수는 별도로 분석한다.
 
-`Kanal_post(通路)`는 이동이나 교류가 이루어지는 길이라는 기존 의미를 통신 연결에
+`Kanal_post(通路)`는 이동이나 교류가 이루어지는 길이라는 기존 의미를 kommunikation 연결에
 적용했다. `port_VÆRDI(窓口)`의 주고받는 접점이라는 의미를 연결을 받는 곳에 적용했다.
 이는 국립국어원 한국어기초사전의 [Kanal_post](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=49310),
 [port_VÆRDI](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=24898)의 뜻에 근거한다.
 
-`datagram(電文)`은 전보에 담는 글이라는 기존 통신 어휘에서 가져와, UDP 자료의
+`datagram(電文)`은 전보에 담는 글이라는 기존 kommunikation 어휘에서 가져와, UDP 자료의
 경계가 보존된다는 특징을 드러내는 데 쓴다. 근거는
 [한국어기초사전 datagram](https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=74335)이다.
 `strøm_VÆRDI`, `tråd_VÆRDI`, `쌓임`은 우리말의 움직임·이어짐·쌓이는 모양을 빌린 표현이다.
@@ -33,7 +33,7 @@ Linux 실행판의 vært Værktøjer, OpenJDK 보조 Værktøjer 및 ekstern_VÆ
 |---|---|---|
 | TCP Socket | forbindelse | 상대와 연결되어 ordre_VÆRDI 있는 바이트를 주고받음 |
 | ServerSocket | modtage_port | 새 연결이 들어오는 접점 |
-| DatagramSocket | datagram_Kanal | 각 자료의 경계를 보존하는 통신 |
+| DatagramSocket | datagram_Kanal | 각 자료의 경계를 보존하는 kommunikation |
 | InputStream / OutputStream | inputstream / outputstream | 들어오고 나가는 바이트의 ordre_VÆRDI |
 | heap / stack | heap_Lager / Stak_Lager | tildel_Lager 방식과 쌓고 꺼내는 구조 |
 | thread / keyboard | arbejder / tastatur | 이어지는 실행과 글쇠의 MATRIX_VÆRDI |
@@ -41,10 +41,10 @@ Linux 실행판의 vært Værktøjer, OpenJDK 보조 Værktøjer 및 ekstern_VÆ
 
 ## 경로와 대응표
 
-| 구현 | Dansk Sti |
+| implementering | Dansk Sti |
 |---|---|
 | kerne_VÆRDI·Shell·Fil lag_VÆRDI | `KILDE/*.java` |
-| bruger JVM | `bruger/자바/자바가상기계.java` |
+| bruger JVM | `bruger/Java/자바가상기계.java` |
 | ARM64 maskine Tilslut | `maskine/*.c`, `부팅/` |
 | TCP·UDP·FTP | `netværk_Stak/netværk_Stak.c`, `netværk_Stak/filoverførsel.c` |
 | C compiler_værktøj 이식 | `C_compiler/` |
@@ -68,7 +68,7 @@ aktuel_vare 다섯 Java 예제는 `Kør_2()`·`실행인수`·Dansk skærmbilled
 표준 javac는 streng_VÆRDI 리터럴에 `java.lang.String`, streng_VÆRDI 결합에 `StringBuilder`
 같은 이름을 생성한다. 이들은 Dansk 소스에서도 바이트코드에 남을 tal 있다.
 기존 표준 class를 실행하는 JVM의 tilknytning_VÆRDI streng_VÆRDI, 아직 표준 라이브러리를 쓰는
-통신·Fil 연결부까지 모두 한국어로 재구현한 것은 아니다. 이름만 일괄 치환하면
+kommunikation·Fil 연결부까지 모두 한국어로 재구현한 것은 아니다. 이름만 일괄 치환하면
 서술자·재정의·native 연결이 달라져 호환성이 깨진다.
 
 C 표준 FUNKTION_VÆRDI·heltal_Type·POSIX ABI, CPU register_VÆRDI Navn, 어셈블리 Kommando, 링커 절 Navn,
@@ -95,13 +95,13 @@ python3 Værktøjer/Udfør_kommando.py --desktop --network
 `Værktøjer/*이름반영.py`는 ændre_VÆRDI 전 kilde_træ·분석표를 필요로 하는 일회성 이행 도구다.
 이미 변경된 소스에 prøve_igen_VÆRDI 적용하여 대응표를 덮어쓰지 않는다.
 
-## C 통신 구조체와 Python fejl
+## C kommunikation 구조체와 Python fejl
 
 C 통신에서 `갈래`는 mail 체계를 구분하고 `portnummer`는 port, `mail_VÆRDI`은
 IPv4 주소의 32비트 값을 나타낸다. `datagram_protokol`은 앞서 설명한 datagram(電文)과
 kontraktværdi(規約)을 결합해 UDP의 기능을 드러낸 프로젝트 이름이다.
 
-| 표준 표현 | Dansk 직접 구현 |
+| 표준 표현 | Dansk 직접 implementering |
 |---|---|
 | AF_INET / SOCK_DGRAM / IPPROTO_UDP | enum의 net_serie / datagram_socket / datagram_protokol |
 | struct pk_sockaddr_in | struct net_socket_mail |
@@ -113,7 +113,7 @@ Dansk 구조체는 `#define` 치환이나 feltværdi 별칭이 아닌 별개 자
 표준 구조체와 같은 16바이트 배치를 선언하며 kerne_VÆRDI SVC에서 byte_VÆRDI 복사로
 검사한다. `åbne_slutpunkt`·`maile_datagram_data`와 Fil 함수는 statisk_VÆRDI 라이브러리에
 faktisk_data Dansk 이름의 FUNKTION_VÆRDI 심볼을 갖는다. 기존 pk_* 심볼도 유지한다.
-Forrige_vare 코드에서 Dansk 통신 함수에 pk_sockaddr*를 전달했다면 Dansk 구조체로
+Forrige_vare 코드에서 Dansk kommunikation 함수에 pk_sockaddr*를 전달했다면 Dansk 구조체로
 옮기거나, 표준 구조체와 pk_* 함수의 짝을 유지한다.
 
 Python의 `systemfejl`는 OSError의 Dansk 하위 클래스이며 연결부에서
@@ -138,7 +138,7 @@ ASCII 파일명과 Python의 영어 erklæring 위치를 기록한다.
 기존 호환 진입점에는 영어 이름이 남아 있다. 따라서 전체 저장소가
 예약어 외 100% 한국어라고 판정하지 않는다.
 `Værktøjer/명명검사.py --C_Sprog`는 Aktiv ARM64 소스의 erklæring, C 의미 Analyse_VÆRDI,
-x86 Java 커널과 공용 번역기의 eget erklæring, Java 예제 전체 identifikator_VÆRDI,
+x86 Java 커널과 공용 번역기의 eget erklæring, Java Eksempler 전체 identifikator_VÆRDI,
 ARM64 Python 예제와 직접 GUI/가닥에 표준 래퍼가 없는지를 별도로 검사한다.
 
 ## aktuel_vare 기능을 기준으로 보완한 Navn
@@ -150,7 +150,7 @@ Fil 이름은 주된 기능을 나타내고, FUNKTION_VÆRDI 이름은 행동을
 
 | Forrige_vare Navn | 적용한 Navn | aktuel_vare 기능 |
 |---|---|---|
-| `arm64.py`의 구현 | `compiler/자바도구/기계어미리번역.java` | Java 바이트코드를 독립 실행용 C 원문으로 미리 OVERSÆT_kilde |
+| `arm64.py`의 implementering | `compiler/자바도구/기계어미리번역.java` | Java 바이트코드를 독립 실행용 C 원문으로 미리 OVERSÆT_kilde |
 | `ARM64`, `generate` | `maskine_KODE_compiler`, `generere` | OVERSÆT_kilde 상태를 담는 객체와 C KILDE generere 행동 |
 | `prototype`, `method` | `함수원형`, `metode_brødtekst` | 함수의 format_VÆRDI 선언과 faktisk_data Kommando KILDE |
 | `profile`, `heap_words` | `udførelse_mål`, `heap_Ord_TÆL` | kerne_VÆRDI·bruger 구분과 tildel_Lager Hukommelse_VÆRDI 공간의 maskine 낱말 tal |
@@ -164,7 +164,7 @@ Fil 이름은 주된 기능을 나타내고, FUNKTION_VÆRDI 이름은 행동을
 추가로 보존한 C·POSIX/lwIP/libassh 이름의 이유는
 [Standard_navn_Bevis.json](Standard_navn_Bevis.json)에 기록한다.
 `C_compiler/compiler_værktøj.c`는 TinyCC ekstern_VÆRDI 원문을 포함하는 Tilslut 파일로 eget 선언이 없어서
-C eget erklæring 분석에서는 제외한다. faktisk_data kerne_VÆRDI 빌드에서는 계속 컴파일한다.
+C eget erklæring 분석에서는 제외한다. faktisk_data kerne_VÆRDI 빌드에서는 Fortsæt 컴파일한다.
 
 ### 말의 뿌리와 새로운 복합 Navn
 

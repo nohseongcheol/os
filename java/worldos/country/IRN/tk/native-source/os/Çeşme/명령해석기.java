@@ -24,22 +24,22 @@ public final class 명령해석기 {
         if (dowamlylyk_baha == 0) return;
         if (buýruk("help")) görkez_kömek();
         else if (buýruk("sync")) {
-            int 결과 = 파일보존.sinhronlaşdyr();
-            문자단말.Ýaz("Sync: "); 문자단말.수쓰기(결과); 문자단말.문자(10);
+            int netije = 파일보존.sinhronlaşdyr();
+            문자단말.Ýaz("Sync: "); 문자단말.수쓰기(netije); 문자단말.문자(10);
         }
         else if (buýruk("ls")) ýat_faýl_ulgamy.girizmeklik_Sanaw();
         else if (buýruk("edit")) ýat_faýl_ulgamy.buýruk(입력, 4, dowamlylyk_baha, 0);
         else if (buýruk("cat")) ýat_faýl_ulgamy.buýruk(입력, 3, dowamlylyk_baha, 1);
         else if (buýruk("rm")) ýat_faýl_ulgamy.buýruk(입력, 2, dowamlylyk_baha, 2);
         else if (buýruk("java") || buýruk("javac")) {
-            int 결과 = 실행관리.ýerine_ýetir_buýruk(입력, 0, dowamlylyk_baha);
-            문자단말.Ýaz("Exit: "); 문자단말.수쓰기(결과); 문자단말.문자(10);
+            int netije = 실행관리.ýerine_ýetir_buýruk(입력, 0, dowamlylyk_baha);
+            문자단말.Ýaz("Exit: "); 문자단말.수쓰기(netije); 문자단말.문자(10);
         }
         else if (buýruk("apps")) 실행관리.girizmeklik_Sanaw();
         else if (buýruk("net")) Tor_Desse.ýagdaý_baha();
         else if (buýruk("run")) {
-            int 결과 = 실행관리.ýerine_ýetir_buýruk(입력, 3, dowamlylyk_baha);
-            문자단말.Ýaz("Exit: "); 문자단말.수쓰기(결과); 문자단말.Ýaz("\n");
+            int netije = 실행관리.ýerine_ýetir_buýruk(입력, 3, dowamlylyk_baha);
+            문자단말.Ýaz("Exit: "); 문자단말.수쓰기(netije); 문자단말.Ýaz("\n");
         } else if (buýruk("info")) {
             문자단말.Ýaz("JKOROS: Java AOT / x86 32-bit / embedded subset JVM / polling kernel\n");
         } else if (buýruk("mem")) {

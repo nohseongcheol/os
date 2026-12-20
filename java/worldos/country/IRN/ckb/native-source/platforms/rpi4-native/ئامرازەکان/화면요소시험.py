@@ -7,7 +7,7 @@ from جێبەجێکردن_فەرمان import 기준,فەرمان
 def ڕادان():
     목적위치=기준/'build/verification/swing';목적위치.mkdir(parents=True,exist_ok=True)
     کلاس_گوزەر=기준/'build/verification/new-java';کلاس_گوزەر.mkdir(parents=True,exist_ok=True)
-    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(기준/'dist/jkoros-native-korean.jar'),'-d',str(کلاس_گوزەر),str(기준/'시험/자바/스윙시험.java'),str(기준/'시험/자바/한글창시험.java')])
+    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(기준/'dist/jkoros-native-korean.jar'),'-d',str(کلاس_گوزەر),str(기준/'시험/جاڤا/스윙시험.java'),str(기준/'시험/جاڤا/한글창시험.java')])
     ڕەواکردن_ڕاپۆرت={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((기준/'build/kernel8.img').read_bytes()).hexdigest()};تۆمار_ڕزن=bytearray()
     with tempfile.TemporaryDirectory(prefix='native-windows-') as 작업경로:
         모의제어접속=Path(작업경로)/'qmp.sock'
@@ -47,10 +47,10 @@ def ڕادان():
             자료위치.stdin.write('누리'.encode());자료위치.stdin.flush()
             دوایی_کردن_ئۆفسێت=time.monotonic()+.3
             while time.monotonic()<دوایی_کردن_ئۆفسێت:دەسک_پێشهات(.05)
-            결과=ناردن(کرته_کردن_دوگمه(200,255),'SWING CLICK 이름누리'.encode())
-            기다리기(b'true',len(تۆمار_ڕزن)-len(결과))
+            ئەنجام=ناردن(کرته_کردن_دوگمه(200,255),'SWING CLICK 이름누리'.encode())
+            기다리기(b'true',len(تۆمار_ڕزن)-len(ئەنجام))
             ناردن(کورتەڕێ_نرخ(1),b'TERMINAL FOCUS 2')
-            결과=توێکڵ('echo GUI_SUSPENDED_OK');assert b'GUI_SUSPENDED_OK' in 결과
+            ئەنجام=توێکڵ('echo GUI_SUSPENDED_OK');assert b'GUI_SUSPENDED_OK' in ئەنجام
             ناردن(کرته_کردن_دوگمه(180,12),b'TERMINAL FOCUS 1')
             دوایی_کردن_ئۆفسێت=time.monotonic()+.3
             while time.monotonic()<دوایی_کردن_ئۆفسێت:دەسک_پێشهات(.05)

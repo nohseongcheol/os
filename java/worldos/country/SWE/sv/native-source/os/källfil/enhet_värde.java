@@ -21,7 +21,7 @@ public final class enhet_värde {
     public static native void Förbereda_användare_app();
     public static native void användare_rensa_Innehåll();
     public static native int köra_användare_app(int post_ADRESS, int operand_Stack_ADRESS);
-    public static native int 밀리초();
+    public static native int millisekund();
     public static native int 사용자남은밀리초();
     public static native int körbar_fil_bunt();
     public static native int körbar_fil_bunt_storlek();

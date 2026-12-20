@@ -77,18 +77,18 @@ static mp_obj_t פרוטוקול_יחידת_נתונים_של_משתמש_שלח(
 }
 static MP_DEFINE_CONST_FUN_OBJ_3(전문전송객체, פרוטוקול_יחידת_נתונים_של_משתמש_שלח);
 static uint32_t 인터넷주소읽기(mp_obj_t ערך) {
-    size_t 길이; const char *טקסט=mp_obj_str_get_data(ערך,&길이);
+    size_t אורך; const char *טקסט=mp_obj_str_get_data(ערך,&אורך);
     unsigned נוכחי_עמדה=0; uint32_t למען=0;
     for(unsigned 부분=0;부분<4;부분++) {
         unsigned ערך=0,숫자수=0;
-        while(נוכחי_עמדה<길이&&טקסט[נוכחי_עמדה]>='0'&&טקסט[נוכחי_עמדה]<='9') {
+        while(נוכחי_עמדה<אורך&&טקסט[נוכחי_עמדה]>='0'&&טקסט[נוכחי_עמדה]<='9') {
             ערך=ערך*10+טקסט[נוכחי_עמדה++]-'0'; if(++숫자수>3||ערך>255)mp_raise_OSError(MP_EINVAL);
         }
         if(!숫자수)mp_raise_OSError(MP_EINVAL);
         למען=למען<<8|ערך;
-        if(부분<3&&(נוכחי_עמדה>=길이||טקסט[נוכחי_עמדה++]!='.'))mp_raise_OSError(MP_EINVAL);
+        if(부분<3&&(נוכחי_עמדה>=אורך||טקסט[נוכחי_עמדה++]!='.'))mp_raise_OSError(MP_EINVAL);
     }
-    if(נוכחי_עמדה!=길이)mp_raise_OSError(MP_EINVAL);
+    if(נוכחי_עמדה!=אורך)mp_raise_OSError(MP_EINVAL);
     return למען;
 }
 static mp_obj_t 전문주소전송(size_t 항목수, const mp_obj_t *ארגומנט_מערך) {
@@ -121,9 +121,9 @@ static mp_obj_t לקשר_זרם(mp_obj_t משתתף,mp_obj_t למען_טקסט,m
 }
 static MP_DEFINE_CONST_FUN_OBJ_3(זרם_מחבר_אובייקט,לקשר_זרם);
 static mp_obj_t 흐름읽기(mp_obj_t משתתף,mp_obj_t 한도) {
-    int 길이=mp_obj_get_int(한도); if(길이<1||길이>512)mp_raise_OSError(MP_EINVAL);
+    int אורך=mp_obj_get_int(한도); if(אורך<1||אורך>512)mp_raise_OSError(MP_EINVAL);
     unsigned char נתונים[512];
-    intptr_t 개수=결과검사(사용자호출(2,mp_obj_get_int(משתתף),(uintptr_t)נתונים,길이,0,0,0));
+    intptr_t 개수=결과검사(사용자호출(2,mp_obj_get_int(משתתף),(uintptr_t)נתונים,אורך,0,0,0));
     return mp_obj_new_bytes(נתונים,개수);
 }
 static MP_DEFINE_CONST_FUN_OBJ_2(זרם_קורא_אובייקט,흐름읽기);

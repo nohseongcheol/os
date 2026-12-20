@@ -20,8 +20,8 @@ public final class 수신창구 {
         catch (RuntimeException ERRO) { throw CONVERTER_excepción.executar_comando(ERRO); }
     }
     public int número_do_porto() { return 표준창구.getLocalPort(); }
-    public void TIMEOUT(int 밀리초) throws E_S_excepción {
-        try { 표준창구.setSoTimeout(밀리초);
+    public void TIMEOUT(int milisegundo) throws E_S_excepción {
+        try { 표준창구.setSoTimeout(milisegundo);
         } catch (java.io.IOException ERRO) { throw CONVERTER_excepción.E_S(ERRO); }
         catch (RuntimeException ERRO) { throw CONVERTER_excepción.executar_comando(ERRO); }
     }

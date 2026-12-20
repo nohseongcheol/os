@@ -156,12 +156,12 @@ void 파일전송살피기(void) {
         if (개수 < 0) { duruz_geçir(); jogap_bermek("426 Data connection failed\r\n"); break; }
         Işjeňlik = 보드밀리초();
         if (개수 == 0) {
-            int 결과 = -1;
+            int netije = -1;
             if (!실패여부) {
                 int faýl_ryçag = pk_open(geçir_at, 쓰기전용 | 없으면만들기 | 내용비우기, 0600);
-                if (faýl_ryçag >= 0) { 결과 = pk_write(faýl_ryçag, geçir_ýagdaý, 사용량); pk_close(faýl_ryçag); }
+                if (faýl_ryçag >= 0) { netije = pk_write(faýl_ryçag, geçir_ýagdaý, 사용량); pk_close(faýl_ryçag); }
             }
-            int 성공여부 = !실패여부 && 결과 == (int)사용량; duruz_geçir(); jogap_bermek(성공여부 ? "226 Upload committed to RAM\r\n" : "552 File exceeds RAM limit or storage full\r\n"); break;
+            int 성공여부 = !실패여부 && netije == (int)사용량; duruz_geçir(); jogap_bermek(성공여부 ? "226 Upload committed to RAM\r\n" : "552 File exceeds RAM limit or storage full\r\n"); break;
         }
         if ((unsigned)개수 > sizeof(geçir_ýagdaý) - 사용량) 실패여부 = 1;
         if (!실패여부) { memcpy(geçir_ýagdaý + 사용량, maglumat_bökde, 개수); 사용량 += 개수; }
@@ -177,3 +177,6 @@ void 파일전송살피기(void) {
     }
     if (응답전송량 == jogap_bermek_ölçegi_üýtget) { jogap_bermek_ölçegi_üýtget = 응답전송량 = 0; if (끝내기) birikimäni_kes(); }
 }
+
+extern __typeof__(faýl_geçir_dolandyryş) ftp_control __attribute__((alias("faýl_geçir_dolandyryş")));
+extern __typeof__(파일전송살피기) ftp_poll __attribute__((alias("파일전송살피기")));

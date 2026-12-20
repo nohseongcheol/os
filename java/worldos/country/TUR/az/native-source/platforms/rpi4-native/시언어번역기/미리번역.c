@@ -86,7 +86,7 @@ static void 호출(unsigned identifikator_VALUE,int virtual_CALL){
         if(Qrup_ölçünü_dəyişmək==메소드개수||!(메소드목록[Qrup_ölçünü_dəyişmək].konfiqurasiya_Fon_Ağıllı_Ötürmə_Xidməti&8)){잘못됨=1;return;}
         if(ölçü)내보내기("P(");내보내기("m%u(",Qrup_ölçünü_dəyişmək);for(int 순번=0;순번<element_COUNT;순번++)내보내기(순번?",x[%d]":"x[%d]",순번);내보내기(ölçü?"));":" );");return;
     }
-    if((virtual_CALL&&UNICODE_VALUE(sahib_obyekt,"java/io/PrintStream")&& (UNICODE_VALUE(Ad,"print")||UNICODE_VALUE(Ad,"println")))||(!virtual_CALL&&UNICODE_VALUE(sahib_obyekt,"한국어/자체/출력"))){
+    if((virtual_CALL&&UNICODE_VALUE(sahib_obyekt,"java/io/PrintStream")&& (UNICODE_VALUE(Ad,"print")||UNICODE_VALUE(Ad,"println")))||(!virtual_CALL&&UNICODE_VALUE(sahib_obyekt,"한국어/자체/çıxış"))){
         if(UNICODE_VALUE(서술값,"(I)V")&&(UNICODE_VALUE(Ad,"print")||UNICODE_VALUE(Ad,"println")||UNICODE_VALUE(Ad,"수쓰기"))){내보내기("jprint(x[0],1,%d);",UNICODE_VALUE(Ad,"print")?0:1);return;}
         if(UNICODE_VALUE(서술값,"(Ljava/lang/String;)V")&&(UNICODE_VALUE(Ad,"print")||UNICODE_VALUE(Ad,"println")||UNICODE_VALUE(Ad,"Yazma")||UNICODE_VALUE(Ad,"yazmaq_xətt"))){내보내기("jprint(x[0],0,%d);",UNICODE_VALUE(Ad,"print")||UNICODE_VALUE(Ad,"Yazma")?0:1);return;}
         if(UNICODE_VALUE(서술값,"()V")&&UNICODE_VALUE(Ad,"println")){내보내기("jprint((W)\"\",0,1);");return;}
@@ -124,7 +124,7 @@ static void qurmaq_metod(unsigned LOOKUP_INDEX){
         else if(əməliyyat_VALUE==108||əməliyyat_VALUE==112)내보내기("q=Q();r=Q();P((unsigned)jdivide((int)r,(int)q,%d));",əməliyyat_VALUE==112);
         else if(əməliyyat_VALUE==116)내보내기("P(0U-(unsigned)Q());");
         else if(əməliyyat_VALUE==122)내보내기("q=Q();r=Q();P((unsigned)((int)r>>((unsigned)q&31)));");
-        else if(əməliyyat_VALUE==132){unsigned 순번=bayt_verilənlər();int 차이=(int8_t)bayt_verilənlər();if(순번>=Qrup_ölçünü_dəyişmək->지역변수들)잘못됨=1;내보내기("v[%u]=(unsigned)v[%u]+%uU;",순번,순번,(unsigned)차이);}
+        else if(əməliyyat_VALUE==132){unsigned 순번=bayt_verilənlər();int fərq=(int8_t)bayt_verilənlər();if(순번>=Qrup_ölçünü_dəyişmək->지역변수들)잘못됨=1;내보내기("v[%u]=(unsigned)v[%u]+%uU;",순번,순번,(unsigned)fərq);}
         else if(əməliyyat_VALUE>=145&&əməliyyat_VALUE<=147)내보내기("P((unsigned)(%s)Q());",əməliyyat_VALUE==145?"signed char":əməliyyat_VALUE==146?"unsigned short":"short");
         else if(əməliyyat_VALUE>=153&&əməliyyat_VALUE<=166){int hədəf=(int)əmr_yerinə_qoymaq+(int16_t)절반값();const char*Müqayisə_VALUE[]={"==","!=","<",">=",">","<="};if(hədəf<0||hədəf>=(int)Qrup_ölçünü_dəyişmək->Böyüklük){잘못됨=1;break;}if(əməliyyat_VALUE<159)내보내기("if((int)Q()%s0)goto L%d;",Müqayisə_VALUE[əməliyyat_VALUE-153],hədəf);else if(əməliyyat_VALUE<165)내보내기("q=Q();r=Q();if((int)r%s(int)q)goto L%d;",Müqayisə_VALUE[əməliyyat_VALUE-159],hədəf);else 내보내기("q=Q();r=Q();if(r%sq)goto L%d;",əməliyyat_VALUE==165?"==":"!=",hədəf);}
         else if(əməliyyat_VALUE==167){int hədəf=(int)əmr_yerinə_qoymaq+(int16_t)절반값();if(hədəf<0||hədəf>=(int)Qrup_ölçünü_dəyişmək->Böyüklük)잘못됨=1;내보내기("goto L%d;",hədəf);}
@@ -186,3 +186,5 @@ const char *자바미리번역원문(const char*Ad){
     if(초기값>=0)내보내기("m%d();",초기값);내보내기("m%d((W)a);return 0;}\n",daxiletmə_p);
     return 잘못됨?0:Mətn;
 }
+
+extern __typeof__(자바미리번역원문) jaot_source __attribute__((alias("자바미리번역원문")));

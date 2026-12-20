@@ -26,7 +26,7 @@ def 점검():
             raise SystemExit('COSL elosztás_ÉRTÉK Leállítás: Előző_cikk GPL távoli_ÉRTÉK 구현이 forrás_fa 트리에 남아 있습니다: ' + Név)
     vezetékes_ÉRTÉK = (teendő_gyök / 'hálózat_Sor/vezetékes_hálózat.c').read_text()
     if 'BSD-2-Clause AND BSD-4-Clause' not in vezetékes_ÉRTÉK or 'SPDX-License-Identifier: GPL' in vezetékes_ÉRTÉK:
-        raise SystemExit('COSL elosztás_ÉRTÉK Leállítás: BSD GENET 구현·고지 igazol 필요')
+        raise SystemExit('COSL elosztás_ÉRTÉK Leállítás: BSD GENET végrehajtás·고지 igazol 필요')
     for Név in ('LICENSE', 'THIRD_PARTY_NOTICES.md'):
         if not (adattár_gyök / Név).is_file():
             raise SystemExit('COSL elosztás_ÉRTÉK 고지 없음: ' + Név)
@@ -35,7 +35,7 @@ def 점검():
         raise SystemExit('COSL elosztás_ÉRTÉK Leállítás: 커널에 Előző_cikk GPL jelszó_ÉRTÉK/SSH 심볼이 남아 있습니다. újrapróbál_ÉRTÉK 빌드하세요.')
     for Név in ('assh_context_create', 'br_des_ct_cbcenc_run', 'br_sha256_init'):
         if not re.search(r'\b' + Név + r'$', szimbólum_ÉRTÉK, re.M):
-            raise SystemExit('COSL 대체 구현 누락: ' + Név)
+            raise SystemExit('COSL 대체 végrehajtás 누락: ' + Név)
     with tempfile.TemporaryDirectory(dir=str(teendő_gyök / 'build')) as 임시:
         KÉP_ÉRTÉK = Path(임시) / 'kernel.img'
         subprocess.check_call(['aarch64-linux-gnu-objcopy', '-O', 'binary', str(teendő_gyök / 'build/kernel.elf'), str(KÉP_ÉRTÉK)])

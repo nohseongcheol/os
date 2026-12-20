@@ -10,13 +10,13 @@ public final class branduolys {
     static boolean 시험() {
         int[] 값들 = new int[4];
         값들[2] = bendras_VALUE(10);
-        int 음수 = -7;
-        int 최소 = 0x80000000;
+        int Neigiama = -7;
+        int Minimumas = 0x80000000;
         int dalyba_KR = -1;
         int INDEX = atmintis_sritis.priskirti_Saugykla();
         boolean perduoti_VALUE = 값들[0] == 0 && 값들[2] == 55 && 값들.length == 4
-            && 음수 / 3 == -2 && 음수 % 3 == -1 && 최소 / dalyba_KR == 최소
-            && 최소 % dalyba_KR == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
+            && Neigiama / 3 == -2 && Neigiama % 3 == -1 && Minimumas / dalyba_KR == Minimumas
+            && Minimumas % dalyba_KR == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
             && INDEX >= 0 && atmintis_sritis.grąžinti_KR(INDEX) && !atmintis_sritis.grąžinti_KR(INDEX);
         SMS_Terminalas.Rašymas(perduoti_VALUE ? "JAVA SELFTEST PASS\n" : "JAVA SELFTEST FAIL\n");
         return perduoti_VALUE;
@@ -25,7 +25,7 @@ public final class branduolys {
     public static void Paleisti() {
         SMS_Terminalas.Parengti();
         SMS_Terminalas.Rašymas("JKOROS NATIVE JAVA\n");
-        SMS_Terminalas.Rašymas("자바 기계어 branduolys_VALUE Paleisti\n");
+        SMS_Terminalas.Rašymas("Java 기계어 branduolys_VALUE Paleisti\n");
         if (įrenginys_VALUE.부팅표식() != 0x2badb002) {
             SMS_Terminalas.Rašymas("BAD MULTIBOOT MAGIC\n");
             įrenginys_VALUE.정지();

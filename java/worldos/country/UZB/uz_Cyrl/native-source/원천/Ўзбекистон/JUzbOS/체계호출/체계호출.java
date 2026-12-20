@@ -4,9 +4,9 @@ package Ўзбекистон.JUzbOS.체계호출;
 import Ўзбекистон.JUzbOS.기억공간.쪽관리자;
 import Ўзбекистон.JUzbOS.작업.과정;
 import Ўзбекистон.JUzbOS.작업.배정기;
-import Ўзбекистон.JUzbOS.파일체계.실행파일적재기;
-import Ўзбекистон.JUzbOS.파일체계.파일체계;
-import Ўзбекистон.JUzbOS.파일체계.파일정보;
+import Ўзбекистон.JUzbOS.Файл_тизими.실행파일적재기;
+import Ўзбекистон.JUzbOS.Файл_тизими.Файл_тизими;
+import Ўзбекистон.JUzbOS.Файл_тизими.파일정보;
 import Ўзбекистон.JUzbOS.핵심.하드웨어;
 import Ўзбекистон.JUzbOS.입력.입력관리자;
 import Ўзбекистон.JUzbOS.입력.입력사건;
@@ -18,15 +18,15 @@ public final class 체계호출 {
     public static final int 찾기현재 = 1;
     public static final int 찾기끝 = 2;
 
-    private final 파일체계 파일체계;
+    private final Файл_тизими Файл_тизими;
     private final 쪽관리자 쪽관리;
     private final 배정기 배정기;
     private final 실행파일적재기 적재기 = new 실행파일적재기();
     private final 하드웨어 장치;
     private final 입력관리자 입력관리;
 
-    public 체계호출(파일체계 파일체계, 쪽관리자 쪽관리, 배정기 배정기, 하드웨어 장치, 입력관리자 입력관리) {
-        this.파일체계 = 파일체계;
+    public 체계호출(Файл_тизими Файл_тизими, 쪽관리자 쪽관리, 배정기 배정기, 하드웨어 장치, 입력관리자 입력관리) {
+        this.Файл_тизими = Файл_тизими;
         this.쪽관리 = 쪽관리;
         this.배정기 = 배정기;
         this.장치 = 장치;
@@ -41,16 +41,16 @@ public final class 체계호출 {
         return 현재과정.부모식별자();
     }
 
-    public int 열기(과정 현재과정, String 이름, int 깃발) {
+    public int Очиш(과정 현재과정, String Номи, int 깃발) {
         if (깃발 != 읽기만) {
             return -30;
         }
-        return 현재과정.파일서술자().열기(이름);
+        return 현재과정.파일서술자().Очиш(Номи);
     }
 
-    public int 읽기(과정 현재과정, int 서술자, byte[] 받을곳, int 크기) {
+    public int 읽기(과정 현재과정, int 서술자, byte[] 받을곳, int Ўлчами) {
         if (서술자 == 0) {
-            if (크기 <= 0 || 받을곳.length == 0) {
+            if (Ўлчами <= 0 || 받을곳.length == 0) {
                 return 0;
             }
             입력사건 사건 = 입력관리.다음사건();
@@ -60,22 +60,22 @@ public final class 체계호출 {
             받을곳[0] = (byte) 사건.첫째값();
             return 1;
         }
-        return 현재과정.파일서술자().읽기(서술자, 받을곳, 크기);
+        return 현재과정.파일서술자().읽기(서술자, 받을곳, Ўлчами);
     }
 
-    public int 쓰기(과정 현재과정, int 서술자, byte[] 자료, int 크기) {
+    public int 쓰기(과정 현재과정, int 서술자, byte[] 자료, int Ўлчами) {
         if (서술자 != 1 && 서술자 != 2) {
             return 현재과정.파일서술자().열려있음(서술자) ? -30 : -9;
         }
-        if (크기 < 0 || 크기 > 자료.length) {
+        if (Ўлчами < 0 || Ўлчами > 자료.length) {
             return -22;
         }
-        장치.직렬출력(new String(자료, 0, 크기, java.nio.charset.StandardCharsets.UTF_8));
-        return 크기;
+        장치.직렬출력(new String(자료, 0, Ўлчами, java.nio.charset.StandardCharsets.UTF_8));
+        return Ўлчами;
     }
 
-    public int 닫기(과정 현재과정, int 서술자) {
-        return 현재과정.파일서술자().닫기(서술자);
+    public int Ёпиш(과정 현재과정, int 서술자) {
+        return 현재과정.파일서술자().Ёпиш(서술자);
     }
 
     public int 위치옮기기(과정 현재과정, int 서술자, int 거리, int 기준) {
@@ -90,8 +90,8 @@ public final class 체계호출 {
         return 현재과정.파일서술자().지정복제(서술자, 새서술자);
     }
 
-    public int 접근가능(String 이름, int 방식) {
-        파일정보 정보 = 파일체계.정보(이름);
+    public int 접근가능(String Номи, int 방식) {
+        파일정보 정보 = Файл_тизими.정보(Номи);
         if (정보 == null) {
             return -2;
         }
@@ -104,8 +104,8 @@ public final class 체계호출 {
         return 0;
     }
 
-    public int 작업목록바꾸기(String 이름) {
-        return "/".equals(이름) ? 0 : -20;
+    public int 작업목록바꾸기(String Номи) {
+        return "/".equals(Номи) ? 0 : -20;
     }
 
     public String 현재작업목록(int 받을크기) {
@@ -149,7 +149,7 @@ public final class 체계호출 {
         return -22;
     }
 
-    public int 만들기(String 이름, int 권한) {
+    public int 만들기(String Номи, int 권한) {
         return -30;
     }
 
@@ -161,8 +161,8 @@ public final class 체계호출 {
         return new 체계정보("JUzbOS", "JUzbOS", "0.1", "Java managed kernel", "i386");
     }
 
-    public 파일정보 파일정보(String 이름) {
-        return 파일체계.정보(이름);
+    public 파일정보 파일정보(String Номи) {
+        return Файл_тизими.정보(Номи);
     }
 
     public 과정 과정복제(과정 부모) {
@@ -188,7 +188,7 @@ public final class 체계호출 {
                 int 주소 = 번호 * 쪽관리자.쪽크기;
                 try {
                     쪽관리.바이트읽기(현재과정.주소공간(), 주소);
-                } catch (IllegalStateException 오류) {
+                } catch (IllegalStateException Хатолик) {
                     쪽관리.쪽연결(현재과정.주소공간(), 주소, true);
                 }
             }
@@ -211,30 +211,30 @@ public final class 체계호출 {
         실행파일적재기.실행영상 영상;
         try {
             영상 = 적재기.검사(실행파일);
-        } catch (IllegalArgumentException 오류) {
+        } catch (IllegalArgumentException Хатолик) {
             return -8;
         }
         if (인자 == null || 환경 == null || 인자.length > 16 || 환경.length > 16) {
             return -7;
         }
         for (실행파일적재기.구역 구역 : 영상.구역들()) {
-            if ((구역.깃발() & 2) == 0 || 구역.크기() == 0) {
+            if ((구역.깃발() & 2) == 0 || 구역.Ўлчами() == 0) {
                 continue;
             }
             int 첫쪽 = 구역.주소() / 쪽관리자.쪽크기;
-            int 끝쪽 = (구역.주소() + 구역.크기() + 쪽관리자.쪽크기 - 1) / 쪽관리자.쪽크기;
+            int 끝쪽 = (구역.주소() + 구역.Ўлчами() + 쪽관리자.쪽크기 - 1) / 쪽관리자.쪽크기;
             for (int 번호 = 첫쪽; 번호 < 끝쪽; 번호++) {
                 int 주소 = 번호 * 쪽관리자.쪽크기;
                 try {
                     쪽관리.바이트읽기(현재과정.주소공간(), 주소);
                     쪽관리.범위개인쓰기(현재과정.주소공간(), 주소, 쪽관리자.쪽크기);
-                } catch (IllegalStateException 오류) {
+                } catch (IllegalStateException Хатолик) {
                     쪽관리.쪽연결(현재과정.주소공간(), 주소, true);
                 }
             }
-            for (int 번호 = 0; 번호 < 구역.크기(); 번호++) {
-                byte 값 = 구역.종류() == 8 ? 0 : 실행파일[구역.파일위치() + 번호];
-                쪽관리.바이트쓰기(현재과정.주소공간(), 구역.주소() + 번호, 값);
+            for (int 번호 = 0; 번호 < 구역.Ўлчами(); 번호++) {
+                byte Қиймат = 구역.종류() == 8 ? 0 : 실행파일[구역.파일위치() + 번호];
+                쪽관리.바이트쓰기(현재과정.주소공간(), 구역.주소() + 번호, Қиймат);
             }
         }
         현재과정.실행문맥설정(영상.시작주소(), 인자, 환경);

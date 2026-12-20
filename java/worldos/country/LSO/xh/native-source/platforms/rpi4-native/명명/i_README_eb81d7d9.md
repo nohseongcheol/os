@@ -2,7 +2,7 @@
 
 대상은 `platforms/rpi4-native`의 자체 Java ikheneli_ixabiso, umsebenzisi JVM, C umatshini Nxulumanisa,
 TCP/UDP·FTP, C 번역기 이식부, MicroPython 이식부, yakha_inkqubo·ukwenza_umyalelo·시험 도구다.
-`golang/worldos/나라/KOR/UMTHOMBO`의 원칙처럼 기능을 먼저 구분하고 이름을 정한다.
+`golang/worldos/ilizwe/KOR/UMTHOMBO`의 원칙처럼 기능을 먼저 구분하고 이름을 정한다.
 x86 Java 커널과 공용 x86·ARM64 미리 번역기의 자체 선언도 명명 검사에 포함한다.
 Linux 실행판의 umsingathi Izixhobo, OpenJDK 보조 Izixhobo 및 외부 배포 umthombo_umthi 전체를
 한국어로 다시 작성했다는 뜻은 아니다.
@@ -16,12 +16,12 @@ Linux 실행판의 umsingathi Izixhobo, OpenJDK 보조 Izixhobo 및 외부 배�
   순번·임시 산술값처럼 여러 역할에 재사용되는 변수는 `순번`, `첫째값`, `둘째값`으로 구별한다.
 - 이름이 같아도 외부 구조체의 필드와 자체 변수는 별도로 분석한다.
 
-`ijelo_ufako_nkcukacha(通路)`는 이동이나 교류가 이루어지는 길이라는 기존 의미를 통신 연결에
+`ijelo_ufako_nkcukacha(通路)`는 이동이나 교류가 이루어지는 길이라는 기존 의미를 Unxibelelwano 연결에
 적용했다. `iphothi_ixabiso(窓口)`의 주고받는 접점이라는 의미를 연결을 받는 곳에 적용했다.
 이는 국립국어원 한국어기초사전의 [ijelo_ufako_nkcukacha](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=49310),
 [iphothi_ixabiso](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=24898)의 뜻에 근거한다.
 
-`전문(電文)`은 전보에 담는 글이라는 기존 통신 어휘에서 가져와, UDP 자료의
+`전문(電文)`은 전보에 담는 글이라는 기존 Unxibelelwano 어휘에서 가져와, UDP 자료의
 경계가 보존된다는 특징을 드러내는 데 쓴다. 근거는
 [한국어기초사전 전문](https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=74335)이다.
 `Stream_ixabiso`, `ithredi_ixabiso`, `쌓임`은 우리말의 움직임·이어짐·쌓이는 모양을 빌린 표현이다.
@@ -29,22 +29,22 @@ Linux 실행판의 umsingathi Izixhobo, OpenJDK 보조 Izixhobo 및 외부 배�
 이 isichazi_magama 근거를 특정 중세 문헌의 최초 출현이나 공인 전산 번역으로 확대하지 않는다.
 공인 표준 Ukuguqulela_umthombo·국어사 전문 감수를 마쳤다는 뜻도 아니다.
 
-| 기능 | 채택한 Igama | 이유 |
+| 기능 | 채택한 Igama | imbangi |
 |---|---|---|
 | TCP Socket | uqhagamshelo | 상대와 연결되어 ulandelelwano_ixabiso 있는 바이트를 주고받음 |
 | ServerSocket | 수신창구 | 새 연결이 들어오는 접점 |
-| DatagramSocket | 전문통로 | 각 자료의 경계를 보존하는 통신 |
+| DatagramSocket | 전문통로 | 각 자료의 경계를 보존하는 Unxibelelwano |
 | InputStream / OutputStream | 입력흐름 / 출력흐름 | 들어오고 나가는 바이트의 ulandelelwano_ixabiso |
 | heap / stack | 동적기억공간 / fumba_Ugcino | yabela_Ugcino 방식과 쌓고 꺼내는 구조 |
 | thread / keyboard | 작업가닥 / ikhibhodi | 이어지는 실행과 글쇠의 ULUHLU_ixabiso |
-| exception / timeout | 예외 / 대기시간초과예외 | 정상 처리에서 벗어남과 그 구체적 이유 |
+| exception / timeout | 예외 / 대기시간초과예외 | 정상 처리에서 벗어남과 그 구체적 imbangi |
 
 ## 경로와 대응표
 
 | 구현 | isiXhosa INDLELA |
 |---|---|
 | ikheneli_ixabiso·isiniki_myalelo·iFayili ileya_ixabiso | `UMTHOMBO/*.java` |
-| umsebenzisi JVM | `umsebenzisi/자바/자바가상기계.java` |
+| umsebenzisi JVM | `umsebenzisi/Java/자바가상기계.java` |
 | ARM64 umatshini Nxulumanisa | `umatshini/*.c`, `부팅/` |
 | TCP·UDP·FTP | `Inethiwekhi_fumba/Inethiwekhi_fumba.c`, `Inethiwekhi_fumba/ifayile_gqithisela.c` |
 | C 번역기 이식 | `시언어번역기/` |
@@ -61,14 +61,14 @@ INDLELA 이동은 iFayili 대응표를 함께 본다. 기존 `tools/*.py`는 isi
 ## 보존하는 I_SD Igama
 
 `public`, `class`, `int`는 예약어다. `String`, `main`, 배열의 `length`는 예약어가 아니다.
-현재 다섯 Java 예제는 `Phumeza()`·`실행인수`·isiXhosa 화면/ithredi_ixabiso API를 사용해
-예약어·리터럴 외의 식별자를 한국어로 작성한다. 화면/가닥은 표준 객체를
+현재 다섯 Java 예제는 `Phumeza()`·`실행인수`·isiXhosa Iskrini/ithredi_ixabiso API를 사용해
+예약어·리터럴 외의 식별자를 한국어로 작성한다. Iskrini/가닥은 표준 객체를
 감싸지 않고 자체 JVM에 직접 구현했다. 자세한 계약은 [isiXhosa Java API](../한국어자바/i_README_eb81d7d9.md)를 본다.
 
 표준 javac는 uluhlu_lweekharektha_ixabiso 리터럴에 `java.lang.String`, uluhlu_lweekharektha_ixabiso 결합에 `StringBuilder`
-같은 이름을 생성한다. 이들은 isiXhosa 소스에서도 바이트코드에 남을 수 있다.
+같은 이름을 생성한다. 이들은 isiXhosa 소스에서도 바이트코드에 남을 inamba 있다.
 기존 표준 class를 실행하는 JVM의 대응 uluhlu_lweekharektha_ixabiso, 아직 표준 라이브러리를 쓰는
-통신·iFayili 연결부까지 모두 한국어로 재구현한 것은 아니다. 이름만 일괄 치환하면
+Unxibelelwano·iFayili 연결부까지 모두 한국어로 재구현한 것은 아니다. 이름만 일괄 치환하면
 서술자·재정의·native 연결이 달라져 호환성이 깨진다.
 
 C 표준 INKQUBO_ixabiso·inani_elipheleleyo_uhlobo·POSIX ABI, CPU bhalisa_ixabiso Igama, 어셈블리 Umyalelo, 링커 절 Igama,
@@ -95,7 +95,7 @@ python3 Izixhobo/ukwenza_umyalelo.py --desktop --network
 `Izixhobo/*이름반영.py`는 tshintsha_ixabiso 전 umthombo_umthi·분석표를 필요로 하는 일회성 이행 도구다.
 이미 변경된 소스에 다시 적용하여 대응표를 덮어쓰지 않는다.
 
-## C 통신 구조체와 Python Impazamo
+## C Unxibelelwano 구조체와 Python Impazamo
 
 C 통신에서 `갈래`는 idilesi 체계를 구분하고 `접속번호`는 port, `idilesi_ixabiso`은
 IPv4 주소의 32비트 값을 나타낸다. `전문전송규약`은 앞서 설명한 전문(電文)과
@@ -113,7 +113,7 @@ isiXhosa 구조체는 `#define` 치환이나 ifildi_ixabiso 별칭이 아닌 별
 표준 구조체와 같은 16바이트 배치를 선언하며 ikheneli_ixabiso SVC에서 ibhayithi_ixabiso 복사로
 검사한다. `통신종단점만들기`·`자료전문보내기`와 iFayili 함수는 imi_ndawonye_ixabiso 라이브러리에
 eyona_yenzekileyo_iingcombolo isiXhosa 이름의 INKQUBO_ixabiso 심볼을 갖는다. 기존 pk_* 심볼도 유지한다.
-이전 코드에서 isiXhosa 통신 함수에 pk_sockaddr*를 전달했다면 isiXhosa 구조체로
+이전 코드에서 isiXhosa Unxibelelwano 함수에 pk_sockaddr*를 전달했다면 isiXhosa 구조체로
 옮기거나, 표준 구조체와 pk_* 함수의 짝을 유지한다.
 
 Python의 `inkqubo_impazamo`는 OSError의 isiXhosa 하위 클래스이며 연결부에서
@@ -138,7 +138,7 @@ ASCII 파일명과 Python의 영어 선언 위치를 기록한다.
 기존 호환 진입점에는 영어 이름이 남아 있다. 따라서 전체 저장소가
 예약어 외 100% 한국어라고 판정하지 않는다.
 `Izixhobo/명명검사.py --시언어`는 edlamkileyo ARM64 소스의 선언, C 의미 분석,
-x86 Java 커널과 공용 번역기의 자체 선언, Java 예제 전체 isalathisi_ixabiso,
+x86 Java 커널과 공용 번역기의 자체 선언, Java umzekelo 전체 isalathisi_ixabiso,
 ARM64 Python 예제와 직접 GUI/가닥에 표준 래퍼가 없는지를 별도로 검사한다.
 
 ## 현재 기능을 기준으로 보완한 Igama
@@ -153,10 +153,10 @@ iFayili 이름은 주된 기능을 나타내고, INKQUBO_ixabiso 이름은 행�
 | `arm64.py`의 구현 | `compiler/자바도구/기계어미리번역.java` | Java 바이트코드를 독립 실행용 C 원문으로 미리 Ukuguqulela_umthombo |
 | `ARM64`, `generate` | `기계어번역기`, `생성` | Ukuguqulela_umthombo 상태를 담는 객체와 C UMTHOMBO 생성 행동 |
 | `prototype`, `method` | `함수원형`, `함수본문` | 함수의 fomatha_ixabiso 선언과 eyona_yenzekileyo_iingcombolo Umyalelo UMTHOMBO |
-| `profile`, `heap_words` | `실행대상`, `동적기억낱말수` | ikheneli_ixabiso·umsebenzisi 구분과 yabela_Ugcino imemori_ixabiso 공간의 umatshini 낱말 수 |
+| `profile`, `heap_words` | `실행대상`, `동적기억낱말수` | ikheneli_ixabiso·umsebenzisi 구분과 yabela_Ugcino imemori_ixabiso 공간의 umatshini 낱말 inamba |
 | `pc`, `op` | `명령위치`, `명령번호` | 바이트코드에서의 위치와 수행할 명령의 indeksa |
 | `x`, `y`, `w`, `h` | `isilungelelanisi_x`, `세로좌표`, `영역너비`, `영역높이` | kude_ixabiso 화면의 위치와 직사각형 Ubukhulu |
-| `p`, `n`, `i`, `j` | `자료위치`, `ixabiso`, `순번`, `안쪽순번` | kude_ixabiso 화면 iingcombolo·inani_ixabiso·uniko_lomyalelo_omnye_ixabiso 자리; 파일별 기능을 확인해 적용 |
+| `p`, `n`, `i`, `j` | `자료위치`, `ixabiso`, `순번`, `안쪽순번` | kude_ixabiso Iskrini iingcombolo·inani_ixabiso·uniko_lomyalelo_omnye_ixabiso 자리; 파일별 기능을 확인해 적용 |
 | `aot_heap_info`, `__stack_top` | `미리번역기억조회`, `커널쌓임공간끝` | umatshini Nxulumanisa 규약을 유지하면서 자체 소스에서 사용하는 Igama |
 | `앞캐리지` | `앞줄복귀` | 앞서 받은 문자가 줄복귀였는지 기억하여 중복 줄바꿈을 막음 |
 
@@ -164,7 +164,7 @@ iFayili 이름은 주된 기능을 나타내고, INKQUBO_ixabiso 이름은 행�
 추가로 보존한 C·POSIX/lwIP/libassh 이름의 이유는
 [규격이름근거.json](규격이름근거.json)에 기록한다.
 `시언어번역기/번역기.c`는 TinyCC 외부 원문을 포함하는 Nxulumanisa 파일로 자체 선언이 없어서
-C 자체 선언 분석에서는 제외한다. eyona_yenzekileyo_iingcombolo ikheneli_ixabiso 빌드에서는 계속 컴파일한다.
+C 자체 선언 분석에서는 제외한다. eyona_yenzekileyo_iingcombolo ikheneli_ixabiso 빌드에서는 Qhubeka 컴파일한다.
 
 ### 말의 뿌리와 새로운 복합 Igama
 
@@ -185,7 +185,7 @@ isichazi_magama 근거는 국립국어원 한국어기초사전의
 
 생성되는 C의 내부 ugcino_lweengcombolo·ULUHLU_ixabiso·INKQUBO_ixabiso·eyale_ndawo_umda 변수·isebe 이름도 한국어로 바꾼다.
 직접 한글 식별자를 읽지 못하는 예전 GCC를 위해 호환 API는 같은 isiXhosa 이름을
-표준 C 범용 문자 표기로 출력한다. eyona_yenzekileyo_iingcombolo ARM64 빌드는 Clang으로 읽을 수 있는 한글 원문을 사용한다.
+표준 C 범용 문자 표기로 출력한다. eyona_yenzekileyo_iingcombolo ARM64 빌드는 Clang으로 읽을 inamba 있는 한글 원문을 사용한다.
 uluhlu_lweekharektha_ixabiso, C 표준 INKQUBO_ixabiso, `java_entry` 같은 공개 Nxulumanisa 이름은 바꾸지 않는다.
 
 셸의 사용법·문법 Impazamo·iFayili 및 imemori_ixabiso 공간 안내도 한국어로 보완했다.

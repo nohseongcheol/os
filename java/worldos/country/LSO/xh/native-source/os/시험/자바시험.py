@@ -10,7 +10,7 @@ import subprocess
 import sys
 import tempfile
 import time
-from 사용자통신시험 import enembonakalo_yenyani_umatshini, 위치
+from 사용자통신시험 import enembonakalo_yenyani_umatshini, Indawo
 
 
 def hlela_ixabiso(umatshini, Igama, Isiqulatho_ixabiso, Store_ixabiso=True):
@@ -29,7 +29,7 @@ def hlela_ixabiso(umatshini, Igama, Isiqulatho_ixabiso, Store_ixabiso=True):
 
 
 def ifayile_idilesi():
-    결과 = subprocess.check_output(['nm', '-n', str(위치 / 'build/kernel.elf')], universal_newlines=True)
+    결과 = subprocess.check_output(['nm', '-n', str(Indawo / 'build/kernel.elf')], universal_newlines=True)
     for umgca in 결과.splitlines():
         if umgca.endswith(' ram_files'):
             return int(umgca.split()[0], 16)
@@ -48,8 +48,8 @@ def undwendwe_ifayile(umatshini, isithuba_ixabiso, Ubukhulu, INDLELA):
     raise AssertionError('guest file export failed')
 
 
-def 실행시험(종류):
-    umatshini = enembonakalo_yenyani_umatshini(위치 / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, Inethiwekhi_ixabiso=False)
+def 실행시험(udidi):
+    umatshini = enembonakalo_yenyani_umatshini(Indawo / ('build/kernel.elf' if udidi == 'elf' else 'build/kernel.iso'), udidi, Inethiwekhi_ixabiso=False)
     결과 = {}
     try:
         umatshini.Umyalelo('javac -version', ['subset compiler; not OpenJDK', 'Exit: 0'])
@@ -127,7 +127,7 @@ def 실행시험(종류):
             umatshini.Umyalelo('javac Calc.java', ['javac error:', 'Exit: 1'])
             umatshini.Umyalelo('java Calc 6 guest', ['\r\n720\r\n', 'Exit: 0'])
         # uniko_lomyalelo_omnye_ixabiso 실행은 umsebenzisi 힙/프레임을 매번 초기화한다.
-        for 수 in range(12):
+        for inamba in range(12):
             umatshini.Umyalelo('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         umatshini.Umyalelo('java Calc nope guest', ['NumberFormatException', 'Exit: 1'])
         umatshini.Umyalelo('java Calc 6', ['ArrayIndexOutOfBoundsException', 'Exit: 1'])
@@ -151,13 +151,13 @@ def 실행시험(종류):
         umatshini.Umyalelo('.save', ['Too much input; original preserved'])
         umatshini.Umyalelo('javac Hello.java', ['Compiled:', 'Exit: 0'])
         hlela_ixabiso(umatshini, 'Full.java', 'public class Full { public static void main(String[] args) {} }')
-        for 수 in range(3):
-            hlela_ixabiso(umatshini, 'f' + str(수), 'occupied')
+        for inamba in range(3):
+            hlela_ixabiso(umatshini, 'f' + str(inamba), 'occupied')
         umatshini.Umyalelo('javac Full.java', ['cannot save class: -28', 'Exit: 1'])
         umatshini.Umyalelo('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         assert 'PANIC' not in umatshini.ilog_umqolo.decode('utf-8', 'replace')
         결과['serial'] = umatshini.ilog_umqolo.decode('utf-8', 'replace')
-        print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(종류))
+        print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(udidi))
         return 결과
     finally:
         umatshini.Vala()
@@ -177,25 +177,25 @@ def 주코드(iingcombolo):
         위치값 += 4
         return ixabiso
     문자들 = {}
-    for 수 in range(1, 짧()):
-        종류 = iingcombolo[위치값]
+    for inamba in range(1, 짧()):
+        udidi = iingcombolo[위치값]
         위치값 += 1
-        if 종류 == 1:
+        if udidi == 1:
             ubude_ixabiso = 짧()
-            문자들[수] = iingcombolo[위치값:위치값 + ubude_ixabiso]
+            문자들[inamba] = iingcombolo[위치값:위치값 + ubude_ixabiso]
             위치값 += ubude_ixabiso
-        elif 종류 in (7, 8): 위치값 += 2
-        elif 종류 in (3, 9, 10, 12): 위치값 += 4
-        else: raise AssertionError(종류)
+        elif udidi in (7, 8): 위치값 += 2
+        elif udidi in (3, 9, 10, 12): 위치값 += 4
+        else: raise AssertionError(udidi)
     위치값 += 6
     개수 = 짧()
     위치값 += 개수 * 2
     assert 짧() == 0
-    for 수 in range(짧()):
+    for inamba in range(짧()):
         짧()
         Igama = 짧()
         짧()
-        for 수 in range(짧()):
+        for inamba in range(짧()):
             uphawu_ixabiso = 짧()
             Ubukhulu = 정()
             if 문자들[Igama] == b'main' and 문자들[uphawu_ixabiso] == b'Code':
@@ -236,11 +236,11 @@ def 적재시험():
             INDLELA = isalathisi_ixabiso_e5561a2b / (Igama + '.class'); INDLELA.write_bytes(iingcombolo)
             ufako_nkcukacha_ixabiso.append(Igama + '.class=' + str(INDLELA))
         iqela_ixabiso = isalathisi_ixabiso_e5561a2b / 'build/java-files.bin'
-        subprocess.run([sys.executable, str(위치 / 'Izixhobo/자바파일묶기.py'), '-o', str(iqela_ixabiso)] + ufako_nkcukacha_ixabiso, check=True)
-        subprocess.run(['as', '--32', '-o', str(isalathisi_ixabiso_e5561a2b / 'user.o'), str(위치 / '부팅/umsebenzisi.s')], cwd=str(isalathisi_ixabiso_e5561a2b), check=True)
+        subprocess.run([sys.executable, str(Indawo / 'Izixhobo/자바파일묶기.py'), '-o', str(iqela_ixabiso)] + ufako_nkcukacha_ixabiso, check=True)
+        subprocess.run(['as', '--32', '-o', str(isalathisi_ixabiso_e5561a2b / 'user.o'), str(Indawo / '부팅/umsebenzisi.s')], cwd=str(isalathisi_ixabiso_e5561a2b), check=True)
         ikheneli_ixabiso = isalathisi_ixabiso_e5561a2b / 'kernel.elf'
-        subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치 / '부팅/Ilinki_ubume.ld'), '-o', str(ikheneli_ixabiso),
-                        str(위치 / 'build/boot.o'), str(위치 / 'build/java.o'), str(isalathisi_ixabiso_e5561a2b / 'user.o'), str(위치 / 'build/apps.o')], check=True)
+        subprocess.run(['ld', '-m', 'elf_i386', '-T', str(Indawo / '부팅/Ilinki_ubume.ld'), '-o', str(ikheneli_ixabiso),
+                        str(Indawo / 'build/boot.o'), str(Indawo / 'build/java.o'), str(isalathisi_ixabiso_e5561a2b / 'user.o'), str(Indawo / 'build/apps.o')], check=True)
         umatshini = enembonakalo_yenyani_umatshini(ikheneli_ixabiso, Inethiwekhi_ixabiso=False)
         try:
             umatshini.Umyalelo('java Imported guest', ['from OpenJDK: 12', '\r\nu\r\n', '한글', 'Exit: 0'])
@@ -259,6 +259,6 @@ if __name__ == '__main__':
     ingcaciso_yegama_ixabiso = argparse.ArgumentParser()
     ingcaciso_yegama_ixabiso.add_argument('--boot', choices=('elf', 'iso', 'both'), default='both')
     인수 = ingcaciso_yegama_ixabiso.parse_args()
-    결과 = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
+    결과 = {udidi: 실행시험(udidi) for udidi in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
     결과['import'] = 적재시험()
-    (위치 / 'build/자바시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n')
+    (Indawo / 'build/자바시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n')

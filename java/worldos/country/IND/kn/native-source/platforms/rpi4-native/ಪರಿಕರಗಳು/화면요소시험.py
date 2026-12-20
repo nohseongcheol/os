@@ -7,7 +7,7 @@ from ಪೂರೈಸು_ಆದೇಶ import ಬಿಂಬಿಸು_ಮೂಲ,ಆ�
 def ಚಲಾಯಿಸು_2():
     ಗಮ್ಯಸ್ಥಾನ_ಮೌಲ್ಯ_ಹುದ್ದೆ=ಬಿಂಬಿಸು_ಮೂಲ/'build/verification/swing';ಗಮ್ಯಸ್ಥಾನ_ಮೌಲ್ಯ_ಹುದ್ದೆ.mkdir(parents=True,exist_ok=True)
     ವರ್ಗ_ಹಾದಿ=ಬಿಂಬಿಸು_ಮೂಲ/'build/verification/new-java';ವರ್ಗ_ಹಾದಿ.mkdir(parents=True,exist_ok=True)
-    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(ಬಿಂಬಿಸು_ಮೂಲ/'dist/jkoros-native-korean.jar'),'-d',str(ವರ್ಗ_ಹಾದಿ),str(ಬಿಂಬಿಸು_ಮೂಲ/'시험/자바/스윙시험.java'),str(ಬಿಂಬಿಸು_ಮೂಲ/'시험/자바/한글창시험.java')])
+    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(ಬಿಂಬಿಸು_ಮೂಲ/'dist/jkoros-native-korean.jar'),'-d',str(ವರ್ಗ_ಹಾದಿ),str(ಬಿಂಬಿಸು_ಮೂಲ/'시험/ಜಾವಾ/스윙시험.java'),str(ಬಿಂಬಿಸು_ಮೂಲ/'시험/ಜಾವಾ/한글창시험.java')])
     ದೃಢೀಕರಣ_ವರದಿ={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((ಬಿಂಬಿಸು_ಮೂಲ/'build/kernel8.img').read_bytes()).hexdigest()};ಲಾಗ್_ದಾಖಲೆ=bytearray()
     with tempfile.TemporaryDirectory(prefix='native-windows-') as 작업경로:
         모의제어접속=Path(작업경로)/'qmp.sock'

@@ -66,7 +66,7 @@ peiriant_Word 보드원시글자읽기(void) {
     return VALUE & 255;
 }
 peiriant_Word 보드글자읽기(void) {
-    network_poll();
+    통신망살피기();
     static unsigned 꾸러미안쪽,사용량; static unsigned char 꾸러미자료[6];
     if(Terfynell_yn_disgwyl())return (uint32_t)-4096;
     if(흐름목록){int32_t cod_nod=자바셸입력();if(cod_nod!=-3)return (uint32_t)cod_nod;}
@@ -88,8 +88,8 @@ peiriant_Word bwrdd_Stop(peiriant_Word cyflwr_VALUE) {
     직렬글출력("\r\nHALTED "); 직렬열여섯진출력(cyflwr_VALUE); 직렬글출력("\r\n");
     for (;;) __asm__ volatile("wfe");
 }
-void 커널중단(const char *까닭) __attribute__((noreturn));
-void 커널중단(const char *까닭) { 직렬글출력("\r\nPANIC: "); 직렬글출력(까닭); bwrdd_Stop(1); __builtin_unreachable(); }
+void 커널중단(const char *achos) __attribute__((noreturn));
+void 커널중단(const char *achos) { 직렬글출력("\r\nPANIC: "); 직렬글출력(achos); bwrdd_Stop(1); __builtin_unreachable(); }
 void bwrdd_eithriad(peiriant_Word eithriad_cyflwr, peiriant_Word gorchymyn_safle, peiriant_Word annilys_ADDRESS) {
     직렬글출력("\r\nEXCEPTION ESR="); 직렬열여섯진출력(eithriad_cyflwr);
     직렬글출력(" PC="); 직렬열여섯진출력(gorchymyn_safle); 직렬글출력(" FAR="); 직렬열여섯진출력(annilys_ADDRESS);
@@ -118,11 +118,11 @@ void 보드준비(void) {
     blwch_post_data[0] = 36; blwch_post_data[1] = 0; blwch_post_data[2] = 0x38002; blwch_post_data[3] = 12;
     blwch_post_data[4] = 0; blwch_post_data[5] = 2; blwch_post_data[6] = 48000000; blwch_post_data[7] = 0; blwch_post_data[8] = 0;
     int 시계정상 = blwch_post();
-    uint32_t 속도 = 시계정상 && blwch_post_data[6] >= 1843200 ? blwch_post_data[6] : 48000000;
+    uint32_t buanedd = 시계정상 && blwch_post_data[6] >= 1843200 ? blwch_post_data[6] : 48000000;
     blwch_post_data[0]=32; blwch_post_data[1]=0; blwch_post_data[2]=0x10005; blwch_post_data[3]=8; blwch_post_data[4]=0;
     blwch_post_data[5]=blwch_post_data[6]=blwch_post_data[7]=0;
     if (blwch_post() && blwch_post_data[4]==0x80000008u) 팔기억킬로바이트=blwch_post_data[6]/1024;
-    uint32_t 육십사배나눔수 = (uint32_t)(((uint64_t)속도 * 4 + 57600) / 115200);
+    uint32_t 육십사배나눔수 = (uint32_t)(((uint64_t)buanedd * 4 + 57600) / 115200);
     peiriant_cofrestru(직렬장치 + 0x44) = 0x7ff;
     peiriant_cofrestru(직렬장치 + 0x24) = 육십사배나눔수 / 64;
     peiriant_cofrestru(직렬장치 + 0x28) = 육십사배나눔수 % 64;
@@ -132,15 +132,15 @@ void 보드준비(void) {
     기억장벽();
     직렬글출력("JKOROS AARCH64 BARE METAL\r\n");
     사용자체계준비();
-    network_init();
+    Paratoi_Rhwydwaith();
 }
-peiriant_Word bwrdd_FTP(peiriant_Word Gweithrediad) { return (uint32_t)ftp_control((int)Gweithrediad); }
+peiriant_Word bwrdd_FTP(peiriant_Word Gweithrediad) { return (uint32_t)ffeil_trosglwyddo_rheoli((int)Gweithrediad); }
 peiriant_Word bwrdd_Rhwydwaith_cyflwr(peiriant_Word cofnod_VALUE, peiriant_Word INDEX) { return 망상태읽기(cofnod_VALUE, INDEX); }
 peiriant_Word bwrdd_Rhwydwaith_Gosodiadau(peiriant_Word Gweithrediad, peiriant_Word ADDRESS, peiriant_Word masgio_VALUE, peiriant_Word adwy_VALUE) { return (uint32_t)ffurfweddu_Rhwydwaith(Gweithrediad, ADDRESS, masgio_VALUE, adwy_VALUE); }
 peiriant_Word 보드응답보내기(peiriant_Word ADDRESS, peiriant_Word trefn_VALUE) { return (uint32_t)응답시험시작(ADDRESS, trefn_VALUE); }
 peiriant_Word 보드응답읽기(peiriant_Word cofnod_VALUE) { return (uint32_t)응답시험읽기(cofnod_VALUE); }
 peiriant_Word 보드전원끄기(void) {
-    ftp_control(0);
+    ffeil_trosglwyddo_rheoli(0);
     for (unsigned INDEX=0; INDEX<32; INDEX++) cau_Rhwydwaith(INDEX);
     for (unsigned INDEX=0; INDEX<4; INDEX++) bwrdd_rheolaeth_defnyddiwr(32+INDEX);
     __asm__ volatile("msr daifset, #15; dsb sy" ::: "memory");
@@ -177,7 +177,7 @@ peiriant_Word 보드화면기억공간(void) {
         0
     };
     for (size_t 순번 = 0; 순번 < sizeof(cais_HTTP)/4; 순번++) blwch_post_data[순번] = cais_HTTP[순번];
-    // 위 메시지의 go_iawn_data 길이를 사용: 태그 추가 시 hyd_VALUE 불일치를 방지한다.
+    // Brig 메시지의 go_iawn_data 길이를 사용: 태그 추가 시 hyd_VALUE 불일치를 방지한다.
     blwch_post_data[0] = sizeof(cais_HTTP);
     if (!blwch_post()) return 0;
     const unsigned 응답들[] = {4, 9, 14, 18, 22, 27, 32};
@@ -207,7 +207,7 @@ static int 현재작업;
 extern void Cyd_destun_newid(Cyd_destun *, Cyd_destun *);
 extern void 자바작업(int32_t);
 peiriant_Word bwrdd_atal(void) {
-    network_poll();
+    통신망살피기();
     int 이전 = 현재작업, Nesaf_eitem = (이전 + 1) % 3;
     while (Nesaf_eitem != 이전 && !technoleg_gwybodaeth_Rhedeg[Nesaf_eitem]) Nesaf_eitem = (Nesaf_eitem + 1) % 3;
     if (Nesaf_eitem != 이전) {
@@ -248,3 +248,20 @@ peiriant_Word bwrdd_ymholiad_system(peiriant_Word cofnod_VALUE, peiriant_Word IN
     return 0;
 }
 int *pk_errno_location(void) { static int 오류들[3]; return &오류들[현재작업]; }
+
+extern __typeof__(bwrdd_FTP) board_ftp __attribute__((alias("bwrdd_FTP")));
+extern __typeof__(bwrdd_Stop) board_stop __attribute__((alias("bwrdd_Stop")));
+extern __typeof__(bwrdd_atal) board_yield __attribute__((alias("bwrdd_atal")));
+extern __typeof__(bwrdd_eithriad) board_exception __attribute__((alias("bwrdd_eithriad")));
+extern __typeof__(bwrdd_sianel) board_channel __attribute__((alias("bwrdd_sianel")));
+extern __typeof__(bwrdd_tasg_Creu) board_task_create __attribute__((alias("bwrdd_tasg_Creu")));
+extern __typeof__(bwrdd_tasg_cyflwr) board_task_state __attribute__((alias("bwrdd_tasg_cyflwr")));
+extern __typeof__(보드글자쓰기) board_putc __attribute__((alias("보드글자쓰기")));
+extern __typeof__(보드글자읽기) board_getc __attribute__((alias("보드글자읽기")));
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));
+extern __typeof__(보드예외수준) board_el __attribute__((alias("보드예외수준")));
+extern __typeof__(보드원시글자읽기) board_raw_getc __attribute__((alias("보드원시글자읽기")));
+extern __typeof__(보드준비) board_init __attribute__((alias("보드준비")));
+extern __typeof__(보드화면기억공간) board_framebuffer __attribute__((alias("보드화면기억공간")));
+extern __typeof__(보드흐름설정) board_streams __attribute__((alias("보드흐름설정")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

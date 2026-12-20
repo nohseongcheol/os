@@ -47,7 +47,7 @@ def તૈયાર_કરો(પ્રોજેક્ટ_રૂટ=પ્રો
     # The native DES code must always receive exactly eight bytes, even for "".
     화면열쇠 = 화면암호[:8].ljust(8, b'\0')
     def અરે_મૂલ્ય(નામ, મૂલ્ય):
-        return 'static const unsigned char '+નામ+'[] = {'+','.join(str(수) for 수 in મૂલ્ય)+'};\n'
+        return 'static const unsigned char '+નામ+'[] = {'+','.join(str(નંબર) for નંબર in મૂલ્ય)+'};\n'
     머리 = અરે_મૂલ્ય('ડિવાઇસ_કી', કી_મૂલ્ય.read_bytes())
     머리 += અરે_મૂલ્ય('셸암호요약', hashlib.sha256(શેલ_પાસવર્ડ).digest())
     머리 += અરે_મૂલ્ય('화면암호', 화면열쇠)

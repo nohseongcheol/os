@@ -32,9 +32,9 @@ def Жүргүзүү():
         def жөнөтүү(берилмелер, 확인표시=b'jkoros-native> '):
             Процесси.stdin.write(берилмелер); Процесси.stdin.flush(); return 수신하기(확인표시)
         def сырты(сап, *예상결과):
-            결과=жөнөтүү(сап.encode()+b'\n')
-            for маани in 예상결과: assert маани in 결과, (сап,маани,결과)
-            return 결과
+            натыйжа=жөнөтүү(сап.encode()+b'\n')
+            for маани in 예상결과: assert маани in натыйжа, (сап,маани,натыйжа)
+            return натыйжа
         def Файл(Аты):
             Текст=сырты('hex '+Аты,'HEX BEGIN','HEX END'); 찾은결과=re.search(r'HEX BEGIN (\d+)\n(.*?)HEX END',Текст,re.S)
             берилмелер=bytes.fromhex(''.join(찾은결과.group(2).split())); assert len(берилмелер)==int(찾은결과.group(1)); return берилмелер
@@ -72,20 +72,20 @@ def Жүргүзүү():
             сырты('echo recovered | wc -c','10\n')
             сырты("python -c 'import jkoros; print(jkoros.read("+'"/작업/програм_f5044b9b.txt"'+"))'",'456','exit 0')
             сырты('cd /; javac Hello.java','Compiled:','exit 0')
-            сырты('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in Файл('/작업/자바.txt')
+            сырты('java Hello > /작업/Java.txt'); assert '안녕하세요'.encode() in Файл('/작업/Java.txt')
             сырты('cd 작업; echo "echo script > 실행결과" > Команда.sh; echo "false || echo recovered >> 실행결과" >> Команда.sh; sh Команда.sh')
             assert Файл('실행결과')==b'script\nrecovered\n'
             сырты('rm 실행결과; echo "exit 7" > Чыгуу_програм.sh; sh Чыгуу_програм.sh; echo $?','7\n')
-            сырты('rm Чыгуу_програм.sh Команда.sh програм_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            сырты('rm Чыгуу_програм.sh Команда.sh програм_f5044b9b.txt Java.txt 인사.txt; cd /; rmdir 작업')
             ырастоо_отчет['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             сырты('echo history-proof','history-proof')
-            결과=жөнөтүү(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert 결과.count('history-proof')>=2, 결과
+            натыйжа=жөнөтүү(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert натыйжа.count('history-proof')>=2, натыйжа
             жөнөтүү(b'echo eraseX\x7f\n',b'\r\nerase\r\njkoros-native> ')
-            결과=жөнөтүү(b'echo ac\x1b[Db\n',b'\r\nabc\r\njkoros-native> '); assert '\nabc\n' in 결과, 결과
-            결과=жөнөтүү(b'ec\tcomplete\n',b'\r\ncomplete\r\njkoros-native> '); assert '\ncomplete\n' in 결과,결과
-            결과=жөнөтүү('echo 한글X'.encode()+b'\x7f\n', '\r\n한글\r\njkoros-native> '.encode()); assert '\n한글\n' in 결과,결과
+            натыйжа=жөнөтүү(b'echo ac\x1b[Db\n',b'\r\nabc\r\njkoros-native> '); assert '\nabc\n' in натыйжа, натыйжа
+            натыйжа=жөнөтүү(b'ec\tcomplete\n',b'\r\ncomplete\r\njkoros-native> '); assert '\ncomplete\n' in натыйжа,натыйжа
+            натыйжа=жөнөтүү('echo 한글X'.encode()+b'\x7f\n', '\r\n한글\r\njkoros-native> '.encode()); assert '\n한글\n' in натыйжа,натыйжа
             긴글='한글'*50
-            결과=жөнөтүү(('echo '+긴글+'X').encode()+b'\x7f\x01\x05\n', ('\r\n'+긴글+'\r\njkoros-native> ').encode()); assert '\n'+긴글+'\n' in 결과
+            натыйжа=жөнөтүү(('echo '+긴글+'X').encode()+b'\x7f\x01\x05\n', ('\r\n'+긴글+'\r\njkoros-native> ').encode()); assert '\n'+긴글+'\n' in натыйжа
             сырты('terminal','TERMINAL READY')
             сырты('clear')
             сырты('echo "한글 Терминал ABC xyz 012 😀"','한글 Терминал ABC xyz 012 😀')
@@ -117,7 +117,7 @@ def Жүргүзүү():
                     for 순번 in range(27): сырты('echo scroll-'+str(순번),'scroll-'+str(순번))
                     жөнөтүү(b'\x1b[5~\x1b[6~\n')
                     호출('screendump',{'filename':str(출력결과/'terminal-scroll.png'),'format':'png'})
-                    결과=жөнөтүү(b'\x1b[24~\n',b'jkoros-native> '); assert 'TERMINAL CLOSED' in 결과,결과
+                    натыйжа=жөнөтүү(b'\x1b[24~\n',b'jkoros-native> '); assert 'TERMINAL CLOSED' in натыйжа,натыйжа
                     сырты('rm visible.txt')
                     호출('quit')
             Процесси.wait(timeout=5)

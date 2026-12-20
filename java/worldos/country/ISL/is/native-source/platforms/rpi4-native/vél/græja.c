@@ -16,7 +16,7 @@ int 화면보임(int eigandi_hlutur){if(eigandi_hlutur<0||eigandi_hlutur>=4)retu
 void 화면초기화(int eigandi_hlutur){memset(요소들[eigandi_hlutur],0,sizeof(요소들[eigandi_hlutur]));færsla_COUNT[eigandi_hlutur]=첫항목[eigandi_hlutur]=Forgangur[eigandi_hlutur]=긴부호없는값[eigandi_hlutur]=0;}
 static void Staðsetning(int eigandi_hlutur,græja_staða *너비값,int *x_hnit,int *Y_hnit){*x_hnit=너비값->x_hnit;*Y_hnit=너비값->Y_hnit;int gögn_staða=너비값->yfireining;for(int vara_COUNT=0;gögn_staða&&vara_COUNT<32;vara_COUNT++){græja_staða *위쪽=eining_VALUE(eigandi_hlutur,gögn_staða);if(!위쪽)break;*x_hnit+=위쪽->x_hnit;*Y_hnit+=위쪽->Y_hnit+(위쪽->tegund_VALUE==1?30:0);gögn_staða=위쪽->yfireining;}}
 static int 표시됨(int eigandi_hlutur,græja_staða *너비값){for(int vara_COUNT=0;vara_COUNT<32;vara_COUNT++){if(!너비값->보이는지)return 0;if(너비값->tegund_VALUE==1)return 1;너비값=eining_VALUE(eigandi_hlutur,너비값->yfireining);if(!너비값)return 0;}return 0;}
-static void Texti(int x_hnit,int Y_hnit,græja_staða *너비값,int 최대값,unsigned 색상,unsigned 배경색){int 현재위치=0;for(unsigned 순번=0;순번<너비값->lengd_VALUE;순번++){unsigned stafur_kóðun=너비값->Texti[순번],너비=stafur_kóðun>=256?16:8;if(현재위치+(int)너비>최대값)break;Endastöð_stafbrigði(x_hnit+현재위치,Y_hnit,stafur_kóðun,색상,배경색);현재위치+=너비;}}
+static void Texti(int x_hnit,int Y_hnit,græja_staða *너비값,int 최대값,unsigned 색상,unsigned 배경색){int 현재위치=0;for(unsigned 순번=0;순번<너비값->lengd_VALUE;순번++){unsigned stafur_kóðun=너비값->Texti[순번],breidd=stafur_kóðun>=256?16:8;if(현재위치+(int)breidd>최대값)break;Endastöð_stafbrigði(x_hnit+현재위치,Y_hnit,stafur_kóðun,색상,배경색);현재위치+=breidd;}}
 void 화면다시그림(int eigandi_hlutur){
     if(!화면보임(eigandi_hlutur))return;
     for(int 처리차례=1;처리차례<=5;처리차례++)for(int 순번=0;순번<32;순번++){
@@ -64,7 +64,7 @@ int 화면호출(int eigandi_hlutur,unsigned Aðgerð,int auðkenni_VALUE,int �
     if(!너비값)return -9;
     int 이전표시=표시됨(eigandi_hlutur,너비값);
     if(Aðgerð==1){int 바탕너비=보드화면너비(),바탕높이=보드화면높이();if(첫째값<0||SECOND_VALUE<0||stafkóði<1||endastaður_gögn<1||첫째값>바탕너비||SECOND_VALUE>바탕높이||stafkóði>바탕너비-첫째값||endastaður_gögn>바탕높이-SECOND_VALUE)return -22;너비값->x_hnit=첫째값;너비값->Y_hnit=SECOND_VALUE;너비값->너비값=stafkóði;너비값->높이값=endastaður_gögn;너비값->handvirkt_útlit=1;}
-    else if(Aðgerð==2){græja_staða *undireining=eining_VALUE(eigandi_hlutur,첫째값);if(!undireining||undireining==너비값||undireining->tegund_VALUE==1)return -22;int gögn_staða=auðkenni_VALUE;for(int 깊이=0;gögn_staða&&깊이<32;깊이++){if(gögn_staða==첫째값)return -22;græja_staða *위쪽=eining_VALUE(eigandi_hlutur,gögn_staða);gögn_staða=위쪽?위쪽->yfireining:0;}undireining->yfireining=auðkenni_VALUE;if(!undireining->handvirkt_útlit){int 형제요소=0;for(int 순번=0;순번<32;순번++)if(&요소들[eigandi_hlutur][순번]!=undireining&&요소들[eigandi_hlutur][순번].yfireining==auðkenni_VALUE)형제요소++;undireining->Y_hnit=16+형제요소*36;}}
+    else if(Aðgerð==2){græja_staða *undireining=eining_VALUE(eigandi_hlutur,첫째값);if(!undireining||undireining==너비값||undireining->tegund_VALUE==1)return -22;int gögn_staða=auðkenni_VALUE;for(int Dýpt=0;gögn_staða&&Dýpt<32;Dýpt++){if(gögn_staða==첫째값)return -22;græja_staða *위쪽=eining_VALUE(eigandi_hlutur,gögn_staða);gögn_staða=위쪽?위쪽->yfireining:0;}undireining->yfireining=auðkenni_VALUE;if(!undireining->handvirkt_útlit){int 형제요소=0;for(int 순번=0;순번<32;순번++)if(&요소들[eigandi_hlutur][순번]!=undireining&&요소들[eigandi_hlutur][순번].yfireining==auðkenni_VALUE)형제요소++;undireining->Y_hnit=16+형제요소*36;}}
     else if(Aðgerð==3)너비값->보이는지=첫째값!=0;
     else if(Aðgerð==4)너비값->보이는지=0;
     else if(Aðgerð==7)너비값->útlit_regla=첫째값;
@@ -74,3 +74,11 @@ int 화면호출(int eigandi_hlutur,unsigned Aðgerð,int auðkenni_VALUE,int �
     if(이전표시||표시됨(eigandi_hlutur,너비값))bretti_Endastöð(3);return 0;
 }
 int 화면글(int eigandi_hlutur,int auðkenni_VALUE,const uint32_t *gögn,unsigned vara_COUNT){græja_staða *너비값=eining_VALUE(eigandi_hlutur,auðkenni_VALUE);if(!너비값)return -9;if(vara_COUNT>127)return -22;for(unsigned 순번=0;순번<vara_COUNT;순번++){unsigned stafur_kóðun=gögn[순번];if(stafur_kóðun>0x10ffff||(stafur_kóðun>=0xd800&&stafur_kóðun<=0xdfff))return -22;}for(unsigned 순번=0;순번<vara_COUNT;순번++)너비값->Texti[순번]=gögn[순번];너비값->lengd_VALUE=vara_COUNT;if(표시됨(eigandi_hlutur,너비값))bretti_Endastöð(3);return 0;}
+
+extern __typeof__(화면가리킴) gui_pointer __attribute__((alias("화면가리킴")));
+extern __typeof__(화면글) gui_text __attribute__((alias("화면글")));
+extern __typeof__(화면누름) gui_key __attribute__((alias("화면누름")));
+extern __typeof__(화면다시그림) gui_redraw __attribute__((alias("화면다시그림")));
+extern __typeof__(화면보임) gui_visible __attribute__((alias("화면보임")));
+extern __typeof__(화면초기화) gui_reset __attribute__((alias("화면초기화")));
+extern __typeof__(화면호출) gui_call __attribute__((alias("화면호출")));

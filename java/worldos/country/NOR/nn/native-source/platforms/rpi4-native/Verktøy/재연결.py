@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""배포 묶음에서 libassh/TinyCC를 교체하고 자체 커널을 다시 연결한다."""
+"""Fordeling 묶음에서 libassh/TinyCC를 교체하고 자체 커널을 다시 연결한다."""
 import argparse
 import hashlib
 import json
@@ -19,7 +19,7 @@ def Utfør_kommando(Word_SMS):
 def Køyr_2():
     해석기 = argparse.ArgumentParser(description=__doc__)
     해석기.add_argument('--verify', action='store_true', help='원래 이미지와 동일한 SHA256인지 stadfeste')
-    해석기.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a 사용')
+    해석기.add_argument('--libassh-archive', type=Path, help='별도로 Endra·컴파일한 libassh.a 사용')
     해석기.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 다시 컴파일하고 커널에 탑재')
     해석기.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
     Argument = 해석기.parse_args()
@@ -50,15 +50,15 @@ def Køyr_2():
     if Argument.tinycc:
         if not Argument.sdk:
             해석기.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = Argument.sdk.resolve()
-        산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
-        if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
+        utvikling = Argument.sdk.resolve()
+        산술 = sorted((utvikling / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
+        if not 산술 or not (utvikling / 'usr/include/stdio.h').is_file():
             해석기.error('SDK must contain ARM64 musl headers and libgcc.a')
         설정시 = [merkt_område_VALUE for merkt_område_VALUE in Innstillingar if merkt_område_VALUE != '-mgeneral-regs-only']
         mål_VALUE = 새묶음 / '번역기.o'
         Utfør_kommando([번역기] + 설정시 + ['-ffunction-sections', '-fdata-sections',
              '-I', spegle_rot / '시언어번역기', '-I', spegle_rot / 'vendor/tinycc', '-I', spegle_rot / 'brukar',
-             '-I', bygg_system / 'ccompiler', '-isystem', 개발 / 'usr/include', '-c', spegle_rot / '시언어번역기/번역기.c', '-o', mål_VALUE])
+             '-I', bygg_system / 'ccompiler', '-isystem', utvikling / 'usr/include', '-c', spegle_rot / '시언어번역기/번역기.c', '-o', mål_VALUE])
         Utfør_kommando([Kopling, '--gc-sections', '-T', spegle_rot / 'brukar/kople_Oppsett.ld', '-z', 'max-page-size=4096',
              '-o', bygg_system / 'user/cc.elf', bygg_system / 'user/start.o', bygg_system / 'user/runtime.o', mål_VALUE] +
              [bygg_system / 'ccompiler' / (Namn + '.o') for Namn in ('Common_Language_Runtime_støtte', 'Køyr_2', '미리번역', 'levere_tilbake_bru')] +

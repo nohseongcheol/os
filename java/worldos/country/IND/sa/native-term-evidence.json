@@ -38,5 +38,557 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "오류": "दोषः",
+      "크기": "आकार",
+      "파일": "सञ्चिका",
+      "도구": "उपकरणानि",
+      "취소": "निरस्यताम्",
+      "파일명": "सञ्चिकानाम",
+      "가운데": "मध्य",
+      "값": "मूल्यम्",
+      "거리": "दू॒र",
+      "글쇠판": "कुञ्जीफलकम्",
+      "기계": "यन्त्र",
+      "기호": "चिह्न",
+      "까닭": "हेतु",
+      "너비": "प्रथस्",
+      "넷째": "तुरीय",
+      "높이": "ऊर्ध्व",
+      "다섯째": "पञ्चमः",
+      "동작": "कर्मन्",
+      "둘": "द्वि",
+      "둘째": "द्वितीय",
+      "모양": "रूप",
+      "색": "वर्णः",
+      "설명": "वर्णनम्",
+      "성공": "स्वस्ति",
+      "셋째": "तृतीय",
+      "실패": "असिद्धि",
+      "암호": "कूटशब्दः",
+      "언어": "भाषा",
+      "오른쪽": "दक्ष",
+      "왼쪽": "सव्य",
+      "이름": "नामन्",
+      "첫째": "प्रथम",
+      "판번호": "आवृत्ति",
+      "하나": "एक",
+      "한쌍": "द्वंद्व",
+      "경계": "नेम",
+      "계산": "उपयोग",
+      "계층": "चिता",
+      "규칙": "व्रत",
+      "길이": "द्राघिमन्",
+      "나라": "कुल",
+      "내용": "विषय",
+      "단어": "ध्वनि",
+      "도움": "अनुग्रह",
+      "방향": "दिष्टि",
+      "속도": "अञ्जस्",
+      "이유": "चित्त",
+      "초": "क्षण",
+      "회전": "विवर्तन",
+      "test_낱말": "test_ध्वनि",
+      "test_언어": "test_भाषा",
+      "자바": "जावा",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "मध्य",
+      "wikt/middle",
+      {
+        "entry_language_code": "sa",
+        "form": "*mádʰyas",
+        "language": "iir-pro",
+        "relation": "inherited"
+      }
+    ],
+    "값": [
+      "मूल्यम्",
+      "mw/redirect-value"
+    ],
+    "거리": [
+      "दू॒र",
+      "wikt/distance"
+    ],
+    "경계": [
+      "नेम",
+      "wikt-native/Sanskrit",
+      {
+        "entry_language": "Sanskrit",
+        "form": "*náymas",
+        "language": "iir-pro",
+        "relation": "inherited"
+      }
+    ],
+    "계산": [
+      "उपयोग",
+      "wikt-native/Sanskrit"
+    ],
+    "계층": [
+      "चिता",
+      "wikt-native/Sanskrit",
+      {
+        "entry_language": "Sanskrit",
+        "form": "*kʷey-",
+        "language": "ine-pro",
+        "relation": "derived"
+      }
+    ],
+    "규칙": [
+      "व्रत",
+      "wikt-native/Sanskrit"
+    ],
+    "글쇠판": [
+      "कुञ्जीफलकम्",
+      "wd/Q250"
+    ],
+    "기계": [
+      "यन्त्र",
+      "wikt/machine",
+      {
+        "entry_language_code": "sa",
+        "form": "*yem-tró-m",
+        "language": "ine-pro",
+        "relation": "inherited"
+      }
+    ],
+    "기호": [
+      "चिह्न",
+      "wikt/symbol"
+    ],
+    "길이": [
+      "द्राघिमन्",
+      "wikt-native/Sanskrit"
+    ],
+    "까닭": [
+      "हेतु",
+      "wikt/cause"
+    ],
+    "나라": [
+      "कुल",
+      "wikt-native/Sanskrit"
+    ],
+    "내용": [
+      "विषय",
+      "wikt-native/Sanskrit"
+    ],
+    "너비": [
+      "प्रथस्",
+      "wikt/width",
+      {
+        "entry_language_code": "sa",
+        "form": "*prátʰas",
+        "language": "inc-pro",
+        "relation": "inherited"
+      }
+    ],
+    "넷째": [
+      "तुरीय",
+      "wikt/fourth",
+      {
+        "entry_language": "Sanskrit",
+        "form": "*turíHyas",
+        "language": "iir-pro",
+        "relation": "inherited"
+      }
+    ],
+    "높이": [
+      "ऊर्ध्व",
+      "wikt/height",
+      {
+        "entry_language_code": "sa",
+        "form": "*r̥Hdʰwás",
+        "language": "iir-pro",
+        "relation": "inherited"
+      }
+    ],
+    "다섯째": [
+      "पञ्चमः",
+      "wikt/fifth"
+    ],
+    "단어": [
+      "ध्वनि",
+      "wikt-native/Sanskrit",
+      {
+        "entry_language": "Sanskrit",
+        "form": "*dʰwaníṣ",
+        "language": "inc-pro",
+        "relation": "inherited"
+      }
+    ],
+    "도구": [
+      "उपकरणानि",
+      "mw/toolbox"
+    ],
+    "도움": [
+      "अनुग्रह",
+      "wikt-native/Sanskrit"
+    ],
+    "동작": [
+      "कर्मन्",
+      "wikt/action",
+      {
+        "entry_language_code": "sa",
+        "form": "*kʷer-",
+        "language": "ine-pro",
+        "relation": "derived"
+      }
+    ],
+    "둘": [
+      "द्वि",
+      "wikt/two"
+    ],
+    "둘째": [
+      "द्वितीय",
+      "wikt/second",
+      {
+        "entry_language_code": "sa",
+        "form": "*dwitī́yas",
+        "language": "inc-pro",
+        "relation": "inherited"
+      }
+    ],
+    "모양": [
+      "रूप",
+      "wikt/shape"
+    ],
+    "방향": [
+      "दिष्टि",
+      "wikt-native/Sanskrit",
+      {
+        "entry_language": "Sanskrit",
+        "form": "*díštiš",
+        "language": "iir-pro",
+        "relation": "inherited"
+      }
+    ],
+    "색": [
+      "वर्णः",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "वर्णनम्",
+      "mw/listfiles_description"
+    ],
+    "성공": [
+      "स्वस्ति",
+      "wikt/success"
+    ],
+    "셋째": [
+      "तृतीय",
+      "wikt/third",
+      {
+        "entry_language_code": "sa",
+        "form": "*tráyas",
+        "language": "iir-pro",
+        "relation": "derived"
+      }
+    ],
+    "속도": [
+      "अञ्जस्",
+      "wikt-native/Sanskrit"
+    ],
+    "실패": [
+      "असिद्धि",
+      "wikt/failure"
+    ],
+    "암호": [
+      "कूटशब्दः",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "भाषा",
+      "mw/pagelang-language"
+    ],
+    "오른쪽": [
+      "दक्ष",
+      "wikt/right"
+    ],
+    "왼쪽": [
+      "सव्य",
+      "wikt/left",
+      {
+        "entry_language_code": "sa",
+        "form": "*sawyás",
+        "language": "iir-pro",
+        "relation": "inherited"
+      }
+    ],
+    "이름": [
+      "नामन्",
+      "wikt/name",
+      {
+        "entry_language_code": "sa",
+        "form": "*Hnā́ma",
+        "language": "iir-pro",
+        "relation": "inherited"
+      }
+    ],
+    "이유": [
+      "चित्त",
+      "wikt-native/Sanskrit",
+      {
+        "entry_language": "Sanskrit",
+        "form": "*čitˢtás",
+        "language": "iir-pro",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "जावा",
+      "wd/Q251"
+    ],
+    "첫째": [
+      "प्रथम",
+      "wikt/first",
+      {
+        "entry_language_code": "sa",
+        "form": "*pratʰamás",
+        "language": "inc-pro",
+        "relation": "inherited"
+      }
+    ],
+    "초": [
+      "क्षण",
+      "cldr/date-field-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "आवृत्ति",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "एक",
+      "wikt/one",
+      {
+        "entry_language": "Sanskrit",
+        "form": "*Háykas",
+        "language": "inc-pro",
+        "relation": "inherited"
+      }
+    ],
+    "한쌍": [
+      "द्वंद्व",
+      "wikt/pair"
+    ],
+    "회전": [
+      "विवर्तन",
+      "wikt-native/Sanskrit"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/distance": {
+      "url": "https://en.wiktionary.org/wiki/distance#English"
+    },
+    "wikt-native/Sanskrit/नेम": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A4%A8%E0%A5%87%E0%A4%AE#Sanskrit",
+      "language": "sa"
+    },
+    "wikt-native/Sanskrit/उपयोग": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A4%89%E0%A4%AA%E0%A4%AF%E0%A5%8B%E0%A4%97#Sanskrit",
+      "language": "sa"
+    },
+    "wikt-native/Sanskrit/चिता": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A4%9A%E0%A4%BF%E0%A4%A4%E0%A4%BE#Sanskrit",
+      "language": "sa"
+    },
+    "wikt-native/Sanskrit/व्रत": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A4%B5%E0%A5%8D%E0%A4%B0%E0%A4%A4#Sanskrit",
+      "language": "sa"
+    },
+    "wd/Q250": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q250.json",
+      "revision": 2582093251
+    },
+    "wikt/machine": {
+      "url": "https://en.wiktionary.org/wiki/machine#English"
+    },
+    "wikt/symbol": {
+      "url": "https://en.wiktionary.org/wiki/symbol#English"
+    },
+    "wikt-native/Sanskrit/द्राघिमन्": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A4%A6%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%98%E0%A4%BF%E0%A4%AE%E0%A4%A8%E0%A5%8D#Sanskrit",
+      "language": "sa"
+    },
+    "wikt/cause": {
+      "url": "https://en.wiktionary.org/wiki/cause#English"
+    },
+    "wikt-native/Sanskrit/कुल": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A4%95%E0%A5%81%E0%A4%B2#Sanskrit",
+      "language": "sa"
+    },
+    "wikt-native/Sanskrit/विषय": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A4%B5%E0%A4%BF%E0%A4%B7%E0%A4%AF#Sanskrit",
+      "language": "sa"
+    },
+    "wikt/width": {
+      "url": "https://en.wiktionary.org/wiki/width#English"
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wikt/height": {
+      "url": "https://en.wiktionary.org/wiki/height#English"
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "wikt-native/Sanskrit/ध्वनि": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A4%A7%E0%A5%8D%E0%A4%B5%E0%A4%A8%E0%A4%BF#Sanskrit",
+      "language": "sa"
+    },
+    "wikt-native/Sanskrit/अनुग्रह": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A4%85%E0%A4%A8%E0%A5%81%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A4%B9#Sanskrit",
+      "language": "sa"
+    },
+    "wikt/action": {
+      "url": "https://en.wiktionary.org/wiki/action#English"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "wikt/shape": {
+      "url": "https://en.wiktionary.org/wiki/shape#English"
+    },
+    "wikt-native/Sanskrit/दिष्टि": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A4%A6%E0%A4%BF%E0%A4%B7%E0%A5%8D%E0%A4%9F%E0%A4%BF#Sanskrit",
+      "language": "sa"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wikt/success": {
+      "url": "https://en.wiktionary.org/wiki/success#English"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "wikt-native/Sanskrit/अञ्जस्": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A4%85%E0%A4%9E%E0%A5%8D%E0%A4%9C%E0%A4%B8%E0%A5%8D#Sanskrit",
+      "language": "sa"
+    },
+    "wikt/failure": {
+      "url": "https://en.wiktionary.org/wiki/failure#English"
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "wikt-native/Sanskrit/चित्त": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A4%9A%E0%A4%BF%E0%A4%A4%E0%A5%8D%E0%A4%A4#Sanskrit",
+      "language": "sa"
+    },
+    "wd/Q251": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q251.json",
+      "revision": 2582093256
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    },
+    "wikt-native/Sanskrit/विवर्तन": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A4%B5%E0%A4%BF%E0%A4%B5%E0%A4%B0%E0%A5%8D%E0%A4%A4%E0%A4%A8#Sanskrit",
+      "language": "sa"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_ध्वनि",
+      "subject_role": "단어",
+      "attestation": [
+        "ध्वनि",
+        "wikt-native/Sanskrit",
+        {
+          "entry_language": "Sanskrit",
+          "form": "*dʰwaníṣ",
+          "language": "inc-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Sanskrit/ध्वनि": {
+          "url": "https://en.wiktionary.org/wiki/%E0%A4%A7%E0%A5%8D%E0%A4%B5%E0%A4%A8%E0%A4%BF#Sanskrit",
+          "language": "sa"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_भाषा",
+      "subject_role": "언어",
+      "attestation": [
+        "भाषा",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

@@ -53,7 +53,7 @@ public final class 국가실행기 {
     }
     static String raspršivanje_fajl(Path Putanja) throws Exception {
         MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); byte[] podaci = new byte[1024 * 1024];
-        try (InputStream 입력 = Files.newInputStream(Putanja)) { for (int dužina_VALUE; (dužina_VALUE = 입력.read(podaci)) >= 0;) 계산.update(podaci,0,dužina_VALUE); }
+        try (InputStream Ulaz = Files.newInputStream(Putanja)) { for (int dužina_VALUE; (dužina_VALUE = Ulaz.read(podaci)) >= 0;) 계산.update(podaci,0,dužina_VALUE); }
         return raspršivanje_SMS(계산.digest());
     }
     static String raspršivanje_SMS(byte[] podaci) {
@@ -76,7 +76,7 @@ public final class 국가실행기 {
     static void izdvojiti(Path Arhiva_VALUE, Path odredište_VALUE) throws Exception {
         for (String Naziv : 명령출력(Arrays.asList("tar","-tzf",Arhiva_VALUE.toString())).split("\n")) 내부경로(odredište_VALUE, Naziv);
         for (String Linija : 명령출력(Arrays.asList("tar","-tvzf",Arhiva_VALUE.toString())).split("\n"))
-            if (!Linija.isEmpty() && Linija.charAt(0) != '-' && Linija.charAt(0) != 'd') throw new IOException("iz_eksternog_izvora_VALUE 링크 또는 특수 파일을 포함한 의존성");
+            if (!Linija.isEmpty() && Linija.charAt(0) != '-' && Linija.charAt(0) != 'd') throw new IOException("iz_eksternog_izvora_VALUE 링크 또는 Posebno 파일을 포함한 의존성");
         Files.createDirectories(odredište_VALUE);
         int stanje_VALUE = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",Arhiva_VALUE.toString(),"-C",odredište_VALUE.toString()).inheritIO().start().waitFor();
         if (stanje_VALUE != 0) throw new IOException("의존성 Arhiva_VALUE izdanje_Pohrana neuspjeh_VALUE");

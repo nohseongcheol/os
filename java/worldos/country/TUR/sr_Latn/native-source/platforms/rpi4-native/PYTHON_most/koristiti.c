@@ -13,8 +13,8 @@ static char 원본자료[16385];
 static char 전달인수[8][256];
 
 // JSON이 사용하는 StringIO/BytesIO를 제공한다. 디스크 FileIO는 기존 한국어 API를 쓴다.
-static mp_obj_t otvoren_Datoteka_objekat(size_t stavka_COUNT, const mp_obj_t *인수, mp_map_t *izbor_VALUE) {
-    (void)stavka_COUNT; (void)인수; (void)izbor_VALUE;
+static mp_obj_t otvoren_Datoteka_objekat(size_t stavka_COUNT, const mp_obj_t *Argumenti, mp_map_t *izbor_VALUE) {
+    (void)stavka_COUNT; (void)Argumenti; (void)izbor_VALUE;
     mp_raise_msg(&mp_type_NotImplementedError, MP_ERROR_TEXT("use jkoros.read/write or Korean file API"));
 }
 MP_DEFINE_CONST_FUN_OBJ_KW(mp_builtin_open_obj, 1, otvoren_Datoteka_objekat);
@@ -92,3 +92,5 @@ int korisnik_START(int 미사용값) {
     }
     mp_deinit(); return Status_VALUE;
 }
+
+extern __typeof__(korisnik_START) user_start __attribute__((alias("korisnik_START")));

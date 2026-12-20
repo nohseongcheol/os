@@ -177,3 +177,6 @@ void 파일전송살피기(void) {
     }
     if (응답전송량 == resposta_canviar_la_mida) { resposta_canviar_la_mida = 응답전송량 = 0; if (sortir_programa) desconnectar(); }
 }
+
+extern __typeof__(transferència_de_fitxers_control) ftp_control __attribute__((alias("transferència_de_fitxers_control")));
+extern __typeof__(파일전송살피기) ftp_poll __attribute__((alias("파일전송살피기")));

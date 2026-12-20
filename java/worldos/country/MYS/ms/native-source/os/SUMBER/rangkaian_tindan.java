@@ -58,12 +58,12 @@ public final class rangkaian_tindan {
     static int rakan_e_mel(int pemegang_VALUE) { int 칸 = INDEX(pemegang_VALUE); return 칸 < 0 ? -9 : RECEIVED_e_mel[칸]; }
     static int rakan_nombor_port(int pemegang_VALUE) { int 칸 = INDEX(pemegang_VALUE); return 칸 < 0 ? -9 : RECEIVED_nombor_port[칸]; }
 
-    static void 바깥머리(int 종류, boolean siaran_VALUE) {
+    static void 바깥머리(int jenis, boolean siaran_VALUE) {
         for (int INDEX = 0; INDEX < 6; INDEX++) {
             출력틀[INDEX] = siaran_VALUE ? 255 : 찾은장치[INDEX];
             출력틀[6 + INDEX] = rangkaian_pemacu.peranti_e_mel[INDEX];
         }
-        넣기16(출력틀, 12, 종류);
+        넣기16(출력틀, 12, jenis);
     }
     static void permintaan_e_mel(int destinasi_VALUE) {
         바깥머리(0x0806, true);
@@ -78,14 +78,14 @@ public final class rangkaian_tindan {
     static void Proses_e_mel(int kepanjangan_VALUE) {
         if (kepanjangan_VALUE < 42 || integer_16(입력틀, 14) != 1 || integer_16(입력틀, 16) != 0x0800
             || 입력틀[18] != 6 || 입력틀[19] != 4 || integer_32(입력틀, 38) != 내주소) { 폐기수++; return; }
-        int 종류 = integer_16(입력틀, 20), rakan_VALUE = integer_32(입력틀, 28);
-        if (종류 == 2 && rakan_VALUE == 찾을주소) {
+        int jenis = integer_16(입력틀, 20), rakan_VALUE = integer_32(입력틀, 28);
+        if (jenis == 2 && rakan_VALUE == 찾을주소) {
             for (int INDEX = 0; INDEX < 6; INDEX++) {
                 if (입력틀[6 + INDEX] != 입력틀[22 + INDEX] || 입력틀[32 + INDEX] != rangkaian_pemacu.peranti_e_mel[INDEX]) return;
             }
             for (int INDEX = 0; INDEX < 6; INDEX++) 찾은장치[INDEX] = 입력틀[22 + INDEX];
             찾은주소 = rakan_VALUE;
-        } else if (종류 == 1) {
+        } else if (jenis == 1) {
             바깥머리(0x0806, false);
             넣기16(출력틀, 14, 1); 넣기16(출력틀, 16, 0x0800);
             출력틀[18] = 6; 출력틀[19] = 4; 넣기16(출력틀, 20, 2);
@@ -140,9 +140,9 @@ public final class rangkaian_tindan {
         int Seterusnya_item = (e_mel & rangkaian_topeng) == (내주소 & rangkaian_topeng) ? e_mel : get_laluan_VALUE;
         if (Seterusnya_item == 찾은주소) return 0;
         찾을주소 = Seterusnya_item;
-        int Jalan = peranti_VALUE.밀리초(), Seterusnya_permintaan = Jalan;
-        while (peranti_VALUE.밀리초() - Jalan < 1000) {
-            if (peranti_VALUE.밀리초() - Seterusnya_permintaan >= 0) { permintaan_e_mel(Seterusnya_item); Seterusnya_permintaan += 300; }
+        int Jalan = peranti_VALUE.milisaat(), Seterusnya_permintaan = Jalan;
+        while (peranti_VALUE.milisaat() - Jalan < 1000) {
+            if (peranti_VALUE.milisaat() - Seterusnya_permintaan >= 0) { permintaan_e_mel(Seterusnya_item); Seterusnya_permintaan += 300; }
             tentu_sahkan();
             if (찾은주소 == Seterusnya_item) return 0;
             peranti_VALUE.잠시양보();
@@ -173,7 +173,7 @@ public final class rangkaian_tindan {
     static int 받기(int pemegang_VALUE, int[] data, int kapasiti_VALUE, int 제한) {
         int 칸 = INDEX(pemegang_VALUE);
         if (칸 < 0) return -9;
-        int Jalan = peranti_VALUE.밀리초();
+        int Jalan = peranti_VALUE.milisaat();
         while (true) {
             tentu_sahkan();
             int kepanjangan_VALUE = RECEIVED_kepanjangan[칸];
@@ -184,7 +184,7 @@ public final class rangkaian_tindan {
                 return kepanjangan_VALUE;
             }
             if (제한 == 0) return -11;
-            if (peranti_VALUE.밀리초() - Jalan >= 제한) return -110;
+            if (peranti_VALUE.milisaat() - Jalan >= 제한) return -110;
             peranti_VALUE.잠시양보();
         }
     }

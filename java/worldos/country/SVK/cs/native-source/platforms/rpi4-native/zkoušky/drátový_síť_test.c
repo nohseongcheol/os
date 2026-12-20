@@ -38,7 +38,7 @@ int main(void){
     assert(Připravit_drátový_síť(&mobilní_HODNOTA)==ERR_OK);assert(drátový_HODNOTA.물리주소==1);
     assert(유선저장기(GENET_RX_DMA_CTRL)==0x20001&&유선저장기(GENET_TX_DMA_CTRL)==0x20001);
     assert(유선저장기(0x80c)==0x02010203&&유선저장기(0x810)==0x0405);
-    유선망살피기(&mobilní_HODNOTA);assert(netif_is_link_up(&mobilní_HODNOTA));assert(drátový_HODNOTA.속도==1000);
+    유선망살피기(&mobilní_HODNOTA);assert(netif_is_link_up(&mobilní_HODNOTA));assert(drátový_HODNOTA.rychlost==1000);
     drátový_HODNOTA.생산=drátový_HODNOTA.využívat_HODNOTA=65534;유선저장기(GENET_TX_DMA_CONS_INDEX(16))=65534;
     struct pbuf *datagram=pbuf_alloc(PBUF_RAW,40,PBUF_RAM);memset(datagram->payload,0x42,40);
     for(unsigned 순번=0;순번<3;순번++){assert(poslat_datagram(&mobilní_HODNOTA,datagram)==ERR_OK);유선저장기(GENET_TX_DMA_CONS_INDEX(16))=drátový_HODNOTA.생산;}
@@ -52,3 +52,5 @@ int main(void){
     물리작동=0;assert(물리전송(1,2,0,0)==-1);
     puts("GENET mock PASS: initialization, DMA wrap, full TX, RX bounds, link, MDIO timeout");return 0;
 }
+
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));

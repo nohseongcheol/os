@@ -8,9 +8,9 @@ public final class sistem_orodje {
     static void NAPAKA(int VALUE) { 명령해석기.NAPAKA(VALUE); }
     static void 수항목(String Ime, int VALUE) { 단말.Pisanje(Ime); 단말.수(VALUE); 단말.문자(10); }
     static int številka_VALUE(int INDEX, int 한도) {
-        if (INDEX>=element_COUNT() || 명령해석기.길이[INDEX]==0) return -1;
+        if (INDEX>=element_COUNT() || 명령해석기.dolžina[INDEX]==0) return -1;
         int VALUE=0;
-        for (int 순번=0; 순번<명령해석기.길이[INDEX]; 순번++) {
+        for (int 순번=0; 순번<명령해석기.dolžina[INDEX]; 순번++) {
             int znak_VALUE=명령해석기.žeton_VALUE[명령해석기.시작점[INDEX]+순번]-'0';
             if (znak_VALUE<0 || znak_VALUE>9 || VALUE>(한도-znak_VALUE)/10) return -1;
             VALUE=VALUE*10+znak_VALUE;
@@ -20,7 +20,7 @@ public final class sistem_orodje {
     static boolean 주소읽기(int INDEX) {
         if (INDEX>=element_COUNT()) return false;
         int VALUE=0, košček_VALUE=0, številka_COUNT=0, p_COUNT=0;
-        for (int 순번=0; 순번<명령해석기.길이[INDEX]; 순번++) {
+        for (int 순번=0; 순번<명령해석기.dolžina[INDEX]; 순번++) {
             int znak_VALUE=명령해석기.žeton_VALUE[명령해석기.시작점[INDEX]+순번];
             if (znak_VALUE=='.') { if (številka_COUNT==0 || ++p_COUNT>3) return false; VALUE=(VALUE<<8)|košček_VALUE; košček_VALUE=številka_COUNT=0; }
             else { if (znak_VALUE<'0' || znak_VALUE>'9' || ++številka_COUNT>3) return false; košček_VALUE=košček_VALUE*10+znak_VALUE-'0'; if(košček_VALUE>255)return false; }
@@ -74,42 +74,42 @@ public final class sistem_orodje {
         }
         단말.Pisanje("TCP queue: bytes; UDP queue: datagrams. IPv4 endpoints.\n");
     }
-    static boolean čakalno_stanje(int 밀리초) {
-        int Zaženi=Tabla.밀리초();
-        while(Tabla.밀리초()-Zaženi<밀리초) {
+    static boolean čakalno_stanje(int milisekunda) {
+        int Zaženi=Tabla.milisekunda();
+        while(Tabla.milisekunda()-Zaženi<milisekunda) {
             if(셸입출력.informacijska_tehnologija_interaktiven()!=0){int znak_VALUE=Tabla.직렬읽기();if(znak_VALUE==3 || znak_VALUE=='q' || znak_VALUE=='Q' || znak_VALUE==27 || znak_VALUE==-4096)return false;}
             Tabla.YIELD_CPE();
         }
         return true;
     }
     static void preskusiti_odziv() {
-        int 횟수=4, 제한=1000, tarča=-1;
+        int 횟수=4, Meja=1000, tarča=-1;
         for(int kazalec_mesta=1;kazalec_mesta<element_COUNT();kazalec_mesta++) {
             if(같음(kazalec_mesta,"-c")){횟수=številka_VALUE(++kazalec_mesta,100);if(횟수<1){napaka_VALUE("ping: -c 1..100");return;}}
-            else if(같음(kazalec_mesta,"-W")){제한=številka_VALUE(++kazalec_mesta,10);if(제한<1){napaka_VALUE("ping: -W 1..10 seconds");return;}제한*=1000;}
-            else if(tarča<0)tarča=kazalec_mesta;else{napaka_VALUE("사용법: ping [-c 횟수] [-W 초] IPv4");return;}
+            else if(같음(kazalec_mesta,"-W")){Meja=številka_VALUE(++kazalec_mesta,10);if(Meja<1){napaka_VALUE("ping: -W 1..10 seconds");return;}Meja*=1000;}
+            else if(tarča<0)tarča=kazalec_mesta;else{napaka_VALUE("사용법: ping [-c 횟수] [-W sekunda] IPv4");return;}
         }
         if(tarča<0 || !주소읽기(tarča)){napaka_VALUE("ping: an IPv4 address is required (DNS is not configured)");return;}
         int naslov=naslov_VALUE, 보낸수=0, RECEIVED_COUNT=0, 누적=0, 최솟값=100000, 최댓값=0;
         단말.Pisanje("PING ");pisati_naslov(naslov);단말.Pisanje(" 32 ICMP bytes\n");
-        boolean 계속=true;
-        for(int naročilo_VALUE=1;naročilo_VALUE<=횟수 && 계속;naročilo_VALUE++) {
+        boolean Nadaljuj=true;
+        for(int naročilo_VALUE=1;naročilo_VALUE<=횟수 && Nadaljuj;naročilo_VALUE++) {
             int 처리값=Tabla.poslati_odziv(naslov,naročilo_VALUE);
             if(처리값<0){NAPAKA(처리값);break;}보낸수++;
-            int Zaženi=Tabla.밀리초();
-            while(Tabla.응답읽기(0)==-11 && Tabla.밀리초()-Zaženi<제한)if(!čakalno_stanje(1)){계속=false;break;}
-            if(!계속)break;
+            int Zaženi=Tabla.milisekunda();
+            while(Tabla.응답읽기(0)==-11 && Tabla.milisekunda()-Zaženi<Meja)if(!čakalno_stanje(1)){Nadaljuj=false;break;}
+            if(!Nadaljuj)break;
             if(Tabla.응답읽기(0)==0){
                 int čas_VALUE=Tabla.응답읽기(1);RECEIVED_COUNT++;누적+=čas_VALUE;if(čas_VALUE<최솟값)최솟값=čas_VALUE;if(čas_VALUE>최댓값)최댓값=čas_VALUE;
                 단말.Pisanje("32 bytes from ");pisati_naslov(naslov);단말.Pisanje(" seq=");단말.수(naročilo_VALUE);단말.Pisanje(" ttl=");단말.수(Tabla.응답읽기(2));단말.Pisanje(" time=");단말.수(čas_VALUE);단말.Pisanje(" ms\n");
             }else{단말.Pisanje("Request timeout seq=");단말.수(naročilo_VALUE);단말.문자(10);}
-            if(naročilo_VALUE<횟수)계속=čakalno_stanje(200);
+            if(naročilo_VALUE<횟수)Nadaljuj=čakalno_stanje(200);
         }
         단말.수(보낸수);단말.Pisanje(" transmitted, ");단말.수(RECEIVED_COUNT);단말.Pisanje(" received, ");단말.수(보낸수==0?100:(보낸수-RECEIVED_COUNT)*100/보낸수);단말.Pisanje("% packet loss\n");
         if(RECEIVED_COUNT>0){단말.Pisanje("rtt min/avg/max = ");단말.수(최솟값);단말.문자('/');단말.수(누적/RECEIVED_COUNT);단말.문자('/');단말.수(최댓값);단말.Pisanje(" ms\n");}
-        명령해석기.REZULTAT=계속?(RECEIVED_COUNT==0?1:0):130;
+        명령해석기.REZULTAT=Nadaljuj?(RECEIVED_COUNT==0?1:0):130;
     }
-    static void oddaja_Dejavnost() { 단말.Pisanje("up ");단말.수(Tabla.밀리초()/1000);단말.Pisanje(" seconds\n"); }
+    static void oddaja_Dejavnost() { 단말.Pisanje("up ");단말.수(Tabla.milisekunda()/1000);단말.Pisanje(" seconds\n"); }
     static void oddaja_pomnilnik() {
         수항목("ARM RAM KiB (firmware): ",Tabla.poizvedba_sistem(0,0));
         수항목("Kernel image+BSS+stack KiB: ",Tabla.poizvedba_sistem(1,0));
@@ -123,7 +123,7 @@ public final class sistem_orodje {
     }
     static void oddaja_Tasks() {
         단말.Pisanje("PID SLOT STATE MAPPED_KiB RUN_ms AGE_ms COMMAND\n");
-        단말.Pisanje("1 - RUN - - ");단말.수(Tabla.밀리초());단말.Pisanje(" kernel/shell\n");
+        단말.Pisanje("1 - RUN - - ");단말.수(Tabla.milisekunda());단말.Pisanje(" kernel/shell\n");
         for(int INDEX=1;INDEX<3;INDEX++)if(Tabla.opravek_stanje(INDEX)>0){단말.수(INDEX+1);단말.Pisanje(" - READY 64 - - kernel-task\n");}
         for(int INDEX=0;INDEX<4;INDEX++){
             int stanje_VALUE=Tabla.poizvedba_sistem(20,INDEX);if(stanje_VALUE==0)continue;
@@ -134,7 +134,7 @@ public final class sistem_orodje {
     }
     static void oddaja_Senzor_prostora() {
         int 칸수=0, podatki_COUNT=0;
-        for(int INDEX=0;INDEX<pomnilnik_Datoteke.Datoteka_COUNT;INDEX++)if(pomnilnik_Datoteke.이름길이[INDEX]>0 || pomnilnik_Datoteke.Gradiva_COUNT[INDEX]>0){칸수++;podatki_COUNT+=pomnilnik_Datoteke.길이[INDEX];}
+        for(int INDEX=0;INDEX<pomnilnik_Datoteke.Datoteka_COUNT;INDEX++)if(pomnilnik_Datoteke.이름길이[INDEX]>0 || pomnilnik_Datoteke.Gradiva_COUNT[INDEX]>0){칸수++;podatki_COUNT+=pomnilnik_Datoteke.dolžina[INDEX];}
         단말.Pisanje("Filesystem Total Reserved Available Data Files Mount\nramfs ");단말.수(pomnilnik_Datoteke.Datoteka_COUNT*16384);단말.문자(' ');단말.수(칸수*16384);단말.문자(' ');단말.수((pomnilnik_Datoteke.Datoteka_COUNT-칸수)*16384);단말.문자(' ');단말.수(podatki_COUNT);단말.문자(' ');단말.수(칸수);단말.문자('/');단말.수(pomnilnik_Datoteke.Datoteka_COUNT);단말.Pisanje(" /\nBytes; each occupied slot reserves 16384 bytes. RAM only, not persistent disk.\n");
     }
     static void oddaja_stanje_bf9821b5() {
@@ -153,7 +153,7 @@ public final class sistem_orodje {
     }
     static void oddaja_spletna_pomoč() {
         단말.Pisanje("--- Network / system commands ---\n");
-        for(int INDEX=0;INDEX<12;INDEX++){단말.Pisanje(표준말(INDEX));단말.Pisanje(" / ");단말.Pisanje(관리명령.Word_SMS(INDEX));단말.Pisanje(" : ");단말.Pisanje(관리명령.설명(INDEX));단말.문자(10);}
+        for(int INDEX=0;INDEX<12;INDEX++){단말.Pisanje(표준말(INDEX));단말.Pisanje(" / ");단말.Pisanje(관리명령.Word_SMS(INDEX));단말.Pisanje(" : ");단말.Pisanje(관리명령.Opis(INDEX));단말.문자(10);}
         단말.Pisanje("ipconfig set ADDRESS NETMASK GATEWAY | ip addr show | ip route show\n");
         단말.Pisanje("ip link set dev sl0 up|down | ping -c 4 -W 1 IPv4 | top -n 1\n");
         단말.Pisanje("ifconfig: ipconfig alias; ss: netstat alias. --network enables external QEMU SLIP.\n");

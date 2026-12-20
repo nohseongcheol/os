@@ -38,5 +38,268 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Ñemyatyrõ",
+      "오류": "Jejavy",
+      "파일": "Marandurenda",
+      "도구": "Tembiporu",
+      "취소": "Mbotove",
+      "파일명": "Téra_jehai_aty",
+      "색": "sa_y",
+      "설명": "Mombe_uanga",
+      "암호": "Ñe_ẽñemi",
+      "언어": "Ñe_ẽ",
+      "초": "aravo_ive",
+      "둘": "mokõi",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_언어": "test_Ñe_ẽ",
+      "계속": "Ku_ejey",
+      "길이": "Pukukue",
+      "내려받기": "Mboguejy",
+      "다음": "Upeigua",
+      "닫기": "Emboty",
+      "도움말": "Pytyvõ",
+      "뒤로": "Tapykue",
+      "성공": "Oĩporãva",
+      "저장": "Ñongatu",
+      "지우기": "Mboguete",
+      "찾기": "Heka",
+      "크기": "Tuichakue",
+      "판번호": "Peteĩchagua"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "계속": [
+      "Ku’ejey",
+      "commonvoice/gn/pages/contribute/common.ftl#continue"
+    ],
+    "길이": [
+      "Pukukue",
+      "commonvoice/gn/pages/guidelines.ftl#adding-sentences-subheader-length"
+    ],
+    "내려받기": [
+      "Mboguejy",
+      "commonvoice/gn/pages/datasets.ftl#download"
+    ],
+    "다음": [
+      "Upeigua",
+      "commonvoice/gn/pages/demo.ftl#card-button-next"
+    ],
+    "닫기": [
+      "Emboty",
+      "commonvoice/gn/pages/common.ftl#close"
+    ],
+    "도구": [
+      "Tembiporu",
+      "mw/toolbox"
+    ],
+    "도움말": [
+      "Pytyvõ",
+      "commonvoice/gn/pages/common.ftl#help"
+    ],
+    "둘": [
+      "mokõi",
+      "wikt-fr/40003456/0"
+    ],
+    "뒤로": [
+      "Tapykue",
+      "commonvoice/gn/pages/demo.ftl#card-button-back"
+    ],
+    "색": [
+      "sa'y",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "Mombe'uanga",
+      "mw/listfiles_description"
+    ],
+    "성공": [
+      "Oĩporãva",
+      "commonvoice/gn/pages/contribute/common.ftl#success"
+    ],
+    "암호": [
+      "Ñe'ẽñemi",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Ñe'ẽ",
+      "mw/pagelang-language"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "저장": [
+      "Ñongatu",
+      "commonvoice/gn/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "지우기": [
+      "Mboguete",
+      "commonvoice/gn/pages/common.ftl#delete"
+    ],
+    "찾기": [
+      "Heka",
+      "commonvoice/gn/pages/common.ftl#searchbox-default-aria-label"
+    ],
+    "초": [
+      "aravo'ive",
+      "wd/Q11574"
+    ],
+    "크기": [
+      "Tuichakue",
+      "commonvoice/gn/pages/datasets.ftl#size"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Peteĩchagua",
+      "commonvoice/gn/pages/datasets.ftl#dataset-version"
+    ]
+  },
+  "dictionary_sources": {
+    "commonvoice/gn/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/gn/pages/contribute/common.ftl"
+    },
+    "commonvoice/gn/pages/guidelines.ftl#adding-sentences-subheader-length": {
+      "key": "adding-sentences-subheader-length",
+      "english": "Length",
+      "korean": "길이",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/gn/pages/guidelines.ftl"
+    },
+    "commonvoice/gn/pages/datasets.ftl#download": {
+      "key": "download",
+      "english": "Download",
+      "korean": "다운로드",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/gn/pages/datasets.ftl"
+    },
+    "commonvoice/gn/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/gn/pages/demo.ftl"
+    },
+    "commonvoice/gn/pages/common.ftl#close": {
+      "key": "close",
+      "english": "Close",
+      "korean": "닫기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/gn/pages/common.ftl"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "commonvoice/gn/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/gn/pages/common.ftl"
+    },
+    "wikt-fr/40003456/0": {
+      "entry": "deux",
+      "role": "둘",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40003456"
+    },
+    "commonvoice/gn/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/gn/pages/demo.ftl"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "commonvoice/gn/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/gn/pages/contribute/common.ftl"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/gn/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/gn/pages/profile/info.ftl"
+    },
+    "commonvoice/gn/pages/common.ftl#delete": {
+      "key": "delete",
+      "english": "Delete",
+      "korean": "삭제",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/gn/pages/common.ftl"
+    },
+    "commonvoice/gn/pages/common.ftl#searchbox-default-aria-label": {
+      "key": "searchbox-default-aria-label",
+      "english": "Search",
+      "korean": "검색",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/gn/pages/common.ftl"
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "commonvoice/gn/pages/datasets.ftl#size": {
+      "key": "size",
+      "english": "Size",
+      "korean": "크기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/gn/pages/datasets.ftl"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "commonvoice/gn/pages/datasets.ftl#dataset-version": {
+      "key": "dataset-version",
+      "english": "Version",
+      "korean": "버전",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/gn/pages/datasets.ftl"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_Ñe_ẽ",
+      "subject_role": "언어",
+      "attestation": [
+        "Ñe'ẽ",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

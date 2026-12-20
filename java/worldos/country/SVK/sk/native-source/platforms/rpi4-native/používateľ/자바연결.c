@@ -238,3 +238,28 @@ počítač_Word nástroj_grafické_používateľské_rozhranie_SMS(počítač_Wo
     for(počítač_Word 순번=0;순번<položka_COUNT;순번++){unsigned kódovanie_znakov=원본주소[순번+1];if(kódovanie_znakov>=0xd800&&kódovanie_znakov<=0xdbff&&순번+1<položka_COUNT){unsigned 낮은값=원본주소[++순번+1];if(낮은값<0xdc00||낮은값>0xdfff)return (uint32_t)-22;kódovanie_znakov=0x10000+((kódovanie_znakov-0xd800)<<10)+낮은값-0xdc00;}if(položka_COUNT_8f7753a1==127)return (uint32_t)-22;údaje[položka_COUNT_8f7753a1++]=kódovanie_znakov;}
     return (uint32_t)사용자호출(21,identifikátor_VALUE,(počítač_Word)údaje,položka_COUNT_8f7753a1,0,0,0);
 }
+
+extern __typeof__(nástroj_Stream) tool_stream __attribute__((alias("nástroj_Stream")));
+extern __typeof__(nástroj_UDP_odoslať) tool_udp_send __attribute__((alias("nástroj_UDP_odoslať")));
+extern __typeof__(nástroj_UDP_odoslať_adresa) tool_udp_send_address __attribute__((alias("nástroj_UDP_odoslať_adresa")));
+extern __typeof__(nástroj_UDP_otvoriť) tool_udp_open __attribute__((alias("nástroj_UDP_otvoriť")));
+extern __typeof__(nástroj_UDP_port) tool_udp_port __attribute__((alias("nástroj_UDP_port")));
+extern __typeof__(nástroj_Zavrieť) tool_close __attribute__((alias("nástroj_Zavrieť")));
+extern __typeof__(nástroj_argument) tool_argument __attribute__((alias("nástroj_argument")));
+extern __typeof__(nástroj_grafické_používateľské_rozhranie) tool_gui __attribute__((alias("nástroj_grafické_používateľské_rozhranie")));
+extern __typeof__(nástroj_grafické_používateľské_rozhranie_SMS) tool_gui_text __attribute__((alias("nástroj_grafické_používateľské_rozhranie_SMS")));
+extern __typeof__(nástroj_grafické_prvky_počkaj) tool_graphics_wait __attribute__((alias("nástroj_grafické_prvky_počkaj")));
+extern __typeof__(nástroj_obdĺžnik) tool_rectangle __attribute__((alias("nástroj_obdĺžnik")));
+extern __typeof__(nástroj_otvoriť) tool_open __attribute__((alias("nástroj_otvoriť")));
+extern __typeof__(nástroj_spojiť) tool_connect __attribute__((alias("nástroj_spojiť")));
+extern __typeof__(nástroj_zapísať) tool_write __attribute__((alias("nástroj_zapísať")));
+extern __typeof__(nástroj_zapísať_Byte) tool_write_byte __attribute__((alias("nástroj_zapísať_Byte")));
+extern __typeof__(nástroj_znak) tool_character __attribute__((alias("nástroj_znak")));
+extern __typeof__(도구밀리초) tool_millis __attribute__((alias("도구밀리초")));
+extern __typeof__(도구바이트읽기) tool_read_byte __attribute__((alias("도구바이트읽기")));
+extern __typeof__(도구분류) tool_kind __attribute__((alias("도구분류")));
+extern __typeof__(도구인수개수) tool_argc __attribute__((alias("도구인수개수")));
+extern __typeof__(도구읽기) tool_read __attribute__((alias("도구읽기")));
+extern __typeof__(도구전문받기) tool_udp_recv __attribute__((alias("도구전문받기")));
+extern __typeof__(도구출력) tool_print __attribute__((alias("도구출력")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

@@ -47,10 +47,10 @@ compiler/기계어미리번역.py	128	profile	실행대상
 compiler/기계어미리번역.py	128	heap_words	동적기억낱말수
 compiler/기계어미리번역.py	128	profile	실행대상
 compiler/기계어미리번역.py	128	heap_words	동적기억낱말수
-compiler/기계어미리번역.py	133	tag	종류
+compiler/기계어미리번역.py	133	tag	قسم
 compiler/기계어미리번역.py	133	value	لاڳاتار_جزو_ڪوائف
-compiler/기계어미리번역.py	134	tag	종류
-compiler/기계어미리번역.py	136	tag	종류
+compiler/기계어미리번역.py	134	tag	قسم
+compiler/기계어미리번역.py	136	tag	قسم
 compiler/기계어미리번역.py	141	args	인수
 compiler/기계어미리번역.py	147	cls	درجو_ڪوائف
 compiler/기계어미리번역.py	147	name	نالو

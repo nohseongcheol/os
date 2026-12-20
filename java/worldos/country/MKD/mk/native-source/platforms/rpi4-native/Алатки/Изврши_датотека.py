@@ -30,7 +30,7 @@ def Изврши_2():
     if област_VALUE not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         анализатор.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(аргумент_низа.arguments) > 7 or any(len(низа_податоци.encode('utf-8')) > 255 or '\n' in низа_податоци or '\r' in низа_податоци for низа_податоци in аргумент_низа.arguments):
-        анализатор.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        анализатор.error('인수는 максимум 7개, 각각 UTF-8 255바이트 이하입니다.')
     Опции = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if аргумент_низа.vnc: Опции += ['-vnc', аргумент_низа.vnc]
     Процес = subprocess.Popen(Команда() + Опции, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
@@ -40,8 +40,8 @@ def Изврши_2():
         while 확인표시 not in 출력결과:
             if time.monotonic() > крај_OFFSET: raise RuntimeError('UART timeout: ' + 출력결과.decode('utf-8', 'replace'))
             for 누름값, _ in избирач.select(0.1):
-                조각 = 누름값.fileobj.read(4096)
-                if 조각: 출력결과.extend(조각)
+                одломка = 누름값.fileobj.read(4096)
+                if одломка: 출력결과.extend(одломка)
             if b'PANIC:' in 출력결과 or b'FAIL ' in 출력결과: raise RuntimeError(출력결과.decode('utf-8', 'replace'))
             if Процес.poll() is not None: raise RuntimeError('QEMU exited: ' + 출력결과.decode('utf-8', 'replace'))
         return bytes(출력결과)

@@ -24,7 +24,7 @@ def Twórca_sieć(korzeń_ścieżka, C_kompilator, Archiwum_narzędzie, konfigur
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(produkt_wyjściowy)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        Wykonaj_polecenie([Archiwum_narzędzie, 'rcs', 새라이브러리] + cel_Files)
-        새라이브러리.replace(biblioteka)
+        Nowa_biblioteka=Path(임시경로)/'libnetwork.a'
+        Wykonaj_polecenie([Archiwum_narzędzie, 'rcs', Nowa_biblioteka] + cel_Files)
+        Nowa_biblioteka.replace(biblioteka)
     return biblioteka

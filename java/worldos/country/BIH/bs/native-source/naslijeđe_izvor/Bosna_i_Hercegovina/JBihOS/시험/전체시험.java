@@ -5,7 +5,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import Bosna_i_Hercegovina.JBihOS.기억공간.Memorija_menadžer;
 import Bosna_i_Hercegovina.JBihOS.기억공간.stranica_menadžer;
-import Bosna_i_Hercegovina.JBihOS.입력.입력사건;
+import Bosna_i_Hercegovina.JBihOS.Ulaz.입력사건;
 import Bosna_i_Hercegovina.JBihOS.작업.proces_VALUE;
 import Bosna_i_Hercegovina.JBihOS.체계호출.체계호출;
 import Bosna_i_Hercegovina.JBihOS.fajl_sistem.실행파일적재기;
@@ -19,7 +19,7 @@ import Bosna_i_Hercegovina.JBihOS.Mreža_snop.Mreža_Alati;
 import Bosna_i_Hercegovina.JBihOS.Mreža_snop.Mreža_sloj;
 import Bosna_i_Hercegovina.JBihOS.uređaj_VALUE.Sat;
 import Bosna_i_Hercegovina.JBihOS.서술자.zadatak_stanje_segment;
-import Bosna_i_Hercegovina.JBihOS.화면.znak_ekran;
+import Bosna_i_Hercegovina.JBihOS.Ekran.znak_ekran;
 import Bosna_i_Hercegovina.JBihOS.fajl_sistem.기본분할영역표;
 
 public final class 전체시험 {
@@ -207,9 +207,9 @@ public final class 전체시험 {
     }
 
     private static void 화면과시계시험() {
-        znak_ekran 화면 = new znak_ekran();
-        화면.Ispis("가나\n다");
-        potvrditi(화면.문자(0, 0) == '가' && 화면.문자(0, 1) == '다', "문자 화면 Ispis");
+        znak_ekran Ekran = new znak_ekran();
+        Ekran.Ispis("가나\n다");
+        potvrditi(Ekran.문자(0, 0) == '가' && Ekran.문자(0, 1) == '다', "문자 Ekran Ispis");
         Sat Sat = new Sat(100);
         for (int INDEX = 0; INDEX < 10; INDEX++) {
             Sat.틱();

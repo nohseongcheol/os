@@ -119,8 +119,8 @@ class BackendTest(unittest.TestCase):
         with self.assertRaises(컴파일오류):
             ARM64(classes, 'user').generate('Sample.entry', [])
         self.path = self.path / 'user'; self.path.mkdir()
-        classes = self.compile_java('final class 사용자 { static native int 도구번호(); } '
-            'public final class Sample { public static int entry() { return 사용자.도구번호(); } }')
+        classes = self.compile_java('final class Horonsiraancho { static native int 도구번호(); } '
+            'public final class Sample { public static int entry() { return Horonsiraancho.도구번호(); } }')
         ARM64(classes, 'user').generate('Sample.entry', [])
         with self.assertRaises(컴파일오류):
             ARM64(classes, 'kernel').generate('Sample.entry', [])

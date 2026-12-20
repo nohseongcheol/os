@@ -17,7 +17,7 @@ public final class stasjonær {
         "0E10101E11110E" + "1F010204080808" + "0E11110E11110E" + "0E11110F01010E" +
         "0004041F040400" + "0000001F000000" + "00000000000C0C" + "000C0C000C0C00";
     static int siffer_VALUE(int teikn_VALUE) { return teikn_VALUE <= '9' ? teikn_VALUE - '0' : teikn_VALUE - 'A' + 10; }
-    static void Tekst(int 가로, int vertikalvising_plassere, String Innhald_VALUE, int 색) {
+    static void Tekst(int 가로, int vertikalvising_plassere, String Innhald_VALUE, int farge) {
         for (int teikn_VALUE = 0; teikn_VALUE < Innhald_VALUE.length(); teikn_VALUE++) {
             int 찾음 = -1;
             for (int 후보 = 0; 후보 < 문자들.length(); 후보++) if (문자들.charAt(후보) == Innhald_VALUE.charAt(teikn_VALUE)) 찾음 = 후보;
@@ -26,17 +26,17 @@ public final class stasjonær {
                 int Posisjon = 찾음 * 14 + ROW_VALUE * 2;
                 int bit_VALUE = siffer_VALUE(모양들.charAt(Posisjon)) * 16 + siffer_VALUE(모양들.charAt(Posisjon + 1));
                 for (int COLUMN_VALUE = 0; COLUMN_VALUE < 5; COLUMN_VALUE++) if ((bit_VALUE & (16 >> COLUMN_VALUE)) != 0)
-                    kjerne.사각형(가로 + teikn_VALUE * 12 + COLUMN_VALUE * 2, vertikalvising_plassere + ROW_VALUE * 2, 2, 2, 색);
+                    kjerne.rektangel(가로 + teikn_VALUE * 12 + COLUMN_VALUE * 2, vertikalvising_plassere + ROW_VALUE * 2, 2, 2, farge);
             }
         }
     }
     static void 그리기(int merkt_område_VALUE, String status_VALUE) {
-        kjerne.사각형(0, 0, Tavle.화면너비(), Tavle.화면높이(), 0x302018);
-        kjerne.사각형(32, 24, 576, 432, 0xefe8e2);
-        kjerne.사각형(32, 24, 576, 48, 0x905020);
+        kjerne.rektangel(0, 0, Tavle.화면너비(), Tavle.화면높이(), 0x302018);
+        kjerne.rektangel(32, 24, 576, 432, 0xefe8e2);
+        kjerne.rektangel(32, 24, 576, 48, 0x905020);
         Tekst(52, 40, "JKOROS PROGRAMS", 0xffffff);
         for (int INDEX = 0; INDEX < 5; INDEX++) {
-            kjerne.사각형(64, 112 + INDEX * 52, 512, 40, INDEX == merkt_område_VALUE ? 0xd0a040 : 0xd8d0c8);
+            kjerne.rektangel(64, 112 + INDEX * 52, 512, 40, INDEX == merkt_område_VALUE ? 0xd0a040 : 0xd8d0c8);
             Tekst(84, 128 + INDEX * 52, INDEX == 0 ? "RUN C++ FILE PROGRAM" : INDEX == 1 ? "RUN UDP LOOPBACK" : INDEX == 2 ? "COMPILE AND RUN JAVA" : INDEX == 3 ? "RUN MICROPYTHON" : "OPEN TERMINAL", 0x201810);
         }
         Tekst(68, 384, status_VALUE, 0x205020);
@@ -50,16 +50,16 @@ public final class stasjonær {
         그리기(merkt_område_VALUE, status_VALUE);
         단말.Skriv("GUI READY: UART TAB selects, ENTER runs, Q exits\n");
         while (true) {
-            int 입력 = Tavle.직렬읽기();
-            if (입력 < 0) { Tavle.YIELD_CPU(); continue; }
-            if (입력 == 10 && 앞줄) { 앞줄 = false; continue; }
-            앞줄 = 입력 == 13;
-            if (입력 >= '1' && 입력 <= '5') { merkt_område_VALUE = 입력 - '1'; 입력 = 13; }
-            if (입력 == 't' || 입력 == 'T') { 명령해석기.Terminal(false); return; }
-            if (입력 == 'q' || 입력 == 'Q' || 입력 == 27) break;
-            if (입력 == 9 || 입력 == 'j') {
+            int Inndata = Tavle.직렬읽기();
+            if (Inndata < 0) { Tavle.YIELD_CPU(); continue; }
+            if (Inndata == 10 && 앞줄) { 앞줄 = false; continue; }
+            앞줄 = Inndata == 13;
+            if (Inndata >= '1' && Inndata <= '5') { merkt_område_VALUE = Inndata - '1'; Inndata = 13; }
+            if (Inndata == 't' || Inndata == 'T') { 명령해석기.Terminal(false); return; }
+            if (Inndata == 'q' || Inndata == 'Q' || Inndata == 27) break;
+            if (Inndata == 9 || Inndata == 'j') {
                 merkt_område_VALUE = (merkt_område_VALUE + 1) % 5; 그리기(merkt_område_VALUE, status_VALUE); 단말.Skriv("GUI FOCUS "); 단말.수(merkt_område_VALUE); 단말.문자(10);
-            } else if (입력 == 13 || 입력 == 10) {
+            } else if (Inndata == 13 || Inndata == 10) {
                 if (merkt_område_VALUE == 4) { 명령해석기.Terminal(false); return; }
                 int forretningsmål;
                 if (merkt_område_VALUE < 2) forretningsmål = Tavle.køyre_brukar_app(merkt_område_VALUE == 0 ? 0 : 9);

@@ -84,7 +84,7 @@ def Futtatás():
             Szöveg = felület('./인사.jar 세상')
             assert 'JAR végrehajt_parancs: 세상' in Szöveg and 'exit 0' in Szöveg, Szöveg
             ellenőrzés_jelent['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct adat { int szám; double 비율; };\nint SUM_ÉRTÉK(int n) { return n ? n + SUM_ÉRTÉK(n-1) : 0; }\nint main(void) { struct adat ÉRTÉK = {SUM_ÉRTÉK(10), 1.25}; if (ÉRTÉK.szám != 55 || ÉRTÉK.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = készít_Fájl("cc.txt", 읽고쓰기 | 없으면만들기 | vág_Tartalom, 0600); if (문서 < 0) return 1; ír_Fájl_adat(문서, 인사, sizeof(인사)-1); bezár_Fájl(문서); ír_Fájl_adat(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct adat { int szám; double 비율; };\nint SUM_ÉRTÉK(int n) { return n ? n + SUM_ÉRTÉK(n-1) : 0; }\nint main(void) { struct adat ÉRTÉK = {SUM_ÉRTÉK(10), 1.25}; if (ÉRTÉK.szám != 55 || ÉRTÉK.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int Dokumentáció = készít_Fájl("cc.txt", 읽고쓰기 | 없으면만들기 | vág_Tartalom, 0600); if (Dokumentáció < 0) return 1; ír_Fájl_adat(Dokumentáció, 인사, sizeof(인사)-1); bezár_Fájl(Dokumentáció); ír_Fájl_adat(1, 인사, sizeof(인사)-1); return 0; }\n'
             fájlátvitel_ismerős.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             Szöveg = felület('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in Szöveg and 'exit 0' in Szöveg, Szöveg
             Szöveg = felület('run 한글.elf'); assert 'CC NATIVE PASS' in Szöveg and 'exit 0' in Szöveg, Szöveg

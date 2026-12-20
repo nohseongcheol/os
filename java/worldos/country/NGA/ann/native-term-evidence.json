@@ -38,5 +38,144 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Onineen̄",
+      "오류": "Nlilọ",
+      "파일": "Failu",
+      "도구": "Nroon̄",
+      "취소": "Gwak",
+      "색": "Unwen",
+      "설명": "Ike_îkupbe",
+      "암호": "Ikọ_atafia",
+      "언어": "Usem",
+      "넷째": "òsô_ínî",
+      "다섯째": "òsô_gò",
+      "둘": "íbà",
+      "둘째": "òsô_íbà",
+      "셋째": "òsô_ítá",
+      "첫째": "àdàsí",
+      "하나": "gê",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_언어": "test_Usem"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "넷째": [
+      "òsô ínî",
+      "number-tables/obolo.htm"
+    ],
+    "다섯째": [
+      "òsô gò",
+      "number-tables/obolo.htm"
+    ],
+    "도구": [
+      "Nroon̄",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "íbà",
+      "number-tables/obolo.htm"
+    ],
+    "둘째": [
+      "òsô íbà",
+      "number-tables/obolo.htm"
+    ],
+    "색": [
+      "Unwen",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "Ike îkupbe",
+      "mw/listfiles_description"
+    ],
+    "셋째": [
+      "òsô ítá",
+      "number-tables/obolo.htm"
+    ],
+    "암호": [
+      "Ikọ-atafia",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Usem",
+      "mw/pagelang-language"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "àdàsí",
+      "number-tables/obolo.htm"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "gê",
+      "number-tables/obolo.htm"
+    ]
+  },
+  "dictionary_sources": {
+    "number-tables/obolo.htm": {
+      "language": "Obolo",
+      "sha256": "5e9bafa356843b6af80233a3b979d4fe50676dd5f149d5a6f32b180935740d9e",
+      "url": "https://www.omniglot.com/language/numbers/obolo.htm"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_Usem",
+      "subject_role": "언어",
+      "attestation": [
+        "Usem",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

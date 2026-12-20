@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import 한국어.자바.*;
+import 한국어.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -15,15 +15,15 @@ public class 통합시험 {
     interface 값 { long 읽기(); }
     static class 부모 { protected long 값 = 42; }
     static class 자식 extends 부모 implements 값 { public long 읽기() { return 값; } }
-    private static void 확인(boolean 조건, String 이름) {
-        if (!조건) throw new AssertionError(이름);
-        System.out.println("PASS " + 이름);
+    private static void 확인(boolean 조건, String цӏэ) {
+        if (!조건) throw new AssertionError(цӏэ);
+        System.out.println("PASS " + цӏэ);
     }
     public static void main(String[] 인수) throws Exception {
         String 글 = "한글 日本語 العربية हिन्दी 😀";
-        Path 저장 = Path.of(System.getProperty("user.home"), "검증자료.txt");
-        파일.쓰기(저장, 글);
-        확인(파일.읽기(저장).equals(글), "UTF8_FILE");
+        Path Гъэпыт = Path.of(System.getProperty("user.home"), "검증자료.txt");
+        파일.쓰기(Гъэпыт, 글);
+        확인(파일.읽기(Гъэпыт).equals(글), "UTF8_FILE");
         확인(문자.코드포인트수("한😀") == 2, "UNICODE");
         확인(문자.정규화("\u1100\u1161").equals("가"), "NORMALIZATION");
         값 객체 = new 자식();
@@ -59,10 +59,10 @@ public class 통합시험 {
                 JTextArea 글상자 = new JTextArea(글);
                 글상자.setFont(글꼴);
                 JFrame 창 = 화면.창("그래픽 검증", 글상자, 800, 240);
-                BufferedImage 그림 = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
-                Graphics2D 붓 = 그림.createGraphics();
+                BufferedImage сурэт = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
+                Graphics2D 붓 = сурэт.createGraphics();
                 창.paint(붓); 붓.dispose();
-                try { javax.imageio.ImageIO.write(그림, "png", Path.of(System.getProperty("user.home"), "그래픽시험.png").toFile()); }
+                try { javax.imageio.ImageIO.write(сурэт, "png", Path.of(System.getProperty("user.home"), "그래픽시험.png").toFile()); }
                 catch (IOException 오류) { throw new UncheckedIOException(오류); }
                 창.dispose();
                 확인(글상자.getText().equals(글), "SWING");

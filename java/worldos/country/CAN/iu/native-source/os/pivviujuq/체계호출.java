@@ -5,7 +5,7 @@ public final class 체계호출 {
 
     static int array_takininga(int turaarut) {
         if (!실행관리.Nakatigat(turaarut, 4)) return -14;
-        int takininga_atuutilik = 실행관리.수(turaarut);
+        int takininga_atuutilik = 실행관리.ᓈᓴᐅᑦ(turaarut);
         if (takininga_atuutilik < 0 || takininga_atuutilik > (실행관리.atuqtuq_isulittuq - turaarut - 4) / 4) return -14;
         return takininga_atuutilik;
     }
@@ -38,7 +38,7 @@ public final class 체계호출 {
             int takininga_atuutilik = array_takininga(가);
             if (takininga_atuutilik < 0) return takininga_atuutilik;
             if (takininga_atuutilik > 4096) return -90;
-            for (int immikkuuqtuq_atuutilik = 0; immikkuuqtuq_atuutilik < takininga_atuutilik; immikkuuqtuq_atuutilik++) 문자단말.문자(실행관리.수(가 + 4 + immikkuuqtuq_atuutilik * 4) & 65535);
+            for (int immikkuuqtuq_atuutilik = 0; immikkuuqtuq_atuutilik < takininga_atuutilik; immikkuuqtuq_atuutilik++) 문자단말.문자(실행관리.ᓈᓴᐅᑦ(가 + 4 + immikkuuqtuq_atuutilik * 4) & 65535);
             return takininga_atuutilik;
         }
         if (nalunaiqsimavik == 2) return 실행관리.인수수;
@@ -48,7 +48,7 @@ public final class 체계호출 {
             int takininga_atuutilik = array_takininga(라);
             if (takininga_atuutilik < 0) return takininga_atuutilik;
             if (마 < 0 || 마 > takininga_atuutilik || 마 > 1024) return -90;
-            for (int 위치 = 0; 위치 < 마; 위치++) 임시자료[위치] = 실행관리.수(라 + 4 + 위치 * 4) & 255;
+            for (int 위치 = 0; 위치 < 마; 위치++) 임시자료[위치] = 실행관리.ᓈᓴᐅᑦ(라 + 4 + 위치 * 4) & 255;
             return 통신망.nassiutili(가, 나, 다, 임시자료, 마);
         }
         if (nalunaiqsimavik == 12) {
@@ -72,8 +72,8 @@ public final class 체계호출 {
             if (atiq_anininga < 0 || titiqqat_anininga < 0) return -14;
             if (atiq_anininga < 1 || atiq_anininga > 64) return -22;
             int takininga_atuutilik = 0;
-            while (takininga_atuutilik < atiq_anininga && 실행관리.수(가 + 4 + takininga_atuutilik * 4) != 0) {
-                puigujjaikkut_inikkuvik.atiq[takininga_atuutilik] = 실행관리.수(가 + 4 + takininga_atuutilik * 4);
+            while (takininga_atuutilik < atiq_anininga && 실행관리.ᓈᓴᐅᑦ(가 + 4 + takininga_atuutilik * 4) != 0) {
+                puigujjaikkut_inikkuvik.atiq[takininga_atuutilik] = 실행관리.ᓈᓴᐅᑦ(가 + 4 + takininga_atuutilik * 4);
                 takininga_atuutilik++;
             }
             if (!puigujjaikkut_inikkuvik.qaujigiarli_atiq(puigujjaikkut_inikkuvik.atiq, takininga_atuutilik)) return -22;
@@ -83,12 +83,12 @@ public final class 체계호출 {
                 int anininga = puigujjaikkut_inikkuvik.anininga_Titiqpalliagaq[ini];
                 if (anininga > titiqqat_anininga) return -90;
                 int turaarut = sunakkutaaq_atuutilik.ini_puigujjaikkut() + ini * puigujjaikkut_inikkuvik.최대크기;
-                for (int 수 = 0; 수 < anininga; 수++) 실행관리.수쓰기(나 + 4 + 수 * 4, sunakkutaaq_atuutilik.기억읽기(turaarut + 수));
+                for (int ᓈᓴᐅᑦ = 0; ᓈᓴᐅᑦ < anininga; ᓈᓴᐅᑦ++) 실행관리.수쓰기(나 + 4 + ᓈᓴᐅᑦ * 4, sunakkutaaq_atuutilik.기억읽기(turaarut + ᓈᓴᐅᑦ));
                 return anininga;
             }
             if (다 < 0 || 다 > titiqqat_anininga) return -22;
             if (다 > puigujjaikkut_inikkuvik.최대크기) return -90;
-            for (int 수 = 0; 수 < 다; 수++) puigujjaikkut_inikkuvik.aaqqigiarli_atuutilik[수] = 실행관리.수(나 + 4 + 수 * 4) & 255;
+            for (int ᓈᓴᐅᑦ = 0; ᓈᓴᐅᑦ < 다; ᓈᓴᐅᑦ++) puigujjaikkut_inikkuvik.aaqqigiarli_atuutilik[ᓈᓴᐅᑦ] = 실행관리.ᓈᓴᐅᑦ(나 + 4 + ᓈᓴᐅᑦ * 4) & 255;
             return puigujjaikkut_inikkuvik.tuqqurli_atuutilik(puigujjaikkut_inikkuvik.atiq, takininga_atuutilik, puigujjaikkut_inikkuvik.aaqqigiarli_atuutilik, 다);
         }
         return -38;

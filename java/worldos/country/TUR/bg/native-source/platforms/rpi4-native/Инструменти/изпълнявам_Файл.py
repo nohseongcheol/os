@@ -30,7 +30,7 @@ def Стартиране():
     if област_стойност not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         анализатор.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(аргумент_масив.arguments) > 7 or any(len(низ_данни.encode('utf-8')) > 255 or '\n' in низ_данни or '\r' in низ_данни for низ_данни in аргумент_масив.arguments):
-        анализатор.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        анализатор.error('인수는 максимум 7개, 각각 UTF-8 255바이트 이하입니다.')
     Опции = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if аргумент_масив.vnc: Опции += ['-vnc', аргумент_масив.vnc]
     Процес = subprocess.Popen(Команда() + Опции, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
@@ -40,8 +40,8 @@ def Стартиране():
         while маркер not in 출력결과:
             if time.monotonic() > прекратяване_на_повикването_Изместване: raise RuntimeError('UART timeout: ' + 출력결과.decode('utf-8', 'replace'))
             for 누름값, _ in свързан_елемент_за_избор.select(0.1):
-                조각 = 누름값.fileobj.read(4096)
-                if 조각: 출력결과.extend(조각)
+                отломък = 누름값.fileobj.read(4096)
+                if отломък: 출력결과.extend(отломък)
             if b'PANIC:' in 출력결과 or b'FAIL ' in 출력결과: raise RuntimeError(출력결과.decode('utf-8', 'replace'))
             if Процес.poll() is not None: raise RuntimeError('QEMU exited: ' + 출력결과.decode('utf-8', 'replace'))
         return bytes(출력결과)
@@ -64,7 +64,7 @@ def Стартиране():
         Файл_Списък = [(개수, местоназначение_данни) for 개수, местоназначение_данни in Файл_Списък if 개수 != Име] + [(Име, данни)]
         for качвам_препратка_към_клетка, качвам_данни in Файл_Списък:
             if len(качвам_данни) > 16384 or len(качвам_препратка_към_клетка.encode('utf-8')) > 63 or '\n' in качвам_препратка_към_клетка or '\r' in качвам_препратка_към_клетка:
-                raise ValueError('добавям_запис 파일의 Име/Размер 제한 초과: ' + качвам_препратка_към_клетка)
+                raise ValueError('добавям_запис 파일의 Име/Размер Ограничение 초과: ' + качвам_препратка_към_клетка)
             изпращам('load ' + shlex.quote(качвам_препратка_към_клетка), b'hex> ')
             for 순번 in range(0, len(качвам_данни), 64): изпращам(качвам_данни[순번:순번+64].hex(), b'hex> ')
             if b'LOADED' not in изпращам('.'): raise RuntimeError('upload failed: ' + качвам_препратка_към_клетка)

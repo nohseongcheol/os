@@ -18,15 +18,15 @@ public final class 입력관리자 {
     }
 
     public synchronized void 키누름(int bọ́tìnnì_détà) {
-        넣기(new 입력사건(입력사건.종류.키누름, bọ́tìnnì_détà & 0xff, 0));
+        넣기(new 입력사건(입력사건.ẹka.키누름, bọ́tìnnì_détà & 0xff, 0));
     }
 
     public synchronized void 키놓음(int bọ́tìnnì_détà) {
-        넣기(new 입력사건(입력사건.종류.키놓음, bọ́tìnnì_détà & 0xff, 0));
+        넣기(new 입력사건(입력사건.ẹka.키놓음, bọ́tìnnì_détà & 0xff, 0));
     }
 
     public synchronized void 쥐이동(int 가로, int 세로) {
-        넣기(new 입력사건(입력사건.종류.쥐이동, 가로, 세로));
+        넣기(new 입력사건(입력사건.ẹka.쥐이동, 가로, 세로));
     }
 
     public synchronized 입력사건 다음사건() {

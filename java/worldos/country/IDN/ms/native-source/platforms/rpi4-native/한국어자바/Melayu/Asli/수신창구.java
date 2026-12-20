@@ -20,8 +20,8 @@ public final class 수신창구 {
         catch (RuntimeException RALAT) { throw tukar_pengecualian.laksanakan_perintah(RALAT); }
     }
     public int nombor_port() { return 표준창구.getLocalPort(); }
-    public void TIMEOUT(int 밀리초) throws I_O_pengecualian {
-        try { 표준창구.setSoTimeout(밀리초);
+    public void TIMEOUT(int milisaat) throws I_O_pengecualian {
+        try { 표준창구.setSoTimeout(milisaat);
         } catch (java.io.IOException RALAT) { throw tukar_pengecualian.I_O(RALAT); }
         catch (RuntimeException RALAT) { throw tukar_pengecualian.laksanakan_perintah(RALAT); }
     }

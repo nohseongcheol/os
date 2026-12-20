@@ -16,7 +16,7 @@ int 화면보임(int tulajdonos_objektum){if(tulajdonos_objektum<0||tulajdonos_o
 void 화면초기화(int tulajdonos_objektum){memset(요소들[tulajdonos_objektum],0,sizeof(요소들[tulajdonos_objektum]));bejegyzés_DARAB[tulajdonos_objektum]=첫항목[tulajdonos_objektum]=Szűrt[tulajdonos_objektum]=긴부호없는값[tulajdonos_objektum]=0;}
 static void Pozíció(int tulajdonos_objektum,widget_Állapot *너비값,int *x_koordináta,int *Y_koordináta){*x_koordináta=너비값->x_koordináta;*Y_koordináta=너비값->Y_koordináta;int adat_pozíció=너비값->szülő;for(int cikk_DARAB=0;adat_pozíció&&cikk_DARAB<32;cikk_DARAB++){widget_Állapot *위쪽=elem_ÉRTÉK(tulajdonos_objektum,adat_pozíció);if(!위쪽)break;*x_koordináta+=위쪽->x_koordináta;*Y_koordináta+=위쪽->Y_koordináta+(위쪽->terület_ÉRTÉK==1?30:0);adat_pozíció=위쪽->szülő;}}
 static int 표시됨(int tulajdonos_objektum,widget_Állapot *너비값){for(int cikk_DARAB=0;cikk_DARAB<32;cikk_DARAB++){if(!너비값->보이는지)return 0;if(너비값->terület_ÉRTÉK==1)return 1;너비값=elem_ÉRTÉK(tulajdonos_objektum,너비값->szülő);if(!너비값)return 0;}return 0;}
-static void Szöveg(int x_koordináta,int Y_koordináta,widget_Állapot *너비값,int 최대값,unsigned 색상,unsigned 배경색){int aktuális_pozíció=0;for(unsigned 순번=0;순번<너비값->hossz_ÉRTÉK;순번++){unsigned karakterkódolás=너비값->Szöveg[순번],너비=karakterkódolás>=256?16:8;if(aktuális_pozíció+(int)너비>최대값)break;Terminál_betűkép(x_koordináta+aktuális_pozíció,Y_koordináta,karakterkódolás,색상,배경색);aktuális_pozíció+=너비;}}
+static void Szöveg(int x_koordináta,int Y_koordináta,widget_Állapot *너비값,int 최대값,unsigned 색상,unsigned 배경색){int aktuális_pozíció=0;for(unsigned 순번=0;순번<너비값->hossz_ÉRTÉK;순번++){unsigned karakterkódolás=너비값->Szöveg[순번],szélesség=karakterkódolás>=256?16:8;if(aktuális_pozíció+(int)szélesség>최대값)break;Terminál_betűkép(x_koordináta+aktuális_pozíció,Y_koordináta,karakterkódolás,색상,배경색);aktuális_pozíció+=szélesség;}}
 void 화면다시그림(int tulajdonos_objektum){
     if(!화면보임(tulajdonos_objektum))return;
     for(int feldolgozás_rendel=1;feldolgozás_rendel<=5;feldolgozás_rendel++)for(int 순번=0;순번<32;순번++){
@@ -64,7 +64,7 @@ int 화면호출(int tulajdonos_objektum,unsigned Művelet,int azonosító_ÉRT�
     if(!너비값)return -9;
     int 이전표시=표시됨(tulajdonos_objektum,너비값);
     if(Művelet==1){int 바탕너비=보드화면너비(),바탕높이=보드화면높이();if(첫째값<0||MPERC_ÉRTÉK<0||kódpont<1||cél_adat<1||첫째값>바탕너비||MPERC_ÉRTÉK>바탕높이||kódpont>바탕너비-첫째값||cél_adat>바탕높이-MPERC_ÉRTÉK)return -22;너비값->x_koordináta=첫째값;너비값->Y_koordináta=MPERC_ÉRTÉK;너비값->너비값=kódpont;너비값->높이값=cél_adat;너비값->kézi_Navigáció=1;}
-    else if(Művelet==2){widget_Állapot *gyermek=elem_ÉRTÉK(tulajdonos_objektum,첫째값);if(!gyermek||gyermek==너비값||gyermek->terület_ÉRTÉK==1)return -22;int adat_pozíció=azonosító_ÉRTÉK;for(int 깊이=0;adat_pozíció&&깊이<32;깊이++){if(adat_pozíció==첫째값)return -22;widget_Állapot *위쪽=elem_ÉRTÉK(tulajdonos_objektum,adat_pozíció);adat_pozíció=위쪽?위쪽->szülő:0;}gyermek->szülő=azonosító_ÉRTÉK;if(!gyermek->kézi_Navigáció){int 형제요소=0;for(int 순번=0;순번<32;순번++)if(&요소들[tulajdonos_objektum][순번]!=gyermek&&요소들[tulajdonos_objektum][순번].szülő==azonosító_ÉRTÉK)형제요소++;gyermek->Y_koordináta=16+형제요소*36;}}
+    else if(Művelet==2){widget_Állapot *gyermek=elem_ÉRTÉK(tulajdonos_objektum,첫째값);if(!gyermek||gyermek==너비값||gyermek->terület_ÉRTÉK==1)return -22;int adat_pozíció=azonosító_ÉRTÉK;for(int Mélység=0;adat_pozíció&&Mélység<32;Mélység++){if(adat_pozíció==첫째값)return -22;widget_Állapot *위쪽=elem_ÉRTÉK(tulajdonos_objektum,adat_pozíció);adat_pozíció=위쪽?위쪽->szülő:0;}gyermek->szülő=azonosító_ÉRTÉK;if(!gyermek->kézi_Navigáció){int 형제요소=0;for(int 순번=0;순번<32;순번++)if(&요소들[tulajdonos_objektum][순번]!=gyermek&&요소들[tulajdonos_objektum][순번].szülő==azonosító_ÉRTÉK)형제요소++;gyermek->Y_koordináta=16+형제요소*36;}}
     else if(Művelet==3)너비값->보이는지=첫째값!=0;
     else if(Művelet==4)너비값->보이는지=0;
     else if(Művelet==7)너비값->Navigáció_Policy=첫째값;
@@ -74,3 +74,11 @@ int 화면호출(int tulajdonos_objektum,unsigned Művelet,int azonosító_ÉRT�
     if(이전표시||표시됨(tulajdonos_objektum,너비값))fal_Terminál(3);return 0;
 }
 int 화면글(int tulajdonos_objektum,int azonosító_ÉRTÉK,const uint32_t *adat,unsigned cikk_DARAB){widget_Állapot *너비값=elem_ÉRTÉK(tulajdonos_objektum,azonosító_ÉRTÉK);if(!너비값)return -9;if(cikk_DARAB>127)return -22;for(unsigned 순번=0;순번<cikk_DARAB;순번++){unsigned karakterkódolás=adat[순번];if(karakterkódolás>0x10ffff||(karakterkódolás>=0xd800&&karakterkódolás<=0xdfff))return -22;}for(unsigned 순번=0;순번<cikk_DARAB;순번++)너비값->Szöveg[순번]=adat[순번];너비값->hossz_ÉRTÉK=cikk_DARAB;if(표시됨(tulajdonos_objektum,너비값))fal_Terminál(3);return 0;}
+
+extern __typeof__(화면가리킴) gui_pointer __attribute__((alias("화면가리킴")));
+extern __typeof__(화면글) gui_text __attribute__((alias("화면글")));
+extern __typeof__(화면누름) gui_key __attribute__((alias("화면누름")));
+extern __typeof__(화면다시그림) gui_redraw __attribute__((alias("화면다시그림")));
+extern __typeof__(화면보임) gui_visible __attribute__((alias("화면보임")));
+extern __typeof__(화면초기화) gui_reset __attribute__((alias("화면초기화")));
+extern __typeof__(화면호출) gui_call __attribute__((alias("화면호출")));

@@ -11,14 +11,14 @@ import java.util.*;
 /** Local-language Java entry points into the real JDK/Linux implementation. */
 public final class SystemCalls {
     private SystemCalls() { }
-    public static RandomAccessFile Ṣi(String path, String mode) throws IOException {
-        return new RandomAccessFile(path, mode);
+    public static RandomAccessFile Ṣi(String ọ̀nà, String mode) throws IOException {
+        return new RandomAccessFile(ọ̀nà, mode);
     }
-    public static int Kàá(RandomAccessFile Fáìlì, byte[] data) throws IOException {
-        return Fáìlì.read(data);
+    public static int Kàá(RandomAccessFile Fáìlì, byte[] détà) throws IOException {
+        return Fáìlì.read(détà);
     }
-    public static void Kọ(RandomAccessFile Fáìlì, byte[] data) throws IOException {
-        Fáìlì.write(data);
+    public static void Kọ(RandomAccessFile Fáìlì, byte[] détà) throws IOException {
+        Fáìlì.write(détà);
     }
     public static void seek(RandomAccessFile Fáìlì, long position) throws IOException {
         Fáìlì.seek(position);
@@ -29,11 +29,11 @@ public final class SystemCalls {
     public static void Ti(RandomAccessFile Fáìlì) throws IOException {
         Fáìlì.close();
     }
-    public static void Yọkúrò(String path) throws IOException {
-        Files.delete(Paths.get(path));
+    public static void Yọkúrò(String ọ̀nà) throws IOException {
+        Files.delete(Paths.get(ọ̀nà));
     }
-    public static long Ìwọ̀n(String path) throws IOException {
-        return Files.size(Paths.get(path));
+    public static long Ìwọ̀n(String ọ̀nà) throws IOException {
+        return Files.size(Paths.get(ọ̀nà));
     }
     public static Socket Darapọ̀(String address, int port) throws IOException {
         return new Socket(address, port);
@@ -41,8 +41,8 @@ public final class SystemCalls {
     public static DatagramSocket datagram(int port) throws SocketException {
         return new DatagramSocket(port);
     }
-    public static Thread thread(Runnable action) {
-        Thread thread = new Thread(action);
+    public static Thread thread(Runnable ìṣe) {
+        Thread thread = new Thread(ìṣe);
         thread.start();
         return thread;
     }

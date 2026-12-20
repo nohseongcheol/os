@@ -4,6 +4,6 @@ package 한국어.자체;
 /** 한국어로 선언·던지기·잡기를 할 수 있는 қатор_ҳифз_кардан_нокомӣ. */
 public class қатор_ҳифз_кардан_нокомӣ extends java.lang.ArrayStoreException {
     public қатор_ҳифз_кардан_нокомӣ() { super(); }
-    public қатор_ҳифз_кардан_нокомӣ(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public қатор_ҳифз_кардан_нокомӣ(String Тавсифот) { super(Тавсифот); }
+    public String Тавсифот() { return getMessage(); }
 }

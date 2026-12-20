@@ -54,8 +54,8 @@ def Kjør_2():
         with bro_Type(portnummer,hente=True,gjest_e_post=ipTestText('10.0.2.20'),vert_e_post='127.0.0.2') as bro_VERDI:
             Prosess_VERDI=subprocess.Popen(Kommando()+['-display','none','-monitor','none','-serial','stdio','-qmp','unix:{},server=on,wait=off'.format(kontroll_bane)]+bro_VERDI.전달인수(),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0,start_new_session=True)
             VELG_vare=selectors.DefaultSelector();VELG_vare.register(Prosess_VERDI.stdout,selectors.EVENT_READ)
-            def motta(vise_VERDI_487749b8,Kjør_2=0,제한=45):
-                끝=time.monotonic()+제한
+            def motta(vise_VERDI_487749b8,Kjør_2=0,Grense=45):
+                끝=time.monotonic()+Grense
                 while vise_VERDI_487749b8 not in LOG_POST[Kjør_2:]:
                     if time.monotonic()>끝 or Prosess_VERDI.poll() is not None:raise AssertionError('Missing '+repr(vise_VERDI_487749b8)+'\n'+LOG_POST[Kjør_2:].decode('utf-8','replace'))
                     for tast_VERDI,_ in VELG_vare.select(.1):

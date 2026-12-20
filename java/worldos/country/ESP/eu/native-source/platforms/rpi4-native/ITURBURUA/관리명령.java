@@ -15,7 +15,7 @@ public final class 관리명령 {
         if (INDIZE==10) return "poweroff";
         return "help";
     }
-    static String 설명(int INDIZE) {
+    static String Deskribapena(int INDIZE) {
         if (INDIZE==0) return "IPv4 settings: address, netmask, gateway";
         if (INDIZE==1) return "IPv4 interface and route tools";
         if (INDIZE==2) return "ICMP echo and round-trip time";

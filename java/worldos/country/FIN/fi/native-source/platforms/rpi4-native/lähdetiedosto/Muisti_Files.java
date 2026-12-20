@@ -1,7 +1,7 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 /** RAM tiedoston_nimi 64개, 파일당 16384바이트, 서술자 16개. 모든 data/정책은 Java에 있다.
  * 호출 도중 양보하지 않으므로 현재의 단일 코어 협력식 작업 사이에서 원자적이다.
- * 디스크 저장이나 POSIX 전체 구현을 뜻하지 않는다. 음수 반환은 VIRHE 번호다.
+ * 디스크 저장이나 POSIX 전체 구현을 뜻하지 않는다. Negatiivinen 반환은 VIRHE 번호다.
  */
 public final class Muisti_Files {
     static final int Tiedosto_LASKE = 64;
@@ -37,19 +37,19 @@ public final class Muisti_Files {
         polku_2[INDEKSI] = ARVO; return 0;
     }
     static int ETSI_merkintä() {
-        for (int Tiedosto_INDEKSI = 0; Tiedosto_INDEKSI < Tiedosto_LASKE; Tiedosto_INDEKSI++) if (이름길이[Tiedosto_INDEKSI] > 0 && 이름길이[Tiedosto_INDEKSI] == Canonical_kesto && 접두(Nimi, Tiedosto_INDEKSI * 64, 이름길이[Tiedosto_INDEKSI], Canonical_ARVO, Canonical_kesto)) return Tiedosto_INDEKSI;
+        for (int Tiedosto_INDEKSI = 0; Tiedosto_INDEKSI < Tiedosto_LASKE; Tiedosto_INDEKSI++) if (이름길이[Tiedosto_INDEKSI] > 0 && 이름길이[Tiedosto_INDEKSI] == Canonical_kesto && Etuliite(Nimi, Tiedosto_INDEKSI * 64, 이름길이[Tiedosto_INDEKSI], Canonical_ARVO, Canonical_kesto)) return Tiedosto_INDEKSI;
         return -1;
     }
-    public static int Avaa(int 플래그) {
-        if (polku_kesto == 0 || (플래그 & ~0x6c3) != 0 || (플래그 & 3) == 3) return -22;
+    public static int Avaa(int Tunnisteet) {
+        if (polku_kesto == 0 || (Tunnisteet & ~0x6c3) != 0 || (Tunnisteet & 3) == 3) return -22;
         for (int Loop_INDEKSI = 0; Loop_INDEKSI < polku_kesto; Loop_INDEKSI++) if (polku_2[Loop_INDEKSI] == 0) return -22;
-        if ((플래그 & 0x200) != 0 && (플래그 & 3) == 0) return -22;
+        if ((Tunnisteet & 0x200) != 0 && (Tunnisteet & 3) == 0) return -22;
         int TULOS = normalisoida_ARVO(); if (TULOS < 0) return TULOS;
         if (ETSI_Directory(Canonical_kesto) >= 0) return -21;
         TULOS = sekki_pää(); if (TULOS < 0) return TULOS;
         int tiedoston_nimi = ETSI_merkintä();
-        if (tiedoston_nimi >= 0 && (플래그 & 0xc0) == 0xc0) return -17;
-        if (tiedoston_nimi < 0 && (플래그 & 0x40) == 0) return -2;
+        if (tiedoston_nimi >= 0 && (Tunnisteet & 0xc0) == 0xc0) return -17;
+        if (tiedoston_nimi < 0 && (Tunnisteet & 0x40) == 0) return -2;
         int 서술자 = -1;
         for (int Loop_INDEKSI = 0; Loop_INDEKSI < 16; Loop_INDEKSI++) if (käyttö_ARVO[Loop_INDEKSI] == 0) { 서술자 = Loop_INDEKSI; break; }
         if (서술자 < 0) return -24;
@@ -60,8 +60,8 @@ public final class Muisti_Files {
             for (int Loop_INDEKSI = 0; Loop_INDEKSI < Canonical_kesto; Loop_INDEKSI++) Nimi[tiedoston_nimi * 64 + Loop_INDEKSI] = Canonical_ARVO[Loop_INDEKSI];
             kesto_ARVO[tiedoston_nimi] = 0;
         }
-        if ((플래그 & 0x200) != 0) kesto_ARVO[tiedoston_nimi] = 0;
-        käyttö_ARVO[서술자] = 1; tavoite[서술자] = tiedoston_nimi; paikka[서술자] = 0; menetelmä_tila[서술자] = 플래그;
+        if ((Tunnisteet & 0x200) != 0) kesto_ARVO[tiedoston_nimi] = 0;
+        käyttö_ARVO[서술자] = 1; tavoite[서술자] = tiedoston_nimi; paikka[서술자] = 0; menetelmä_tila[서술자] = Tunnisteet;
         viite_LASKE[tiedoston_nimi]++;
         return 서술자 + 3;
     }
@@ -133,7 +133,7 @@ public final class Muisti_Files {
     public static int 공개파일크기(int INDEKSI) { return INDEKSI >= 0 && INDEKSI < Tiedosto_LASKE ? kesto_ARVO[INDEKSI] : -22; }
     static int[] Canonical_ARVO = new int[64], nykyinen_kohde = new int[64], Directory_nimi = new int[16 * 64], Directory_kesto = new int[16];
     static int Canonical_kesto, nykyinen_kesto;
-    static boolean 접두(int[] 이름들, int Suorita_2, int polku_ARVO, int[] etukamera_ARVO, int riviväli_polku) {
+    static boolean Etuliite(int[] 이름들, int Suorita_2, int polku_ARVO, int[] etukamera_ARVO, int riviväli_polku) {
         if (polku_ARVO < riviväli_polku) return false;
         for (int Loop_INDEKSI = 0; Loop_INDEKSI < riviväli_polku; Loop_INDEKSI++) if (이름들[Suorita_2 + Loop_INDEKSI] != etukamera_ARVO[Loop_INDEKSI]) return false;
         return true;
@@ -160,7 +160,7 @@ public final class Muisti_Files {
     }
     static int ETSI_Directory(int merkintä_LASKE) {
         if (merkintä_LASKE == 0) return 0;
-        for (int Loop_INDEKSI = 1; Loop_INDEKSI < 16; Loop_INDEKSI++) if (Directory_kesto[Loop_INDEKSI] == merkintä_LASKE && 접두(Directory_nimi, Loop_INDEKSI * 64, merkintä_LASKE, Canonical_ARVO, merkintä_LASKE)) return Loop_INDEKSI;
+        for (int Loop_INDEKSI = 1; Loop_INDEKSI < 16; Loop_INDEKSI++) if (Directory_kesto[Loop_INDEKSI] == merkintä_LASKE && Etuliite(Directory_nimi, Loop_INDEKSI * 64, merkintä_LASKE, Canonical_ARVO, merkintä_LASKE)) return Loop_INDEKSI;
         return -1;
     }
     static int sekki_pää() {
@@ -189,12 +189,12 @@ public final class Muisti_Files {
     public static int poistaa_Directory() {
         int 처리값 = normalisoida_ARVO(); if (처리값 < 0) return 처리값;
         int Directory_numero = ETSI_Directory(Canonical_kesto); if (Directory_numero < 0) return -2; if (Directory_numero == 0) return -16;
-        if (nykyinen_kesto == Canonical_kesto && 접두(nykyinen_kohde, 0, nykyinen_kesto, Canonical_ARVO, Canonical_kesto)) return -16;
+        if (nykyinen_kesto == Canonical_kesto && Etuliite(nykyinen_kohde, 0, nykyinen_kesto, Canonical_ARVO, Canonical_kesto)) return -16;
         for (int Loop_INDEKSI = 0; Loop_INDEKSI < Tiedosto_LASKE; Loop_INDEKSI++) {
-            if (이름길이[Loop_INDEKSI] > Canonical_kesto && 접두(Nimi, Loop_INDEKSI * 64, 이름길이[Loop_INDEKSI], Canonical_ARVO, Canonical_kesto) && Nimi[Loop_INDEKSI * 64 + Canonical_kesto] == '/') return -39;
+            if (이름길이[Loop_INDEKSI] > Canonical_kesto && Etuliite(Nimi, Loop_INDEKSI * 64, 이름길이[Loop_INDEKSI], Canonical_ARVO, Canonical_kesto) && Nimi[Loop_INDEKSI * 64 + Canonical_kesto] == '/') return -39;
         }
         for (int Loop_INDEKSI = 0; Loop_INDEKSI < 16; Loop_INDEKSI++) {
-            if (Directory_kesto[Loop_INDEKSI] > Canonical_kesto && 접두(Directory_nimi, Loop_INDEKSI * 64, Directory_kesto[Loop_INDEKSI], Canonical_ARVO, Canonical_kesto) && Directory_nimi[Loop_INDEKSI * 64 + Canonical_kesto] == '/') return -39;
+            if (Directory_kesto[Loop_INDEKSI] > Canonical_kesto && Etuliite(Directory_nimi, Loop_INDEKSI * 64, Directory_kesto[Loop_INDEKSI], Canonical_ARVO, Canonical_kesto) && Directory_nimi[Loop_INDEKSI * 64 + Canonical_kesto] == '/') return -39;
         }
         Directory_kesto[Directory_numero] = 0; return 0;
     }
@@ -208,27 +208,27 @@ public final class Muisti_Files {
         이름길이[원본번호] = Canonical_kesto; for (int Loop_INDEKSI = 0; Loop_INDEKSI < Canonical_kesto; Loop_INDEKSI++) Nimi[원본번호 * 64 + Loop_INDEKSI] = Canonical_ARVO[Loop_INDEKSI]; return 0;
     }
     static int merkintä_alku(int[] data_MATRIISI, int 시작점, int merkintä_LASKE) {
-        if (!접두(data_MATRIISI, 시작점, merkintä_LASKE, Canonical_ARVO, Canonical_kesto)) return -1;
+        if (!Etuliite(data_MATRIISI, 시작점, merkintä_LASKE, Canonical_ARVO, Canonical_kesto)) return -1;
         int alku_toimi = Canonical_kesto;
         if (alku_toimi > 0) { if (merkintä_LASKE <= alku_toimi || data_MATRIISI[시작점 + alku_toimi] != '/') return -1; alku_toimi++; }
         if (merkintä_LASKE <= alku_toimi) return -1;
         for (int Loop_INDEKSI = alku_toimi; Loop_INDEKSI < merkintä_LASKE; Loop_INDEKSI++) if (data_MATRIISI[시작점 + Loop_INDEKSI] == '/') return -1;
         return alku_toimi;
     }
-    static void nykyinen_kirjoitus() { 단말.문자('/'); for (int Loop_INDEKSI = 0; Loop_INDEKSI < nykyinen_kesto; Loop_INDEKSI++) Taulu.직렬쓰기(nykyinen_kohde[Loop_INDEKSI]); }
+    static void nykyinen_kirjoitus() { pääte.문자('/'); for (int Loop_INDEKSI = 0; Loop_INDEKSI < nykyinen_kesto; Loop_INDEKSI++) Taulu.직렬쓰기(nykyinen_kohde[Loop_INDEKSI]); }
     static int 경로목록() {
         int 처리값 = normalisoida_ARVO(); if (처리값 < 0) return 처리값;
         int Tiedosto_tavoite = ETSI_merkintä();
-        if (Tiedosto_tavoite >= 0) { for (int Loop_INDEKSI = 0; Loop_INDEKSI < Canonical_kesto; Loop_INDEKSI++) Taulu.직렬쓰기(Canonical_ARVO[Loop_INDEKSI]); 단말.Kirjoitus("  "); 단말.numero(kesto_ARVO[Tiedosto_tavoite]); 단말.Kirjoitus("tavu_ARVO(주기억 tiedoston_nimi)\n"); return 0; }
+        if (Tiedosto_tavoite >= 0) { for (int Loop_INDEKSI = 0; Loop_INDEKSI < Canonical_kesto; Loop_INDEKSI++) Taulu.직렬쓰기(Canonical_ARVO[Loop_INDEKSI]); pääte.Kirjoitus("  "); pääte.numero(kesto_ARVO[Tiedosto_tavoite]); pääte.Kirjoitus("tavu_ARVO(주기억 tiedoston_nimi)\n"); return 0; }
         if (ETSI_Directory(Canonical_kesto) < 0) return -2;
         for (int seuraava_ARVO = 1; seuraava_ARVO < 16; seuraava_ARVO++) if (Directory_kesto[seuraava_ARVO] > 0) {
             int alku_toimi = merkintä_alku(Directory_nimi, seuraava_ARVO * 64, Directory_kesto[seuraava_ARVO]); if (alku_toimi < 0) continue;
-            for (int Loop_INDEKSI = alku_toimi; Loop_INDEKSI < Directory_kesto[seuraava_ARVO]; Loop_INDEKSI++) Taulu.직렬쓰기(Directory_nimi[seuraava_ARVO * 64 + Loop_INDEKSI]); 단말.Kirjoitus("/\n");
+            for (int Loop_INDEKSI = alku_toimi; Loop_INDEKSI < Directory_kesto[seuraava_ARVO]; Loop_INDEKSI++) Taulu.직렬쓰기(Directory_nimi[seuraava_ARVO * 64 + Loop_INDEKSI]); pääte.Kirjoitus("/\n");
         }
         for (int Tiedosto_INDEKSI = 0; Tiedosto_INDEKSI < Tiedosto_LASKE; Tiedosto_INDEKSI++) if (이름길이[Tiedosto_INDEKSI] > 0) {
             int alku_toimi = merkintä_alku(Nimi, Tiedosto_INDEKSI * 64, 이름길이[Tiedosto_INDEKSI]); if (alku_toimi < 0) continue;
             for (int Loop_INDEKSI = alku_toimi; Loop_INDEKSI < 이름길이[Tiedosto_INDEKSI]; Loop_INDEKSI++) Taulu.직렬쓰기(Nimi[Tiedosto_INDEKSI * 64 + Loop_INDEKSI]);
-            단말.Kirjoitus("  "); 단말.numero(kesto_ARVO[Tiedosto_INDEKSI]); 단말.Kirjoitus("tavu_ARVO(주기억 tiedoston_nimi)\n");
+            pääte.Kirjoitus("  "); pääte.numero(kesto_ARVO[Tiedosto_INDEKSI]); pääte.Kirjoitus("tavu_ARVO(주기억 tiedoston_nimi)\n");
         }
         return 0;
     }

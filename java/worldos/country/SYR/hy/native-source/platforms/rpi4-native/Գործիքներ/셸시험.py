@@ -72,11 +72,11 @@ def Գործարկել():
             խեցի('echo recovered | wc -c','10\n')
             խեցի("python -c 'import jkoros; print(jkoros.read("+'"/작업/ծրագիր_f5044b9b.txt"'+"))'",'456','exit 0')
             խեցի('cd /; javac Hello.java','Compiled:','exit 0')
-            խեցի('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in Ֆայլ('/작업/자바.txt')
+            խեցի('java Hello > /작업/Ջավա.txt'); assert '안녕하세요'.encode() in Ֆայլ('/작업/Ջավա.txt')
             խեցի('cd 작업; echo "echo script > 실행결과" > Հրահանգ.sh; echo "false || echo recovered >> 실행결과" >> Հրահանգ.sh; sh Հրահանգ.sh')
             assert Ֆայլ('실행결과')==b'script\nrecovered\n'
             խեցի('rm 실행결과; echo "exit 7" > Ելք_ծրագիր.sh; sh Ելք_ծրագիր.sh; echo $?','7\n')
-            խեցի('rm Ելք_ծրագիր.sh Հրահանգ.sh ծրագիր_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            խեցի('rm Ելք_ծրագիր.sh Հրահանգ.sh ծրագիր_f5044b9b.txt Ջավա.txt 인사.txt; cd /; rmdir 작업')
             վավերացում_զեկույց['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             խեցի('echo history-proof','history-proof')
             չափ=ուղարկել(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert չափ.count('history-proof')>=2, չափ

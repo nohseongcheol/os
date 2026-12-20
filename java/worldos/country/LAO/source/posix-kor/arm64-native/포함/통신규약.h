@@ -14,7 +14,7 @@ struct pk_in_addr { uint32_t s_addr; };
 struct pk_sockaddr_in { uint16_t sin_family, sin_port; struct pk_in_addr sin_addr; unsigned char sin_zero[8]; };
 
 /* 한국어 자료형은 ມາກໂຄຣ_ຄ່າ 별칭이 아닌 독립된 구조체다.
- * ອີເມວ(住所)는 도착할 곳, 갈래는 ອີເມວ ລະບົບປະຕິບັດການ_ຄ່າ, 전문(電文)은 경계 있는 통신 자료다. */
+ * ອີເມວ(住所)는 도착할 곳, 갈래는 ອີເມວ ລະບົບປະຕິບັດການ_ຄ່າ, 전문(電文)은 경계 있는 ການຕິດຕໍ່ 자료다. */
 enum ເຄືອຂ່າຍ_ຄ່າຄົງທີ່ {
     ຄລາວ_ຄອບຄົວ = 2, ສະຕຣີມ_ເຄືອຂ່າຍ = 1, 전문통신 = 2,
     흐름전송규약 = 6, 전문전송규약 = 17,
@@ -46,14 +46,14 @@ int ເຊື່ອມຕໍ່_ເຄືອຂ່າຍ(int 종단, const struc
 int 통신연결기다리기(int 종단, int 대기수);
 int ຕອບຮັບ_ການ_ເຊື່ອມ_ຕໍ່_ເຄືອ_ຂ່າຍ(int 종단, struct 통신주소 *ອີເມວ, 통신주소길이형 *ຄວາມຍາວ_ຄ່າ);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
+int pk_connect(int fd, const struct pk_sockaddr *ອີເມວ, pk_socklen_t ຄວາມຍາວ_ຄ່າ);
 int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_accept(int fd, struct pk_sockaddr *ອີເມວ, pk_socklen_t *ຄວາມຍາວ_ຄ່າ);
+int pk_socket(int ອີເມວ_ຄອບຄົວ, int type, int ໂອນ_ຫຼັກການ);
+int pk_bind(int fd, const struct pk_sockaddr *ອີເມວ, pk_socklen_t ຄວາມຍາວ_ຄ່າ);
+intptr_t pk_sendto(int fd, const void *ຂໍ້ມູນ, size_t count, int ການຕັ້ງຄ່າ, const struct pk_sockaddr *ອີເມວ, pk_socklen_t ຄວາມຍາວ_ຄ່າ);
+intptr_t pk_recvfrom(int fd, void *ຂໍ້ມູນ, size_t count, int ການຕັ້ງຄ່າ, struct pk_sockaddr *ອີເມວ, pk_socklen_t *ຄວາມຍາວ_ຄ່າ);
+int pk_getsockname(int fd, struct pk_sockaddr *ອີເມວ, pk_socklen_t *ຄວາມຍາວ_ຄ່າ);
 #ifdef __cplusplus
 }
 #endif

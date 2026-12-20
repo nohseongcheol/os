@@ -9,17 +9,17 @@ import java.util.regex.*;
 /** Java icyiciro_agaciro_55654bf1 파일에서 독립 ARM64 커널용 C 원문을 만든다. gucumbikira JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class Isemura_ikosa extends RuntimeException {
-        Isemura_ikosa(String 설명) { super(설명); }
+        Isemura_ikosa(String Isobanuramiterere) { super(Isobanuramiterere); }
     }
     static final class amakurushingiro_Musomyi {
         final byte[] amakurushingiro;
-        int 위치;
+        int umwanya;
         amakurushingiro_Musomyi(byte[] 입력자료) { amakurushingiro = 입력자료; }
         byte[] 읽기(int uburebure_agaciro) {
-            if (uburebure_agaciro < 0 || uburebure_agaciro > amakurushingiro.length - 위치) throw new Isemura_ikosa("잘린 icyiciro_agaciro_55654bf1 또는 Icyo_wifuza amakurushingiro");
-            byte[] 결과 = Arrays.copyOfRange(amakurushingiro, 위치, 위치 + uburebure_agaciro); 위치 += uburebure_agaciro; return 결과;
+            if (uburebure_agaciro < 0 || uburebure_agaciro > amakurushingiro.length - umwanya) throw new Isemura_ikosa("잘린 icyiciro_agaciro_55654bf1 또는 Icyo_wifuza amakurushingiro");
+            byte[] Igisubizo = Arrays.copyOfRange(amakurushingiro, umwanya, umwanya + uburebure_agaciro); umwanya += uburebure_agaciro; return Igisubizo;
         }
-        int 한바이트() { if (위치 >= amakurushingiro.length) throw new Isemura_ikosa("잘린 Icyo_wifuza amakurushingiro"); return amakurushingiro[위치++] & 255; }
+        int 한바이트() { if (umwanya >= amakurushingiro.length) throw new Isemura_ikosa("잘린 Icyo_wifuza amakurushingiro"); return amakurushingiro[umwanya++] & 255; }
         int 두바이트() { return (한바이트() << 8) | 한바이트(); }
         int 네바이트() { return (두바이트() << 16) | 두바이트(); }
         int 부호한바이트() { return (byte) 한바이트(); }
@@ -78,7 +78,7 @@ public final class 기계어미리번역 {
             if (!icyiciro_izina(Musomyi_agaciro.두바이트()).equals("java/lang/Object") || Musomyi_agaciro.두바이트() != 0)
                 throw new Isemura_ikosa(Izina + ": 상속 및 인터페이스 미지원");
             umwanya_agaciro_0f39cf1c = 멤버읽기(Musomyi_agaciro); FUNCTION_agaciro = 멤버읽기(Musomyi_agaciro); 속성읽기(Musomyi_agaciro);
-            if (Musomyi_agaciro.위치 != Musomyi_agaciro.amakurushingiro.length) throw new Isemura_ikosa("icyiciro_agaciro_55654bf1 뒤에 남은 amakurushingiro");
+            if (Musomyi_agaciro.umwanya != Musomyi_agaciro.amakurushingiro.length) throw new Isemura_ikosa("icyiciro_agaciro_55654bf1 뒤에 남은 amakurushingiro");
         }
         String 문자(int umugerekashakiro) {
             if (umugerekashakiro < 1 || umugerekashakiro >= 상수종류.length || 상수종류[umugerekashakiro] != 1) throw new Isemura_ikosa("문자 kidahinduka_agaciro umugerekashakiro IKOSA");
@@ -94,21 +94,21 @@ public final class 기계어미리번역 {
             return new uburyo_Indanga(icyiciro_izina(guhuza_burutusi_agaciro[0]), 문자(izina_guhuza_burutusi[0]), 문자(izina_guhuza_burutusi[1]));
         }
         Map<String, byte[]> 속성읽기(amakurushingiro_Musomyi Musomyi_agaciro) {
-            Map<String, byte[]> 결과 = new LinkedHashMap<>();
+            Map<String, byte[]> Igisubizo = new LinkedHashMap<>();
             int 개수 = Musomyi_agaciro.두바이트();
             for (int 순번 = 0; 순번 < 개수; 순번++) {
                 String ikiranga_izina = 문자(Musomyi_agaciro.두바이트()); byte[] agaciro = Musomyi_agaciro.읽기(Musomyi_agaciro.네바이트());
-                if (결과.put(ikiranga_izina, agaciro) != null) throw new Isemura_ikosa("겹친 ikiranga_agaciro: " + ikiranga_izina);
+                if (Igisubizo.put(ikiranga_izina, agaciro) != null) throw new Isemura_ikosa("겹친 ikiranga_agaciro: " + ikiranga_izina);
             }
-            return 결과;
+            return Igisubizo;
         }
         List<ugize_itsinda_amakurushingiro> 멤버읽기(amakurushingiro_Musomyi Musomyi_agaciro) {
-            List<ugize_itsinda_amakurushingiro> 결과 = new ArrayList<>(); int 개수 = Musomyi_agaciro.두바이트();
+            List<ugize_itsinda_amakurushingiro> Igisubizo = new ArrayList<>(); int 개수 = Musomyi_agaciro.두바이트();
             for (int 순번 = 0; 순번 < 개수; 순번++) {
                 int kwinjira_icyinjizwa = Musomyi_agaciro.두바이트(); String uburyo_icyinjizwa_izina = 문자(Musomyi_agaciro.두바이트()), 서술 = 문자(Musomyi_agaciro.두바이트());
-                결과.add(new ugize_itsinda_amakurushingiro(kwinjira_icyinjizwa, uburyo_icyinjizwa_izina, 서술, 속성읽기(Musomyi_agaciro)));
+                Igisubizo.add(new ugize_itsinda_amakurushingiro(kwinjira_icyinjizwa, uburyo_icyinjizwa_izina, 서술, 속성읽기(Musomyi_agaciro)));
             }
-            return 결과;
+            return Igisubizo;
         }
     }
     static final class 함수형식 {
@@ -124,15 +124,15 @@ public final class 기계어미리번역 {
         }
     }
     static List<String> 형식읽기(String 서술) {
-        List<String> 결과 = new ArrayList<>();
+        List<String> Igisubizo = new ArrayList<>();
         String[] 허용형식 = {"Ljava/lang/String;", "[I", "I", "Z", "B", "C", "S", "V"};
-        for (int 위치 = 0; 위치 < 서술.length();) {
+        for (int umwanya = 0; umwanya < 서술.length();) {
             String ihitamo_agaciro = null;
-            for (String imiterere_agaciro : 허용형식) if (서술.startsWith(imiterere_agaciro, 위치)) { ihitamo_agaciro = imiterere_agaciro; break; }
+            for (String imiterere_agaciro : 허용형식) if (서술.startsWith(imiterere_agaciro, umwanya)) { ihitamo_agaciro = imiterere_agaciro; break; }
             if (ihitamo_agaciro == null) throw new Isemura_ikosa("지원하지 않는 ubwoko_bw_amakurushingiro: " + 서술);
-            결과.add(ihitamo_agaciro); 위치 += ihitamo_agaciro.length();
+            Igisubizo.add(ihitamo_agaciro); umwanya += ihitamo_agaciro.length();
         }
-        return 결과;
+        return Igisubizo;
     }
     static String ikimenyetso(String 종류, String... 부분들) {
         try {
@@ -186,8 +186,8 @@ public final class 기계어미리번역 {
         return "static word " + ikimenyetso("method", Indanga.부분들()) + "(" + (개수 == 0 ? "void" : String.join(", ", 인수들)) + ")";
     }
     void sheki_mu_gace(int umugerekashakiro, int 지역변수수) { if (umugerekashakiro < 0 || umugerekashakiro >= 지역변수수) throw new Isemura_ikosa("mu_gace_urwego 변수 umugerekashakiro kiripu IKOSA"); }
-    void 분기넣기(List<String> 출력, Set<Integer> ishami_Urutonde, int 위치, int 이동량, String icyangombwa) {
-        int aho_ijya_agaciro = 위치 + 이동량; ishami_Urutonde.add(aho_ijya_agaciro);
+    void 분기넣기(List<String> 출력, Set<Integer> ishami_Urutonde, int umwanya, int 이동량, String icyangombwa) {
+        int aho_ijya_agaciro = umwanya + 이동량; ishami_Urutonde.add(aho_ijya_agaciro);
         출력.add((icyangombwa == null ? "" : "if (" + icyangombwa + ") ") + "goto b" + aho_ijya_agaciro + ";");
     }
     String 함수본문(uburyo_Indanga FUNCTION_agaciro, ugize_itsinda_amakurushingiro amakurushingiro) {
@@ -202,8 +202,8 @@ public final class 기계어미리번역 {
         for (int 순번 = 0; 순번 < imiterere_agaciro.인수.size(); 순번++) 출력.add("l[" + 순번 + "] = a" + 순번 + ";");
         Set<Integer> 경계들 = new HashSet<>(), ishami_Urutonde = new HashSet<>();
         String[] 비교들 = {"==", "!=", "<", ">=", ">", "<=", "==", "!="};
-        while (ibwiriza_amakurushingiro.위치 < ibwiriza_amakurushingiro.amakurushingiro.length) {
-            int 위치 = ibwiriza_amakurushingiro.위치, Icyo_wifuza = ibwiriza_amakurushingiro.한바이트(); 경계들.add(위치); 출력.add("b" + 위치 + ":;");
+        while (ibwiriza_amakurushingiro.umwanya < ibwiriza_amakurushingiro.amakurushingiro.length) {
+            int umwanya = ibwiriza_amakurushingiro.umwanya, Icyo_wifuza = ibwiriza_amakurushingiro.한바이트(); 경계들.add(umwanya); 출력.add("b" + umwanya + ":;");
             if (Icyo_wifuza == 0) continue;
             if (Icyo_wifuza == 1) 출력.add("PUSH(0);");
             else if (Icyo_wifuza >= 2 && Icyo_wifuza <= 8) 출력.add("PUSH((uint32_t)(" + (Icyo_wifuza - 3) + "));");
@@ -234,26 +234,26 @@ public final class 기계어미리번역 {
                 출력.add("l[" + umugerekashakiro + "] = (uint32_t)l[" + umugerekashakiro + "] + (uint32_t)(" + 증가량 + ");");
             } else if (Icyo_wifuza >= 145 && Icyo_wifuza <= 147) 출력.add("a = POP(); PUSH((uint32_t)(" + (Icyo_wifuza == 145 ? "int8_t" : Icyo_wifuza == 146 ? "uint16_t" : "int16_t") + ")a);");
             else if (Icyo_wifuza >= 153 && Icyo_wifuza <= 158) {
-                출력.add("a = POP();"); 분기넣기(출력, ishami_Urutonde, 위치, ibwiriza_amakurushingiro.부호두바이트(), "(int32_t)a " + 비교들[Icyo_wifuza - 153] + " 0");
+                출력.add("a = POP();"); 분기넣기(출력, ishami_Urutonde, umwanya, ibwiriza_amakurushingiro.부호두바이트(), "(int32_t)a " + 비교들[Icyo_wifuza - 153] + " 0");
             } else if (Icyo_wifuza >= 159 && Icyo_wifuza <= 166) {
-                출력.add("b = POP(); a = POP();"); 분기넣기(출력, ishami_Urutonde, 위치, ibwiriza_amakurushingiro.부호두바이트(), Icyo_wifuza >= 165 ? "a " + 비교들[Icyo_wifuza - 159] + " b" : "(int32_t)a " + 비교들[Icyo_wifuza - 159] + " (int32_t)b");
-            } else if (Icyo_wifuza == 167 || Icyo_wifuza == 200) 분기넣기(출력, ishami_Urutonde, 위치, Icyo_wifuza == 167 ? ibwiriza_amakurushingiro.부호두바이트() : ibwiriza_amakurushingiro.네바이트(), null);
+                출력.add("b = POP(); a = POP();"); 분기넣기(출력, ishami_Urutonde, umwanya, ibwiriza_amakurushingiro.부호두바이트(), Icyo_wifuza >= 165 ? "a " + 비교들[Icyo_wifuza - 159] + " b" : "(int32_t)a " + 비교들[Icyo_wifuza - 159] + " (int32_t)b");
+            } else if (Icyo_wifuza == 167 || Icyo_wifuza == 200) 분기넣기(출력, ishami_Urutonde, umwanya, Icyo_wifuza == 167 ? ibwiriza_amakurushingiro.부호두바이트() : ibwiriza_amakurushingiro.네바이트(), null);
             else if (Icyo_wifuza == 170 || Icyo_wifuza == 171) {
-                while (ibwiriza_amakurushingiro.위치 % 4 != 0) ibwiriza_amakurushingiro.한바이트();
+                while (ibwiriza_amakurushingiro.umwanya % 4 != 0) ibwiriza_amakurushingiro.한바이트();
                 int agaciro_gasanzweho = ibwiriza_amakurushingiro.네바이트(); 출력.add("a = POP();");
                 if (Icyo_wifuza == 170) {
-                    int 아래 = ibwiriza_amakurushingiro.네바이트(), 위 = ibwiriza_amakurushingiro.네바이트(); long 개수 = (long)위 - 아래 + 1;
-                    if (개수 < 1 || 개수 > (ibwiriza_amakurushingiro.amakurushingiro.length - ibwiriza_amakurushingiro.위치) / 4) throw new Isemura_ikosa("switch kiripu IKOSA");
-                    for (long agaciro = 아래; agaciro <= 위; agaciro++) 분기넣기(출력, ishami_Urutonde, 위치, ibwiriza_amakurushingiro.네바이트(), "(int32_t)a == (" + agaciro + ")");
+                    int Hasi = ibwiriza_amakurushingiro.네바이트(), Hejuru = ibwiriza_amakurushingiro.네바이트(); long 개수 = (long)Hejuru - Hasi + 1;
+                    if (개수 < 1 || 개수 > (ibwiriza_amakurushingiro.amakurushingiro.length - ibwiriza_amakurushingiro.umwanya) / 4) throw new Isemura_ikosa("switch kiripu IKOSA");
+                    for (long agaciro = Hasi; agaciro <= Hejuru; agaciro++) 분기넣기(출력, ishami_Urutonde, umwanya, ibwiriza_amakurushingiro.네바이트(), "(int32_t)a == (" + agaciro + ")");
                 } else {
                     int 개수 = ibwiriza_amakurushingiro.네바이트(), 앞값 = 0;
-                    if (개수 < 0 || 개수 > (ibwiriza_amakurushingiro.amakurushingiro.length - ibwiriza_amakurushingiro.위치) / 8) throw new Isemura_ikosa("switch Ingano IKOSA");
+                    if (개수 < 0 || 개수 > (ibwiriza_amakurushingiro.amakurushingiro.length - ibwiriza_amakurushingiro.umwanya) / 8) throw new Isemura_ikosa("switch Ingano IKOSA");
                     for (int 순번 = 0; 순번 < 개수; 순번++) {
                         int agaciro = ibwiriza_amakurushingiro.네바이트(); if (순번 > 0 && agaciro <= 앞값) throw new Isemura_ikosa("switch umujyo_agaciro IKOSA"); 앞값 = agaciro;
-                        분기넣기(출력, ishami_Urutonde, 위치, ibwiriza_amakurushingiro.네바이트(), "(int32_t)a == (" + agaciro + ")");
+                        분기넣기(출력, ishami_Urutonde, umwanya, ibwiriza_amakurushingiro.네바이트(), "(int32_t)a == (" + agaciro + ")");
                     }
                 }
-                분기넣기(출력, ishami_Urutonde, 위치, agaciro_gasanzweho, null);
+                분기넣기(출력, ishami_Urutonde, umwanya, agaciro_gasanzweho, null);
             } else if (Icyo_wifuza == 172 || Icyo_wifuza == 176 || Icyo_wifuza == 177) 출력.add("return " + (Icyo_wifuza == 177 ? "0" : "POP()") + ";");
             else if (Icyo_wifuza == 178 || Icyo_wifuza == 179) {
                 uburyo_Indanga Indanga = icyiciro_agaciro_55654bf1.Indanga(ibwiriza_amakurushingiro.두바이트()); if (!필드들.containsKey(Indanga)) throw new Isemura_ikosa("알 수 없는 umwanya_agaciro_0f39cf1c");
@@ -281,8 +281,8 @@ public final class 기계어미리번역 {
                 else if (umugereka_agaciro == 132) 출력.add("l[" + umugerekashakiro + "] = (uint32_t)l[" + umugerekashakiro + "] + (uint32_t)(" + ibwiriza_amakurushingiro.부호두바이트() + ");");
                 else throw new Isemura_ikosa("미지원 wide Icyo_wifuza");
             } else if (Icyo_wifuza == 198 || Icyo_wifuza == 199) {
-                출력.add("a = POP();"); 분기넣기(출력, ishami_Urutonde, 위치, ibwiriza_amakurushingiro.부호두바이트(), "a " + (Icyo_wifuza == 198 ? "==" : "!=") + " 0");
-            } else throw new Isemura_ikosa(FUNCTION_agaciro.nyirayo_agaciro + "." + FUNCTION_agaciro.Izina + ", bayiti_agaciro " + 위치 + ": 미지원 Icyo_wifuza " + Icyo_wifuza);
+                출력.add("a = POP();"); 분기넣기(출력, ishami_Urutonde, umwanya, ibwiriza_amakurushingiro.부호두바이트(), "a " + (Icyo_wifuza == 198 ? "==" : "!=") + " 0");
+            } else throw new Isemura_ikosa(FUNCTION_agaciro.nyirayo_agaciro + "." + FUNCTION_agaciro.Izina + ", bayiti_agaciro " + umwanya + ": 미지원 Icyo_wifuza " + Icyo_wifuza);
         }
         if (!경계들.containsAll(ishami_Urutonde)) throw new Isemura_ikosa("Icyo_wifuza 경계가 아닌 곳으로 ishami");
         출력.add("kernel_panic(\"method fell through\"); }"); return String.join("\n", 출력);
@@ -347,7 +347,7 @@ public final class 기계어미리번역 {
             String[] guhuza_burutusi_agaciro = umurongo.split("\t"); izina_imbonerahamwe.put(guhuza_burutusi_agaciro[0], guhuza_burutusi_agaciro[1]);
         }
         Pattern 토막식 = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
-        Matcher 찾개 = 토막식.matcher(Inkomoko); StringBuffer 결과 = new StringBuffer();
+        Matcher 찾개 = 토막식.matcher(Inkomoko); StringBuffer Igisubizo = new StringBuffer();
         while (찾개.find()) {
             String Izina = 찾개.group(), 새이름 = Izina;
             if (!Izina.startsWith("//") && !Izina.startsWith("/*") && !Izina.startsWith("\"") && !Izina.startsWith("'") && !공개이름.contains(Izina)) {
@@ -360,9 +360,9 @@ public final class 기계어미리번역 {
                     새이름 = 표기.toString();
                 }
             }
-            찾개.appendReplacement(결과, Matcher.quoteReplacement(새이름));
+            찾개.appendReplacement(Igisubizo, Matcher.quoteReplacement(새이름));
         }
-        찾개.appendTail(결과); return 결과.toString();
+        찾개.appendTail(Igisubizo); return Igisubizo.toString();
     }
     String 엑스함수본문(uburyo_Indanga FUNCTION_agaciro, ugize_itsinda_amakurushingiro amakurushingiro, Map<String,String> imashini_imbonerahamwe, String gusimbuza_igishya) {
         String 표식 = ikimenyetso("method", FUNCTION_agaciro.부분들());
@@ -381,9 +381,9 @@ public final class 기계어미리번역 {
         for (int 순번 = 0; 순번 < imiterere_agaciro.인수.size(); 순번++) Collections.addAll(umurongo,"movl " + (8 + 4 * (imiterere_agaciro.인수.size() - 순번 - 1)) + "(%ebp), %eax","movl %eax, -" + (4 * (순번 + 1)) + "(%ebp)");
         icyiciro_amakurushingiro icyiciro_agaciro_55654bf1 = 클래스들.get(FUNCTION_agaciro.nyirayo_agaciro); Set<Integer> 경계들 = new HashSet<>(), ishami_Urutonde = new HashSet<>();
         String[] 비교들 = {"je","jne","jl","jge","jg","jle","je","jne"};
-        while (ibwiriza_amakurushingiro.위치 < ibwiriza_amakurushingiro.amakurushingiro.length) {
-            int 위치 = ibwiriza_amakurushingiro.위치, Icyo_wifuza = ibwiriza_amakurushingiro.한바이트(); String 자리 = 표식 + "_b" + 위치;
-            umurongo.add(자리 + ":"); 경계들.add(위치);
+        while (ibwiriza_amakurushingiro.umwanya < ibwiriza_amakurushingiro.amakurushingiro.length) {
+            int umwanya = ibwiriza_amakurushingiro.umwanya, Icyo_wifuza = ibwiriza_amakurushingiro.한바이트(); String 자리 = 표식 + "_b" + umwanya;
+            umurongo.add(자리 + ":"); 경계들.add(umwanya);
             if (Icyo_wifuza == 0) umurongo.add("nop");
             else if (Icyo_wifuza == 1) umurongo.add("pushl $0");
             else if (Icyo_wifuza >= 2 && Icyo_wifuza <= 8) umurongo.add("pushl $" + (Icyo_wifuza - 3));
@@ -413,17 +413,17 @@ public final class 기계어미리번역 {
             else if (Icyo_wifuza >= 153 && Icyo_wifuza <= 166) {
                 if (Icyo_wifuza <= 158) Collections.addAll(umurongo,"popl %eax","testl %eax, %eax");
                 else Collections.addAll(umurongo,"popl %ecx","popl %eax","cmpl %ecx, %eax");
-                int aho_ijya_agaciro = 위치 + ibwiriza_amakurushingiro.부호두바이트(); ishami_Urutonde.add(aho_ijya_agaciro); umurongo.add(비교들[Icyo_wifuza - (Icyo_wifuza <= 158 ? 153 : 159)] + " " + 표식 + "_b" + aho_ijya_agaciro);
+                int aho_ijya_agaciro = umwanya + ibwiriza_amakurushingiro.부호두바이트(); ishami_Urutonde.add(aho_ijya_agaciro); umurongo.add(비교들[Icyo_wifuza - (Icyo_wifuza <= 158 ? 153 : 159)] + " " + 표식 + "_b" + aho_ijya_agaciro);
             } else if (Icyo_wifuza == 167 || Icyo_wifuza == 200) {
-                int aho_ijya_agaciro = 위치 + (Icyo_wifuza == 167 ? ibwiriza_amakurushingiro.부호두바이트() : ibwiriza_amakurushingiro.네바이트()); ishami_Urutonde.add(aho_ijya_agaciro); umurongo.add("jmp " + 표식 + "_b" + aho_ijya_agaciro);
+                int aho_ijya_agaciro = umwanya + (Icyo_wifuza == 167 ? ibwiriza_amakurushingiro.부호두바이트() : ibwiriza_amakurushingiro.네바이트()); ishami_Urutonde.add(aho_ijya_agaciro); umurongo.add("jmp " + 표식 + "_b" + aho_ijya_agaciro);
             } else if (Icyo_wifuza == 170 || Icyo_wifuza == 171) {
-                while (ibwiriza_amakurushingiro.위치 % 4 != 0) ibwiriza_amakurushingiro.한바이트();
-                int agaciro_gasanzweho = 위치 + ibwiriza_amakurushingiro.네바이트(); ishami_Urutonde.add(agaciro_gasanzweho); umurongo.add("popl %eax");
-                int 개수, 아래 = 0;
-                if (Icyo_wifuza == 170) { 아래 = ibwiriza_amakurushingiro.네바이트(); int 위 = ibwiriza_amakurushingiro.네바이트(); long uburebure_agaciro = (long)위 - 아래 + 1; if (uburebure_agaciro < 1 || uburebure_agaciro > (ibwiriza_amakurushingiro.amakurushingiro.length - ibwiriza_amakurushingiro.위치) / 4) throw new Isemura_ikosa("switch kiripu IKOSA"); 개수 = (int)uburebure_agaciro; }
-                else { 개수 = ibwiriza_amakurushingiro.네바이트(); if (개수 < 0 || 개수 > (ibwiriza_amakurushingiro.amakurushingiro.length - ibwiriza_amakurushingiro.위치) / 8) throw new Isemura_ikosa("switch Ingano IKOSA"); }
+                while (ibwiriza_amakurushingiro.umwanya % 4 != 0) ibwiriza_amakurushingiro.한바이트();
+                int agaciro_gasanzweho = umwanya + ibwiriza_amakurushingiro.네바이트(); ishami_Urutonde.add(agaciro_gasanzweho); umurongo.add("popl %eax");
+                int 개수, Hasi = 0;
+                if (Icyo_wifuza == 170) { Hasi = ibwiriza_amakurushingiro.네바이트(); int Hejuru = ibwiriza_amakurushingiro.네바이트(); long uburebure_agaciro = (long)Hejuru - Hasi + 1; if (uburebure_agaciro < 1 || uburebure_agaciro > (ibwiriza_amakurushingiro.amakurushingiro.length - ibwiriza_amakurushingiro.umwanya) / 4) throw new Isemura_ikosa("switch kiripu IKOSA"); 개수 = (int)uburebure_agaciro; }
+                else { 개수 = ibwiriza_amakurushingiro.네바이트(); if (개수 < 0 || 개수 > (ibwiriza_amakurushingiro.amakurushingiro.length - ibwiriza_amakurushingiro.umwanya) / 8) throw new Isemura_ikosa("switch Ingano IKOSA"); }
                 for (int 순번 = 0; 순번 < 개수; 순번++) {
-                    int agaciro = Icyo_wifuza == 170 ? 아래 + 순번 : ibwiriza_amakurushingiro.네바이트(), aho_ijya_agaciro = 위치 + ibwiriza_amakurushingiro.네바이트(); ishami_Urutonde.add(aho_ijya_agaciro);
+                    int agaciro = Icyo_wifuza == 170 ? Hasi + 순번 : ibwiriza_amakurushingiro.네바이트(), aho_ijya_agaciro = umwanya + ibwiriza_amakurushingiro.네바이트(); ishami_Urutonde.add(aho_ijya_agaciro);
                     Collections.addAll(umurongo,"cmpl $" + agaciro + ", %eax","je " + 표식 + "_b" + aho_ijya_agaciro);
                 }
                 umurongo.add("jmp " + 표식 + "_b" + agaciro_gasanzweho);
@@ -451,7 +451,7 @@ public final class 기계어미리번역 {
                 else if (umugereka_agaciro == 132) umurongo.add("addl $" + ibwiriza_amakurushingiro.부호두바이트() + ", -" + 4 * (umugerekashakiro + 1) + "(%ebp)");
                 else throw new Isemura_ikosa("wide Icyo_wifuza 미지원");
             } else if (Icyo_wifuza == 198 || Icyo_wifuza == 199) {
-                int aho_ijya_agaciro = 위치 + ibwiriza_amakurushingiro.부호두바이트(); ishami_Urutonde.add(aho_ijya_agaciro); Collections.addAll(umurongo,"popl %eax","testl %eax, %eax",(Icyo_wifuza == 198 ? "je " : "jne ") + 표식 + "_b" + aho_ijya_agaciro);
+                int aho_ijya_agaciro = umwanya + ibwiriza_amakurushingiro.부호두바이트(); ishami_Urutonde.add(aho_ijya_agaciro); Collections.addAll(umurongo,"popl %eax","testl %eax, %eax",(Icyo_wifuza == 198 ? "je " : "jne ") + 표식 + "_b" + aho_ijya_agaciro);
             } else throw new Isemura_ikosa("미지원 Icyo_wifuza: " + Icyo_wifuza);
         }
         if (!경계들.containsAll(ishami_Urutonde)) throw new Isemura_ikosa("Icyo_wifuza 경계가 아닌 곳으로 ishami");
@@ -508,10 +508,10 @@ public final class 기계어미리번역 {
         try {
             List<String> 자바명령 = new ArrayList<>(Arrays.asList("javac","-J-XX:-UsePerfData","--release","8","-encoding","UTF-8","-g:none","-proc:none","-implicit:none","-classpath",icyiciro_inzira.toString(),"-sourcepath",icyiciro_inzira.toString(),"-d",icyiciro_inzira.toString()));
             List<Path> 바이트코드 = new ArrayList<>(); int 원문수 = 0;
-            for (Path 입력 : 입력들) {
-                if (출력.toAbsolutePath().normalize().equals(입력.toAbsolutePath().normalize())) throw new Isemura_ikosa("출력 파일과 입력이 같음");
-                if (입력.toString().endsWith(".java")) { 자바명령.add(입력.toString()); 원문수++; }
-                else if (입력.toString().endsWith(".class")) 바이트코드.add(입력);
+            for (Path Iyinjiza : 입력들) {
+                if (출력.toAbsolutePath().normalize().equals(Iyinjiza.toAbsolutePath().normalize())) throw new Isemura_ikosa("출력 파일과 입력이 같음");
+                if (Iyinjiza.toString().endsWith(".java")) { 자바명령.add(Iyinjiza.toString()); 원문수++; }
+                else if (Iyinjiza.toString().endsWith(".class")) 바이트코드.add(Iyinjiza);
                 else throw new Isemura_ikosa(".java 또는 .class만 Ubufasha_agaciro");
             }
             if (원문수 > 0) gukora_igikoresho(자바명령);
@@ -535,9 +535,9 @@ public final class 기계어미리번역 {
             Files.writeString(Paths.get(출력 + ".s"),조립,StandardCharsets.UTF_8);
             List<String> ikimenyetso_amakurushingiro = new ArrayList<>(), ahavuye_amakuru = new ArrayList<>();
             for (uburyo_Indanga Indanga : 변환.함수들.keySet()) ikimenyetso_amakurushingiro.add(amakurushingiro_igicenteruro(ikimenyetso("method",Indanga.부분들())) + ":" + amakurushingiro_igicenteruro(Indanga.nyirayo_agaciro + "." + Indanga.Izina + Indanga.서술));
-            for (Path 입력 : 입력들) {
-                byte[] hashi_dosiye = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(입력)); StringBuilder Umwandiko = new StringBuilder(); for (byte agaciro : hashi_dosiye) Umwandiko.append(String.format(Locale.ROOT,"%02x",agaciro & 255));
-                ahavuye_amakuru.add(amakurushingiro_igicenteruro(입력.toAbsolutePath().toString()) + ":" + amakurushingiro_igicenteruro(Umwandiko.toString()));
+            for (Path Iyinjiza : 입력들) {
+                byte[] hashi_dosiye = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(Iyinjiza)); StringBuilder Umwandiko = new StringBuilder(); for (byte agaciro : hashi_dosiye) Umwandiko.append(String.format(Locale.ROOT,"%02x",agaciro & 255));
+                ahavuye_amakuru.add(amakurushingiro_igicenteruro(Iyinjiza.toAbsolutePath().toString()) + ":" + amakurushingiro_igicenteruro(Umwandiko.toString()));
             }
             Files.writeString(Paths.get(출력 + ".json"),"{\"target\":" + amakurushingiro_igicenteruro(gusimbuza_igishya) + ",\"entry\":" + amakurushingiro_igicenteruro(icyinjizwa_inota) + ",\"format\":\"ELF32 i386\",\"runtime_jvm\":false,\"symbols\":{" + String.join(",",ikimenyetso_amakurushingiro) + "},\"sources\":{" + String.join(",",ahavuye_amakuru) + "}}\n",StandardCharsets.UTF_8);
         } finally {

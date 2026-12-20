@@ -55,5 +55,247 @@
     "verified_lexeme_history": null,
     "whole_roles": 889,
     "pending_roles": 2767
+  },
+  "residual_names": {
+    "global_roles": {
+      "도구": "ᎪᎱᏍᏗ_ᎬᏔᏂᏓᏍᏗ_ᎧᏁᏌᎢ",
+      "가운데": "ᎠᏰᏟ",
+      "기계": "ᎪᏢᏅᏙᏗ",
+      "넷째": "ᏅᎩᏁᎢ",
+      "높이": "ᎢᎦᏘ",
+      "둘": "ᏔᎵ",
+      "둘째": "ᏔᎵᏁ",
+      "밀리초": "ᏌᏉ_ᎢᏯᎦᎨᎵᏁᎢ_ᎠᏎᏢ",
+      "색": "ᎠᏑᏫᏍᏗ",
+      "설명": "ᏄᏍᏛ_ᏗᎧᏃᏗ",
+      "첫째": "ᎢᎬᏱᎢ",
+      "초": "ᎠᏎᏢ",
+      "하나": "ᏌᏊᎢ",
+      "거리": "ᏀᎾ_ᎢᏴᎢ",
+      "까닭": "ᏂᎬᏂᏏᏍᎬ",
+      "나누기": "ᎤᏓᎨᏓ_ᏱᎦᏛᎢ_ᎤᏙᏪᎸ",
+      "나라": "ᎠᏂᏣᎳᎩᎦᏙᎯ",
+      "단어": "ᎧᏁᏨ",
+      "더하기": "ᎤᏓᎨᏓ_ᎧᏁᏉᎩ_ᎤᏙᏪᎸ",
+      "빼기": "ᎤᏓᎨᏓ_ᎠᎦᏲᎶᏗᏍᎩ_ᎤᏙᏪᎸ",
+      "수": "ᏎᏍᏗ",
+      "시간": "ᎠᎴᏰᏑ",
+      "종류": "ᎢᏳᏍᏗ",
+      "후보": "ᎠᏙᎩᏯᏍᎩ",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_낱말": "test_ᎧᏁᏨ"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "ᎠᏰᏟ",
+      "wikt/middle"
+    ],
+    "값": [
+      "ᏧᎬᏩᎶᏗᏯ",
+      "mw/redirect-value"
+    ],
+    "거리": [
+      "ᏀᎾ ᎢᏴᎢ",
+      "plm/28595845/chr-000"
+    ],
+    "글쇠판": [
+      "ᏗᏐᏅᏍᏙᏗ",
+      "cldr/keyboard"
+    ],
+    "기계": [
+      "ᎪᏢᏅᏙᏗ",
+      "wikt/machine"
+    ],
+    "까닭": [
+      "ᏂᎬᏂᏏᏍᎬ",
+      "plm/28592122/chr-000"
+    ],
+    "나누기": [
+      "ᎤᏓᎨᏓ ᏱᎦᏛᎢ ᎤᏙᏪᎸ",
+      "cldr/annotation-➗"
+    ],
+    "나라": [
+      "ᎠᏂᏣᎳᎩᎦᏙᎯ",
+      "plm/34353/chr-000"
+    ],
+    "넷째": [
+      "ᏅᎩᏁᎢ",
+      "wikt/fourth"
+    ],
+    "높이": [
+      "ᎢᎦᏘ",
+      "wikt/height"
+    ],
+    "단어": [
+      "ᎧᏁᏨ",
+      "plm/27961480/chr-000"
+    ],
+    "더하기": [
+      "ᎤᏓᎨᏓ ᎧᏁᏉᎩ ᎤᏙᏪᎸ",
+      "cldr/annotation-➕"
+    ],
+    "도구": [
+      "ᎪᎱᏍᏗ ᎬᏔᏂᏓᏍᏗ ᎧᏁᏌᎢ",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "ᏔᎵ",
+      "wikt/two"
+    ],
+    "둘째": [
+      "ᏔᎵᏁ",
+      "wikt/second"
+    ],
+    "밀리초": [
+      "ᏌᏉ ᎢᏯᎦᎨᎵᏁᎢ ᎠᏎᏢ",
+      "cldr/duration-millisecond"
+    ],
+    "빼기": [
+      "ᎤᏓᎨᏓ ᎠᎦᏲᎶᏗᏍᎩ ᎤᏙᏪᎸ",
+      "cldr/annotation-➖"
+    ],
+    "색": [
+      "ᎠᏑᏫᏍᏗ",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "ᏄᏍᏛ ᏗᎧᏃᏗ",
+      "mw/listfiles_description"
+    ],
+    "수": [
+      "ᏎᏍᏗ",
+      "plm/37301377/chr-000"
+    ],
+    "시간": [
+      "ᎠᎴᏰᏑ",
+      "plm/27951667/chr-000"
+    ],
+    "언어": [
+      "ᎦᏬᏂᎯᏍᏗ",
+      "mw/pagelang-language"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "종류": [
+      "ᎢᏳᏍᏗ",
+      "wikt-native/Cherokee"
+    ],
+    "첫째": [
+      "ᎢᎬᏱᎢ",
+      "wikt/first"
+    ],
+    "초": [
+      "ᎠᏎᏢ",
+      "cldr/duration-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "ᏌᏊᎢ",
+      "wikt/one"
+    ],
+    "후보": [
+      "ᎠᏙᎩᏯᏍᎩ",
+      "wikt-native/Cherokee"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt/machine": {
+      "url": "https://en.wiktionary.org/wiki/machine#English"
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wikt/height": {
+      "url": "https://en.wiktionary.org/wiki/height#English"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Cherokee/ᎢᏳᏍᏗ": {
+      "url": "https://en.wiktionary.org/wiki/%E1%8E%A2%E1%8F%B3%E1%8F%8D%E1%8F%97#Cherokee",
+      "language": "chr"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt-native/Cherokee/ᎠᏙᎩᏯᏍᎩ": {
+      "url": "https://en.wiktionary.org/wiki/%E1%8E%A0%E1%8F%99%E1%8E%A9%E1%8F%AF%E1%8F%8D%E1%8E%A9#Cherokee",
+      "language": "chr"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_ᎧᏁᏨ",
+      "subject_role": "단어",
+      "attestation": [
+        "ᎧᏁᏨ",
+        "plm/27961480/chr-000"
+      ],
+      "sources": {
+        "plm": {
+          "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+          "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+        }
+      }
+    }
   }
 }

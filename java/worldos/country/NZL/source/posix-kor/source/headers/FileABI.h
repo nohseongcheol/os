@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define openFile open
-#define createFile creat
-#define readFileData read
-#define writeFileData write
-#define closeFile close
-#define seekFile lseek
-#define duplicateFileDescriptor dup
-#define duplicateFileDescriptorAt dup2
-#define removeFileEntryName unlink
-#define setFileLength ftruncate
-#define commitFileStorage fsync
-#define readFileStatus fstat
-#define controlFileDescriptor fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int openFile(const char *fileEntryName, int openSettings, ...);
+int createFile(const char *fileEntryName, mode_t grantPermission);
+ssize_t readFileData(int fileDescriptor, void *data, size_t byteCount);
+ssize_t writeFileData(int fileDescriptor, const void *data, size_t byteCount);
+int closeFile(int fileDescriptor);
+off_t seekFile(int fileDescriptor, off_t offsetValue, int projectRoot);
+int duplicateFileDescriptor(int fileDescriptor);
+int duplicateFileDescriptorAt(int fileDescriptor, int newDescriptor);
+int removeFileEntryName(const char *fileEntryName);
+int setFileLength(int fileDescriptor, off_t byteCount);
+int commitFileStorage(int fileDescriptor);
+int readFileStatus(int fileDescriptor, struct stat *stateValue);
+int controlFileDescriptor(int fileDescriptor, int command, ...);
+#ifdef __cplusplus
+}
+#endif
 #define readOnlyValue O_RDONLY
 #define writeOnlyValue O_WRONLY
 #define ReadWrite O_RDWR

@@ -5,8 +5,8 @@ int START_uživatel_program(int oblast_HODNOTA) {
     case 0: *(volatile unsigned *)0x80000 = 1; break; // jádro_HODNOTA Zápis
     case 1: *(volatile unsigned *)(uintptr_t)_start = 0; break; // RX text Zápis
     case 2: { // NX stack Provést_příkaz
-        volatile unsigned 명령어 = 0xd65f03c0; // ret
-        ((void (*)(void))(uintptr_t)&명령어)(); break;
+        volatile unsigned instrukce = 0xd65f03c0; // ret
+        ((void (*)(void))(uintptr_t)&instrukce)(); break;
     }
     case 3: return *(volatile unsigned *)0x02eff000; // stack guard
     case 4: __asm__ volatile("msr sctlr_el1, xzr"); break;

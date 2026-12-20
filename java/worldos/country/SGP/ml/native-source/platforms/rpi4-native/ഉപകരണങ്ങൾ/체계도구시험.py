@@ -22,10 +22,10 @@ def നടപ്പിലാക്കുക():
     പാഴ്_സർ_48ee4b1b=argparse.ArgumentParser();പാഴ്_സർ_48ee4b1b.add_argument('--edition',type=Path);പാഴ്_സർ_48ee4b1b.add_argument('--output',type=Path);പാഴ്_സർ_48ee4b1b.add_argument('--poweroff-only',action='store_true');인수=പാഴ്_സർ_48ee4b1b.parse_args()
     പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം=Path(__file__).resolve().parents[1];സജ്ജീകരണം={};നാ_മം_పట్టిక={}
     if 인수.edition:
-        나라=인수.edition.resolve();സജ്ജീകരണം=json.loads((나라/'native.json').read_text());നാ_മം_పట్టిక=സജ്ജീകരണം['identifiers'];പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം=나라/സജ്ജീകരണം['source']/സജ്ജീകരണം['native']
+        രാജ്യം=인수.edition.resolve();സജ്ജീകരണം=json.loads((രാജ്യം/'native.json').read_text());നാ_മം_పట్టిక=സജ്ജീകരണം['identifiers'];പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം=രാജ്യം/സജ്ജീകരണം['source']/സജ്ജീകരണം['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
-        subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
-        ഹോസ്റ്റ്=나라/'host/qemu'
+        subprocess.check_call([sys.executable,str(രാജ്യം/'native-edition.py'),'check'])
+        ഹോസ്റ്റ്=രാജ്യം/'host/qemu'
         if ഹോസ്റ്റ്.is_file():os.environ['QEMU_AARCH64']=str(ഹോസ്റ്റ്)
     ഉപകരണങ്ങൾ=പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം/Path(സജ്ജീകരണം.get('runner','ഉപകരണങ്ങൾ/നടപ്പാക്കുക_കമാന്_ഡ്.py')).parent
     sys.path.insert(0,str(ഉപകരണങ്ങൾ))

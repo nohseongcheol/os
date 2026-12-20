@@ -37,9 +37,9 @@ public final class livello_rete {
             return false;
         }
         int Kind_VALORE = rete_Strumenti.Ethernet_MAIUSC_protocollo(frame_INDICE);
-        dati_gestore 직접처리기 = Ethernet_gestore.get(Integer.valueOf(Kind_VALORE));
-        if (직접처리기 != null) {
-            직접처리기.Processi_VALORE_voce(frame_INDICE, 14, frame_INDICE.length - 14);
+        dati_gestore GestoreDiretto = Ethernet_gestore.get(Integer.valueOf(Kind_VALORE));
+        if (GestoreDiretto != null) {
+            GestoreDiretto.Processi_VALORE_voce(frame_INDICE, 14, frame_INDICE.length - 14);
             return true;
         }
         return Kind_VALORE == 0x0800 && ricevere_cloud_pacchetto(frame_INDICE, 14);
@@ -50,22 +50,22 @@ public final class livello_rete {
             return false;
         }
         int Intestazione_durata = (dati[avvia] & 0x0f) * 4;
-        int totale_durata = rete_Strumenti.큰순서짧은정수(dati, avvia + 2);
+        int totale_durata = rete_Strumenti.interoCortoInOrdineBigEndian(dati, avvia + 2);
         if (totale_durata < Intestazione_durata || avvia + totale_durata > dati.length) {
             return false;
         }
         int valore_di_contratto = dati[avvia + 9] & 0xff;
         int Contenuto_START = avvia + Intestazione_durata;
         int Contenuto_durata = totale_durata - Intestazione_durata;
-        dati_gestore 직접처리기 = IP_gestore.get(Integer.valueOf(valore_di_contratto));
-        if (직접처리기 != null) {
-            직접처리기.Processi_VALORE_voce(dati, Contenuto_START, Contenuto_durata);
+        dati_gestore GestoreDiretto = IP_gestore.get(Integer.valueOf(valore_di_contratto));
+        if (GestoreDiretto != null) {
+            GestoreDiretto.Processi_VALORE_voce(dati, Contenuto_START, Contenuto_durata);
             return true;
         }
         if (Contenuto_durata < 4) {
             return false;
         }
-        int meta_numero_di_porta = rete_Strumenti.큰순서짧은정수(dati, Contenuto_START + 2);
+        int meta_numero_di_porta = rete_Strumenti.interoCortoInOrdineBigEndian(dati, Contenuto_START + 2);
         Map<Integer, dati_gestore> porta_tabella = valore_di_contratto == 17 ? USER_dati_unità_gestore : valore_di_contratto == 6 ? trasmissione_controllo_gestore : null;
         if (porta_tabella == null) {
             return false;

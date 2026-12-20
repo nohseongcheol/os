@@ -14,7 +14,7 @@ struct pk_in_addr { uint32_t s_addr; };
 struct pk_sockaddr_in { uint16_t sin_family, sin_port; struct pk_in_addr sin_addr; unsigned char sin_zero[8]; };
 
 /* Malti 자료형은 makro_VALUE 별칭이 아닌 독립된 구조체다.
- * ADDRESS(住所)는 도착할 곳, 갈래는 ADDRESS sistema_operattiva_VALUE, 전문(電文)은 경계 있는 통신 자료다. */
+ * ADDRESS(住所)는 도착할 곳, 갈래는 ADDRESS sistema_operattiva_VALUE, 전문(電文)은 경계 있는 komunikazzjoni 자료다. */
 enum netwerk_valur_fiss {
     cloud_Familja = 2, Stream_netwerk = 1, 전문통신 = 2,
     흐름전송규약 = 6, 전문전송규약 = 17,
@@ -46,14 +46,14 @@ int AQBAD_netwerk(int 종단, const struct 통신주소 *ADDRESS, 통신주소�
 int 통신연결기다리기(int 종단, int 대기수);
 int aċċetta_kumnikazzjoni_tan_netwerk(int 종단, struct 통신주소 *ADDRESS, 통신주소길이형 *tul_VALUE);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
+int pk_connect(int fd, const struct pk_sockaddr *ADDRESS, pk_socklen_t tul_VALUE);
 int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_accept(int fd, struct pk_sockaddr *ADDRESS, pk_socklen_t *tul_VALUE);
+int pk_socket(int ADDRESS_Familja, int type, int trasferiment_protokoll);
+int pk_bind(int fd, const struct pk_sockaddr *ADDRESS, pk_socklen_t tul_VALUE);
+intptr_t pk_sendto(int fd, const void *data, size_t byte_COUNT, int Settings, const struct pk_sockaddr *ADDRESS, pk_socklen_t tul_VALUE);
+intptr_t pk_recvfrom(int fd, void *data, size_t byte_COUNT, int Settings, struct pk_sockaddr *ADDRESS, pk_socklen_t *tul_VALUE);
+int pk_getsockname(int fd, struct pk_sockaddr *ADDRESS, pk_socklen_t *tul_VALUE);
 #ifdef __cplusplus
 }
 #endif

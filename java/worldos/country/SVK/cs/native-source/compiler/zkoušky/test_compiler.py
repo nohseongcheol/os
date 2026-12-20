@@ -14,7 +14,7 @@ class test_nativní(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.Adresář_HODNOTA = Path(self.임시.name)
 
-    def kompilovat_zdroj(self, zdrojový_soubor, Připojit_položka=None, 성공=True, cílová_úroveň='linux', 내보냄=None):
+    def kompilovat_zdroj(self, zdrojový_soubor, Připojit_položka=None, úspěch=True, cílová_úroveň='linux', 내보냄=None):
         cesta_Seznam = []
         for Název, Obsah_HODNOTA in dict({'zkoušky': zdrojový_soubor}, **(Připojit_položka or {})).items():
             cesta_2 = self.Adresář_HODNOTA / (Název + '.java')
@@ -24,7 +24,7 @@ class test_nativní(unittest.TestCase):
         if 내보냄 is not None: příkaz += ['--export', 내보냄]
         VÝSLEDEK = subprocess.run(příkaz + cesta_Seznam,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if úspěch:
             self.assertEqual(VÝSLEDEK.returncode, 0, VÝSLEDEK.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(VÝSLEDEK.returncode, 0)
@@ -42,7 +42,7 @@ class test_nativní(unittest.TestCase):
                        [str(cesta_2) for cesta_2 in self.Adresář_HODNOTA.glob('*.java')], check=True, timeout=30)
         기대 = subprocess.run(['java', '-cp', str(self.Adresář_HODNOTA), 'hostit'], timeout=5).returncode
         skutečný_data = self.spuštění_KV()
-        self.assertGreaterEqual(skutečný_data, 0, '신호로 종료됨 (샌드박스의 32비트 syscall 제한 여부 ověřit)')
+        self.assertGreaterEqual(skutečný_data, 0, '신호로 종료됨 (샌드박스의 32비트 syscall Limit 여부 ověřit)')
         self.assertEqual(skutečný_data, 기대)
 
     def test_정수연산과이동(self):
@@ -89,10 +89,10 @@ class test_nativní(unittest.TestCase):
     def test_정적필드와인수순서(self):
         self.자바대조('''public class zkoušky {
             static int HODNOTA = 보조.초기값();
-            static int 계산(int 가, int SEKUNDA_operand, int 다, int 라, int 마) {
+            static int kalkulace(int 가, int SEKUNDA_operand, int 다, int 라, int 마) {
                 return 가 + SEKUNDA_operand * 2 + 다 * 3 + 라 * 4 + 마 * 5;
             }
-            public static int Spustit_2() { return 계산(1, 2, 3, 4, HODNOTA) + 보조.Čtení(); }
+            public static int Spustit_2() { return kalkulace(1, 2, 3, 4, HODNOTA) + 보조.Čtení(); }
         }''', {'보조': '''public class 보조 {
             static int HODNOTA = 3;
             static int 초기값() { return ++HODNOTA; }
@@ -131,9 +131,9 @@ class test_nativní(unittest.TestCase):
 
     def test_wide지역변수(self):
         deklarace_4f4f026b = '\n'.join('int HODNOTA{} = {};'.format(INDEX, INDEX) for INDEX in range(270))
-        덧셈 = '+'.join('HODNOTA{}'.format(INDEX) for INDEX in range(270))
+        sčítání = '+'.join('HODNOTA{}'.format(INDEX) for INDEX in range(270))
         self.자바대조('public class zkoušky { public static int Spustit_2() {' + deklarace_4f4f026b +
-                    'HODNOTA_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'HODNOTA269 += 300; return (' + sčítání + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,12 +163,12 @@ class test_nativní(unittest.TestCase):
         ]
         for text_zprávy_HODNOTA in 경우들:
             with self.subTest(text_zprávy_HODNOTA=text_zprávy_HODNOTA):
-                self.kompilovat_zdroj('public class zkoušky { ' + text_zprávy_HODNOTA + ' }', 성공=False)
+                self.kompilovat_zdroj('public class zkoušky { ' + text_zprávy_HODNOTA + ' }', úspěch=False)
 
     def test_실패시기존출력보존(self):
         výstupní_pozice = self.Adresář_HODNOTA / 'native'
         výstupní_pozice.write_bytes(b'original-output')
-        self.kompilovat_zdroj('public class zkoušky { public static int Spustit_2() { return missing; } }', 성공=False)
+        self.kompilovat_zdroj('public class zkoušky { public static int Spustit_2() { return missing; } }', úspěch=False)
         self.assertEqual(výstupní_pozice.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -188,14 +188,14 @@ class test_nativní(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.Adresář_HODNOTA / 'native')]))
         # uživatelský_prostor ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.kompilovat_zdroj('public class zkoušky { public static int Spustit_2() { return mobilní_HODNOTA.포트읽기(1); } }',
-                    {'mobilní_HODNOTA': 'public class mobilní_HODNOTA { public static native int 포트읽기(int HODNOTA); }'}, 성공=False, cílová_úroveň='user')
+                    {'mobilní_HODNOTA': 'public class mobilní_HODNOTA { public static native int 포트읽기(int HODNOTA); }'}, úspěch=False, cílová_úroveň='user')
 
     def test_exportovat_ověření(self):
         zdrojový_soubor = 'public class zkoušky { public static int Spustit_2() { return 0; } static int 호출(int HODNOTA) { return HODNOTA; } }'
         self.kompilovat_zdroj(zdrojový_soubor, cílová_úroveň='kernel', 내보냄='kernel_dispatch=zkoušky.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.Adresář_HODNOTA / 'native')]))
-        self.kompilovat_zdroj(zdrojový_soubor, 성공=False, 내보냄='bad;name=zkoušky.호출')
-        self.kompilovat_zdroj(zdrojový_soubor, 성공=False, 내보냄='missing=zkoušky.없음')
+        self.kompilovat_zdroj(zdrojový_soubor, úspěch=False, 내보냄='bad;name=zkoušky.호출')
+        self.kompilovat_zdroj(zdrojový_soubor, úspěch=False, 내보냄='missing=zkoušky.없음')
 
 
 if __name__ == '__main__':

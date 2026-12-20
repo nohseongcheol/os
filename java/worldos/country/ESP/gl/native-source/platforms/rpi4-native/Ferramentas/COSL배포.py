@@ -23,16 +23,16 @@ def hash_Ficheiro(CAMIÑO):
 def 점검():
     for Nome in ('vendor/wolfssh', 'vendor/wolfssl', 'remoto_VALOR/user_settings.h'):
         if (Project_raíz / Nome).exists():
-            raise SystemExit('COSL 배포 Deter: 이전 GPL remoto_VALOR 구현이 fonte_árbore 트리에 남아 있습니다: ' + Nome)
+            raise SystemExit('COSL Distribución Deter: 이전 GPL remoto_VALOR 구현이 fonte_árbore 트리에 남아 있습니다: ' + Nome)
     con_fíos_VALOR = (Project_raíz / 'Rede_Montón/con_fíos_Rede.c').read_text()
     if 'BSD-2-Clause AND BSD-4-Clause' not in con_fíos_VALOR or 'SPDX-License-Identifier: GPL' in con_fíos_VALOR:
-        raise SystemExit('COSL 배포 Deter: BSD GENET 구현·고지 verificar 필요')
+        raise SystemExit('COSL Distribución Deter: BSD GENET 구현·고지 verificar 필요')
     for Nome in ('LICENSE', 'THIRD_PARTY_NOTICES.md'):
         if not (repositorio_raíz / Nome).is_file():
-            raise SystemExit('COSL 배포 고지 없음: ' + Nome)
+            raise SystemExit('COSL Distribución 고지 없음: ' + Nome)
     símbolo_VALOR = subprocess.check_output(['aarch64-linux-gnu-nm', str(Project_raíz / 'build/kernel.elf')]).decode()
     if re.search(r'\b(?:wolfSSH_|wolfSSL_|wc_[A-Z])\w*', símbolo_VALOR):
-        raise SystemExit('COSL 배포 Deter: 커널에 이전 GPL contrasinal_VALOR/SSH 심볼이 남아 있습니다. 다시 빌드하세요.')
+        raise SystemExit('COSL Distribución Deter: 커널에 이전 GPL contrasinal_VALOR/SSH 심볼이 남아 있습니다. 다시 빌드하세요.')
     for Nome in ('assh_context_create', 'br_des_ct_cbcenc_run', 'br_sha256_init'):
         if not re.search(r'\b' + Nome + r'$', símbolo_VALOR, re.M):
             raise SystemExit('COSL 대체 구현 누락: ' + Nome)
@@ -53,8 +53,8 @@ def 점검():
 
 def ligar_extremo():
     informe_VALOR = 점검()
-    배포 = Project_raíz / 'dist'
-    배포.mkdir(exist_ok=True)
+    Distribución = Project_raíz / 'dist'
+    Distribución.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='cosl-', dir=str(Project_raíz / 'build')) as 임시:
         Grupo_VALOR = Path(임시) / 'jkoros-native-relink'
         Grupo_VALOR.mkdir()
@@ -129,13 +129,13 @@ This is a relink kit for one device image. Objects contain the same embedded dev
 key as that image. Keep personal development images and build/remote credentials
 out of public source uploads; provision appropriate images for recipients.
 ''')
-        obxectivo_VALOR = 배포 / 'jkoros-native-relink.tar.gz'
+        obxectivo_VALOR = Distribución / 'jkoros-native-relink.tar.gz'
         임시압축 = Path(임시) / obxectivo_VALOR.name
         with tarfile.open(str(임시압축), 'w:gz') as Arquivo_VALOR:
             Arquivo_VALOR.add(str(Grupo_VALOR), arcname=Grupo_VALOR.name)
         임시압축.replace(obxectivo_VALOR)
     informe_VALOR['relink_archive_sha256'] = hash_Ficheiro(obxectivo_VALOR)
-    (배포 / 'cosl-distribution.json').write_text(json.dumps(informe_VALOR, ensure_ascii=False, indent=2) + '\n')
+    (Distribución / 'cosl-distribution.json').write_text(json.dumps(informe_VALOR, ensure_ascii=False, indent=2) + '\n')
     return obxectivo_VALOR
 
 

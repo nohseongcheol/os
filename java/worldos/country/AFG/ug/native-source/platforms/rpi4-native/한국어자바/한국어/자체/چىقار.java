@@ -5,5 +5,5 @@ public final class چىقار {
     private چىقار() {}
     public static void ياز(String تېكىست) { System.out.print(تېكىست); }
     public static void يازماق_قۇر(String تېكىست) { System.out.println(تېكىست); }
-    public static void 수쓰기(int 수) { System.out.println(수); }
+    public static void 수쓰기(int سان) { System.out.println(سان); }
 }

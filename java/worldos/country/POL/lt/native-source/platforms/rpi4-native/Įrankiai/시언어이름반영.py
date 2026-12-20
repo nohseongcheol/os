@@ -25,7 +25,7 @@ def Vykdyti_komanda():
     # generuoti AOT C·어셈블리·공개 SDK가 공유하는 바이너리 Prisijungti 이름만 유지한다.
     머리 = ['/* Lietuvių šaltinis_medis 이름과 기존 mašina Prisijungti sutarties_vertė. 자동 generuoti: 명명/시언어이름.json */',
            '#ifndef 자체기계연결이름머리', '#define 자체기계연결이름머리']
-    머리 += ['#define '+새이름+' '+옛이름 for 옛이름,새이름 in sorted(ryšys_lentelė.items())]
+    머리 += ['#define '+Naujas_pavadinimas+' '+옛이름 for 옛이름,Naujas_pavadinimas in sorted(ryšys_lentelė.items())]
     머리 += ['#endif','']
     (Project_šaknis/'명명/기계연결이름.h').write_text('\n'.join(머리))
     Keitimai_Sąrašas = defaultdict(dict)
@@ -36,12 +36,12 @@ def Vykdyti_komanda():
     nepaisyti_VALUE = []
     for Failas,keisti_VALUE in Keitimai_Sąrašas.items():
         KELIAS = Path(Failas); 원본 = KELIAS.read_bytes(); duomenys = 원본
-        for OFFSET_VALUE,(옛이름,새이름) in sorted(keisti_VALUE.items(),reverse=True):
+        for OFFSET_VALUE,(옛이름,Naujas_pavadinimas) in sorted(keisti_VALUE.items(),reverse=True):
             끝 = OFFSET_VALUE+len(옛이름.encode())
             if 원본[OFFSET_VALUE:끝] != 옛이름.encode():
                 nepaisyti_VALUE.append((str(KELIAS.relative_to(Project_šaknis)),OFFSET_VALUE,옛이름));continue
-            duomenys = duomenys[:OFFSET_VALUE]+새이름.encode()+duomenys[끝:]
-            LOG_RECORD.append('{}\t{}\t{}\t{}'.format(KELIAS.relative_to(Project_šaknis),OFFSET_VALUE,옛이름,새이름))
+            duomenys = duomenys[:OFFSET_VALUE]+Naujas_pavadinimas.encode()+duomenys[끝:]
+            LOG_RECORD.append('{}\t{}\t{}\t{}'.format(KELIAS.relative_to(Project_šaknis),OFFSET_VALUE,옛이름,Naujas_pavadinimas))
         KELIAS.write_bytes(duomenys)
     # 전처리 매개변수는 AST의 선언으로 나타나지 않는다. 전처리 줄만 보완한다.
     낱말 = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/|\b[A-Za-z_]\w*\b')

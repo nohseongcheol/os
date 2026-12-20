@@ -23,6 +23,6 @@ Support_VALUE: `ariichten_Fichier`, `파일자료읽기`, `schreiwen_Fichier_Dat
 lwIP TCP/UDP와 QEMU UART SLIP 연결을 사용한다. aktuell_Daten Pi 4 GENET 드라이버는 미지원이다.
 소켓도 aktuell_Daten FUNCTION_VALUE `Clôture_Fichier`로 닫는다.
 
-[사용법·구조·한계](../../platforms/rpi4-native/README.md), [Benotzer ABI](../../platforms/rpi4-native/USER-ABI.md), [EL0 C++ Fichier 예제](../../platforms/rpi4-native/Benotzer/파일예제.cpp), [UDP 루프백 예제](../../platforms/rpi4-native/Benotzer/통신예제.cpp), [기존 Kernel_VALUE 내부 호출 시험](../../platforms/rpi4-native/시험/Fichier_Uriff.cpp)을 참고한다.
+[사용법·구조·한계](../../platforms/rpi4-native/README.md), [Benotzer ABI](../../platforms/rpi4-native/USER-ABI.md), [EL0 C++ Fichier Beispill](../../platforms/rpi4-native/Benotzer/파일예제.cpp), [UDP 루프백 Beispill](../../platforms/rpi4-native/Benotzer/통신예제.cpp), [기존 Kernel_VALUE 내부 호출 시험](../../platforms/rpi4-native/시험/Fichier_Uriff.cpp)을 참고한다.
 
-C11/C++11의 한글 Identifikateur_VALUE·헤더 사용, SDK Build_System, ELF 업로드·ausféieren_Befeel, Feeler/부분 I_O 처리는 [한글 개발 매뉴얼](../../platforms/rpi4-native/DEVELOPMENT-KO.md)에 정리했다. [C 연결형 통신 예제](../../platforms/rpi4-native/예제/한글코딩/Stream_VALUE.c)도 제공한다.
+C11/C++11의 한글 Identifikateur_VALUE·헤더 사용, SDK Build_System, ELF 업로드·ausféieren_Befeel, Feeler/부분 I_O 처리는 [한글 개발 매뉴얼](../../platforms/rpi4-native/DEVELOPMENT-KO.md)에 정리했다. [C 연결형 Kommunikatioun Beispill](../../platforms/rpi4-native/Beispill/한글코딩/Stream_VALUE.c)도 제공한다.

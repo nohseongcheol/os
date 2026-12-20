@@ -21,11 +21,11 @@ int main(int 인수개수, char **دلائل_فہرست) {
     تصدیق_کریں(باندھیں_پتہ(종단점, (struct sockaddr *)&مقامی_اسکوپ, sizeof مقامی_اسکوپ) == 0);
     تصدیق_کریں(통신주소읽기(종단점, (struct sockaddr *)&مقامی_اسکوپ, &لمبا_ئی_قدر) == 0 && ntohs(مقامی_اسکوپ.sin_port) >= 49152);
     تصدیق_کریں(باندھیں_پتہ(종단점, (struct sockaddr *)&مقامی_اسکوپ, sizeof مقامی_اسکوپ) == -1 && errno == EINVAL);
-    int 둘째 = socket(AF_INET, SOCK_DGRAM, 0);
-    تصدیق_کریں(bind(둘째, (struct sockaddr *)&مقامی_اسکوپ, sizeof مقامی_اسکوپ) == -1 && errno == EADDRINUSE);
-    تصدیق_کریں(close(둘째) == 0);
-    둘째 = dup(종단점);
-    تصدیق_کریں(close(종단점) == 0); 종단점 = 둘째;
+    int دوسرا = socket(AF_INET, SOCK_DGRAM, 0);
+    تصدیق_کریں(bind(دوسرا, (struct sockaddr *)&مقامی_اسکوپ, sizeof مقامی_اسکوپ) == -1 && errno == EADDRINUSE);
+    تصدیق_کریں(close(دوسرا) == 0);
+    دوسرا = dup(종단점);
+    تصدیق_کریں(close(종단점) == 0); 종단점 = دوسرا;
     ساتھی_قدر.sin_family = AF_INET; ساتھی_قدر.sin_port = 망차례짧은수(دہانہ_نمبر);
     تصدیق_کریں(پارس_نیٹ_ورک_پتہ(AF_INET, "10.0.2.2", &ساتھی_قدر.sin_addr) == 1);
     struct timeval انتظار_قدر = {0, 200000};

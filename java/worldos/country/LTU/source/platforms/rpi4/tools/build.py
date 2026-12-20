@@ -119,7 +119,7 @@ def configure():
             target.symlink_to('../bin/busybox')
     run('make', '-C', PROJECT / '한국어자바')
     copy(PROJECT / '한국어자바/build/한국어자바.jar', 'opt/jkoros/lib/한국어자바.jar')
-    examples = PROJECT / '한국어자바/예제'
+    examples = PROJECT / '한국어자바/Pavyzdžiai'
     for source in examples.rglob('*'):
         if source.is_file():
             copy(source, Path('etc/skel/workspace') / source.relative_to(examples))

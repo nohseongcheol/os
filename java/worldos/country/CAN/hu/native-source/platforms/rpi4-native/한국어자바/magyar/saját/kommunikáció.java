@@ -31,8 +31,8 @@ public final class kommunikáció {
         } catch (java.io.IOException HIBA) { throw konvertál_kivétel.I_O(HIBA); }
         catch (RuntimeException HIBA) { throw konvertál_kivétel.végrehajt_parancs(HIBA); }
     }
-    public static void IDŐTÚLLÉPÉS(DatagramSocket végpont, int 밀리초) throws I_O_kivétel {
-        try { végpont.setSoTimeout(밀리초);
+    public static void IDŐTÚLLÉPÉS(DatagramSocket végpont, int ezredmásodperc) throws I_O_kivétel {
+        try { végpont.setSoTimeout(ezredmásodperc);
         } catch (java.io.IOException HIBA) { throw konvertál_kivétel.I_O(HIBA); }
         catch (RuntimeException HIBA) { throw konvertál_kivétel.végrehajt_parancs(HIBA); }
     }

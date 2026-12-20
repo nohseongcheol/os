@@ -8,22 +8,22 @@ import java.util.List;
 /** ELF32 little-endian bajarmoq_buyruq 파일의 머리부와 적재 구역을 검증한다. */
 public final class 실행파일적재기 {
     public static final class bo_lim_VALUE_366e0bfa {
-        private final int 종류;
+        private final int jins;
         private final int bayroq_VALUE;
         private final int manzil;
         private final int fayl_holat_2aa21a9a;
         private final int Hajmi;
 
-        bo_lim_VALUE_366e0bfa(int 종류, int bayroq_VALUE, int manzil, int fayl_holat_2aa21a9a, int Hajmi) {
-            this.종류 = 종류;
+        bo_lim_VALUE_366e0bfa(int jins, int bayroq_VALUE, int manzil, int fayl_holat_2aa21a9a, int Hajmi) {
+            this.jins = jins;
             this.bayroq_VALUE = bayroq_VALUE;
             this.manzil = manzil;
             this.fayl_holat_2aa21a9a = fayl_holat_2aa21a9a;
             this.Hajmi = Hajmi;
         }
 
-        public int 종류() {
-            return 종류;
+        public int jins() {
+            return jins;
         }
 
         public int bayroq_VALUE() {
@@ -80,15 +80,15 @@ public final class 실행파일적재기 {
         List<bo_lim_VALUE_366e0bfa> 구역들 = new ArrayList<bo_lim_VALUE_366e0bfa>();
         for (int INDEX = 0; INDEX < bo_lim_COUNT; INDEX++) {
             int Holati = bo_lim_jadval_holat + INDEX * bo_lim_kiritish_o_lcham;
-            int 종류 = tahlil_qilmoq_butun_son(ma_lumotlar, Holati + 4);
+            int jins = tahlil_qilmoq_butun_son(ma_lumotlar, Holati + 4);
             int bayroq_VALUE = tahlil_qilmoq_butun_son(ma_lumotlar, Holati + 8);
             int manzil = tahlil_qilmoq_butun_son(ma_lumotlar, Holati + 12);
             int fayl_holat_2aa21a9a = tahlil_qilmoq_butun_son(ma_lumotlar, Holati + 16);
             int Hajmi = tahlil_qilmoq_butun_son(ma_lumotlar, Holati + 20);
-            if (Hajmi < 0 || (종류 != 8 && ((long) fayl_holat_2aa21a9a + Hajmi > ma_lumotlar.length || fayl_holat_2aa21a9a < 0))) {
+            if (Hajmi < 0 || (jins != 8 && ((long) fayl_holat_2aa21a9a + Hajmi > ma_lumotlar.length || fayl_holat_2aa21a9a < 0))) {
                 throw new IllegalArgumentException("ELF bo_lim_VALUE_366e0bfa ma_lumotlar 범위가 올바르지 않습니다.");
             }
-            구역들.add(new bo_lim_VALUE_366e0bfa(종류, bayroq_VALUE, manzil, fayl_holat_2aa21a9a, Hajmi));
+            구역들.add(new bo_lim_VALUE_366e0bfa(jins, bayroq_VALUE, manzil, fayl_holat_2aa21a9a, Hajmi));
         }
         return new rasm(Start_manzil, 구역들);
     }

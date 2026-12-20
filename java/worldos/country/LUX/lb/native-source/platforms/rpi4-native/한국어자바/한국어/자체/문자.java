@@ -37,10 +37,10 @@ public final class 문자 {
         for (int Loop_INDEX = 0; Loop_INDEX < Byte_VALUE.length;) {
             int Zeechecode = Byte_VALUE[Loop_INDEX++] & 255, 수 = Zeechecode < 128 ? 0 : Zeechecode >= 194 && Zeechecode < 224 ? 1 : Zeechecode >= 224 && Zeechecode < 240 ? 2 : Zeechecode >= 240 && Zeechecode <= 244 ? 3 : -1;
             if (수 < 0 || Byte_VALUE.length - Loop_INDEX < 수) throw new 잘못된인수예외("잘못된 UTF-8");
-            int 최소 = 수 == 1 ? 128 : 수 == 2 ? 2048 : 수 == 3 ? 65536 : 0;
+            int Minimum = 수 == 1 ? 128 : 수 == 2 ? 2048 : 수 == 3 ? 65536 : 0;
             if (수 > 0) Zeechecode &= (1 << (6 - 수)) - 1;
             for (int intern_Verknëppung_positionéieren = 0; intern_Verknëppung_positionéieren < 수; intern_Verknëppung_positionéieren++) { int Zeréck_VALUE = Byte_VALUE[Loop_INDEX++] & 255; if ((Zeréck_VALUE & 192) != 128) throw new 잘못된인수예외("잘못된 UTF-8"); Zeechecode = Zeechecode << 6 | Zeréck_VALUE & 63; }
-            if (Zeechecode < 최소 || Zeechecode > 0x10ffff || Zeechecode >= 0xd800 && Zeechecode <= 0xdfff) throw new 잘못된인수예외("잘못된 UTF-8");
+            if (Zeechecode < Minimum || Zeechecode > 0x10ffff || Zeechecode >= 0xd800 && Zeechecode <= 0xdfff) throw new 잘못된인수예외("잘못된 UTF-8");
             if (Zeechecode < 65536) Mooss.append((char)Zeechecode);
             else { Zeechecode -= 65536; Mooss.append((char)(0xd800 | Zeechecode >> 10)); Mooss.append((char)(0xdc00 | Zeechecode & 1023)); }
         }

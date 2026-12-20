@@ -9,7 +9,7 @@ import subprocess
 Project_ildiz = Path(__file__).resolve().parents[1]
 
 def Bajarish():
-    manba_Fayllar = ['시험/화면갱신.c', '기계/화면그림.c', '기계/Terminal.c', '기계/vidjet.c']
+    manba_Fayllar = ['시험/화면갱신.c', 'mashina/화면그림.c', 'mashina/Terminal.c', 'mashina/vidjet.c']
     검증원문들 = manba_Fayllar + ['manba/화면합성.java', 'manba/yozuv_taxtasi.java', '../../compiler/자바도구/기계어미리번역.java']
     ko_chirish_joyi_VALUE = Project_ildiz/'build/verification/redraw'; ko_chirish_joyi_VALUE.mkdir(parents=True, exist_ok=True)
     LOG_satr = {'passed': False, 'test_environment': 'host CPU, Java AOT framebuffer composition and native terminal/widgets with memory framebuffer',

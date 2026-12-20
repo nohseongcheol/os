@@ -4,6 +4,6 @@ package Melayu.Asli;
 /** 한국어로 pengisytiharan_4f4f026b·던지기·잡기를 할 수 있는 e_mel_Carian_pengecualian. */
 public class e_mel_Carian_pengecualian extends I_O_pengecualian {
     public e_mel_Carian_pengecualian() { super(); }
-    public e_mel_Carian_pengecualian(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public e_mel_Carian_pengecualian(String Keterangan) { super(Keterangan); }
+    public String Keterangan() { return getMessage(); }
 }

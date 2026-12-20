@@ -19,10 +19,10 @@ def выканаць_каманда(Гульні_са_словамі_Тэкст)
 def Выканаць():
     аналізатар_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     аналізатар_48ee4b1b.add_argument('--verify', action='store_true', help='원래 이미지와 동일한 SHA256인지 праверыць')
-    аналізатар_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a 사용')
+    аналізатар_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 Правіць·컴파일한 libassh.a 사용')
     аналізатар_48ee4b1b.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 다시 컴파일하고 커널에 탑재')
     аналізатар_48ee4b1b.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
-    인수 = аналізатар_48ee4b1b.parse_args()
+    Аргументы = аналізатар_48ee4b1b.parse_args()
     명세 = json.loads((기준 / 'relink.json').read_text())
     зборка_сістэма = 기준 / 'build'
     새묶음 = зборка_сістэма / 'relinked'
@@ -32,8 +32,8 @@ def Выканаць():
     Архіў_інструмент = os.environ.get('ARM64_AR', 'aarch64-linux-gnu-ar')
     аддалены_Налады = json.loads((зборка_сістэма / 'remote/libassh-build.json').read_text())
     Усталёўкі = аддалены_Налады['flags']
-    if 인수.libassh_archive:
-        Бяспека_пакет = 인수.libassh_archive.resolve()
+    if Аргументы.libassh_archive:
+        Бяспека_пакет = Аргументы.libassh_archive.resolve()
     else:
         목적들 = []
         포함 = ['-I', 기준 / 'аддалены_значэнне', '-I', 기준 / 'vendor/libassh/src', '-isystem', '/usr/include/newlib']
@@ -47,18 +47,18 @@ def Выканаць():
             임시묶음 = Path(임시) / 'libassh.a'
             выканаць_каманда([Архіў_інструмент, 'rcs', 임시묶음] + 목적들)
             임시묶음.replace(Бяспека_пакет)
-    if 인수.tinycc:
-        if not 인수.sdk:
+    if Аргументы.tinycc:
+        if not Аргументы.sdk:
             аналізатар_48ee4b1b.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = 인수.sdk.resolve()
-        산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
-        if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
+        развіццё = Аргументы.sdk.resolve()
+        산술 = sorted((развіццё / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
+        if not 산술 or not (развіццё / 'usr/include/stdio.h').is_file():
             аналізатар_48ee4b1b.error('SDK must contain ARM64 musl headers and libgcc.a')
         설정시 = [вылучанае_значэнне for вылучанае_значэнне in Усталёўкі if вылучанае_значэнне != '-mgeneral-regs-only']
         прызначэнне_значэнне_a0fbc067 = 새묶음 / '번역기.o'
         выканаць_каманда([번역기] + 설정시 + ['-ffunction-sections', '-fdata-sections',
              '-I', 기준 / '시언어번역기', '-I', 기준 / 'vendor/tinycc', '-I', 기준 / 'карыстальнік',
-             '-I', зборка_сістэма / 'ccompiler', '-isystem', 개발 / 'usr/include', '-c', 기준 / '시언어번역기/번역기.c', '-o', прызначэнне_значэнне_a0fbc067])
+             '-I', зборка_сістэма / 'ccompiler', '-isystem', развіццё / 'usr/include', '-c', 기준 / '시언어번역기/번역기.c', '-o', прызначэнне_значэнне_a0fbc067])
         выканаць_каманда([злучальнік, '--gc-sections', '-T', 기준 / 'карыстальнік/сувязь_Макет.ld', '-z', 'max-page-size=4096',
              '-o', зборка_сістэма / 'user/cc.elf', зборка_сістэма / 'user/start.o', зборка_сістэма / 'user/runtime.o', прызначэнне_значэнне_a0fbc067] +
              [зборка_сістэма / 'ccompiler' / (Назва + '.o') for Назва in ('агульнамоўная_серада_выканання_апора', 'Выканаць', '미리번역', '되돌림')] +
@@ -73,7 +73,7 @@ def Выканаць():
          [Бяспека_пакет if ШЛЯХ == 'objects/libassh.a' else 기준 / ШЛЯХ for ШЛЯХ in 명세['libraries']] + ['--end-group'])
     выканаць_каманда([os.environ.get('ARM64_OBJCOPY', 'aarch64-linux-gnu-objcopy'), '-O', 'binary', 새묶음 / 'kernel.elf', 새묶음 / 'kernel8.img'])
     хэш_файл = hashlib.sha256((새묶음 / 'kernel8.img').read_bytes()).hexdigest()
-    if 인수.verify and хэш_файл != 명세['kernel_sha256']:
+    if Аргументы.verify and хэш_файл != 명세['kernel_sha256']:
         raise SystemExit('재연결 결과가 원본과 다릅니다. 의도적으로 라이브러리를 수정했다면 --verify 없이 실행하세요. SHA256=' + хэш_файл)
     print('RELINK PASS', хэш_файл, 새묶음 / 'kernel8.img')
 

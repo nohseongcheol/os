@@ -38,5 +38,260 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "나라": "tlalli",
+      "단어": "camanalli",
+      "둘": "ome",
+      "둘째": "ompa",
+      "셋째": "expa",
+      "이름": "toca",
+      "첫째": "achtohui",
+      "하나": "ce",
+      "test_낱말": "test_camanalli",
+      "계속": "Continuar",
+      "내려받기": "Descargar",
+      "다음": "Próximo",
+      "닫기": "tsakua",
+      "도움말": "Tlapaleuistli",
+      "뒤로": "Atrás",
+      "설정": "Ajustes",
+      "성공": "Éxito",
+      "자바": "Java",
+      "저장": "Ahorrar",
+      "크기": "Tamaño",
+      "파이썬": "Python",
+      "판번호": "Versión"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "계속": [
+      "Continuar",
+      "commonvoice/nhe/pages/contribute/common.ftl#continue"
+    ],
+    "나라": [
+      "tlalli",
+      "wikt-native/Eastern Huasteca Nahuatl"
+    ],
+    "내려받기": [
+      "Descargar",
+      "commonvoice/nhe/pages/datasets.ftl#download"
+    ],
+    "다음": [
+      "Próximo",
+      "commonvoice/nhe/pages/demo.ftl#card-button-next"
+    ],
+    "단어": [
+      "camanalli",
+      "wikt-native/Eastern Huasteca Nahuatl"
+    ],
+    "닫기": [
+      "tsakua",
+      "commonvoice/nhe/pages/profile/info.ftl#profile-close"
+    ],
+    "도움말": [
+      "Tlapaleuistli",
+      "commonvoice/nhe/pages/common.ftl#help"
+    ],
+    "둘": [
+      "ome",
+      "wikt-native/Eastern Huasteca Nahuatl"
+    ],
+    "둘째": [
+      "ompa",
+      "wikt-native/Eastern Huasteca Nahuatl"
+    ],
+    "뒤로": [
+      "Atrás",
+      "commonvoice/nhe/pages/demo.ftl#card-button-back"
+    ],
+    "설정": [
+      "Ajustes",
+      "commonvoice/nhe/pages/profile/info.ftl#settings"
+    ],
+    "성공": [
+      "Éxito",
+      "commonvoice/nhe/pages/contribute/common.ftl#success"
+    ],
+    "셋째": [
+      "expa",
+      "wikt-native/Eastern Huasteca Nahuatl"
+    ],
+    "이름": [
+      "toca",
+      "wikt-native/Eastern Huasteca Nahuatl"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "저장": [
+      "Ahorrar",
+      "commonvoice/nhe/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "첫째": [
+      "achtohui",
+      "wikt-native/Eastern Huasteca Nahuatl"
+    ],
+    "크기": [
+      "Tamaño",
+      "commonvoice/nhe/pages/datasets.ftl#size"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Versión",
+      "commonvoice/nhe/pages/datasets.ftl#dataset-version"
+    ],
+    "하나": [
+      "ce",
+      "wikt-native/Eastern Huasteca Nahuatl"
+    ]
+  },
+  "dictionary_sources": {
+    "commonvoice/nhe/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/nhe/pages/contribute/common.ftl"
+    },
+    "wikt-native/Eastern Huasteca Nahuatl/tlalli": {
+      "url": "https://en.wiktionary.org/wiki/tlalli#Eastern_Huasteca_Nahuatl",
+      "language": "nhe"
+    },
+    "commonvoice/nhe/pages/datasets.ftl#download": {
+      "key": "download",
+      "english": "Download",
+      "korean": "다운로드",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/nhe/pages/datasets.ftl"
+    },
+    "commonvoice/nhe/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/nhe/pages/demo.ftl"
+    },
+    "wikt-native/Eastern Huasteca Nahuatl/camanalli": {
+      "url": "https://en.wiktionary.org/wiki/camanalli#Eastern_Huasteca_Nahuatl",
+      "language": "nhe"
+    },
+    "commonvoice/nhe/pages/profile/info.ftl#profile-close": {
+      "key": "profile-close",
+      "english": "Close",
+      "korean": "닫기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/nhe/pages/profile/info.ftl"
+    },
+    "commonvoice/nhe/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/nhe/pages/common.ftl"
+    },
+    "wikt-native/Eastern Huasteca Nahuatl/ome": {
+      "url": "https://en.wiktionary.org/wiki/ome#Eastern_Huasteca_Nahuatl",
+      "language": "nhe"
+    },
+    "wikt-native/Eastern Huasteca Nahuatl/ompa": {
+      "url": "https://en.wiktionary.org/wiki/ompa#Eastern_Huasteca_Nahuatl",
+      "language": "nhe"
+    },
+    "commonvoice/nhe/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/nhe/pages/demo.ftl"
+    },
+    "commonvoice/nhe/pages/profile/info.ftl#settings": {
+      "key": "settings",
+      "english": "Settings",
+      "korean": "설정",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/nhe/pages/profile/info.ftl"
+    },
+    "commonvoice/nhe/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/nhe/pages/contribute/common.ftl"
+    },
+    "wikt-native/Eastern Huasteca Nahuatl/expa": {
+      "url": "https://en.wiktionary.org/wiki/expa#Eastern_Huasteca_Nahuatl",
+      "language": "nhe"
+    },
+    "wikt-native/Eastern Huasteca Nahuatl/toca": {
+      "url": "https://en.wiktionary.org/wiki/toca#Eastern_Huasteca_Nahuatl",
+      "language": "nhe"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/nhe/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/nhe/pages/profile/info.ftl"
+    },
+    "wikt-native/Eastern Huasteca Nahuatl/achtohui": {
+      "url": "https://en.wiktionary.org/wiki/achtohui#Eastern_Huasteca_Nahuatl",
+      "language": "nhe"
+    },
+    "commonvoice/nhe/pages/datasets.ftl#size": {
+      "key": "size",
+      "english": "Size",
+      "korean": "크기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/nhe/pages/datasets.ftl"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "commonvoice/nhe/pages/datasets.ftl#dataset-version": {
+      "key": "dataset-version",
+      "english": "Version",
+      "korean": "버전",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/nhe/pages/datasets.ftl"
+    },
+    "wikt-native/Eastern Huasteca Nahuatl/ce": {
+      "url": "https://en.wiktionary.org/wiki/ce#Eastern_Huasteca_Nahuatl",
+      "language": "nhe"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_camanalli",
+      "subject_role": "단어",
+      "attestation": [
+        "camanalli",
+        "wikt-native/Eastern Huasteca Nahuatl"
+      ],
+      "sources": {
+        "wikt-native/Eastern Huasteca Nahuatl/camanalli": {
+          "url": "https://en.wiktionary.org/wiki/camanalli#Eastern_Huasteca_Nahuatl",
+          "language": "nhe"
+        }
+      }
+    }
   }
 }

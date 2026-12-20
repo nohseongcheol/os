@@ -24,13 +24,13 @@ saját ARM64 커널만 개발한다면 `--profile native`로 GUI/Linux végrehaj
 `--no-prepare`는 다운로드하지 않고 소스만 검사할 때 쓰는 명시적 선택이다.
 
 Előkészítés 도중 네트워크 오류가 나면 풀린 폴더에서 `./unpack.sh --prepare`를 újrapróbál_ÉRTÉK 실행한다.
-기존 Kimenet címtár_ÉRTÉK 위에는 압축을 풀지 않는다. 개인 수정 파일을 덮어쓰지 않으며,
+기존 Kimenet címtár_ÉRTÉK 위에는 압축을 풀지 않는다. 개인 Módosítás 파일을 덮어쓰지 않으며,
 복원 cél 파일의 내용이 예상 해시와 다르면 중단한다.
 
 압축에서 `build`, `dist`, `KR`, `.vbox`, Python 캐시, LOG_ÉRTÉK, felhasználó 디스크와
 ismerős_e05f319b 키를 제외한다. Alpine 패키지 캐시는 외부에서 필요한 패키지만 újrapróbál_ÉRTÉK 받는다.
 libassh, BearSSL, lwIP, uzlib, MicroPython 중 고정 URL/해시로 복구할 szám 있는 원본은
-제외하지만 로컬 수정 파일은 포함한다. 정확한 재다운로드 주소를 고정하지 못한
+제외하지만 로컬 Módosítás 파일은 포함한다. 정확한 재다운로드 주소를 고정하지 못한
 TinyCC 스냅샷, saját betűkészlet_ÉRTÉK, 프로젝트 소스와 라이선스 고지는 포함한다.
 
 인터넷과 Ubuntu 패키지 adattár_gyök 및 Alpine 3.24 adattár_gyök 접근이 필요하다.

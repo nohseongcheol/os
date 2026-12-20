@@ -51,5 +51,616 @@
     "etymology_review": "pending",
     "whole_roles": 1680,
     "pending_roles": 1976
+  },
+  "residual_names": {
+    "global_roles": {
+      "밀리초": "milisekunda",
+      "초": "sekunda",
+      "가운데": "pupak",
+      "간격": "Razmaci",
+      "나누기": "crni_znak_za_deljenje",
+      "너비": "Širina",
+      "넷째": "četvrti",
+      "높이": "Visina",
+      "다섯째": "peti",
+      "더하기": "crni_znak_plus",
+      "둘": "dva",
+      "둘째": "drugi",
+      "량": "količina",
+      "방향": "Pravac",
+      "빼기": "crni_znak_minus",
+      "색": "Boja",
+      "설명": "Opis",
+      "성공": "Uspeh",
+      "셋째": "treći",
+      "속도": "brzina",
+      "연결됨": "Povezan",
+      "예제": "Primeri",
+      "왼쪽": "Levo",
+      "웹": "Veb",
+      "인수": "Argumenti",
+      "정적": "Statično",
+      "주소범위": "Opseg_adresa",
+      "첫째": "prvi",
+      "출력": "izlaz",
+      "통신": "komunikacija",
+      "화면": "Ekran",
+      "환경": "Okruženje",
+      "새라이브러리": "Nova_biblioteka",
+      "새이름": "Novo_ime",
+      "수정": "Izmeni",
+      "아래": "Dno",
+      "위": "Vrh",
+      "입력줄": "Linija_unosa",
+      "자바": "Java",
+      "최대": "Maksimum",
+      "최소": "Minimum",
+      "플래그": "Zastave",
+      "test_언어": "test_Jezik"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가상주소": [
+      "virtuelna adresa",
+      "plm/4086196/srp-001"
+    ],
+    "가운데": [
+      "pupak",
+      "plm/31737684/srp-001"
+    ],
+    "간격": [
+      "Razmaci",
+      "ui/gtk/176e8c515ba16d7e"
+    ],
+    "글쇠판": [
+      "tastatura",
+      "cldr/keyboard"
+    ],
+    "나누기": [
+      "crni znak za deljenje",
+      "cldr/annotation-➗"
+    ],
+    "너비": [
+      "Širina",
+      "ui/gtk/35b93ae761a78831"
+    ],
+    "넷째": [
+      "četvrti",
+      "cldr/rbnf-spellout-ordinal-4"
+    ],
+    "높이": [
+      "Visina",
+      "ui/gtk/60ccd6be51c892a8"
+    ],
+    "다섯째": [
+      "peti",
+      "cldr/rbnf-spellout-ordinal-5"
+    ],
+    "닫기": [
+      "Zatvori",
+      "ui/gtk/5aed754f0aa692e2"
+    ],
+    "더하기": [
+      "crni znak plus",
+      "cldr/annotation-➕"
+    ],
+    "둘": [
+      "dva",
+      "plm/33854/srp-001"
+    ],
+    "둘째": [
+      "drugi",
+      "cldr/rbnf-spellout-ordinal-2"
+    ],
+    "량": [
+      "količina",
+      "plm/31716964/srp-001"
+    ],
+    "밀리초": [
+      "milisekunda",
+      "cldr/duration-millisecond"
+    ],
+    "방향": [
+      "Pravac",
+      "ui/gtk/60041dd87409b06f"
+    ],
+    "빼기": [
+      "crni znak minus",
+      "cldr/annotation-➖"
+    ],
+    "상대경로": [
+      "relativna putanja",
+      "plm/4083522/srp-001"
+    ],
+    "새라이브러리": [
+      "Nova biblioteka",
+      "ui/libreoffice/cccd9453e04f2c96"
+    ],
+    "새이름": [
+      "Novo ime",
+      "ui/libreoffice/2fd63ad46ce3f4b2"
+    ],
+    "색": [
+      "Boja",
+      "ui/gtk/b3e808583205d46c"
+    ],
+    "설명": [
+      "Opis",
+      "ui/nautilus/e12d1cce9c3a0ac3"
+    ],
+    "성공": [
+      "Uspeh",
+      "ui/gnome-builder/f346cacb6df5cc7e"
+    ],
+    "셋째": [
+      "treći",
+      "cldr/rbnf-spellout-ordinal-3"
+    ],
+    "속도": [
+      "brzina",
+      "plm/42945/srp-001"
+    ],
+    "수정": [
+      "Izmeni",
+      "ui/libreoffice/8514f9f37df78a09"
+    ],
+    "아래": [
+      "Dno",
+      "ui/libreoffice/140db5c02f36512e"
+    ],
+    "연결됨": [
+      "Povezan",
+      "ui/gtk/f357a636d8d50424"
+    ],
+    "예제": [
+      "Primeri",
+      "ui/nautilus/9538a137951cd508"
+    ],
+    "오류값": [
+      "kôd greške",
+      "plm/4078620/srp-001"
+    ],
+    "왼쪽": [
+      "Levo",
+      "ui/gtk/ee2d65d716bcff19"
+    ],
+    "웹": [
+      "Veb",
+      "ui/gnome-builder/fc37207c12ba0519"
+    ],
+    "위": [
+      "Vrh",
+      "ui/libreoffice/249f07f66cac5ce9"
+    ],
+    "인수": [
+      "Argumenti",
+      "ui/glib/ba23e6e8b44596bf"
+    ],
+    "입력줄": [
+      "Linija unosa",
+      "ui/libreoffice/cbe3882d45cda69a"
+    ],
+    "자료": [
+      "podaci",
+      "plm/4077581/srp-001"
+    ],
+    "자료형": [
+      "tip podataka",
+      "plm/4077650/srp-001"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "전문": [
+      "datagram",
+      "plm/4077682/srp-001"
+    ],
+    "정적": [
+      "Statično",
+      "ui/gnome-builder/287d996812d8a4b8"
+    ],
+    "조건": [
+      "stanje",
+      "plm/4077093/srp-001"
+    ],
+    "주소범위": [
+      "Opseg adresa",
+      "ui/gnome-builder/4b263fde009f481f"
+    ],
+    "첫째": [
+      "prvi",
+      "cldr/rbnf-spellout-ordinal-1"
+    ],
+    "초": [
+      "sekunda",
+      "cldr/duration-second"
+    ],
+    "최대": [
+      "Maksimum",
+      "ui/libreoffice/d9b6bb85e0bebf57"
+    ],
+    "최소": [
+      "Minimum",
+      "ui/libreoffice/5ff2eba703adde53"
+    ],
+    "출력": [
+      "izlaz",
+      "ui/gtk/84220478db5f0902"
+    ],
+    "터미널": [
+      "Terminal",
+      "ui/gnome-builder/e996a4f0adf18a4c"
+    ],
+    "통신": [
+      "komunikacija",
+      "plm/31728877/srp-001"
+    ],
+    "파일": [
+      "Datoteka",
+      "ui/gtk/ba8235817b8cc2e5"
+    ],
+    "파일전송": [
+      "prenos datoteka",
+      "plm/4078956/srp-001"
+    ],
+    "플래그": [
+      "Zastave",
+      "ui/libreoffice/c71b577c9238c294"
+    ],
+    "화면": [
+      "Ekran",
+      "ui/gtk/ae7e01f36b8da1ac"
+    ],
+    "화면해상도": [
+      "rezolucija ekrana",
+      "plm/4084183/srp-001"
+    ],
+    "화소": [
+      "piksel",
+      "cldr/graphics-pixel"
+    ],
+    "환경": [
+      "Okruženje",
+      "ui/gnome-builder/1f1229ebc81258ef"
+    ]
+  },
+  "dictionary_sources": {
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/176e8c515ba16d7e": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "ui/gtk/35b93ae761a78831": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "너비",
+      "msgid": "Width",
+      "roles": [
+        "너비"
+      ]
+    },
+    "ui/gtk/60ccd6be51c892a8": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "높이",
+      "msgid": "Height",
+      "roles": [
+        "높이"
+      ]
+    },
+    "ui/gtk/5aed754f0aa692e2": {
+      "component": "po",
+      "context": "",
+      "korean": "닫기",
+      "msgid": "Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "ui/gtk/60041dd87409b06f": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "방향",
+      "msgid": "Direction",
+      "roles": [
+        "방향"
+      ]
+    },
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/cccd9453e04f2c96": {
+      "component": "basctl",
+      "context": "RID_STR_NEWLIB",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "ui/libreoffice/2fd63ad46ce3f4b2": {
+      "component": "cui",
+      "context": "RID_SVXSTR_LABEL_NEW_NAME",
+      "korean": "새 이름(~N)",
+      "msgid": "~New name",
+      "roles": [
+        "새이름"
+      ]
+    },
+    "ui/gtk/b3e808583205d46c": {
+      "component": "po",
+      "context": "",
+      "korean": "색",
+      "msgid": "Color",
+      "roles": [
+        "색"
+      ]
+    },
+    "ui/nautilus": {
+      "sha256": "cda3f3ef758c682259cec0be96bc6515c03ecd298b798073ad6f03b0faa7c710",
+      "url": "https://download.gnome.org/sources/nautilus/47/nautilus-47.6.tar.xz"
+    },
+    "ui/nautilus/e12d1cce9c3a0ac3": {
+      "component": "po",
+      "context": "",
+      "korean": "설명",
+      "msgid": "Description",
+      "roles": [
+        "설명"
+      ]
+    },
+    "ui/gnome-builder": {
+      "sha256": "4687b93c47cd1e33665a2dc503790b6213ee827872fc004d978d14bcbfa9b495",
+      "url": "https://download.gnome.org/sources/gnome-builder/47/gnome-builder-47.2.tar.xz"
+    },
+    "ui/gnome-builder/f346cacb6df5cc7e": {
+      "component": "po",
+      "context": "",
+      "korean": "성공",
+      "msgid": "Success",
+      "roles": [
+        "성공"
+      ]
+    },
+    "ui/libreoffice/8514f9f37df78a09": {
+      "component": "cui",
+      "context": "RID_SVXSTR_CHANGE",
+      "korean": "수정",
+      "msgid": "Modify",
+      "roles": [
+        "수정"
+      ]
+    },
+    "ui/libreoffice/140db5c02f36512e": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "아래",
+      "msgid": "Bottom",
+      "roles": [
+        "아래"
+      ]
+    },
+    "ui/gtk/f357a636d8d50424": {
+      "component": "po",
+      "context": "",
+      "korean": "연결됨",
+      "msgid": "Connected",
+      "roles": [
+        "연결됨"
+      ]
+    },
+    "ui/nautilus/9538a137951cd508": {
+      "component": "po",
+      "context": "",
+      "korean": "예제: ",
+      "msgid": "Examples: ",
+      "roles": [
+        "예제"
+      ]
+    },
+    "ui/gtk/ee2d65d716bcff19": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "왼쪽(_L)",
+      "msgid": "_Left",
+      "roles": [
+        "왼쪽"
+      ]
+    },
+    "ui/gnome-builder/fc37207c12ba0519": {
+      "component": "po",
+      "context": "",
+      "korean": "웹",
+      "msgid": "Web",
+      "roles": [
+        "웹"
+      ]
+    },
+    "ui/libreoffice/249f07f66cac5ce9": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "위",
+      "msgid": "Top",
+      "roles": [
+        "위"
+      ]
+    },
+    "ui/glib": {
+      "sha256": "05c2031f9bdf6b5aba7a06ca84f0b4aced28b19bf1b50c6ab25cc675277cbc3f",
+      "url": "https://download.gnome.org/sources/glib/2.82/glib-2.82.5.tar.xz"
+    },
+    "ui/glib/ba23e6e8b44596bf": {
+      "component": "po",
+      "context": "",
+      "korean": "인수:\n",
+      "msgid": "Arguments:\n",
+      "roles": [
+        "인수"
+      ]
+    },
+    "ui/libreoffice/cbe3882d45cda69a": {
+      "component": "sc",
+      "context": "STR_ACC_EDITLINE_NAME",
+      "korean": "입력줄",
+      "msgid": "Input line",
+      "roles": [
+        "입력줄"
+      ]
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "ui/gnome-builder/287d996812d8a4b8": {
+      "component": "po",
+      "context": "",
+      "korean": "정적",
+      "msgid": "Static",
+      "roles": [
+        "정적"
+      ]
+    },
+    "ui/gnome-builder/4b263fde009f481f": {
+      "component": "po",
+      "context": "",
+      "korean": "주소 범위",
+      "msgid": "Address Range",
+      "roles": [
+        "주소범위"
+      ]
+    },
+    "ui/libreoffice/d9b6bb85e0bebf57": {
+      "component": "svx",
+      "context": "RID_RSC_SQL_INTERNATIONAL",
+      "korean": "최대",
+      "msgid": "Maximum",
+      "roles": [
+        "최대"
+      ]
+    },
+    "ui/libreoffice/5ff2eba703adde53": {
+      "component": "svx",
+      "context": "RID_RSC_SQL_INTERNATIONAL",
+      "korean": "최소",
+      "msgid": "Minimum",
+      "roles": [
+        "최소"
+      ]
+    },
+    "ui/gtk/84220478db5f0902": {
+      "component": "po",
+      "context": "",
+      "korean": "출력",
+      "msgid": "output",
+      "roles": [
+        "출력"
+      ]
+    },
+    "ui/gnome-builder/e996a4f0adf18a4c": {
+      "component": "po",
+      "context": "",
+      "korean": "터미널",
+      "msgid": "Terminal",
+      "roles": [
+        "터미널"
+      ]
+    },
+    "ui/gtk/ba8235817b8cc2e5": {
+      "component": "po",
+      "context": "",
+      "korean": "파일",
+      "msgid": "File",
+      "roles": [
+        "파일"
+      ]
+    },
+    "ui/libreoffice/c71b577c9238c294": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_FLAGS",
+      "korean": "플래그",
+      "msgid": "Flags",
+      "roles": [
+        "플래그"
+      ]
+    },
+    "ui/gtk/ae7e01f36b8da1ac": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "화면",
+      "msgid": "Screen",
+      "roles": [
+        "화면"
+      ]
+    },
+    "ui/gnome-builder/1f1229ebc81258ef": {
+      "component": "po",
+      "context": "",
+      "korean": "환경",
+      "msgid": "Environment",
+      "roles": [
+        "환경"
+      ]
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_Jezik",
+      "subject_role": "언어",
+      "attestation": [
+        "Jezik",
+        "ui/gtk/6a6cb10e444ba709"
+      ],
+      "sources": {
+        "ui/gtk": {
+          "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+          "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+        },
+        "ui/gtk/6a6cb10e444ba709": {
+          "component": "po-properties",
+          "context": "",
+          "korean": "언어",
+          "msgid": "Language",
+          "roles": [
+            "언어"
+          ]
+        }
+      }
+    }
   }
 }

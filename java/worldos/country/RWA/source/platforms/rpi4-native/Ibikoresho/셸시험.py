@@ -32,9 +32,9 @@ def ihuriro():
         def kohereza(amakurushingiro, 확인표시=b'jkoros-native> '):
             Inzira_a7054519.stdin.write(amakurushingiro); Inzira_a7054519.stdin.flush(); return 수신하기(확인표시)
         def insomamabwiriza(umurongo, *예상결과):
-            결과=kohereza(umurongo.encode()+b'\n')
-            for agaciro in 예상결과: assert agaciro in 결과, (umurongo,agaciro,결과)
-            return 결과
+            Igisubizo=kohereza(umurongo.encode()+b'\n')
+            for agaciro in 예상결과: assert agaciro in Igisubizo, (umurongo,agaciro,Igisubizo)
+            return Igisubizo
         def Idosiye(Izina):
             Umwandiko=insomamabwiriza('hex '+Izina,'HEX BEGIN','HEX END'); 찾은결과=re.search(r'HEX BEGIN (\d+)\n(.*?)HEX END',Umwandiko,re.S)
             amakurushingiro=bytes.fromhex(''.join(찾은결과.group(2).split())); assert len(amakurushingiro)==int(찾은결과.group(1)); return amakurushingiro
@@ -72,20 +72,20 @@ def ihuriro():
             insomamabwiriza('echo recovered | wc -c','10\n')
             insomamabwiriza("python -c 'import jkoros; print(jkoros.read("+'"/작업/porogaramu_f5044b9b.txt"'+"))'",'456','exit 0')
             insomamabwiriza('cd /; javac Hello.java','Compiled:','exit 0')
-            insomamabwiriza('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in Idosiye('/작업/자바.txt')
+            insomamabwiriza('java Hello > /작업/Java.txt'); assert '안녕하세요'.encode() in Idosiye('/작업/Java.txt')
             insomamabwiriza('cd 작업; echo "echo script > 실행결과" > Icyo_wifuza.sh; echo "false || echo recovered >> 실행결과" >> Icyo_wifuza.sh; sh Icyo_wifuza.sh')
             assert Idosiye('실행결과')==b'script\nrecovered\n'
             insomamabwiriza('rm 실행결과; echo "exit 7" > gusohoka_porogaramu.sh; sh gusohoka_porogaramu.sh; echo $?','7\n')
-            insomamabwiriza('rm gusohoka_porogaramu.sh Icyo_wifuza.sh porogaramu_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            insomamabwiriza('rm gusohoka_porogaramu.sh Icyo_wifuza.sh porogaramu_f5044b9b.txt Java.txt 인사.txt; cd /; rmdir 작업')
             iyemeza_raporo['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             insomamabwiriza('echo history-proof','history-proof')
-            결과=kohereza(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert 결과.count('history-proof')>=2, 결과
+            Igisubizo=kohereza(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert Igisubizo.count('history-proof')>=2, Igisubizo
             kohereza(b'echo eraseX\x7f\n',b'\r\nerase\r\njkoros-native> ')
-            결과=kohereza(b'echo ac\x1b[Db\n',b'\r\nabc\r\njkoros-native> '); assert '\nabc\n' in 결과, 결과
-            결과=kohereza(b'ec\tcomplete\n',b'\r\ncomplete\r\njkoros-native> '); assert '\ncomplete\n' in 결과,결과
-            결과=kohereza('echo 한글X'.encode()+b'\x7f\n', '\r\n한글\r\njkoros-native> '.encode()); assert '\n한글\n' in 결과,결과
+            Igisubizo=kohereza(b'echo ac\x1b[Db\n',b'\r\nabc\r\njkoros-native> '); assert '\nabc\n' in Igisubizo, Igisubizo
+            Igisubizo=kohereza(b'ec\tcomplete\n',b'\r\ncomplete\r\njkoros-native> '); assert '\ncomplete\n' in Igisubizo,Igisubizo
+            Igisubizo=kohereza('echo 한글X'.encode()+b'\x7f\n', '\r\n한글\r\njkoros-native> '.encode()); assert '\n한글\n' in Igisubizo,Igisubizo
             긴글='한글'*50
-            결과=kohereza(('echo '+긴글+'X').encode()+b'\x7f\x01\x05\n', ('\r\n'+긴글+'\r\njkoros-native> ').encode()); assert '\n'+긴글+'\n' in 결과
+            Igisubizo=kohereza(('echo '+긴글+'X').encode()+b'\x7f\x01\x05\n', ('\r\n'+긴글+'\r\njkoros-native> ').encode()); assert '\n'+긴글+'\n' in Igisubizo
             insomamabwiriza('terminal','TERMINAL READY')
             insomamabwiriza('clear')
             insomamabwiriza('echo "한글 터미널 ABC xyz 012 😀"','한글 터미널 ABC xyz 012 😀')
@@ -117,7 +117,7 @@ def ihuriro():
                     for 순번 in range(27): insomamabwiriza('echo scroll-'+str(순번),'scroll-'+str(순번))
                     kohereza(b'\x1b[5~\x1b[6~\n')
                     호출('screendump',{'filename':str(출력결과/'terminal-scroll.png'),'format':'png'})
-                    결과=kohereza(b'\x1b[24~\n',b'jkoros-native> '); assert 'TERMINAL CLOSED' in 결과,결과
+                    Igisubizo=kohereza(b'\x1b[24~\n',b'jkoros-native> '); assert 'TERMINAL CLOSED' in Igisubizo,Igisubizo
                     insomamabwiriza('rm visible.txt')
                     호출('quit')
             Inzira_a7054519.wait(timeout=5)

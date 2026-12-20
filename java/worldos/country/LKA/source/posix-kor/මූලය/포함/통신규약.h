@@ -3,16 +3,24 @@
 #include <sys/socket.h>
 #include <sys/time.h>
 #include <arpa/inet.h>
-#define 통신종단점만들기 socket
-#define බඳින්න_යොමුව bind
-#define 자료전문보내기 sendto
-#define 자료전문받기 recvfrom
-#define 통신주소읽기 getsockname
-#define වෙනස්_කරන්න_ජාලය_පසුතල setsockopt
-#define විශ්ලේෂණය_කරන්න_ජාලය_යොමුව inet_pton
-#define හැඩතලය_ජාලය_යොමුව inet_ntop
-#define 망차례짧은수 htons
-#define ජාලය_පූර්ණාංකය htonl
-#define 장치차례짧은수 ntohs
-#define ජංගම_අනුපිළිවෙළ_පූර්ණාංකය ntohl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int 통신종단점만들기(int 주소체계, int 통신종류, int 규약번호);
+int බඳින්න_යොමුව(int 파일서술자, const struct sockaddr *යොමුව, socklen_t යොමුව_දිග);
+ssize_t 자료전문보내기(int 파일서술자, const void *දත්ත, size_t 바이트수, int සැකසුම්,
+               const struct sockaddr *යොමුව, socklen_t යොමුව_දිග);
+ssize_t 자료전문받기(int 파일서술자, void *දත්ත, size_t 바이트수, int සැකසුම්,
+                 struct sockaddr *යොමුව, socklen_t *යොමුව_දිග);
+int 통신주소읽기(int 파일서술자, struct sockaddr *යොමුව, socklen_t *යොමුව_දිග);
+int වෙනස්_කරන්න_ජාලය_පසුතල(int 파일서술자, int ස්තරය_අගය, int පසුතල_නම, const void *අගය, socklen_t අගය_දිග);
+int විශ්ලේෂණය_කරන්න_ජාලය_යොමුව(int 주소체계, const char *අනුලකුණු_වැල_අගය, void *යොමුව);
+const char *හැඩතලය_ජාලය_යොමුව(int 주소체계, const void *යොමුව, char *අනුලකුණු_වැල_අගය, socklen_t 용량);
+uint16_t 망차례짧은수(uint16_t අගය);
+uint32_t ජාලය_පූර්ණාංකය(uint32_t අගය);
+uint16_t 장치차례짧은수(uint16_t අගය);
+uint32_t ජංගම_අනුපිළිවෙළ_පූර්ණාංකය(uint32_t අගය);
+#ifdef __cplusplus
+}
+#endif
 #endif

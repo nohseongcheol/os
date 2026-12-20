@@ -66,7 +66,7 @@ Computer_Word 보드원시글자읽기(void) {
     return VALUE & 255;
 }
 Computer_Word 보드글자읽기(void) {
-    network_poll();
+    통신망살피기();
     static unsigned 꾸러미안쪽,사용량; static unsigned char Pak_Daten[6];
     if(Terminal_ausstoend())return (uint32_t)-4096;
     if(흐름목록){int32_t Zeechecode=자바셸입력();if(Zeechecode!=-3)return (uint32_t)Zeechecode;}
@@ -88,8 +88,8 @@ Computer_Word Board_Stoppen(Computer_Word Status_VALUE) {
     직렬글출력("\r\nHALTED "); 직렬열여섯진출력(Status_VALUE); 직렬글출력("\r\n");
     for (;;) __asm__ volatile("wfe");
 }
-void 커널중단(const char *까닭) __attribute__((noreturn));
-void 커널중단(const char *까닭) { 직렬글출력("\r\nPANIC: "); 직렬글출력(까닭); Board_Stoppen(1); __builtin_unreachable(); }
+void 커널중단(const char *Ursaach) __attribute__((noreturn));
+void 커널중단(const char *Ursaach) { 직렬글출력("\r\nPANIC: "); 직렬글출력(Ursaach); Board_Stoppen(1); __builtin_unreachable(); }
 void 보드예외(Computer_Word 예외상태, Computer_Word Befeel_positionéieren, Computer_Word ongëlteg_Adress) {
     직렬글출력("\r\nEXCEPTION ESR="); 직렬열여섯진출력(예외상태);
     직렬글출력(" PC="); 직렬열여섯진출력(Befeel_positionéieren); 직렬글출력(" FAR="); 직렬열여섯진출력(ongëlteg_Adress);
@@ -118,11 +118,11 @@ void 보드준비(void) {
     Postfach_Daten[0] = 36; Postfach_Daten[1] = 0; Postfach_Daten[2] = 0x38002; Postfach_Daten[3] = 12;
     Postfach_Daten[4] = 0; Postfach_Daten[5] = 2; Postfach_Daten[6] = 48000000; Postfach_Daten[7] = 0; Postfach_Daten[8] = 0;
     int 시계정상 = Postfach();
-    uint32_t 속도 = 시계정상 && Postfach_Daten[6] >= 1843200 ? Postfach_Daten[6] : 48000000;
+    uint32_t Vitesse = 시계정상 && Postfach_Daten[6] >= 1843200 ? Postfach_Daten[6] : 48000000;
     Postfach_Daten[0]=32; Postfach_Daten[1]=0; Postfach_Daten[2]=0x10005; Postfach_Daten[3]=8; Postfach_Daten[4]=0;
     Postfach_Daten[5]=Postfach_Daten[6]=Postfach_Daten[7]=0;
     if (Postfach() && Postfach_Daten[4]==0x80000008u) 팔기억킬로바이트=Postfach_Daten[6]/1024;
-    uint32_t 육십사배나눔수 = (uint32_t)(((uint64_t)속도 * 4 + 57600) / 115200);
+    uint32_t 육십사배나눔수 = (uint32_t)(((uint64_t)Vitesse * 4 + 57600) / 115200);
     Computer_registréieren(직렬장치 + 0x44) = 0x7ff;
     Computer_registréieren(직렬장치 + 0x24) = 육십사배나눔수 / 64;
     Computer_registréieren(직렬장치 + 0x28) = 육십사배나눔수 % 64;
@@ -132,15 +132,15 @@ void 보드준비(void) {
     기억장벽();
     직렬글출력("JKOROS AARCH64 BARE METAL\r\n");
     사용자체계준비();
-    network_init();
+    Préparéieren_Reseau();
 }
-Computer_Word Board_FTP(Computer_Word Aktioun) { return (uint32_t)ftp_control((int)Aktioun); }
+Computer_Word Board_FTP(Computer_Word Aktioun) { return (uint32_t)Fichier_Transfer_Kontroll((int)Aktioun); }
 Computer_Word Board_Reseau_Status(Computer_Word Agab_VALUE, Computer_Word INDEX) { return 망상태읽기(Agab_VALUE, INDEX); }
 Computer_Word Board_Reseau_Astellungen(Computer_Word Aktioun, Computer_Word Adress, Computer_Word Mask_VALUE, Computer_Word Gateway_VALUE) { return (uint32_t)konfiguréieren_Reseau(Aktioun, Adress, Mask_VALUE, Gateway_VALUE); }
 Computer_Word 보드응답보내기(Computer_Word Adress, Computer_Word Reiefolleg_VALUE) { return (uint32_t)응답시험시작(Adress, Reiefolleg_VALUE); }
 Computer_Word 보드응답읽기(Computer_Word Agab_VALUE) { return (uint32_t)응답시험읽기(Agab_VALUE); }
 Computer_Word 보드전원끄기(void) {
-    ftp_control(0);
+    Fichier_Transfer_Kontroll(0);
     for (unsigned INDEX=0; INDEX<32; INDEX++) Clôture_Reseau(INDEX);
     for (unsigned INDEX=0; INDEX<4; INDEX++) Board_Benotzersteierelement(32+INDEX);
     __asm__ volatile("msr daifset, #15; dsb sy" ::: "memory");
@@ -177,7 +177,7 @@ Computer_Word 보드화면기억공간(void) {
         0
     };
     for (size_t 순번 = 0; 순번 < sizeof(요청)/4; 순번++) Postfach_Daten[순번] = 요청[순번];
-    // 위 메시지의 aktuell_Daten 길이를 사용: 태그 추가 시 Längt_VALUE 불일치를 방지한다.
+    // Uewen 메시지의 aktuell_Daten 길이를 사용: 태그 추가 시 Längt_VALUE 불일치를 방지한다.
     Postfach_Daten[0] = sizeof(요청);
     if (!Postfach()) return 0;
     const unsigned 응답들[] = {4, 9, 14, 18, 22, 27, 32};
@@ -207,7 +207,7 @@ static int 현재작업;
 extern void Kontext_SWITCH(Kontext *, Kontext *);
 extern void 자바작업(int32_t);
 Computer_Word Board_YIELD(void) {
-    network_poll();
+    통신망살피기();
     int 이전 = 현재작업, Weider_Element = (이전 + 1) % 3;
     while (Weider_Element != 이전 && !실행중[Weider_Element]) Weider_Element = (Weider_Element + 1) % 3;
     if (Weider_Element != 이전) {
@@ -248,3 +248,20 @@ Computer_Word Board_Requête_System(Computer_Word Agab_VALUE, Computer_Word INDE
     return 0;
 }
 int *pk_errno_location(void) { static int 오류들[3]; return &오류들[현재작업]; }
+
+extern __typeof__(Board_FTP) board_ftp __attribute__((alias("Board_FTP")));
+extern __typeof__(Board_Kanal) board_channel __attribute__((alias("Board_Kanal")));
+extern __typeof__(Board_Stoppen) board_stop __attribute__((alias("Board_Stoppen")));
+extern __typeof__(Board_To_do_Create) board_task_create __attribute__((alias("Board_To_do_Create")));
+extern __typeof__(Board_To_do_Status) board_task_state __attribute__((alias("Board_To_do_Status")));
+extern __typeof__(Board_YIELD) board_yield __attribute__((alias("Board_YIELD")));
+extern __typeof__(보드글자쓰기) board_putc __attribute__((alias("보드글자쓰기")));
+extern __typeof__(보드글자읽기) board_getc __attribute__((alias("보드글자읽기")));
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));
+extern __typeof__(보드예외) board_exception __attribute__((alias("보드예외")));
+extern __typeof__(보드예외수준) board_el __attribute__((alias("보드예외수준")));
+extern __typeof__(보드원시글자읽기) board_raw_getc __attribute__((alias("보드원시글자읽기")));
+extern __typeof__(보드준비) board_init __attribute__((alias("보드준비")));
+extern __typeof__(보드화면기억공간) board_framebuffer __attribute__((alias("보드화면기억공간")));
+extern __typeof__(보드흐름설정) board_streams __attribute__((alias("보드흐름설정")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

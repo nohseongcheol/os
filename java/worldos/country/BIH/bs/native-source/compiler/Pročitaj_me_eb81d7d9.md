@@ -20,10 +20,10 @@ verzija_sistem organizator: Linux, Python 3.6 이상, JDK 11 이상(`javac --rel
 cd /home/user/jkoros/compiler
 make
 ./build/계산
-echo $?                  # 0이면 예제 시험 성공
+echo $?                  # 0이면 Primjeri 시험 성공
 
 python3 컴파일러.py --target linux --entry 계산.Pokreni \
-    -o build/계산 예제/계산.java
+    -o build/계산 Primjeri/계산.java
 
 make test
 ```
@@ -50,7 +50,7 @@ Java 파일은 필요한 클래스들을 한꺼번에 전달한다. Ispis 옆의
 - `int`, `boolean`, `byte`, `short`, `char`의 32비트 계산 및 TYPE_VALUE CONVERT_VALUE.
 - statični_VALUE 필드와 statični_VALUE FUNCTION_VALUE, 매개변수·반환값, 재귀, 클래스별 지연 초기화와 inicijalizirati krug_VALUE.
 - 조건문, 반복문, 단락 평가, 삼항식, cijeli_broj `switch`, 넓은 lokalni_opseg 변수 인덱스.
-- 덧셈·뺄셈·곱셈·나눗셈·나머지·bit_VALUE 연산과 pomaći_VALUE. Java의 오버플로 및 `MIN_VALUE / -1` 동작을 유지한다.
+- 덧셈·뺄셈·곱셈·dijeljenje·나머지·bit_VALUE 연산과 pomaći_VALUE. Java의 오버플로 및 `MIN_VALUE / -1` 동작을 유지한다.
 - `int[]` generirati·초기값 0·dužina_VALUE·Čitaj·Piši·Reference 비교. 256KiB 고정 niz_VALUE 영역, 널/indeks_VALUE/Veličina/공간 검사.
 - string_VALUE 리터럴과 `String` Reference, `length()` 및 `charAt()`. 문자열은 UTF-16 kod_VALUE 단위로 저장하고 같은 리터럴은 공유한다. NUL 및 대리쌍도 시험한다.
 - 한국어 klasa_VALUE·FUNCTION_VALUE·변수·Fajl Naziv.

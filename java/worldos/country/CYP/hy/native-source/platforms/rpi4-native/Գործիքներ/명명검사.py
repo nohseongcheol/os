@@ -14,7 +14,7 @@ import subprocess
 def Գործարկել():
     해석기 = argparse.ArgumentParser(description=__doc__)
     해석기.add_argument('--시언어', action='store_true')
-    인수 = 해석기.parse_args()
+    արգումենտ = 해석기.parse_args()
     실패들 = []
     գործ_արժեք = {'_', '__init__', '__enter__', '__exit__', 'setUp', 'handle'}
     파일수 = 0
@@ -22,7 +22,7 @@ def Գործարկել():
     가변매개함수 = set()
     나무들 = {}
     공용번역기들 = [저장소/'compiler/컴파일러.py', 저장소/'compiler/기계어미리번역.py']
-    for Ճանապարհ in list((արձակել_արմատ/'Գործիքներ').glob('*.py')) + list((արձակել_արմատ/'예제').rglob('*.py')) + 공용번역기들:
+    for Ճանապարհ in list((արձակել_արմատ/'Գործիքներ').glob('*.py')) + list((արձակել_արմատ/'օրինակ').rglob('*.py')) + 공용번역기들:
         if Ճանապարհ.name.endswith(('이름반영.py', '이름분석.py')): continue
         파일수 += 1
         나무 = ast.parse(Ճանապարհ.read_text()); 나무들[Ճանապարհ] = 나무
@@ -52,9 +52,9 @@ def Գործարկել():
         이전, 현재, Ընթացք_արժեք_մուտքագրում = կապ.split('\t')
         if not (արձակել_արմատ/현재).is_file(): 실패들.append('տեղափոխել_արժեք Ֆայլ 없음: '+현재)
         if Ընթացք_արժեք_մուտքագրում == '호환진입점유지' and not (արձակել_արմատ/이전).is_file(): 실패들.append('호환 մուտքագրում_կետ 없음: '+이전)
-    예제 = (արձակել_արմատ.parents[1]/'example/java/네트워크예제.java').read_text()
+    օրինակ = (արձակել_արմատ.parents[1]/'example/java/네트워크예제.java').read_text()
     for 금지호출 in ('java.net.', '.getOutputStream(', '.getInputStream(', '.write(', '.read(', '.close('):
-        if 금지호출 in 예제: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
+        if 금지호출 in օրինակ: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
     # 사용자가 읽는 Java 예제는 예약어/리터럴을 제외한 식별자도 모두 한국어다.
     예약어 = set('abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while true false null'.split())
     for Ճանապարհ in sorted((արձակել_արմատ.parents[1]/'example/java').glob('*.java')):
@@ -76,7 +76,7 @@ def Գործարկել():
     for Անուն in ('ամպ_Ընտանիք', '전문통신', '전문전송규약', '통신주소', '인터넷통신주소', '통신종단점만들기', '자료전문보내기'):
         if re.search(r'^#define\s+'+Անուն+r'\b', 머리, re.M): 실패들.append('C 직접 구현 대신 մակրո_արժեք 사용: '+Անուն)
     자바파일수 = 0
-    for արմատ_արժեք in ('ԱՂԲՅՈՒՐ', 'օգտվող/자바', '한국어자바'):
+    for արմատ_արժեք in ('ԱՂԲՅՈՒՐ', 'օգտվող/Ջավա', '한국어자바'):
         for Ճանապարհ in (արձակել_արմատ/արմատ_արժեք).rglob('*.java'):
             자바파일수 += 1
             ԱՂԲՅՈՒՐ = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/', ' ', Ճանապարհ.read_text())
@@ -95,7 +95,7 @@ def Գործարկել():
     մատյան_տող = {'passed': False, 'python_files': 파일수, 'java_files': 자바파일수,
           'x86_java_files': x86자바파일수, 'host_compiler_python_files': len(공용번역기들), 'c_semantic_checked': False,
           'java_examples_korean_identifiers': True, 'direct_korean_gui_thread_without_standard_wrappers': True}
-    if 인수.시언어:
+    if արգումենտ.시언어:
         subprocess.check_call(['python3', str(արձակել_արմատ/'Գործիքներ/시언어이름분석.py')])
         분석 = json.loads((արձակել_արմատ/'build/한국어화/시언어분석.json').read_text())
         실패들.extend(str(Սխալ) for Սխալ in 분석['Սխալ'])
@@ -112,6 +112,6 @@ def Գործարկել():
     նպատակակետ_արժեք = արձակել_արմատ/'build/verification/naming'; նպատակակետ_արժեք.mkdir(parents=True, exist_ok=True)
     (նպատակակետ_արժեք/'report.json').write_text(json.dumps(մատյան_տող, ensure_ascii=False, indent=2)+'\n')
     if 실패들: raise SystemExit('\n'.join(실패들))
-    print('PASS: 한국어 선언·Ֆայլ Ճանապարհ·호환 մուտքագրում_կետ·통신 예제')
+    print('PASS: 한국어 선언·Ֆայլ Ճանապարհ·호환 մուտքագրում_կետ·통신 օրինակ')
 
 if __name__ == '__main__': Գործարկել()

@@ -21,7 +21,7 @@ public final class मोबाइल_मान {
     public static native void तयार_गर्नुहोस्_प्रयोगकर्ता_अनुप्रयोग();
     public static native void प्रयोगकर्ता_खाली_गर्नुहोस्_टिओसी();
     public static native int चलाउनुहोस्_प्रयोगकर्ता_अनुप्रयोग(int प्रविष्टि_ठेगाना, int 스택주소);
-    public static native int 밀리초();
+    public static native int मिली_सेकेन्ड();
     public static native int 사용자남은밀리초();
     public static native int 실행묶음();
     public static native int 실행묶음크기();

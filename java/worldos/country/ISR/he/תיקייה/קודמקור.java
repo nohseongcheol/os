@@ -12,7 +12,7 @@ public class קודמקור {
             JFrame חלון = new JFrame("WorldOS · OpenJDK · Swing");
             JButton לחצן = new JButton("Hello / 안녕하세요 / こんにちは / مرحباً");
             לחצן.setFont(new Font("Dialog", Font.PLAIN, 24));
-            לחצן.addActionListener(event -> JOptionPane.showMessageDialog(חלון, "Swing is running inside Linux."));
+            לחצן.addActionListener(אירוע_ממשק -> JOptionPane.showMessageDialog(חלון, "Swing is running inside Linux."));
             חלון.add(לחצן);
             חלון.setSize(720, 200);
             חלון.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);

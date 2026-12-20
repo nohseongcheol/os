@@ -52,7 +52,7 @@ long double strtold(const char*șir_date,char**termina_un_apel_OFFSET){
     for(;;){int cod_caracter=*șir_date,destinație_date=cod_caracter>='0'&&cod_caracter<='9'?cod_caracter-'0':cod_caracter>='a'&&cod_caracter<='f'?cod_caracter-'a'+10:cod_caracter>='A'&&cod_caracter<='F'?cod_caracter-'A'+10:99;
         if(cod_caracter=='.'&&!소수부){소수부=1;șir_date++;continue;}if(destinație_date>=tapet_VALUE)break;하나라도=1;șir_date++;임시값=임시값*tapet_VALUE+destinație_date;if(소수부)scala*=tapet_VALUE;
     }임시값/=scala;
-    if((tapet_VALUE==10&&(*șir_date=='e'||*șir_date=='E'))||(tapet_VALUE==16&&(*șir_date=='p'||*șir_date=='P'))){const char*afișa_VALUE=șir_date++;int 빼기=0;if(*șir_date=='-'||*șir_date=='+')빼기=*șir_date++=='-';int element_COUNT=0,intrare_COUNT=0;while(*șir_date>='0'&&*șir_date<='9'){intrare_COUNT++;if(element_COUNT<20000)element_COUNT=element_COUNT*10+*șir_date-'0';șir_date++;}if(!intrare_COUNT)șir_date=afișa_VALUE;else{long double factor=tapet_VALUE==16?2:10;while(element_COUNT-->0&&element_COUNT<200000)임시값=빼기?임시값/factor:임시값*factor;}}
+    if((tapet_VALUE==10&&(*șir_date=='e'||*șir_date=='E'))||(tapet_VALUE==16&&(*șir_date=='p'||*șir_date=='P'))){const char*afișa_VALUE=șir_date++;int minus=0;if(*șir_date=='-'||*șir_date=='+')minus=*șir_date++=='-';int element_COUNT=0,intrare_COUNT=0;while(*șir_date>='0'&&*șir_date<='9'){intrare_COUNT++;if(element_COUNT<20000)element_COUNT=element_COUNT*10+*șir_date-'0';șir_date++;}if(!intrare_COUNT)șir_date=afișa_VALUE;else{long double factor=tapet_VALUE==16?2:10;while(element_COUNT-->0&&element_COUNT<200000)임시값=minus?임시값/factor:임시값*factor;}}
     if(termina_un_apel_OFFSET)*termina_un_apel_OFFSET=(char*)(하나라도?șir_date:buta_OFFSET);return 음수여부?-임시값:임시값;
 }
 double strtod(const char*șir_date,char**보조항목){return (double)strtold(șir_date,보조항목);}float strtof(const char*șir_date,char**보조항목){return (float)strtold(șir_date,보조항목);}
@@ -71,7 +71,7 @@ int open(const char*Nume,int configurație_Serviciu_de_transfer_inteligent_în_f
 }
 int close(int Fișier_handle){if(Fișier_handle==100){출력열림=0;return 0;}if(Fișier_handle>=128&&Fișier_handle<152){열림[Fișier_handle-128].사용량=0;return 0;}intptr_t 반환값=사용자호출(4,Fișier_handle,0,0,0,0,0);if(반환값<0){eroare=-반환값;return -1;}return 0;}
 long read(int Fișier_handle,void*date,size_t element_COUNT){
-    if(Fișier_handle>=128&&Fișier_handle<152&&열림[Fișier_handle-128].사용량){int 순번=Fișier_handle-128;const compilator_resursă*반환값=&compilator_Resurse[열림[순번].LOOKUP_INDEX];size_t 왼쪽=반환값->Mărime-열림[순번].Poziție;if(element_COUNT>왼쪽)element_COUNT=왼쪽;memcpy(date,반환값->date+열림[순번].Poziție,element_COUNT);열림[순번].Poziție+=element_COUNT;return element_COUNT;}
+    if(Fișier_handle>=128&&Fișier_handle<152&&열림[Fișier_handle-128].사용량){int 순번=Fișier_handle-128;const compilator_resursă*반환값=&compilator_Resurse[열림[순번].LOOKUP_INDEX];size_t stâng=반환값->Mărime-열림[순번].Poziție;if(element_COUNT>stâng)element_COUNT=stâng;memcpy(date,반환값->date+열림[순번].Poziție,element_COUNT);열림[순번].Poziție+=element_COUNT;return element_COUNT;}
     intptr_t 반환값=사용자호출(2,Fișier_handle,(uintptr_t)date,element_COUNT,0,0,0);if(반환값<0){eroare=-반환값;return -1;}return 반환값;
 }
 long write(int Fișier_handle,const void*date,size_t element_COUNT){
@@ -99,8 +99,8 @@ int fputs(const char*șir_date,FILE*Fișier_intrare){return fwrite(șir_date,1,s
 static void 넣기(char*KR_date,size_t 용량한도,size_t*curent_poziție,char cod_caracter){if(*curent_poziție+1<용량한도)KR_date[*curent_poziție]=cod_caracter;(*curent_poziție)++;}
 int vsnprintf(char*KR_date,size_t 용량한도,const char*format,va_list 가변인수){
     size_t curent_poziție=0;while(*format){if(*format!='%'){넣기(KR_date,용량한도,&curent_poziție,*format++);continue;}format++;
-        int 왼쪽=0,zero_VALUE=0,대체값=0;while(*format=='-'||*format=='0'||*format=='#'||*format=='+'||*format==' '){if(*format=='-')왼쪽=1;if(*format=='0')zero_VALUE=1;if(*format=='#')대체값=1;format++;}
-        int 너비=0,precizie_VALUE=-1;if(*format=='*'){너비=va_arg(가변인수,int);format++;}else while(*format>='0'&&*format<='9')너비=너비*10+*format++-'0';
+        int stâng=0,zero_VALUE=0,대체값=0;while(*format=='-'||*format=='0'||*format=='#'||*format=='+'||*format==' '){if(*format=='-')stâng=1;if(*format=='0')zero_VALUE=1;if(*format=='#')대체값=1;format++;}
+        int lățime=0,precizie_VALUE=-1;if(*format=='*'){lățime=va_arg(가변인수,int);format++;}else while(*format>='0'&&*format<='9')lățime=lățime*10+*format++-'0';
         if(*format=='.'){format++;precizie_VALUE=0;if(*format=='*'){precizie_VALUE=va_arg(가변인수,int);format++;}else while(*format>='0'&&*format<='9')precizie_VALUE=precizie_VALUE*10+*format++-'0';}
         int caracter_larg=0;while(*format=='l'||*format=='z'||*format=='t'||*format=='j'||*format=='h'){if(*format!='h')caracter_larg=1;format++;}
         char Tip_zonă=*format?*format++:0,zonă_de_stocare_tampon[80];const char*șir_date=zonă_de_stocare_tampon;size_t element_COUNT=0;
@@ -115,11 +115,11 @@ int vsnprintf(char*KR_date,size_t 용량한도,const char*format,va_list 가변�
             do{cifră_COUNT[사용량++]="0123456789abcdef"[VALUE%tapet_VALUE];VALUE/=tapet_VALUE;}while(VALUE);
             if(음수표시)zonă_de_stocare_tampon[element_COUNT++]='-';if(Tip_zonă=='p'||(대체값&&tapet_VALUE==16)){zonă_de_stocare_tampon[element_COUNT++]='0';zonă_de_stocare_tampon[element_COUNT++]='x';}
             for(int umple_VALUE=(int)사용량;precizie_VALUE>umple_VALUE&&element_COUNT<sizeof(zonă_de_stocare_tampon)-사용량;umple_VALUE++)zonă_de_stocare_tampon[element_COUNT++]='0';
-            if(zero_VALUE&&!왼쪽&&precizie_VALUE<0)while(너비>(int)(element_COUNT+사용량)&&element_COUNT<sizeof(zonă_de_stocare_tampon)-사용량)zonă_de_stocare_tampon[element_COUNT++]='0';
+            if(zero_VALUE&&!stâng&&precizie_VALUE<0)while(lățime>(int)(element_COUNT+사용량)&&element_COUNT<sizeof(zonă_de_stocare_tampon)-사용량)zonă_de_stocare_tampon[element_COUNT++]='0';
             while(사용량)zonă_de_stocare_tampon[element_COUNT++]=cifră_COUNT[--사용량];
         }else{zonă_de_stocare_tampon[0]='?';element_COUNT=1;}
-        if(너비>4096)너비=4096;while(!왼쪽&&너비>(int)element_COUNT){넣기(KR_date,용량한도,&curent_poziție,' ');너비--;}
-        for(size_t 순번=0;순번<element_COUNT;순번++)넣기(KR_date,용량한도,&curent_poziție,șir_date[순번]);while(왼쪽&&너비>(int)element_COUNT){넣기(KR_date,용량한도,&curent_poziție,' ');너비--;}
+        if(lățime>4096)lățime=4096;while(!stâng&&lățime>(int)element_COUNT){넣기(KR_date,용량한도,&curent_poziție,' ');lățime--;}
+        for(size_t 순번=0;순번<element_COUNT;순번++)넣기(KR_date,용량한도,&curent_poziție,șir_date[순번]);while(stâng&&lățime>(int)element_COUNT){넣기(KR_date,용량한도,&curent_poziție,' ');lățime--;}
     }if(용량한도)KR_date[curent_poziție<용량한도?curent_poziție:용량한도-1]=0;return curent_poziție;
 }
 int snprintf(char*KR_date,size_t 용량한도,const char*Fișier_intrare,...){va_list 첫째값;va_start(첫째값,Fișier_intrare);int 반환값=vsnprintf(KR_date,용량한도,Fișier_intrare,첫째값);va_end(첫째값);return 반환값;}
@@ -127,3 +127,5 @@ int sprintf(char*KR_date,const char*Fișier_intrare,...){va_list 첫째값;va_st
 int vfprintf(FILE*flux_VALUE,const char*Fișier_intrare,va_list 첫째값){char SECOND_VALUE[2048];int element_COUNT=vsnprintf(SECOND_VALUE,sizeof(SECOND_VALUE),Fișier_intrare,첫째값);if(element_COUNT>2047)element_COUNT=2047;return fwrite(SECOND_VALUE,1,element_COUNT,flux_VALUE)==(size_t)element_COUNT?element_COUNT:-1;}
 int fprintf(FILE*flux_VALUE,const char*Fișier_intrare,...){va_list 첫째값;va_start(첫째값,Fișier_intrare);int 반환값=vfprintf(flux_VALUE,Fișier_intrare,첫째값);va_end(첫째값);return 반환값;}
 int printf(const char*Fișier_intrare,...){va_list 첫째값;va_start(첫째값,Fișier_intrare);int 반환값=vfprintf(stdout,Fișier_intrare,첫째값);va_end(첫째값);return 반환값;}
+
+extern __typeof__(시언어출력) cc_output __attribute__((alias("시언어출력")));

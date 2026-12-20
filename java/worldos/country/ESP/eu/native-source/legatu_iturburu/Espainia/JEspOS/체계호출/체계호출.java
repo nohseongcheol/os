@@ -8,8 +8,8 @@ import Espainia.JEspOS.fitxategi_sistema.실행파일적재기;
 import Espainia.JEspOS.fitxategi_sistema.fitxategi_sistema;
 import Espainia.JEspOS.fitxategi_sistema.fitxategi_info;
 import Espainia.JEspOS.nukleo.하드웨어;
-import Espainia.JEspOS.입력.입력관리자;
-import Espainia.JEspOS.입력.입력사건;
+import Espainia.JEspOS.Sarrera.입력관리자;
+import Espainia.JEspOS.Sarrera.입력사건;
 
 /** engos POSIX 1단계 호출의 Java 관리 계층이다. */
 public final class 체계호출 {
@@ -78,8 +78,8 @@ public final class 체계호출 {
         return 현재과정.파일서술자().Itxi(서술자);
     }
 
-    public int eraman_kargu(prozesu_balio 현재과정, int 서술자, int 거리, int Project_erro) {
-        return 현재과정.파일서술자().eraman_kargu(서술자, 거리, Project_erro);
+    public int eraman_kargu(prozesu_balio 현재과정, int 서술자, int distantzia, int Project_erro) {
+        return 현재과정.파일서술자().eraman_kargu(서술자, distantzia, Project_erro);
     }
 
     public int 서술자복제(prozesu_balio 현재과정, int 서술자) {
@@ -207,14 +207,14 @@ public final class 체계호출 {
         return exekutatu_komando(현재과정, 실행파일, new String[0], new String[0]);
     }
 
-    public int exekutatu_komando(prozesu_balio 현재과정, byte[] 실행파일, String[] parametro_arg, String[] 환경) {
+    public int exekutatu_komando(prozesu_balio 현재과정, byte[] 실행파일, String[] parametro_arg, String[] Ingurunea) {
         실행파일적재기.irudi irudi_balio;
         try {
             irudi_balio = 적재기.검사(실행파일);
         } catch (IllegalArgumentException errorea) {
             return -8;
         }
-        if (parametro_arg == null || 환경 == null || parametro_arg.length > 16 || 환경.length > 16) {
+        if (parametro_arg == null || Ingurunea == null || parametro_arg.length > 16 || Ingurunea.length > 16) {
             return -7;
         }
         for (실행파일적재기.sekzio_balio sekzio_balio : irudi_balio.구역들()) {
@@ -237,7 +237,7 @@ public final class 체계호출 {
                 쪽관리.idatzi_byte_balio(현재과정.helbide_gune(), sekzio_balio.helbide() + INDIZE, balio);
             }
         }
-        현재과정.실행문맥설정(irudi_balio.HASI_helbide(), parametro_arg, 환경);
+        현재과정.실행문맥설정(irudi_balio.HASI_helbide(), parametro_arg, Ingurunea);
         현재과정.파일서술자().실행시닫기();
         return 0;
     }

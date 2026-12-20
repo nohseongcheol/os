@@ -25,9 +25,9 @@ def Ажиллуулах():
             Гүйцэтгэх_команд('korean-'+뒷부분,실행파일,[],'posix-kor 호출')
         실행파일=결과자료/'урсгал_утга.elf'
         subprocess.check_call(['python3',str(개발꾸러미/'compile.py'),str(개발꾸러미/'examples/урсгал_утга.c'),'-o',str(실행파일)])
-        Гүйцэтгэх_команд('c-stream-queues',실행파일,[],'C posix-kor 연결형 통신 PASS')
-        Гүйцэтгэх_команд('korean-python',기준/'예제/한글코딩/인사.py',['--include',str(기준/'예제/한글코딩/한국어.py')],'안녕하세요 누리')
-        Гүйцэтгэх_команд('guest-korean-javac',기준/'예제/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
+        Гүйцэтгэх_команд('c-stream-queues',실행파일,[],'C posix-kor 연결형 Харилцаа PASS')
+        Гүйцэтгэх_команд('korean-python',기준/'жишээ/한글코딩/인사.py',['--include',str(기준/'жишээ/한글코딩/한국어.py')],'안녕하세요 누리')
+        Гүйцэтгэх_команд('guest-korean-javac',기준/'жишээ/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
         баталгаажуулалт_тайлан['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(결과자료/'report.json').write_text(json.dumps(баталгаажуулалт_тайлан,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':Ажиллуулах()

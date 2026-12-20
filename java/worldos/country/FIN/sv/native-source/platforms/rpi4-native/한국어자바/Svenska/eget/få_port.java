@@ -20,8 +20,8 @@ public final class få_port {
         catch (RuntimeException fel) { throw KONVERTERA_fel.köra_kommando(fel); }
     }
     public int portnummer() { return Standard_port.getLocalPort(); }
-    public void TIMEOUT(int 밀리초) throws indata_utleverans_fel {
-        try { Standard_port.setSoTimeout(밀리초);
+    public void TIMEOUT(int millisekund) throws indata_utleverans_fel {
+        try { Standard_port.setSoTimeout(millisekund);
         } catch (java.io.IOException fel) { throw KONVERTERA_fel.indata_utleverans(fel); }
         catch (RuntimeException fel) { throw KONVERTERA_fel.köra_kommando(fel); }
     }

@@ -51,5 +51,871 @@
     "etymology_review": "pending",
     "whole_roles": 1412,
     "pending_roles": 2219
+  },
+  "residual_names": {
+    "global_roles": {
+      "가운데": "നടുക്",
+      "개발": "വികസനം",
+      "거리": "അകലം",
+      "경계": "അതിർത്തി",
+      "너비": "വീതി",
+      "넷째": "നാലാം",
+      "높이": "ഉയരം",
+      "다섯째": "അഞ്ചാം",
+      "덧셈": "സങ്കലനം",
+      "둘": "രണ്ടു",
+      "둘째": "രണ്ടാം",
+      "문서": "വിവരണക്കുറിപ്പുകള്",
+      "밀리초": "മില്ലിസെക്കൻഡ്",
+      "색": "നിറം",
+      "설명": "വിവരണം",
+      "셋째": "മൂന്നാം",
+      "속도": "വേഗത",
+      "예제": "ഉദാഹരണം",
+      "오른쪽": "വലത്",
+      "왼쪽": "ഇടത്",
+      "이유": "കാരണം",
+      "접두": "പൂർവ്വാക്ഷരങ്ങൾ",
+      "첫째": "ഒന്നാം",
+      "초": "സെക്കൻഡ്",
+      "하나": "ഒന്നു",
+      "합": "തുക",
+      "간격": "വിടവു്",
+      "나누기": "ഹരിക്കുക",
+      "나라": "രാജ്യം",
+      "더하기": "കൂട്ടുക",
+      "뜻": "അർത്ഥം",
+      "방향": "ദിശ",
+      "빼기": "കിഴിക്കുക",
+      "사각형": "ചതുരം",
+      "성공": "വിജയം",
+      "종류": "ഗണം",
+      "통신": "ആശയവിനിമയം",
+      "환경": "പരിസരം",
+      "회전": "ഭ്രമണം",
+      "test_낱말": "test_പദം",
+      "test_언어": "test_ഭാഷ",
+      "거짓": "തെറ്റ്",
+      "계속": "തുടരുക",
+      "깊이": "ആഴം",
+      "나눗셈": "ഹരണം",
+      "뒤로": "പിന്നോട്ട്",
+      "새라이브러리": "പുതിയ_ലൈബ്രറി",
+      "새이름": "പുതിയ_നാമം",
+      "수정": "പരിഷ്കരിക്കുക",
+      "아래": "താഴെ",
+      "위": "മുകളില്",
+      "이후": "ശേഷം",
+      "입력": "ഇന്പുട്ട്",
+      "자바": "ജാവ",
+      "참": "ശരി",
+      "최대": "ഏറ്റവും_കൂടിയ",
+      "최소": "ഏറ്റവും_കുറഞ്ഞ",
+      "특수": "വിശേഷ",
+      "파이썬": "പൈത്തൺ",
+      "플래그": "പതാക"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "നടുക്",
+      "wikt/middle"
+    ],
+    "간격": [
+      "വിടവു്",
+      "ui/gtk/176e8c515ba16d7e"
+    ],
+    "개발": [
+      "വികസനം",
+      "wikt/development"
+    ],
+    "거리": [
+      "അകലം",
+      "wikt/distance"
+    ],
+    "거짓": [
+      "തെറ്റ്",
+      "ui/libreoffice/6b1ce6e34b2305b9"
+    ],
+    "경계": [
+      "അതിർത്തി",
+      "wikt/boundary",
+      {
+        "entry_language_code": "ml",
+        "form": "अतिर्ति",
+        "language": "sa",
+        "relation": "derived"
+      }
+    ],
+    "계속": [
+      "തുടരുക",
+      "commonvoice/ml/pages/contribute/common.ftl#continue"
+    ],
+    "깊이": [
+      "ആഴം",
+      "ui/libreoffice/81f12a100b2e348a"
+    ],
+    "나누기": [
+      "ഹരിക്കുക",
+      "cldr/annotation-➗"
+    ],
+    "나눗셈": [
+      "ഹരണം",
+      "wikt-fr/40102092/2"
+    ],
+    "나라": [
+      "രാജ്യം",
+      "wikt-native/Malayalam",
+      {
+        "entry_language": "Malayalam",
+        "form": "राज्य",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "너비": [
+      "വീതി",
+      "wd/P2049",
+      {
+        "entry_language": "Malayalam",
+        "form": "वीथि",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "넷째": [
+      "നാലാം",
+      "wikt/fourth"
+    ],
+    "높이": [
+      "ഉയരം",
+      "wd/P2048"
+    ],
+    "다섯째": [
+      "അഞ്ചാം",
+      "wikt/fifth"
+    ],
+    "더하기": [
+      "കൂട്ടുക",
+      "cldr/annotation-➕"
+    ],
+    "덧셈": [
+      "സങ്കലനം",
+      "wikt/addition",
+      {
+        "entry_language_code": "ml",
+        "form": "सङ्कलन",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "도구": [
+      "ഉപകരണങ്ങൾ",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "രണ്ടു",
+      "wikt/two"
+    ],
+    "둘째": [
+      "രണ്ടാം",
+      "wikt/second"
+    ],
+    "뒤로": [
+      "പിന്നോട്ട്",
+      "commonvoice/ml/pages/demo.ftl#card-button-back"
+    ],
+    "뜻": [
+      "അർത്ഥം",
+      "wikt-native/Malayalam",
+      {
+        "entry_language": "Malayalam",
+        "form": "अर्थ",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "문서": [
+      "വിവരണക്കുറിപ്പുകള്",
+      "wikt/documentation"
+    ],
+    "밀리초": [
+      "മില്ലിസെക്കൻഡ്",
+      "cldr/duration-millisecond"
+    ],
+    "방향": [
+      "ദിശ",
+      "wikt-native/Malayalam",
+      {
+        "entry_language": "Malayalam",
+        "form": "दिशा",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "보내기": [
+      "അയയ്ക്കുക",
+      "ui/libreoffice/1bac23feaf43a440"
+    ],
+    "빼기": [
+      "കിഴിക്കുക",
+      "cldr/annotation-➖"
+    ],
+    "사각형": [
+      "ചതുരം",
+      "wikt-native/Malayalam",
+      {
+        "entry_language": "Malayalam",
+        "form": "चतुर्",
+        "language": "sa",
+        "relation": "derived"
+      }
+    ],
+    "사전": [
+      "നിഘണ്ടു",
+      "ui/libreoffice/6115ee9293292e86"
+    ],
+    "새라이브러리": [
+      "പുതിയ ലൈബ്രറി",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "새이름": [
+      "പുതിയ നാമം",
+      "ui/libreoffice/2fd63ad46ce3f4b2"
+    ],
+    "색": [
+      "നിറം",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "വിവരണം",
+      "mw/listfiles_description"
+    ],
+    "성공": [
+      "വിജയം",
+      "ui/gnome-builder/f346cacb6df5cc7e",
+      {
+        "entry_language_code": "ml",
+        "form": "विजय",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "셋째": [
+      "മൂന്നാം",
+      "wikt/third"
+    ],
+    "속도": [
+      "വേഗത",
+      "wikt/speed",
+      {
+        "entry_language": "Malayalam",
+        "form": "वेगता",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "수정": [
+      "പരിഷ്കരിക്കുക",
+      "ui/libreoffice/c9c4ca6370b242f4"
+    ],
+    "아래": [
+      "താഴെ",
+      "ui/libreoffice/140db5c02f36512e"
+    ],
+    "열기": [
+      "തുറക്കുക",
+      "ui/gtk/37641390454eacb7"
+    ],
+    "예제": [
+      "ഉദാഹരണം",
+      "wikt/example",
+      {
+        "entry_language": "Malayalam",
+        "form": "उदाहरण",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "오류": [
+      "പിശക്",
+      "ui/gtk/74a3e7670ad9e74e"
+    ],
+    "오른쪽": [
+      "വലത്",
+      "wikt/right"
+    ],
+    "왼쪽": [
+      "ഇടത്",
+      "wikt/left"
+    ],
+    "위": [
+      "മുകളില്",
+      "ui/libreoffice/e10f0320b9fe4034"
+    ],
+    "위치": [
+      "സ്ഥാനം",
+      "wikt/position",
+      {
+        "entry_language_code": "ml",
+        "form": "स्थान",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "이유": [
+      "കാരണം",
+      "wikt/reason",
+      {
+        "entry_language": "Malayalam",
+        "form": "कारण",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "이후": [
+      "ശേഷം",
+      "ui/libreoffice/b47c51753ad55bac"
+    ],
+    "입력": [
+      "ഇന്പുട്ട്",
+      "ui/libreoffice/5cae4a7f052f6bef"
+    ],
+    "자바": [
+      "ജാവ",
+      "wd/Q251"
+    ],
+    "접두": [
+      "പൂർവ്വാക്ഷരങ്ങൾ",
+      "mw/interwiki-prefix-label"
+    ],
+    "종류": [
+      "ഗണം",
+      "wikt-native/Malayalam",
+      {
+        "entry_language": "Malayalam",
+        "form": "गण",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "참": [
+      "ശരി",
+      "ui/libreoffice/9f9fa95c9ef33971"
+    ],
+    "창": [
+      "ജാലകം",
+      "ui/gtk/528cf8107333e52d",
+      {
+        "entry_language_code": "ml",
+        "form": "जालक",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "첫째": [
+      "ഒന്നാം",
+      "wikt/first"
+    ],
+    "초": [
+      "സെക്കൻഡ്",
+      "cldr/duration-second"
+    ],
+    "최대": [
+      "ഏറ്റവും കൂടിയ",
+      "ui/libreoffice/96fe0a9efb7f4407"
+    ],
+    "최소": [
+      "ഏറ്റവും കുറഞ്ഞ",
+      "ui/libreoffice/3d5c810b82a592d0"
+    ],
+    "크기": [
+      "വലിപ്പം",
+      "ui/gtk/00d9ea57eea249ec"
+    ],
+    "통신": [
+      "ആശയവിനിമയം",
+      "wikt-native/Malayalam"
+    ],
+    "특수": [
+      "വിശേഷ",
+      "ui/libreoffice/cc89a04692e5af71"
+    ],
+    "파이썬": [
+      "പൈത്തൺ",
+      "wd/Q28865"
+    ],
+    "파일": [
+      "ഫയല്",
+      "ui/libreoffice/bdd1944fbf2007a3"
+    ],
+    "플래그": [
+      "പതാക",
+      "ui/libreoffice/c71b577c9238c294"
+    ],
+    "하나": [
+      "ഒന്നു",
+      "wikt/one"
+    ],
+    "합": [
+      "തുക",
+      "wikt/sum"
+    ],
+    "환경": [
+      "പരിസരം",
+      "ui/gnome-builder/1f1229ebc81258ef",
+      {
+        "entry_language_code": "ml",
+        "form": "परिसर",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "회전": [
+      "ഭ്രമണം",
+      "wikt-native/Malayalam",
+      {
+        "entry_language": "Malayalam",
+        "form": "भ्रमण",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/176e8c515ba16d7e": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "wikt/development": {
+      "url": "https://en.wiktionary.org/wiki/development#English"
+    },
+    "wikt/distance": {
+      "url": "https://en.wiktionary.org/wiki/distance#English"
+    },
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/6b1ce6e34b2305b9": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_FALSE",
+      "korean": "거짓",
+      "msgid": "False",
+      "roles": [
+        "거짓"
+      ]
+    },
+    "wikt/boundary": {
+      "url": "https://en.wiktionary.org/wiki/boundary#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "commonvoice/ml/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ml/pages/contribute/common.ftl"
+    },
+    "ui/libreoffice/81f12a100b2e348a": {
+      "component": "svx",
+      "context": "extrustiondepthdialog|label2",
+      "korean": "깊이",
+      "msgid": "Depth",
+      "roles": [
+        "깊이"
+      ]
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt-fr/40102092/2": {
+      "entry": "division",
+      "role": "나눗셈",
+      "translation_section": 2,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40102092"
+    },
+    "wikt-native/Malayalam/രാജ്യം": {
+      "url": "https://en.wiktionary.org/wiki/%E0%B4%B0%E0%B4%BE%E0%B4%9C%E0%B5%8D%E0%B4%AF%E0%B4%82#Malayalam",
+      "language": "ml"
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "wikt/addition": {
+      "url": "https://en.wiktionary.org/wiki/addition#English"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "commonvoice/ml/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ml/pages/demo.ftl"
+    },
+    "wikt-native/Malayalam/അർത്ഥം": {
+      "url": "https://en.wiktionary.org/wiki/%E0%B4%85%E0%B5%BC%E0%B4%A4%E0%B5%8D%E0%B4%A5%E0%B4%82#Malayalam",
+      "language": "ml"
+    },
+    "wikt/documentation": {
+      "url": "https://en.wiktionary.org/wiki/documentation#English"
+    },
+    "wikt-native/Malayalam/ദിശ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%B4%A6%E0%B4%BF%E0%B4%B6#Malayalam",
+      "language": "ml"
+    },
+    "ui/libreoffice/1bac23feaf43a440": {
+      "component": "sfx2",
+      "context": "STR_PDF_EXPORT_SEND",
+      "korean": "보내기",
+      "msgid": "Send",
+      "roles": [
+        "보내기"
+      ]
+    },
+    "wikt-native/Malayalam/ചതുരം": {
+      "url": "https://en.wiktionary.org/wiki/%E0%B4%9A%E0%B4%A4%E0%B5%81%E0%B4%B0%E0%B4%82#Malayalam",
+      "language": "ml"
+    },
+    "ui/libreoffice/6115ee9293292e86": {
+      "component": "svtools",
+      "context": "STR_SVT_COLLATE_DICTIONARY",
+      "korean": "사전",
+      "msgid": "Dictionary",
+      "roles": [
+        "사전"
+      ]
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "ui/libreoffice/2fd63ad46ce3f4b2": {
+      "component": "cui",
+      "context": "RID_SVXSTR_LABEL_NEW_NAME",
+      "korean": "새 이름(~N)",
+      "msgid": "~New name",
+      "roles": [
+        "새이름"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "ui/gnome-builder": {
+      "sha256": "4687b93c47cd1e33665a2dc503790b6213ee827872fc004d978d14bcbfa9b495",
+      "url": "https://download.gnome.org/sources/gnome-builder/47/gnome-builder-47.2.tar.xz"
+    },
+    "ui/gnome-builder/f346cacb6df5cc7e": {
+      "component": "po",
+      "context": "",
+      "korean": "성공",
+      "msgid": "Success",
+      "roles": [
+        "성공"
+      ]
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "wikt/speed": {
+      "url": "https://en.wiktionary.org/wiki/speed#English"
+    },
+    "ui/libreoffice/c9c4ca6370b242f4": {
+      "component": "svx",
+      "context": "chinesedictionary|modify",
+      "korean": "수정(_M)",
+      "msgid": "_Modify",
+      "roles": [
+        "수정"
+      ]
+    },
+    "ui/libreoffice/140db5c02f36512e": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "아래",
+      "msgid": "Bottom",
+      "roles": [
+        "아래"
+      ]
+    },
+    "ui/gtk/37641390454eacb7": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "열기(_O)",
+      "msgid": "_Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "wikt/example": {
+      "url": "https://en.wiktionary.org/wiki/example#English"
+    },
+    "ui/gtk/74a3e7670ad9e74e": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "오류",
+      "msgid": "Error",
+      "roles": [
+        "오류"
+      ]
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "ui/libreoffice/e10f0320b9fe4034": {
+      "component": "svx",
+      "context": "STR_ItemValTEXTVADJTOP",
+      "korean": "위",
+      "msgid": "Top",
+      "roles": [
+        "위"
+      ]
+    },
+    "wikt/position": {
+      "url": "https://en.wiktionary.org/wiki/position#English"
+    },
+    "wikt/reason": {
+      "url": "https://en.wiktionary.org/wiki/reason#English"
+    },
+    "ui/libreoffice/b47c51753ad55bac": {
+      "component": "cui",
+      "context": "numberingoptionspage|suffixft",
+      "korean": "이후:",
+      "msgid": "After:",
+      "roles": [
+        "이후"
+      ]
+    },
+    "ui/libreoffice/5cae4a7f052f6bef": {
+      "component": "sc",
+      "context": "STR_UNDO_ENTERDATA",
+      "korean": "입력",
+      "msgid": "Input",
+      "roles": [
+        "입력"
+      ]
+    },
+    "wd/Q251": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q251.json",
+      "revision": 2582093256
+    },
+    "wikt-native/Malayalam/ഗണം": {
+      "url": "https://en.wiktionary.org/wiki/%E0%B4%97%E0%B4%A3%E0%B4%82#Malayalam",
+      "language": "ml"
+    },
+    "ui/libreoffice/9f9fa95c9ef33971": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_TRUE",
+      "korean": "참",
+      "msgid": "True",
+      "roles": [
+        "참"
+      ]
+    },
+    "ui/gtk/528cf8107333e52d": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "창",
+      "msgid": "Window",
+      "roles": [
+        "창"
+      ]
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "ui/libreoffice/96fe0a9efb7f4407": {
+      "component": "svx",
+      "context": "functionmenu|max",
+      "korean": "최대",
+      "msgid": "Maximum",
+      "roles": [
+        "최대"
+      ]
+    },
+    "ui/libreoffice/3d5c810b82a592d0": {
+      "component": "svx",
+      "context": "functionmenu|min",
+      "korean": "최소",
+      "msgid": "Minimum",
+      "roles": [
+        "최소"
+      ]
+    },
+    "ui/gtk/00d9ea57eea249ec": {
+      "component": "po",
+      "context": "",
+      "korean": "크기",
+      "msgid": "Size",
+      "roles": [
+        "크기"
+      ]
+    },
+    "wikt-native/Malayalam/ആശയവിനിമയം": {
+      "url": "https://en.wiktionary.org/wiki/%E0%B4%86%E0%B4%B6%E0%B4%AF%E0%B4%B5%E0%B4%BF%E0%B4%A8%E0%B4%BF%E0%B4%AE%E0%B4%AF%E0%B4%82#Malayalam",
+      "language": "ml"
+    },
+    "ui/libreoffice/cc89a04692e5af71": {
+      "component": "starmath",
+      "context": "RID_UI_SYMBOLSET_NAMES",
+      "korean": "특수",
+      "msgid": "Special",
+      "roles": [
+        "특수"
+      ]
+    },
+    "wd/Q28865": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q28865.json",
+      "revision": 2579905709
+    },
+    "ui/libreoffice/bdd1944fbf2007a3": {
+      "component": "svtools",
+      "context": "STR_DESCRIPTION_FILE",
+      "korean": "파일",
+      "msgid": "File",
+      "roles": [
+        "파일"
+      ]
+    },
+    "ui/libreoffice/c71b577c9238c294": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_FLAGS",
+      "korean": "플래그",
+      "msgid": "Flags",
+      "roles": [
+        "플래그"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/sum": {
+      "url": "https://en.wiktionary.org/wiki/sum#English"
+    },
+    "ui/gnome-builder/1f1229ebc81258ef": {
+      "component": "po",
+      "context": "",
+      "korean": "환경",
+      "msgid": "Environment",
+      "roles": [
+        "환경"
+      ]
+    },
+    "wikt-native/Malayalam/ഭ്രമണം": {
+      "url": "https://en.wiktionary.org/wiki/%E0%B4%AD%E0%B5%8D%E0%B4%B0%E0%B4%AE%E0%B4%A3%E0%B4%82#Malayalam",
+      "language": "ml"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_പദം",
+      "subject_role": "단어",
+      "attestation": [
+        "പദം",
+        "wikt-native/Malayalam",
+        {
+          "entry_language": "Malayalam",
+          "form": "पद",
+          "language": "sa",
+          "relation": "borrowed"
+        }
+      ],
+      "sources": {
+        "wikt-native/Malayalam/പദം": {
+          "url": "https://en.wiktionary.org/wiki/%E0%B4%AA%E0%B4%A6%E0%B4%82#Malayalam",
+          "language": "ml"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_ഭാഷ",
+      "subject_role": "언어",
+      "attestation": [
+        "ഭാഷ",
+        "mw/pagelang-language",
+        {
+          "entry_language": "Malayalam",
+          "form": "भाषा",
+          "language": "sa",
+          "relation": "borrowed"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

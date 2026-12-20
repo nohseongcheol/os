@@ -19,9 +19,9 @@ static void 응답(const char *문자열값) {
     if (개수 > sizeof(응답모음) - 응답크기) { 끝내기 = 1; return; }
     memcpy(응답모음 + 응답크기, 문자열값, 개수); 응답크기 += 개수;
 }
-static void 수치(unsigned 값, char *결과자료, unsigned *개수) {
+static void 수치(unsigned मूल्य, char *결과자료, unsigned *개수) {
     char 숫자수[10]; unsigned 항목수 = 0;
-    do { 숫자수[항목수++] = '0' + 값 % 10; 값 /= 10; } while (값);
+    do { 숫자수[항목수++] = '0' + मूल्य % 10; मूल्य /= 10; } while (मूल्य);
     while (항목수) 결과자료[(*개수)++] = 숫자수[--항목수];
 }
 static void 전송멈추기(void) {
@@ -76,8 +76,8 @@ static void 수동연결준비(int 확장여부) {
     unsigned 개수 = strlen(앞부분); memcpy(응답자료, 앞부분, 개수);
     if (확장여부) { 수치(접속번호, 응답자료, &개수); 응답자료[개수++] = '|'; }
     else {
-        uint32_t 주소=망상태읽기(0,0);
-        for (int 자리=24;자리>=0;자리-=8) { 수치((주소>>자리)&255,응답자료,&개수);응답자료[개수++]=','; }
+        uint32_t पता=망상태읽기(0,0);
+        for (int 자리=24;자리>=0;자리-=8) { 수치((पता>>자리)&255,응답자료,&개수);응답자료[개수++]=','; }
         수치(접속번호 / 256, 응답자료, &개수); 응답자료[개수++] = ','; 수치(접속번호 % 256, 응답자료, &개수);
     }
     응답자료[개수++] = ')'; 응답자료[개수++] = '\r'; 응답자료[개수++] = '\n'; 응답자료[개수] = 0; 응답(응답자료);
@@ -156,12 +156,12 @@ void 파일전송살피기(void) {
         if (개수 < 0) { 전송멈추기(); 응답("426 Data connection failed\r\n"); break; }
         활동시각 = 보드밀리초();
         if (개수 == 0) {
-            int 결과 = -1;
+            int नतीजा = -1;
             if (!실패여부) {
                 int 파일기술자 = pk_open(전송파일이름, 쓰기전용 | 없으면만들기 | 내용비우기, 0600);
-                if (파일기술자 >= 0) { 결과 = pk_write(파일기술자, 전송상태, 사용량); pk_close(파일기술자); }
+                if (파일기술자 >= 0) { नतीजा = pk_write(파일기술자, 전송상태, 사용량); pk_close(파일기술자); }
             }
-            int 성공여부 = !실패여부 && 결과 == (int)사용량; 전송멈추기(); 응답(성공여부 ? "226 Upload committed to RAM\r\n" : "552 File exceeds RAM limit or storage full\r\n"); break;
+            int 성공여부 = !실패여부 && नतीजा == (int)사용량; 전송멈추기(); 응답(성공여부 ? "226 Upload committed to RAM\r\n" : "552 File exceeds RAM limit or storage full\r\n"); break;
         }
         if ((unsigned)개수 > sizeof(전송상태) - 사용량) 실패여부 = 1;
         if (!실패여부) { memcpy(전송상태 + 사용량, 자료덩이, 개수); 사용량 += 개수; }
@@ -177,3 +177,6 @@ void 파일전송살피기(void) {
     }
     if (응답전송량 == 응답크기) { 응답크기 = 응답전송량 = 0; if (끝내기) 연결끊기(); }
 }
+
+extern __typeof__(파일전송살피기) ftp_poll __attribute__((alias("파일전송살피기")));
+extern __typeof__(파일전송제어) ftp_control __attribute__((alias("파일전송제어")));

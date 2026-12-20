@@ -1,4 +1,4 @@
-/* 가짜 MMIO/MDIO 장치로 Loop_VALUE presežek_VALUE·길이·링크 전환을 검사한다. 실물 시험은 아니다. */
+/* 가짜 MMIO/MDIO 장치로 Loop_VALUE presežek_VALUE·dolžina·링크 전환을 검사한다. 실물 시험은 아니다. */
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -23,8 +23,8 @@ int Tabla_absolutni_naslov(unsigned char *naslov){const unsigned char VALUE[]={2
 void netif_set_link_up(struct netif *naprava_VALUE){naprava_VALUE->flags|=NETIF_FLAG_LINK_UP;}
 void netif_set_link_down(struct netif *naprava_VALUE){naprava_VALUE->flags&=~NETIF_FLAG_LINK_UP;}
 err_t etharp_output(struct netif *naprava_VALUE,struct pbuf *datagram,const ip4_addr_t *naslov){(void)naprava_VALUE;(void)datagram;(void)naslov;return ERR_OK;}
-struct pbuf *pbuf_alloc(pbuf_layer sloj_INDEX,u16_t 수,pbuf_type 종류){
-    (void)sloj_INDEX;(void)종류;struct pbuf *podatki=calloc(1,sizeof(*podatki)+수);assert(podatki);podatki->payload=podatki+1;podatki->len=podatki->tot_len=수;return podatki;
+struct pbuf *pbuf_alloc(pbuf_layer sloj_INDEX,u16_t 수,pbuf_type vrsta){
+    (void)sloj_INDEX;(void)vrsta;struct pbuf *podatki=calloc(1,sizeof(*podatki)+수);assert(podatki);podatki->payload=podatki+1;podatki->len=podatki->tot_len=수;return podatki;
 }
 u8_t pbuf_free(struct pbuf *podatki){free(podatki);return 1;}
 err_t pbuf_take(struct pbuf *podatki,const void *원본,u16_t 수){assert(수<=podatki->len);memcpy(podatki->payload,원본,수);return ERR_OK;}
@@ -38,7 +38,7 @@ int main(void){
     assert(Pripravi_žičen_mreža(&naprava_VALUE)==ERR_OK);assert(žičen_VALUE.물리주소==1);
     assert(유선저장기(GENET_RX_DMA_CTRL)==0x20001&&유선저장기(GENET_TX_DMA_CTRL)==0x20001);
     assert(유선저장기(0x80c)==0x02010203&&유선저장기(0x810)==0x0405);
-    유선망살피기(&naprava_VALUE);assert(netif_is_link_up(&naprava_VALUE));assert(žičen_VALUE.속도==1000);
+    유선망살피기(&naprava_VALUE);assert(netif_is_link_up(&naprava_VALUE));assert(žičen_VALUE.hitrost==1000);
     žičen_VALUE.생산=žičen_VALUE.porabiti_VALUE=65534;유선저장기(GENET_TX_DMA_CONS_INDEX(16))=65534;
     struct pbuf *datagram=pbuf_alloc(PBUF_RAW,40,PBUF_RAM);memset(datagram->payload,0x42,40);
     for(unsigned 순번=0;순번<3;순번++){assert(poslati_datagram(&naprava_VALUE,datagram)==ERR_OK);유선저장기(GENET_TX_DMA_CONS_INDEX(16))=žičen_VALUE.생산;}
@@ -52,3 +52,5 @@ int main(void){
     물리작동=0;assert(물리전송(1,2,0,0)==-1);
     puts("GENET mock PASS: initialization, DMA wrap, full TX, RX bounds, link, MDIO timeout");return 0;
 }
+
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));

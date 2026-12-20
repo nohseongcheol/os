@@ -6,7 +6,7 @@ public final class rede_Ferramentas {
     private rede_Ferramentas() {
     }
 
-    public static int 큰순서짧은정수(byte[] dados, int posição) {
+    public static int inteiroCurtoEmOrdemBigEndian(byte[] dados, int posição) {
         cheque_alcance(dados, posição, 2);
         return ((dados[posição] & 0xff) << 8) | (dados[posição + 1] & 0xff);
     }
@@ -22,13 +22,13 @@ public final class rede_Ferramentas {
     public static int malha_soma_de_verificação(byte[] dados, int iniciar, int duração_VALOR) {
         cheque_alcance(dados, iniciar, duração_VALOR);
         long SUM_VALOR = 0;
-        int 끝 = iniciar + duração_VALOR;
+        int extremoFinal = iniciar + duração_VALOR;
         int posição = iniciar;
-        while (posição + 1 < 끝) {
-            SUM_VALOR += 큰순서짧은정수(dados, posição);
+        while (posição + 1 < extremoFinal) {
+            SUM_VALOR += inteiroCurtoEmOrdemBigEndian(dados, posição);
             posição += 2;
         }
-        if (posição < 끝) {
+        if (posição < extremoFinal) {
             SUM_VALOR += (dados[posição] & 0xff) << 8;
         }
         while ((SUM_VALOR >>> 16) != 0) {
@@ -45,7 +45,7 @@ public final class rede_Ferramentas {
         if (!TI_Ethernet_quadro(dados)) {
             throw new IllegalArgumentException("이더넷 틀이 너무 짧습니다.");
         }
-        return 큰순서짧은정수(dados, 12);
+        return inteiroCurtoEmOrdemBigEndian(dados, 12);
     }
 
     public static boolean TI_IPV_4_protocolo(byte[] dados, int posição) {

@@ -15,8 +15,8 @@ public final class זרימת_קלט {
         } catch (java.io.IOException שגיאה) { throw המר_חריגה.קלט_פלט(שגיאה); }
         catch (RuntimeException שגיאה) { throw המר_חריגה.לבצע_פקודה(שגיאה); }
     }
-    public int קרא(byte[] נתונים, int הפעלה, int 길이) throws קלט_פלט_חריגה {
-        try { return תקן_זרם.read(נתונים, הפעלה, 길이);
+    public int קרא(byte[] נתונים, int הפעלה, int אורך) throws קלט_פלט_חריגה {
+        try { return תקן_זרם.read(נתונים, הפעלה, אורך);
         } catch (java.io.IOException שגיאה) { throw המר_חריגה.קלט_פלט(שגיאה); }
         catch (RuntimeException שגיאה) { throw המר_חריגה.לבצע_פקודה(שגיאה); }
     }

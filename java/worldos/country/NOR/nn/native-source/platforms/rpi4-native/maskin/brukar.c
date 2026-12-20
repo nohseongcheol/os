@@ -36,7 +36,7 @@ extern int brukar_skrive_inn(uintptr_t oppføring_p, uintptr_t Stabel_Lagring, u
 extern void brukar_levere_tilbake(void);
 extern void 커널중단(const char *) __attribute__((noreturn));
 static uint64_t rot_ADDRESS[512] __attribute__((aligned(4096)));
-static uint64_t 가운데[4][512] __attribute__((aligned(4096)));
+static uint64_t midt[4][512] __attribute__((aligned(4096)));
 static uint64_t side_Liste[brukar_side_COUNT] __attribute__((aligned(4096)));
 static uint8_t løyve_Liste[brukar_side_COUNT];
 static int aktiv, fil_Liste[16], 리눅스규약;
@@ -101,22 +101,22 @@ static void Stopp_TIMEOUT(void) {
     __asm__ volatile("dsb sy" ::: "memory");
 }
 static void START_TIMEOUT(void) {
-    uint64_t 간격 = FREQUENCY * 2, slå_på = 1;
-    마감시각 = Klokke_VALUE() + 간격;
-    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(간격), "r"(slå_på) : "memory");
+    uint64_t Mellomrom = FREQUENCY * 2, slå_på = 1;
+    마감시각 = Klokke_VALUE() + Mellomrom;
+    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(Mellomrom), "r"(slå_på) : "memory");
 }
 void 사용자체계준비(void) {
     for (unsigned data_Blokker = 0; data_Blokker < 4; data_Blokker++) {
-        rot_ADDRESS[data_Blokker] = (uintptr_t)가운데[data_Blokker] | 3;
+        rot_ADDRESS[data_Blokker] = (uintptr_t)midt[data_Blokker] | 3;
         for (unsigned 순번 = 0; 순번 < 512; 순번++) {
             uintptr_t ADDRESS = ((uintptr_t)data_Blokker << 30) | ((uintptr_t)순번 << 21);
-            가운데[data_Blokker][순번] = ADDRESS | 1 | 접근표시 | brukar_nei_Utfør;
-            if (ADDRESS >= 0xfc000000ul) 가운데[data_Blokker][순번] |= nei_Utfør_løyve; // Device-nGnRnE
-            else 가운데[data_Blokker][순번] |= normal_Minne; // Normal, non-cacheable
+            midt[data_Blokker][순번] = ADDRESS | 1 | 접근표시 | brukar_nei_Utfør;
+            if (ADDRESS >= 0xfc000000ul) midt[data_Blokker][순번] |= nei_Utfør_løyve; // Device-nGnRnE
+            else midt[data_Blokker][순번] |= normal_Minne; // Normal, non-cacheable
         }
     }
     for (unsigned SECOND_VALUE = 0; SECOND_VALUE < brukar_side_COUNT / 512; SECOND_VALUE++)
-        가운데[0][(brukar_BASE >> 21) + SECOND_VALUE] = (uintptr_t)(side_Liste + SECOND_VALUE * 512) | 3;
+        midt[0][(brukar_BASE >> 21) + SECOND_VALUE] = (uintptr_t)(side_Liste + SECOND_VALUE * 512) | 3;
     for (unsigned 순번 = 0; 순번 < brukar_side_COUNT; 순번++) side_Liste[순번] = (brukar_BASE + 순번 * sidestorleik) | kjerne_side;
     uint64_t Minne_attributt_registrere = 0x4400, ADDRESS_Omsetjing_styring = 32 | (3ul << 12) | (1ul << 23), 체계제어저장값;
     __asm__ volatile("dsb sy; msr mair_el1, %0; msr tcr_el1, %1; msr ttbr0_el1, %2; msr ttbr1_el1, xzr; isb"
@@ -147,7 +147,7 @@ void 사용자체계준비(void) {
 }
 
 typedef struct {
-    unsigned char 형식식별[16]; uint16_t TYPE_kategori, maskin_TYPE; uint32_t 판번호;
+    unsigned char 형식식별[16]; uint16_t TYPE_kategori, maskin_TYPE; uint32_t Versjon;
     uint64_t oppføring_p, app_hode_OFFSET, del_hode_OFFSET; uint32_t 설정비트;
     uint16_t 실행머리크기, app_hode_oppføring_endre_storleik, app_hode_COUNT, del_hode_oppføring_endre_storleik, del_hode_COUNT, del_namn_tabell_INDEX;
 } 실행파일머리;
@@ -167,9 +167,9 @@ static int 부가정보검사(const unsigned char *data_plassere, size_t Storlei
         const unsigned char Namn[] = {'J','K','O','R','O','S',0};
         int 일치 = 낱말들[0] == sizeof(Namn) && 낱말들[1] == 4 && 낱말들[2] == 1;
         if (일치) for (unsigned 순번 = 0; 순번 < sizeof(Namn); 순번++) if (data_plassere[betalt_plassere + 순번] != Namn[순번]) 일치 = 0;
-        uint32_t 판번호 = 0;
-        if (일치) memcpy(&판번호, data_plassere + betalt_plassere + 이름영역크기, 4);
-        if (일치 && 판번호 == 1) return 1;
+        uint32_t Versjon = 0;
+        if (일치) memcpy(&Versjon, data_plassere + betalt_plassere + 이름영역크기, 4);
+        if (일치 && Versjon == 1) return 1;
         betalt_plassere += 이름영역크기 + 설명크기;
     }
     return 0;
@@ -179,7 +179,7 @@ static int 실행파일검사(const unsigned char *data, size_t Storleik, int �
     실행파일머리 실행머리; memcpy(&실행머리, data, sizeof(실행머리));
     if (실행머리.형식식별[0] != 127 || 실행머리.형식식별[1] != 'E' || 실행머리.형식식별[2] != 'L' || 실행머리.형식식별[3] != 'F' ||
         실행머리.형식식별[4] != 2 || 실행머리.형식식별[5] != 1 || 실행머리.형식식별[6] != 1 || (실행머리.형식식별[7] != 0 && (!리눅스방식 || 실행머리.형식식별[7] != 3)) ||
-        실행머리.TYPE_kategori != 2 || 실행머리.maskin_TYPE != 183 || 실행머리.판번호 != 1 || 실행머리.설정비트 || 실행머리.실행머리크기 != sizeof(실행머리) ||
+        실행머리.TYPE_kategori != 2 || 실행머리.maskin_TYPE != 183 || 실행머리.Versjon != 1 || 실행머리.설정비트 || 실행머리.실행머리크기 != sizeof(실행머리) ||
         실행머리.app_hode_oppføring_endre_storleik != sizeof(실행파일구획) || !실행머리.app_hode_COUNT || 실행머리.app_hode_COUNT > 16 ||
         실행머리.app_hode_OFFSET < sizeof(실행머리) || !포함된범위(실행머리.app_hode_OFFSET, (uint64_t)실행머리.app_hode_COUNT * sizeof(실행파일구획), Storleik)) return 사용자실행파일오류;
     uint8_t 사용량[(brukar_IMAGE_avslutte - brukar_BASE) / sidestorleik] = {0};
@@ -363,7 +363,7 @@ static intptr_t 자체체계호출(brukar_rute *fil_oppføring) {
         forretningsmål=(int32_t)보드글자읽기();
         if(forretningsmål==-4096)return forretningsmål;
         START_TIMEOUT();return forretningsmål<0?-11:forretningsmål;
-    case 17: { // 유한한 협력 vent_VALUE: 통신 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
+    case 17: { // 유한한 협력 vent_VALUE: kommunikasjon 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
         if (첫째값 > 100) return -22;
         uint64_t avslutte_TIME = Klokke_VALUE() + FREQUENCY * 첫째값 / 1000;
         do { 통신망살피기(); 파일전송살피기(); __asm__ volatile("yield"); } while (Klokke_VALUE() < avslutte_TIME);
@@ -384,7 +384,7 @@ static intptr_t 자체체계호출(brukar_rute *fil_oppføring) {
     case 21:
         if(teiknkode>127)return -22;if(!사용자범위(SECOND_VALUE,teiknkode*sizeof(uint32_t),0))return -14;
         return 화면글(eigar_objekt,첫째값,(const uint32_t *)SECOND_VALUE,teiknkode);
-    case 22: // 화면 Storleik spørjing_VALUE: 0=너비, 1=높이. 사용자에게 주소를 노출하지 않는다.
+    case 22: // 화면 Storleik spørjing_VALUE: 0=breidd, 1=høgd. 사용자에게 주소를 노출하지 않는다.
         if (첫째값 > 1) return -22;
         if (!보드화면기억공간()) return -19;
         return 첫째값 == 0 ? 보드화면너비() : 보드화면높이();
@@ -446,7 +446,7 @@ static intptr_t 자체체계호출(brukar_rute *fil_oppføring) {
 }
 #include "리눅스호환.inc"
 static intptr_t 체계호출(brukar_rute *fil_oppføring) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(fil_oppføring) : 자체체계호출(fil_oppføring);
 }
 static void levere_tilbake_kjerne(brukar_rute *fil_oppføring, int forretningsmål) {
@@ -581,3 +581,14 @@ uintptr_t Tavle_brukar_bekrefte(void) {
         if (사용자실행파일검사(잘못된실행항목들[순번].data, 잘못된실행항목들[순번].Storleik) != 사용자실행파일오류) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(Tavle_brukar_bekrefte) board_user_validate __attribute__((alias("Tavle_brukar_bekrefte")));
+extern __typeof__(Tavle_brukar_fil) board_user_file __attribute__((alias("Tavle_brukar_fil")));
+extern __typeof__(Tavle_brukar_køyre) board_user_run __attribute__((alias("Tavle_brukar_køyre")));
+extern __typeof__(Tavle_brukarkontroll) board_user_control __attribute__((alias("Tavle_brukarkontroll")));
+extern __typeof__(brukar_unntak) user_exception __attribute__((alias("brukar_unntak")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

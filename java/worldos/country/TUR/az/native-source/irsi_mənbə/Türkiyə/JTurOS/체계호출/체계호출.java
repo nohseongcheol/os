@@ -7,9 +7,9 @@ import Türkiyə.JTurOS.작업.Planlaşdırıcı;
 import Türkiyə.JTurOS.fayl_sistemi.실행파일적재기;
 import Türkiyə.JTurOS.fayl_sistemi.fayl_sistemi;
 import Türkiyə.JTurOS.fayl_sistemi.fayl_məlumat;
-import Türkiyə.JTurOS.nüvə.하드웨어;
-import Türkiyə.JTurOS.입력.입력관리자;
-import Türkiyə.JTurOS.입력.입력사건;
+import Türkiyə.JTurOS.nüvə.aparat_təminatı;
+import Türkiyə.JTurOS.giriş.입력관리자;
+import Türkiyə.JTurOS.giriş.입력사건;
 
 /** engos POSIX 1단계 호출의 Java 관리 계층이다. */
 public final class 체계호출 {
@@ -22,10 +22,10 @@ public final class 체계호출 {
     private final səhifə_menecer 쪽관리;
     private final Planlaşdırıcı Planlaşdırıcı;
     private final 실행파일적재기 적재기 = new 실행파일적재기();
-    private final 하드웨어 cihaz_VALUE;
+    private final aparat_təminatı cihaz_VALUE;
     private final 입력관리자 입력관리;
 
-    public 체계호출(fayl_sistemi fayl_sistemi, səhifə_menecer 쪽관리, Planlaşdırıcı Planlaşdırıcı, 하드웨어 cihaz_VALUE, 입력관리자 입력관리) {
+    public 체계호출(fayl_sistemi fayl_sistemi, səhifə_menecer 쪽관리, Planlaşdırıcı Planlaşdırıcı, aparat_təminatı cihaz_VALUE, 입력관리자 입력관리) {
         this.fayl_sistemi = fayl_sistemi;
         this.쪽관리 = 쪽관리;
         this.Planlaşdırıcı = Planlaşdırıcı;
@@ -54,7 +54,7 @@ public final class 체계호출 {
                 return 0;
             }
             입력사건 hadisə = 입력관리.Sonrakı_hadisə();
-            if (hadisə == null || hadisə.사건종류() != 입력사건.종류.키누름) {
+            if (hadisə == null || hadisə.사건종류() != 입력사건.tip.키누름) {
                 return -11;
             }
             받을곳[0] = (byte) hadisə.첫째값();
@@ -78,8 +78,8 @@ public final class 체계호출 {
         return 현재과정.파일서술자().Bağla(서술자);
     }
 
-    public int hərəkət_etdir_yerinə_qoymaq(Proses_VALUE 현재과정, int 서술자, int 거리, int Project_kök) {
-        return 현재과정.파일서술자().hərəkət_etdir_yerinə_qoymaq(서술자, 거리, Project_kök);
+    public int hərəkət_etdir_yerinə_qoymaq(Proses_VALUE 현재과정, int 서술자, int ara, int Project_kök) {
+        return 현재과정.파일서술자().hərəkət_etdir_yerinə_qoymaq(서술자, ara, Project_kök);
     }
 
     public int 서술자복제(Proses_VALUE 현재과정, int 서술자) {
@@ -207,14 +207,14 @@ public final class 체계호출 {
         return icra_etmək_əmr(현재과정, 실행파일, new String[0], new String[0]);
     }
 
-    public int icra_etmək_əmr(Proses_VALUE 현재과정, byte[] 실행파일, String[] 인자, String[] 환경) {
+    public int icra_etmək_əmr(Proses_VALUE 현재과정, byte[] 실행파일, String[] 인자, String[] mühit) {
         실행파일적재기.IMAGE IMAGE_VALUE;
         try {
             IMAGE_VALUE = 적재기.검사(실행파일);
         } catch (IllegalArgumentException XƏTA) {
             return -8;
         }
-        if (인자 == null || 환경 == null || 인자.length > 16 || 환경.length > 16) {
+        if (인자 == null || mühit == null || 인자.length > 16 || mühit.length > 16) {
             return -7;
         }
         for (실행파일적재기.bölmə_VALUE_366e0bfa bölmə_VALUE_366e0bfa : IMAGE_VALUE.구역들()) {
@@ -233,11 +233,11 @@ public final class 체계호출 {
                 }
             }
             for (int INDEX = 0; INDEX < bölmə_VALUE_366e0bfa.Böyüklük(); INDEX++) {
-                byte VALUE = bölmə_VALUE_366e0bfa.종류() == 8 ? 0 : 실행파일[bölmə_VALUE_366e0bfa.fayl_yerinə_qoymaq() + INDEX];
+                byte VALUE = bölmə_VALUE_366e0bfa.tip() == 8 ? 0 : 실행파일[bölmə_VALUE_366e0bfa.fayl_yerinə_qoymaq() + INDEX];
                 쪽관리.yazmaq_bayt_VALUE(현재과정.ünvan_məkan(), bölmə_VALUE_366e0bfa.ünvan() + INDEX, VALUE);
             }
         }
-        현재과정.실행문맥설정(IMAGE_VALUE.başlama_ünvanı(), 인자, 환경);
+        현재과정.실행문맥설정(IMAGE_VALUE.başlama_ünvanı(), 인자, mühit);
         현재과정.파일서술자().실행시닫기();
         return 0;
     }

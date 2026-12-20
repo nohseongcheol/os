@@ -137,14 +137,14 @@ public final class Tor_Desse {
     }
     static int tap_salgy(int salgy) {
         if (salgy == 0 || salgy == -1 || (salgy >>> 28) >= 14 || (salgy >>> 24) == 127 || salgy == 내주소) return -101;
-        int 다음 = (salgy & Tor_örtük) == (내주소 & Tor_örtük) ? salgy : şlýuz_baha;
-        if (다음 == 찾은주소) return 0;
-        찾을주소 = 다음;
-        int Bitir = enjam_baha.밀리초(), 다음요청 = Bitir;
-        while (enjam_baha.밀리초() - Bitir < 1000) {
-            if (enjam_baha.밀리초() - 다음요청 >= 0) { 주소요청(다음); 다음요청 += 300; }
+        int Indiki = (salgy & Tor_örtük) == (내주소 & Tor_örtük) ? salgy : şlýuz_baha;
+        if (Indiki == 찾은주소) return 0;
+        찾을주소 = Indiki;
+        int Bitir = enjam_baha.millisekunt(), 다음요청 = Bitir;
+        while (enjam_baha.millisekunt() - Bitir < 1000) {
+            if (enjam_baha.millisekunt() - 다음요청 >= 0) { 주소요청(Indiki); 다음요청 += 300; }
             barla();
-            if (찾은주소 == 다음) return 0;
+            if (찾은주소 == Indiki) return 0;
             enjam_baha.잠시양보();
         }
         return -110;
@@ -154,8 +154,8 @@ public final class Tor_Desse {
         if (ýer_girizmeklik < 0) return -9;
         if (Tor_draýwer.입출력기준주소 == 0) return -19;
         if (접속번호 < 1 || 접속번호 > 65535 || dowamlylyk_baha < 0 || dowamlylyk_baha > 1024) return -22;
-        int 결과 = tap_salgy(salgy);
-        if (결과 < 0) return 결과;
+        int netije = tap_salgy(salgy);
+        if (netije < 0) return netije;
         바깥머리(0x0800, false);
         출력틀[14] = 0x45; 출력틀[15] = 0; 넣기16(출력틀, 16, 28 + dowamlylyk_baha);
         넣기16(출력틀, 18, tanaýjy_baha++); 넣기16(출력틀, 20, 0x4000);
@@ -167,13 +167,13 @@ public final class Tor_Desse {
         for (int indeks = 0; indeks < dowamlylyk_baha; indeks++) 출력틀[42 + indeks] = maglumat[indeks] & 255;
         int 검사합 = (~합(출력틀, 34, dowamlylyk_baha + 8, 가상머리합(내주소, salgy, dowamlylyk_baha + 8))) & 65535;
         넣기16(출력틀, 40, 검사합 == 0 ? 65535 : 검사합);
-        결과 = Tor_draýwer.iber(출력틀, dowamlylyk_baha + 42);
-        return 결과 < 0 ? 결과 : dowamlylyk_baha;
+        netije = Tor_draýwer.iber(출력틀, dowamlylyk_baha + 42);
+        return netije < 0 ? netije : dowamlylyk_baha;
     }
     static int 받기(int ryçag_baha, int[] maglumat, int 용량, int 제한) {
         int ýer_girizmeklik = indeks(ryçag_baha);
         if (ýer_girizmeklik < 0) return -9;
-        int Bitir = enjam_baha.밀리초();
+        int Bitir = enjam_baha.millisekunt();
         while (true) {
             barla();
             int dowamlylyk_baha = 받은길이[ýer_girizmeklik];
@@ -184,7 +184,7 @@ public final class Tor_Desse {
                 return dowamlylyk_baha;
             }
             if (제한 == 0) return -11;
-            if (enjam_baha.밀리초() - Bitir >= 제한) return -110;
+            if (enjam_baha.millisekunt() - Bitir >= 제한) return -110;
             enjam_baha.잠시양보();
         }
     }

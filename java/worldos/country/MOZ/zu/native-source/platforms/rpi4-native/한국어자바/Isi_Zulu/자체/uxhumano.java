@@ -11,7 +11,7 @@ public final class uxhumano {
         } catch (java.io.IOException Iphutha) { throw 예외변환.i_I_O(Iphutha); }
         catch (RuntimeException Iphutha) { throw 예외변환.yenza_umyalo(Iphutha); }
     }
-    public 입력흐름 입력() throws 입출력예외 {
+    public 입력흐름 Umfakela() throws 입출력예외 {
         try { return new 입력흐름(표준연결.getInputStream());
         } catch (java.io.IOException Iphutha) { throw 예외변환.i_I_O(Iphutha); }
         catch (RuntimeException Iphutha) { throw 예외변환.yenza_umyalo(Iphutha); }

@@ -17,10 +17,10 @@ from կատարել_հրաման import Հրահանգ
 from local_input import create
 
 
-def 정확한값(소켓, Չափս):
+def 정확한값(Կոթառ, Չափս):
     տվյալ = bytearray()
     while len(տվյալ) < Չափս:
-        조각 = 소켓.recv(Չափս - len(տվյալ))
+        조각 = Կոթառ.recv(Չափս - len(տվյալ))
         if not 조각: raise EOFError()
         տվյալ.extend(조각)
     return bytes(տվյալ)
@@ -96,11 +96,11 @@ class ստեղնաշար:
 
 class Կապակցել_սեղան:
     def __init__(자신, Գործընթաց):
-        자신.Գործընթաց=Գործընթաց; 자신.잠금=threading.Lock(); 자신.준비완료=False; 자신.Տերմինալ=False; 자신.시작화면=False; 자신.닫힘=False
+        자신.Գործընթաց=Գործընթաց; 자신.Կողպել=threading.Lock(); 자신.준비완료=False; 자신.Տերմինալ=False; 자신.시작화면=False; 자신.닫힘=False
 
     def ուղարկել(자신, տվյալ):
         if not տվյալ or 자신.닫힘: return
-        with 자신.잠금:
+        with 자신.Կողպել:
             try: 자신.Գործընթաց.stdin.write(տվյալ); 자신.Գործընթաց.stdin.flush()
             except (BrokenPipeError, ValueError): pass
 
@@ -127,16 +127,16 @@ class Կապակցել_սեղան:
         이전단추=0
         try:
             սպասարկիչ_արժեք.connect(str(Ճանապարհ))
-            # 초기 협상은 순서대로 끝낸다. 이후 Ելք 가닥만 클라이언트에 쓴다.
+            # 초기 협상은 순서대로 끝낸다. Հետո Ելք 가닥만 클라이언트에 쓴다.
             սպասառու.sendall(정확한값(սպասարկիչ_արժեք,12))
-            판번호=정확한값(սպասառու,12)
-            if 판번호 not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
-            սպասարկիչ_արժեք.sendall(판번호)
+            Տարբերակ=정확한값(սպասառու,12)
+            if Տարբերակ not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
+            սպասարկիչ_արժեք.sendall(Տարբերակ)
             개수=정확한값(սպասարկիչ_արժեք,1);սպասառու.sendall(개수+정확한값(սպասարկիչ_արժեք,개수[0]))
             Անվտանգություն=정확한값(սպասառու,1)
             if Անվտանգություն!=b'\x01': raise ValueError('unexpected security type')
             սպասարկիչ_արժեք.sendall(Անվտանգություն)
-            if 판번호==b'RFB 003.008\n':սպասառու.sendall(정확한값(սպասարկիչ_արժեք,4))
+            if Տարբերակ==b'RFB 003.008\n':սպասառու.sendall(정확한값(սպասարկիչ_արժեք,4))
             սպասարկիչ_արժեք.sendall(정확한값(սպասառու,1))
             초기값=정확한값(սպասարկիչ_արժեք,24)
             սպասառու.sendall(초기값+정확한값(սպասարկիչ_արժեք,struct.unpack('>I',초기값[20:])[0]))
@@ -153,10 +153,10 @@ class Կապակցել_սեղան:
                             if թաքնված_արժեք:սպասառու.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             սպասառու.sendall(bytes([անվանակարգ_արժեք])+머리)
                             for _ in range(항목수):
-                                사각형=정확한값(սպասարկիչ_արժեք,12);가로,Ուղղահայաց_դիրք,폭,높이,կոդավորում_արժեք=struct.unpack('>HHHHi',사각형)
+                                ուղղանկյուն=정확한값(սպասարկիչ_արժեք,12);가로,Ուղղահայաց_դիրք,폭,բարձրություն,կոդավորում_արժեք=struct.unpack('>HHHHi',ուղղանկյուն)
                                 if կոդավորում_արժեք!=0:raise ValueError('unexpected framebuffer encoding: '+str(կոդավորում_արժեք))
-                                սպասառու.sendall(사각형)
-                                남음=폭*높이*화소바이트
+                                սպասառու.sendall(ուղղանկյուն)
+                                남음=폭*բարձրություն*화소바이트
                                 while 남음:
                                     տվյալ=정확한값(սպասարկիչ_արժեք,min(남음,65536));սպասառու.sendall(տվյալ);남음-=len(տվյալ)
                         elif անվանակարգ_արժեք==1:
@@ -208,7 +208,7 @@ class Կապակցել_սեղան:
                     if 항목수>512: raise ValueError('too many encodings')
                     부호들=struct.unpack('>'+str(항목수)+'i',정확한값(սպասառու,항목수*4))
                     포인터지원=-239 in 부호들
-                    # 로컬 화면 중계는 սկզբնադիր_արժեք Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
+                    # 로컬 էկրան 중계는 սկզբնադիր_արժեք Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
                     հիմնական_գրվածք=struct.pack('>BHi',0,1,0)
                 elif անվանակարգ_արժեք in (3,150): հիմնական_գրվածք=정확한값(սպասառու,9)
                 elif անվանակարգ_արժեք==248:
@@ -225,13 +225,13 @@ class Կապակցել_սեղան:
         except (OSError,EOFError,ValueError) as Սխալ:
             if str(Սխալ): print('VNC client:',Սխալ,file=sys.stderr,flush=True)
         finally:
-            for 소켓 in (սպասառու,սպասարկիչ_արժեք):
-                try: 소켓.shutdown(socket.SHUT_RDWR)
+            for Կոթառ in (սպասառու,սպասարկիչ_արժեք):
+                try: Կոթառ.shutdown(socket.SHUT_RDWR)
                 except OSError: pass
-                소켓.close()
+                Կոթառ.close()
 
 
-def աշխատեցնել_սեղան(접속번호=5902, Ցանց=False, 파일전송접속번호=2121, 전달규칙들=(), տարլուծում_արժեք=(640, 480), հյուր_հասցե=None, հոստ_հասցե='127.0.0.1'):
+def աշխատեցնել_սեղան(Հանգույցի_թիվը=5902, Ցանց=False, 파일전송접속번호=2121, 전달규칙들=(), տարլուծում_արժեք=(640, 480), հյուր_հասցե=None, հոստ_հասցե='127.0.0.1'):
     with ExitStack() as Միջոցներ, tempfile.TemporaryDirectory(prefix='jkoros-desktop-') as 작업경로:
         Ցանց_կամուրջ_մուտքագրում = None
         if Ցանց:
@@ -240,7 +240,7 @@ def աշխատեցնել_սեղան(접속번호=5902, Ցանց=False, 파일전
         Ճանապարհ=Path(작업경로)/'display.sock'
         with socket.socket() as 수신창구:
             수신창구.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
-            수신창구.bind(('127.0.0.1',접속번호)); 수신창구.listen(1); 수신창구.settimeout(.2)
+            수신창구.bind(('127.0.0.1',Հանգույցի_թիվը)); 수신창구.listen(1); 수신창구.settimeout(.2)
             원격화면접속번호=수신창구.getsockname()[1]
             if Ցանց_կամուրջ_մուտքագրում and (원격화면접속번호==파일전송접속번호 or 50000<=원격화면접속번호<=50007 or any(통신규약=='tcp' and հոստ==원격화면접속번호 for 통신규약,հոստ,_ in Ցանց_կամուրջ_մուտքագրում.전달규칙들)):
                 raise ValueError('VNC port conflicts with an FTP/TCP forwarding port')

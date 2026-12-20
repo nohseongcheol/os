@@ -32,7 +32,7 @@ def 시작():
     def 읽기(이름):
         경로=도구/(이름표.get(이름,이름)+'.py');규약=importlib.util.spec_from_file_location('test_'+이름,str(경로));모듈=importlib.util.module_from_spec(규약);규약.loader.exec_module(모듈);return 모듈
     실행모듈=읽기('실행');망모듈=읽기('통신다리');명령=getattr(실행모듈,이름표.get('명령','명령'));다리형=getattr(망모듈,이름표.get('통신다리','통신다리'))
-    별명=설정.get('commands',{}).get('aliases',{'ipconfig':'아이피설정','ip':'아이피','ping':'응답시험','route':'경로표','netstat':'통신현황','ps':'작업목록','top':'작업현황','free':'기억현황','df':'저장현황','uptime':'가동시간','poweroff':'전원끄기','help':'도움말'})
+    별명=설정.get('commands',{}).get('aliases',{'ipconfig':'아이피설정','ip':'아이피','ping':'응답시험','route':'경로표','netstat':'통신현황','ps':'작업목록','top':'작업현황','free':'기억현황','df':'저장현황','uptime':'가동시간','poweroff':'전원끄기','help':'ܥܘܕܪܢܐ'})
     sys.path.insert(0,str(기준/'tools'))
     from ip_config import read_config
     import ipaddress

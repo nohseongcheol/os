@@ -51,5 +51,573 @@
     "etymology_review": "pending",
     "whole_roles": 1153,
     "pending_roles": 2503
+  },
+  "residual_names": {
+    "global_roles": {
+      "하나": "ngwe",
+      "거리": "kgala",
+      "결과": "botso",
+      "나누기": "letshwao_la_arola_le_le_boima",
+      "나라": "fatshe",
+      "넷째": "bonne",
+      "다섯째": "botlhano",
+      "더하기": "letswao_la_tlhakanya_le_le_boima",
+      "둘": "pedi",
+      "둘째": "bopedi",
+      "빼기": "letshwao_la_ntsha_le_le_boima",
+      "색": "mmala",
+      "속도": "selekanyo",
+      "시간": "nako",
+      "위치": "felo",
+      "첫째": "ntlha",
+      "test_낱말": "test_lefoko",
+      "test_언어": "test_loleme",
+      "간격": "Pulophatlha",
+      "거짓": "Maaka",
+      "계속": "Tswelela",
+      "너비": "Bophara",
+      "높이": "Bogodimo",
+      "다음": "E_e_Latelang",
+      "뒤로": "Morago",
+      "방향": "Tshupetso",
+      "새라이브러리": "Ntsha_Library",
+      "설명": "Tlhaloso",
+      "성공": "Katlego",
+      "아래": "Botlase",
+      "예제": "Sekai",
+      "오른쪽": "Moja",
+      "왼쪽": "Molema",
+      "위": "Godimo",
+      "입력": "Tsenya",
+      "자바": "Java",
+      "참": "Nnete",
+      "최대": "Bogolo",
+      "최소": "Bonnye",
+      "특수": "E_e_kgethegileng",
+      "파이썬": "Python",
+      "판번호": "Thanolelo",
+      "표": "Tafole",
+      "플래그": "Difolaga",
+      "합": "Palo"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "간격": [
+      "Pulophatlha",
+      "ui/libreoffice/e94cca7ab8b39a8e"
+    ],
+    "값": [
+      "Boleng",
+      "ui/libreoffice/7755e521cc79c909"
+    ],
+    "거리": [
+      "kgala",
+      "wikt-native/Tswana"
+    ],
+    "거짓": [
+      "Maaka",
+      "ui/libreoffice/6b1ce6e34b2305b9"
+    ],
+    "결과": [
+      "botso",
+      "plm/28493536/tsn-000"
+    ],
+    "계속": [
+      "Tswelela",
+      "commonvoice/tn/pages/contribute/common.ftl#continue"
+    ],
+    "나누기": [
+      "letshwao la arola le le boima",
+      "cldr/annotation-➗"
+    ],
+    "나라": [
+      "fatshe",
+      "wikt-native/Tswana"
+    ],
+    "너비": [
+      "Bophara",
+      "ui/libreoffice/dc80f64ce14149bb"
+    ],
+    "넷째": [
+      "bonne",
+      "number-tables/tswana.htm"
+    ],
+    "높이": [
+      "Bogodimo",
+      "ui/libreoffice/b73fd14ac6541efd"
+    ],
+    "다섯째": [
+      "botlhano",
+      "number-tables/tswana.htm"
+    ],
+    "다음": [
+      "E e Latelang",
+      "commonvoice/tn/pages/demo.ftl#card-button-next"
+    ],
+    "더하기": [
+      "letswao la tlhakanya le le boima",
+      "cldr/annotation-➕"
+    ],
+    "둘": [
+      "pedi",
+      "number-tables/tswana.htm"
+    ],
+    "둘째": [
+      "bopedi",
+      "number-tables/tswana.htm"
+    ],
+    "뒤로": [
+      "Morago",
+      "commonvoice/tn/pages/demo.ftl#card-button-back"
+    ],
+    "마침": [
+      "Fetsa",
+      "ui/libreoffice/7fd4c35f8df13346"
+    ],
+    "방향": [
+      "Tshupetso",
+      "ui/libreoffice/10083f0d7768a0dd"
+    ],
+    "빼기": [
+      "letshwao la ntsha le le boima",
+      "cldr/annotation-➖"
+    ],
+    "새라이브러리": [
+      "Ntsha Library",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "색": [
+      "mmala",
+      "wikt-native/Tswana"
+    ],
+    "설명": [
+      "Tlhaloso",
+      "ui/libreoffice/ab617dba2a949110"
+    ],
+    "성공": [
+      "Katlego",
+      "commonvoice/tn/pages/contribute/common.ftl#success"
+    ],
+    "속도": [
+      "selekanyo",
+      "plm/28602793/tsn-000"
+    ],
+    "시간": [
+      "nako",
+      "plm/28502418/tsn-000"
+    ],
+    "아래": [
+      "Botlase",
+      "ui/libreoffice/e8c409463dc8b4bc"
+    ],
+    "예제": [
+      "Sekai",
+      "ui/libreoffice/eff2a4be19ac4dc0"
+    ],
+    "오른쪽": [
+      "Moja",
+      "ui/libreoffice/b7d81ff3022e008d"
+    ],
+    "왼쪽": [
+      "Molema",
+      "ui/libreoffice/66987b005f92fa4e"
+    ],
+    "위": [
+      "Godimo",
+      "ui/libreoffice/249f07f66cac5ce9"
+    ],
+    "위치": [
+      "felo",
+      "plm/28568461/tsn-000"
+    ],
+    "이름": [
+      "leina",
+      "wikt-native/Tswana"
+    ],
+    "입력": [
+      "Tsenya",
+      "ui/libreoffice/5cae4a7f052f6bef"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "참": [
+      "Nnete",
+      "ui/libreoffice/9f9fa95c9ef33971"
+    ],
+    "첫째": [
+      "ntlha",
+      "plm/28487260/tsn-000"
+    ],
+    "최대": [
+      "Bogolo",
+      "ui/libreoffice/d9b6bb85e0bebf57"
+    ],
+    "최소": [
+      "Bonnye",
+      "ui/libreoffice/5ff2eba703adde53"
+    ],
+    "특수": [
+      "E e kgethegileng",
+      "ui/libreoffice/cc89a04692e5af71"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Thanolelo",
+      "commonvoice/tn/pages/datasets.ftl#dataset-version"
+    ],
+    "표": [
+      "Tafole",
+      "ui/libreoffice/8146468e04babc2b"
+    ],
+    "플래그": [
+      "Difolaga",
+      "ui/libreoffice/c71b577c9238c294"
+    ],
+    "하나": [
+      "ngwe",
+      "wikt/one",
+      {
+        "entry_language": "Tswana",
+        "form": "*-mòì",
+        "language": "bnt-pro",
+        "relation": "inherited"
+      }
+    ],
+    "합": [
+      "Palo",
+      "ui/libreoffice/31cc81ab3ef514dc"
+    ]
+  },
+  "dictionary_sources": {
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/e94cca7ab8b39a8e": {
+      "component": "svx",
+      "context": "RID_ATTR_NAMES",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "ui/libreoffice/7755e521cc79c909": {
+      "component": "sfx2",
+      "context": "custominfopage|value",
+      "korean": "값",
+      "msgid": "Value",
+      "roles": [
+        "값"
+      ]
+    },
+    "wikt-native/Tswana/kgala": {
+      "url": "https://en.wiktionary.org/wiki/kgala#Tswana",
+      "language": "tn"
+    },
+    "ui/libreoffice/6b1ce6e34b2305b9": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_FALSE",
+      "korean": "거짓",
+      "msgid": "False",
+      "roles": [
+        "거짓"
+      ]
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "commonvoice/tn/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/tn/pages/contribute/common.ftl"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt-native/Tswana/fatshe": {
+      "url": "https://en.wiktionary.org/wiki/fatshe#Tswana",
+      "language": "tn"
+    },
+    "ui/libreoffice/dc80f64ce14149bb": {
+      "component": "svx",
+      "context": "compressgraphicdialog|label3",
+      "korean": "너비:",
+      "msgid": "Width:",
+      "roles": [
+        "너비"
+      ]
+    },
+    "number-tables/tswana.htm": {
+      "language": "Tswana",
+      "sha256": "fc65c77ef22322daabffdc000995788d4a67d2b7e0e57bf68de47ef627a035c1",
+      "url": "https://www.omniglot.com/language/numbers/tswana.htm"
+    },
+    "ui/libreoffice/b73fd14ac6541efd": {
+      "component": "svx",
+      "context": "compressgraphicdialog|label4",
+      "korean": "높이:",
+      "msgid": "Height:",
+      "roles": [
+        "높이"
+      ]
+    },
+    "commonvoice/tn/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/tn/pages/demo.ftl"
+    },
+    "commonvoice/tn/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/tn/pages/demo.ftl"
+    },
+    "ui/libreoffice/7fd4c35f8df13346": {
+      "component": "svx",
+      "context": "RID_SVXSTR_RECOVERYONLY_FINISH",
+      "korean": "마침(~F)",
+      "msgid": "~Finish",
+      "roles": [
+        "마침"
+      ]
+    },
+    "ui/libreoffice/10083f0d7768a0dd": {
+      "component": "sc",
+      "context": "filldlg|label1",
+      "korean": "방향",
+      "msgid": "Direction",
+      "roles": [
+        "방향"
+      ]
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "wikt-native/Tswana/mmala": {
+      "url": "https://en.wiktionary.org/wiki/mmala#Tswana",
+      "language": "tn"
+    },
+    "ui/libreoffice/ab617dba2a949110": {
+      "component": "xmlsecurity",
+      "context": "digitalsignaturesdialog|description",
+      "korean": "설명",
+      "msgid": "Description",
+      "roles": [
+        "설명"
+      ]
+    },
+    "commonvoice/tn/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/tn/pages/contribute/common.ftl"
+    },
+    "ui/libreoffice/e8c409463dc8b4bc": {
+      "component": "svx",
+      "context": "STR_ItemValTEXTVADJBOTTOM",
+      "korean": "아래",
+      "msgid": "Bottom",
+      "roles": [
+        "아래"
+      ]
+    },
+    "ui/libreoffice/eff2a4be19ac4dc0": {
+      "component": "sc",
+      "context": "conditionalentry|preview|tooltip_text",
+      "korean": "예제",
+      "msgid": "Example",
+      "roles": [
+        "예제"
+      ]
+    },
+    "ui/libreoffice/b7d81ff3022e008d": {
+      "component": "svx",
+      "context": "RID_SVXITEMS_PAGE_USAGE_RIGHT",
+      "korean": "오른쪽",
+      "msgid": "Right",
+      "roles": [
+        "오른쪽"
+      ]
+    },
+    "ui/libreoffice/66987b005f92fa4e": {
+      "component": "svx",
+      "context": "RID_SVXITEMS_PAGE_USAGE_LEFT",
+      "korean": "왼쪽",
+      "msgid": "Left",
+      "roles": [
+        "왼쪽"
+      ]
+    },
+    "ui/libreoffice/249f07f66cac5ce9": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "위",
+      "msgid": "Top",
+      "roles": [
+        "위"
+      ]
+    },
+    "wikt-native/Tswana/leina": {
+      "url": "https://en.wiktionary.org/wiki/leina#Tswana",
+      "language": "tn"
+    },
+    "ui/libreoffice/5cae4a7f052f6bef": {
+      "component": "sc",
+      "context": "STR_UNDO_ENTERDATA",
+      "korean": "입력",
+      "msgid": "Input",
+      "roles": [
+        "입력"
+      ]
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "ui/libreoffice/9f9fa95c9ef33971": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_TRUE",
+      "korean": "참",
+      "msgid": "True",
+      "roles": [
+        "참"
+      ]
+    },
+    "ui/libreoffice/d9b6bb85e0bebf57": {
+      "component": "svx",
+      "context": "RID_RSC_SQL_INTERNATIONAL",
+      "korean": "최대",
+      "msgid": "Maximum",
+      "roles": [
+        "최대"
+      ]
+    },
+    "ui/libreoffice/5ff2eba703adde53": {
+      "component": "svx",
+      "context": "RID_RSC_SQL_INTERNATIONAL",
+      "korean": "최소",
+      "msgid": "Minimum",
+      "roles": [
+        "최소"
+      ]
+    },
+    "ui/libreoffice/cc89a04692e5af71": {
+      "component": "starmath",
+      "context": "RID_UI_SYMBOLSET_NAMES",
+      "korean": "특수",
+      "msgid": "Special",
+      "roles": [
+        "특수"
+      ]
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "commonvoice/tn/pages/datasets.ftl#dataset-version": {
+      "key": "dataset-version",
+      "english": "Version",
+      "korean": "버전",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/tn/pages/datasets.ftl"
+    },
+    "ui/libreoffice/8146468e04babc2b": {
+      "component": "sfx2",
+      "context": "STR_GID_TABLE",
+      "korean": "표",
+      "msgid": "Table",
+      "roles": [
+        "표"
+      ]
+    },
+    "ui/libreoffice/c71b577c9238c294": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_FLAGS",
+      "korean": "플래그",
+      "msgid": "Flags",
+      "roles": [
+        "플래그"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "ui/libreoffice/31cc81ab3ef514dc": {
+      "component": "svx",
+      "context": "functionmenu|sum",
+      "korean": "합",
+      "msgid": "Sum",
+      "roles": [
+        "합"
+      ]
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_lefoko",
+      "subject_role": "단어",
+      "attestation": [
+        "lefoko",
+        "wikt-native/Tswana"
+      ],
+      "sources": {
+        "wikt-native/Tswana/lefoko": {
+          "url": "https://en.wiktionary.org/wiki/lefoko#Tswana",
+          "language": "tn"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_loleme",
+      "subject_role": "언어",
+      "attestation": [
+        "loleme",
+        "plm/28462860/tsn-000"
+      ],
+      "sources": {
+        "plm": {
+          "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+          "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+        }
+      }
+    }
   }
 }

@@ -1,15 +1,15 @@
 # Asli ARM64 Java 커널의 eksternal_VALUE koneksi_e05f319b
 
-대상은 `jkoros/platforms/rpi4-native`이다. Linux를 실행하지 않는다. SSH와 VNC의 TCP Sambung·인증·perintah Proses_VALUE_entri·화면 전송은 게스트 커널에서 수행한다. QEMU는 SLIP 통신로와 NAT만 제공한다. 기존 `--desktop`의 QEMU VNC 중계와 별개의 구현이다.
+대상은 `jkoros/platforms/rpi4-native`이다. Linux를 실행하지 않는다. SSH와 VNC의 TCP Sambung·인증·perintah Proses_VALUE_entri·layar 전송은 게스트 커널에서 수행한다. QEMU는 SLIP 통신로와 NAT만 제공한다. 기존 `--desktop`의 QEMU VNC 중계와 별개의 구현이다.
 
 | 기능 | saat_ini_item implementasi | validasi klip |
 |---|---|---|
 | terkabel_VALUE LAN | Pi4 GENET v5, BCM54213 계열 PHY, ARP, IPv4 TCP/UDP/ICMP, DHCP | ARM64 bangun 및 모의 MMIO/MDIO pengujian. **실물 Papan 미검증** |
 | SSH | TCP 22, libassh 1.1 (LGPL-2.1-or-later), 장치별 ECDSA Kunci_VALUE, sandi_VALUE 인증, interaktif 콘솔·perintah Jalankan_perintah | aktual_data OpenSSH 클라이언트로 QEMU 게스트에 koneksi_e05f319b |
-| VNC | TCP 5900, RFB 3.8, sandi_VALUE 인증, aktual_data 프레임버퍼·ubah_VALUE 타일, 키보드·마우스·두벌식 입력 | aktual_data RFB 전문을 주고받는 클라이언트로 QEMU 게스트 pengujian |
+| VNC | TCP 5900, RFB 3.8, sandi_VALUE 인증, aktual_data 프레임버퍼·ubah_VALUE 타일, 키보드·마우스·두벌식 Masukan | aktual_data RFB 전문을 주고받는 클라이언트로 QEMU 게스트 pengujian |
 | RDP | 미구현 | Remmina에서 **VNC**를 선택한다 |
 
-SSH는 saat_ini_item kernel_VALUE shell 콘솔을 공유하며 별도 ruang_pengguna·독립 프로세스·POSIX PTY를 만들지 않는다. 한 번에 SSH 한 Sambung, VNC 한 연결을 받는다. 로컬 셸이 perintah/vi/프로그램을 Jalankan_perintah 중이면 새 SSH shell 요청은 거절한다. 콘솔을 조작하는 사람은 한 명으로 운영한다. SFTP/SCP, SSH 포트 Maju_VALUE, 공개키 ruang_pengguna 인증은 아직 지원하지 않는다. VNC 화면 자료는 암호화되지 않으므로 신뢰하는 LAN 또는 VPN 안에서 사용한다.
+SSH는 saat_ini_item kernel_VALUE shell 콘솔을 공유하며 별도 ruang_pengguna·독립 프로세스·POSIX PTY를 만들지 않는다. 한 번에 SSH 한 Sambung, VNC 한 연결을 받는다. 로컬 셸이 perintah/vi/프로그램을 Jalankan_perintah 중이면 새 SSH shell 요청은 거절한다. 콘솔을 조작하는 사람은 한 명으로 운영한다. SFTP/SCP, SSH 포트 Maju_VALUE, 공개키 ruang_pengguna 인증은 아직 지원하지 않는다. VNC layar 자료는 암호화되지 않으므로 신뢰하는 LAN 또는 VPN 안에서 사용한다.
 
 ## saat_ini_item PC에서 Jalankan_perintah
 
@@ -29,9 +29,9 @@ Konfigurasi 작업은 **jkoros 게스트 안이 아니라 bangun PC의 Linux ter
 | entri_VALUE | saat_ini_item Konfigurasi 방법과 제약 |
 |---|---|
 | SSH ruang_pengguna | `user` 한 개로 고정. `root`SECOND_operand 임의 이름으로 로그인할 수 없음 |
-| SSH sandi_VALUE | `access.json`의 `ssh_password`. 최소 panjang_VALUE 제한 없음. 서버의 UTF-8 256바이트 상한은 유지 |
+| SSH sandi_VALUE | `access.json`의 `ssh_password`. minimum panjang_VALUE Batas 없음. 서버의 UTF-8 256바이트 상한은 유지 |
 | VNC ruang_pengguna | 없음. Remmina의 ruang_pengguna 이름은 비워 둠 |
-| VNC sandi_VALUE | `access.json`의 `vnc_password`. ASCII 문자열이며 panjang_VALUE 제한 없음. 표준 인증에서는 depan_VALUE 8바이트만 사용하고 짧으면 0으로 isi_VALUE |
+| VNC sandi_VALUE | `access.json`의 `vnc_password`. ASCII 문자열이며 panjang_VALUE Batas 없음. 표준 인증에서는 depan_VALUE 8바이트만 사용하고 짧으면 0으로 isi_VALUE |
 | 계정 관리 | 게스트 `useradd`, `passwd`, `/etc/passwd`, `/etc/ssh/sshd_config` 기반 관리 미구현 |
 | ubah_VALUE 적용 | Konfigurasi berkas Store_VALUE → bangun → 새 kernel_VALUE/이미지로 재부팅 |
 
@@ -42,7 +42,7 @@ cd /home/user/jkoros/platforms/rpi4-native
 python3 alat/jarak_jauh_Pengaturan.py show
 ```
 
-Konfigurasi 파일의 구조는 다음과 같다. 아래 암호는 format_VALUE 설명용이며 aktual_data 암호로 사용하지 않는다.
+Konfigurasi 파일의 구조는 다음과 같다. Terbawah 암호는 format_VALUE 설명용이며 aktual_data 암호로 사용하지 않는다.
 
 ```json
 {
@@ -52,7 +52,7 @@ Konfigurasi 파일의 구조는 다음과 같다. 아래 암호는 format_VALUE 
 }
 ```
 
-SSH의 16자 최소 길이와 VNC의 정확히 8자 조건을 제거했다. 1자·4자 암호와 빈 string_VALUE `""`도
+SSH의 16자 minimum 길이와 VNC의 정확히 8자 조건을 제거했다. 1자·4자 암호와 빈 string_VALUE `""`도
 설정할 수 있다. VNC의 8자 초과 부분은 인증에 반영되지 않는다. 예를 들어 `abcdefghX`와
 `abcdefghY`는 같은 VNC 인증 키가 된다. 이는 [RFB 표준의 sandi_VALUE Proses_VALUE_entri](https://www.rfc-editor.org/rfc/rfc6143.html#section-7.2.2)에 따른다.
 VNC ASCII 조건과 SSH 서버의 256바이트 상한, 고정 ruang_pengguna 이름은 별도 제약으로 유지한다.
@@ -83,7 +83,7 @@ make build
 python3 alat/Jalankan_perintah.py --remote --resolution 1920x1080
 ```
 
-Pi4 SD 이미지에 적용할 때에는 `make cosl-dist RESOLUTION=1920x1080`으로 새 배포 이미지를 만들고,
+Pi4 SD 이미지에 적용할 때에는 `make cosl-dist RESOLUTION=1920x1080`으로 새 Distribusi 이미지를 만들고,
 gunakan_VALUE 중인 SD awal_mesin 영역에도 새 커널을 적용한 BACK_VALUE 부팅한다. PC에서 Konfigurasi 파일만 바꾸면 SD의 커널은 바뀌지 않는다.
 
 ruang_pengguna 이름을 바꾸는 Konfigurasi 기능은 아직 없다. JSON의 `user`만 바꾸면 buat 도구가 거부하며,
@@ -97,11 +97,11 @@ ruang_pengguna 이름을 바꾸는 Konfigurasi 기능은 아직 없다. JSON의 
 
 ```sh
 ssh -p 2222 user@127.0.0.1
-# perintah 하나 Jalankan_perintah
+# perintah satu Jalankan_perintah
 ssh -p 2222 user@127.0.0.1 'ipconfig'
 ```
 
-Remmina 새 연결에서 프로토콜 **VNC**, server_VALUE `127.0.0.1:5903`, 암호는 `vnc_password` 값을 사용한다. SSH 암호와 VNC 암호는 서로 다르다. VNC는 최초 인증 후 GUI 터미널을 연다. `F9`, `Shift+Space`, 한/영 키로 영어·한글을 전환한다. `Ctrl+Shift+T`는 새 terminal, `F6`는 Jendela SWITCH_MODE, `F12`는 Jendela 닫기다. Jendela jendela_Judul 끌기와 모서리 왼쪽 버튼 끌기를 지원한다. jarak_jauh_VALUE PC 입력기를 통해 전달한 Unicode 글쇠도 UTF-8로 입력된다. 게스트 VNC의 클립보드 전송은 아직 적용하지 않는다.
+Remmina 새 연결에서 프로토콜 **VNC**, server_VALUE `127.0.0.1:5903`, 암호는 `vnc_password` 값을 사용한다. SSH 암호와 VNC 암호는 서로 다르다. VNC는 최초 인증 후 GUI 터미널을 연다. `F9`, `Shift+Space`, 한/영 키로 영어·한글을 전환한다. `Ctrl+Shift+T`는 새 terminal, `F6`는 Jendela SWITCH_MODE, `F12`는 Jendela 닫기다. Jendela jendela_Judul 끌기와 모서리 kiri 버튼 끌기를 지원한다. jarak_jauh_VALUE PC 입력기를 통해 전달한 Unicode 글쇠도 UTF-8로 입력된다. 게스트 VNC의 클립보드 전송은 아직 적용하지 않는다.
 
 SSH에서는 jarak_jauh_VALUE PC의 입력기 또는 UTF-8 붙여넣기를 사용한다. saat_ini_item 콘솔의 한글 두벌식 전환은 VNC 글쇠 처리에 적용된다. SSH 연결만 종료하려면 `Ctrl+D`를 사용한다. `poweroff`는 게스트 sistem_operasi 전체를 종료한다.
 
@@ -113,7 +113,7 @@ python3 alat/Jalankan_perintah.py --network --forward tcp:2223:22 --forward tcp:
 
 이 예에서는 SSH에 `-p 2223`, Remmina 서버에 `127.0.0.1:5904`를 사용한다.
 게스트 안에서 대기하는 포트 22·5900은 그대로다. 이 명령에서 `--remote`까지 추가하면
-nilai_default 2222·5903 규칙도 함께 추가되므로 포트 교체 목적이라면 위 perintah 그대로 사용한다.
+nilai_default 2222·5903 규칙도 함께 추가되므로 포트 교체 목적이라면 Teratas perintah 그대로 사용한다.
 
 | koneksi_e05f319b target | SSH 클라이언트 surel | Remmina VNC server_VALUE |
 |---|---|---|
@@ -121,8 +121,8 @@ nilai_default 2222·5903 규칙도 함께 추가되므로 포트 교체 목적�
 | 다른 PC에서 QEMU (`--network-host` Tugaskan_VALUE) | `ssh -p 2222 user@실행_PC_IP` | `실행_PC_IP:5903` |
 | 실물 Pi4의 주소가 정상 할당된 경우 | `ssh user@라즈베리파이_IP` | `라즈베리파이_IP:5900` |
 
-기존 `--desktop`의 5902 포트는 QEMU 화면/입력 중계다. 여기서 설명하는 게스트 `vncd`의
-5900→5903 경로와 다르므로 `vncd stop`으로 `--desktop` 화면 서버가 중지되지는 않는다.
+기존 `--desktop`의 5902 포트는 QEMU layar/Masukan 중계다. 여기서 설명하는 게스트 `vncd`의
+5900→5903 경로와 다르므로 `vncd stop`으로 `--desktop` layar 서버가 중지되지는 않는다.
 
 ## 다른 PC에서 QEMU 게스트에 koneksi_e05f319b
 
@@ -130,7 +130,7 @@ nilai_default 2222·5903 규칙도 함께 추가되므로 포트 교체 목적�
 python3 alat/Jalankan_perintah.py --remote --network-host 0.0.0.0 --resolution 1920x1080
 ```
 
-이 실행에 한해 호스트의 eksternal_VALUE 인터페이스로 포트 전달을 연다. 기본값 `127.0.0.1`은 계속 이 PC에서만 접근할 수 있다. 다른 PC는 `ssh -p 2222 user@실행_PC의_LAN_IP`와 Remmina VNC `실행_PC의_LAN_IP:5903`으로 접속한다. host 방화벽에서 TCP 2222·5903을 허용해야 하며, host 자체가 가상 머신이면 상위 가상 머신의 브리지 또는 해당 포트 전달도 필요하다. 테스트 도구는 host 방화벽을 변경하지 않는다.
+이 실행에 한해 호스트의 eksternal_VALUE 인터페이스로 포트 전달을 연다. 기본값 `127.0.0.1`은 Lanjut 이 PC에서만 접근할 수 있다. 다른 PC는 `ssh -p 2222 user@실행_PC의_LAN_IP`와 Remmina VNC `실행_PC의_LAN_IP:5903`으로 접속한다. host 방화벽에서 TCP 2222·5903을 허용해야 하며, host 자체가 가상 머신이면 상위 가상 머신의 브리지 또는 해당 포트 전달도 필요하다. 테스트 도구는 host 방화벽을 변경하지 않는다.
 
 FTP는 기존 `ftpd start` 명령을 실행했을 때만 활성화된다. `--network-host 0.0.0.0`은 FTP Maju_VALUE 포트에도 적용된다. saat_ini_item FTP는 익명 RAM berkas 서비스이므로 필요한 동안에만 사용한다.
 
@@ -162,7 +162,7 @@ surel ubah_VALUE 전에 koneksi_e05f319b 중인 SSH/VNC/FTP와 일반 소켓을 
 
 ## 서비스 명령과 pengujian
 
-아래 명령은 **부팅한 jkoros terminal**에서 실행한다. host Linux의 `sshd`SECOND_operand `systemctl` 명령이 아니다.
+Terbawah 명령은 **부팅한 jkoros terminal**에서 실행한다. host Linux의 `sshd`SECOND_operand `systemctl` 명령이 아니다.
 
 ```text
 sshd status       # aman_shell Status_VALUE
@@ -207,11 +207,11 @@ make test-passwords
 make test-genet
 ```
 
-jarak_jauh_VALUE 시험은 별도 QEMU를 띄우고 `127.0.0.5`의 임시 포트만 사용한다. 결과는 `build/verification/native-remote/report.json`, SSH/직렬 LOG_VALUE 및 화면 캡처에 남는다. LAN·공인 인터넷·실물 보드를 시험한 결과가 아니다. GENET 시험은 MMIO/MDIO 모형으로 inisialisasi, kirim_VALUE Loop_VALUE 포화·Siklus_VALUE, terima_VALUE panjang_VALUE 경계, 링크 끊김, balas TIME_VALUE 초과를 확인한다.
+jarak_jauh_VALUE 시험은 별도 QEMU를 띄우고 `127.0.0.5`의 임시 포트만 사용한다. 결과는 `build/verification/native-remote/report.json`, SSH/직렬 LOG_VALUE 및 layar 캡처에 남는다. LAN·공인 인터넷·실물 보드를 시험한 결과가 아니다. GENET 시험은 MMIO/MDIO 모형으로 inisialisasi, kirim_VALUE Loop_VALUE 포화·Siklus_VALUE, terima_VALUE panjang_VALUE batas, 링크 끊김, balas TIME_VALUE 초과를 확인한다.
 
 sandi_VALUE panjang_VALUE 시험은 임시 Konfigurasi·커널을 만들어 짧은 sandi_VALUE·8자 초과 VNC sandi_VALUE·빈 암호로 SSH/VNC 인증을
 검사한다. 개인 `access.json`은 수정하지 않으며 결과는 `build/verification/password-length/`에 저장한다.
 
-jarak_jauh_VALUE 서비스는 `jarak_jauh_VALUE/`, terkabel_VALUE 드라이버는 `jaringan_tumpuk/terkabel_jaringan.c`에 있다. SSH는 libassh(LGPL-2.1-or-later), VNC 인증은 BearSSL(MIT)을 사용한다. GENET은 FreeBSD의 BSD 구현으로 교체했다. 버전·해시는 `vendor/remote-sources.json`, 배포 조건과 재연결 방법은 [COSL 배포 baca_saya_eb81d7d9](COSL배포안내.md)를 참고한다.
+jarak_jauh_VALUE 서비스는 `jarak_jauh_VALUE/`, terkabel_VALUE 드라이버는 `jaringan_tumpuk/terkabel_jaringan.c`에 있다. SSH는 libassh(LGPL-2.1-or-later), VNC 인증은 BearSSL(MIT)을 사용한다. GENET은 FreeBSD의 BSD 구현으로 교체했다. 버전·해시는 `vendor/remote-sources.json`, Distribusi 조건과 재연결 방법은 [COSL Distribusi baca_saya_eb81d7d9](COSL배포안내.md)를 참고한다.
 
 This product includes software developed by Bill Paul.

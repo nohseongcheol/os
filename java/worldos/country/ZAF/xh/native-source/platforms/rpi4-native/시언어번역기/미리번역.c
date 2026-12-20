@@ -34,7 +34,7 @@ static int 서술자(unsigned isalathisi_ixabiso,int*결과){
 }
 static void 속성들(void){unsigned 개수=절반값();for(unsigned 순번=0;순번<개수&&!잘못됨;순번++){절반값();unsigned Ubukhulu=가득참();가져오기(Ubukhulu);}}
 static int 해석하기(void){
-    if(가득참()!=0xcafebabe)return -1;unsigned umntwana_inguqulelo=절반값(),판번호=절반값();if(umntwana_inguqulelo||판번호<45||판번호>52)return -1;
+    if(가득참()!=0xcafebabe)return -1;unsigned umntwana_inguqulelo=절반값(),Inguqulelo=절반값();if(umntwana_inguqulelo||Inguqulelo<45||Inguqulelo>52)return -1;
     상수모음=절반값();if(상수모음<1||상수모음>512)return -1;
     for(unsigned 순번=1;순번<상수모음&&!잘못됨;순번++){
         iimpawu_uludwe[순번]=ibhayithi_iingcombolo();switch(iimpawu_uludwe[순번]){
@@ -147,7 +147,7 @@ static unsigned uluhlu_lweekharektha_isifundo(unsigned *자료위치,unsigned ph
     if(ikhowudi_yekharakhtha<128)return ikhowudi_yekharakhtha;
     unsigned 개수=ikhowudi_yekharakhtha>=0xc0&&ikhowudi_yekharakhtha<=0xdf?1:ikhowudi_yekharakhtha>=0xe0&&ikhowudi_yekharakhtha<=0xef?2:3;
     if(개수==3||개수>phela_Ukulinganisa-*자료위치){잘못됨=1;return 0;}unsigned ixabiso=ikhowudi_yekharakhtha&((1u<<(6-개수))-1);
-    for(unsigned 순번=0;순번<개수;순번++){unsigned 다음=iingcombolo[(*자료위치)++];if((다음&0xc0)!=0x80)잘못됨=1;ixabiso=ixabiso<<6|(다음&63);}
+    for(unsigned 순번=0;순번<개수;순번++){unsigned Elandelayo=iingcombolo[(*자료위치)++];if((Elandelayo&0xc0)!=0x80)잘못됨=1;ixabiso=ixabiso<<6|(Elandelayo&63);}
     if((개수==1&&ixabiso<128&&ixabiso!=0)||(개수==2&&ixabiso<2048))잘못됨=1;return ixabiso;
 }
 static void uluhlu_lweekharektha_engajikiyo(unsigned isalathisi_ixabiso){
@@ -186,3 +186,5 @@ const char *자바미리번역원문(const char*Igama){
     if(초기값>=0)내보내기("m%d();",초기값);내보내기("m%d((W)a);return 0;}\n",ufako_nkcukacha_inqaku);
     return 잘못됨?0:Umbhalo;
 }
+
+extern __typeof__(자바미리번역원문) jaot_source __attribute__((alias("자바미리번역원문")));

@@ -52,3 +52,5 @@ int main(void){
     opérationPhysique=0;assert(transfertPhysique(1,2,0,0)==-1);
     puts("GENET mock PASS: initialization, DMA wrap, full TX, RX bounds, link, MDIO timeout");return 0;
 }
+
+extern __typeof__(millisecondesÉcouléesCarteMatérielle) board_millis __attribute__((alias("millisecondesÉcouléesCarteMatérielle")));

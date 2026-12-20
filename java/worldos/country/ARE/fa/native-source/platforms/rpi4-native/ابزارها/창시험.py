@@ -34,7 +34,7 @@ def اجرا_2():
             기다리기(b'jkoros-native> ',0)
             واسط('terminal');دستگیره_رویداد(.3)
             واسط('mkdir first; cd first; export NAME=one')
-            ارسال('vi 첫째.py\n'.encode(),b'NORMAL')
+            ارسال('vi اولین.py\n'.encode(),b'NORMAL')
             ارسال('i값 = 21\nprint(مقدار * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             پایان_دادن_جابجایی_لایه_ای=time.monotonic()+3
@@ -42,22 +42,22 @@ def اجرا_2():
             ارسال(میانبر_مقدار(1),b'TERMINAL FOCUS 2');دستگیره_رویداد(.2)
             assert b'/\r\n' in واسط('pwd')
             واسط('export NAME=two')
-            ارسال('vi 둘째.txt\n'.encode(),b'NORMAL')
+            ارسال('vi دوم.txt\n'.encode(),b'NORMAL')
             ارسال('i두 번째 پنجره\n'.encode(),b'INSERT')
             ارسال(کلیک_دکمه(180,12),b'TERMINAL FOCUS 1');دستگیره_رویداد(.2)
             فرمان_حالت();ارسال(b':wq\r')
             assert b'one:/first' in واسط('echo "$NAME:$PWD"')
-            assert 'مقدار = 21\r\nprint(مقدار * 2)'.encode() in واسط('cat 첫째.py')
-            سنجش=واسط('python 첫째.py');assert b'42\r\n' in سنجش,سنجش
+            assert 'مقدار = 21\r\nprint(مقدار * 2)'.encode() in واسط('cat اولین.py')
+            سنجش=واسط('python اولین.py');assert b'42\r\n' in سنجش,سنجش
             # Close the first shell with its actual title-bar X; second editor resumes.
             ارسال(کلیک_دکمه(560,63),b'TERMINAL FOCUS 2');دستگیره_رویداد(.2)
             فرمان_حالت();ارسال(b':wq\r')
             assert b'two:/' in واسط('echo "$NAME:$PWD"')
-            assert '두 번째 پنجره'.encode() in واسط('cat 둘째.txt')
+            assert '두 번째 پنجره'.encode() in واسط('cat دوم.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            ارسال('vi 둘째.txt\n'.encode(),b'NORMAL');ارسال(b'xu',b'NORMAL')
+            ارسال('vi دوم.txt\n'.encode(),b'NORMAL');ارسال(b'xu',b'NORMAL')
             ارسال(b'iX',b'INSERT');فرمان_حالت();ارسال(b':q\r',b'Unsaved')
-            ارسال(b':q!\r');assert '두 번째 پنجره'.encode() in واسط('cat 둘째.txt')
+            ارسال(b':q!\r');assert '두 번째 پنجره'.encode() in واسط('cat دوم.txt')
             ارسال(میانبر_مقدار(1),b'TERMINAL FOCUS 1');دستگیره_رویداد(.2)
             ارسال(میانبر_مقدار(1),b'TERMINAL FOCUS 3');دستگیره_رویداد(.2)
             ارسال(میانبر_مقدار(1),b'TERMINAL FOCUS 4');دستگیره_رویداد(.2)

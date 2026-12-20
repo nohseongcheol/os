@@ -25,7 +25,7 @@ public final class ýadro {
     public static void Bitir() {
         문자단말.Taýýarla();
         문자단말.Ýaz("JKOROS NATIVE JAVA\n");
-        문자단말.Ýaz("자바 기계어 ýadro_baha Bitir\n");
+        문자단말.Ýaz("Java 기계어 ýadro_baha Bitir\n");
         if (enjam_baha.부팅표식() != 0x2badb002) {
             문자단말.Ýaz("BAD MULTIBOOT MAGIC\n");
             enjam_baha.정지();

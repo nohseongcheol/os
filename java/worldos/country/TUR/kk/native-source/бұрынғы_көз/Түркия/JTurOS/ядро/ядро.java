@@ -3,7 +3,7 @@ package Түркия.JTurOS.ядро;
 
 import Түркия.JTurOS.Жад_аумақ.Жад_менеджер;
 import Түркия.JTurOS.Жад_аумақ.бет_менеджер;
-import Түркия.JTurOS.입력.입력관리자;
+import Түркия.JTurOS.Кіріс.입력관리자;
 import Түркия.JTurOS.작업.Процесс_мән;
 import Түркия.JTurOS.작업.Жоспарлаушы;
 import Түркия.JTurOS.체계호출.체계호출;

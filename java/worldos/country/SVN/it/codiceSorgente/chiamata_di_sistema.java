@@ -20,10 +20,10 @@ public final class chiamata_di_sistema {
     public static void Scrittura(RandomAccessFile file, byte[] dati) throws IOException {
         file.write(dati);
     }
-    public static void seek(RandomAccessFile file, long posizione) throws IOException {
+    public static void impostaPosizione(RandomAccessFile file, long posizione) throws IOException {
         file.seek(posizione);
     }
-    public static void sync(RandomAccessFile file) throws IOException {
+    public static void sincronizzaFile(RandomAccessFile file) throws IOException {
         file.getFD().sync();
     }
     public static void Chiudi(RandomAccessFile file) throws IOException {
@@ -35,10 +35,10 @@ public final class chiamata_di_sistema {
     public static long Dimensione(String percorso) throws IOException {
         return Files.size(Paths.get(percorso));
     }
-    public static Socket Connetti(String address, int numeroPorta) throws IOException {
-        return new Socket(address, numeroPorta);
+    public static Socket Connetti(String indirizzoDiRete, int numeroPorta) throws IOException {
+        return new Socket(indirizzoDiRete, numeroPorta);
     }
-    public static DatagramSocket datagram(int numeroPorta) throws SocketException {
+    public static DatagramSocket apriSocketDatagrammi(int numeroPorta) throws SocketException {
         return new DatagramSocket(numeroPorta);
     }
     public static Thread filoEsecuzione(Runnable Azione) {

@@ -19,8 +19,8 @@ static mp_obj_t kurti_Failas_objektas(size_t prekė_COUNT, const mp_obj_t *Argum
 }
 MP_DEFINE_CONST_FUN_OBJ_KW(mp_builtin_open_obj, 1, kurti_Failas_objektas);
 
-mp_uint_t mp_hal_stdout_tx_strn(const char *Tekstas, size_t 길이) {
-    intptr_t REZULTATAS = 사용자호출(1, 1, (uintptr_t)Tekstas, 길이, 0, 0, 0);
+mp_uint_t mp_hal_stdout_tx_strn(const char *Tekstas, size_t ilgis) {
+    intptr_t REZULTATAS = 사용자호출(1, 1, (uintptr_t)Tekstas, ilgis, 0, 0, 0);
     return REZULTATAS < 0 ? 0 : REZULTATAS;
 }
 void mp_hal_stdout_tx_str(const char *eilutė_duomenys) { mp_hal_stdout_tx_strn(eilutė_duomenys, strlen(eilutė_duomenys)); }
@@ -92,3 +92,5 @@ int naudotojas_Start(int 미사용값) {
     }
     mp_deinit(); return Būsena_VALUE;
 }
+
+extern __typeof__(naudotojas_Start) user_start __attribute__((alias("naudotojas_Start")));

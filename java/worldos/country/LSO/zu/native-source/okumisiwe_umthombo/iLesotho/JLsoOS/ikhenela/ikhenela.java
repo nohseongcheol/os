@@ -3,7 +3,7 @@ package iLesotho.JLsoOS.ikhenela;
 
 import iLesotho.JLsoOS.기억공간.inkumbulo_imeneja;
 import iLesotho.JLsoOS.기억공간.ikhasi_imeneja;
-import iLesotho.JLsoOS.입력.입력관리자;
+import iLesotho.JLsoOS.Umfakela.입력관리자;
 import iLesotho.JLsoOS.작업.Inqubo_inani;
 import iLesotho.JLsoOS.작업.배정기;
 import iLesotho.JLsoOS.체계호출.체계호출;

@@ -1655,8 +1655,8 @@ verktyg/한글입력.py	13	VOWELS	겹가운뎃소리
 verktyg/한글입력.py	15	FINALS	겹끝소리
 verktyg/한글입력.py	18	SPLIT	끝소리가르기
 verktyg/한글입력.py	18	value	värde
-verktyg/한글입력.py	18	pair	한쌍
-verktyg/한글입력.py	18	pair	한쌍
+verktyg/한글입력.py	18	pair	par
+verktyg/한글입력.py	18	pair	par
 verktyg/한글입력.py	18	value	värde
 verktyg/한글입력.py	18	FINALS	겹끝소리
 verktyg/한글입력.py	21	Hangul	한글조합
@@ -1751,7 +1751,7 @@ verktyg/한글입력.py	59	final	끝소리
 verktyg/한글입력.py	59	char	teckendata
 verktyg/한글입력.py	60	history	Historik
 verktyg/한글입력.py	61	final	끝소리
-verktyg/한글입력.py	62	left	왼쪽
+verktyg/한글입력.py	62	left	vänster
 verktyg/한글입력.py	62	right	HÖGER
 verktyg/한글입력.py	62	SPLIT	끝소리가르기
 verktyg/한글입력.py	62	final	끝소리
@@ -1760,7 +1760,7 @@ verktyg/한글입력.py	63	self	자신
 verktyg/한글입력.py	63	state	kod_för_tillstånd
 verktyg/한글입력.py	63	initial	첫소리
 verktyg/한글입력.py	63	vowel	가운뎃소리
-verktyg/한글입력.py	63	left	왼쪽
+verktyg/한글입력.py	63	left	vänster
 verktyg/한글입력.py	64	committed	확정글
 verktyg/한글입력.py	64	self	자신
 verktyg/한글입력.py	64	text	text
@@ -2073,7 +2073,7 @@ verktyg/brygga_3de4fe3a.py	60	packet	paket_data
 verktyg/brygga_3de4fe3a.py	60	packet	paket_data
 verktyg/brygga_3de4fe3a.py	62	trace_packet	spår_paket
 verktyg/brygga_3de4fe3a.py	62	self	자신
-verktyg/brygga_3de4fe3a.py	62	direction	방향
+verktyg/brygga_3de4fe3a.py	62	direction	Riktning
 verktyg/brygga_3de4fe3a.py	62	packet	paket_data
 verktyg/brygga_3de4fe3a.py	63	self	자신
 verktyg/brygga_3de4fe3a.py	63	capture	Capture
@@ -2081,7 +2081,7 @@ verktyg/brygga_3de4fe3a.py	63	packet	paket_data
 verktyg/brygga_3de4fe3a.py	64	offset	FÖRSKJUTNING_värde
 verktyg/brygga_3de4fe3a.py	64	packet	paket_data
 verktyg/brygga_3de4fe3a.py	65	item	post_värde
-verktyg/brygga_3de4fe3a.py	65	direction	방향
+verktyg/brygga_3de4fe3a.py	65	direction	Riktning
 verktyg/brygga_3de4fe3a.py	65	packet	paket_data
 verktyg/brygga_3de4fe3a.py	65	packet	paket_data
 verktyg/brygga_3de4fe3a.py	66	packet	paket_data
@@ -4276,7 +4276,7 @@ verktyg/한글입력시험.py	21	keys	누름열
 verktyg/한글입력시험.py	21	self	자신
 verktyg/한글입력시험.py	21	press	tryck_Nyckel
 verktyg/한글입력시험.py	21	key	누름값
-verktyg/한글입력시험.py	23	test_words	test_낱말
+verktyg/한글입력시험.py	23	test_words	test_Ord
 verktyg/한글입력시험.py	23	self	자신
 verktyg/한글입력시험.py	24	keys	누름열
 verktyg/한글입력시험.py	24	expected	예상결과

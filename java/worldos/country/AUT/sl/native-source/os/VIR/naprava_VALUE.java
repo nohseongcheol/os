@@ -21,7 +21,7 @@ public final class naprava_VALUE {
     public static native void Pripravi_uporabnik_aplikacija();
     public static native void uporabnik_počistiti_Vsebina();
     public static native int izvajati_uporabnik_aplikacija(int vnos_naslov, int operand_Sklad_naslov);
-    public static native int 밀리초();
+    public static native int milisekunda();
     public static native int 사용자남은밀리초();
     public static native int 실행묶음();
     public static native int 실행묶음크기();

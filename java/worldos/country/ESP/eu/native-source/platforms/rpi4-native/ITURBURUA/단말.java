@@ -15,9 +15,9 @@ public final class 단말 {
         for (int INDIZE = 0; INDIZE < Testua.length(); INDIZE++) {
             int balio = Testua.charAt(INDIZE);
             if (balio >= 0xd800 && balio <= 0xdbff && INDIZE + 1 < Testua.length()) {
-                int 아래 = Testua.charAt(INDIZE + 1);
-                if (아래 >= 0xdc00 && 아래 <= 0xdfff) {
-                    balio = 0x10000 + ((balio - 0xd800) << 10) + 아래 - 0xdc00; INDIZE++;
+                int Behean = Testua.charAt(INDIZE + 1);
+                if (Behean >= 0xdc00 && Behean <= 0xdfff) {
+                    balio = 0x10000 + ((balio - 0xd800) << 10) + Behean - 0xdc00; INDIZE++;
                 }
             }
             if (balio >= 0xd800 && balio <= 0xdfff) balio = 0xfffd;

@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** x86 명령과 물리 ADDRESS 접근만 담당하는 컴파일러의 제한된 native 경계. */
+/** x86 명령과 물리 ADDRESS 접근만 담당하는 컴파일러의 제한된 native teorainn. */
 public final class gléas_VALUE {
     public static native int comhad_Cuimhne();
     public static native int 자바파일묶음();

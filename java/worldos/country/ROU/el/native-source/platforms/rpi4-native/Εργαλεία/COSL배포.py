@@ -23,19 +23,19 @@ def κατακερματισμός_Αρχείο(ΔΙΑΔΡΟΜΗ):
 def 점검():
     for Όνομα in ('vendor/wolfssh', 'vendor/wolfssl', 'απομακρυσμένος_τιμή/user_settings.h'):
         if (έργο_ρίζα / Όνομα).exists():
-            raise SystemExit('COSL 배포 Στοπ: 이전 GPL απομακρυσμένος_τιμή 구현이 προέλευση_δέντρο 트리에 남아 있습니다: ' + Όνομα)
+            raise SystemExit('COSL Κατανομή Στοπ: 이전 GPL απομακρυσμένος_τιμή 구현이 προέλευση_δέντρο 트리에 남아 있습니다: ' + Όνομα)
     ενσύρματος_τιμή = (έργο_ρίζα / 'δίκτυο_δέσμη/ενσύρματος_δίκτυο.c').read_text()
     if 'BSD-2-Clause AND BSD-4-Clause' not in ενσύρματος_τιμή or 'SPDX-License-Identifier: GPL' in ενσύρματος_τιμή:
-        raise SystemExit('COSL 배포 Στοπ: BSD GENET 구현·고지 επαληθεύω 필요')
+        raise SystemExit('COSL Κατανομή Στοπ: BSD GENET υλοποίηση·고지 επαληθεύω 필요')
     for Όνομα in ('LICENSE', 'THIRD_PARTY_NOTICES.md'):
         if not (αποθετήριο_ρίζα / Όνομα).is_file():
-            raise SystemExit('COSL 배포 고지 없음: ' + Όνομα)
+            raise SystemExit('COSL Κατανομή 고지 없음: ' + Όνομα)
     σύμβολο_τιμή = subprocess.check_output(['aarch64-linux-gnu-nm', str(έργο_ρίζα / 'build/kernel.elf')]).decode()
     if re.search(r'\b(?:wolfSSH_|wolfSSL_|wc_[A-Z])\w*', σύμβολο_τιμή):
-        raise SystemExit('COSL 배포 Στοπ: 커널에 이전 GPL κωδικός_πρόσβασης_τιμή/SSH 심볼이 남아 있습니다. δοκιμάζω_ξανά_τιμή 빌드하세요.')
+        raise SystemExit('COSL Κατανομή Στοπ: 커널에 이전 GPL κωδικός_πρόσβασης_τιμή/SSH 심볼이 남아 있습니다. δοκιμάζω_ξανά_τιμή 빌드하세요.')
     for Όνομα in ('assh_context_create', 'br_des_ct_cbcenc_run', 'br_sha256_init'):
         if not re.search(r'\b' + Όνομα + r'$', σύμβολο_τιμή, re.M):
-            raise SystemExit('COSL 대체 구현 누락: ' + Όνομα)
+            raise SystemExit('COSL 대체 υλοποίηση 누락: ' + Όνομα)
     with tempfile.TemporaryDirectory(dir=str(έργο_ρίζα / 'build')) as 임시:
         εικόνα_τιμή = Path(임시) / 'kernel.img'
         subprocess.check_call(['aarch64-linux-gnu-objcopy', '-O', 'binary', str(έργο_ρίζα / 'build/kernel.elf'), str(εικόνα_τιμή)])
@@ -53,8 +53,8 @@ def 점검():
 
 def συνδέω_τελικό_σημείο_bbe6b410():
     έκθεση_τιμή = 점검()
-    배포 = έργο_ρίζα / 'dist'
-    배포.mkdir(exist_ok=True)
+    Κατανομή = έργο_ρίζα / 'dist'
+    Κατανομή.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='cosl-', dir=str(έργο_ρίζα / 'build')) as 임시:
         Ομάδα_τιμή = Path(임시) / 'jkoros-native-relink'
         Ομάδα_τιμή.mkdir()
@@ -129,13 +129,13 @@ This is a relink kit for one device image. Objects contain the same embedded dev
 key as that image. Keep personal development images and build/remote credentials
 out of public source uploads; provision appropriate images for recipients.
 ''')
-        τιμή_στόχος = 배포 / 'jkoros-native-relink.tar.gz'
+        τιμή_στόχος = Κατανομή / 'jkoros-native-relink.tar.gz'
         임시압축 = Path(임시) / τιμή_στόχος.name
         with tarfile.open(str(임시압축), 'w:gz') as Αρχειοθήκη_τιμή:
             Αρχειοθήκη_τιμή.add(str(Ομάδα_τιμή), arcname=Ομάδα_τιμή.name)
         임시압축.replace(τιμή_στόχος)
     έκθεση_τιμή['relink_archive_sha256'] = κατακερματισμός_Αρχείο(τιμή_στόχος)
-    (배포 / 'cosl-distribution.json').write_text(json.dumps(έκθεση_τιμή, ensure_ascii=False, indent=2) + '\n')
+    (Κατανομή / 'cosl-distribution.json').write_text(json.dumps(έκθεση_τιμή, ensure_ascii=False, indent=2) + '\n')
     return τιμή_στόχος
 
 

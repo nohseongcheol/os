@@ -35,7 +35,7 @@ def İcra_Et():
     şrift_verilənlər = (Project_kök / 'vendor/terminal-font.bin').read_bytes()
     if len(şrift_verilənlər) != 65616 * 32 or hashlib.sha256(şrift_verilənlər).hexdigest() != şrift_məlumat['sha256']:
         raise SystemExit('Terminal şrift_VALUE Böyüklük/SHA256 불일치')
-    ixrac_etmək_cədvəl = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.출력', 'jshell_input': '셸입출력.입력', 'java_task': 'nüvə.작업', 'jfs_path_start': 'Yaddaş_Fayllar.yol_Başla',
+    ixrac_etmək_cədvəl = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.çıxış', 'jshell_input': '셸입출력.giriş', 'java_task': 'nüvə.작업', 'jfs_path_start': 'Yaddaş_Fayllar.yol_Başla',
                'jfs_path_byte': 'Yaddaş_Fayllar.yol_bayt', 'jfs_open': 'Yaddaş_Fayllar.Aç',
                'jfs_read': 'Yaddaş_Fayllar.Oxuma', 'jfs_write': 'Yaddaş_Fayllar.Yazma',
                'jfs_seek': 'Yaddaş_Fayllar.axtarmaq_yerinə_qoymaq', 'jfs_close': 'Yaddaş_Fayllar.Bağla',
@@ -58,7 +58,7 @@ def İcra_Et():
         if simvol_VALUE.startswith('jstream_') or simvol_VALUE.startswith('jnet_') and simvol_VALUE not in ('jnet_put', 'jnet_get'):
             ixrac_etmək_cədvəl[simvol_VALUE.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = ixrac_etmək_cədvəl.pop(simvol_VALUE)
     예제들 = ['public final class paket { public static void Hazırla() {']
-    for Cığır in sorted((Project_kök / '예제').iterdir()):
+    for Cığır in sorted((Project_kök / 'illüstrasiya').iterdir()):
         if Cığır.is_file():
             예제들.append('명령해석기.statik_fayl(%s, %s);' %
                 (json.dumps(Cığır.name), json.dumps(Cığır.read_text(encoding='utf-8'), ensure_ascii=True)))
@@ -68,7 +68,7 @@ def İcra_Et():
         Sinif_yol = Path(작업경로)
         icra_etmək_əmr(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', Sinif_yol, '-sourcepath', Sinif_yol, '-d', Sinif_yol] + sorted((Project_kök / 'QAYNAQ').glob('*.java')) + [qurmaq_yol / 'paket.java', qurmaq_yol / '예제꾸러미.java'])
-        # FAYL·örtük·pəncərə 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
+        # FAYL·örtük·pəncərə 세션·통신과 Java ekran 합성 배열을 모두 수용한다.
         arqument_ARRAY = ['sh', anbar_kök / 'compiler/미리번역.sh', '--entry', 'nüvə.İcra_Et', '--heap-words', '1048576', '-o', qurmaq_yol / 'kernel-java.c']
         for simvol_VALUE, metod_daxiletmə in sorted(ixrac_etmək_cədvəl.items()):
             arqument_ARRAY += ['--export', simvol_VALUE + '=' + metod_daxiletmə]

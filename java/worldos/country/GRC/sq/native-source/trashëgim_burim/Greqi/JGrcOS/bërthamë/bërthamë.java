@@ -3,7 +3,7 @@ package Greqi.JGrcOS.bërthamë;
 
 import Greqi.JGrcOS.기억공간.Memorie_menaxher;
 import Greqi.JGrcOS.기억공간.faqe_menaxher;
-import Greqi.JGrcOS.입력.입력관리자;
+import Greqi.JGrcOS.Hyrje.입력관리자;
 import Greqi.JGrcOS.작업.Proces_VALUE;
 import Greqi.JGrcOS.작업.Planifikuesi;
 import Greqi.JGrcOS.체계호출.체계호출;

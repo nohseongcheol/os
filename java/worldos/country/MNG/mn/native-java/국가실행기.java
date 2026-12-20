@@ -8,75 +8,75 @@ import java.util.*;
 /** 독립 국가판의 의존성 검사·복원·хувилбар_систем·실행을 맡는 хост Java Хэрэгслүүд. */
 public final class 국가실행기 {
     static final class 자료해석기 {
-        final String ЭХ; int 위치;
+        final String ЭХ; int Байрлал;
         자료해석기(String Бичвэр) { ЭХ = Бичвэр; }
-        void 빈칸() { while (위치 < ЭХ.length() && Character.isWhitespace(ЭХ.charAt(위치))) 위치++; }
+        void 빈칸() { while (Байрлал < ЭХ.length() && Character.isWhitespace(ЭХ.charAt(Байрлал))) Байрлал++; }
         Object Унших() {
-            빈칸(); char тэмдэгт_утга = ЭХ.charAt(위치++);
+            빈칸(); char тэмдэгт_утга = ЭХ.charAt(Байрлал++);
             if (тэмдэгт_утга == '{') {
-                Map<String,Object> 결과 = new LinkedHashMap<>(); 빈칸();
-                if (ЭХ.charAt(위치) == '}') { 위치++; return 결과; }
+                Map<String,Object> дүн = new LinkedHashMap<>(); 빈칸();
+                if (ЭХ.charAt(Байрлал) == '}') { Байрлал++; return дүн; }
                 while (true) {
-                    String Нэр = (String)Унших(); 빈칸(); if (ЭХ.charAt(위치++) != ':') throw new IllegalArgumentException("өгөгдөл тусгаарлах_тэмдэгт_утга Алдаа");
-                    결과.put(Нэр, Унших()); 빈칸(); char тусгаарлах_тэмдэгт_утга = ЭХ.charAt(위치++);
-                    if (тусгаарлах_тэмдэгт_утга == '}') return 결과; if (тусгаарлах_тэмдэгт_утга != ',') throw new IllegalArgumentException("өгөгдөл тусгаарлах_тэмдэгт_утга Алдаа");
+                    String Нэр = (String)Унших(); 빈칸(); if (ЭХ.charAt(Байрлал++) != ':') throw new IllegalArgumentException("өгөгдөл тусгаарлах_тэмдэгт_утга Алдаа");
+                    дүн.put(Нэр, Унших()); 빈칸(); char тусгаарлах_тэмдэгт_утга = ЭХ.charAt(Байрлал++);
+                    if (тусгаарлах_тэмдэгт_утга == '}') return дүн; if (тусгаарлах_тэмдэгт_утга != ',') throw new IllegalArgumentException("өгөгдөл тусгаарлах_тэмдэгт_утга Алдаа");
                 }
             }
             if (тэмдэгт_утга == '[') {
-                List<Object> 결과 = new ArrayList<>(); 빈칸();
-                if (ЭХ.charAt(위치) == ']') { 위치++; return 결과; }
+                List<Object> дүн = new ArrayList<>(); 빈칸();
+                if (ЭХ.charAt(Байрлал) == ']') { Байрлал++; return дүн; }
                 while (true) {
-                    결과.add(Унших()); 빈칸(); char тусгаарлах_тэмдэгт_утга = ЭХ.charAt(위치++);
-                    if (тусгаарлах_тэмдэгт_утга == ']') return 결과; if (тусгаарлах_тэмдэгт_утга != ',') throw new IllegalArgumentException("өгөгдөл тусгаарлах_тэмдэгт_утга Алдаа");
+                    дүн.add(Унших()); 빈칸(); char тусгаарлах_тэмдэгт_утга = ЭХ.charAt(Байрлал++);
+                    if (тусгаарлах_тэмдэгт_утга == ']') return дүн; if (тусгаарлах_тэмдэгт_утга != ',') throw new IllegalArgumentException("өгөгдөл тусгаарлах_тэмдэгт_утга Алдаа");
                 }
             }
             if (тэмдэгт_утга == '"') {
-                StringBuilder 결과 = new StringBuilder();
+                StringBuilder дүн = new StringBuilder();
                 while (true) {
-                    char 다음 = ЭХ.charAt(위치++); if (다음 == '"') return 결과.toString();
+                    char 다음 = ЭХ.charAt(Байрлал++); if (다음 == '"') return дүн.toString();
                     if (다음 == '\\') {
-                        다음 = ЭХ.charAt(위치++);
-                        if (다음 == 'u') { 결과.append((char)Integer.parseInt(ЭХ.substring(위치, 위치 + 4),16)); 위치 += 4; continue; }
+                        다음 = ЭХ.charAt(Байрлал++);
+                        if (다음 == 'u') { дүн.append((char)Integer.parseInt(ЭХ.substring(Байрлал, Байрлал + 4),16)); Байрлал += 4; continue; }
                         if (다음 == 'n') 다음 = '\n'; else if (다음 == 'r') 다음 = '\r'; else if (다음 == 't') 다음 = '\t';
                         else if (다음 == 'b') 다음 = '\b'; else if (다음 == 'f') 다음 = '\f';
                         else if (다음 != '"' && 다음 != '\\' && 다음 != '/') throw new IllegalArgumentException("문자 이스케이프 Алдаа");
                     }
-                    결과.append(다음);
+                    дүн.append(다음);
                 }
             }
-            int Ажиллуулах = 위치 - 1;
-            while (위치 < ЭХ.length() && ",]} \t\r\n".indexOf(ЭХ.charAt(위치)) < 0) 위치++;
-            String утга = ЭХ.substring(Ажиллуулах, 위치);
+            int Ажиллуулах = Байрлал - 1;
+            while (Байрлал < ЭХ.length() && ",]} \t\r\n".indexOf(ЭХ.charAt(Байрлал)) < 0) Байрлал++;
+            String утга = ЭХ.substring(Ажиллуулах, Байрлал);
             if (утга.equals("true")) return Boolean.TRUE; if (утга.equals("false")) return Boolean.FALSE; if (утга.equals("null")) return null;
             return Double.valueOf(утга);
         }
     }
     static String Оруулсан_мэдээллийг_өөрчлөх_хэрэгсэл_файл(Path ЗАМ) throws Exception {
         MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); byte[] өгөгдөл = new byte[1024 * 1024];
-        try (InputStream 입력 = Files.newInputStream(ЗАМ)) { for (int урт_утга; (урт_утга = 입력.read(өгөгдөл)) >= 0;) 계산.update(өгөгдөл,0,урт_утга); }
+        try (InputStream Оролт = Files.newInputStream(ЗАМ)) { for (int урт_утга; (урт_утга = Оролт.read(өгөгдөл)) >= 0;) 계산.update(өгөгдөл,0,урт_утга); }
         return Оруулсан_мэдээллийг_өөрчлөх_хэрэгсэл_Бичвэр(계산.digest());
     }
     static String Оруулсан_мэдээллийг_өөрчлөх_хэрэгсэл_Бичвэр(byte[] өгөгдөл) {
         StringBuilder Бичвэр = new StringBuilder(); for (byte утга : өгөгдөл) Бичвэр.append(String.format(Locale.ROOT,"%02x",утга & 255)); return Бичвэр.toString();
     }
     static Path 내부경로(Path 기준, String Нэр) {
-        Path 결과 = 기준.resolve(Нэр).normalize();
-        if (Нэр.isEmpty() || Paths.get(Нэр).isAbsolute() || !결과.startsWith(기준) || Нэр.indexOf('\\') >= 0)
+        Path дүн = 기준.resolve(Нэр).normalize();
+        if (Нэр.isEmpty() || Paths.get(Нэр).isAbsolute() || !дүн.startsWith(기준) || Нэр.indexOf('\\') >= 0)
             throw new IllegalArgumentException("범위를 벗어난 ЗАМ: " + Нэр);
         for (Path 부분 : Paths.get(Нэр)) if (부분.toString().equals("..")) throw new IllegalArgumentException("상위 ЗАМ 금지: " + Нэр);
-        for (Path 현재 = 결과; 현재 != null && 현재.startsWith(기준); 현재 = 현재.getParent())
+        for (Path 현재 = дүн; 현재 != null && 현재.startsWith(기준); 현재 = 현재.getParent())
             if (Files.isSymbolicLink(현재)) throw new IllegalArgumentException("의존성 경로의 링크 금지: " + Нэр);
-        return 결과;
+        return дүн;
     }
     static String 명령출력(List<String> Тушаал) throws Exception {
         Process үйл_явц_утга = new ProcessBuilder(Тушаал).redirectError(ProcessBuilder.Redirect.INHERIT).start();
-        String 결과 = new String(үйл_явц_утга.getInputStream().readAllBytes(),StandardCharsets.UTF_8);
-        if (үйл_явц_утга.waitFor() != 0) throw new IOException("Тушаал гэмтэл_утга: " + Тушаал.get(0)); return 결과;
+        String дүн = new String(үйл_явц_утга.getInputStream().readAllBytes(),StandardCharsets.UTF_8);
+        if (үйл_явц_утга.waitFor() != 0) throw new IOException("Тушаал гэмтэл_утга: " + Тушаал.get(0)); return дүн;
     }
     static void задлах(Path Архив_утга, Path товлосон_газар_утга) throws Exception {
         for (String Нэр : 명령출력(Arrays.asList("tar","-tzf",Архив_утга.toString())).split("\n")) 내부경로(товлосон_газар_утга, Нэр);
         for (String Шугам : 명령출력(Arrays.asList("tar","-tvzf",Архив_утга.toString())).split("\n"))
-            if (!Шугам.isEmpty() && Шугам.charAt(0) != '-' && Шугам.charAt(0) != 'd') throw new IOException("외부 링크 또는 특수 파일을 포함한 의존성");
+            if (!Шугам.isEmpty() && Шугам.charAt(0) != '-' && Шугам.charAt(0) != 'd') throw new IOException("외부 링크 또는 Тусгай 파일을 포함한 의존성");
         Files.createDirectories(товлосон_газар_утга);
         int төлөв_утга = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",Архив_утга.toString(),"-C",товлосон_газар_утга.toString()).inheritIO().start().waitFor();
         if (төлөв_утга != 0) throw new IOException("의존성 Архив_утга гарц_Санах_ой гэмтэл_утга");

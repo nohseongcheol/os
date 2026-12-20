@@ -35,7 +35,7 @@ def ක්_රියාත්මක_කරන්න_2():
     ෆොන්ටය_දත්ත = (기준 / 'vendor/terminal-font.bin').read_bytes()
     if len(ෆොන්ටය_දත්ත) != 65616 * 32 or hashlib.sha256(ෆොන්ටය_දත්ත).hexdigest() != ෆොන්ටය_තතු['sha256']:
         raise SystemExit('අග්_රය ෆොන්ටය_අගය ප්_රමාණය/SHA256 불일치')
-    නිර්යාත_කරන්න_වගුව = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.출력', 'jshell_input': '셸입출력.입력', 'java_task': 'කර්නලය.작업', 'jfs_path_start': 'මතකය_ගොනු.පෙත_ඇරඹුම',
+    නිර්යාත_කරන්න_වගුව = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.출력', 'jshell_input': '셸입출력.ආදානය', 'java_task': 'කර්නලය.작업', 'jfs_path_start': 'මතකය_ගොනු.පෙත_ඇරඹුම',
                'jfs_path_byte': 'මතකය_ගොනු.පෙත_බයිටය', 'jfs_open': 'මතකය_ගොනු.විවෘත_කරන්න',
                'jfs_read': 'මතකය_ගොනු.කියවීම', 'jfs_write': 'මතකය_ගොනු.ලිවීම',
                'jfs_seek': 'මතකය_ගොනු.옮기기', 'jfs_close': 'මතකය_ගොනු.වසන්න',
@@ -58,7 +58,7 @@ def ක්_රියාත්මක_කරන්න_2():
         if සංකේතය_අගය.startswith('jstream_') or සංකේතය_අගය.startswith('jnet_') and සංකේතය_අගය not in ('jnet_put', 'jnet_get'):
             නිර්යාත_කරන්න_වගුව[සංකේතය_අගය.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = නිර්යාත_කරන්න_වගුව.pop(සංකේතය_අගය)
     예제들 = ['public final class පොදිය { public static void පිළියෙල_කරන්න() {']
-    for මාර්_ගය in sorted((기준 / '예제').iterdir()):
+    for මාර්_ගය in sorted((기준 / 'උදාහරණය').iterdir()):
         if මාර්_ගය.is_file():
             예제들.append('명령해석기.ස්ථිතික_ගොනුව(%s, %s);' %
                 (json.dumps(මාර්_ගය.name), json.dumps(මාර්_ගය.read_text(encoding='utf-8'), ensure_ascii=True)))
@@ -68,7 +68,7 @@ def ක්_රියාත්මක_කරන්න_2():
         පන්තිය_පෙත = Path(작업경로)
         ක්_රියාත්මක_කරන්න_විධානය(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', පන්තිය_පෙත, '-sourcepath', පන්තිය_පෙත, '-d', පන්තිය_පෙත] + sorted((기준 / 'මූලය').glob('*.java')) + [තැනුම_පෙත / 'පොදිය.java', තැනුම_පෙත / '예제꾸러미.java'])
-        # ගොනු·කවචය·කවුළුව 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
+        # ගොනු·කවචය·කවුළුව 세션·통신과 Java තිරය 합성 배열을 모두 수용한다.
         විස්තාරකය_ආරා_ව = ['sh', 저장소 / 'compiler/미리번역.sh', '--entry', 'කර්නලය.ක්_රියාත්මක_කරන්න_2', '--heap-words', '1048576', '-o', තැනුම_පෙත / 'kernel-java.c']
         for සංකේතය_අගය, ක්_රමය_පිවිසුම in sorted(නිර්යාත_කරන්න_වගුව.items()):
             විස්තාරකය_ආරා_ව += ['--export', සංකේතය_අගය + '=' + ක්_රමය_පිවිසුම]

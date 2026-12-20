@@ -37,7 +37,7 @@ public final class Хәтер_Файллар {
         Yul[INDEX] = VALUE; return 0;
     }
     static int FIND_кертү() {
-        for (int файл_INDEX = 0; файл_INDEX < файл_COUNT; файл_INDEX++) if (이름길이[файл_INDEX] > 0 && 이름길이[файл_INDEX] == 정규길이 && 접두(исем, файл_INDEX * 64, 이름길이[файл_INDEX], 정규, 정규길이)) return файл_INDEX;
+        for (int файл_INDEX = 0; файл_INDEX < файл_COUNT; файл_INDEX++) if (이름길이[файл_INDEX] > 0 && 이름길이[файл_INDEX] == 정규길이 && Өстәлмә(исем, файл_INDEX * 64, 이름길이[файл_INDEX], 정규, 정규길이)) return файл_INDEX;
         return -1;
     }
     public static int ачу(int 플래그) {
@@ -86,11 +86,11 @@ public final class Хәтер_Файллар {
         if (озынлык_VALUE[Birem] < урнаштыру[оя_кертү]) озынлык_VALUE[Birem] = урнаштыру[оя_кертү];
         return 1;
     }
-    public static int эзләү_урнаштыру(int 서술자, int 거리, int экранга_җибәрү_тамыр) {
+    public static int эзләү_урнаштыру(int 서술자, int ара, int экранга_җибәрү_тамыр) {
         int оя_кертү = раслау(서술자);
         if (оя_кертү < 0) return -9;
-        if (экранга_җибәрү_тамыр < 0 || экранга_җибәрү_тамыр > 2 || 거리 < -16384 || 거리 > 16384) return -22;
-        int 새위치 = 거리 + (экранга_җибәрү_тамыр == 0 ? 0 : экранга_җибәрү_тамыр == 1 ? урнаштыру[оя_кертү] : озынлык_VALUE[максат_кыйммәт[оя_кертү]]);
+        if (экранга_җибәрү_тамыр < 0 || экранга_җибәрү_тамыр > 2 || ара < -16384 || ара > 16384) return -22;
+        int 새위치 = ара + (экранга_җибәрү_тамыр == 0 ? 0 : экранга_җибәрү_тамыр == 1 ? урнаштыру[оя_кертү] : озынлык_VALUE[максат_кыйммәт[оя_кертү]]);
         if (새위치 < 0 || 새위치 > 16384) return -22;
         урнаштыру[оя_кертү] = 새위치; return 새위치;
     }
@@ -110,7 +110,7 @@ public final class Хәтер_Файллар {
         while (озынлык_VALUE[Birem] < үлчәмен_үзгәртү) язу_мәгълүмат(Birem, озынлык_VALUE[Birem]++, 0);
         озынлык_VALUE[Birem] = үлчәмен_үзгәртү; return 0;
     }
-    public static int 지우기() {
+    public static int Бетерү() {
         if (юл_озынлык == 0) return -22;
         int үлчәм = нормальләштерү_VALUE(); if (үлчәм < 0) return үлчәм;
         if (FIND_каталог(정규길이) >= 0) return -21;
@@ -133,7 +133,7 @@ public final class Хәтер_Файллар {
     public static int 공개파일크기(int INDEX) { return INDEX >= 0 && INDEX < файл_COUNT ? озынлык_VALUE[INDEX] : -22; }
     static int[] 정규 = new int[64], 현재 = new int[64], каталог_исем = new int[16 * 64], каталог_озынлык = new int[16];
     static int 정규길이, 현재길이;
-    static boolean 접두(int[] 이름들, int эшләтү, int юл_VALUE, int[] 앞, int юлара_интервал_юл) {
+    static boolean Өстәлмә(int[] 이름들, int эшләтү, int юл_VALUE, int[] 앞, int юлара_интервал_юл) {
         if (юл_VALUE < юлара_интервал_юл) return false;
         for (int Loop_INDEX = 0; Loop_INDEX < юлара_интервал_юл; Loop_INDEX++) if (이름들[эшләтү + Loop_INDEX] != 앞[Loop_INDEX]) return false;
         return true;
@@ -160,7 +160,7 @@ public final class Хәтер_Файллар {
     }
     static int FIND_каталог(int кертү_COUNT) {
         if (кертү_COUNT == 0) return 0;
-        for (int Loop_INDEX = 1; Loop_INDEX < 16; Loop_INDEX++) if (каталог_озынлык[Loop_INDEX] == кертү_COUNT && 접두(каталог_исем, Loop_INDEX * 64, кертү_COUNT, 정규, кертү_COUNT)) return Loop_INDEX;
+        for (int Loop_INDEX = 1; Loop_INDEX < 16; Loop_INDEX++) if (каталог_озынлык[Loop_INDEX] == кертү_COUNT && Өстәлмә(каталог_исем, Loop_INDEX * 64, кертү_COUNT, 정규, кертү_COUNT)) return Loop_INDEX;
         return -1;
     }
     static int 부모확인() {
@@ -189,12 +189,12 @@ public final class Хәтер_Файллар {
     public static int бетерү_каталог() {
         int 처리값 = нормальләштерү_VALUE(); if (처리값 < 0) return 처리값;
         int 폴더번호 = FIND_каталог(정규길이); if (폴더번호 < 0) return -2; if (폴더번호 == 0) return -16;
-        if (현재길이 == 정규길이 && 접두(현재, 0, 현재길이, 정규, 정규길이)) return -16;
+        if (현재길이 == 정규길이 && Өстәлмә(현재, 0, 현재길이, 정규, 정규길이)) return -16;
         for (int Loop_INDEX = 0; Loop_INDEX < файл_COUNT; Loop_INDEX++) {
-            if (이름길이[Loop_INDEX] > 정규길이 && 접두(исем, Loop_INDEX * 64, 이름길이[Loop_INDEX], 정규, 정규길이) && исем[Loop_INDEX * 64 + 정규길이] == '/') return -39;
+            if (이름길이[Loop_INDEX] > 정규길이 && Өстәлмә(исем, Loop_INDEX * 64, 이름길이[Loop_INDEX], 정규, 정규길이) && исем[Loop_INDEX * 64 + 정규길이] == '/') return -39;
         }
         for (int Loop_INDEX = 0; Loop_INDEX < 16; Loop_INDEX++) {
-            if (каталог_озынлык[Loop_INDEX] > 정규길이 && 접두(каталог_исем, Loop_INDEX * 64, каталог_озынлык[Loop_INDEX], 정규, 정규길이) && каталог_исем[Loop_INDEX * 64 + 정규길이] == '/') return -39;
+            if (каталог_озынлык[Loop_INDEX] > 정규길이 && Өстәлмә(каталог_исем, Loop_INDEX * 64, каталог_озынлык[Loop_INDEX], 정규, 정규길이) && каталог_исем[Loop_INDEX * 64 + 정규길이] == '/') return -39;
         }
         каталог_озынлык[폴더번호] = 0; return 0;
     }
@@ -208,7 +208,7 @@ public final class Хәтер_Файллар {
         이름길이[원본번호] = 정규길이; for (int Loop_INDEX = 0; Loop_INDEX < 정규길이; Loop_INDEX++) исем[원본번호 * 64 + Loop_INDEX] = 정규[Loop_INDEX]; return 0;
     }
     static int кертү_Start(int[] мәгълүмат_МАССИВ, int 시작점, int кертү_COUNT) {
-        if (!접두(мәгълүмат_МАССИВ, 시작점, кертү_COUNT, 정규, 정규길이)) return -1;
+        if (!Өстәлмә(мәгълүмат_МАССИВ, 시작점, кертү_COUNT, 정규, 정규길이)) return -1;
         int Start_урнаштыру = 정규길이;
         if (Start_урнаштыру > 0) { if (кертү_COUNT <= Start_урнаштыру || мәгълүмат_МАССИВ[시작점 + Start_урнаштыру] != '/') return -1; Start_урнаштыру++; }
         if (кертү_COUNT <= Start_урнаштыру) return -1;

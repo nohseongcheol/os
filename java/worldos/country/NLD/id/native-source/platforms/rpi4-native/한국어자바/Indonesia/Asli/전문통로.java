@@ -24,8 +24,8 @@ public final class 전문통로 {
         } catch (java.io.IOException galat) { throw CONVERT_pengecualian.I_O(galat); }
         catch (RuntimeException galat) { throw CONVERT_pengecualian.Jalankan_perintah(galat); }
     }
-    public void TIMEOUT(int 밀리초) throws I_O_pengecualian {
-        try { komunikasi.TIMEOUT(standar_peserta, 밀리초);
+    public void TIMEOUT(int milidetik) throws I_O_pengecualian {
+        try { komunikasi.TIMEOUT(standar_peserta, milidetik);
         } catch (java.io.IOException galat) { throw CONVERT_pengecualian.I_O(galat); }
         catch (RuntimeException galat) { throw CONVERT_pengecualian.Jalankan_perintah(galat); }
     }

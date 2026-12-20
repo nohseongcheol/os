@@ -25,7 +25,7 @@ public final class 핵심 {
     public static void Koyr() {
         문자단말.준비();
         문자단말.쓰기("JKOROS NATIVE JAVA\n");
-        문자단말.쓰기("자바 기계어 커널 Koyr\n");
+        문자단말.쓰기("Java 기계어 커널 Koyr\n");
         if (장치.부팅표식() != 0x2badb002) {
             문자단말.쓰기("BAD MULTIBOOT MAGIC\n");
             장치.정지();

@@ -6,12 +6,12 @@ import json
 from pathlib import Path
 
 Project_šaknis = Path(__file__).resolve().parents[1]
-구현 = C_šaltinis.CDLL('/usr/lib/llvm-6.0/lib/libclang.so.1')
+įgyvendinimas = C_šaltinis.CDLL('/usr/lib/llvm-6.0/lib/libclang.so.1')
 class eilutė_VALUE(C_šaltinis.Structure): _fields_ = [('duomenys',C_šaltinis.c_void_p),('laida_VALUE',C_šaltinis.c_uint)]
 class žymiklis_VALUE(C_šaltinis.Structure): _fields_ = [('종류',C_šaltinis.c_uint),('보조',C_šaltinis.c_int),('duomenys',C_šaltinis.c_void_p*3)]
 class Pozicija(C_šaltinis.Structure): _fields_ = [('duomenys',C_šaltinis.c_void_p*2),('OFFSET_VALUE',C_šaltinis.c_uint)]
 def FUNCTION_VALUE(Pavadinimas_2, grąžinti_KR, *Argumentai):
-    įrašas_VALUE = getattr(구현, Pavadinimas_2); įrašas_VALUE.restype = grąžinti_KR; įrašas_VALUE.argtypes = list(Argumentai); return įrašas_VALUE
+    įrašas_VALUE = getattr(įgyvendinimas, Pavadinimas_2); įrašas_VALUE.restype = grąžinti_KR; įrašas_VALUE.argtypes = list(Argumentai); return įrašas_VALUE
 gauti_SMS = FUNCTION_VALUE('clang_getCString',C_šaltinis.c_char_p,eilutė_VALUE)
 išleisti_SMS = FUNCTION_VALUE('clang_disposeString',None,eilutė_VALUE)
 def Tekstas(VALUE):
@@ -43,7 +43,7 @@ def vietos_rodyklė(įrašas_VALUE):
 def Vykdyti_komanda():
     LOOKUP_INDEX = generuoti(0,0); 선언들 = {}; 참조들 = []; 오류들 = []
     # kompiliatorius_įrankis.c는 savas deklaracija 없이 TinyCC išorinis_VALUE 단일 Versti_šaltinis 단위만 포함한다.
-    # išorinis_VALUE 선언을 savas 이름으로 세지 않으며, faktinis_duomenys 빌드에서는 계속 컴파일한다.
+    # išorinis_VALUE 선언을 savas 이름으로 세지 않으며, faktinis_duomenys 빌드에서는 Tęsti 컴파일한다.
     소유파일 = {str(KELIAS.resolve()) for KELIAS in Project_šaknis.rglob('*') if KELIAS.suffix in ('.c','.h','.cpp','.inc')
               and not set(KELIAS.relative_to(Project_šaknis).parts)&{'build','dist','vendor','__pycache__'}
               and KELIAS.relative_to(Project_šaknis).as_posix() != 'C_kompiliatorius/kompiliatorius_įrankis.c'}

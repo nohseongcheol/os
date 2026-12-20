@@ -56,13 +56,13 @@ public final class ububiko_sisitemu_ya_dosiye {
             : "임시 Idosiye 8칸, 파일당 16384바이트; 다시 시작하면 사라짐\n");
     }
 
-    static void Icyo_wifuza(int[] 입력, int ihuriro, int uburebure_agaciro, int Igikorwa) {
-        while (ihuriro < uburebure_agaciro && 입력[ihuriro] == ' ') ihuriro++;
+    static void Icyo_wifuza(int[] Iyinjiza, int ihuriro, int uburebure_agaciro, int Igikorwa) {
+        while (ihuriro < uburebure_agaciro && Iyinjiza[ihuriro] == ' ') ihuriro++;
         int 끝 = uburebure_agaciro;
-        while (끝 > ihuriro && 입력[끝 - 1] == ' ') 끝--;
+        while (끝 > ihuriro && Iyinjiza[끝 - 1] == ' ') 끝--;
         int 수 = 끝 - ihuriro;
         if (수 < 1 || 수 > 63) { 문자단말.kwandika("올바르지 않은 Idosiye Izina\n"); return; }
-        for (int umwanya_icyinjizwa = 0; umwanya_icyinjizwa < 64; umwanya_icyinjizwa++) Izina[umwanya_icyinjizwa] = umwanya_icyinjizwa < 수 ? 입력[ihuriro + umwanya_icyinjizwa] : 0;
+        for (int umwanya_icyinjizwa = 0; umwanya_icyinjizwa < 64; umwanya_icyinjizwa++) Izina[umwanya_icyinjizwa] = umwanya_icyinjizwa < 수 ? Iyinjiza[ihuriro + umwanya_icyinjizwa] : 0;
         int umugerekashakiro = gushaka_icyinjizwa(Izina, 수);
         if (umugerekashakiro == -22) { 문자단말.kwandika("올바르지 않은 Idosiye Izina\n"); return; }
         if (Igikorwa == 0) {
@@ -76,38 +76,38 @@ public final class ububiko_sisitemu_ya_dosiye {
         } else { 이름들[umugerekashakiro * 64] = 0; ingano_Urutonde[umugerekashakiro] = 0; 문자단말.kwandika("파일을 지웠습니다\n"); }
     }
 
-    static boolean 정확(int[] 입력, int uburebure_agaciro, String 문구) {
+    static boolean 정확(int[] Iyinjiza, int uburebure_agaciro, String 문구) {
         if (uburebure_agaciro != 문구.length()) return false;
-        for (int umwanya_icyinjizwa = 0; umwanya_icyinjizwa < uburebure_agaciro; umwanya_icyinjizwa++) if (입력[umwanya_icyinjizwa] != 문구.charAt(umwanya_icyinjizwa)) return false;
+        for (int umwanya_icyinjizwa = 0; umwanya_icyinjizwa < uburebure_agaciro; umwanya_icyinjizwa++) if (Iyinjiza[umwanya_icyinjizwa] != 문구.charAt(umwanya_icyinjizwa)) return false;
         return true;
     }
 
-    static void 편집줄(int[] 입력, int uburebure_agaciro, boolean umurongo_umusago) {
-        if (정확(입력, uburebure_agaciro, ".cancel")) {
+    static void 편집줄(int[] Iyinjiza, int uburebure_agaciro, boolean umurongo_umusago) {
+        if (정확(Iyinjiza, uburebure_agaciro, ".cancel")) {
             편집중 = false; 문자단말.kwandika("취소했습니다. 원래 파일은 그대로입니다\n");
-        } else if (정확(입력, uburebure_agaciro, ".save")) {
+        } else if (정확(Iyinjiza, uburebure_agaciro, ".save")) {
             편집중 = false;
             if (umusago_agaciro) { 문자단말.kwandika("입력이 너무 깁니다. 원래 파일은 그대로입니다\n"); return; }
             int 수 = 0;
             while (수 < 64 && Izina[수] != 0) 수++;
-            int 결과 = Store_agaciro(Izina, 수, guhindura_agaciro, guhindura_ingano);
-            문자단말.kwandika(결과 >= 0 ? "보존한 bayiti_agaciro 수: " : "보존 kudakora_agaciro: ");
-            문자단말.수쓰기(결과); 문자단말.문자(10);
+            int Igisubizo = Store_agaciro(Izina, 수, guhindura_agaciro, guhindura_ingano);
+            문자단말.kwandika(Igisubizo >= 0 ? "보존한 bayiti_agaciro 수: " : "보존 kudakora_agaciro: ");
+            문자단말.수쓰기(Igisubizo); 문자단말.문자(10);
         } else if (umurongo_umusago || uburebure_agaciro + 1 > 최대크기 - guhindura_ingano) umusago_agaciro = true;
         else {
-            for (int 수 = 0; 수 < uburebure_agaciro; 수++) guhindura_agaciro[guhindura_ingano++] = 입력[수];
+            for (int 수 = 0; 수 < uburebure_agaciro; 수++) guhindura_agaciro[guhindura_ingano++] = Iyinjiza[수];
             guhindura_agaciro[guhindura_ingano++] = 10;
         }
     }
 
-    static void 예제(String Idosiye, String Ibirimo_agaciro) {
+    static void Urugero(String Idosiye, String Ibirimo_agaciro) {
         for (int 수 = 0; 수 < 64; 수++) Izina[수] = 수 < Idosiye.length() ? Idosiye.charAt(수) : 0;
         for (int 수 = 0; 수 < Ibirimo_agaciro.length(); 수++) guhindura_agaciro[수] = Ibirimo_agaciro.charAt(수);
         Store_agaciro(Izina, Idosiye.length(), guhindura_agaciro, Ibirimo_agaciro.length());
     }
 
     static void Gutegura() {
-        예제("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
+        Urugero("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
         int itsinda_agaciro = igendanwa_agaciro.자바파일묶음(), Ingano = igendanwa_agaciro.자바파일묶음크기();
         if (Ingano < 8 || 실행관리.수(itsinda_agaciro) != 0x464a4b4a) { 문자단말.kwandika("올바르지 않은 Java Idosiye itsinda_agaciro\n"); return; }
         int 개수 = 실행관리.수(itsinda_agaciro + 4);
@@ -116,11 +116,11 @@ public final class ububiko_sisitemu_ya_dosiye {
             int icyinjizwa_agaciro = itsinda_agaciro + 8 + 수 * 72, uburebure_agaciro = 0;
             for (int umwanya_icyinjizwa = 0; umwanya_icyinjizwa < 64; umwanya_icyinjizwa++) Izina[umwanya_icyinjizwa] = igendanwa_agaciro.기억읽기(icyinjizwa_agaciro + umwanya_icyinjizwa);
             while (uburebure_agaciro < 64 && Izina[uburebure_agaciro] != 0) uburebure_agaciro++;
-            int 위치 = 실행관리.수(icyinjizwa_agaciro + 64), dosiye_ingano = 실행관리.수(icyinjizwa_agaciro + 68);
-            if (!sheki_izina(Izina, uburebure_agaciro) || dosiye_ingano < 0 || dosiye_ingano > 최대크기 || 위치 < 8 + 개수 * 72 || 위치 > Ingano - dosiye_ingano) {
+            int umwanya = 실행관리.수(icyinjizwa_agaciro + 64), dosiye_ingano = 실행관리.수(icyinjizwa_agaciro + 68);
+            if (!sheki_izina(Izina, uburebure_agaciro) || dosiye_ingano < 0 || dosiye_ingano > 최대크기 || umwanya < 8 + 개수 * 72 || umwanya > Ingano - dosiye_ingano) {
                 문자단말.kwandika("올바르지 않은 Java Idosiye icyinjizwa_agaciro\n"); return;
             }
-            for (int umwanya_icyinjizwa = 0; umwanya_icyinjizwa < dosiye_ingano; umwanya_icyinjizwa++) guhindura_agaciro[umwanya_icyinjizwa] = igendanwa_agaciro.기억읽기(itsinda_agaciro + 위치 + umwanya_icyinjizwa);
+            for (int umwanya_icyinjizwa = 0; umwanya_icyinjizwa < dosiye_ingano; umwanya_icyinjizwa++) guhindura_agaciro[umwanya_icyinjizwa] = igendanwa_agaciro.기억읽기(itsinda_agaciro + umwanya + umwanya_icyinjizwa);
             if (Store_agaciro(Izina, uburebure_agaciro, guhindura_agaciro, dosiye_ingano) < 0) { 문자단말.kwandika("Java 파일을 가져오지 못했습니다\n"); return; }
         }
     }

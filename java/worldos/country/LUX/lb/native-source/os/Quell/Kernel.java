@@ -11,12 +11,12 @@ public final class Kernel {
         int[] 값들 = new int[4];
         값들[2] = 합계(10);
         int 음수 = -7;
-        int 최소 = 0x80000000;
+        int Minimum = 0x80000000;
         int Divisioun_Mooss = -1;
         int INDEX = 기억공간.zouweisen_Späicher();
         boolean iwwermëttelen_VALUE = 값들[0] == 0 && 값들[2] == 55 && 값들.length == 4
-            && 음수 / 3 == -2 && 음수 % 3 == -1 && 최소 / Divisioun_Mooss == 최소
-            && 최소 % Divisioun_Mooss == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
+            && 음수 / 3 == -2 && 음수 % 3 == -1 && Minimum / Divisioun_Mooss == Minimum
+            && Minimum % Divisioun_Mooss == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
             && INDEX >= 0 && 기억공간.반환(INDEX) && !기억공간.반환(INDEX);
         SMS_Terminal.schreiwen(iwwermëttelen_VALUE ? "JAVA SELFTEST PASS\n" : "JAVA SELFTEST FAIL\n");
         return iwwermëttelen_VALUE;
@@ -25,7 +25,7 @@ public final class Kernel {
     public static void Laf() {
         SMS_Terminal.Préparéieren();
         SMS_Terminal.schreiwen("JKOROS NATIVE JAVA\n");
-        SMS_Terminal.schreiwen("자바 기계어 Kernel_VALUE Laf\n");
+        SMS_Terminal.schreiwen("Java 기계어 Kernel_VALUE Laf\n");
         if (Mobil_VALUE.부팅표식() != 0x2badb002) {
             SMS_Terminal.schreiwen("BAD MULTIBOOT MAGIC\n");
             Mobil_VALUE.정지();

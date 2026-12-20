@@ -21,7 +21,7 @@ static uint32_t 가득참(void){uint32_t jira_x=절반값();return jira_x<<16|�
 static int Msimbosare_thamani(unsigned 순번,const char*tungo_data){return 순번>0&&순번<상수모음&&Lebo_Orodha[순번]==1&&strlen(tungo_data)==둘째값[순번]&&!memcmp(data+첫째값[순번],tungo_data,둘째값[순번]);}
 static int 같음(unsigned jira_x,unsigned Kitufe_cha_Y_kiratibu){return jira_x>0&&jira_x<상수모음&&Kitufe_cha_Y_kiratibu>0&&Kitufe_cha_Y_kiratibu<상수모음&&Lebo_Orodha[jira_x]==1&&Lebo_Orodha[Kitufe_cha_Y_kiratibu]==1&&둘째값[jira_x]==둘째값[Kitufe_cha_Y_kiratibu]&&!memcmp(data+첫째값[jira_x],data+첫째값[Kitufe_cha_Y_kiratibu],둘째값[jira_x]);}
 static void 내보내기(const char*faili_ingizo,...){if(teknolojia_ya_maelezo_batili)return;va_list hoja_ARRAY;va_start(hoja_ARRAY,faili_ingizo);int 개수=vsnprintf(SMS+ukubwa_matini,sizeof(SMS)-ukubwa_matini,faili_ingizo,hoja_ARRAY);va_end(hoja_ARRAY);if(개수<0||(unsigned)개수>=sizeof(SMS)-ukubwa_matini){teknolojia_ya_maelezo_batili=1;return;}ukubwa_matini+=개수;}
-static int 서술자(unsigned kitambulishi_thamani,int*결과){
+static int 서술자(unsigned kitambulishi_thamani,int*tokeo){
     if(kitambulishi_thamani<1||kitambulishi_thamani>=상수모음||Lebo_Orodha[kitambulishi_thamani]!=1)return -1;unsigned 자료위치=첫째값[kitambulishi_thamani],tamatia_Chipua=자료위치+둘째값[kitambulishi_thamani];if(자료위치>=tamatia_Chipua||data[자료위치++]!='(')return -1;int 항목수=0;
     while(자료위치<tamatia_Chipua&&data[자료위치]!=')'){
         unsigned msimbo_wa_kibambo=data[자료위치++];while(msimbo_wa_kibambo=='['&&자료위치<tamatia_Chipua)msimbo_wa_kibambo=data[자료위치++];
@@ -29,12 +29,12 @@ static int 서술자(unsigned kitambulishi_thamani,int*결과){
         else if(msimbo_wa_kibambo!='I'&&msimbo_wa_kibambo!='Z'&&msimbo_wa_kibambo!='B'&&msimbo_wa_kibambo!='C'&&msimbo_wa_kibambo!='S')return -1;
         if(++항목수>16)return -1;
     }
-    if(자료위치+1>=tamatia_Chipua||data[자료위치++]!=')')return -1;*결과=data[자료위치]=='V'?0:1;
+    if(자료위치+1>=tamatia_Chipua||data[자료위치++]!=')')return -1;*tokeo=data[자료위치]=='V'?0:1;
     if(data[자료위치]=='J'||data[자료위치]=='D'||data[자료위치]=='F')return -1;return 항목수;
 }
 static void 속성들(void){unsigned 개수=절반값();for(unsigned 순번=0;순번<개수&&!teknolojia_ya_maelezo_batili;순번++){절반값();unsigned panga_ukubwa=가득참();가져오기(panga_ukubwa);}}
 static int 해석하기(void){
-    if(가득참()!=0xcafebabe)return -1;unsigned mtoto_toleo=절반값(),판번호=절반값();if(mtoto_toleo||판번호<45||판번호>52)return -1;
+    if(가득참()!=0xcafebabe)return -1;unsigned mtoto_toleo=절반값(),Toleo=절반값();if(mtoto_toleo||Toleo<45||Toleo>52)return -1;
     상수모음=절반값();if(상수모음<1||상수모음>512)return -1;
     for(unsigned 순번=1;순번<상수모음&&!teknolojia_ya_maelezo_batili;순번++){
         Lebo_Orodha[순번]=baiti_data();switch(Lebo_Orodha[순번]){
@@ -79,12 +79,12 @@ static void kisobadilika_thamani(unsigned kitambulishi_thamani){
 }
 static void 호출(unsigned kitambulishi_thamani,int pepe_ita){
     if(kitambulishi_thamani<1||kitambulishi_thamani>=상수모음||(Lebo_Orodha[kitambulishi_thamani]!=10&&Lebo_Orodha[kitambulishi_thamani]!=11)||첫째값[kitambulishi_thamani]<1||첫째값[kitambulishi_thamani]>=상수모음||Lebo_Orodha[첫째값[kitambulishi_thamani]]!=7||둘째값[kitambulishi_thamani]<1||둘째값[kitambulishi_thamani]>=상수모음||Lebo_Orodha[둘째값[kitambulishi_thamani]]!=12){teknolojia_ya_maelezo_batili=1;return;}
-    unsigned mmiliki_kipengee=첫째값[첫째값[kitambulishi_thamani]],Jina=첫째값[둘째값[kitambulishi_thamani]],서술값=둘째값[둘째값[kitambulishi_thamani]];int 결과=0,개수=서술자(서술값,&결과);if(개수<0){teknolojia_ya_maelezo_batili=1;return;}
+    unsigned mmiliki_kipengee=첫째값[첫째값[kitambulishi_thamani]],Jina=첫째값[둘째값[kitambulishi_thamani]],서술값=둘째값[둘째값[kitambulishi_thamani]];int tokeo=0,개수=서술자(서술값,&tokeo);if(개수<0){teknolojia_ya_maelezo_batili=1;return;}
     for(int 순번=개수;순번>0;순번--)내보내기("x[%d]=Q();",순번-1);if(pepe_ita)내보내기("Q();");
     if(!pepe_ita&&같음(mmiliki_kipengee,첫째값[현재클래스])){
         unsigned Kikundi_panga_ukubwa=0;for(;Kikundi_panga_ukubwa<메소드개수;Kikundi_panga_ukubwa++)if(같음(Jina,메소드목록[Kikundi_panga_ukubwa].Jina)&&같음(서술값,메소드목록[Kikundi_panga_ukubwa].서술값))break;
         if(Kikundi_panga_ukubwa==메소드개수||!(메소드목록[Kikundi_panga_ukubwa].usanidi_Huduma_ya_Uhamisho_wa_Ujasusi_wa_Mandharinyuma&8)){teknolojia_ya_maelezo_batili=1;return;}
-        if(결과)내보내기("P(");내보내기("m%u(",Kikundi_panga_ukubwa);for(int 순번=0;순번<개수;순번++)내보내기(순번?",x[%d]":"x[%d]",순번);내보내기(결과?"));":" );");return;
+        if(tokeo)내보내기("P(");내보내기("m%u(",Kikundi_panga_ukubwa);for(int 순번=0;순번<개수;순번++)내보내기(순번?",x[%d]":"x[%d]",순번);내보내기(tokeo?"));":" );");return;
     }
     if((pepe_ita&&Msimbosare_thamani(mmiliki_kipengee,"java/io/PrintStream")&& (Msimbosare_thamani(Jina,"print")||Msimbosare_thamani(Jina,"println")))||(!pepe_ita&&Msimbosare_thamani(mmiliki_kipengee,"한국어/자체/출력"))){
         if(Msimbosare_thamani(서술값,"(I)V")&&(Msimbosare_thamani(Jina,"print")||Msimbosare_thamani(Jina,"println")||Msimbosare_thamani(Jina,"수쓰기"))){내보내기("jprint(x[0],1,%d);",Msimbosare_thamani(Jina,"print")?0:1);return;}
@@ -98,7 +98,7 @@ static void 호출(unsigned kitambulishi_thamani,int pepe_ita){
     teknolojia_ya_maelezo_batili=1;
 }
 static void jenga_mbinu(unsigned 색인){
-    mbinu_ingizo*Kikundi_panga_ukubwa=메소드목록+색인;if(Msimbosare_thamani(Kikundi_panga_ukubwa->Jina,"<init>"))return;int 결과,개수=서술자(Kikundi_panga_ukubwa->서술값,&결과);if(개수<0){teknolojia_ya_maelezo_batili=1;return;}
+    mbinu_ingizo*Kikundi_panga_ukubwa=메소드목록+색인;if(Msimbosare_thamani(Kikundi_panga_ukubwa->Jina,"<init>"))return;int tokeo,개수=서술자(Kikundi_panga_ukubwa->서술값,&tokeo);if(개수<0){teknolojia_ya_maelezo_batili=1;return;}
     내보내기("static W m%u(",색인);for(int 순번=0;순번<개수;순번++)내보내기(순번?",W a%d":"W a%d",순번);if(!개수)내보내기("void");
     if((unsigned)개수>Kikundi_panga_ukubwa->지역변수들){teknolojia_ya_maelezo_batili=1;return;}
     내보내기("){W v[%u]={0},s[128],x[16];int sp=0;W q,r;\n",Kikundi_panga_ukubwa->지역변수들?Kikundi_panga_ukubwa->지역변수들:1);for(int 순번=0;순번<개수;순번++)내보내기("v[%d]=a%d;",순번,순번);
@@ -147,7 +147,7 @@ static unsigned tungo_funzo(unsigned *자료위치,unsigned tamatia_Chipua){
     if(msimbo_wa_kibambo<128)return msimbo_wa_kibambo;
     unsigned 개수=msimbo_wa_kibambo>=0xc0&&msimbo_wa_kibambo<=0xdf?1:msimbo_wa_kibambo>=0xe0&&msimbo_wa_kibambo<=0xef?2:3;
     if(개수==3||개수>tamatia_Chipua-*자료위치){teknolojia_ya_maelezo_batili=1;return 0;}unsigned thamani=msimbo_wa_kibambo&((1u<<(6-개수))-1);
-    for(unsigned 순번=0;순번<개수;순번++){unsigned 다음=data[(*자료위치)++];if((다음&0xc0)!=0x80)teknolojia_ya_maelezo_batili=1;thamani=thamani<<6|(다음&63);}
+    for(unsigned 순번=0;순번<개수;순번++){unsigned Mbele=data[(*자료위치)++];if((Mbele&0xc0)!=0x80)teknolojia_ya_maelezo_batili=1;thamani=thamani<<6|(Mbele&63);}
     if((개수==1&&thamani<128&&thamani!=0)||(개수==2&&thamani<2048))teknolojia_ya_maelezo_batili=1;return thamani;
 }
 static void tungo_kisobadilika(unsigned kitambulishi_thamani){
@@ -173,7 +173,7 @@ const char *자바미리번역원문(const char*Jina){
     if(teknolojia_ya_maelezo_batili)return 0;
     int ingizo_pointi=-1,초기값=-1;
     for(unsigned 순번=0;순번<메소드개수;순번++)if(!Msimbosare_thamani(메소드목록[순번].Jina,"<init>")){
-        int 결과,항목수=서술자(메소드목록[순번].서술값,&결과);if(항목수<0)return 0;내보내기("static W m%u(",순번);for(int 안쪽순번=0;안쪽순번<항목수;안쪽순번++)내보내기(안쪽순번?",W":"W");if(!항목수)내보내기("void");내보내기(");\n");
+        int tokeo,항목수=서술자(메소드목록[순번].서술값,&tokeo);if(항목수<0)return 0;내보내기("static W m%u(",순번);for(int 안쪽순번=0;안쪽순번<항목수;안쪽순번++)내보내기(안쪽순번?",W":"W");if(!항목수)내보내기("void");내보내기(");\n");
         if(Msimbosare_thamani(메소드목록[순번].Jina,"main")&&Msimbosare_thamani(메소드목록[순번].서술값,"([Ljava/lang/String;)V")&&(메소드목록[순번].usanidi_Huduma_ya_Uhamisho_wa_Ujasusi_wa_Mandharinyuma&9)==9)ingizo_pointi=순번;
         if(Msimbosare_thamani(메소드목록[순번].Jina,"<clinit>"))초기값=순번;
     }
@@ -186,3 +186,5 @@ const char *자바미리번역원문(const char*Jina){
     if(초기값>=0)내보내기("m%d();",초기값);내보내기("m%d((W)a);return 0;}\n",ingizo_pointi);
     return teknolojia_ya_maelezo_batili?0:SMS;
 }
+
+extern __typeof__(자바미리번역원문) jaot_source __attribute__((alias("자바미리번역원문")));

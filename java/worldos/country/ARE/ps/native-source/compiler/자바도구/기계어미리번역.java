@@ -9,7 +9,7 @@ import java.util.regex.*;
 /** Java پاړکى_ارزښت 파일에서 독립 ARM64 커널용 C 원문을 만든다. کوربه JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class 번역오류 extends RuntimeException {
-        번역오류(String 설명) { super(설명); }
+        번역오류(String څرگندونه) { super(څرگندونه); }
     }
     static final class اومتوک_لوستونکی {
         final byte[] اومتوک;
@@ -17,7 +17,7 @@ public final class 기계어미리번역 {
         اومتوک_لوستونکی(byte[] 입력자료) { اومتوک = 입력자료; }
         byte[] لوستل(int اوږدوالى_ارزښت) {
             if (اوږدوالى_ارزښت < 0 || اوږدوالى_ارزښت > اومتوک.length - ځای) throw new 번역오류("잘린 پاړکى_ارزښت 또는 بولۍ اومتوک");
-            byte[] 결과 = Arrays.copyOfRange(اومتوک, ځای, ځای + اوږدوالى_ارزښت); ځای += اوږدوالى_ارزښت; return 결과;
+            byte[] نتيجه = Arrays.copyOfRange(اومتوک, ځای, ځای + اوږدوالى_ارزښت); ځای += اوږدوالى_ارزښت; return نتيجه;
         }
         int 한바이트() { if (ځای >= اومتوک.length) throw new 번역오류("잘린 بولۍ اومتوک"); return اومتوک[ځای++] & 255; }
         int 두바이트() { return (한바이트() << 8) | 한바이트(); }
@@ -94,21 +94,21 @@ public final class 기계어미리번역 {
             return new 함수참조(클래스명(쌍[0]), 문자(이름쌍[0]), 문자(이름쌍[1]));
         }
         Map<String, byte[]> 속성읽기(اومتوک_لوستونکی لوستونکی_ارزښت) {
-            Map<String, byte[]> 결과 = new LinkedHashMap<>();
+            Map<String, byte[]> نتيجه = new LinkedHashMap<>();
             int 개수 = لوستونکی_ارزښت.두바이트();
             for (int 순번 = 0; 순번 < 개수; 순번++) {
                 String 속성이름 = 문자(لوستونکی_ارزښت.두바이트()); byte[] ارزښت = لوستونکی_ارزښت.لوستل(لوستونکی_ارزښت.네바이트());
-                if (결과.put(속성이름, ارزښت) != null) throw new 번역오류("겹친 ځانتیا_ارزښت: " + 속성이름);
+                if (نتيجه.put(속성이름, ارزښت) != null) throw new 번역오류("겹친 ځانتیا_ارزښت: " + 속성이름);
             }
-            return 결과;
+            return نتيجه;
         }
         List<شمېره_اومتوک> 멤버읽기(اومتوک_لوستونکی لوستونکی_ارزښت) {
-            List<شمېره_اومتوک> 결과 = new ArrayList<>(); int 개수 = لوستونکی_ارزښت.두바이트();
+            List<شمېره_اومتوک> نتيجه = new ArrayList<>(); int 개수 = لوستونکی_ارزښت.두바이트();
             for (int 순번 = 0; 순번 < 개수; 순번++) {
                 int رسى_ننوت = لوستونکی_ارزښت.두바이트(); String 함수이름 = 문자(لوستونکی_ارزښت.두바이트()), 서술 = 문자(لوستونکی_ارزښت.두바이트());
-                결과.add(new شمېره_اومتوک(رسى_ننوت, 함수이름, 서술, 속성읽기(لوستونکی_ارزښت)));
+                نتيجه.add(new شمېره_اومتوک(رسى_ننوت, 함수이름, 서술, 속성읽기(لوستونکی_ارزښت)));
             }
-            return 결과;
+            return نتيجه;
         }
     }
     static final class 함수형식 {
@@ -124,17 +124,17 @@ public final class 기계어미리번역 {
         }
     }
     static List<String> 형식읽기(String 서술) {
-        List<String> 결과 = new ArrayList<>();
+        List<String> نتيجه = new ArrayList<>();
         String[] 허용형식 = {"Ljava/lang/String;", "[I", "I", "Z", "B", "C", "S", "V"};
         for (int ځای = 0; ځای < 서술.length();) {
             String 선택 = null;
             for (String بڼه_ارزښت : 허용형식) if (서술.startsWith(بڼه_ارزښت, ځای)) { 선택 = بڼه_ارزښت; break; }
             if (선택 == null) throw new 번역오류("지원하지 않는 اومتوک_ډول: " + 서술);
-            결과.add(선택); ځای += 선택.length();
+            نتيجه.add(선택); ځای += 선택.length();
         }
-        return 결과;
+        return نتيجه;
     }
-    static String 기호(String 종류, String... 부분들) {
+    static String سمبول(String 종류, String... 부분들) {
         try {
             byte[] 해시 = MessageDigest.getInstance("SHA-256").digest(String.join("\0", 부분들).getBytes(StandardCharsets.UTF_8));
             StringBuilder ليکنه = new StringBuilder("j_" + 종류 + "_");
@@ -155,7 +155,7 @@ public final class 기계어미리번역 {
         기계클래스 = 대상.equals("kernel") ? "보드" : "کارن";
         for (String ليکه : Files.readAllLines(سرچينه_ارزښت.resolve("기계함수.tsv"), StandardCharsets.UTF_8)) {
             String[] 부분들 = ليکه.split("\t", -1);
-            if (부분들.length != 4) throw new 번역오류("기계 함수 اومتوک تېروتنه");
+            if (부분들.length != 4) throw new 번역오류("ماشين 함수 اومتوک تېروتنه");
             if (부분들[0].equals(대상)) 기계함수들.put(부분들[1] + 부분들[2], 부분들[3]);
         }
         for (Path يونلور : 경로들) {
@@ -183,7 +183,7 @@ public final class 기계어미리번역 {
     String 함수원형(함수참조 참조) {
         List<String> 인수들 = new ArrayList<>(); int 개수 = new 함수형식(참조.서술).인수.size();
         for (int 순번 = 0; 순번 < 개수; 순번++) 인수들.add("word a" + 순번);
-        return "static word " + 기호("method", 참조.부분들()) + "(" + (개수 == 0 ? "void" : String.join(", ", 인수들)) + ")";
+        return "static word " + سمبول("method", 참조.부분들()) + "(" + (개수 == 0 ? "void" : String.join(", ", 인수들)) + ")";
     }
     void 지역검사(int لړیال, int 지역변수수) { if (لړیال < 0 || لړیال >= 지역변수수) throw new 번역오류("지역 변수 لړیال ټوټه تېروتنه"); }
     void 분기넣기(List<String> 출력, Set<Integer> 분기들, int ځای, int 이동량, String آړ) {
@@ -257,14 +257,14 @@ public final class 기계어미리번역 {
             } else if (بولۍ == 172 || بولۍ == 176 || بولۍ == 177) 출력.add("return " + (بولۍ == 177 ? "0" : "POP()") + ";");
             else if (بولۍ == 178 || بولۍ == 179) {
                 함수참조 참조 = پاړکى_ارزښت.참조(بولۍ_اومتوک.두바이트()); if (!필드들.containsKey(참조)) throw new 번역오류("알 수 없는 ډګر_ارزښت");
-                출력.add(기호("init", 참조.소유) + "();"); String ډګر_ارزښت = 기호("field", 참조.부분들());
+                출력.add(سمبول("init", 참조.소유) + "();"); String ډګر_ارزښت = سمبول("field", 참조.부분들());
                 출력.add(بولۍ == 178 ? "PUSH(" + ډګر_ارزښت + ");" : ډګر_ارزښت + " = POP();");
             } else if (بولۍ == 184) {
                 함수참조 참조 = پاړکى_ارزښت.참조(بولۍ_اومتوک.두바이트()); if (!함수들.containsKey(참조)) throw new 번역오류("알 수 없는 함수");
                 함수형식 호출형식 = new 함수형식(참조.서술); int 개수 = 호출형식.인수.size();
-                출력.add(기호("init", 참조.소유) + "();"); 출력.add("if(sp < " + 개수 + ") kernel_panic(\"call stack underflow\"); sp -= " + 개수 + ";");
+                출력.add(سمبول("init", 참조.소유) + "();"); 출력.add("if(sp < " + 개수 + ") kernel_panic(\"call stack underflow\"); sp -= " + 개수 + ";");
                 List<String> 호출인수 = new ArrayList<>(); for (int 순번 = 0; 순번 < 개수; 순번++) 호출인수.add("s[sp + " + 순번 + "]");
-                출력.add("a = " + 기호("method", 참조.부분들()) + "(" + String.join(",", 호출인수) + ");");
+                출력.add("a = " + سمبول("method", 참조.부분들()) + "(" + String.join(",", 호출인수) + ");");
                 if (!호출형식.반환.equals("V")) 출력.add("PUSH(a);");
             } else if (بولۍ == 182) {
                 함수참조 참조 = پاړکى_ارزښت.참조(بولۍ_اومتوک.두바이트());
@@ -301,7 +301,7 @@ public final class 기계어미리번역 {
             if (!بڼه_ارزښت.인수.get(순번).equals("I")) throw new 번역오류("C 경계는 int 인수만 ملاتړ_ارزښت");
             인수들.add("int32_t a" + 순번); 호출인수.add("(uint32_t)a" + 순번);
         }
-        return (بڼه_ارزښت.반환.equals("V") ? "void " : "int32_t ") + 연결기호 + "(" + (인수들.isEmpty() ? "void" : String.join(",", 인수들)) + ") { " + 기호("init", 선택.소유) + "(); " + (بڼه_ارزښت.반환.equals("V") ? "" : "return (int32_t)") + 기호("method", 선택.부분들()) + "(" + String.join(",", 호출인수) + "); }";
+        return (بڼه_ارزښت.반환.equals("V") ? "void " : "int32_t ") + 연결기호 + "(" + (인수들.isEmpty() ? "void" : String.join(",", 인수들)) + ") { " + سمبول("init", 선택.소유) + "(); " + (بڼه_ارزښت.반환.equals("V") ? "" : "return (int32_t)") + سمبول("method", 선택.부분들()) + "(" + String.join(",", 호출인수) + "); }";
     }
     String 생성(String ننوت_ټکى, List<String> 내보내기목록, boolean 범용표기) throws IOException {
         List<String> 선언들 = new ArrayList<>(), 몸체들 = new ArrayList<>(), 필드선언들 = new ArrayList<>();
@@ -319,13 +319,13 @@ public final class 기계어미리번역 {
         for (Map.Entry<함수참조, شمېره_اومتوک> ننوت_ارزښت : 필드들.entrySet()) {
             함수참조 참조 = ننوت_ارزښت.getKey(); byte[] درېدلى_ارزښت = ننوت_ارزښت.getValue().ځانتیا_ارزښت.get("ConstantValue");
             String ارزښت = درېدلى_ارزښت == null ? "0" : درېدلى_څرګندنه(클래스들.get(참조.소유), new اومتوک_لوستونکی(درېدلى_ارزښت).두바이트());
-            필드선언들.add("static word " + 기호("field", 참조.부분들()) + " = " + ارزښت + ";");
+            필드선언들.add("static word " + سمبول("field", 참조.부분들()) + " = " + ارزښت + ";");
         }
         for (String نوم : 클래스들.keySet()) {
-            String تيارى = 기호("init", نوم), انکړ_ارزښت = 기호("state", نوم);
+            String تيارى = سمبول("init", نوم), انکړ_ارزښت = سمبول("state", نوم);
             선언들.add("static void " + تيارى + "(void);"); 필드선언들.add("static unsigned " + انکړ_ارزښت + ";");
             함수참조 참조 = new 함수참조(نوم, "<clinit>", "()V");
-            몸체들.add("static void " + تيارى + "(void) { if(" + انکړ_ارزښت + ") return; " + انکړ_ارزښت + " = 1; " + (함수들.containsKey(참조) ? 기호("method", 참조.부분들()) + "(); " : "") + انکړ_ارزښت + " = 2; }");
+            몸체들.add("static void " + تيارى + "(void) { if(" + انکړ_ارزښت + ") return; " + انکړ_ارزښت + " = 1; " + (함수들.containsKey(참조) ? سمبول("method", 참조.부분들()) + "(); " : "") + انکړ_ارزښت + " = 2; }");
         }
         몸체들.add(내보낼함수("java_entry", ننوت_ټکى, true)); Set<String> 공개이름 = new HashSet<>();
         for (String 지정 : 내보내기목록) {
@@ -347,7 +347,7 @@ public final class 기계어미리번역 {
             String[] 쌍 = ليکه.split("\t"); 이름표.put(쌍[0], 쌍[1]);
         }
         Pattern 토막식 = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
-        Matcher 찾개 = 토막식.matcher(سرچينه); StringBuffer 결과 = new StringBuffer();
+        Matcher 찾개 = 토막식.matcher(سرچينه); StringBuffer نتيجه = new StringBuffer();
         while (찾개.find()) {
             String نوم = 찾개.group(), 새이름 = نوم;
             if (!نوم.startsWith("//") && !نوم.startsWith("/*") && !نوم.startsWith("\"") && !نوم.startsWith("'") && !공개이름.contains(نوم)) {
@@ -360,12 +360,12 @@ public final class 기계어미리번역 {
                     새이름 = 표기.toString();
                 }
             }
-            찾개.appendReplacement(결과, Matcher.quoteReplacement(새이름));
+            찾개.appendReplacement(نتيجه, Matcher.quoteReplacement(새이름));
         }
-        찾개.appendTail(결과); return 결과.toString();
+        찾개.appendTail(نتيجه); return نتيجه.toString();
     }
     String 엑스함수본문(함수참조 함수, شمېره_اومتوک اومتوک, Map<String,String> 기계표, String 대상) {
-        String 표식 = 기호("method", 함수.부분들());
+        String 표식 = سمبول("method", 함수.부분들());
         List<String> ليکه = new ArrayList<>();
         if ((اومتوک.رسى_ننوت & 0x100) != 0) {
             String نښلېدل = 기계표.get(함수.نوم + 함수.서술);
@@ -431,10 +431,10 @@ public final class 기계어미리번역 {
                 if (بولۍ != 177) ليکه.add("popl %eax"); Collections.addAll(ليکه,"leave","ret");
             } else if (بولۍ == 178 || بولۍ == 179) {
                 함수참조 참조 = پاړکى_ارزښت.참조(بولۍ_اومتوک.두바이트()); if (!필드들.containsKey(참조)) throw new 번역오류("알 수 없는 ډګر_ارزښت");
-                Collections.addAll(ليکه,"call " + 기호("init",참조.소유),(بولۍ == 178 ? "pushl " : "popl ") + 기호("field",참조.부분들()));
+                Collections.addAll(ليکه,"call " + سمبول("init",참조.소유),(بولۍ == 178 ? "pushl " : "popl ") + سمبول("field",참조.부분들()));
             } else if (بولۍ == 184) {
                 함수참조 참조 = پاړکى_ارزښت.참조(بولۍ_اومتوک.두바이트()); if (!함수들.containsKey(참조)) throw new 번역오류("알 수 없는 함수");
-                함수형식 호출형식 = new 함수형식(참조.서술); Collections.addAll(ليکه,"call " + 기호("init",참조.소유),"call " + 기호("method",참조.부분들()));
+                함수형식 호출형식 = new 함수형식(참조.서술); Collections.addAll(ليکه,"call " + سمبول("init",참조.소유),"call " + سمبول("method",참조.부분들()));
                 if (!호출형식.인수.isEmpty()) ليکه.add("addl $" + 호출형식.인수.size() * 4 + ", %esp");
                 if (!호출형식.반환.equals("V")) ليکه.add("pushl %eax");
             } else if (بولۍ == 182) {
@@ -471,31 +471,31 @@ public final class 기계어미리번역 {
         if (ننوت_ټکى_ارزښت == null || (함수들.get(ننوت_ټکى_ارزښت).رسى_ننوت & 0x100) != 0) throw new 번역오류("ننوت_ټکى_ارزښت 함수 بڼه_ارزښت تېروتنه");
         List<String> ليکه = new ArrayList<>(); ليکه.add(".code32");
         for (پاړکى_اومتوک اومتوک : 클래스들.values()) {
-            String انکړ_ارزښت = 기호("state",اومتوک.نوم), تيارى = 기호("init",اومتوک.نوم);
+            String انکړ_ارزښت = سمبول("state",اومتوک.نوم), تيارى = سمبول("init",اومتوک.نوم);
             Collections.addAll(ليکه,".bss",".balign 4",انکړ_ارزښت + ": .long 0",".text",تيارى + ":","cmpl $0, " + انکړ_ارزښت,"jne " + تيارى + "_done","movl $1, " + انکړ_ارزښت);
-            함수참조 초기화참조 = new 함수참조(اومتوک.نوم,"<clinit>","()V"); if (함수들.containsKey(초기화참조)) ليکه.add("call " + 기호("method",초기화참조.부분들()));
+            함수참조 초기화참조 = new 함수참조(اومتوک.نوم,"<clinit>","()V"); if (함수들.containsKey(초기화참조)) ليکه.add("call " + سمبول("method",초기화참조.부분들()));
             Collections.addAll(ليکه,"movl $2, " + انکړ_ارزښت,تيارى + "_done:","ret");
             for (شمېره_اومتوک ډګر_ارزښت : اومتوک.ډګر_ارزښت) {
                 byte[] درېدلى_ارزښت = ډګر_ارزښت.ځانتیا_ارزښت.get("ConstantValue"); String ارزښت = درېدلى_ارزښت == null ? "0" : 엑스상수(اومتوک,new اومتوک_لوستونکی(درېدلى_ارزښت).두바이트());
-                Collections.addAll(ليکه,".data",".balign 4",기호("field",اومتوک.نوم,ډګر_ارزښت.نوم,ډګر_ارزښت.서술) + ": .long " + ارزښت);
+                Collections.addAll(ليکه,".data",".balign 4",سمبول("field",اومتوک.نوم,ډګر_ارزښت.نوم,ډګر_ارزښت.서술) + ": .long " + ارزښت);
             }
             for (شمېره_اومتوک 함수 : اومتوک.함수) if (!함수.نوم.equals("<init>")) ليکه.add(엑스함수본문(new 함수참조(اومتوک.نوم,함수.نوم,함수.서술),함수,기계표,대상));
         }
-        Collections.addAll(ليکه,".text",".globl java_entry","java_entry:","call " + 기호("init",ننوت_ټکى_ارزښت.소유),"call " + 기호("method",ننوت_ټکى_ارزښت.부분들()));
+        Collections.addAll(ليکه,".text",".globl java_entry","java_entry:","call " + سمبول("init",ننوت_ټکى_ارزښت.소유),"call " + سمبول("method",ننوت_ټکى_ارزښت.부분들()));
         if (ننوت_ټکى_ارزښت.서술.equals("()V")) ليکه.add("xorl %eax, %eax"); ليکه.add("ret");
         for (String 지정 : 내보냄) {
             int راچاپېرل_ارزښت = 지정.indexOf('='); if (راچاپېرل_ارزښت < 1) throw new 번역오류("내보내기 지정 تېروتنه");
             String 외부 = 지정.substring(0,راچاپېرل_ارزښت), 함수 = 지정.substring(راچاپېرل_ارزښت + 1); int 나눔 = 함수.lastIndexOf('.');
-            if (나눔 < 0 || !외부.matches("[A-Za-z_][A-Za-z0-9_]*")) throw new 번역오류("내보내기 기호 تېروتنه");
+            if (나눔 < 0 || !외부.matches("[A-Za-z_][A-Za-z0-9_]*")) throw new 번역오류("내보내기 سمبول تېروتنه");
             String پاړکى_ارزښت = 함수.substring(0,나눔).replace('.','/'), نوم = 함수.substring(나눔 + 1); 함수참조 선택 = null;
             for (함수참조 참조 : 함수들.keySet()) if (참조.소유.equals(پاړکى_ارزښت) && 참조.نوم.equals(نوم)) { if (선택 != null) throw new 번역오류("겹친 내보내기 대상"); 선택 = 참조; }
             if (선택 == null) throw new 번역오류("내보낼 함수가 없음");
-            Collections.addAll(ليکه,".text",".globl " + 외부,외부 + ":","call " + 기호("init",선택.소유),"jmp " + 기호("method",선택.부분들()));
+            Collections.addAll(ليکه,".text",".globl " + 외부,외부 + ":","call " + سمبول("init",선택.소유),"jmp " + سمبول("method",선택.부분들()));
         }
         ليکه.add(".section .rodata");
         for (Map.Entry<String,String> ننوت_ارزښت : 문자열들.entrySet()) {
             Collections.addAll(ليکه,".balign 4",ننوت_ارزښت.getValue() + ":",".long " + ننوت_ارزښت.getKey().length());
-            List<String> 단위들 = new ArrayList<>(); for (char 단위 : ننوت_ارزښت.getKey().toCharArray()) 단위들.add(Integer.toString(단위)); if (!단위들.isEmpty()) ليکه.add(".long " + String.join(",",단위들));
+            List<String> 단위들 = new ArrayList<>(); for (char يوون : ننوت_ارزښت.getKey().toCharArray()) 단위들.add(Integer.toString(يوون)); if (!단위들.isEmpty()) ليکه.add(".long " + String.join(",",단위들));
         }
         ليکه.add(".section .note.GNU-stack,\"\",@progbits"); return String.join("\n",ليکه) + "\n";
     }
@@ -516,8 +516,8 @@ public final class 기계어미리번역 {
             }
             if (원문수 > 0) 도구실행(자바명령);
             try (java.util.stream.Stream<Path> 경로들 = Files.walk(پاړکى_يونلور)) { 경로들.filter(يونلور -> يونلور.toString().endsWith(".class")).sorted().forEach(바이트코드::add); }
-            기계어미리번역 변환 = new 기계어미리번역(바이트코드,대상.equals("user") ? "user" : "kernel",262144,سرچينه_ارزښت);
-            String 조립 = 변환.엑스조립본(ننوت_ټکى,내보냄,대상); Files.writeString(임시.resolve("program.s"),조립,StandardCharsets.UTF_8);
+            기계어미리번역 اړول = new 기계어미리번역(바이트코드,대상.equals("user") ? "user" : "kernel",262144,سرچينه_ارزښت);
+            String 조립 = اړول.엑스조립본(ننوت_ټکى,내보냄,대상); Files.writeString(임시.resolve("program.s"),조립,StandardCharsets.UTF_8);
             Path 도구위치 = سرچينه_ارزښت.getParent();
             도구실행(Arrays.asList("as","--32","-o",임시.resolve("program.o").toString(),임시.resolve("program.s").toString()));
             도구실행(Arrays.asList("as","--32","-o",임시.resolve("runtime.o").toString(),도구위치.resolve("실행지원.s").toString()));
@@ -534,7 +534,7 @@ public final class 기계어미리번역 {
             Files.setPosixFilePermissions(출력,java.nio.file.attribute.PosixFilePermissions.fromString(대상.equals("linux") ? "rwxr-xr-x" : "rw-r--r--"));
             Files.writeString(Paths.get(출력 + ".s"),조립,StandardCharsets.UTF_8);
             List<String> 기호자료 = new ArrayList<>(), سرچینه_اومتوک = new ArrayList<>();
-            for (함수참조 참조 : 변환.함수들.keySet()) 기호자료.add(اومتوک_مزى(기호("method",참조.부분들())) + ":" + اومتوک_مزى(참조.소유 + "." + 참조.نوم + 참조.서술));
+            for (함수참조 참조 : اړول.함수들.keySet()) 기호자료.add(اومتوک_مزى(سمبول("method",참조.부분들())) + ":" + اومتوک_مزى(참조.소유 + "." + 참조.نوم + 참조.서술));
             for (Path 입력 : 입력들) {
                 byte[] 해시 = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(입력)); StringBuilder ليکنه = new StringBuilder(); for (byte ارزښت : 해시) ليکنه.append(String.format(Locale.ROOT,"%02x",ارزښت & 255));
                 سرچینه_اومتوک.add(اومتوک_مزى(입력.toAbsolutePath().toString()) + ":" + اومتوک_مزى(ليکنه.toString()));
@@ -552,7 +552,7 @@ public final class 기계어미리번역 {
                 String ارزښت = 인수[순번];
                 switch (ارزښت) {
                     case "--target": 엑스대상 = 인수[++순번]; break;
-                    case "--help": case "-h": System.out.println("사용법: --entry پاړکى_ارزښت.함수 -o 출력 [--target linux|kernel|user] [--profile kernel|user] [--export 기호=پاړکى_ارزښت.함수] 클래스파일 또는 Java원문"); return;
+                    case "--help": case "-h": System.out.println("사용법: --entry پاړکى_ارزښت.함수 -o 출력 [--target linux|kernel|user] [--profile kernel|user] [--export سمبول=پاړکى_ارزښت.함수] 클래스파일 또는 Java원문"); return;
                     case "--entry": ننوت_ټکى = 인수[++순번]; break;
                     case "--profile": 대상 = 인수[++순번]; break;
                     case "--heap-words": 낱말수 = Integer.parseInt(인수[++순번]); break;

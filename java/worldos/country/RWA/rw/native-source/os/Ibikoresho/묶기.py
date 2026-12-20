@@ -11,7 +11,7 @@ def 묶기():
     gusesengura_agaciro.add_argument('files', nargs='+', help='Izina=ELF경로')
     인자 = gusesengura_agaciro.parse_args()
     if len(인자.files) > 32:
-        gusesengura_agaciro.error('porogaramu_f5044b9b 최대 32개')
+        gusesengura_agaciro.error('porogaramu_f5044b9b Kinini 32개')
     항목들 = []
     이름들 = set()
     for icyinjizwa_agaciro in 인자.files:
@@ -23,13 +23,13 @@ def 묶기():
         if len(amakurushingiro) > 2 * 1024 * 1024:
             gusesengura_agaciro.error('gukora_ibwiriza 파일이 너무 큼')
         항목들.append((Izina.encode(), amakurushingiro))
-    결과 = bytearray(8 + 24 * len(항목들))
-    struct.pack_into('<II', 결과, 0, 0x50414b4a, len(항목들))
+    Igisubizo = bytearray(8 + 24 * len(항목들))
+    struct.pack_into('<II', Igisubizo, 0, 0x50414b4a, len(항목들))
     for umugerekashakiro, (Izina, amakurushingiro) in enumerate(항목들):
-        결과.extend(bytes((-len(결과)) % 16))
-        struct.pack_into('<16sII', 결과, 8 + umugerekashakiro * 24, Izina, len(결과), len(amakurushingiro))
-        결과.extend(amakurushingiro)
-    Path(인자.o).write_bytes(결과)
+        Igisubizo.extend(bytes((-len(Igisubizo)) % 16))
+        struct.pack_into('<16sII', Igisubizo, 8 + umugerekashakiro * 24, Izina, len(Igisubizo), len(amakurushingiro))
+        Igisubizo.extend(amakurushingiro)
+    Path(인자.o).write_bytes(Igisubizo)
 
 if __name__ == '__main__':
     묶기()

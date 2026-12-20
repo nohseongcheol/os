@@ -30,7 +30,7 @@ def Gweithredu_2():
     if ardal_VALUE not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         인수해석기.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(arg_ARAE.arguments) > 7 or any(len(testun_data.encode('utf-8')) > 255 or '\n' in testun_data or '\r' in testun_data for testun_data in arg_ARAE.arguments):
-        인수해석기.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        인수해석기.error('인수는 uchafswm 7개, 각각 UTF-8 255바이트 이하입니다.')
     Dewisiadau = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if arg_ARAE.vnc: Dewisiadau += ['-vnc', arg_ARAE.vnc]
     Proses = subprocess.Popen(Gorchymyn() + Dewisiadau, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
@@ -64,7 +64,7 @@ def Gweithredu_2():
         ffeil_Rhestr = [(eitem_COUNT, cyrchfan_data) for eitem_COUNT, cyrchfan_data in ffeil_Rhestr if eitem_COUNT != Enw] + [(Enw, data)]
         for Upload_enw, Upload_data in ffeil_Rhestr:
             if len(Upload_data) > 16384 or len(Upload_enw.encode('utf-8')) > 63 or '\n' in Upload_enw or '\r' in Upload_enw:
-                raise ValueError('추가 파일의 Enw/Maint 제한 초과: ' + Upload_enw)
+                raise ValueError('추가 파일의 Enw/Maint Terfyn 초과: ' + Upload_enw)
             anfon('load ' + shlex.quote(Upload_enw), b'hex> ')
             for 순번 in range(0, len(Upload_data), 64): anfon(Upload_data[순번:순번+64].hex(), b'hex> ')
             if b'LOADED' not in anfon('.'): raise RuntimeError('upload failed: ' + Upload_enw)

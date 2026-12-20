@@ -11,17 +11,17 @@ import time
 Kedudukan = Path(__file__).resolve().parents[1]
 
 
-def 기다리기(검사, 설명, 제한=15):
+def 기다리기(검사, Keterangan, 제한=15):
     끝 = time.monotonic() + 제한
     while time.monotonic() < 끝:
         ukuran = 검사()
         if ukuran:
             return ukuran
         time.sleep(0.05)
-    raise AssertionError('nilai_masa 초과: ' + 설명)
+    raise AssertionError('nilai_masa 초과: ' + Keterangan)
 
 
-def ujian(종류):
+def ujian(jenis):
     with tempfile.TemporaryDirectory(prefix='jkoros-boot-test-') as 임시:
         임시 = Path(임시)
         직렬경로 = 임시 / 'serial.sock'
@@ -29,7 +29,7 @@ def ujian(종류):
         Perintah = ['qemu-system-i386', '-m', '64M', '-display', 'none', '-no-reboot',
                 '-serial', 'unix:' + str(직렬경로) + ',server,nowait',
                 '-monitor', 'unix:' + str(pantau_laluan) + ',server,nowait']
-        Perintah += ['-kernel', str(Kedudukan / 'build/kernel.elf')] if 종류 == 'elf' else [
+        Perintah += ['-kernel', str(Kedudukan / 'build/kernel.elf')] if jenis == 'elf' else [
             '-cdrom', str(Kedudukan / 'build/kernel.iso'), '-boot', 'd']
         # 직렬 클라이언트가 연결되기 전에 출력이 유실되지 않도록 CPU를 일시 정지한다.
         Perintah += ['-S']
@@ -65,9 +65,9 @@ def ujian(종류):
                 기다리기(lambda: pengisytiharan(기대, Jalan), 기대)
                 기다리기(lambda: pengisytiharan('jkoros> ', Jalan), 'Perintah 후 프롬프트')
 
-            기다리기(lambda: pengisytiharan('READY'), 종류 + ' permulaan_mesin')
+            기다리기(lambda: pengisytiharan('READY'), jenis + ' permulaan_mesin')
             assert b'JAVA SELFTEST PASS' in LOG_baris
-            assert '자바 기계어 kernel_VALUE Jalan'.encode() in LOG_baris
+            assert 'Java 기계어 kernel_VALUE Jalan'.encode() in LOG_baris
             명령시험('info\r\n', 'embedded subset JVM / polling kernel')
             명령시험('help\n', 'free N | echo TEXT')
             명령시험('mem\n', ' / 8 (각 4096바이트)')
@@ -94,7 +94,7 @@ def ujian(종류):
             직렬.sendall(b'halt\n')
             기다리기(lambda: pengisytiharan('HALTED'), '정지 Perintah')
             assert b'PANIC' not in LOG_baris and b'SELFTEST FAIL' not in LOG_baris
-            print('PASS: {} permulaan_mesin, Java Asli ujian, 직렬 Perintah, PS/2 입력, peruntuk_Storan/kembalikan_ukuran, 정지'.format(종류))
+            print('PASS: {} permulaan_mesin, Java Asli ujian, 직렬 Perintah, PS/2 입력, peruntuk_Storan/kembalikan_ukuran, 정지'.format(jenis))
             return LOG_baris.decode('utf-8', 'replace')
         finally:
             직렬.close()
@@ -108,5 +108,5 @@ def ujian(종류):
 
 
 if __name__ == '__main__':
-    ukuran = {종류: ujian(종류) for 종류 in ('elf', 'iso')}
+    ukuran = {jenis: ujian(jenis) for jenis in ('elf', 'iso')}
     (Kedudukan / 'build/부팅시험.json').write_text(json.dumps(ukuran, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

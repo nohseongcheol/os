@@ -1,7 +1,7 @@
 #include <string.h>
 #include <stdio.h>
 #include <unistd.h>
-size_t strlen(const char *สตริง_ค่า) { size_t 길이 = 0; while (สตริง_ค่า[길이]) 길이++; return 길이; }
+size_t strlen(const char *สตริง_ค่า) { size_t ความยาว = 0; while (สตริง_ค่า[ความยาว]) ความยาว++; return ความยาว; }
 int strcmp(const char *กล้องหน้า_ค่า, const char *ย้อนกลับ_ค่า) {
     while (*กล้องหน้า_ค่า && *กล้องหน้า_ค่า == *ย้อนกลับ_ค่า) { กล้องหน้า_ค่า++; ย้อนกลับ_ค่า++; }
     return (unsigned char)*กล้องหน้า_ค่า - (unsigned char)*ย้อนกลับ_ค่า;
@@ -23,7 +23,7 @@ void *memset(void *ปลายทาง_ค่า_a0fbc067, int ค่า, size
 }
 int putchar(int 문자) { unsigned char ค่า = 문자; return write(1, &ค่า, 1) == 1 ? ค่า : EOF; }
 int puts(const char *สตริง_ค่า) {
-    size_t 길이 = strlen(สตริง_ค่า), ตําแหน่ง = 0;
-    while (ตําแหน่ง < 길이) { ssize_t ผลลัพธ์ = write(1, สตริง_ค่า + ตําแหน่ง, 길이 - ตําแหน่ง); if (ผลลัพธ์ <= 0) return EOF; ตําแหน่ง += ผลลัพธ์; }
+    size_t ความยาว = strlen(สตริง_ค่า), ตําแหน่ง = 0;
+    while (ตําแหน่ง < ความยาว) { ssize_t ผลลัพธ์ = write(1, สตริง_ค่า + ตําแหน่ง, ความยาว - ตําแหน่ง); if (ผลลัพธ์ <= 0) return EOF; ตําแหน่ง += ผลลัพธ์; }
     return putchar('\n') == EOF ? EOF : 0;
 }

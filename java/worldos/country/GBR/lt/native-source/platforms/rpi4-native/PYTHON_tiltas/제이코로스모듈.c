@@ -77,18 +77,18 @@ static mp_obj_t UDP_siųsti(mp_obj_t Failas_rodyklė, mp_obj_t prievado_numeris,
 }
 static MP_DEFINE_CONST_FUN_OBJ_3(UDP_siųsti_OBJ, UDP_siųsti);
 static uint32_t 인터넷주소읽기(mp_obj_t VALUE) {
-    size_t 길이; const char *Tekstas=mp_obj_str_get_data(VALUE,&길이);
+    size_t ilgis; const char *Tekstas=mp_obj_str_get_data(VALUE,&ilgis);
     unsigned dabartinis_padėtis=0; uint32_t ADDRESS=0;
     for(unsigned 부분=0;부분<4;부분++) {
         unsigned VALUE=0,skaitmuo_COUNT=0;
-        while(dabartinis_padėtis<길이&&Tekstas[dabartinis_padėtis]>='0'&&Tekstas[dabartinis_padėtis]<='9') {
+        while(dabartinis_padėtis<ilgis&&Tekstas[dabartinis_padėtis]>='0'&&Tekstas[dabartinis_padėtis]<='9') {
             VALUE=VALUE*10+Tekstas[dabartinis_padėtis++]-'0'; if(++skaitmuo_COUNT>3||VALUE>255)mp_raise_OSError(MP_EINVAL);
         }
         if(!skaitmuo_COUNT)mp_raise_OSError(MP_EINVAL);
         ADDRESS=ADDRESS<<8|VALUE;
-        if(부분<3&&(dabartinis_padėtis>=길이||Tekstas[dabartinis_padėtis++]!='.'))mp_raise_OSError(MP_EINVAL);
+        if(부분<3&&(dabartinis_padėtis>=ilgis||Tekstas[dabartinis_padėtis++]!='.'))mp_raise_OSError(MP_EINVAL);
     }
-    if(dabartinis_padėtis!=길이)mp_raise_OSError(MP_EINVAL);
+    if(dabartinis_padėtis!=ilgis)mp_raise_OSError(MP_EINVAL);
     return ADDRESS;
 }
 static mp_obj_t 전문주소전송(size_t įrašas_COUNT, const mp_obj_t *argumentas_ARRAY) {
@@ -121,9 +121,9 @@ static mp_obj_t ryšys_Stream(mp_obj_t dalyvis,mp_obj_t ADDRESS_SMS,mp_obj_t IND
 }
 static MP_DEFINE_CONST_FUN_OBJ_3(Stream_Jungtis_objektas,ryšys_Stream);
 static mp_obj_t 흐름읽기(mp_obj_t dalyvis,mp_obj_t 한도) {
-    int 길이=mp_obj_get_int(한도); if(길이<1||길이>512)mp_raise_OSError(MP_EINVAL);
+    int ilgis=mp_obj_get_int(한도); if(ilgis<1||ilgis>512)mp_raise_OSError(MP_EINVAL);
     unsigned char duomenys[512];
-    intptr_t prekė_COUNT=결과검사(사용자호출(2,mp_obj_get_int(dalyvis),(uintptr_t)duomenys,길이,0,0,0));
+    intptr_t prekė_COUNT=결과검사(사용자호출(2,mp_obj_get_int(dalyvis),(uintptr_t)duomenys,ilgis,0,0,0));
     return mp_obj_new_bytes(duomenys,prekė_COUNT);
 }
 static MP_DEFINE_CONST_FUN_OBJ_2(Stream_Skaitytuvė_objektas,흐름읽기);

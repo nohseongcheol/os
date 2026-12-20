@@ -20,12 +20,12 @@ def Izvedi_ukaz():
     바꿀선언 = {UNIQUE_VALUE:ime_tabela[vnos_VALUE['Ime']] for UNIQUE_VALUE,vnos_VALUE in deklaracija_tabela.items()
                 if vnos_VALUE['Ime'] in ime_tabela and vnos_VALUE['Ime'] not in SD}
     povezava_tabela = {vnos_VALUE['Ime']:ime_tabela[vnos_VALUE['Ime']] for vnos_VALUE in deklaracija_tabela.values()
-              if vnos_VALUE.get('Poveži')==4 and vnos_VALUE['종류'] in (8,9)
+              if vnos_VALUE.get('Poveži')==4 and vnos_VALUE['vrsta'] in (8,9)
               and vnos_VALUE['Ime'] in ime_tabela and vnos_VALUE['Ime'] not in SD}
     # ustvariti AOT C·어셈블리·공개 SDK가 공유하는 바이너리 Poveži 이름만 유지한다.
     머리 = ['/* slovenščina vir_drevo 이름과 기존 računalnik Poveži primer_VALUE. 자동 ustvariti: 명명/시언어이름.json */',
            '#ifndef 자체기계연결이름머리', '#define 자체기계연결이름머리']
-    머리 += ['#define '+새이름+' '+옛이름 for 옛이름,새이름 in sorted(povezava_tabela.items())]
+    머리 += ['#define '+Novo_ime+' '+옛이름 for 옛이름,Novo_ime in sorted(povezava_tabela.items())]
     머리 += ['#endif','']
     (pobuda_koren/'명명/기계연결이름.h').write_text('\n'.join(머리))
     Spremembe_Seznam = defaultdict(dict)
@@ -36,17 +36,17 @@ def Izvedi_ukaz():
     prezreti_VALUE = []
     for Datoteka,spremeniti_VALUE in Spremembe_Seznam.items():
         POT = Path(Datoteka); 원본 = POT.read_bytes(); podatki = 원본
-        for odmik_VALUE,(옛이름,새이름) in sorted(spremeniti_VALUE.items(),reverse=True):
+        for odmik_VALUE,(옛이름,Novo_ime) in sorted(spremeniti_VALUE.items(),reverse=True):
             끝 = odmik_VALUE+len(옛이름.encode())
             if 원본[odmik_VALUE:끝] != 옛이름.encode():
                 prezreti_VALUE.append((str(POT.relative_to(pobuda_koren)),odmik_VALUE,옛이름));continue
-            podatki = podatki[:odmik_VALUE]+새이름.encode()+podatki[끝:]
-            LOG_zapis.append('{}\t{}\t{}\t{}'.format(POT.relative_to(pobuda_koren),odmik_VALUE,옛이름,새이름))
+            podatki = podatki[:odmik_VALUE]+Novo_ime.encode()+podatki[끝:]
+            LOG_zapis.append('{}\t{}\t{}\t{}'.format(POT.relative_to(pobuda_koren),odmik_VALUE,옛이름,Novo_ime))
         POT.write_bytes(podatki)
     # 전처리 매개변수는 AST의 선언으로 나타나지 않는다. 전처리 줄만 보완한다.
     낱말 = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/|\b[A-Za-z_]\w*\b')
     makro_VALUE = {vnos_VALUE['Ime']:ime_tabela[vnos_VALUE['Ime']] for vnos_VALUE in deklaracija_tabela.values()
-              if vnos_VALUE['종류']==501 and vnos_VALUE['Ime'] in ime_tabela and vnos_VALUE['Ime'] not in SD}
+              if vnos_VALUE['vrsta']==501 and vnos_VALUE['Ime'] in ime_tabela and vnos_VALUE['Ime'] not in SD}
     for POT in sorted({Path(vnos_VALUE['Datoteka']) for vnos_VALUE in deklaracija_tabela.values()}):
         linija_Seznam = POT.read_text().splitlines(True); 이어짐 = False
         for INDEX,Črtni in enumerate(linija_Seznam):

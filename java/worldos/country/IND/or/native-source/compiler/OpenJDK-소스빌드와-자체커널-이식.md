@@ -17,7 +17,7 @@ Java 코드에는 부트 JDK의 javac, HotSpot·네이티브 라이브러리에�
 OpenJDK는 Java ଫାଇଲ 묶음만으로 이루어져 있지 않다. HotSpot VM, JNI ସଂଯୋଗ_କରନ୍ତୁ,
 ଶ୍ରେଣୀ_ମୂଲ୍ୟ_55654bf1 라이브러리의 C/C++ 구현, ଅନୁପ୍ରୟୋଗ_ଆପ୍ଲିକେସନ୍_ଡ୍ରୟର୍, ମଡ୍ୟୁଲ୍_ମୂଲ୍ୟ ବିଲ୍ଡ୍_ଚିତ୍ର 및 ସୃଷ୍ଟି_କରିବା 도구를 함께 빌드한다.
 따라서 자체 AOT에 Java 명령을 더하는 것만으로 OpenJDK 전체 빌드가 완성되지는 않는다.
-공식 절차는 [OpenJDK ବିଲ୍ଡ୍_ସିଷ୍ଟମ 문서](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
+공식 절차는 [OpenJDK ବିଲ୍ଡ୍_ସିଷ୍ଟମ ଦଲିଲଗୁଡ଼ିକ](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
 
 ## ଉତ୍ସ_ବୃକ୍ଷ ବିଲ୍ଡ୍_ସିଷ୍ଟମ ନିର୍ଦ୍ଦେଶ
 
@@ -40,7 +40,7 @@ python3 compiler/컴파일러.py --target openjdk-build \
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
 - `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI ଲାଇବ୍ରେରୀ
-- `jkoros-openjdk-build.json`: ଷ୍ଟେଜ୍_ମୂଲ୍ୟ·ନିର୍ଦ୍ଦେଶ·ଉତ୍ସ_ବୃକ୍ଷ 식별 ହାସ୍_ଫାଇଲ୍·성공/ବିଫଳତା_ମୂଲ୍ୟ·ABI 검사
+- `jkoros-openjdk-build.json`: ଷ୍ଟେଜ୍_ମୂଲ୍ୟ·ନିର୍ଦ୍ଦେଶ·ଉତ୍ସ_ବୃକ୍ଷ 식별 ହାସ୍_ଫାଇଲ୍·ଜୟ/ବିଫଳତା_ମୂଲ୍ୟ·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 ଲଗ୍_ମୂଲ୍ୟ
 
 실패하면 ପ୍ରସ୍ଥାନ_ଅନୁପ୍ରୟୋଗ 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아
@@ -82,7 +82,7 @@ java·libjvm 해시가 일치하는지도 확인한 결과다.
 [ନିର୍ବାହ_କରିବା_ନିର୍ଦ୍ଦେଶ 시험](build/openjdk-port/smoke/report.json)을 각각 확인한다.
 ନିର୍ବାହ_କରିବା_ନିର୍ଦ୍ଦେଶ 시험은 새로 빌드한 java/javac로 한글 ଉତ୍ସ_ବୃକ୍ଷ, long/double, UTF-8 ଫାଇଲ,
 Thread·Linux 루프백 TCP·Swing 이벤트 처리를 검사한다.
-`window_tested: false`인 결과는 ପ୍ରକୃତ_ଡାଟା JFrame 화면 시험을 뜻하지 않는다.
+`window_tested: false`인 결과는 ପ୍ରକୃତ_ଡାଟା JFrame ପରଦା 시험을 뜻하지 않는다.
 Linux에서 한 시험이 자체 କେନ୍ଦ୍ରିକ_ମୂଲ୍ୟ 시험으로 바뀌는 것은 아니다.
 
 ```sh
@@ -91,7 +91,7 @@ python3 compiler/test_openjdk_image.py \
 ```
 
 현재 별도 환경에서 만든 JDK는 **Linux x86_64 musl용**이다. 일반 glibc 호스트에서
-경로만 지정해 실행할 수 없으며, 준비한 musl 환경 또는 일치하는 Linux 환경이 필요하다.
+경로만 지정해 실행할 수 없으며, 준비한 musl ପରିବେଶ 또는 일치하는 Linux 환경이 필요하다.
 Raspberry Pi용 ARM64 산출물이라고 표시하지 않는다.
 
 준비된 이 작업 공간에서는 ପରବର୍ତ୍ତୀ_ଆଇଟମ୍ 단축 명령으로 같은 musl 환경을 사용한다.
@@ -164,7 +164,7 @@ OpenJDK의 네이티브 VM도 ଅପରେଟିଂ_ସିଷ୍ଟମ ABI를 �
    표준 ଫାଇଲ/ଘଣ୍ଟା 인터페이스, ତ୍ରୁଟି ଅନୁକ୍ରମଣିକା·C 런타임·ଲକ୍ଷ୍ୟସ୍ଥଳ sysroot를 구현한다.
 2. **ପ୍ରକୃତ_ଡାଟା 네이티브 스레드와 ସିଂକ୍ରୋନାଇଜ୍_କରନ୍ତୁ**: pthread에 대응하는 스케줄링·TLS·뮤텍스·ସର୍ତ୍ତ 변수,
    원자 ସଂଚାଳନ_ମୂଲ୍ୟ·ମୋମରୀ_ଡାଟା କ୍ରମ_ମୂଲ୍ୟ·중단/깨우기, 신호/ବ୍ୟତିକ୍ରମ 문맥과 가드 페이지를 제공한다.
-   현재 vi/Swing의 입력 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
+   현재 vi/Swing의 ଇନପୁଟ 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
 3. **로더와 런타임 수명**: ELF 재배치·공유 ଲାଇବ୍ରେରୀ·TLS 또는 이식에 맞는 ସ୍ଥିର_ମୂଲ୍ୟ ସଂଯୋଗ_କରନ୍ତୁ,
    JVM 네이티브 ସଙ୍କେତ 해결, 영속 ଫାଇଲ 시스템, 일반 프로그램의 2초 제한 재설계를 수행한다.
 4. **HotSpot OS ହାର୍ଡୱେର୍_ପୋର୍ଟ**: ବିଲ୍ଡ୍_ସିଷ୍ଟମ 시스템과 `src/hotspot/os`, `os_cpu`에 자체 OS/AArch64 경계를
@@ -172,14 +172,14 @@ OpenJDK의 네이티브 VM도 ଅପରେଟିଂ_ସିଷ୍ଟମ ABI를 �
    첫 ନିର୍ବାହ_କରିବା_ନିର୍ଦ୍ଦେଶ 목표는 `java -Xint -version`과 작은 HelloWorld다.
 5. **ଶ୍ରେଣୀ_ମୂଲ୍ୟ_55654bf1 ଲାଇବ୍ରେରୀ·javac**: java.base의 JNI/ଫାଇଲ/네트워크/프로세스 연결과 ମଡ୍ୟୁଲ୍_ମୂଲ୍ୟ 적재를
    구현한 ପଛ_ମୂଲ୍ୟ 자체 କେନ୍ଦ୍ରିକ_ମୂଲ୍ୟ 안에서 `javac Hello.java`, `java Hello`를 확인한다.
-6. **GUI와 외부 네트워크**: AWT/Java2D의 ଓ୍ୱିଣ୍ଡୋ·입력·ଫଣ୍ଟ_ମୂଲ୍ୟ 백엔드와 ପ୍ରକୃତ_ଡାଟା NIC/TCP/IP를
+6. **GUI와 외부 네트워크**: AWT/Java2D의 ଓ୍ୱିଣ୍ଡୋ·ଇନପୁଟ·ଫଣ୍ଟ_ମୂଲ୍ୟ 백엔드와 ପ୍ରକୃତ_ଡାଟା NIC/TCP/IP를
    이식한다. 현재 자체 Swing 부분집합이나 루프백 API가 OpenJDK의 구현을 대신하지 않는다.
 7. **ବୈଧକରଣ**: 단계별 OS ABI 시험, OpenJDK jtreg 시험, GUI/한글/네트워크 부하 시험,
    ପ୍ରକୃତ_ଡାଟା Pi4 검증을 수행한다. 일부 시험 통과를 Java SE 전체 호환 인증으로 표시하지 않는다.
 
 근거가 되는 OpenJDK 코드:
 [POSIX ମୋମରୀ_ଡାଟା·OS 구현](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/posix/os_posix.cpp),
-[Linux AArch64 OS 경계](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os_cpu/linux_aarch64/os_linux_aarch64.cpp),
+[Linux AArch64 OS ପ୍ରତିଷ୍ଠା](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os_cpu/linux_aarch64/os_linux_aarch64.cpp),
 [Linux 스레드·신호·ମୋମରୀ_ଡାଟା ପ୍ରୋସେସ୍_ମୂଲ୍ୟ_ଏଣ୍ଟ୍ରି](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/linux/os_linux.cpp).
 
 자체 Java AOT 자체를 OpenJDK의 Java 코드 전체를 처리하도록 확장하는 경로도 별도 개발이다.

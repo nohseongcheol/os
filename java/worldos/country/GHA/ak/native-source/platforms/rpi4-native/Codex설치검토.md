@@ -63,7 +63,7 @@ SSH/VNC를 위한 암호 라이브러리를 넣은 상태도 HTTPS 구현 완료
 
 ## 공식 문서
 
-- [Codex CLI 설치 및 동작](https://learn.chatgpt.com/docs/codex/cli): 표준 Linux/macOS 독립 설치 경로와 프로젝트 파일·명령 작업.
+- [Codex CLI 설치 및 adeyɛ](https://learn.chatgpt.com/docs/codex/cli): 표준 Linux/macOS 독립 설치 경로와 프로젝트 파일·명령 작업.
 - [인증](https://learn.chatgpt.com/docs/auth): ChatGPT/API 인증, 헤드리스 장치의 `codex login --device-auth`, HTTPS 인증서 설정.
 - [샌드박스](https://learn.chatgpt.com/docs/sandboxing): 운영체제별 집행 방식, Linux의 bubblewrap 및 사용자 네임스페이스 요구 사항.
 - [공개 구성요소](https://learn.chatgpt.com/docs/open-source): CLI/SDK/app-server의 공개 소스 위치와 비공개 구성요소 구분.

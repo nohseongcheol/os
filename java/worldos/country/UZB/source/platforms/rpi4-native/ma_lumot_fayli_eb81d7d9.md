@@ -2,7 +2,7 @@
 
 현재 자체 코드의 COSL 상업 holat, 제3자 고지 및 LGPL 재연결 자료는 [COSL 배포 ma_lumot_fayli_eb81d7d9](COSL배포안내.md)를 참고한다. SWITCH_MODE 전 GPL 구성의 판단은 [이전 라이선스 검토](라이선스검토.md)에 기록했다.
 
-한국어 통신·istisno 사용법은 [한국어 Java API](한국어자바/ma_lumot_fayli_eb81d7d9.md), FUNCTION_VALUE·변수·Fayl 이름의 변경과 어원 근거는 [명명 ma_lumot_fayli_eb81d7d9](명명/ma_lumot_fayli_eb81d7d9.md)를 참고한다.
+한국어 Aloqa·istisno 사용법은 [한국어 Java API](한국어자바/ma_lumot_fayli_eb81d7d9.md), FUNCTION_VALUE·변수·Fayl 이름의 변경과 어원 근거는 [명명 ma_lumot_fayli_eb81d7d9](명명/ma_lumot_fayli_eb81d7d9.md)를 참고한다.
 
 Linux 없이 부팅하는 자체 AArch64 커널이다. Java AOT o_zak_VALUE 위에 **buyruq_satri qobiq, 게스트 Java 컴파일러·JVM, MicroPython, EL0 C++ bajarmoq_buyruq, Fayl·UDP 루프백 시스템 호출, 여러 한글 GUI Terminal·vi Muharrir·Swing 부분집합**을 제공한다. 커널의 Fayl ma_lumotlar/정책·루프백 uzatish_VALUE·qobiq 상태는 Java, 화면 합성·piksel o_zgartirmoq_VALUE·kursor·클리핑도 Java로 구현하며, CPU/MMU/qurilma_VALUE 경계와 Terminal·belgi_VALUE 그리기 연결은 C와 어셈블리다.
 
@@ -12,13 +12,13 @@ Linux 없이 부팅하는 자체 AArch64 커널이다. Java AOT o_zak_VALUE 위�
 
 셸은 EL1 o_zak_VALUE, `java` 등 foydalanuvchi bajarmoq_buyruq 파일은 EL0에서 실행한다.
 `ps`·`top`의 표시와 제한, QEMU 네트워크 bajarmoq_buyruq·aloqa_e05f319b 방법 및 real_ma_lumotlar 검증은
-[bajarmoq_buyruq 계층과 외부 통신 점검](실행계층과외부통신점검.md)을 참고한다.
+[bajarmoq_buyruq 계층과 외부 Aloqa 점검](실행계층과외부통신점검.md)을 참고한다.
 
 ELF는 확장자가 아닌 real_ma_lumotlar bajarmoq_buyruq 형식으로 검사한다. `./인사`처럼 확장자 없이 실행하며, 제한된 Linux ARM64 statik_VALUE ELF는 `run --linux fayl_nom_SMS`으로 실행한다. [ELF·Linux ABI madad_VALUE 범위와 동일 바이너리 시험](실행파일규약.md).
 
-GUI와 네트워크는 `python3 Vositalar/bajarmoq_buyruq.py --desktop --network`로 함께 사용한다. Java·C·Python의 한국어 예제 13개는 [jkoros/example](../../example/README.md)에 있으며, **게스트 부팅 시 `/example/java`, `/example/c`, `/example/python`에 자동으로 준비된다.** `example java|c|python`으로 지운 예제를 복원할 수 있다. Remmina에서 **F9/Shift+Space/한·영 Kalit_VALUE**로 `[EN]`↔`[KO]` 두벌식을 전환한다(`help ko`). `make test-examples`는 같은 GUI VM에서 FTP·real_ma_lumotlar TCP/UDP·Fayl bayt_VALUE·그래픽 픽셀을 검증한다.
+GUI와 네트워크는 `python3 Vositalar/bajarmoq_buyruq.py --desktop --network`로 함께 사용한다. Java·C·Python의 한국어 misol 13개는 [jkoros/example](../../example/README.md)에 있으며, **게스트 부팅 시 `/example/java`, `/example/c`, `/example/python`에 자동으로 준비된다.** `example java|c|python`으로 지운 예제를 복원할 수 있다. Remmina에서 **F9/Shift+Space/한·영 Kalit_VALUE**로 `[EN]`↔`[KO]` 두벌식을 전환한다(`help ko`). `make test-examples`는 같은 GUI VM에서 FTP·real_ma_lumotlar TCP/UDP·Fayl bayt_VALUE·그래픽 픽셀을 검증한다.
 
-게스트에서 `cd /example/java` 후 `java 창예제`로 한국어 Swing 예제를 실행한다. Terminal 모서리에 마우스를 대고 **왼쪽 버튼으로 끌면 크기가 바뀐다**. `terminal size`는 현재 ustun_VALUE·ROW_VALUE 수를 보여 준다.
+게스트에서 `cd /example/java` 후 `java 창예제`로 한국어 Swing 예제를 실행한다. Terminal 모서리에 마우스를 대고 **soʻl 버튼으로 끌면 크기가 바뀐다**. `terminal size`는 현재 ustun_VALUE·ROW_VALUE 수를 보여 준다.
 
 ## 현재 madad_VALUE klip
 
@@ -26,24 +26,24 @@ GUI와 네트워크는 `python3 Vositalar/bajarmoq_buyruq.py --desktop --network
 |---|---|---|
 | 부팅 | Pi4 AArch64 EL1, UART, SD용 nashr_rasm, QEMU raspi4b 부팅 | real_ma_lumotlar Pi4 보드에서의 펌웨어 부팅 시험 |
 | Java o_zak_VALUE | statik_VALUE Java 부분집합 → freestanding C → AArch64 AOT | 전체 Java obyekt_VALUE/istisno/GC/JVM/표준 kutubxona |
-| Java 개발 Vositalar | 게스트 자체 `javac`/`java`, JVM 0.4/JAR: 다중 Sinf_VALUE·obyekt_VALUE·상속·istisno·GC·일부 컬렉션·Thread·IPv4 Socket/UDP·Swing 일부 API, 한국어 kutubxona. 게스트 컴파일러는 statik_VALUE Java 부분집합 | 전체 JDK/JRE·HotSpot·Java SE·임의의 모든 JAR·AWT/Swing 전체 |
+| Java taraqqiyot Vositalar | 게스트 자체 `javac`/`java`, JVM 0.4/JAR: 다중 Sinf_VALUE·obyekt_VALUE·상속·istisno·GC·일부 컬렉션·Thread·IPv4 Socket/UDP·Swing 일부 API, 한국어 kutubxona. 게스트 컴파일러는 statik_VALUE Java 부분집합 | 전체 JDK/JRE·HotSpot·Java SE·임의의 모든 JAR·AWT/Swing 전체 |
 | Python | real_ma_lumotlar MicroPython 1.24.1 EL0 이식, manba_daraxt yig_moq_manba/bajarmoq_buyruq, Sinf_VALUE·istisno·GC·큰 butun_son·Unicode·Fayl·UDP/화면 Ulanish | CPython, pip, C kengaytma_VALUE, 부동소수점, 일반 OS/스레드/소켓 modul_VALUE, o_zaro_faol REPL |
 | qobiq | UTF-8 tahrirlamoq_VALUE·LOG_satr·완성, 디렉터리·Fayl Buyruq, 변수·holat·ssenariy_VALUE, 16 KiB 순차 파이프·리다이렉션, ELF bajarmoq_buyruq | 전체 POSIX sh/Bash, 작업 boshqaruv_VALUE·동시 프로세스·PTY |
 | C/AOT yig_moq_manba | 게스트 TinyCC 및 statik_VALUE Java 부분집합 `jaot` → 자체 ARM64 ELF | 전체 libc·모든 Java Sinf_VALUE AOT |
 | C++ | 독립 ELF64를 EL0에서 bajarmoq_buyruq; statik_VALUE 생성자, RAII 소멸자, FP/SIMD, 한국어 Fayl/루프백 호출 | libc/libstdc++, STL, C++ istisno·RTTI·동적 Ulanish |
 | foydalanuvchi himoya_qilmoq_VALUE | 4 KiB 페이지, kod_VALUE RX/ma_lumotlar RW·NX, o_zak_VALUE·MMIO 차단, guard page, 잘못된 kursor 검사 | 다중 foydalanuvchi ruxsat_VALUE_a9fa0dfa, 일반 프로세스/스레드 스케줄러 |
-| bajarmoq_buyruq TIME_VALUE 제한 | GIC-400 타이머로 무한 sprint_VALUE Chiqish_ilova; o_zaro_faol 입력 대기는 기한 yangilamoq, 터미널별 EL0 ilova_f5044b9b 중단·재개 | 일반적인 선점형 다중작업. 긴 o_zak_VALUE 호출 도중에는 종료가 지연될 수 있음 |
+| bajarmoq_buyruq TIME_VALUE 제한 | GIC-400 타이머로 무한 sprint_VALUE Chiqish_ilova; o_zaro_faol Kiritish 대기는 기한 yangilamoq, 터미널별 EL0 ilova_f5044b9b 중단·재개 | 일반적인 선점형 다중작업. 긴 o_zak_VALUE 호출 도중에는 종료가 지연될 수 있음 |
 | Fayl | Java RAM Fayl 64개 × 16384바이트, 루트를 포함한 디렉터리 16개, bir_rangli_VALUE/절대 yo_l 63바이트, 서술자 16개 | ruxsat_VALUE_a9fa0dfa, 디스크/SD 영속 Store_VALUE |
 | 네트워크 | lwIP IPv4 TCP/UDP/ARP/ICMP, SLIP, GENET/PHY·DHCP 구현, 게스트 FTP·SSH·VNC | GENET 실물 tasdiqlash, Wi-Fi, DNS, 일반 TLS 소켓, RDP |
-| GUI | 최대 네 Terminal oyna, tanlanma_VALUE·ko_chirmoq_VALUE·X Yopish, 한글 shrift_VALUE, Swing 부분집합; 게스트 VNC 화면·입력·두벌식 | 실물 USB 입력, 전체 AWT/Swing·Java2D·oyna 관리 정책 |
-| 작업 oqim_VALUE_5b72a632 | o_zak_VALUE 작업 2개와 주 작업; JVM 내부 oqim_VALUE_5b72a632 최대 4개, start/join/yield·synchronized | pthread, SMP, Java Thread 전체 API |
+| GUI | Maksimum 네 Terminal oyna, tanlanma_VALUE·ko_chirmoq_VALUE·X Yopish, 한글 shrift_VALUE, Swing 부분집합; 게스트 VNC 화면·Kiritish·두벌식 | 실물 USB Kiritish, 전체 AWT/Swing·Java2D·oyna 관리 정책 |
+| 작업 oqim_VALUE_5b72a632 | o_zak_VALUE 작업 2개와 주 작업; JVM 내부 oqim_VALUE_5b72a632 Maksimum 4개, start/join/yield·synchronized | pthread, SMP, Java Thread 전체 API |
 | 다국어 | UTF-16 리터럴→UTF-8 UART, 한글·일본어·아랍어·이모지, UTF-8 fayl_nom_SMS/전문 | GUI의 일반 다국어 조판 |
 
 bajarmoq_buyruq 버튼 화면은 5×7 영문 글꼴을 쓰며, Terminal 창은 Noto CJK/DejaVu에서 생성한 한글·Unicode 비트맵 글꼴을 쓴다. UART와 real_ma_lumotlar 프레임버퍼의 한글 표시를 시험한다. 루프백은 동일 o_zak_VALUE 내부의 전문 전달이며 IP 패킷을 Ethernet으로 내보내는 드라이버가 아니다. 바깥 IPv4는 lwIP TCP/UDP 스택으로 보조 UART SLIP 경로를 사용한다. `python3 Vositalar/bajarmoq_buyruq.py --network`로 QEMU NAT를 연결하고 `ftpd start`로 서비스를 시작한다.
 
-Java의 정확한 API·문법·bajarmoq_buyruq 제한과 한국어 사용법은 [자체 JVM과 한국어 kutubxona](자바실행환경.md)에 정리했다. Sinf_VALUE Fayl/JAR 배포는 [한국어자바](한국어자바) 소스에서 재현한다. 기존 Linux판 `한국어.자바`와 별도인 `한국어.자체` 패키지다.
+Java의 정확한 API·문법·bajarmoq_buyruq 제한과 한국어 사용법은 [자체 JVM과 한국어 kutubxona](자바실행환경.md)에 정리했다. Sinf_VALUE Fayl/JAR 배포는 [한국어자바](한국어자바) 소스에서 재현한다. 기존 Linux판 `한국어.Java`와 별도인 `한국어.자체` 패키지다.
 
-**vi·여러 oyna·Swing·한글 Java/Python/C/C++·posix-kor 예제는 [한글 개발 매뉴얼](개발안내.md)에 정리했다.**
+**vi·여러 oyna·Swing·한글 Java/Python/C/C++·posix-kor 예제는 [한글 taraqqiyot 매뉴얼](개발안내.md)에 정리했다.**
 
 GUI Terminal bajarmoq_buyruq·단축키·qobiq Buyruq·제한은 [셸과 Terminal 사용법](qobiq_AND_Terminal.md)에 정리했다.
 
@@ -76,24 +76,24 @@ gui
 | `help` / `info` | Buyruq·real_ma_lumotlar 구현 holat_VALUE_e10195a1 |
 | `ls` / `cat FILE` / `rm FILE` | RAM Fayl kiritish_Ro_yxat·tarkib_VALUE·삭제 |
 | `vi FILE` | foydalanuvchi 영역 vi 부분집합, 한글 tahrirlamoq_VALUE·Store_VALUE·검색·되돌리기 |
-| `edit FILE` | Fayl 전체를 새로 입력; 단독 `.` 줄로 Store_VALUE, Ctrl-C로 bekor_qilish_jarrohlik |
+| `edit FILE` | Fayl 전체를 새로 Kiritish; 단독 `.` 줄로 Store_VALUE, Ctrl-C로 bekor_qilish_jarrohlik |
 | `javac FILE.java` / `java CLASS [ARGS]` | 자체 제한형 Java yig_moq_manba·bajarmoq_buyruq |
 | `python FILE.py [ARGS]` / `python -c 'CODE'` | MicroPython yig_moq_manba·bajarmoq_buyruq |
-| `load FILE` / `hex FILE` | 16진수 바이너리 입력/출력; 입력은 단독 `.` 줄로 Store_VALUE |
-| `run FILE.elf [ARGS]` / `run cpp` | 업로드한 자체 ABI ELF / 내장 C++ 예제 |
+| `load FILE` / `hex FILE` | 16진수 바이너리 Kiritish/출력; 입력은 단독 `.` 줄로 Store_VALUE |
+| `run FILE.elf [ARGS]` / `run cpp` | 업로드한 자체 ABI ELF / 내장 C++ misol |
 | `net test` / `tasks` / `selftest` | UDP 루프백 / 협력식 작업 / EL0 himoya_qilmoq_VALUE 시험 |
 | `gui` / `terminal` | bajarmoq_buyruq 화면 / 한글 GUI Terminal; F12로 Terminal Ochish·Yopish |
-| `samples` | 삭제한 sukut_bo_yicha_qiymat 예제 tiklamoq_holat; 기존 파일은 보존 |
+| `samples` | 삭제한 sukut_bo_yicha_qiymat misol tiklamoq_holat; 기존 파일은 보존 |
 
-예를 들어 `edit 인사.java`를 입력한 Keyingi_element 아래 소스를 입력한다.
+예를 들어 `edit 인사.java`를 입력한 Keyingi_element Pastda 소스를 입력한다.
 
 ```java
 public class 인사 { public static void main(String[] args) { int VALUE = 7; System.out.println("한글=" + VALUE); } }
 ```
 
-그다음 단독 `.` 줄로 저장하고 `javac 인사.java`, `java 인사`를 실행한다. 편집기는 기존 파일에 커서를 이동하는 방식이 아니라 전체 교체 방식이다. bekor_qilish_jarrohlik·잘못된 16진수·용량 초과는 원본을 보존한다. 줄은 4096바이트, 파일은 16384바이트, bajarmoq_buyruq 인수는 최대 8개·각각 UTF-8 255바이트다. 일반 Buyruq 인수는 최대 32개다. Sitata_kiritish·백슬래시·qobiq 변수·파이프·리다이렉션 범위는 [qobiq 설명](qobiq_AND_Terminal.md)을 참고한다.
+그다음 단독 `.` 줄로 저장하고 `javac 인사.java`, `java 인사`를 실행한다. 편집기는 기존 파일에 커서를 이동하는 방식이 아니라 전체 교체 방식이다. bekor_qilish_jarrohlik·잘못된 16진수·용량 초과는 원본을 보존한다. 줄은 4096바이트, 파일은 16384바이트, bajarmoq_buyruq 인수는 Maksimum 8개·각각 UTF-8 255바이트다. 일반 Buyruq 인수는 Maksimum 32개다. Sitata_kiritish·백슬래시·qobiq 변수·파이프·리다이렉션 범위는 [qobiq Taʼrif](qobiq_AND_Terminal.md)을 참고한다.
 
-GUI 터미널은 다음과 같이 실행하고 Remmina에서 **VNC**, manzil **127.0.0.1:5902**로 연결한다. 키보드·한글 Unicode 입력·명시적 qo_shib_qo_ymoq_VALUE·bajarmoq_buyruq 버튼의 마우스 클릭을 QEMU 도구가 UART에 전달한다.
+GUI 터미널은 다음과 같이 실행하고 Remmina에서 **VNC**, manzil **127.0.0.1:5902**로 연결한다. 키보드·한글 Unicode Kiritish·명시적 qo_shib_qo_ymoq_VALUE·bajarmoq_buyruq 버튼의 마우스 클릭을 QEMU 도구가 UART에 전달한다.
 
 ```sh
 make desktop
@@ -116,8 +116,8 @@ make sdk     # SDK만 다시 generatsiiyalash
 |---|---|
 | `build/kernel8.img` | 자체 o_zak_VALUE 기계어, 적재 manzil 0x80000 |
 | `build/kernel.elf`, `kernel.map` | o_zak_VALUE ramz_VALUE·ulash_Maket |
-| `build/user/demo.elf` | foydalanuvchi MODE_VALUE C++ Fayl/힙/실수/그래픽 예제 |
-| `build/user/network.elf` | foydalanuvchi MODE_VALUE C++ UDP 루프백 예제 |
+| `build/user/demo.elf` | foydalanuvchi MODE_VALUE C++ Fayl/힙/실수/그래픽 misol |
+| `build/user/network.elf` | foydalanuvchi MODE_VALUE C++ UDP 루프백 misol |
 | `build/user/java-tools.elf` | 자체 Java 부분집합 컴파일러/JVM, 전체 JDK/JRE 아님 |
 | `dist/jkoros-native-korean.jar` | tashkilotchi javac용 한국어 API Sinf_VALUE; 같은 클래스가 자체 JVM에도 내장됨 |
 | `dist/jkoros-native-korean-sources.zip` | 한국어 API Java manba |
@@ -128,7 +128,7 @@ make sdk     # SDK만 다시 generatsiiyalash
 | `build/libposix-kor-user.a` | **EL0 foydalanuvchi ilova_f5044b9b**에서 SVC로 Fayl/루프백을 호출하는 새 Ulanish |
 | `dist/jkoros-native-rpi4.img` | 128 MiB MBR/FAT32 SD nashr_rasm |
 | `dist/jkoros-native-rpi4-boot.zip` | FAT32 부팅 파티션에 복사할 Fayl Guruh_VALUE |
-| `dist/jkoros-native-aarch64-sdk.tar.gz` | 사용자용 헤더·Bajarish kod_VALUE·kutubxona·링커 ssenariy_VALUE·예제 |
+| `dist/jkoros-native-aarch64-sdk.tar.gz` | 사용자용 헤더·Bajarish kod_VALUE·kutubxona·링커 ssenariy_VALUE·misol |
 | `dist/manifest.json`, `build/build.json` | SHA256과 real_ma_lumotlar madad_VALUE holat_VALUE_e10195a1 |
 
 이미지는 확인된 공식 Pi 부팅 묶음에서 `start4.elf`, `fixup4.dat`, Pi4 DTB와 disable-bt overlay를 가져온다. Linux kernel/initramfs/rootfs는 넣지 않는다. 펌웨어·MicroPython·Terminal shrift_VALUE 라이선스와 shrift_VALUE 출처 해시도 동봉한다. Fayl generatsiiyalash 스크립트는 물리 디스크에 기록하지 않는다.
@@ -162,24 +162,24 @@ extern "C" int Start_foydalanuvchi_ilova(int) {
 }
 ```
 
-[Fayl 예제](foydalanuvchi/파일예제.cpp)와 [통신 예제](foydalanuvchi/통신예제.cpp)가 real_ma_lumotlar 부팅 시험 대상이다. `파일규약.h`의 이름은 커널용/사용자용 모두 같지만 **링크하는 라이브러리가 다르다**. 사용자용은 `svc #0`으로 호출하고 Fayl Jarayon_VALUE_kiritish 및 루프백 전달은 Java 커널에서 실행한다. `통신규약.h`의 소켓 함수는 현재 사용자용 라이브러리에 구현돼 있다.
+[Fayl misol](foydalanuvchi/파일예제.cpp)와 [Aloqa misol](foydalanuvchi/통신예제.cpp)가 real_ma_lumotlar 부팅 시험 대상이다. `파일규약.h`의 이름은 커널용/사용자용 모두 같지만 **링크하는 라이브러리가 다르다**. 사용자용은 `svc #0`으로 호출하고 Fayl Jarayon_VALUE_kiritish 및 루프백 전달은 Java 커널에서 실행한다. `통신규약.h`의 소켓 함수는 현재 사용자용 라이브러리에 구현돼 있다.
 
 새 프로그램은 o_zak_VALUE 재빌드 없이 `load FILE.elf`와 `run FILE.elf`로 실행한다. 호스트에서 Keyingi_element 도구를 사용하면 **새 QEMU를 부팅해 업로드한 real_ma_lumotlar 바이트를 재확인한 Orqaga_VALUE 게스트에서 bajarmoq_buyruq**하고 종료한다. 이 도구의 새 VM에서 만든 RAM 자료는 종료할 때 사라진다.
 
 ```sh
 cd /home/user/jkoros/platforms/rpi4-native
 python3 Vositalar/bajarmoq_fayl.py build/jkoros-native-sdk/demo.elf
-python3 Vositalar/bajarmoq_fayl.py 예제/Hello.java "한글 인수"
-python3 Vositalar/bajarmoq_fayl.py 예제/hello.py
+python3 Vositalar/bajarmoq_fayl.py misol/Hello.java "한글 인수"
+python3 Vositalar/bajarmoq_fayl.py misol/hello.py
 ```
 
 이 경로는 16KiB 이하의 `.elf`, `.java`, `.class`, `.py`를 지원한다. 큰 내장 Java/MicroPython ELF 자체는 o_zak_VALUE 묶음에 포함되어 이 Fayl 한도를 적용받지 않는다. **C++ 컴파일러는 tashkilotchi SDK의 Clang++**이며 게스트 내부 GCC/Clang 컴파일러는 아직 없다. SDK만으로 일반 Linux 프로그램을 실행할 수는 없다. Linux ELF, 동적 kutubxona, PT_TLS, PT_INTERP, PT_DYNAMIC, bajarmoq_buyruq·Yozish 겸용 세그먼트는 로더가 거부한다. 구체적인 호출 INDEX·manzil klip·오류는 [foydalanuvchi ABI](사용자호출규약.md)를 참고한다.
 
-RAM 파일은 재부팅 시 사라진다. `파일저장확정`은 -1과 ENOSYS를 반환한다. 파일의 mode 인수를 저장하지 않으며 ruxsat_VALUE_a9fa0dfa·dup/fcntl은 없다. 디렉터리와 bir_rangli_VALUE/절대 경로는 같은 RAM 저장소에서 처리한다. UDP 전문은 최대 512바이트, 소켓은 8개, 수신 큐는 소켓당 4개다. 수신할 자료가 없거나 큐가 가득 차면 EAGAIN을 반환한다. foydalanuvchi Chiqish_ilova 시 열린 Fayl 서술자와 소켓을 회수한다.
+RAM 파일은 재부팅 시 사라진다. `파일저장확정`은 -1과 ENOSYS를 반환한다. 파일의 mode 인수를 저장하지 않으며 ruxsat_VALUE_a9fa0dfa·dup/fcntl은 없다. 디렉터리와 bir_rangli_VALUE/절대 경로는 같은 RAM 저장소에서 처리한다. UDP 전문은 Maksimum 512바이트, 소켓은 8개, 수신 큐는 소켓당 4개다. 수신할 자료가 없거나 큐가 가득 차면 EAGAIN을 반환한다. foydalanuvchi Chiqish_ilova 시 열린 Fayl 서술자와 소켓을 회수한다.
 
 ## tasdiqlash o_lchov
 
-`make test-jvm`은 9개 프로그램을 OpenJDK와 real_ma_lumotlar 자체 커널에서 실행해 결과를 비교한다. `make test`에도 포함된다. 별도 `Vositalar/부팅시험.py`는 Java 사각형 API의 real_ma_lumotlar 화면 픽셀까지 검사한다. `make test-shell`, `make test-desktop`은 새 셸과 real_ma_lumotlar VNC 입력·한글 Terminal 화면을 검사하며 `make test`에도 포함된다.
+`make test-jvm`은 9개 프로그램을 OpenJDK와 real_ma_lumotlar 자체 커널에서 실행해 결과를 비교한다. `make test`에도 포함된다. 별도 `Vositalar/부팅시험.py`는 Java toʻgʻriburchak API의 real_ma_lumotlar 화면 픽셀까지 검사한다. `make test-shell`, `make test-desktop`은 새 셸과 real_ma_lumotlar VNC Kiritish·한글 Terminal 화면을 검사하며 `make test`에도 포함된다.
 
 `make test-windows`, `make test-swing`, `make test-stream`, `make test-coding`도 제공하며 `make test`에 포함된다.
 
@@ -190,20 +190,20 @@ RAM 파일은 재부팅 시 사라진다. `파일저장확정`은 -1과 ENOSYS�
 - EL0 C++ 생성자·RAII·실수 jarrohlik_VALUE·Fayl·힙 및 잘못된 시스템 호출 kursor.
 - o_zak_VALUE/kod_VALUE/MMIO Yozish·kirish_huquqi_kiritish, NX 스택·NULL bajarmoq_buyruq, guard page, 특권 Buyruq 차단.
 - SVC를 호출하지 않는 무한 반복을 타이머로 종료한 후 정상 ilova_f5044b9b 재실행.
-- sprint_VALUE bajarmoq_buyruq 시 Fayl/소켓 누수 방지, UDP 왕복·보낸 manzil·잘린 수신·큐 포화·빈 전문·미지원 통신 Xato.
+- sprint_VALUE bajarmoq_buyruq 시 Fayl/소켓 누수 방지, UDP 왕복·보낸 manzil·잘린 수신·큐 포화·빈 전문·미지원 Aloqa Xato.
 - qobiq tahrirlamoq_VALUE·bekor_qilish_jarrohlik·16진수 업로드/다운로드·foydalanuvchi ELF 실행과 잘못된 ELF 거부.
 - 게스트 Java → OpenJDK `-Xverify:all`, OpenJDK → 게스트 JVM 교차 bajarmoq_buyruq, 한글 Sinf_VALUE·변수·fayl_nom_SMS.
-- 여러 oyna·vi Store_VALUE·tahrirlamoq_VALUE·되돌림·foydalanuvchi holat_VALUE_e10195a1 중단/재개, Swing 한글 입력·이벤트·X Yopish, 연결형 루프백, C/C++ 한글 SDK 예제.
+- 여러 oyna·vi Store_VALUE·tahrirlamoq_VALUE·되돌림·foydalanuvchi holat_VALUE_e10195a1 중단/재개, Swing 한글 Kiritish·이벤트·X Yopish, 연결형 루프백, C/C++ 한글 SDK misol.
 - MicroPython Unicode·큰 butun_son·Sinf_VALUE·GC sprint_VALUE·Fayl import·istisno·Fayl·UDP 왕복·TIME_VALUE 초과 후 복귀.
 - GUI tanlanma_VALUE ko_chirmoq_VALUE, C++/UDP/Java/MicroPython 버튼 bajarmoq_buyruq, 콘솔 복귀 및 real_ma_lumotlar 프레임버퍼 픽셀/shrift_VALUE.
 - 디렉터리·변수·holat·Fayl Buyruq·ssenariy_VALUE·순차 파이프·리다이렉션·용량 초과 tiklamoq_holat, Python stdin/EOF와 Java/Python stdout.
-- Buyruq LOG_satr·긴 한글 입력 tahrirlamoq_VALUE·완성·Terminal 스크롤, 그래픽 ilova_f5044b9b Chiqish_ilova 후 oyna 복원, real_ma_lumotlar VNC Unicode Kalit_VALUE·qo_shib_qo_ymoq_VALUE·마우스.
+- Buyruq LOG_satr·긴 한글 Kiritish tahrirlamoq_VALUE·완성·Terminal 스크롤, 그래픽 ilova_f5044b9b Chiqish_ilova 후 oyna 복원, real_ma_lumotlar VNC Unicode Kalit_VALUE·qo_shib_qo_ymoq_VALUE·마우스.
 
-[o_zak_VALUE 시험 LOG_satr](build/verification/implementation-test.log), [qobiq 시험](build/verification/shell/report.json), [VNC 시험](build/verification/desktop/report.json), [기계 판독 o_lchov](build/verification/report.json), [직렬 LOG_VALUE](build/verification/serial.log), [GUI 화면](build/verification/gui-python.png)을 확인할 수 있다. VNC RFB 3.8 Ulanish 및 640×480 화면 정보도 검사한다. [SDK 재컴파일 o_lchov](build/verification/sdk.json)는 두 예제의 kiritish_nuqta·적재 세그먼트·ABI note가 부팅 시험한 ELF와 일치함을 확인한다. ramz_VALUE 등 비적재 메타데이터를 포함한 Fayl 전체의 SHA256까지 같다고 의미하지는 않는다.
+[o_zak_VALUE 시험 LOG_satr](build/verification/implementation-test.log), [qobiq 시험](build/verification/shell/report.json), [VNC 시험](build/verification/desktop/report.json), [mashina 판독 o_lchov](build/verification/report.json), [직렬 LOG_VALUE](build/verification/serial.log), [GUI 화면](build/verification/gui-python.png)을 확인할 수 있다. VNC RFB 3.8 Ulanish 및 640×480 화면 정보도 검사한다. [SDK 재컴파일 o_lchov](build/verification/sdk.json)는 두 예제의 kiritish_nuqta·적재 세그먼트·ABI note가 부팅 시험한 ELF와 일치함을 확인한다. ramz_VALUE 등 비적재 메타데이터를 포함한 Fayl 전체의 SHA256까지 같다고 의미하지는 않는다.
 
 ## Java와 Python의 정확한 klip
 
-자체 `javac`는 버전 49 `.class`를 생성하며 JVM은 madad_VALUE 명령으로 구성된 버전 45–52 클래스를 실행한다. statik_VALUE FUNCTION_VALUE·재귀·int/boolean/char/String·holat/sprint_VALUE·satr_VALUE 결합과 일부 Fayl 스트림을 지원한다. UTF-8 문자열과 문자 리터럴, ASCII 및 현대 한글 음절/조합 자모 식별자를 처리한다. Unicode identifikator_VALUE 전체 LOOKUP_jadval·Unicode manba_daraxt 이스케이프는 구현하지 않았다. 게스트 manba_daraxt 컴파일러는 일반 obyekt_VALUE·istisno·Thread 구문을 아직 컴파일하지 못한다. tashkilotchi `javac --release 8`로 만든 madad_VALUE 부분집합 클래스는 자체 JVM 0.4의 obyekt_VALUE·istisno·Thread·UDP와 한국어 API를 사용할 수 있다. Swing은 문서화한 자체 API 부분집합을 제공하며 JAR 로더는 제공하지만 전체 AWT/Swing·JDK 표준 라이브러리는 없다. 정확한 범위는 [자체 JVM 설명](자바실행환경.md)이 기준이다. 상세 Til 범위는 [공유 Java Vositalar 설명](../../문서/자바개발환경.md)을 참고하되, 그 문서의 x86 qobiq/Store_VALUE/실행시간과 이 ARM64 판의 차이에 유의한다.
+자체 `javac`는 버전 49 `.class`를 생성하며 JVM은 madad_VALUE 명령으로 구성된 버전 45–52 클래스를 실행한다. statik_VALUE FUNCTION_VALUE·재귀·int/boolean/char/String·holat/sprint_VALUE·satr_VALUE 결합과 일부 Fayl 스트림을 지원한다. UTF-8 문자열과 문자 리터럴, ASCII 및 현대 한글 음절/조합 자모 식별자를 처리한다. Unicode identifikator_VALUE 전체 LOOKUP_jadval·Unicode manba_daraxt 이스케이프는 구현하지 않았다. 게스트 manba_daraxt 컴파일러는 일반 obyekt_VALUE·istisno·Thread 구문을 아직 컴파일하지 못한다. tashkilotchi `javac --release 8`로 만든 madad_VALUE 부분집합 클래스는 자체 JVM 0.4의 obyekt_VALUE·istisno·Thread·UDP와 한국어 API를 사용할 수 있다. Swing은 문서화한 자체 API 부분집합을 제공하며 JAR 로더는 제공하지만 전체 AWT/Swing·JDK 표준 라이브러리는 없다. 정확한 범위는 [자체 JVM Taʼrif](자바실행환경.md)이 기준이다. 상세 Til 범위는 [공유 Java Vositalar Taʼrif](../../문서/자바개발환경.md)을 참고하되, 그 문서의 x86 qobiq/Store_VALUE/실행시간과 이 ARM64 판의 차이에 유의한다.
 
 MicroPython은 공식 **1.24.1 manba_daraxt**를 자체 AArch64 EL0/SVC 대상으로 빌드했다. Python 문법의 FUNCTION_VALUE·Sinf_VALUE·istisno·리스트/lug_at·Unicode·GC·가변 정밀도 정수를 제공한다. 현재 구성은 butun_son 빌드로 `float`, `complex`, `math`가 없으며 CPython 전체 표준 kutubxona, pip, subprocess, threading, 일반 socket과 sukut_bo_yicha_qiymat `open()` Fayl 객체는 제공하지 않는다. `python FILE.py` 및 `-c` 실행만 제공하며 REPL은 아직 없다. 각 실행의 obyekt_VALUE·모듈은 Chiqish_ilova 시 회수되고 RAM 파일만 Keyingi_element 실행에 남는다.
 
@@ -211,12 +211,12 @@ MicroPython은 공식 **1.24.1 manba_daraxt**를 자체 AArch64 EL0/SVC 대상�
 
 | FUNCTION_VALUE | Amal |
 |---|---|
-| `stdin(limit)` | 현재 표준 입력에서 최대 limit바이트(0…16384)를 bytes로 읽음; EOF는 빈 bytes, UART ma_lumotlar 없음은 OSError(11) |
+| `stdin(limit)` | 현재 표준 입력에서 Maksimum limit바이트(0…16384)를 bytes로 읽음; EOF는 빈 bytes, UART ma_lumotlar 없음은 OSError(11) |
 | `read(name)` | bir_rangli_VALUE/절대 RAM 경로의 Fayl 전체를 bytes로 읽음 |
 | `write(name, data)` | str/bytes 버퍼를 RAM 파일에 새로 Store_VALUE, 쓴 bayt_VALUE 수 qaytarish_o_lchov |
 | `remove(name)` | RAM Fayl 삭제 |
-| `rect(x, y, w, h, color)` | 선택한 real_ma_lumotlar 화면 Hajmi 안의 사각형 chizish_VALUE; 기존 보드의 RGB32 VALUE |
-| `ticks_ms()` | 부팅 후 밀리초, 32비트 Davr_VALUE |
+| `rect(x, y, w, h, color)` | 선택한 real_ma_lumotlar 화면 Hajmi 안의 toʻgʻriburchak chizish_VALUE; 기존 보드의 RGB32 VALUE |
+| `ticks_ms()` | 부팅 후 millisoniya, 32비트 Davr_VALUE |
 | `udp_open(port)` | 127.0.0.1의 UDP 소켓 Ochish/묶기; 0은 자동 포트 |
 | `udp_send(fd, port, data)` | 루프백 ko_chirish_joyi_VALUE 포트에 str/bytes 버퍼 uzatish_VALUE |
 | `udp_recv(fd)` | `(bytes, 보낸포트)` qaytarish_o_lchov; 비어 있으면 `OSError(11)` |
@@ -238,7 +238,7 @@ jkoros.udp_close(second)
 
 | Keyingi_element bosqich_VALUE | 완료 Project_ildiz |
 |---|---|
-| 영속 Store_VALUE·bajarmoq_buyruq Fayl 입력 | SD/MMC 및 디스크 Fayl 시스템, 시스템/foydalanuvchi 볼륨; 현재 ELF Fayl 실행은 RAM에 한정 |
+| 영속 Store_VALUE·bajarmoq_buyruq Fayl Kiritish | SD/MMC 및 디스크 Fayl 시스템, 시스템/foydalanuvchi 볼륨; 현재 ELF Fayl 실행은 RAM에 한정 |
 | 일반 프로세스·스레드 | 프로세스별 manzil 공간, 선점 스케줄러, TLS, sinxronlashtirish/bir_daqiqa_VALUE, 신호, mmap/mprotect |
 | libc와 C++ 런타임 | 자체 ABI용 libc, malloc/free, 표준 I_O·Soat·환경·locale, libstdc++/istisno Jarayon_VALUE_kiritish tasdiqlash |
 | CPython | 해당 libc와 OS API 대상으로 이식·교차 빌드하고 Fayl/Unicode/스레드/소켓 시험 |
@@ -248,14 +248,14 @@ jkoros.udp_close(second)
 
 이 표는 남은 작업이며 구현 완료 목록이 아니다. QEMU Pi4 모델에는 GENET Ethernet과 PCIe root port가 없어 외부 네트워크 드라이버는 실물 검증도 필요하다. [QEMU qurilma_VALUE 지원표](https://www.qemu.org/docs/master/system/arm/raspi.html)
 
-하드웨어 및 ABI 참고: [BCM2711 tashqi_moslama](https://datasheets.raspberrypi.com/bcm2711/bcm2711-peripherals.pdf), [Pi4 GIC manzil](https://github.com/raspberrypi/linux/blob/rpi-6.12.y/arch/arm/boot/dts/broadcom/bcm2711.dtsi), [mailbox murojaat_VALUE](https://github.com/raspberrypi/firmware/wiki/Mailbox-property-interface), [Arm ELF64](https://github.com/ARM-software/abi-aa/blob/main/aaelf64/aaelf64.rst), [Arm FP boshqaruv_VALUE 레지스터 Izoh_VALUE](https://github.com/ARM-software/arm-trusted-firmware/blob/master/include/arch/aarch64/arch.h).
+apparat_ta_minot 및 ABI 참고: [BCM2711 tashqi_moslama](https://datasheets.raspberrypi.com/bcm2711/bcm2711-peripherals.pdf), [Pi4 GIC manzil](https://github.com/raspberrypi/linux/blob/rpi-6.12.y/arch/arm/boot/dts/broadcom/bcm2711.dtsi), [mailbox murojaat_VALUE](https://github.com/raspberrypi/firmware/wiki/Mailbox-property-interface), [Arm ELF64](https://github.com/ARM-software/abi-aa/blob/main/aaelf64/aaelf64.rst), [Arm FP boshqaruv_VALUE 레지스터 Izoh_VALUE](https://github.com/ARM-software/arm-trusted-firmware/blob/master/include/arch/aarch64/arch.h).
 
 
 ## 한국어 C ma_lumotlar_turi·Python Xato·to_plam o_rnatish_VALUE
 
 C 네트워크 API는 `struct 인터넷통신주소`, enum 상수와 real_ma_lumotlar 한국어 함수로
 구현한다. makro_VALUE 별칭을 사용하지 않으며 이전 pk_* ABI도 유지한다.
-Python 예제는 `tizim_xato`, `Xato.INDEX`, `Xato.설명`을 사용한다.
+Python 예제는 `tizim_xato`, `Xato.INDEX`, `Xato.Taʼrif`을 사용한다.
 
 `python3 Vositalar/bajarmoq_buyruq.py --desktop --network --pip`로 시작하면 게스트에서
 `pip install micropython-bisect==3.3.3`을 사용할 수 있다. 현재는 tashkilotchi 중계를
@@ -264,7 +264,7 @@ Python 예제는 `tizim_xato`, `Xato.INDEX`, `Xato.설명`을 사용한다.
 
 ## 화면 Hajmi tanlanma_VALUE
 
-`python3 Vositalar/bajarmoq_buyruq.py --desktop --network --resolution 1920x1080`으로 Full HD 화면을 사용한다. 기본값은 640×480이며 1280×720도 가능하다. Terminal ko_chirmoq_VALUE, Swing 가운데 ulash_Maket, Java·C·Python 그리기도 real_ma_lumotlar 크기를 따른다. SD 영상은 `make image RESOLUTION=1920x1080`으로 만든다. [Moslamalar·한국어 API·tasdiqlash ma_lumot_fayli_eb81d7d9](화면해상도.md).
+`python3 Vositalar/bajarmoq_buyruq.py --desktop --network --resolution 1920x1080`으로 Full HD 화면을 사용한다. 기본값은 640×480이며 1280×720도 가능하다. Terminal ko_chirmoq_VALUE, Swing oʻrta ulash_Maket, Java·C·Python 그리기도 real_ma_lumotlar 크기를 따른다. SD 영상은 `make image RESOLUTION=1920x1080`으로 만든다. [Moslamalar·한국어 API·tasdiqlash ma_lumot_fayli_eb81d7d9](화면해상도.md).
 
 ## 한국어 직접 API와 화면 yangilamoq
 
@@ -275,5 +275,5 @@ Python 예제는 `tizim_xato`, `Xato.INDEX`, `Xato.설명`을 사용한다.
 [한국어 Java API](한국어자바/ma_lumot_fayli_eb81d7d9.md)를 본다.
 
 Terminal ko_chirmoq_VALUE·Hajmi 변경은 바뀐 영역만 합성하고 달라진 화소만 표시한다.
-[화면 yangilamoq 설명](자바실행환경.md#Terminal-부분-yangilamoq),
+[화면 yangilamoq Taʼrif](자바실행환경.md#Terminal-부분-yangilamoq),
 [부분 yangilamoq 검사](build/verification/redraw/report.json)를 참고한다.

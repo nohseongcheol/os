@@ -18,3 +18,14 @@ void 자바출력(mesin_Word data_jawatan,int 수치,int 줄바꿈){
 }
 mesin_Word 자바파일쓰기(mesin_Word LALUAN,mesin_Word VALUE){const char*rentetan_data=(const char*)VALUE;unsigned item_COUNT=kepanjangan_VALUE(rentetan_data);int fail_pemegang=buka_fail((const char*)LALUAN,tulis_sahaja_VALUE|없으면만들기|potong_TOC,0600);if(fail_pemegang<0)자바실패();int 반환값=tulis_fail_data(fail_pemegang,rentetan_data,item_COUNT);Tutup_fail(fail_pemegang);if(반환값!=(int)item_COUNT)자바실패();return 0;}
 mesin_Word 자바파일읽기(mesin_Word LALUAN){int fail_pemegang=buka_fail((const char*)LALUAN,baca_sahaja_VALUE,0);if(fail_pemegang<0)자바실패();int item_COUNT=saiz_fail(fail_pemegang);if(item_COUNT<0||item_COUNT>16384||(unsigned)(item_COUNT+8)/8>8192-사용량)자바실패();char*data_jawatan=(char*)(ingatan_dinamik+사용량);사용량+=(item_COUNT+8)/8;int 반환값=파일자료읽기(fail_pemegang,data_jawatan,item_COUNT);Tutup_fail(fail_pemegang);if(반환값!=item_COUNT)자바실패();data_jawatan[item_COUNT]=0;return (mesin_Word)data_jawatan;}
+
+extern __typeof__(자바길이) jlength __attribute__((alias("자바길이")));
+extern __typeof__(자바꺼내기) jpop __attribute__((alias("자바꺼내기")));
+extern __typeof__(자바나누기) jdivide __attribute__((alias("자바나누기")));
+extern __typeof__(자바배열) jarray __attribute__((alias("자바배열")));
+extern __typeof__(자바색인) jindex __attribute__((alias("자바색인")));
+extern __typeof__(자바실패) jfail __attribute__((alias("자바실패")));
+extern __typeof__(자바쌓기) jpush __attribute__((alias("자바쌓기")));
+extern __typeof__(자바출력) jprint __attribute__((alias("자바출력")));
+extern __typeof__(자바파일쓰기) jfwrite __attribute__((alias("자바파일쓰기")));
+extern __typeof__(자바파일읽기) jfread __attribute__((alias("자바파일읽기")));

@@ -43,7 +43,7 @@ def Izpildīt_komanda():
                 mašīna.Komanda('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 mašīna.Komanda('run hello recovered', ['arg: recovered', 'Exit: 0'])
                 mērs[종류] = mašīna.LOG_RECORD.decode('utf-8', 'replace')
-                print('PASS:', 종류, 'POSIX Fails/공유 Novietojums/삭제 수명/adrese aizsargāt_VALUE/UDP/표준 입력/기존 Java', flush=True)
+                print('PASS:', 종류, 'POSIX Fails/공유 Novietojums/삭제 수명/adrese aizsargāt_VALUE/UDP/표준 Ievade/기존 Java', flush=True)
             finally:
                 mašīna.Aizvērt()
         assert b'posix-udp' in RECEIVED_dati and b'truncate' in RECEIVED_dati and b'' in RECEIVED_dati

@@ -38,5 +38,400 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Iinstelangen",
+      "오류": "Feeler",
+      "크기": "Grate",
+      "파일": "Datei",
+      "도구": "Werktjüügen",
+      "취소": "Ufbreeg",
+      "파일명": "Dateinööm",
+      "값": "Käänang_of_dateinööm",
+      "거리": "fiirense",
+      "글쇠판": "tastatuur",
+      "길이": "lengde",
+      "까닭": "uursaag",
+      "너비": "breetje",
+      "넷째": "fjuard",
+      "높이": "hööchde",
+      "다섯째": "füft",
+      "둘": "twäär_m_tou",
+      "둘째": "öler",
+      "밀리초": "millisekunden",
+      "사각형": "Rochthuk",
+      "설명": "Beskriiwang",
+      "셋째": "traad",
+      "암호": "Paaswurd",
+      "언어": "Spriak",
+      "이름": "nööm",
+      "정수": "hial_taal",
+      "첫째": "iáárs",
+      "초": "sekunden",
+      "판번호": "Wersion",
+      "하나": "een",
+      "화소": "pixel",
+      "규칙": "reegel",
+      "나누기": "dial",
+      "단어": "uurd",
+      "더하기": "plus",
+      "빼기": "minus",
+      "시간": "tid",
+      "폴더": "aktenmap",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_낱말": "test_uurd",
+      "test_언어": "test_Spriak"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Käänang of dateinööm",
+      "mw/redirect-value"
+    ],
+    "거리": [
+      "fiirense",
+      "wikt/distance"
+    ],
+    "규칙": [
+      "reegel",
+      "wikt-native/North Frisian",
+      {
+        "entry_language": "North Frisian",
+        "form": "regula",
+        "language": "la",
+        "relation": "derived"
+      }
+    ],
+    "글쇠판": [
+      "tastatuur",
+      "cldr/keyboard"
+    ],
+    "길이": [
+      "lengde",
+      "wd/P2043"
+    ],
+    "까닭": [
+      "uursaag",
+      "wikt/cause"
+    ],
+    "나누기": [
+      "dial",
+      "cldr/annotation-➗"
+    ],
+    "너비": [
+      "breetje",
+      "wd/P2049"
+    ],
+    "넷째": [
+      "fjuard",
+      "wikt/fourth"
+    ],
+    "높이": [
+      "hööchde",
+      "wd/P2048"
+    ],
+    "다섯째": [
+      "füft",
+      "wikt/fifth",
+      {
+        "entry_language": "North Frisian",
+        "form": "fīfta",
+        "language": "ofs",
+        "relation": "inherited"
+      }
+    ],
+    "단어": [
+      "uurd",
+      "wikt-native/North Frisian",
+      {
+        "entry_language": "North Frisian",
+        "form": "word",
+        "language": "ofs",
+        "relation": "inherited"
+      }
+    ],
+    "더하기": [
+      "plus",
+      "cldr/annotation-➕"
+    ],
+    "도구": [
+      "Werktjüügen",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "twäär m tou",
+      "wikt/two"
+    ],
+    "둘째": [
+      "öler",
+      "wikt/second",
+      {
+        "entry_language": "North Frisian",
+        "form": "ōther",
+        "language": "ofs",
+        "relation": "inherited"
+      }
+    ],
+    "밀리초": [
+      "millisekunden",
+      "cldr/duration-millisecond"
+    ],
+    "빼기": [
+      "minus",
+      "cldr/annotation-➖"
+    ],
+    "사각형": [
+      "Rochthuk",
+      "wikt/rectangle"
+    ],
+    "설명": [
+      "Beskriiwang",
+      "mw/listfiles_description"
+    ],
+    "셋째": [
+      "traad",
+      "wikt/third",
+      {
+        "entry_language": "North Frisian",
+        "form": "thredda",
+        "language": "ofs",
+        "relation": "derived"
+      }
+    ],
+    "시간": [
+      "tid",
+      "plm/27951667/frr-000",
+      {
+        "entry_language_code": "frr",
+        "form": "tīd",
+        "language": "ofs",
+        "relation": "derived"
+      }
+    ],
+    "암호": [
+      "Paaswurd",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Spriak",
+      "mw/pagelang-language",
+      {
+        "entry_language_code": "frr",
+        "form": "*sprāku",
+        "language": "gmw-pro",
+        "relation": "derived"
+      }
+    ],
+    "이름": [
+      "nööm",
+      "wd/Q82799",
+      {
+        "entry_language": "North Frisian",
+        "form": "nama",
+        "language": "ofs",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "정수": [
+      "hial taal",
+      "wd/Q12503"
+    ],
+    "첫째": [
+      "iáárs",
+      "wikt/first"
+    ],
+    "초": [
+      "sekunden",
+      "cldr/duration-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "Dateinööm",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "판번호": [
+      "Wersion",
+      "mw/version-software-version"
+    ],
+    "폴더": [
+      "aktenmap",
+      "cldr/annotation-📁"
+    ],
+    "하나": [
+      "een",
+      "wikt/one",
+      {
+        "entry_language": "North Frisian",
+        "form": "ēn",
+        "language": "ofs",
+        "relation": "inherited"
+      }
+    ],
+    "화소": [
+      "pixel",
+      "cldr/graphics-pixel"
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/distance": {
+      "url": "https://en.wiktionary.org/wiki/distance#English"
+    },
+    "wikt-native/North Frisian/reegel": {
+      "url": "https://en.wiktionary.org/wiki/reegel#North_Frisian",
+      "language": "frr"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wd/P2043": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2043.json",
+      "revision": 2581058780
+    },
+    "wikt/cause": {
+      "url": "https://en.wiktionary.org/wiki/cause#English"
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "wikt-native/North Frisian/uurd": {
+      "url": "https://en.wiktionary.org/wiki/uurd#North_Frisian",
+      "language": "frr"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_uurd",
+      "subject_role": "단어",
+      "attestation": [
+        "uurd",
+        "wikt-native/North Frisian",
+        {
+          "entry_language": "North Frisian",
+          "form": "word",
+          "language": "ofs",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/North Frisian/uurd": {
+          "url": "https://en.wiktionary.org/wiki/uurd#North_Frisian",
+          "language": "frr"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Spriak",
+      "subject_role": "언어",
+      "attestation": [
+        "Spriak",
+        "mw/pagelang-language",
+        {
+          "entry_language_code": "frr",
+          "form": "*sprāku",
+          "language": "gmw-pro",
+          "relation": "derived"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

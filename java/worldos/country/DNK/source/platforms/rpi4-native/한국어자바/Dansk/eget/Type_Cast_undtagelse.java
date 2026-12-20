@@ -4,6 +4,6 @@ package Dansk.eget;
 /** 한국어로 erklæring·던지기·잡기를 할 tal 있는 Type_Cast_undtagelse. */
 public class Type_Cast_undtagelse extends java.lang.ClassCastException {
     public Type_Cast_undtagelse() { super(); }
-    public Type_Cast_undtagelse(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public Type_Cast_undtagelse(String Beskrivelse) { super(Beskrivelse); }
+    public String Beskrivelse() { return getMessage(); }
 }

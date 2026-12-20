@@ -8,7 +8,7 @@ import subprocess
 import tempfile
 import unittest
 from arm64 import ARM64
-from 컴파일러 import Clase_VALOR, 컴파일오류
+from Compilador import Clase_VALOR, 컴파일오류
 
 ROOT = Path(__file__).resolve().parent
 SOURCE = r'''

@@ -52,16 +52,16 @@ public final class Aikataulutus {
     }
 
     public int 자식기다리기(prosessi_ARVO pää_ARVO, int ali_tunniste, boolean 기다리지않음) {
-        for (prosessi_ARVO 후보 : prosessiluettelo.values()) {
-            if (후보.pää_tunniste() != pää_ARVO.tunniste_ARVO()) {
+        for (prosessi_ARVO kandidaatti : prosessiluettelo.values()) {
+            if (kandidaatti.pää_tunniste() != pää_ARVO.tunniste_ARVO()) {
                 continue;
             }
-            if (ali_tunniste > 0 && 후보.tunniste_ARVO() != ali_tunniste) {
+            if (ali_tunniste > 0 && kandidaatti.tunniste_ARVO() != ali_tunniste) {
                 continue;
             }
-            if (후보.Tila_ARVO() == prosessi_Tila.Lopeta_ohjelma) {
-                int TULOS = (후보.lopetuskoodi() & 0xff) << 8;
-                prosessiluettelo.remove(Integer.valueOf(후보.tunniste_ARVO()));
+            if (kandidaatti.Tila_ARVO() == prosessi_Tila.Lopeta_ohjelma) {
+                int TULOS = (kandidaatti.lopetuskoodi() & 0xff) << 8;
+                prosessiluettelo.remove(Integer.valueOf(kandidaatti.tunniste_ARVO()));
                 return TULOS;
             }
             return 기다리지않음 ? 0 : -11;

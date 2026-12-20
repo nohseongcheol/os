@@ -64,9 +64,9 @@ def dirisa():
             for leina, setlhalosataelo, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + leina, flush=True)
                 netefatsa_Diseting(setlhalosataelo, 화면)
-                결과 = 출력 / leina
-                결과.mkdir(exist_ok=True)
-                with (결과 / 'build.log').open('wb') as rekota_mola:
+                botso = 출력 / leina
+                botso.mkdir(exist_ok=True)
+                with (botso / 'build.log').open('wb') as rekota_mola:
                     목적들 = []
                     for 원본 in sorted((기준 / 'kgakala_Boleng').glob('*.c')):
                         bogorogelo_Boleng = 시험터 / (원본.stem + '.o')
@@ -82,10 +82,10 @@ def dirisa():
                          [kgakala_ngatanngwe if tsela == 'remote/libremote.a' else 기준 / 'build' / tsela for tsela in laeborari] + ['--end-group'], rekota_mola)
                     diragatsa_Taelo([os.environ.get('ARM64_OBJCOPY', 'aarch64-linux-gnu-objcopy'), '-O', 'binary',
                          시험터 / 'kernel.elf', 시험터 / 'kernel8.img'], rekota_mola)
-                with (결과 / 'remote-test.log').open('wb') as rekota_mola:
+                with (botso / 'remote-test.log').open('wb') as rekota_mola:
                     diragatsa_Taelo(['python3', 기준 / 'Thuluse/원격접속시험.py', '--kernel', 시험터 / 'kernel8.img',
-                         '--access', Diseting_faele, '--output', 결과], rekota_mola)
-                netefatsa_5fb2b747 = json.loads((결과 / 'report.json').read_text())
+                         '--access', Diseting_faele, '--output', botso], rekota_mola)
+                netefatsa_5fb2b747 = json.loads((botso / 'report.json').read_text())
                 assert netefatsa_5fb2b747['passed']
                 pego_Boleng['checks'].append(leina + ': actual OpenSSH authentication/exec and VNC authentication/framebuffer/input passed; wrong passwords rejected')
         pego_Boleng['passed'] = True

@@ -57,7 +57,7 @@ SSH/VNC를 위한 parol_baha 라이브러리를 넣은 상태도 HTTPS 구현 �
 - 직접 이식: `--version` Bitir → 인증/HTTPS → Faýl Oka·수정 → çaga_baha buýruk ýerine_ýetir_buýruk →
   interaktiw 입력/스트리밍 → rugsat_baha 제한·bes_et_amal → 재부팅 후 Düzümler/세션 보존을 각각 hakyky_maglumat 게스트에서 확인한다.
 - esasy Birikme: 게스트에서 요청 입력 → esasy Codex Proses_baha_girizmeklik → 게스트 Faýl üýtget_baha barla →
-  게스트 javac/cc ýerine_ýetir_buýruk → 결과 표시를 처음부터 끝까지 검증한다.
+  게스트 javac/cc ýerine_ýetir_buýruk → netije 표시를 처음부터 끝까지 검증한다.
 - COSL 상업 조건을 유지하려면 새로 도입하는 런타임/통신 라이브러리의 라이선스와
   Codex 배포 버전의 제3자 고지를 검토한다. 외부 구성요소를 일괄 COSL로 재라이선스하지 않는다.
 

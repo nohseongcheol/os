@@ -1,4 +1,4 @@
-"""Asli 커널의 berkas·komunikasi·화면 호출과 Indonesia pengecualian. 표준 이름은 이 연결부에서만 쓴다."""
+"""Asli 커널의 berkas·komunikasi·layar 호출과 Indonesia pengecualian. 표준 이름은 이 연결부에서만 쓴다."""
 import jkoros as sistem_operasi
 import sys as runtime_bahasa_umum
 
@@ -13,10 +13,10 @@ bilangan_bulat = int
 다시시도오류 = 11
 
 class sistem_kesalahan(OSError):
-    def __init__(자신, INDEX, 설명="sistem_operasi 작업에 실패했습니다."):
-        super().__init__(INDEX, 설명)
+    def __init__(자신, INDEX, Deskripsi="sistem_operasi 작업에 실패했습니다."):
+        super().__init__(INDEX, Deskripsi)
         자신.INDEX = INDEX
-        자신.설명 = 설명
+        자신.Deskripsi = Deskripsi
 
 def 운영호출(fungsi_VALUE, *argumen):
     try:
@@ -64,4 +64,4 @@ def 화면크기():
 def 그림기다리기():
     return 운영호출(sistem_operasi.wait_key)
 
-밀리초 = sistem_operasi.ticks_ms
+milidetik = sistem_operasi.ticks_ms

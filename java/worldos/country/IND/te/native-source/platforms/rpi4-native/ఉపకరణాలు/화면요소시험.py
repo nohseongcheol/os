@@ -7,7 +7,7 @@ from అమలు_చేయి_ఆదేశం import ప్రొజెక్�
 def నడుపుము():
     గమ్యం_మూల్యం_స్థాయి=ప్రొజెక్ట్_మూలం/'build/verification/swing';గమ్యం_మూల్యం_స్థాయి.mkdir(parents=True,exist_ok=True)
     తరగతి_పథం=ప్రొజెక్ట్_మూలం/'build/verification/new-java';తరగతి_పథం.mkdir(parents=True,exist_ok=True)
-    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(ప్రొజెక్ట్_మూలం/'dist/jkoros-native-korean.jar'),'-d',str(తరగతి_పథం),str(ప్రొజెక్ట్_మూలం/'시험/자바/스윙시험.java'),str(ప్రొజెక్ట్_మూలం/'시험/자바/한글창시험.java')])
+    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(ప్రొజెక్ట్_మూలం/'dist/jkoros-native-korean.jar'),'-d',str(తరగతి_పథం),str(ప్రొజెక్ట్_మూలం/'시험/జావా/스윙시험.java'),str(ప్రొజెక్ట్_మూలం/'시험/జావా/한글창시험.java')])
     నిర్ధారణ_నివేదిక={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((ప్రొజెక్ట్_మూలం/'build/kernel8.img').read_bytes()).hexdigest()};లాగ్_వరుస=bytearray()
     with tempfile.TemporaryDirectory(prefix='native-windows-') as 작업경로:
         모의제어접속=Path(작업경로)/'qmp.sock'

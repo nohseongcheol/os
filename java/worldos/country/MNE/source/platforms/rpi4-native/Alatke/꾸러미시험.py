@@ -54,9 +54,9 @@ def 빈접속번호():
 def koristiti():
     analizator_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     analizator_48ee4b1b.add_argument('--host-only', action='store_true')
-    인수 = analizator_48ee4b1b.parse_args()
+    Argumenti = analizator_48ee4b1b.parse_args()
     proveriti_host()
-    if 인수.host_only:
+    if Argumenti.host_only:
         return
     KR_putanja = radnja_koren/'build/verification/pip'
     KR_putanja.mkdir(parents=True, exist_ok=True)
@@ -69,7 +69,7 @@ def koristiti():
     실물기록 = json.loads((Skladište_putanja/'micropython-bisect==3.3.3.json').read_text())
     assert 실물기록['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for ime, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,SECOND_operand):\n return 가+SECOND_operand\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import crni_znak_plus\n', '검증꾸러미/계산.py': 'def crni_znak_plus(가,SECOND_operand):\n return 가+SECOND_operand\n'}),
             ('jkoros-space', {'space%d.py' % 수: 'VALUE=1\n' for 수 in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         podaci = 시험휠(ime, 파일들)
@@ -120,7 +120,7 @@ def koristiti():
         Izvrši_komanda('python -m pip list', 'micropython-bisect 3.3.3')
         Izvrši_komanda('pip install micropython-bisect==3.3.3 --port '+str(broj_porta), '이미 설치됨:')
         Izvrši_komanda('pip install jkoros-fixture==1.0 --port '+str(broj_porta), 'instaliraj_VALUE 완료: jkoros-fixture')
-        Izvrši_komanda('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        Izvrši_komanda('python -c \'from 검증꾸러미 import crni_znak_plus; print(crni_znak_plus(20,22))\'', '\n42\n')
         Izvrši_komanda('pip install jkoros-syntax==1.0 --port '+str(broj_porta), 'komplet greška:', 1)
         Izvrši_komanda('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 greška 보존")\'', '구문 greška 보존')
         Otprema_Datoteke('공간시험.py', (radnja_koren/'시험/PYTHON/꾸러미공간시험.py').read_bytes())

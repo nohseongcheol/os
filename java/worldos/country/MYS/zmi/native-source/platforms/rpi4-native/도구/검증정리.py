@@ -53,7 +53,7 @@ def 시작():
     if sorted(해상도검사['resolutions']) != [[640,480], [1280,720], [1920,1080]]:
         raise SystemExit('640×480, 1280×720, 1920×1080 실제 화면 시험 필요')
     if 자바검사['korean_library_sha256'] != 해시(기준/'dist/jkoros-native-korean.jar'):
-        raise SystemExit('자바 시험 뒤 라이브러리가 바뀌었습니다.')
+        raise SystemExit('Java 시험 뒤 라이브러리가 바뀌었습니다.')
     for 이름 in ('한국어통신시험','한국어예외시험'):
         if not any(항목['name']==이름 and 항목.get('openjdk_output_equal') for 항목 in 자바검사['tests']):
             raise SystemExit('OpenJDK 대조 시험 필요: '+이름)
@@ -70,14 +70,14 @@ def 시작():
         부팅설정 = 꾸러미.read('config.txt')
         for 이름, 크기 in zip(('width', 'height'), 명세['framebuffer_resolution']):
             if 'framebuffer_'+이름+'='+str(크기) not in 부팅설정.decode().splitlines():
-                raise SystemExit('부팅 ZIP 화면 설정 불일치')
+                raise SystemExit('부팅 ZIP 화면 Totapan 불일치')
     with tempfile.TemporaryDirectory(prefix='release-check-', dir=str(기준/'build')) as 임시:
         복사본 = Path(임시)/'kernel8.img'
         subprocess.check_call(['mcopy','-i',str(기준/'dist/jkoros-native-rpi4.img')+'@@1048576','::/kernel8.img',str(복사본)])
         if 해시(복사본) != 커널해시: raise SystemExit('SD 영상 커널 불일치')
         설정복사 = Path(임시)/'config.txt'
         subprocess.check_call(['mcopy','-i',str(기준/'dist/jkoros-native-rpi4.img')+'@@1048576','::/config.txt',str(설정복사)])
-        if 설정복사.read_bytes() != 부팅설정: raise SystemExit('SD 영상과 ZIP 화면 설정 불일치')
+        if 설정복사.read_bytes() != 부팅설정: raise SystemExit('SD 영상과 ZIP 화면 Totapan 불일치')
     기록 = {'passed': True, 'verified_at_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
             'target': 'own Java AOT kernel, Raspberry Pi 4 ARM64', 'kernel_sha256': 커널해시,
             'linux_kernel_loaded': False, 'physical_board_tested': False,

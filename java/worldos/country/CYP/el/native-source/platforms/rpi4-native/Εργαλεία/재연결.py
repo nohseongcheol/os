@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""배포 묶음에서 libassh/TinyCC를 교체하고 ίδιο 커널을 δοκιμάζω_ξανά_τιμή 연결한다."""
+"""Κατανομή 묶음에서 libassh/TinyCC를 교체하고 ίδιο 커널을 δοκιμάζω_ξανά_τιμή 연결한다."""
 import argparse
 import hashlib
 import json
@@ -19,7 +19,7 @@ def εκτελώ_εντολή(λέξη_μήνυμα):
 def Εκτέλεση_2():
     ανάλυση_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     ανάλυση_48ee4b1b.add_argument('--verify', action='store_true', help='원래 이미지와 동일한 SHA256인지 επαληθεύω')
-    ανάλυση_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a χρήση_τιμή')
+    ανάλυση_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 Τροποποίηση·컴파일한 libassh.a χρήση_τιμή')
     ανάλυση_48ee4b1b.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 δοκιμάζω_ξανά_τιμή 컴파일하고 커널에 탑재')
     ανάλυση_48ee4b1b.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
     Παράμετροι = ανάλυση_48ee4b1b.parse_args()
@@ -50,15 +50,15 @@ def Εκτέλεση_2():
     if Παράμετροι.tinycc:
         if not Παράμετροι.sdk:
             ανάλυση_48ee4b1b.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = Παράμετροι.sdk.resolve()
-        산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
-        if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
+        ανάπτυξη = Παράμετροι.sdk.resolve()
+        산술 = sorted((ανάπτυξη / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
+        if not 산술 or not (ανάπτυξη / 'usr/include/stdio.h').is_file():
             ανάλυση_48ee4b1b.error('SDK must contain ARM64 musl headers and libgcc.a')
         설정시 = [επιλογή_τιμή for επιλογή_τιμή in Ρυθμίσεις if επιλογή_τιμή != '-mgeneral-regs-only']
         προορισμός_τιμή = 새묶음 / 'πρόγραμμα_μεταγλώττισης_εργαλείο.o'
         εκτελώ_εντολή([πρόγραμμα_μεταγλώττισης_εργαλείο] + 설정시 + ['-ffunction-sections', '-fdata-sections',
              '-I', έργο_ρίζα / 'Ταχυδρομικός_κώδικας_πρόγραμμα_μεταγλώττισης', '-I', έργο_ρίζα / 'vendor/tinycc', '-I', έργο_ρίζα / 'χρήστης',
-             '-I', δομή_Σύστημα / 'ccompiler', '-isystem', 개발 / 'usr/include', '-c', έργο_ρίζα / 'Ταχυδρομικός_κώδικας_πρόγραμμα_μεταγλώττισης/πρόγραμμα_μεταγλώττισης_εργαλείο.c', '-o', προορισμός_τιμή])
+             '-I', δομή_Σύστημα / 'ccompiler', '-isystem', ανάπτυξη / 'usr/include', '-c', έργο_ρίζα / 'Ταχυδρομικός_κώδικας_πρόγραμμα_μεταγλώττισης/πρόγραμμα_μεταγλώττισης_εργαλείο.c', '-o', προορισμός_τιμή])
         εκτελώ_εντολή([Σύνδεση_99e0bece, '--gc-sections', '-T', έργο_ρίζα / 'χρήστης/συνδέω_Διάταξη.ld', '-z', 'max-page-size=4096',
              '-o', δομή_Σύστημα / 'user/cc.elf', δομή_Σύστημα / 'user/start.o', δομή_Σύστημα / 'user/runtime.o', προορισμός_τιμή] +
              [δομή_Σύστημα / 'ccompiler' / (Όνομα + '.o') for Όνομα in ('περιβάλλον_εκτέλεσης_στήριγμα', 'Εκτέλεση_2', '미리번역', 'επιστρέφω_γέφυρα')] +

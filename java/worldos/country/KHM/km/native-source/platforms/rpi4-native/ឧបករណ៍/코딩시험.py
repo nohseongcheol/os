@@ -25,9 +25,9 @@ def រត់():
             អនុវត្ត_ពាក្យបញ្ជា('korean-'+뒷부분,실행파일,[],'posix-kor 호출')
         실행파일=ការវាស់វែង_ទិន្នន័យ/'ស្ទ្រីម_តំលៃ.elf'
         subprocess.check_call(['python3',str(개발꾸러미/'compile.py'),str(개발꾸러미/'examples/ស្ទ្រីម_តំលៃ.c'),'-o',str(실행파일)])
-        អនុវត្ត_ពាក្យបញ្ជា('c-stream-queues',실행파일,[],'C posix-kor 연결형 통신 PASS')
-        អនុវត្ត_ពាក្យបញ្ជា('korean-python',បញ្ចាំង_ឬស/'예제/한글코딩/인사.py',['--include',str(បញ្ចាំង_ឬស/'예제/한글코딩/한국어.py')],'안녕하세요 누리')
-        អនុវត្ត_ពាក្យបញ្ជា('guest-korean-javac',បញ្ចាំង_ឬស/'예제/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
+        អនុវត្ត_ពាក្យបញ្ជា('c-stream-queues',실행파일,[],'C posix-kor 연결형 គមនាគមន៍ PASS')
+        អនុវត្ត_ពាក្យបញ្ជា('korean-python',បញ្ចាំង_ឬស/'ឧទាហរណ៍/한글코딩/인사.py',['--include',str(បញ្ចាំង_ឬស/'ឧទាហរណ៍/한글코딩/한국어.py')],'안녕하세요 누리')
+        អនុវត្ត_ពាក្យបញ្ជា('guest-korean-javac',បញ្ចាំង_ឬស/'ឧទាហរណ៍/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
         សុពលភាព_រាយការណ៍['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(ការវាស់វែង_ទិន្នន័យ/'report.json').write_text(json.dumps(សុពលភាព_រាយការណ៍,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':រត់()

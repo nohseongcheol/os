@@ -21,7 +21,7 @@ static uint32_t 가득참(void){uint32_t x_koordinatasy=절반값();return x_koo
 static int Ýunikod_baha(unsigned 순번,const char*setir_maglumat){return 순번>0&&순번<상수모음&&Taglar_Sanaw[순번]==1&&strlen(setir_maglumat)==둘째값[순번]&&!memcmp(maglumat+첫째값[순번],setir_maglumat,둘째값[순번]);}
 static int 같음(unsigned x_koordinatasy,unsigned 세로좌표){return x_koordinatasy>0&&x_koordinatasy<상수모음&&세로좌표>0&&세로좌표<상수모음&&Taglar_Sanaw[x_koordinatasy]==1&&Taglar_Sanaw[세로좌표]==1&&둘째값[x_koordinatasy]==둘째값[세로좌표]&&!memcmp(maglumat+첫째값[x_koordinatasy],maglumat+첫째값[세로좌표],둘째값[x_koordinatasy]);}
 static void 내보내기(const char*faýl_girizmeklik,...){if(잘못됨)return;va_list argument_ARRAY;va_start(argument_ARRAY,faýl_girizmeklik);int 개수=vsnprintf(Metin+tekst_ölçegi,sizeof(Metin)-tekst_ölçegi,faýl_girizmeklik,argument_ARRAY);va_end(argument_ARRAY);if(개수<0||(unsigned)개수>=sizeof(Metin)-tekst_ölçegi){잘못됨=1;return;}tekst_ölçegi+=개수;}
-static int 서술자(unsigned tanaýjy_baha,int*결과){
+static int 서술자(unsigned tanaýjy_baha,int*netije){
     if(tanaýjy_baha<1||tanaýjy_baha>=상수모음||Taglar_Sanaw[tanaýjy_baha]!=1)return -1;unsigned 자료위치=첫째값[tanaýjy_baha],tamamla_Süýşüriş=자료위치+둘째값[tanaýjy_baha];if(자료위치>=tamamla_Süýşüriş||maglumat[자료위치++]!='(')return -1;int 항목수=0;
     while(자료위치<tamamla_Süýşüriş&&maglumat[자료위치]!=')'){
         unsigned nyşanyň_kody=maglumat[자료위치++];while(nyşanyň_kody=='['&&자료위치<tamamla_Süýşüriş)nyşanyň_kody=maglumat[자료위치++];
@@ -29,12 +29,12 @@ static int 서술자(unsigned tanaýjy_baha,int*결과){
         else if(nyşanyň_kody!='I'&&nyşanyň_kody!='Z'&&nyşanyň_kody!='B'&&nyşanyň_kody!='C'&&nyşanyň_kody!='S')return -1;
         if(++항목수>16)return -1;
     }
-    if(자료위치+1>=tamamla_Süýşüriş||maglumat[자료위치++]!=')')return -1;*결과=maglumat[자료위치]=='V'?0:1;
+    if(자료위치+1>=tamamla_Süýşüriş||maglumat[자료위치++]!=')')return -1;*netije=maglumat[자료위치]=='V'?0:1;
     if(maglumat[자료위치]=='J'||maglumat[자료위치]=='D'||maglumat[자료위치]=='F')return -1;return 항목수;
 }
 static void 속성들(void){unsigned 개수=절반값();for(unsigned 순번=0;순번<개수&&!잘못됨;순번++){절반값();unsigned Ululyk=가득참();가져오기(Ululyk);}}
 static int 해석하기(void){
-    if(가득참()!=0xcafebabe)return -1;unsigned kämillik_ýaşyna_ýetmedik_wersiýa=절반값(),판번호=절반값();if(kämillik_ýaşyna_ýetmedik_wersiýa||판번호<45||판번호>52)return -1;
+    if(가득참()!=0xcafebabe)return -1;unsigned kämillik_ýaşyna_ýetmedik_wersiýa=절반값(),Wersiýa=절반값();if(kämillik_ýaşyna_ýetmedik_wersiýa||Wersiýa<45||Wersiýa>52)return -1;
     상수모음=절반값();if(상수모음<1||상수모음>512)return -1;
     for(unsigned 순번=1;순번<상수모음&&!잘못됨;순번++){
         Taglar_Sanaw[순번]=baýt_maglumat();switch(Taglar_Sanaw[순번]){
@@ -79,12 +79,12 @@ static void hemişelik_baha(unsigned tanaýjy_baha){
 }
 static void 호출(unsigned tanaýjy_baha,int hyýaly_Jaň){
     if(tanaýjy_baha<1||tanaýjy_baha>=상수모음||(Taglar_Sanaw[tanaýjy_baha]!=10&&Taglar_Sanaw[tanaýjy_baha]!=11)||첫째값[tanaýjy_baha]<1||첫째값[tanaýjy_baha]>=상수모음||Taglar_Sanaw[첫째값[tanaýjy_baha]]!=7||둘째값[tanaýjy_baha]<1||둘째값[tanaýjy_baha]>=상수모음||Taglar_Sanaw[둘째값[tanaýjy_baha]]!=12){잘못됨=1;return;}
-    unsigned eýe_obýekt=첫째값[첫째값[tanaýjy_baha]],Ad=첫째값[둘째값[tanaýjy_baha]],서술값=둘째값[둘째값[tanaýjy_baha]];int 결과=0,개수=서술자(서술값,&결과);if(개수<0){잘못됨=1;return;}
+    unsigned eýe_obýekt=첫째값[첫째값[tanaýjy_baha]],Ad=첫째값[둘째값[tanaýjy_baha]],서술값=둘째값[둘째값[tanaýjy_baha]];int netije=0,개수=서술자(서술값,&netije);if(개수<0){잘못됨=1;return;}
     for(int 순번=개수;순번>0;순번--)내보내기("x[%d]=Q();",순번-1);if(hyýaly_Jaň)내보내기("Q();");
     if(!hyýaly_Jaň&&같음(eýe_obýekt,첫째값[현재클래스])){
         unsigned topar_ölçegi_üýtget=0;for(;topar_ölçegi_üýtget<메소드개수;topar_ölçegi_üýtget++)if(같음(Ad,메소드목록[topar_ölçegi_üýtget].Ad)&&같음(서술값,메소드목록[topar_ölçegi_üýtget].서술값))break;
         if(topar_ölçegi_üýtget==메소드개수||!(메소드목록[topar_ölçegi_üýtget].설정비트&8)){잘못됨=1;return;}
-        if(결과)내보내기("P(");내보내기("m%u(",topar_ölçegi_üýtget);for(int 순번=0;순번<개수;순번++)내보내기(순번?",x[%d]":"x[%d]",순번);내보내기(결과?"));":" );");return;
+        if(netije)내보내기("P(");내보내기("m%u(",topar_ölçegi_üýtget);for(int 순번=0;순번<개수;순번++)내보내기(순번?",x[%d]":"x[%d]",순번);내보내기(netije?"));":" );");return;
     }
     if((hyýaly_Jaň&&Ýunikod_baha(eýe_obýekt,"java/io/PrintStream")&& (Ýunikod_baha(Ad,"print")||Ýunikod_baha(Ad,"println")))||(!hyýaly_Jaň&&Ýunikod_baha(eýe_obýekt,"한국어/자체/출력"))){
         if(Ýunikod_baha(서술값,"(I)V")&&(Ýunikod_baha(Ad,"print")||Ýunikod_baha(Ad,"println")||Ýunikod_baha(Ad,"수쓰기"))){내보내기("jprint(x[0],1,%d);",Ýunikod_baha(Ad,"print")?0:1);return;}
@@ -98,7 +98,7 @@ static void 호출(unsigned tanaýjy_baha,int hyýaly_Jaň){
     잘못됨=1;
 }
 static void düz_usul(unsigned 색인){
-    usul_girizmeklik*topar_ölçegi_üýtget=메소드목록+색인;if(Ýunikod_baha(topar_ölçegi_üýtget->Ad,"<init>"))return;int 결과,개수=서술자(topar_ölçegi_üýtget->서술값,&결과);if(개수<0){잘못됨=1;return;}
+    usul_girizmeklik*topar_ölçegi_üýtget=메소드목록+색인;if(Ýunikod_baha(topar_ölçegi_üýtget->Ad,"<init>"))return;int netije,개수=서술자(topar_ölçegi_üýtget->서술값,&netije);if(개수<0){잘못됨=1;return;}
     내보내기("static W m%u(",색인);for(int 순번=0;순번<개수;순번++)내보내기(순번?",W a%d":"W a%d",순번);if(!개수)내보내기("void");
     if((unsigned)개수>topar_ölçegi_üýtget->지역변수들){잘못됨=1;return;}
     내보내기("){W v[%u]={0},s[128],x[16];int sp=0;W q,r;\n",topar_ölçegi_üýtget->지역변수들?topar_ölçegi_üýtget->지역변수들:1);for(int 순번=0;순번<개수;순번++)내보내기("v[%d]=a%d;",순번,순번);
@@ -147,7 +147,7 @@ static unsigned setir_sapak(unsigned *자료위치,unsigned tamamla_Süýşüri�
     if(nyşanyň_kody<128)return nyşanyň_kody;
     unsigned 개수=nyşanyň_kody>=0xc0&&nyşanyň_kody<=0xdf?1:nyşanyň_kody>=0xe0&&nyşanyň_kody<=0xef?2:3;
     if(개수==3||개수>tamamla_Süýşüriş-*자료위치){잘못됨=1;return 0;}unsigned baha=nyşanyň_kody&((1u<<(6-개수))-1);
-    for(unsigned 순번=0;순번<개수;순번++){unsigned 다음=maglumat[(*자료위치)++];if((다음&0xc0)!=0x80)잘못됨=1;baha=baha<<6|(다음&63);}
+    for(unsigned 순번=0;순번<개수;순번++){unsigned Indiki=maglumat[(*자료위치)++];if((Indiki&0xc0)!=0x80)잘못됨=1;baha=baha<<6|(Indiki&63);}
     if((개수==1&&baha<128&&baha!=0)||(개수==2&&baha<2048))잘못됨=1;return baha;
 }
 static void setir_hemişelik(unsigned tanaýjy_baha){
@@ -173,7 +173,7 @@ const char *자바미리번역원문(const char*Ad){
     if(잘못됨)return 0;
     int girizmeklik_utuk=-1,초기값=-1;
     for(unsigned 순번=0;순번<메소드개수;순번++)if(!Ýunikod_baha(메소드목록[순번].Ad,"<init>")){
-        int 결과,항목수=서술자(메소드목록[순번].서술값,&결과);if(항목수<0)return 0;내보내기("static W m%u(",순번);for(int 안쪽순번=0;안쪽순번<항목수;안쪽순번++)내보내기(안쪽순번?",W":"W");if(!항목수)내보내기("void");내보내기(");\n");
+        int netije,항목수=서술자(메소드목록[순번].서술값,&netije);if(항목수<0)return 0;내보내기("static W m%u(",순번);for(int 안쪽순번=0;안쪽순번<항목수;안쪽순번++)내보내기(안쪽순번?",W":"W");if(!항목수)내보내기("void");내보내기(");\n");
         if(Ýunikod_baha(메소드목록[순번].Ad,"main")&&Ýunikod_baha(메소드목록[순번].서술값,"([Ljava/lang/String;)V")&&(메소드목록[순번].설정비트&9)==9)girizmeklik_utuk=순번;
         if(Ýunikod_baha(메소드목록[순번].Ad,"<clinit>"))초기값=순번;
     }
@@ -186,3 +186,5 @@ const char *자바미리번역원문(const char*Ad){
     if(초기값>=0)내보내기("m%d();",초기값);내보내기("m%d((W)a);return 0;}\n",girizmeklik_utuk);
     return 잘못됨?0:Metin;
 }
+
+extern __typeof__(자바미리번역원문) jaot_source __attribute__((alias("자바미리번역원문")));

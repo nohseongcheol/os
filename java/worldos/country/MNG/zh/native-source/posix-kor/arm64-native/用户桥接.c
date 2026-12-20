@@ -5,31 +5,31 @@
 static int 错误代码;
 int *pk_errno_location(void) { return &错误代码; }
 static intptr_t 已检查(intptr_t 结果) { if (结果 < 0) { 错误代码 = -结果; return -1; } return 结果; }
-int pk_open(const char *path, int flags, ...) { return 已检查(用户调用(3, (uintptr_t)path, flags, 0, 0, 0, 0)); }
-输入输出结果类型 pk_read(int fd, void *p, size_t n) { return 已检查(用户调用(2, fd, (uintptr_t)p, n, 0, 0, 0)); }
-输入输出结果类型 pk_write(int fd, const void *p, size_t n) { return 已检查(用户调用(1, fd, (uintptr_t)p, n, 0, 0, 0)); }
-int pk_close(int fd) { return 已检查(用户调用(4, fd, 0, 0, 0, 0, 0)); }
-文件偏移类型 pk_lseek(int fd, 文件偏移类型 offset, int origin) { return 已检查(用户调用(5, fd, offset, origin, 0, 0, 0)); }
-int pk_unlink(const char *path) { return 已检查(用户调用(11, (uintptr_t)path, 0, 0, 0, 0, 0)); }
-int pk_ftruncate(int fd, 文件偏移类型 size) { return 已检查(用户调用(10, fd, size, 0, 0, 0, 0)); }
-int pk_fsync(int fd) { return 已检查(用户调用(12, fd, 0, 0, 0, 0, 0)); }
-int pk_size(int fd) { return 已检查(用户调用(9, fd, 0, 0, 0, 0, 0)); }
-int pk_socket(int domain, int type, int protocol) { return 已检查(用户调用(32, domain, type, protocol, 0, 0, 0)); }
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length) {
-    return 已检查(用户调用(33, fd, (uintptr_t)address, length, 0, 0, 0));
+int pk_open(const char *路径, int 打开设置, ...) { return 已检查(用户调用(3, (uintptr_t)路径, 打开设置, 0, 0, 0, 0)); }
+输入输出结果类型 pk_read(int 文件描述符, void *数据位置, size_t n) { return 已检查(用户调用(2, 文件描述符, (uintptr_t)数据位置, n, 0, 0, 0)); }
+输入输出结果类型 pk_write(int 文件描述符, const void *数据位置, size_t n) { return 已检查(用户调用(1, 文件描述符, (uintptr_t)数据位置, n, 0, 0, 0)); }
+int pk_close(int 文件描述符) { return 已检查(用户调用(4, 文件描述符, 0, 0, 0, 0, 0)); }
+文件偏移类型 pk_lseek(int 文件描述符, 文件偏移类型 偏移值, int 寻道原点) { return 已检查(用户调用(5, 文件描述符, 偏移值, 寻道原点, 0, 0, 0)); }
+int pk_unlink(const char *路径) { return 已检查(用户调用(11, (uintptr_t)路径, 0, 0, 0, 0, 0)); }
+int pk_ftruncate(int 文件描述符, 文件偏移类型 大小) { return 已检查(用户调用(10, 文件描述符, 大小, 0, 0, 0, 0)); }
+int pk_fsync(int 文件描述符) { return 已检查(用户调用(12, 文件描述符, 0, 0, 0, 0, 0)); }
+int pk_size(int 文件描述符) { return 已检查(用户调用(9, 文件描述符, 0, 0, 0, 0, 0)); }
+int pk_socket(int 地址族, int 通信模式, int 传送协议) { return 已检查(用户调用(32, 地址族, 通信模式, 传送协议, 0, 0, 0)); }
+int pk_bind(int 文件描述符, const struct pk_sockaddr *地址, pk_socklen_t 长度) {
+    return 已检查(用户调用(33, 文件描述符, (uintptr_t)地址, 长度, 0, 0, 0));
 }
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length) {
-    return 已检查(用户调用(34, fd, (uintptr_t)buffer, count, flags, (uintptr_t)address, length));
+intptr_t pk_sendto(int 文件描述符, const void *数据, size_t 字节个数, int 设置, const struct pk_sockaddr *地址, pk_socklen_t 长度) {
+    return 已检查(用户调用(34, 文件描述符, (uintptr_t)数据, 字节个数, 设置, (uintptr_t)地址, 长度));
 }
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length) {
-    return 已检查(用户调用(35, fd, (uintptr_t)buffer, count, flags, (uintptr_t)address, (uintptr_t)length));
+intptr_t pk_recvfrom(int 文件描述符, void *数据, size_t 字节个数, int 设置, struct pk_sockaddr *地址, pk_socklen_t *长度) {
+    return 已检查(用户调用(35, 文件描述符, (uintptr_t)数据, 字节个数, 设置, (uintptr_t)地址, (uintptr_t)长度));
 }
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length) {
-    return 已检查(用户调用(36, fd, (uintptr_t)address, (uintptr_t)length, 0, 0, 0));
+int pk_getsockname(int 文件描述符, struct pk_sockaddr *地址, pk_socklen_t *长度) {
+    return 已检查(用户调用(36, 文件描述符, (uintptr_t)地址, (uintptr_t)长度, 0, 0, 0));
 }
-int pk_connect(int fd,const struct pk_sockaddr *address,pk_socklen_t length){return 已检查(用户调用(37,fd,(uintptr_t)address,length,0,0,0));}
-int pk_listen(int fd,int backlog){return 已检查(用户调用(38,fd,backlog,0,0,0,0));}
-int pk_accept(int fd,struct pk_sockaddr *address,pk_socklen_t *length){return 已检查(用户调用(39,fd,(uintptr_t)address,(uintptr_t)length,0,0,0));}
+int pk_connect(int 文件描述符,const struct pk_sockaddr *地址,pk_socklen_t 长度){return 已检查(用户调用(37,文件描述符,(uintptr_t)地址,长度,0,0,0));}
+int pk_listen(int 文件描述符,int 等待中个数){return 已检查(用户调用(38,文件描述符,等待中个数,0,0,0,0));}
+int pk_accept(int 文件描述符,struct pk_sockaddr *地址,pk_socklen_t *长度){return 已检查(用户调用(39,文件描述符,(uintptr_t)地址,(uintptr_t)长度,0,0,0));}
 
 /* 中文 공개 함수의 实际数据 EL0 实现. 구조체는 SVC에서 复制值·검증한다. */
 int 创建端点(int 地址族,int 通信模式,int 传送协议) {

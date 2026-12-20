@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""faktiki_verilənlər raspi4b 부팅, UART 입력, 재실행, framebuffer 픽셀을 검사한다."""
+"""faktiki_verilənlər raspi4b 부팅, UART giriş, 재실행, framebuffer 픽셀을 검사한다."""
 import hashlib
 import json
 from pathlib import Path
@@ -192,9 +192,9 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             örtük('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             rəsm_yol = 출력결과 / 'java-framebuffer'; rəsm_yol.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(Project_kök / 'dist/jkoros-native-korean.jar'), '-d', str(rəsm_yol), str(Project_kök / '시험/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(Project_kök / 'dist/jkoros-native-korean.jar'), '-d', str(rəsm_yol), str(Project_kök / '시험/Java/화면시험.java')])
             Upload_Fayllar('화면시험.class', (rəsm_yol / '화면시험.class').read_bytes())
-            örtük('java 화면시험', ['화면 klip 거부', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
+            örtük('java 화면시험', ['ekran klip 거부', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             örtük('rm 화면시험.class', [])
             with socket.socket(socket.AF_UNIX) as müştəri:
                 müştəri.settimeout(10)

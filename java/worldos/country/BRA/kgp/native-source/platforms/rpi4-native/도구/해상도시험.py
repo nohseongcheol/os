@@ -92,7 +92,7 @@ def 해상도시험(너비, 높이, 결과경로):
         원격.sendall(b'\0\0\0\0'+struct.pack('>BBBBHHHBBB3x', 32, 24, 0, 1, 255, 255, 255, 16, 8, 0))
         원격.sendall(struct.pack('>BBHi', 2, 0, 1, 0))
         화소확인((너비-1, 높이-1), (24, 32, 48))
-        # 화면 오른쪽 아래까지 이동한다. 이전 640×480 경계 밖에서 X를 누른다.
+        # 화면 pɛ̃ŋ_ya 아래까지 이동한다. 이전 640×480 경계 밖에서 X를 누른다.
         가리키기(40, 60, 1); 가리키기(너비-568+28, 높이-360+12, 1); 가리키기(너비-568+28, 높이-360+12, 0)
         화소확인((너비-568, 높이-360), (32, 80, 144))
         시작 = len(기록); 클릭(너비-20, 높이-345); 기다리기(b'TERMINAL FOCUS 1', 시작)
@@ -205,7 +205,7 @@ def 시작():
         for 잘못된값 in ('0x0', '639x480', '1920x1081', '1921x1080', '1920*1080'):
             결과 = subprocess.run(['python3', str(기준/'도구/실행.py'), '--resolution', 잘못된값], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
             assert 결과.returncode == 2 and b'--resolution' in 결과.stderr
-        subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(결과경로), str(기준/'시험/자바/스윙시험.java')])
+        subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(결과경로), str(기준/'시험/Java/스윙시험.java')])
         for 너비, 높이 in ((1920,1080), (1280,720), (640,480)):
             해상도시험(너비, 높이, 결과경로); 기록['resolutions'].append([너비, 높이])
         기록.update(passed=True, linux_loaded=False, physical_board_tested=False,

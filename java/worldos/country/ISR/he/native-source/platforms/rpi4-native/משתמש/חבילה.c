@@ -9,7 +9,7 @@ static char ערך_כיתה[256];
 static unsigned 두바이트읽기(unsigned נוכחי_עמדה) { return ארכיון[נוכחי_עמדה] | ארכיון[נוכחי_עמדה+1] << 8; }
 static uint32_t 네바이트읽기(unsigned נוכחי_עמדה) { return 두바이트읽기(נוכחי_עמדה) | (uint32_t)두바이트읽기(נוכחי_עמדה+2) << 16; }
 static int לגזור(unsigned נוכחי_עמדה, unsigned 개수, unsigned 한도) { return נוכחי_עמדה <= 한도 && 개수 <= 한도-נוכחי_עמדה; }
-static size_t 길이(const char *מחרוזת_נתונים) { size_t 개수=0; while(מחרוזת_נתונים[개수]) 개수++; return 개수; }
+static size_t אורך(const char *מחרוזת_נתונים) { size_t 개수=0; while(מחרוזת_נתונים[개수]) 개수++; return 개수; }
 static int 같음(const unsigned char *첫째값, const unsigned char *둘째값, unsigned 개수) { for(unsigned 순번=0;순번<개수;순번++)if(첫째값[순번]!=둘째값[순번])return 0;return 1; }
 static int קובץ_סיים_שיחה(void *미사용값) { (void)미사용값; return -1; }
 static int תכונה_נתונים(const char *שורה,unsigned 사용량,int *진입점있음) {
@@ -45,7 +45,7 @@ static int חבר(unsigned נוכחי_עמדה, unsigned char *תוצאה_נתו
     return לשחרר_גודל;
 }
 int 꾸러미읽기(const char *שם, unsigned char *תוצאה_נתונים, unsigned מאגר_קיבולת) {
-    if(!항목들)return -2;unsigned 개수=길이(שם),נוכחי_עמדה=중앙목록;
+    if(!항목들)return -2;unsigned 개수=אורך(שם),נוכחי_עמדה=중앙목록;
     for(unsigned 순번=0;순번<항목들;순번++) {
         unsigned 이름길이=두바이트읽기(נוכחי_עמדה+28);
         if(이름길이==개수 && 같음(ארכיון+נוכחי_עמדה+46,(const unsigned char*)שם,개수))return חבר(נוכחי_עמדה,תוצאה_נתונים,מאגר_קיבולת);
@@ -94,3 +94,7 @@ int 꾸러미열기(const char *קובץ_ערך_שם) {
     int תוצאה=תכונה_נתונים(논리크기,사용량,&진입점있음);if(תוצאה)return תוצאה;
     return 진입점있음?0:-8;
 }
+
+extern __typeof__(꾸러미열기) jar_open __attribute__((alias("꾸러미열기")));
+extern __typeof__(꾸러미읽기) jar_read __attribute__((alias("꾸러미읽기")));
+extern __typeof__(꾸러미진입클래스) jar_main __attribute__((alias("꾸러미진입클래스")));

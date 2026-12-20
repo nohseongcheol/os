@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Noto CJK/DejaVu의 라이선스와 출처를 보존한 고정 폭 터미널 비트맵 생성. 평상시 빌드는 vendor 파일 사용."""
+"""Noto CJK/DejaVu의 라이선스와 출처를 보존한 고정 폭 터미널 비트맵 생성. 평상시 빌드는 vendor Файл 사용."""
 from pathlib import Path
 import hashlib
 import json

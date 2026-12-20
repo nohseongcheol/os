@@ -177,3 +177,6 @@ void xemXétChuyểnGiaoTệp(void) {
     }
     if (đãGửiLờiĐáp == cỡLờiĐáp) { cỡLờiĐáp = đãGửiLờiĐáp = 0; if (chươngTrìnhThoátHẳn) ngắtKếtNối(); }
 }
+
+extern __typeof__(xemXétChuyểnGiaoTệp) ftp_poll __attribute__((alias("xemXétChuyểnGiaoTệp")));
+extern __typeof__(điềuKhiểnChuyểnGiaoTệp) ftp_control __attribute__((alias("điềuKhiểnChuyểnGiaoTệp")));

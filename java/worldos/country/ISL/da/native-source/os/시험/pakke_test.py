@@ -8,7 +8,7 @@ with tempfile.TemporaryDirectory(prefix='jkoros-packet-test-') as 임시:
     mappe_VÆRDI = Path(임시)
     grænse_VÆRDI = mappe_VÆRDI / '시험장치.java'
     grænse_VÆRDI.write_text('''
-class enhed_VÆRDI { static int timestamp_VÆRDI; static int 밀리초() { return timestamp_VÆRDI++; } static void 잠시양보() {} }
+class enhed_VÆRDI { static int timestamp_VÆRDI; static int millisekund() { return timestamp_VÆRDI++; } static void 잠시양보() {} }
 class sms_Terminal { static void Skrive(String VÆRDI) {} static void skrive_tal(int VÆRDI) {} }
 class netværk_driver {
     static int 입출력기준주소 = 1, 송신수, modtage_TÆL;

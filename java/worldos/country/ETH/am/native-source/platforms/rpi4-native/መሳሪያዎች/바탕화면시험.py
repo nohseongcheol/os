@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ትክክለኛ_ውሂብ RFB 클라이언트로 QEMU 창의 한글/ቁልፍ_እሴት/클립보드/마우스와 화면 전송을 검사한다."""
+"""ትክክለኛ_ውሂብ RFB 클라이언트로 QEMU 창의 한글/ቁልፍ_እሴት/클립보드/마우스와 እስክሪን 전송을 검사한다."""
 import hashlib
 import json
 import re
@@ -61,7 +61,7 @@ def ማስኬጃ():
             까지('한글 읽'.encode(),ዝንፍ_እሴት); 까지(b'jkoros-native> ',ዝንፍ_እሴት)
             ዝንፍ_እሴት=len(대화기록); 글자입력('help ko\n')
             까지('한/영 ቁልፍ_እሴት, Shift+Space 또는 F9'.encode(),ዝንፍ_እሴት); 까지(b'jkoros-native> ',ዝንፍ_እሴት)
-            ዝንፍ_እሴት=len(대화기록); 글자입력('clear\necho "VNC 한글 입력 😀"\n'); 까지('VNC 한글 입력 😀\r\n'.encode(),ዝንፍ_እሴት)
+            ዝንፍ_እሴት=len(대화기록); 글자입력('clear\necho "VNC 한글 ማስገቢያ 😀"\n'); 까지('VNC 한글 ማስገቢያ 😀\r\n'.encode(),ዝንፍ_እሴት)
             ዝንፍ_እሴት=len(대화기록); 누름값(0xffe3); 누름값(ord('u')); 누름값(ord('u'),False); 누름값(0xffe3,False); 글자입력('echo CONTROL_OK\n'); 까지(b'\r\nCONTROL_OK\r\n',ዝንፍ_እሴት)
             # A shared clipboard is not a paste command. Require explicit Ctrl+Shift+V.
             ትግበራ_እሴት='echo "ለጥፍ_እሴት 완료"\n'.encode(); ዝንፍ_እሴት=len(대화기록)

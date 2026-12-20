@@ -72,11 +72,11 @@ def সঞ্চালন():
             শ্বেল('echo recovered | wc -c','10\n')
             শ্বেল("python -c 'import jkoros; print(jkoros.read("+'"/작업/এপ্প্_f5044b9b.txt"'+"))'",'456','exit 0')
             শ্বেল('cd /; javac Hello.java','Compiled:','exit 0')
-            শ্বেল('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in নথিপত্ৰ('/작업/자바.txt')
+            শ্বেল('java Hello > /작업/জাভা.txt'); assert '안녕하세요'.encode() in নথিপত্ৰ('/작업/জাভা.txt')
             শ্বেল('cd 작업; echo "echo script > 실행결과" > কমান্ড.sh; echo "false || echo recovered >> 실행결과" >> কমান্ড.sh; sh কমান্ড.sh')
             assert নথিপত্ৰ('실행결과')==b'script\nrecovered\n'
             শ্বেল('rm 실행결과; echo "exit 7" > প্ৰস্থান_এপ্প্.sh; sh প্ৰস্থান_এপ্প্.sh; echo $?','7\n')
-            শ্বেল('rm প্ৰস্থান_এপ্প্.sh কমান্ড.sh এপ্প্_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            শ্বেল('rm প্ৰস্থান_এপ্প্.sh কমান্ড.sh এপ্প্_f5044b9b.txt জাভা.txt 인사.txt; cd /; rmdir 작업')
             বৈধতা_ৰিপ_ৰ্ট['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             শ্বেল('echo history-proof','history-proof')
             পৰিমাপ=ই_মেইল_কৰক(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert পৰিমাপ.count('history-proof')>=2, পৰিমাপ

@@ -57,3 +57,6 @@ int main(void){
     printf("PASS: 80 moves, 40 resizes, 4 overlapping windows; %.3f ms/move; %llu framebuffer writes/move\n",thờiGianChuyểnĐộng*1000/80,(unsigned long long)(nhậtKýDiChuyển/80));
     return 0;
 }
+
+extern __typeof__(bộĐệmKhungBoMạch) board_framebuffer __attribute__((alias("bộĐệmKhungBoMạch")));
+extern __typeof__(dừngKhẩnNhân) kernel_panic __attribute__((alias("dừngKhẩnNhân")));

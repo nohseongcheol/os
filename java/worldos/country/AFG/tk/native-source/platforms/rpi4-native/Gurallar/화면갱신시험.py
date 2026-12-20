@@ -30,16 +30,16 @@ def Bitir():
         çyzgy_barylmaly_ýer = barylmaly_ýer_baha/'çyzgy_baha.o'
         subprocess.check_call(['clang', '-std=c11', '-O2', '-c', str(barylmaly_ýer_baha/'çyzgy_baha.c'), '-o', str(çyzgy_barylmaly_ýer)])
         subprocess.check_call(buýruk+[str(çyzgy_barylmaly_ýer), 'build/terminal-font.S', '-o', str(barylmaly_ýer_baha/'화면갱신시험')], cwd=str(기준))
-        결과 = subprocess.check_output([str(barylmaly_ýer_baha/'화면갱신시험')], timeout=30).decode()
-        (barylmaly_ýer_baha/'tassykla.log').write_text(결과)
-        맞음 = re.search(r'([\d.]+) ms/move; (\d+) framebuffer writes/move', 결과)
-        assert 맞음 and 'PASS:' in 결과, 결과
+        netije = subprocess.check_output([str(barylmaly_ýer_baha/'화면갱신시험')], timeout=30).decode()
+        (barylmaly_ýer_baha/'tassykla.log').write_text(netije)
+        맞음 = re.search(r'([\d.]+) ms/move; (\d+) framebuffer writes/move', netije)
+        assert 맞음 and 'PASS:' in netije, netije
         hasaba_alyş_setir.update(passed=True, move_count=80, resize_count=40, window_count=4,
                    host_cpu_ms_per_move=float(맞음[1]), mean_framebuffer_writes_per_move=int(맞음[2]),
                    full_redraw_reference_equal=True, untouched_outside_damage=True,
                    unchanged_pixels_not_written=True, repeated_position_not_repainted=True,
                    padded_stride_preserved=True)
-        print(결과, end='')
+        print(netije, end='')
     finally:
         (barylmaly_ýer_baha/'report.json').write_text(json.dumps(hasaba_alyş_setir, ensure_ascii=False, indent=2)+'\n')
 

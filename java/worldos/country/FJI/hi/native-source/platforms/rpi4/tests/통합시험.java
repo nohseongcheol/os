@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import हिंदी.자바.*;
+import हिंदी.जावा.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -47,7 +47,7 @@ public class 통합시험 {
                     सॉकेट_मान.getOutputStream().write(मुख्य_पाठ);
                 } catch (IOException त्रुटि) { throw new UncheckedIOException(त्रुटि); }
             });
-            सत्यापित_करें(통신.가져오기(URI.create("http://127.0.0.1:" + 서버.getLocalPort()), Duration.ofSeconds(30)).body().equals(पाठ), "HTTP_TCP");
+            सत्यापित_करें(संचार.가져오기(URI.create("http://127.0.0.1:" + 서버.getLocalPort()), Duration.ofSeconds(30)).body().equals(पाठ), "HTTP_TCP");
             उत्तर.get(30, TimeUnit.SECONDS);
         } finally { 일꾼.shutdownNow(); }
         सत्यापित_करें(new ProcessBuilder("/bin/echo", "प्रक्रिया_मान").start().waitFor() == 0, "PROCESS");
@@ -58,7 +58,7 @@ public class 통합시험 {
                 सत्यापित_करें(फ़ॉन्ट_मान.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
                 JTextArea संपादन_बॉक्_स = new JTextArea(पाठ);
                 संपादन_बॉक्_स.setFont(फ़ॉन्ट_मान);
-                JFrame खिड़की = 화면.खिड़की("그래픽 मान्य_करें", संपादन_बॉक्_स, 800, 240);
+                JFrame खिड़की = स्क्रीन.खिड़की("그래픽 मान्य_करें", संपादन_बॉक्_स, 800, 240);
                 BufferedImage ड्रॉइंग_मान = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
                 Graphics2D 붓 = ड्रॉइंग_मान.createGraphics();
                 खिड़की.paint(붓); 붓.dispose();

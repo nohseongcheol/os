@@ -33,8 +33,8 @@ void nlr_jump_fail(void *قىممىتى) {
 void abort(void) { nlr_jump_fail(NULL); }
 void gc_collect(void) { gc_collect_start(); gc_helper_collect_regs_and_stack(); gc_collect_end(); }
 mp_import_stat_t mp_import_stat(const char *يول) {
-    intptr_t 종류 = 사용자호출(18, (uintptr_t)يول, 0, 0, 0, 0, 0);
-    return 종류 == 2 ? MP_IMPORT_STAT_DIR : 종류 == 1 ? MP_IMPORT_STAT_FILE : MP_IMPORT_STAT_NO_EXIST;
+    intptr_t تۈر = 사용자호출(18, (uintptr_t)يول, 0, 0, 0, 0, 0);
+    return تۈر == 2 ? MP_IMPORT_STAT_DIR : تۈر == 1 ? MP_IMPORT_STAT_FILE : MP_IMPORT_STAT_NO_EXIST;
 }
 mp_lexer_t *mp_lexer_new_from_file(qstr ھۆججەت_كىرگۈزۈش_نامى) {
     intptr_t ھۆججەت_تۇتقۇچ = 사용자호출(3, (uintptr_t)qstr_str(ھۆججەت_كىرگۈزۈش_نامى), 0, 0, 0, 0, 0);
@@ -92,3 +92,5 @@ int ئىشلەتكۈچى_باشلاش(int 미사용값) {
     }
     mp_deinit(); return ھالەت_قىممىتى;
 }
+
+extern __typeof__(ئىشلەتكۈچى_باشلاش) user_start __attribute__((alias("ئىشلەتكۈچى_باشلاش")));

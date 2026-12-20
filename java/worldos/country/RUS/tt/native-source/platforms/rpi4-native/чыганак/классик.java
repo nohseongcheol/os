@@ -17,7 +17,7 @@ public final class классик {
         "0E10101E11110E" + "1F010204080808" + "0E11110E11110E" + "0E11110F01010E" +
         "0004041F040400" + "0000001F000000" + "00000000000C0C" + "000C0C000C0C00";
     static int сан_VALUE(int символ_VALUE_068c2631) { return символ_VALUE_068c2631 <= '9' ? символ_VALUE_068c2631 - '0' : символ_VALUE_068c2631 - 'A' + 10; }
-    static void Mäten(int 가로, int Вертикаль_урнаштыру, String Эчтәлек_VALUE, int 색) {
+    static void Mäten(int 가로, int Вертикаль_урнаштыру, String Эчтәлек_VALUE, int төс) {
         for (int символ_VALUE_068c2631 = 0; символ_VALUE_068c2631 < Эчтәлек_VALUE.length(); символ_VALUE_068c2631++) {
             int 찾음 = -1;
             for (int 후보 = 0; 후보 < 문자들.length(); 후보++) if (문자들.charAt(후보) == Эчтәлек_VALUE.charAt(символ_VALUE_068c2631)) 찾음 = 후보;
@@ -26,17 +26,17 @@ public final class классик {
                 int урнаштыру = 찾음 * 14 + юл_VALUE_fc48bc81 * 2;
                 int бит_VALUE_0a58c245 = сан_VALUE(모양들.charAt(урнаштыру)) * 16 + сан_VALUE(모양들.charAt(урнаштыру + 1));
                 for (int COLUMN_VALUE = 0; COLUMN_VALUE < 5; COLUMN_VALUE++) if ((бит_VALUE_0a58c245 & (16 >> COLUMN_VALUE)) != 0)
-                    төш.사각형(가로 + символ_VALUE_068c2631 * 12 + COLUMN_VALUE * 2, Вертикаль_урнаштыру + юл_VALUE_fc48bc81 * 2, 2, 2, 색);
+                    төш.турыпочмак(가로 + символ_VALUE_068c2631 * 12 + COLUMN_VALUE * 2, Вертикаль_урнаштыру + юл_VALUE_fc48bc81 * 2, 2, 2, төс);
             }
         }
     }
     static void 그리기(int тамгаланган_өлеш_VALUE, String халәт_VALUE) {
-        төш.사각형(0, 0, такта.화면너비(), такта.화면높이(), 0x302018);
-        төш.사각형(32, 24, 576, 432, 0xefe8e2);
-        төш.사각형(32, 24, 576, 48, 0x905020);
+        төш.турыпочмак(0, 0, такта.화면너비(), такта.화면높이(), 0x302018);
+        төш.турыпочмак(32, 24, 576, 432, 0xefe8e2);
+        төш.турыпочмак(32, 24, 576, 48, 0x905020);
         Mäten(52, 40, "JKOROS PROGRAMS", 0xffffff);
         for (int INDEX = 0; INDEX < 5; INDEX++) {
-            төш.사각형(64, 112 + INDEX * 52, 512, 40, INDEX == тамгаланган_өлеш_VALUE ? 0xd0a040 : 0xd8d0c8);
+            төш.турыпочмак(64, 112 + INDEX * 52, 512, 40, INDEX == тамгаланган_өлеш_VALUE ? 0xd0a040 : 0xd8d0c8);
             Mäten(84, 128 + INDEX * 52, INDEX == 0 ? "RUN C++ FILE PROGRAM" : INDEX == 1 ? "RUN UDP LOOPBACK" : INDEX == 2 ? "COMPILE AND RUN JAVA" : INDEX == 3 ? "RUN MICROPYTHON" : "OPEN TERMINAL", 0x201810);
         }
         Mäten(68, 384, халәт_VALUE, 0x205020);

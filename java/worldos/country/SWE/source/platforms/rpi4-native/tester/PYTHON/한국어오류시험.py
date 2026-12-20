@@ -7,7 +7,7 @@ try:
         raise AssertionError("비어 있는 datagram 대기에서 예외가 필요합니다.")
     except systemfel as fel:
         assert fel.INDEX == 다시시도오류
-        assert fel.설명 == "operativsystem 작업에 실패했습니다."
+        assert fel.Beskrivning == "operativsystem 작업에 실패했습니다."
         utmatningsposition("Svenska datagram fel_31f743d2 verifiera")
 finally:
     Stäng_nätverk(deltagare)

@@ -21,7 +21,7 @@ public final class ಸಾಧನ_ಮೌಲ್ಯ {
     public static native void ಸಿದ್ಧಪಡಿಸು_ಬಳಕೆದಾರ_ಅಪ್ಲಿ();
     public static native void ಬಳಕೆದಾರ_ತೆರವುಗೊಳಿಸು_ವಿಷಯಗಳು();
     public static native int ಚಲನೆ_ಬಳಕೆದಾರ_ಅಪ್ಲಿ(int ನಮೂದು_ಇಮೇಲ್, int 스택주소);
-    public static native int 밀리초();
+    public static native int ಮಿಲಿಸೆಕೆಂಡ್();
     public static native int 사용자남은밀리초();
     public static native int 실행묶음();
     public static native int 실행묶음크기();

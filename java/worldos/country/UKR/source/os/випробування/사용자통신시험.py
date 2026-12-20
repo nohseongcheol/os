@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""фактично_дані ring 3 ELF/хост UDP 왕복/захищати_значення ПОМИЛКА/час_значення 제한/잘못된 ELF를 검증한다."""
+"""фактично_дані ring 3 ELF/хост UDP 왕복/захищати_значення ПОМИЛКА/час_значення Обмеження/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -16,7 +16,7 @@ import time
 
 
 class ВМ:
-    def __init__(self, шлях, 종류='elf', мережа_значення=True, місце_носій=None):
+    def __init__(self, шлях, тип='elf', мережа_значення=True, місце_носій=None):
         self.임시 = tempfile.TemporaryDirectory(prefix='jkoros-user-test-')
         Каталог_значення = Path(self.임시.name)
         self.журнал_запис = bytearray()
@@ -27,7 +27,7 @@ class ВМ:
                 '-serial', 'unix:' + str(직렬경로) + ',server,nowait',
                 '-monitor', 'unix:' + str(монітор_шлях) + ',server,nowait']
         команда += ['-netdev', 'user,id=net0', '-device', 'rtl8139,netdev=net0'] if мережа_значення else ['-net', 'none']
-        команда += ['-kernel', str(шлях)] if 종류 == 'elf' else ['-cdrom', str(шлях), '-boot', 'd']
+        команда += ['-kernel', str(шлях)] if тип == 'elf' else ['-cdrom', str(шлях), '-boot', 'd']
         if місце_носій is not None:
             команда += ['-drive', 'file=' + str(місце_носій) + ',format=raw,if=ide,index=0']
         self.процес_значення = subprocess.Popen(команда, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
@@ -47,8 +47,8 @@ class ВМ:
             self.Закрити()
             raise
 
-    def стан_очікування(self, 문구, запустити=0, 제한=15):
-        끝 = time.monotonic() + 제한
+    def стан_очікування(self, 문구, запустити=0, Обмеження=15):
+        끝 = time.monotonic() + Обмеження
         while time.monotonic() < 끝:
             if 문구.encode() in self.журнал_запис[запустити:]:
                 return self.журнал_запис[запустити:].decode('utf-8', 'replace')
@@ -184,8 +184,8 @@ def Виконати_команда():
     일꾼 = threading.Thread(target=відлуння_відповідь, daemon=True)
     일꾼.start()
     try:
-        for 종류 in ('elf', 'iso'):
-            комп_ютер = ВМ(позиція / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류)
+        for тип in ('elf', 'iso'):
+            комп_ютер = ВМ(позиція / ('build/kernel.elf' if тип == 'elf' else 'build/kernel.iso'), тип)
             try:
                 комп_ютер.команда('apps', ['hello', 'udp', 'netcheck', 'stress'])
                 комп_ютер.команда('run hello first second', ['separate Java ELF', 'USER MODE ring 3', 'arg: first', 'arg: second', 'Exit: 0'])
@@ -198,8 +198,8 @@ def Виконати_команда():
                 комп_ютер.команда('run stress {}'.format(порт_значення), ['UDP STRESS PASS', 'Exit: 0'])
                 комп_ютер.команда('run udp 10.0.2.2 {} drop-me'.format(порт_значення), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
                 комп_ютер.команда('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                результат[종류] = комп_ютер.журнал_запис.decode('utf-8', 'replace')
-                print('PASS: {} простір_користувача ELF/ring 3/аргументи/UDP хост 왕복/час_значення 초과/оболонка 복귀'.format(종류), flush=True)
+                результат[тип] = комп_ютер.журнал_запис.decode('utf-8', 'replace')
+                print('PASS: {} простір_користувача ELF/ring 3/аргументи/UDP хост 왕복/час_значення 초과/оболонка 복귀'.format(тип), flush=True)
             finally:
                 try: комп_ютер.команда('net', [])
                 except Exception: pass
@@ -220,7 +220,7 @@ def Виконати_команда():
                     комп_ютер.команда('run ' + Назва, ['Exit: ' + str(Стан_значення)])
                     комп_ютер.команда('run hello', ['USER MODE ring 3', 'Exit: 0'])
                 результат['protection'] = комп_ютер.журнал_запис.decode()
-                print('PASS: простір_користувача Пам_ять_дані/обладнання_порт 격리, 잘못된 курсор/ELF, CPU виняток, 무한 спринт_значення 제한', flush=True)
+                print('PASS: простір_користувача Пам_ять_дані/обладнання_порт 격리, 잘못된 курсор/ELF, CPU виняток, 무한 спринт_значення Обмеження', flush=True)
             finally:
                 (позиція / 'build/보호시험-last.log').write_bytes(комп_ютер.журнал_запис)
                 комп_ютер.Закрити()

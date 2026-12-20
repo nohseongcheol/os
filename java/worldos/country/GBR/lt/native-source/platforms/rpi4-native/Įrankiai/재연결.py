@@ -19,7 +19,7 @@ def Vykdyti_komanda(Word_SMS):
 def Paleisti():
     analizatorius_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     analizatorius_48ee4b1b.add_argument('--verify', action='store_true', help='원래 이미지와 동일한 SHA256인지 patvirtinti')
-    analizatorius_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a naudoti_VALUE')
+    analizatorius_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 Keisti·컴파일한 libassh.a naudoti_VALUE')
     analizatorius_48ee4b1b.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 kartoti_VALUE 컴파일하고 커널에 탑재')
     analizatorius_48ee4b1b.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
     Argumentai = analizatorius_48ee4b1b.parse_args()
@@ -50,15 +50,15 @@ def Paleisti():
     if Argumentai.tinycc:
         if not Argumentai.sdk:
             analizatorius_48ee4b1b.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = Argumentai.sdk.resolve()
-        산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
-        if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
+        vystymasis = Argumentai.sdk.resolve()
+        산술 = sorted((vystymasis / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
+        if not 산술 or not (vystymasis / 'usr/include/stdio.h').is_file():
             analizatorius_48ee4b1b.error('SDK must contain ARM64 musl headers and libgcc.a')
         설정시 = [žymėjimas_VALUE for žymėjimas_VALUE in Nustatymai if žymėjimas_VALUE != '-mgeneral-regs-only']
         vieta_VALUE = 새묶음 / 'kompiliatorius_įrankis.o'
         Vykdyti_komanda([kompiliatorius_įrankis] + 설정시 + ['-ffunction-sections', '-fdata-sections',
              '-I', Project_šaknis / 'C_kompiliatorius', '-I', Project_šaknis / 'vendor/tinycc', '-I', Project_šaknis / 'naudotojas',
-             '-I', kompiliuoti_sistema / 'ccompiler', '-isystem', 개발 / 'usr/include', '-c', Project_šaknis / 'C_kompiliatorius/kompiliatorius_įrankis.c', '-o', vieta_VALUE])
+             '-I', kompiliuoti_sistema / 'ccompiler', '-isystem', vystymasis / 'usr/include', '-c', Project_šaknis / 'C_kompiliatorius/kompiliatorius_įrankis.c', '-o', vieta_VALUE])
         Vykdyti_komanda([Jungtis, '--gc-sections', '-T', Project_šaknis / 'naudotojas/sieti_schema.ld', '-z', 'max-page-size=4096',
              '-o', kompiliuoti_sistema / 'user/cc.elf', kompiliuoti_sistema / 'user/start.o', kompiliuoti_sistema / 'user/runtime.o', vieta_VALUE] +
              [kompiliuoti_sistema / 'ccompiler' / (Pavadinimas_2 + '.o') for Pavadinimas_2 in ('CLR_pagalba', 'Paleisti', '미리번역', 'grąžinti_tiltas')] +

@@ -28,8 +28,8 @@ def ማስኬጃ():
             def ጻፍ_ቅንብሮች(ውሂብ):
                 ቅንብሮች_ፋይል.write_text(json.dumps(ውሂብ, ensure_ascii=False) + '\n')
                 ቅንብሮች_ፋይል.chmod(0o600)
-            def አረጋግጥ_ቅንብሮች(ሼል, 화면):
-                ጻፍ_ቅንብሮች({'user': 'user', 'ssh_password': ሼል, 'vnc_password': 화면})
+            def አረጋግጥ_ቅንብሮች(ሼል, እስክሪን):
+                ጻፍ_ቅንብሮች({'user': 'user', 'ssh_password': ሼል, 'vnc_password': እስክሪን})
                 원본 = ቅንብሮች_ፋይል.read_bytes()
                 አዘጋጅ_9ce364fc(시험터)
                 assert ቅንብሮች_ፋይል.read_bytes() == 원본, 'Settings were rewritten'
@@ -37,9 +37,9 @@ def ማስኬጃ():
                 일치 = re.search(r'화면암호\[\] = \{([^}]+)\}', 머리)
                 assert 일치 and len(일치.group(1).split(',')) == 8, 'Native VNC key must be eight bytes'
                 assert (ቅንብሮች_ዱካ / 'መገለጫ.h').stat().st_mode & 0o777 == 0o600
-            for ሼል, 화면 in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
+            for ሼል, እስክሪን in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
                               ('a' * 15, '12345678'), ('a' * 16, '123456789'), ('a' * 256, 'v' * 1024)]:
-                አረጋግጥ_ቅንብሮች(ሼል, 화면)
+                አረጋግጥ_ቅንብሮች(ሼል, እስክሪን)
             ዘገባ_እሴት['checks'].append('Configuration accepts empty, one-character, short, long and UTF-8 SSH passwords; VNC key has fixed storage')
             for ለውጥ_እሴት, ምዝግብ_እሴት in [({'user': 'other'}, 'user'), ({'ssh_password': 1234}, 'ssh_password'),
                                ({'ssh_password': '한' * 86}, 'ssh_password'),
@@ -61,9 +61,9 @@ def ማስኬጃ():
             def ፈጽም_ትእዛዝ(인수, መዝግብ_ረድፍ):
                 subprocess.run(list(map(str, 인수)), cwd=str(አሳይ_ስር), stdout=መዝግብ_ረድፍ,
                                stderr=subprocess.STDOUT, check=True, timeout=240)
-            for ስም, ሼል, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
+            for ስም, ሼል, እስክሪን in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + ስም, flush=True)
-                አረጋግጥ_ቅንብሮች(ሼል, 화면)
+                አረጋግጥ_ቅንብሮች(ሼል, እስክሪን)
                 ልኬት = ውጤት / ስም
                 ልኬት.mkdir(exist_ok=True)
                 with (ልኬት / 'build.log').open('wb') as መዝግብ_ረድፍ:

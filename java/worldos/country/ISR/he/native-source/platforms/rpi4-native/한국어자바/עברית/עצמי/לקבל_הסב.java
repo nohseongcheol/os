@@ -20,8 +20,8 @@ public final class לקבל_הסב {
         catch (RuntimeException שגיאה) { throw המר_חריגה.לבצע_פקודה(שגיאה); }
     }
     public int מספר_יציאה() { return תקן_הסב.getLocalPort(); }
-    public void פסק_זמן(int 밀리초) throws קלט_פלט_חריגה {
-        try { תקן_הסב.setSoTimeout(밀리초);
+    public void פסק_זמן(int אלפית_שנייה) throws קלט_פלט_חריגה {
+        try { תקן_הסב.setSoTimeout(אלפית_שנייה);
         } catch (java.io.IOException שגיאה) { throw המר_חריגה.קלט_פלט(שגיאה); }
         catch (RuntimeException שגיאה) { throw המר_חריגה.לבצע_פקודה(שגיאה); }
     }

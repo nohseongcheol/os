@@ -29,13 +29,13 @@ public final class okno_relace {
         int Další_pozice = (událost_číslo & 15) - 1; if (Další_pozice < 0) Další_pozice = 0;
         if (Připravit[Další_pozice] == 0) for (int Loop_INDEX = 0; Loop_INDEX < 30000; Loop_INDEX++) 보관[Další_pozice * 30000 + Loop_INDEX] = 0;
         dobrá_zboží = Další_pozice; hledat_pozice(dobrá_zboží, false); Panel.interpret_příkazů(100 + dobrá_zboží); 이어읽기 = true;
-        단말.Zápis("\nTERMINAL FOCUS "); 단말.číslo(dobrá_zboží + 1); 단말.문자(10);
+        terminál.Zápis("\nTERMINAL FOCUS "); terminál.číslo(dobrá_zboží + 1); terminál.문자(10);
     }
     static boolean pokračovat_spuštění() {
         if (Panel.řízení_uživatel_program(16 + dobrá_zboží) == 0) return false;
         셸입출력.Povolit_interaktivní = true; 셸입출력.Spustit_2(false, false); Panel.입출력전환(1);
         int 처리값 = Panel.řízení_uživatel_program(dobrá_zboží); 셸입출력.끝();
-        if (처리값 != -1005) { 이어읽기 = false; prostředí_syntaxe.Stav_HODNOTA = 처리값 < 0 ? 126 : 처리값; 단말.Zápis("exit "); 단말.číslo(처리값); 단말.문자(10); Panel.interpret_příkazů(3); }
+        if (처리값 != -1005) { 이어읽기 = false; prostředí_syntaxe.Stav_HODNOTA = 처리값 < 0 ? 126 : 처리값; terminál.Zápis("exit "); terminál.číslo(처리값); terminál.문자(10); Panel.interpret_příkazů(3); }
         return true;
     }
 }

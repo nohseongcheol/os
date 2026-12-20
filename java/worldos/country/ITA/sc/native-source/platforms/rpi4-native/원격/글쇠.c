@@ -7,15 +7,15 @@ static 조합상태 조합,기록[16];
 static unsigned 기록수;
 void 원격글쇠확정(void){memset(&조합,0,sizeof(조합));기록수=0;}
 void 원격글쇠초기화(void){제어=윗글쇠=한글=0;원격글쇠확정();}
-static void 글넣기(unsigned 값){
-    unsigned char Testu[4];unsigned 수;
-    if(값<128){Testu[0]=값;수=1;}else if(값<2048){Testu[0]=0xc0|(값>>6);Testu[1]=0x80|(값&63);수=2;}
-    else if(값<65536){Testu[0]=0xe0|(값>>12);Testu[1]=0x80|((값>>6)&63);Testu[2]=0x80|(값&63);수=3;}
-    else{Testu[0]=0xf0|(값>>18);Testu[1]=0x80|((값>>12)&63);Testu[2]=0x80|((값>>6)&63);Testu[3]=0x80|(값&63);수=4;}
-    원격입력넣기(Testu,수);
+static void 글넣기(unsigned Valore){
+    unsigned char Testu[4];unsigned numeru;
+    if(Valore<128){Testu[0]=Valore;numeru=1;}else if(Valore<2048){Testu[0]=0xc0|(Valore>>6);Testu[1]=0x80|(Valore&63);numeru=2;}
+    else if(Valore<65536){Testu[0]=0xe0|(Valore>>12);Testu[1]=0x80|((Valore>>6)&63);Testu[2]=0x80|(Valore&63);numeru=3;}
+    else{Testu[0]=0xf0|(Valore>>18);Testu[1]=0x80|((Valore>>12)&63);Testu[2]=0x80|((Valore>>6)&63);Testu[3]=0x80|(Valore&63);numeru=4;}
+    원격입력넣기(Testu,numeru);
 }
-static int 찾기(const unsigned *목록,unsigned 수,unsigned 값){for(unsigned 순번=0;순번<수;순번++)if(목록[순번]==값)return 순번;return -1;}
-static unsigned 겹찾기(const unsigned 표[][3],unsigned 수,unsigned 가,unsigned 나){for(unsigned 순번=0;순번<수;순번++)if(표[순번][0]==가&&표[순번][1]==나)return 표[순번][2];return 0;}
+static int 찾기(const unsigned *목록,unsigned numeru,unsigned Valore){for(unsigned 순번=0;순번<numeru;순번++)if(목록[순번]==Valore)return 순번;return -1;}
+static unsigned 겹찾기(const unsigned 표[][3],unsigned numeru,unsigned 가,unsigned 나){for(unsigned 순번=0;순번<numeru;순번++)if(표[순번][0]==가&&표[순번][1]==나)return 표[순번][2];return 0;}
 static unsigned 조합글(void){
     if(조합.첫&&조합.가운데)return 0xac00+(찾기(첫소리목록,19,조합.첫)*21+찾기(가운뎃소리목록,21,조합.가운데))*28+(조합.끝?찾기(끝소리목록,28,조합.끝):0);
     return 조합.첫?조합.첫:조합.가운데;
@@ -53,8 +53,8 @@ void 원격글쇠(unsigned 기호,int 누름){
         기호==0xffff?"\033[3~":기호==0xff50?"\033[H":기호==0xff57?"\033[F":기호==0xff51?"\033[D":
         기호==0xff52?"\033[A":기호==0xff53?"\033[C":기호==0xff54?"\033[B":기호==0xff55?"\033[5~":기호==0xff56?"\033[6~":0;
     if(특수){원격입력넣기((const unsigned char*)특수,strlen(특수));return;}
-    unsigned 값=(기호&0xff000000)==0x01000000?기호&0xffffff:기호;
-    if(값>0x10ffff||(값>=0xd800&&값<=0xdfff)||(기호>=0xff00&&기호<0x1000000))return;
-    if(제어){if(값>='a'&&값<='z')값-=96;else if(값>='A'&&값<='Z')값-=64;}
-    글넣기(값);
+    unsigned Valore=(기호&0xff000000)==0x01000000?기호&0xffffff:기호;
+    if(Valore>0x10ffff||(Valore>=0xd800&&Valore<=0xdfff)||(기호>=0xff00&&기호<0x1000000))return;
+    if(제어){if(Valore>='a'&&Valore<='z')Valore-=96;else if(Valore>='A'&&Valore<='Z')Valore-=64;}
+    글넣기(Valore);
 }

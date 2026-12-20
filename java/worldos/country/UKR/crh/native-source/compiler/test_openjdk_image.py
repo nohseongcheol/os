@@ -43,8 +43,8 @@ public class 자체빌드시험 {
             단추.addActionListener(e -> 눌림[0] = true); 단추.doClick();
             if (!눌림[0] || !SwingUtilities.isEventDispatchThread()) throw new AssertionError("Swing");
             if (인수.length != 0) {
-                JFrame 창 = new JFrame("OpenJDK 자체 빌드 시험");
-                창.add(단추); 창.pack(); 창.setVisible(true); 창.dispose();
+                JFrame Pencere = new JFrame("OpenJDK 자체 빌드 시험");
+                Pencere.add(단추); Pencere.pack(); Pencere.setVisible(true); Pencere.dispose();
             }
         });
         System.out.println("OpenJDK SOURCE SMOKE PASS");

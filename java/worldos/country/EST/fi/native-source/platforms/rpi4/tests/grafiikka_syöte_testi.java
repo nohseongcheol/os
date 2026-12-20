@@ -41,10 +41,10 @@ public class grafiikka_syöte_testi {
     }
 
     public static void main(String[] argumentit) throws Exception {
-        if (GraphicsEnvironment.isHeadless()) throw new AssertionError("그래픽 화면 없음");
+        if (GraphicsEnvironment.isHeadless()) throw new AssertionError("그래픽 kuvaruutu 없음");
         SwingUtilities.invokeAndWait(() -> {
             Ikkuna = new JFrame("QEMU 키보드·마우스 testit");
-            JButton painike = new JButton("한글 화면 · 이 단추를 누르고 K를 syöte_ARVO");
+            JButton painike = new JButton("한글 kuvaruutu · 이 단추를 누르고 K를 syöte_ARVO");
             painike.addActionListener(Tapahtuma -> { paina_ARVO = true; tarkistaa(); });
             Ikkuna.getRootPane().getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW)
                     .put(KeyStroke.getKeyStroke('k'), "키시험");

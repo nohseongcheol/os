@@ -2,7 +2,7 @@
 /** COM1 직렬 출력과 VGA 80x25 문자 화면. 한글은 직렬 단말에 UTF-8로 출력한다. */
 public final class SMS_Endastöð {
     static int rauf_færsla = 0;
-    static int 색 = 7;
+    static int litur = 7;
 
     static void Undirbúa() {
         tæki_VALUE.입출력바이트쓰기(0x3f9, 0);
@@ -24,7 +24,7 @@ public final class SMS_Endastöð {
     static void eyða_færsla() {
         for (int INDEX = 0; INDEX < 2000; INDEX++) {
             tæki_VALUE.skrifa_Minni(0xb8000 + INDEX * 2, 32);
-            tæki_VALUE.skrifa_Minni(0xb8001 + INDEX * 2, 색);
+            tæki_VALUE.skrifa_Minni(0xb8001 + INDEX * 2, litur);
         }
         rauf_færsla = 0;
         bendill_VALUE();
@@ -48,7 +48,7 @@ public final class SMS_Endastöð {
             }
         } else {
             tæki_VALUE.skrifa_Minni(0xb8000 + rauf_færsla * 2, VALUE < 128 ? VALUE : '?');
-            tæki_VALUE.skrifa_Minni(0xb8001 + rauf_færsla * 2, 색);
+            tæki_VALUE.skrifa_Minni(0xb8001 + rauf_færsla * 2, litur);
             rauf_færsla++;
         }
         if (rauf_færsla >= 2000) {
@@ -56,7 +56,7 @@ public final class SMS_Endastöð {
                 tæki_VALUE.skrifa_Minni(0xb8000 + INDEX, tæki_VALUE.기억읽기(0xb80a0 + INDEX));
             for (int INDEX = 1920; INDEX < 2000; INDEX++) {
                 tæki_VALUE.skrifa_Minni(0xb8000 + INDEX * 2, 32);
-                tæki_VALUE.skrifa_Minni(0xb8001 + INDEX * 2, 색);
+                tæki_VALUE.skrifa_Minni(0xb8001 + INDEX * 2, litur);
             }
             rauf_færsla = 1920;
         }

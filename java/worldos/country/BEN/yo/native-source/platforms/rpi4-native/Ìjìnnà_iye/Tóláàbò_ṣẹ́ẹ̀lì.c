@@ -38,8 +38,8 @@ static void 진단(const char *Ọ̀rọ̀_SMS,unsigned iye) {
     char díjììtì_iye[12];unsigned 수=0;do{díjììtì_iye[수++]='0'+iye%10;iye/=10;}while(iye);
     while(수)보드글자쓰기(díjììtì_iye[--수]);보드글자쓰기(10);
 }
-static assh_status_t gbaradì_ibi_ìpamọ́(void *détà,void **àdírẹ́ẹ̀sì,size_t Ìwọ̀n,enum assh_alloc_type_e 종류) {
-    (void)détà;(void)종류;
+static assh_status_t gbaradì_ibi_ìpamọ́(void *détà,void **àdírẹ́ẹ̀sì,size_t Ìwọ̀n,enum assh_alloc_type_e ẹka) {
+    (void)détà;(void)ẹka;
     if(!Ìwọ̀n){dápadà_Ìjìnnà(*àdírẹ́ẹ̀sì);*àdírẹ́ẹ̀sì=0;return ASSH_OK;}
     void *새주소=원격재할당(*àdírẹ́ẹ̀sì,Ìwọ̀n);
     if(!새주소)return ASSH_ERR_MEM;*àdírẹ́ẹ̀sì=새주소;return ASSH_OK;
@@ -48,8 +48,8 @@ static assh_status_t 난수준비(struct assh_context_s *détà,const struct ass
     (void)détà;(void)iye_ìbẹ̀rẹ̀_iye;unsigned char 시험[32];int 결과=원격난수(시험,sizeof(시험));memset(시험,0,sizeof(시험));
     return 결과?ASSH_ERR_CRYPTO:ASSH_OK;
 }
-static assh_status_t 난수받기(struct assh_context_s *détà,uint8_t *결과,size_t gígùn_iye,uint_fast8_t 종류) {
-    (void)détà;(void)종류;if(gígùn_iye>65536)return ASSH_ERR_CRYPTO;
+static assh_status_t 난수받기(struct assh_context_s *détà,uint8_t *결과,size_t gígùn_iye,uint_fast8_t ẹka) {
+    (void)détà;(void)ẹka;if(gígùn_iye>65536)return ASSH_ERR_CRYPTO;
     return 원격난수(결과,gígùn_iye)?ASSH_ERR_CRYPTO:ASSH_OK;
 }
 static void 난수끝(struct assh_context_s *détà){(void)détà;}
@@ -100,8 +100,8 @@ static int gbaradì_ṣẹ́ẹ̀lì(void) {
     int 결과=망주소묶기(ojú_iye,0,22);if(!결과)결과=연결기다리기(ojú_iye);
     if(결과<0){pa_dé_Alásopọ̀(ojú_iye);return 결과;}듣는곳=ojú_iye;return 0;
 }
-uintptr_t 보드원격제어(uintptr_t 종류,uintptr_t ìṣe) {
-    if(종류==1)return(uint32_t)ìdarí_Ìjìnnà_ṣàfihàn(ìṣe);
+uintptr_t 보드원격제어(uintptr_t ẹka,uintptr_t ìṣe) {
+    if(ẹka==1)return(uint32_t)ìdarí_Ìjìnnà_ṣàfihàn(ìṣe);
     if(ìṣe==0){pa_dé_Ìsomọ́();if(듣는곳>=0)pa_dé_Alásopọ̀(듣는곳);듣는곳=-1;return 0;}
     if(ìṣe==1){ìbẹ̀rẹ̀_àṣìṣe=gbaradì_ṣẹ́ẹ̀lì();return(uint32_t)ìbẹ̀rẹ̀_àṣìṣe;}
     return(uint32_t)(듣는곳>=0?1:ìbẹ̀rẹ̀_àṣìṣe);

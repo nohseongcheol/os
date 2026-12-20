@@ -20,10 +20,10 @@ gusohora_sisitemu gucumbikira: Linux, Python 3.6 이상, JDK 11 이상(`javac --
 cd /home/user/jkoros/compiler
 make
 ./build/계산
-echo $?                  # 0이면 예제 시험 성공
+echo $?                  # 0이면 Urugero 시험 성공
 
 python3 컴파일러.py --target linux --entry 계산.ihuriro \
-    -o build/계산 예제/계산.java
+    -o build/계산 Urugero/계산.java
 
 make test
 ```
@@ -43,7 +43,7 @@ python3 compiler/컴파일러.py --target kernel --entry intima.ihuriro \
 
 `--target user`는 jkoros 셸에서 실행할 독립 ELF를 생성한다. `ukoresha` 클래스의 제한된 native API는 `int 0x80` 시스템 호출로 연결하며 `igendanwa_agaciro` 클래스의 하드웨어 직접 접근은 거부한다. ukoresha ELF는 Linux gukora_ibwiriza Idosiye ABI와 다르므로 호스트에서 실행하지 않는다. 생성·등록 방법은 [ukoresha gukora_ibwiriza NSOMA_eb81d7d9](../os/ukoresha/NSOMA_eb81d7d9.md)에 있다. `--export 외부기호=icyiciro_agaciro_55654bf1.FUNCTION_agaciro`는 오버로드되지 않은 kitayega_agaciro 함수를 자체 스택 ABI로 노출한다. 커널의 시스템 호출 진입점에 사용한다.
 
-Java 파일은 필요한 클래스들을 한꺼번에 전달한다. 출력 옆의 `.s`는 생성된 어셈블리, `.json`은 Inkomoko SHA-256 및 네이티브 ikimenyetso↔Java FUNCTION_agaciro 대응표다. Ikinyarwanda 함수명은 원문과 대응표에 보존하고 ELF 내부에는 충돌 방지용 imashini 기호를 쓴다. gusohora_inkomoko·조립·Guhuza 중 실패하면 기존 결과 파일을 덮어쓰지 않는다.
+Java 파일은 필요한 클래스들을 한꺼번에 전달한다. 출력 옆의 `.s`는 생성된 어셈블리, `.json`은 Inkomoko SHA-256 및 네이티브 ikimenyetso↔Java FUNCTION_agaciro 대응표다. Ikinyarwanda 함수명은 원문과 대응표에 보존하고 ELF 내부에는 충돌 방지용 imashini 기호를 쓴다. gusohora_inkomoko·조립·Guhuza 중 실패하면 기존 Igisubizo 파일을 덮어쓰지 않는다.
 
 ## Ubufasha_agaciro kiripu
 
@@ -77,6 +77,6 @@ Java Inkomoko 또는 `.class` 입력을 받는다. 전체 JVM 바이트코드 �
 
 ## 검증과 구현 근거
 
-`시험/test_compiler.py`의 14개 시험에는 네이티브 ELF와 OpenJDK의 igikorwa_agaciro 결과 대조, icyiciro_agaciro_55654bf1 gutangiza, umubare_wuzuye 극값, igicenteruro_agaciro/ARRAY_agaciro, 재귀·switch·wide, 런타임 오류와 미지원 기능 거부, kudakora_agaciro 시 출력 보존, ukoresha ELF/권한 경계 및 내보내기 검증이 포함된다. 이것은 Java 전체 적합성 시험은 아니다.
+`시험/test_compiler.py`의 14개 시험에는 네이티브 ELF와 OpenJDK의 igikorwa_agaciro Igisubizo 대조, icyiciro_agaciro_55654bf1 gutangiza, umubare_wuzuye 극값, igicenteruro_agaciro/ARRAY_agaciro, 재귀·switch·wide, 런타임 오류와 미지원 기능 거부, kudakora_agaciro 시 출력 보존, ukoresha ELF/권한 경계 및 내보내기 검증이 포함된다. 이것은 Java 전체 적합성 시험은 아니다.
 
 Icyo_wifuza 의미와 icyiciro_agaciro_55654bf1 Idosiye 형식은 Oracle의 [JVM Icyo_wifuza 명세](https://docs.oracle.com/javase/specs/jvms/se11/html/jvms-6.html), [icyiciro_agaciro_55654bf1 Idosiye 명세](https://docs.oracle.com/javase/specs/jvms/se11/html/jvms-4.html)를 참고했다.

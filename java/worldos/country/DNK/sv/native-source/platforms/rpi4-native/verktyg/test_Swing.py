@@ -7,7 +7,7 @@ from köra_kommando import åtgärd_rot,kommando
 def Kör():
     mål_värde_placera=åtgärd_rot/'build/verification/swing';mål_värde_placera.mkdir(parents=True,exist_ok=True)
     Kurs_väg=åtgärd_rot/'build/verification/new-java';Kurs_väg.mkdir(parents=True,exist_ok=True)
-    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(åtgärd_rot/'dist/jkoros-native-korean.jar'),'-d',str(Kurs_väg),str(åtgärd_rot/'tester/자바/Swing_test.java'),str(åtgärd_rot/'tester/자바/한글창시험.java')])
+    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(åtgärd_rot/'dist/jkoros-native-korean.jar'),'-d',str(Kurs_väg),str(åtgärd_rot/'tester/Java/Swing_test.java'),str(åtgärd_rot/'tester/Java/한글창시험.java')])
     validering_Rapport={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((åtgärd_rot/'build/kernel8.img').read_bytes()).hexdigest()};LOG_POST=bytearray()
     with tempfile.TemporaryDirectory(prefix='native-windows-') as 작업경로:
         모의제어접속=Path(작업경로)/'qmp.sock'

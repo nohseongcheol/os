@@ -27,7 +27,7 @@ class 자료읽기:
         자신.위치 += takininga_atuutilik
         return 결과
 
-    def 수(자신, aaqqisurli_atuutilik):
+    def ᓈᓴᐅᑦ(자신, aaqqisurli_atuutilik):
         return struct.unpack('>' + aaqqisurli_atuutilik, 자신.읽기(struct.calcsize('>' + aaqqisurli_atuutilik)))[0]
 
 
@@ -41,36 +41,36 @@ class naliannuungavik_atuutilik:
     def __init__(자신, aqqut):
         자신.aqqut = aqqut
         Uqalimaarut_atuutilik = 자료읽기(aqqut.read_bytes())
-        if Uqalimaarut_atuutilik.수('I') != 0xcafebabe:
+        if Uqalimaarut_atuutilik.ᓈᓴᐅᑦ('I') != 0xcafebabe:
             raise 컴파일오류('Java naliannuungavik_atuutilik 표식이 아님')
         Uqalimaarut_atuutilik.읽기(4)
-        개수 = Uqalimaarut_atuutilik.수('H')
+        개수 = Uqalimaarut_atuutilik.ᓈᓴᐅᑦ('H')
         자신.surragunnangittuq_atuutilik = [None] * 개수
         nalunaiqsimavik = 1
         while nalunaiqsimavik < 개수:
-            종류 = Uqalimaarut_atuutilik.수('B')
+            종류 = Uqalimaarut_atuutilik.ᓈᓴᐅᑦ('B')
             if 종류 == 1:
-                atuutilik = 수정유티에프해독(Uqalimaarut_atuutilik.읽기(Uqalimaarut_atuutilik.수('H')))
+                atuutilik = 수정유티에프해독(Uqalimaarut_atuutilik.읽기(Uqalimaarut_atuutilik.ᓈᓴᐅᑦ('H')))
             elif 종류 == 3:
-                atuutilik = Uqalimaarut_atuutilik.수('i')
+                atuutilik = Uqalimaarut_atuutilik.ᓈᓴᐅᑦ('i')
             elif 종류 == 4:
                 atuutilik = Uqalimaarut_atuutilik.읽기(4)
             elif 종류 in (5, 6):
                 atuutilik = Uqalimaarut_atuutilik.읽기(8)
             elif 종류 in (7, 8, 16):
-                atuutilik = Uqalimaarut_atuutilik.수('H')
+                atuutilik = Uqalimaarut_atuutilik.ᓈᓴᐅᑦ('H')
             elif 종류 in (9, 10, 11, 12, 18):
-                atuutilik = (Uqalimaarut_atuutilik.수('H'), Uqalimaarut_atuutilik.수('H'))
+                atuutilik = (Uqalimaarut_atuutilik.ᓈᓴᐅᑦ('H'), Uqalimaarut_atuutilik.ᓈᓴᐅᑦ('H'))
             elif 종류 == 15:
-                atuutilik = (Uqalimaarut_atuutilik.수('B'), Uqalimaarut_atuutilik.수('H'))
+                atuutilik = (Uqalimaarut_atuutilik.ᓈᓴᐅᑦ('B'), Uqalimaarut_atuutilik.ᓈᓴᐅᑦ('H'))
             else:
                 raise 컴파일오류('지원하지 않는 surragunnangittuq_atuutilik 종류: {}'.format(종류))
             자신.surragunnangittuq_atuutilik[nalunaiqsimavik] = (종류, atuutilik)
             nalunaiqsimavik += 2 if 종류 in (5, 6) else 1
-        자신.pili_Iliniku = Uqalimaarut_atuutilik.수('H')
-        자신.atiq = 자신.naliannuungavik_atiq(Uqalimaarut_atuutilik.수('H'))
-        부모 = Uqalimaarut_atuutilik.수('H')
-        if 자신.naliannuungavik_atiq(부모) != 'java/lang/Object' or Uqalimaarut_atuutilik.수('H') != 0:
+        자신.pili_Iliniku = Uqalimaarut_atuutilik.ᓈᓴᐅᑦ('H')
+        자신.atiq = 자신.naliannuungavik_atiq(Uqalimaarut_atuutilik.ᓈᓴᐅᑦ('H'))
+        부모 = Uqalimaarut_atuutilik.ᓈᓴᐅᑦ('H')
+        if 자신.naliannuungavik_atiq(부모) != 'java/lang/Object' or Uqalimaarut_atuutilik.ᓈᓴᐅᑦ('H') != 0:
             raise 컴파일오류(자신.atiq + ': 상속 및 인터페이스는 아직 지원하지 않음')
         자신.kisumuungavik_atuutilik = 자신.멤버읽기(Uqalimaarut_atuutilik)
         자신.sugiakkannirut_atuutilik = 자신.멤버읽기(Uqalimaarut_atuutilik)
@@ -91,17 +91,17 @@ class naliannuungavik_atuutilik:
 
     def 속성읽기(자신, Uqalimaarut_atuutilik):
         결과 = {}
-        for _ in range(Uqalimaarut_atuutilik.수('H')):
-            atiq = 자신.문자(Uqalimaarut_atuutilik.수('H'))
-            결과[atiq] = Uqalimaarut_atuutilik.읽기(Uqalimaarut_atuutilik.수('I'))
+        for _ in range(Uqalimaarut_atuutilik.ᓈᓴᐅᑦ('H')):
+            atiq = 자신.문자(Uqalimaarut_atuutilik.ᓈᓴᐅᑦ('H'))
+            결과[atiq] = Uqalimaarut_atuutilik.읽기(Uqalimaarut_atuutilik.ᓈᓴᐅᑦ('I'))
         return 결과
 
     def 멤버읽기(자신, Uqalimaarut_atuutilik):
         결과 = []
-        for _ in range(Uqalimaarut_atuutilik.수('H')):
-            pili_Iliniku = Uqalimaarut_atuutilik.수('H')
-            atiq = 자신.문자(Uqalimaarut_atuutilik.수('H'))
-            aaqqisurli_atuutilik = 자신.문자(Uqalimaarut_atuutilik.수('H'))
+        for _ in range(Uqalimaarut_atuutilik.ᓈᓴᐅᑦ('H')):
+            pili_Iliniku = Uqalimaarut_atuutilik.ᓈᓴᐅᑦ('H')
+            atiq = 자신.문자(Uqalimaarut_atuutilik.ᓈᓴᐅᑦ('H'))
+            aaqqisurli_atuutilik = 자신.문자(Uqalimaarut_atuutilik.ᓈᓴᐅᑦ('H'))
             결과.append((pili_Iliniku, atiq, aaqqisurli_atuutilik, 자신.속성읽기(Uqalimaarut_atuutilik)))
         return 결과
 
@@ -143,7 +143,7 @@ def 실행(인수=None):
     해석기.add_argument('--bundle-runtime', help='실행 파일과 함께 제공할 같은 CPU/OS용 JDK/JRE 디렉터리')
     해석기.add_argument('--cc', default='cc', help='OpenJDK 실행기/pivviujuq_attavigiit 빌드의 C 컴파일러')
     해석기.add_argument('--cxx', help='openjdk-build의 C++ 컴파일러')
-    해석기.add_argument('--jobs', type=int, default=2, help='openjdk-build의 sanali_qarasaujaq 작업 수')
+    해석기.add_argument('--jobs', type=int, default=2, help='openjdk-build의 sanali_qarasaujaq 작업 ᓈᓴᐅᑦ')
     해석기.add_argument('--openjdk-target', help='공식 OpenJDK 교차 sanali_qarasaujaq turaagaq (예: aarch64-linux-gnu)')
     해석기.add_argument('--sysroot', help='교차 sanali_qarasaujaq 대상의 libc/헤더/tukisiurvik 루트')
     해석기.add_argument('--configure-arg', action='append', default=[], help='공식 configure에 전달할 옵션; --configure-arg=--옵션 aaqqisurli_atuutilik')

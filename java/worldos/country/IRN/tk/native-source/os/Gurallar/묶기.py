@@ -23,13 +23,13 @@ def 묶기():
         if len(maglumat) > 2 * 1024 * 1024:
             seljer_baha.error('ýerine_ýetir_buýruk 파일이 너무 큼')
         항목들.append((Ad.encode(), maglumat))
-    결과 = bytearray(8 + 24 * len(항목들))
-    struct.pack_into('<II', 결과, 0, 0x50414b4a, len(항목들))
+    netije = bytearray(8 + 24 * len(항목들))
+    struct.pack_into('<II', netije, 0, 0x50414b4a, len(항목들))
     for indeks, (Ad, maglumat) in enumerate(항목들):
-        결과.extend(bytes((-len(결과)) % 16))
-        struct.pack_into('<16sII', 결과, 8 + indeks * 24, Ad, len(결과), len(maglumat))
-        결과.extend(maglumat)
-    Path(인자.o).write_bytes(결과)
+        netije.extend(bytes((-len(netije)) % 16))
+        struct.pack_into('<16sII', netije, 8 + indeks * 24, Ad, len(netije), len(maglumat))
+        netije.extend(maglumat)
+    Path(인자.o).write_bytes(netije)
 
 if __name__ == '__main__':
     묶기()

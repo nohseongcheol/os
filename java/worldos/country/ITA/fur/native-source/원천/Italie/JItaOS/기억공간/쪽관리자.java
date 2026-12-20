@@ -46,20 +46,20 @@ public final class 쪽관리자 {
     }
 
     public byte 바이트읽기(주소공간 공간, int 가상주소) {
-        쪽 대상 = 쪽찾기(공간, 가상주소);
-        return 대상.자료[Math.floorMod(가상주소, 쪽크기)];
+        쪽 Obietîf = 쪽찾기(공간, 가상주소);
+        return Obietîf.자료[Math.floorMod(가상주소, 쪽크기)];
     }
 
-    public void 바이트쓰기(주소공간 공간, int 가상주소, byte 값) {
+    public void 바이트쓰기(주소공간 공간, int 가상주소, byte Valôr) {
         int 번호 = 쪽번호(가상주소);
-        쪽 대상 = 쪽찾기(공간, 가상주소);
-        if (!대상.쓰기가능) {
-            if (!대상.쓰기시복사) {
+        쪽 Obietîf = 쪽찾기(공간, 가상주소);
+        if (!Obietîf.쓰기가능) {
+            if (!Obietîf.쓰기시복사) {
                 throw new IllegalStateException("Lei 전용 쪽입니다.");
             }
-            대상 = 개인쪽만들기(공간, 번호, 대상);
+            Obietîf = 개인쪽만들기(공간, 번호, Obietîf);
         }
-        대상.자료[Math.floorMod(가상주소, 쪽크기)] = 값;
+        Obietîf.자료[Math.floorMod(가상주소, 쪽크기)] = Valôr;
     }
 
     public void 범위개인쓰기(주소공간 공간, int 시작주소, int Dimension) {
@@ -69,11 +69,11 @@ public final class 쪽관리자 {
         int 끝주소 = Math.addExact(시작주소, Dimension);
         for (int 주소 = 시작주소; 주소 < 끝주소; 주소 = (쪽번호(주소) + 1) * 쪽크기) {
             int 번호 = 쪽번호(주소);
-            쪽 대상 = 쪽찾기(공간, 주소);
-            if (대상.쓰기시복사) {
-                개인쪽만들기(공간, 번호, 대상);
+            쪽 Obietîf = 쪽찾기(공간, 주소);
+            if (Obietîf.쓰기시복사) {
+                개인쪽만들기(공간, 번호, Obietîf);
             } else {
-                대상.쓰기가능 = true;
+                Obietîf.쓰기가능 = true;
             }
         }
     }
@@ -95,11 +95,11 @@ public final class 쪽관리자 {
     }
 
     private 쪽 쪽찾기(주소공간 공간, int 주소) {
-        쪽 대상 = 공간.쪽표.get(Integer.valueOf(쪽번호(주소)));
-        if (대상 == null) {
+        쪽 Obietîf = 공간.쪽표.get(Integer.valueOf(쪽번호(주소)));
+        if (Obietîf == null) {
             throw new IllegalStateException("연결되지 않은 가상 주소입니다.");
         }
-        return 대상;
+        return Obietîf;
     }
 
     private int 쪽번호(int 주소) {

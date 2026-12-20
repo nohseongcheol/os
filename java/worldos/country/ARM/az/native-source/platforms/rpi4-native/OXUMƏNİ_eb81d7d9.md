@@ -4,7 +4,7 @@
 
 한국어 통신·istisna 사용법은 [한국어 Java API](한국어자바/OXUMƏNİ_eb81d7d9.md), FUNCTION_VALUE·변수·FAYL 이름의 변경과 어원 근거는 [명명 OXUMƏNİ_eb81d7d9](명명/OXUMƏNİ_eb81d7d9.md)를 참고한다.
 
-Linux 없이 부팅하는 자체 AArch64 커널이다. Java AOT nüvə_VALUE 위에 **əmr_sətri örtük, 게스트 Java 컴파일러·JVM, MicroPython, EL0 C++ icra_etmək_əmr, FAYL·UDP 루프백 시스템 호출, 여러 한글 GUI Terminal·vi Redaktor·Swing 부분집합**을 제공한다. 커널의 FAYL verilənlər/정책·루프백 ötürmə_VALUE·örtük 상태는 Java, 화면 합성·piksel dəyişdirmək_VALUE·göstərici·클리핑도 Java로 구현하며, CPU/MMU/cihaz_VALUE 경계와 Terminal·simvol_VALUE_068c2631 그리기 연결은 C와 어셈블리다.
+Linux 없이 부팅하는 자체 AArch64 커널이다. Java AOT nüvə_VALUE 위에 **əmr_sətri örtük, 게스트 Java 컴파일러·JVM, MicroPython, EL0 C++ icra_etmək_əmr, FAYL·UDP 루프백 시스템 호출, 여러 한글 GUI Terminal·vi Redaktor·Swing 부분집합**을 제공한다. 커널의 FAYL verilənlər/정책·루프백 ötürmə_VALUE·örtük 상태는 Java, ekran 합성·piksel dəyişdirmək_VALUE·göstərici·클리핑도 Java로 구현하며, CPU/MMU/cihaz_VALUE 경계와 Terminal·simvol_VALUE_068c2631 그리기 연결은 C와 어셈블리다.
 
 **전체 JDK/JRE·CPython·표준 C++ 런타임·Swing 이식은 아직 완료되지 않았다.** 기존 [ARM64 Linux 실행판](../rpi4/README.md)의 OpenJDK/Python 패키지를 이 자체 커널에 탑재했다고 표시하지 않는다.
 
@@ -16,9 +16,9 @@ Linux 없이 부팅하는 자체 AArch64 커널이다. Java AOT nüvə_VALUE 위
 
 ELF는 확장자가 아닌 faktiki_verilənlər icra_etmək_əmr 형식으로 검사한다. `./인사`처럼 확장자 없이 실행하며, 제한된 Linux ARM64 statik_VALUE ELF는 `run --linux fayl_ad_SMS`으로 실행한다. [ELF·Linux ABI Dəstək_VALUE 범위와 동일 바이너리 시험](실행파일규약.md).
 
-GUI와 네트워크는 `python3 Alətlər/icra_etmək_əmr.py --desktop --network`로 함께 사용한다. Java·C·Python의 한국어 예제 13개는 [jkoros/example](../../example/README.md)에 있으며, **게스트 부팅 시 `/example/java`, `/example/c`, `/example/python`에 자동으로 준비된다.** `example java|c|python`으로 지운 예제를 복원할 수 있다. Remmina에서 **F9/Shift+Space/한·영 Açar_VALUE**로 `[EN]`↔`[KO]` 두벌식을 전환한다(`help ko`). `make test-examples`는 같은 GUI VM에서 FTP·faktiki_verilənlər TCP/UDP·FAYL bayt_VALUE·그래픽 픽셀을 검증한다.
+GUI와 네트워크는 `python3 Alətlər/icra_etmək_əmr.py --desktop --network`로 함께 사용한다. Java·C·Python의 한국어 illüstrasiya 13개는 [jkoros/example](../../example/README.md)에 있으며, **게스트 부팅 시 `/example/java`, `/example/c`, `/example/python`에 자동으로 준비된다.** `example java|c|python`으로 지운 예제를 복원할 수 있다. Remmina에서 **F9/Shift+Space/한·영 Açar_VALUE**로 `[EN]`↔`[KO]` 두벌식을 전환한다(`help ko`). `make test-examples`는 같은 GUI VM에서 FTP·faktiki_verilənlər TCP/UDP·FAYL bayt_VALUE·그래픽 픽셀을 검증한다.
 
-게스트에서 `cd /example/java` 후 `java 창예제`로 한국어 Swing 예제를 실행한다. Terminal 모서리에 마우스를 대고 **왼쪽 버튼으로 끌면 크기가 바뀐다**. `terminal size`는 현재 sütun_VALUE·ROW_VALUE 수를 보여 준다.
+게스트에서 `cd /example/java` 후 `java 창예제`로 한국어 Swing 예제를 실행한다. Terminal 모서리에 마우스를 대고 **sol 버튼으로 끌면 크기가 바뀐다**. `terminal size`는 현재 sütun_VALUE·ROW_VALUE 수를 보여 준다.
 
 ## 현재 Dəstək_VALUE klip
 
@@ -26,24 +26,24 @@ GUI와 네트워크는 `python3 Alətlər/icra_etmək_əmr.py --desktop --networ
 |---|---|---|
 | 부팅 | Pi4 AArch64 EL1, UART, SD용 qurmaq_IMAGE, QEMU raspi4b 부팅 | faktiki_verilənlər Pi4 보드에서의 펌웨어 부팅 시험 |
 | Java nüvə_VALUE | statik_VALUE Java 부분집합 → freestanding C → AArch64 AOT | 전체 Java obyekt_VALUE/istisna/GC/JVM/표준 kitabxana |
-| Java 개발 Alətlər | 게스트 자체 `javac`/`java`, JVM 0.4/JAR: 다중 Sinif_VALUE·obyekt_VALUE·상속·istisna·GC·일부 컬렉션·Thread·IPv4 Socket/UDP·Swing 일부 API, 한국어 kitabxana. 게스트 컴파일러는 statik_VALUE Java 부분집합 | 전체 JDK/JRE·HotSpot·Java SE·임의의 모든 JAR·AWT/Swing 전체 |
-| Python | faktiki_verilənlər MicroPython 1.24.1 EL0 이식, mənbə_ağac qurmaq_mənbə/icra_etmək_əmr, Sinif_VALUE·istisna·GC·큰 tam_ədəd·Unicode·FAYL·UDP/화면 Bağlan | CPython, pip, C genişlənmə_VALUE, 부동소수점, 일반 OS/스레드/소켓 modul_VALUE, interaktiv REPL |
+| Java inkişaf Alətlər | 게스트 자체 `javac`/`java`, JVM 0.4/JAR: 다중 Sinif_VALUE·obyekt_VALUE·상속·istisna·GC·일부 컬렉션·Thread·IPv4 Socket/UDP·Swing 일부 API, 한국어 kitabxana. 게스트 컴파일러는 statik_VALUE Java 부분집합 | 전체 JDK/JRE·HotSpot·Java SE·임의의 모든 JAR·AWT/Swing 전체 |
+| Python | faktiki_verilənlər MicroPython 1.24.1 EL0 이식, mənbə_ağac qurmaq_mənbə/icra_etmək_əmr, Sinif_VALUE·istisna·GC·큰 tam_ədəd·Unicode·FAYL·UDP/ekran Bağlan | CPython, pip, C genişlənmə_VALUE, 부동소수점, 일반 OS/스레드/소켓 modul_VALUE, interaktiv REPL |
 | örtük | UTF-8 redaktə_VALUE·LOG_yaz·완성, 디렉터리·FAYL Əmr, 변수·şərt·skript_VALUE, 16 KiB 순차 파이프·리다이렉션, ELF icra_etmək_əmr | 전체 POSIX sh/Bash, 작업 nəzarət_VALUE·동시 프로세스·PTY |
 | C/AOT qurmaq_mənbə | 게스트 TinyCC 및 statik_VALUE Java 부분집합 `jaot` → 자체 ARM64 ELF | 전체 libc·모든 Java Sinif_VALUE AOT |
 | C++ | 독립 ELF64를 EL0에서 icra_etmək_əmr; statik_VALUE 생성자, RAII 소멸자, FP/SIMD, 한국어 FAYL/루프백 호출 | libc/libstdc++, STL, C++ istisna·RTTI·동적 Bağlan |
 | istifadəçi qorumaq_VALUE | 4 KiB 페이지, kod_VALUE RX/verilənlər RW·NX, nüvə_VALUE·MMIO 차단, guard page, 잘못된 göstərici 검사 | 다중 istifadəçi icazə_VALUE, 일반 프로세스/스레드 스케줄러 |
-| icra_etmək_əmr TIME_VALUE 제한 | GIC-400 타이머로 무한 iterasiya_VALUE Çıxış_proqram; interaktiv 입력 대기는 기한 təzələmək, 터미널별 EL0 proqram_f5044b9b 중단·재개 | 일반적인 선점형 다중작업. 긴 nüvə_VALUE 호출 도중에는 종료가 지연될 수 있음 |
+| icra_etmək_əmr TIME_VALUE 제한 | GIC-400 타이머로 무한 iterasiya_VALUE Çıxış_proqram; interaktiv giriş 대기는 기한 təzələmək, 터미널별 EL0 proqram_f5044b9b 중단·재개 | 일반적인 선점형 다중작업. 긴 nüvə_VALUE 호출 도중에는 종료가 지연될 수 있음 |
 | FAYL | Java RAM FAYL 64개 × 16384바이트, 루트를 포함한 디렉터리 16개, eynisəviyyəli_VALUE/절대 Cığır 63바이트, 서술자 16개 | icazə_VALUE, 디스크/SD 영속 Store_VALUE |
 | 네트워크 | lwIP IPv4 TCP/UDP/ARP/ICMP, SLIP, GENET/PHY·DHCP 구현, 게스트 FTP·SSH·VNC | GENET 실물 təsdiqlə, Wi-Fi, DNS, 일반 TLS 소켓, RDP |
-| GUI | 최대 네 Terminal pəncərə, seçilmiş_sahə_VALUE·hərəkət_etdir_VALUE·X Bağla, 한글 şrift_VALUE, Swing 부분집합; 게스트 VNC 화면·입력·두벌식 | 실물 USB 입력, 전체 AWT/Swing·Java2D·pəncərə 관리 정책 |
+| GUI | 최대 네 Terminal pəncərə, seçilmiş_sahə_VALUE·hərəkət_etdir_VALUE·X Bağla, 한글 şrift_VALUE, Swing 부분집합; 게스트 VNC ekran·giriş·두벌식 | 실물 USB giriş, 전체 AWT/Swing·Java2D·pəncərə 관리 정책 |
 | 작업 axın_VALUE_5b72a632 | nüvə_VALUE 작업 2개와 주 작업; JVM 내부 axın_VALUE_5b72a632 최대 4개, start/join/yield·synchronized | pthread, SMP, Java Thread 전체 API |
 | 다국어 | UTF-16 리터럴→UTF-8 UART, 한글·일본어·아랍어·이모지, UTF-8 fayl_ad_SMS/전문 | GUI의 일반 다국어 조판 |
 
 icra_etmək_əmr 버튼 화면은 5×7 영문 글꼴을 쓰며, Terminal 창은 Noto CJK/DejaVu에서 생성한 한글·Unicode 비트맵 글꼴을 쓴다. UART와 faktiki_verilənlər 프레임버퍼의 한글 표시를 시험한다. 루프백은 동일 nüvə_VALUE 내부의 전문 전달이며 IP 패킷을 Ethernet으로 내보내는 드라이버가 아니다. 바깥 IPv4는 lwIP TCP/UDP 스택으로 보조 UART SLIP 경로를 사용한다. `python3 Alətlər/icra_etmək_əmr.py --network`로 QEMU NAT를 연결하고 `ftpd start`로 서비스를 시작한다.
 
-Java의 정확한 API·문법·icra_etmək_əmr 제한과 한국어 사용법은 [자체 JVM과 한국어 kitabxana](자바실행환경.md)에 정리했다. Sinif_VALUE FAYL/JAR 배포는 [한국어자바](한국어자바) 소스에서 재현한다. 기존 Linux판 `한국어.자바`와 별도인 `한국어.자체` 패키지다.
+Java의 정확한 API·문법·icra_etmək_əmr 제한과 한국어 사용법은 [자체 JVM과 한국어 kitabxana](자바실행환경.md)에 정리했다. Sinif_VALUE FAYL/JAR 배포는 [한국어자바](한국어자바) 소스에서 재현한다. 기존 Linux판 `한국어.Java`와 별도인 `한국어.자체` 패키지다.
 
-**vi·여러 pəncərə·Swing·한글 Java/Python/C/C++·posix-kor 예제는 [한글 개발 매뉴얼](개발안내.md)에 정리했다.**
+**vi·여러 pəncərə·Swing·한글 Java/Python/C/C++·posix-kor 예제는 [한글 inkişaf 매뉴얼](개발안내.md)에 정리했다.**
 
 GUI Terminal icra_etmək_əmr·단축키·örtük Əmr·제한은 [셸과 Terminal 사용법](örtük_AND_Terminal.md)에 정리했다.
 
@@ -76,14 +76,14 @@ gui
 | `help` / `info` | Əmr·faktiki_verilənlər 구현 vəziyyət_VALUE |
 | `ls` / `cat FILE` / `rm FILE` | RAM FAYL daxiletmə_Siyahı·Məzmun_VALUE·삭제 |
 | `vi FILE` | istifadəçi 영역 vi 부분집합, 한글 redaktə_VALUE·Store_VALUE·검색·되돌리기 |
-| `edit FILE` | FAYL 전체를 새로 입력; 단독 `.` 줄로 Store_VALUE, Ctrl-C로 imtina_etmək_əməliyyat |
+| `edit FILE` | FAYL 전체를 새로 giriş; 단독 `.` 줄로 Store_VALUE, Ctrl-C로 imtina_etmək_əməliyyat |
 | `javac FILE.java` / `java CLASS [ARGS]` | 자체 제한형 Java qurmaq_mənbə·icra_etmək_əmr |
 | `python FILE.py [ARGS]` / `python -c 'CODE'` | MicroPython qurmaq_mənbə·icra_etmək_əmr |
-| `load FILE` / `hex FILE` | 16진수 바이너리 입력/출력; 입력은 단독 `.` 줄로 Store_VALUE |
-| `run FILE.elf [ARGS]` / `run cpp` | 업로드한 자체 ABI ELF / 내장 C++ 예제 |
+| `load FILE` / `hex FILE` | 16진수 바이너리 giriş/çıxış; 입력은 단독 `.` 줄로 Store_VALUE |
+| `run FILE.elf [ARGS]` / `run cpp` | 업로드한 자체 ABI ELF / 내장 C++ illüstrasiya |
 | `net test` / `tasks` / `selftest` | UDP 루프백 / 협력식 작업 / EL0 qorumaq_VALUE 시험 |
-| `gui` / `terminal` | icra_etmək_əmr 화면 / 한글 GUI Terminal; F12로 Terminal Aç·Bağla |
-| `samples` | 삭제한 standart_qiymət 예제 bərpa_etmək_vəziyyət; 기존 파일은 보존 |
+| `gui` / `terminal` | icra_etmək_əmr ekran / 한글 GUI Terminal; F12로 Terminal Aç·Bağla |
+| `samples` | 삭제한 standart_qiymət illüstrasiya bərpa_etmək_vəziyyət; 기존 파일은 보존 |
 
 예를 들어 `edit 인사.java`를 입력한 Sonrakı_element 아래 소스를 입력한다.
 
@@ -91,9 +91,9 @@ gui
 public class 인사 { public static void main(String[] args) { int VALUE = 7; System.out.println("한글=" + VALUE); } }
 ```
 
-그다음 단독 `.` 줄로 저장하고 `javac 인사.java`, `java 인사`를 실행한다. 편집기는 기존 파일에 커서를 이동하는 방식이 아니라 전체 교체 방식이다. imtina_etmək_əməliyyat·잘못된 16진수·용량 초과는 원본을 보존한다. 줄은 4096바이트, 파일은 16384바이트, icra_etmək_əmr 인수는 최대 8개·각각 UTF-8 255바이트다. 일반 Əmr 인수는 최대 32개다. Dırnaqarası·백슬래시·örtük 변수·파이프·리다이렉션 범위는 [örtük 설명](örtük_AND_Terminal.md)을 참고한다.
+그다음 단독 `.` 줄로 저장하고 `javac 인사.java`, `java 인사`를 실행한다. 편집기는 기존 파일에 커서를 이동하는 방식이 아니라 전체 교체 방식이다. imtina_etmək_əməliyyat·잘못된 16진수·용량 초과는 원본을 보존한다. 줄은 4096바이트, 파일은 16384바이트, icra_etmək_əmr 인수는 최대 8개·각각 UTF-8 255바이트다. 일반 Əmr 인수는 최대 32개다. Dırnaqarası·백슬래시·örtük 변수·파이프·리다이렉션 범위는 [örtük İzah](örtük_AND_Terminal.md)을 참고한다.
 
-GUI 터미널은 다음과 같이 실행하고 Remmina에서 **VNC**, ünvan **127.0.0.1:5902**로 연결한다. 키보드·한글 Unicode 입력·명시적 əlavə_etmək_VALUE·icra_etmək_əmr 버튼의 마우스 클릭을 QEMU 도구가 UART에 전달한다.
+GUI 터미널은 다음과 같이 실행하고 Remmina에서 **VNC**, ünvan **127.0.0.1:5902**로 연결한다. 키보드·한글 Unicode giriş·명시적 əlavə_etmək_VALUE·icra_etmək_əmr 버튼의 마우스 클릭을 QEMU 도구가 UART에 전달한다.
 
 ```sh
 make desktop
@@ -101,7 +101,7 @@ make desktop
 # 다른 포트: python3 Alətlər/icra_etmək_əmr.py --desktop --port 5903
 ```
 
-종료는 실행한 host 터미널에서 Ctrl+C다. 기존 `python3 Alətlər/icra_etmək_əmr.py --vnc 127.0.0.1:2`는 화면 보기와 별도 UART 입력을 유지한다. `make run`은 일반 UART 셸이다. faktiki_verilənlər Pi4 USB 입력기는 아직 없으며, VNC Bağlan 도구는 QEMU 시험용이다.
+종료는 실행한 host 터미널에서 Ctrl+C다. 기존 `python3 Alətlər/icra_etmək_əmr.py --vnc 127.0.0.1:2`는 ekran 보기와 별도 UART 입력을 유지한다. `make run`은 일반 UART 셸이다. faktiki_verilənlər Pi4 USB 입력기는 아직 없으며, VNC Bağlan 도구는 QEMU 시험용이다.
 
 GUI의 다섯 버튼은 faktiki_verilənlər C++/UDP ELF icra_etmək_əmr, `Hello.java` qurmaq_mənbə 후 JVM icra_etmək_əmr, `hello.py` icra_etmək_əmr, GUI Terminal 열기를 수행한다. 한 번에 한 프로그램이 CPU에서 실행되며 일반 실행에는 약 2초 기한이 있다. vi·Swing은 interaktiv 대기에서 기한을 갱신하고 다른 터미널로 전환할 때 Yaddaş_verilənlər·CPU 문맥을 보관한다. örtük·편집기에서 입력을 기다리는 시간에는 이 제한이 적용되지 않는다.
 
@@ -116,8 +116,8 @@ make sdk     # SDK만 다시 yarat
 |---|---|
 | `build/kernel8.img` | 자체 nüvə_VALUE 기계어, 적재 ünvan 0x80000 |
 | `build/kernel.elf`, `kernel.map` | nüvə_VALUE simvol_VALUE·keçid_Düzüm |
-| `build/user/demo.elf` | istifadəçi MODE_VALUE C++ FAYL/힙/실수/그래픽 예제 |
-| `build/user/network.elf` | istifadəçi MODE_VALUE C++ UDP 루프백 예제 |
+| `build/user/demo.elf` | istifadəçi MODE_VALUE C++ FAYL/힙/실수/그래픽 illüstrasiya |
+| `build/user/network.elf` | istifadəçi MODE_VALUE C++ UDP 루프백 illüstrasiya |
 | `build/user/java-tools.elf` | 자체 Java 부분집합 컴파일러/JVM, 전체 JDK/JRE 아님 |
 | `dist/jkoros-native-korean.jar` | host javac용 한국어 API Sinif_VALUE; 같은 클래스가 자체 JVM에도 내장됨 |
 | `dist/jkoros-native-korean-sources.zip` | 한국어 API Java QAYNAQ |
@@ -128,7 +128,7 @@ make sdk     # SDK만 다시 yarat
 | `build/libposix-kor-user.a` | **EL0 istifadəçi proqram_f5044b9b**에서 SVC로 FAYL/루프백을 호출하는 새 Bağlan |
 | `dist/jkoros-native-rpi4.img` | 128 MiB MBR/FAT32 SD qurmaq_IMAGE |
 | `dist/jkoros-native-rpi4-boot.zip` | FAT32 부팅 파티션에 복사할 FAYL Qrup_VALUE |
-| `dist/jkoros-native-aarch64-sdk.tar.gz` | 사용자용 헤더·İcra_Et kod_VALUE·kitabxana·링커 skript_VALUE·예제 |
+| `dist/jkoros-native-aarch64-sdk.tar.gz` | 사용자용 헤더·İcra_Et kod_VALUE·kitabxana·링커 skript_VALUE·illüstrasiya |
 | `dist/manifest.json`, `build/build.json` | SHA256과 faktiki_verilənlər Dəstək_VALUE vəziyyət_VALUE |
 
 이미지는 확인된 공식 Pi 부팅 묶음에서 `start4.elf`, `fixup4.dat`, Pi4 DTB와 disable-bt overlay를 가져온다. Linux kernel/initramfs/rootfs는 넣지 않는다. 펌웨어·MicroPython·Terminal şrift_VALUE 라이선스와 şrift_VALUE 출처 해시도 동봉한다. FAYL yarat 스크립트는 물리 디스크에 기록하지 않는다.
@@ -162,15 +162,15 @@ extern "C" int Başla_istifadəçi_proqram(int) {
 }
 ```
 
-[FAYL 예제](istifadəçi/파일예제.cpp)와 [통신 예제](istifadəçi/통신예제.cpp)가 faktiki_verilənlər 부팅 시험 대상이다. `파일규약.h`의 이름은 커널용/사용자용 모두 같지만 **링크하는 라이브러리가 다르다**. 사용자용은 `svc #0`으로 호출하고 FAYL Proses_VALUE_daxiletmə 및 루프백 전달은 Java 커널에서 실행한다. `통신규약.h`의 소켓 함수는 현재 사용자용 라이브러리에 구현돼 있다.
+[FAYL illüstrasiya](istifadəçi/파일예제.cpp)와 [통신 illüstrasiya](istifadəçi/통신예제.cpp)가 faktiki_verilənlər 부팅 시험 대상이다. `파일규약.h`의 이름은 커널용/사용자용 모두 같지만 **링크하는 라이브러리가 다르다**. 사용자용은 `svc #0`으로 호출하고 FAYL Proses_VALUE_daxiletmə 및 루프백 전달은 Java 커널에서 실행한다. `통신규약.h`의 소켓 함수는 현재 사용자용 라이브러리에 구현돼 있다.
 
 새 프로그램은 nüvə_VALUE 재빌드 없이 `load FILE.elf`와 `run FILE.elf`로 실행한다. 호스트에서 Sonrakı_element 도구를 사용하면 **새 QEMU를 부팅해 업로드한 faktiki_verilənlər 바이트를 재확인한 GERİ_VALUE 게스트에서 icra_etmək_əmr**하고 종료한다. 이 도구의 새 VM에서 만든 RAM 자료는 종료할 때 사라진다.
 
 ```sh
 cd /home/user/jkoros/platforms/rpi4-native
 python3 Alətlər/icra_etmək_fayl.py build/jkoros-native-sdk/demo.elf
-python3 Alətlər/icra_etmək_fayl.py 예제/Hello.java "한글 인수"
-python3 Alətlər/icra_etmək_fayl.py 예제/hello.py
+python3 Alətlər/icra_etmək_fayl.py illüstrasiya/Hello.java "한글 인수"
+python3 Alətlər/icra_etmək_fayl.py illüstrasiya/hello.py
 ```
 
 이 경로는 16KiB 이하의 `.elf`, `.java`, `.class`, `.py`를 지원한다. 큰 내장 Java/MicroPython ELF 자체는 nüvə_VALUE 묶음에 포함되어 이 FAYL 한도를 적용받지 않는다. **C++ 컴파일러는 host SDK의 Clang++**이며 게스트 내부 GCC/Clang 컴파일러는 아직 없다. SDK만으로 일반 Linux 프로그램을 실행할 수는 없다. Linux ELF, 동적 kitabxana, PT_TLS, PT_INTERP, PT_DYNAMIC, icra_etmək_əmr·Yazma 겸용 세그먼트는 로더가 거부한다. 구체적인 호출 INDEX·ünvan klip·오류는 [istifadəçi ABI](사용자호출규약.md)를 참고한다.
@@ -179,13 +179,13 @@ RAM 파일은 재부팅 시 사라진다. `파일저장확정`은 -1과 ENOSYS�
 
 ## təsdiqlə ölçü
 
-`make test-jvm`은 9개 프로그램을 OpenJDK와 faktiki_verilənlər 자체 커널에서 실행해 결과를 비교한다. `make test`에도 포함된다. 별도 `Alətlər/부팅시험.py`는 Java 사각형 API의 faktiki_verilənlər 화면 픽셀까지 검사한다. `make test-shell`, `make test-desktop`은 새 셸과 faktiki_verilənlər VNC 입력·한글 Terminal 화면을 검사하며 `make test`에도 포함된다.
+`make test-jvm`은 9개 프로그램을 OpenJDK와 faktiki_verilənlər 자체 커널에서 실행해 결과를 비교한다. `make test`에도 포함된다. 별도 `Alətlər/부팅시험.py`는 Java düzbucaq API의 faktiki_verilənlər ekran 픽셀까지 검사한다. `make test-shell`, `make test-desktop`은 새 셸과 faktiki_verilənlər VNC giriş·한글 Terminal 화면을 검사하며 `make test`에도 포함된다.
 
 `make test-windows`, `make test-swing`, `make test-stream`, `make test-coding`도 제공하며 `make test`에 포함된다.
 
 `make test`는 OpenJDK와 AOT əməliyyat_VALUE ölçü 비교, 런타임 XƏTA 중단, 미지원 Java 거부와 함께 별도 QEMU VM에서 다음을 검사한다.
 
-- 기존 Java nüvə_VALUE 계산·UTF-8·C++ 직접 호출·협력식 작업 및 프레임버퍼.
+- 기존 Java nüvə_VALUE haqq_hesab·UTF-8·C++ 직접 호출·협력식 작업 및 프레임버퍼.
 - 손상/잘못된 ABI/ünvan 초과/겹친 페이지/W+X 등 ELF 거부 사례 22개.
 - EL0 C++ 생성자·RAII·실수 əməliyyat_VALUE·FAYL·힙 및 잘못된 시스템 호출 göstərici.
 - nüvə_VALUE/kod_VALUE/MMIO Yazma·müraciət_daxiletmə, NX 스택·NULL icra_etmək_əmr, guard page, 특권 Əmr 차단.
@@ -193,17 +193,17 @@ RAM 파일은 재부팅 시 사라진다. `파일저장확정`은 -1과 ENOSYS�
 - iterasiya_VALUE icra_etmək_əmr 시 FAYL/소켓 누수 방지, UDP 왕복·보낸 ünvan·잘린 수신·큐 포화·빈 전문·미지원 통신 XƏTA.
 - örtük redaktə_VALUE·imtina_etmək_əməliyyat·16진수 업로드/다운로드·istifadəçi ELF 실행과 잘못된 ELF 거부.
 - 게스트 Java → OpenJDK `-Xverify:all`, OpenJDK → 게스트 JVM 교차 icra_etmək_əmr, 한글 Sinif_VALUE·변수·fayl_ad_SMS.
-- 여러 pəncərə·vi Store_VALUE·redaktə_VALUE·geri_qaytarmaq_körpü·istifadəçi vəziyyət_VALUE 중단/재개, Swing 한글 입력·이벤트·X Bağla, 연결형 루프백, C/C++ 한글 SDK 예제.
+- 여러 pəncərə·vi Store_VALUE·redaktə_VALUE·geri_qaytarmaq_körpü·istifadəçi vəziyyət_VALUE 중단/재개, Swing 한글 giriş·이벤트·X Bağla, 연결형 루프백, C/C++ 한글 SDK illüstrasiya.
 - MicroPython Unicode·큰 tam_ədəd·Sinif_VALUE·GC iterasiya_VALUE·FAYL import·istisna·FAYL·UDP 왕복·TIME_VALUE 초과 후 복귀.
 - GUI seçilmiş_sahə_VALUE hərəkət_etdir_VALUE, C++/UDP/Java/MicroPython 버튼 icra_etmək_əmr, 콘솔 복귀 및 faktiki_verilənlər 프레임버퍼 픽셀/şrift_VALUE.
 - 디렉터리·변수·şərt·FAYL Əmr·skript_VALUE·순차 파이프·리다이렉션·용량 초과 bərpa_etmək_vəziyyət, Python stdin/EOF와 Java/Python stdout.
-- Əmr LOG_yaz·긴 한글 입력 redaktə_VALUE·완성·Terminal 스크롤, 그래픽 proqram_f5044b9b Çıxış_proqram 후 pəncərə 복원, faktiki_verilənlər VNC Unicode Açar_VALUE·əlavə_etmək_VALUE·마우스.
+- Əmr LOG_yaz·긴 한글 giriş redaktə_VALUE·완성·Terminal 스크롤, 그래픽 proqram_f5044b9b Çıxış_proqram 후 pəncərə 복원, faktiki_verilənlər VNC Unicode Açar_VALUE·əlavə_etmək_VALUE·마우스.
 
-[nüvə_VALUE 시험 LOG_yaz](build/verification/implementation-test.log), [örtük 시험](build/verification/shell/report.json), [VNC 시험](build/verification/desktop/report.json), [maşın 판독 ölçü](build/verification/report.json), [직렬 LOG_VALUE](build/verification/serial.log), [GUI 화면](build/verification/gui-python.png)을 확인할 수 있다. VNC RFB 3.8 Bağlan 및 640×480 화면 정보도 검사한다. [SDK 재컴파일 ölçü](build/verification/sdk.json)는 두 예제의 daxiletmə_p·적재 세그먼트·ABI note가 부팅 시험한 ELF와 일치함을 확인한다. simvol_VALUE 등 비적재 메타데이터를 포함한 FAYL 전체의 SHA256까지 같다고 의미하지는 않는다.
+[nüvə_VALUE 시험 LOG_yaz](build/verification/implementation-test.log), [örtük 시험](build/verification/shell/report.json), [VNC 시험](build/verification/desktop/report.json), [maşın 판독 ölçü](build/verification/report.json), [직렬 LOG_VALUE](build/verification/serial.log), [GUI ekran](build/verification/gui-python.png)을 확인할 수 있다. VNC RFB 3.8 Bağlan 및 640×480 ekran 정보도 검사한다. [SDK 재컴파일 ölçü](build/verification/sdk.json)는 두 예제의 daxiletmə_p·적재 세그먼트·ABI note가 부팅 시험한 ELF와 일치함을 확인한다. simvol_VALUE 등 비적재 메타데이터를 포함한 FAYL 전체의 SHA256까지 같다고 의미하지는 않는다.
 
 ## Java와 Python의 정확한 klip
 
-자체 `javac`는 버전 49 `.class`를 생성하며 JVM은 Dəstək_VALUE 명령으로 구성된 버전 45–52 클래스를 실행한다. statik_VALUE FUNCTION_VALUE·재귀·int/boolean/char/String·şərt/iterasiya_VALUE·sətir_VALUE 결합과 일부 FAYL 스트림을 지원한다. UTF-8 문자열과 문자 리터럴, ASCII 및 현대 한글 음절/조합 자모 식별자를 처리한다. Unicode identifikator_VALUE 전체 LOOKUP_cədvəl·Unicode mənbə_ağac 이스케이프는 구현하지 않았다. 게스트 mənbə_ağac 컴파일러는 일반 obyekt_VALUE·istisna·Thread 구문을 아직 컴파일하지 못한다. host `javac --release 8`로 만든 Dəstək_VALUE 부분집합 클래스는 자체 JVM 0.4의 obyekt_VALUE·istisna·Thread·UDP와 한국어 API를 사용할 수 있다. Swing은 문서화한 자체 API 부분집합을 제공하며 JAR 로더는 제공하지만 전체 AWT/Swing·JDK 표준 라이브러리는 없다. 정확한 범위는 [자체 JVM 설명](자바실행환경.md)이 기준이다. 상세 Dil 범위는 [공유 Java Alətlər 설명](../../문서/자바개발환경.md)을 참고하되, 그 문서의 x86 örtük/Store_VALUE/실행시간과 이 ARM64 판의 차이에 유의한다.
+자체 `javac`는 버전 49 `.class`를 생성하며 JVM은 Dəstək_VALUE 명령으로 구성된 버전 45–52 클래스를 실행한다. statik_VALUE FUNCTION_VALUE·재귀·int/boolean/char/String·şərt/iterasiya_VALUE·sətir_VALUE 결합과 일부 FAYL 스트림을 지원한다. UTF-8 문자열과 문자 리터럴, ASCII 및 현대 한글 음절/조합 자모 식별자를 처리한다. Unicode identifikator_VALUE 전체 LOOKUP_cədvəl·Unicode mənbə_ağac 이스케이프는 구현하지 않았다. 게스트 mənbə_ağac 컴파일러는 일반 obyekt_VALUE·istisna·Thread 구문을 아직 컴파일하지 못한다. host `javac --release 8`로 만든 Dəstək_VALUE 부분집합 클래스는 자체 JVM 0.4의 obyekt_VALUE·istisna·Thread·UDP와 한국어 API를 사용할 수 있다. Swing은 문서화한 자체 API 부분집합을 제공하며 JAR 로더는 제공하지만 전체 AWT/Swing·JDK 표준 라이브러리는 없다. 정확한 범위는 [자체 JVM İzah](자바실행환경.md)이 기준이다. 상세 Dil 범위는 [공유 Java Alətlər İzah](../../문서/자바개발환경.md)을 참고하되, 그 문서의 x86 örtük/Store_VALUE/실행시간과 이 ARM64 판의 차이에 유의한다.
 
 MicroPython은 공식 **1.24.1 mənbə_ağac**를 자체 AArch64 EL0/SVC 대상으로 빌드했다. Python 문법의 FUNCTION_VALUE·Sinif_VALUE·istisna·리스트/lüğət·Unicode·GC·가변 정밀도 정수를 제공한다. 현재 구성은 tam_ədəd 빌드로 `float`, `complex`, `math`가 없으며 CPython 전체 표준 kitabxana, pip, subprocess, threading, 일반 socket과 standart_qiymət `open()` FAYL 객체는 제공하지 않는다. `python FILE.py` 및 `-c` 실행만 제공하며 REPL은 아직 없다. 각 실행의 obyekt_VALUE·모듈은 Çıxış_proqram 시 회수되고 RAM 파일만 Sonrakı_element 실행에 남는다.
 
@@ -215,8 +215,8 @@ MicroPython은 공식 **1.24.1 mənbə_ağac**를 자체 AArch64 EL0/SVC 대상�
 | `read(name)` | eynisəviyyəli_VALUE/절대 RAM 경로의 FAYL 전체를 bytes로 읽음 |
 | `write(name, data)` | str/bytes 버퍼를 RAM 파일에 새로 Store_VALUE, 쓴 bayt_VALUE 수 geri_qaytarmaq_ölçü |
 | `remove(name)` | RAM FAYL 삭제 |
-| `rect(x, y, w, h, color)` | 선택한 faktiki_verilənlər 화면 Böyüklük 안의 사각형 rəsm_VALUE; 기존 보드의 RGB32 VALUE |
-| `ticks_ms()` | 부팅 후 밀리초, 32비트 Dövrə_VALUE |
+| `rect(x, y, w, h, color)` | 선택한 faktiki_verilənlər ekran Böyüklük 안의 düzbucaq rəsm_VALUE; 기존 보드의 RGB32 VALUE |
+| `ticks_ms()` | 부팅 후 millisaniyə, 32비트 Dövrə_VALUE |
 | `udp_open(port)` | 127.0.0.1의 UDP 소켓 Aç/묶기; 0은 자동 포트 |
 | `udp_send(fd, port, data)` | 루프백 təyinat_VALUE_a0fbc067 포트에 str/bytes 버퍼 ötürmə_VALUE |
 | `udp_recv(fd)` | `(bytes, 보낸포트)` geri_qaytarmaq_ölçü; 비어 있으면 `OSError(11)` |
@@ -238,9 +238,9 @@ jkoros.udp_close(second)
 
 | Sonrakı_element səhnə_VALUE | 완료 Project_kök |
 |---|---|
-| 영속 Store_VALUE·icra_etmək_əmr FAYL 입력 | SD/MMC 및 디스크 FAYL 시스템, 시스템/istifadəçi 볼륨; 현재 ELF FAYL 실행은 RAM에 한정 |
+| 영속 Store_VALUE·icra_etmək_əmr FAYL giriş | SD/MMC 및 디스크 FAYL 시스템, 시스템/istifadəçi 볼륨; 현재 ELF FAYL 실행은 RAM에 한정 |
 | 일반 프로세스·스레드 | 프로세스별 ünvan 공간, 선점 스케줄러, TLS, sinxronlaşdırmaq/gözlə_VALUE, 신호, mmap/mprotect |
-| libc와 C++ 런타임 | 자체 ABI용 libc, malloc/free, 표준 giriş_çıxış·Saat·환경·locale, libstdc++/istisna Proses_VALUE_daxiletmə təsdiqlə |
+| libc와 C++ 런타임 | 자체 ABI용 libc, malloc/free, 표준 giriş_çıxış·Saat·mühit·locale, libstdc++/istisna Proses_VALUE_daxiletmə təsdiqlə |
 | CPython | 해당 libc와 OS API 대상으로 이식·교차 빌드하고 FAYL/Unicode/스레드/소켓 시험 |
 | OpenJDK/JRE | HotSpot OS lay_VALUE, GC/JIT/스레드/신호/동적 연결과 Java 네이티브 kitabxana 이식; javac/java faktiki_verilənlər icra_etmək_əmr |
 | 외부 네트워크 | 추가한 GENET/PHY·DHCP 드라이버의 faktiki_verilənlər lövhə 송수신 təsdiqlə, DNS·Wi-Fi |
@@ -248,25 +248,25 @@ jkoros.udp_close(second)
 
 이 표는 남은 작업이며 구현 완료 목록이 아니다. QEMU Pi4 모델에는 GENET Ethernet과 PCIe root port가 없어 외부 네트워크 드라이버는 실물 검증도 필요하다. [QEMU cihaz_VALUE 지원표](https://www.qemu.org/docs/master/system/arm/raspi.html)
 
-하드웨어 및 ABI 참고: [BCM2711 əlavə_qurğu](https://datasheets.raspberrypi.com/bcm2711/bcm2711-peripherals.pdf), [Pi4 GIC ünvan](https://github.com/raspberrypi/linux/blob/rpi-6.12.y/arch/arm/boot/dts/broadcom/bcm2711.dtsi), [mailbox müqavilə_VALUE](https://github.com/raspberrypi/firmware/wiki/Mailbox-property-interface), [Arm ELF64](https://github.com/ARM-software/abi-aa/blob/main/aaelf64/aaelf64.rst), [Arm FP nəzarət_VALUE 레지스터 Tərif_VALUE](https://github.com/ARM-software/arm-trusted-firmware/blob/master/include/arch/aarch64/arch.h).
+aparat_təminatı 및 ABI 참고: [BCM2711 əlavə_qurğu](https://datasheets.raspberrypi.com/bcm2711/bcm2711-peripherals.pdf), [Pi4 GIC ünvan](https://github.com/raspberrypi/linux/blob/rpi-6.12.y/arch/arm/boot/dts/broadcom/bcm2711.dtsi), [mailbox müqavilə_VALUE](https://github.com/raspberrypi/firmware/wiki/Mailbox-property-interface), [Arm ELF64](https://github.com/ARM-software/abi-aa/blob/main/aaelf64/aaelf64.rst), [Arm FP nəzarət_VALUE 레지스터 Tərif_VALUE](https://github.com/ARM-software/arm-trusted-firmware/blob/master/include/arch/aarch64/arch.h).
 
 
 ## 한국어 C verilənlər_növü·Python XƏTA·paket quraşdır_VALUE
 
 C 네트워크 API는 `struct 인터넷통신주소`, enum 상수와 faktiki_verilənlər 한국어 함수로
 구현한다. makros_VALUE 별칭을 사용하지 않으며 이전 pk_* ABI도 유지한다.
-Python 예제는 `sistem_səhv`, `XƏTA.INDEX`, `XƏTA.설명`을 사용한다.
+Python 예제는 `sistem_səhv`, `XƏTA.INDEX`, `XƏTA.İzah`을 사용한다.
 
 `python3 Alətlər/icra_etmək_əmr.py --desktop --network --pip`로 시작하면 게스트에서
 `pip install micropython-bisect==3.3.3`을 사용할 수 있다. 현재는 host 중계를
 이용하는 제한형 MicroPython mənbə_ağac 설치기이며 CPython pip·자동 의존성 해결·C 확장은
 미지원이다. 설치한 `/lib` 자료는 RAM이다. [사용법과 제한](PYTHON_paket.md).
 
-## 화면 Böyüklük seçilmiş_sahə_VALUE
+## ekran Böyüklük seçilmiş_sahə_VALUE
 
-`python3 Alətlər/icra_etmək_əmr.py --desktop --network --resolution 1920x1080`으로 Full HD 화면을 사용한다. 기본값은 640×480이며 1280×720도 가능하다. Terminal hərəkət_etdir_VALUE, Swing 가운데 keçid_Düzüm, Java·C·Python 그리기도 faktiki_verilənlər 크기를 따른다. SD 영상은 `make image RESOLUTION=1920x1080`으로 만든다. [Sazlama·한국어 API·təsdiqlə OXUMƏNİ_eb81d7d9](화면해상도.md).
+`python3 Alətlər/icra_etmək_əmr.py --desktop --network --resolution 1920x1080`으로 Full HD 화면을 사용한다. 기본값은 640×480이며 1280×720도 가능하다. Terminal hərəkət_etdir_VALUE, Swing orta keçid_Düzüm, Java·C·Python 그리기도 faktiki_verilənlər 크기를 따른다. SD 영상은 `make image RESOLUTION=1920x1080`으로 만든다. [Sazlama·한국어 API·təsdiqlə OXUMƏNİ_eb81d7d9](화면해상도.md).
 
-## 한국어 직접 API와 화면 təzələmək
+## 한국어 직접 API와 ekran təzələmək
 
 `example/java`는 `실행할일`, `동작받이`, `동작알림`, `düymə`, `hadisə_növbə`,
 `작업가닥`, `İcra_Et()`을 사용할 수 있다. 한국어 GUI/가닥을 자체 JVM에 직접
@@ -275,5 +275,5 @@ Python 예제는 `sistem_səhv`, `XƏTA.INDEX`, `XƏTA.설명`을 사용한다.
 [한국어 Java API](한국어자바/OXUMƏNİ_eb81d7d9.md)를 본다.
 
 Terminal hərəkət_etdir_VALUE·Böyüklük 변경은 바뀐 영역만 합성하고 달라진 화소만 표시한다.
-[화면 təzələmək 설명](자바실행환경.md#Terminal-부분-təzələmək),
+[ekran təzələmək İzah](자바실행환경.md#Terminal-부분-təzələmək),
 [부분 təzələmək 검사](build/verification/redraw/report.json)를 참고한다.

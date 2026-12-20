@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** estàtic_VALOR IPv4/ARP/UDP. 최대 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
+/** estàtic_VALOR IPv4/ARP/UDP. màxim 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
 public final class xarxa_Pila {
     static final int 내주소 = 0xc0a80064; /* ip.conf:IP */
     static final int xarxa_màscara = 0xffffff00; /* ip.conf:NETMASK */
@@ -170,7 +170,7 @@ public final class xarxa_Pila {
         RESULTAT = xarxa_controlador.enviar(출력틀, durada_VALOR + 42);
         return RESULTAT < 0 ? RESULTAT : durada_VALOR;
     }
-    static int rebre(int control_VALOR_f011887b, int[] dades, int capacitat_VALOR, int 제한) {
+    static int rebre(int control_VALOR_f011887b, int[] dades, int capacitat_VALOR, int Límit) {
         int 칸 = INDEX(control_VALOR_f011887b);
         if (칸 < 0) return -9;
         int Executa_2 = dispositiu_VALOR.밀리초();
@@ -183,8 +183,8 @@ public final class xarxa_Pila {
                 for (int INDEX = 0; INDEX < durada_VALOR; INDEX++) dades[INDEX] = CANTIDAD_RECIBIDA_dades[칸 * 1024 + INDEX];
                 return durada_VALOR;
             }
-            if (제한 == 0) return -11;
-            if (dispositiu_VALOR.밀리초() - Executa_2 >= 제한) return -110;
+            if (Límit == 0) return -11;
+            if (dispositiu_VALOR.밀리초() - Executa_2 >= Límit) return -110;
             dispositiu_VALOR.잠시양보();
         }
     }

@@ -2,9 +2,9 @@
 
 대상은 `platforms/rpi4-native`의 자체 Java nukleo_balio, erabiltzaile JVM, C gailu Konektatu,
 TCP/UDP·FTP, C 번역기 이식부, MicroPython 이식부, eraiki_sistema·exekutatu_komando·시험 도구다.
-`golang/worldos/나라/KOR/ITURBURUA`의 원칙처럼 기능을 먼저 구분하고 이름을 정한다.
+`golang/worldos/herri/KOR/ITURBURUA`의 원칙처럼 기능을 먼저 구분하고 이름을 정한다.
 x86 Java 커널과 공용 x86·ARM64 미리 번역기의 자체 선언도 명명 검사에 포함한다.
-Linux 실행판의 Ostalari Tresnak, OpenJDK 보조 Tresnak 및 외부 배포 iturburu_zuhaitz 전체를
+Linux 실행판의 Ostalari Tresnak, OpenJDK 보조 Tresnak 및 외부 Banaketa iturburu_zuhaitz 전체를
 한국어로 다시 작성했다는 뜻은 아니다.
 
 ## 명명 원칙과 말의 근거
@@ -16,12 +16,12 @@ Linux 실행판의 Ostalari Tresnak, OpenJDK 보조 Tresnak 및 외부 배포 it
   순번·임시 산술값처럼 여러 역할에 재사용되는 변수는 `순번`, `첫째값`, `SEGUNDOA_balio`으로 구별한다.
 - 이름이 같아도 외부 구조체의 필드와 자체 변수는 별도로 분석한다.
 
-`kanal_sarrera(通路)`는 이동이나 교류가 이루어지는 길이라는 기존 의미를 통신 연결에
+`kanal_sarrera(通路)`는 이동이나 교류가 이루어지는 길이라는 기존 의미를 Komunikazioa 연결에
 적용했다. `ataka_balio(窓口)`의 주고받는 접점이라는 의미를 연결을 받는 곳에 적용했다.
 이는 국립국어원 한국어기초사전의 [kanal_sarrera](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=49310),
 [ataka_balio](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=24898)의 뜻에 근거한다.
 
-`전문(電文)`은 전보에 담는 글이라는 기존 통신 어휘에서 가져와, UDP 자료의
+`전문(電文)`은 전보에 담는 글이라는 기존 Komunikazioa 어휘에서 가져와, UDP 자료의
 경계가 보존된다는 특징을 드러내는 데 쓴다. 근거는
 [한국어기초사전 전문](https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=74335)이다.
 `Stream_balio`, `hari_balio`, `쌓임`은 우리말의 움직임·이어짐·쌓이는 모양을 빌린 표현이다.
@@ -29,22 +29,22 @@ Linux 실행판의 Ostalari Tresnak, OpenJDK 보조 Tresnak 및 외부 배포 it
 이 hiztegi 근거를 특정 중세 문헌의 최초 출현이나 공인 전산 번역으로 확대하지 않는다.
 공인 표준 ITZULI_iturburu·국어사 전문 감수를 마쳤다는 뜻도 아니다.
 
-| 기능 | 채택한 Izena | 이유 |
+| 기능 | 채택한 Izena | arrazoi |
 |---|---|---|
 | TCP Socket | konexio | 상대와 연결되어 ordena_balio 있는 바이트를 주고받음 |
 | ServerSocket | 수신창구 | 새 연결이 들어오는 접점 |
-| DatagramSocket | 전문통로 | 각 자료의 경계를 보존하는 통신 |
+| DatagramSocket | 전문통로 | 각 자료의 경계를 보존하는 Komunikazioa |
 | InputStream / OutputStream | 입력흐름 / 출력흐름 | 들어오고 나가는 바이트의 ordena_balio |
 | heap / stack | 동적기억공간 / pila_biltegi | esleitu_biltegi 방식과 쌓고 꺼내는 구조 |
 | thread / keyboard | 작업가닥 / teklatu | 이어지는 실행과 글쇠의 matrize_balio |
-| exception / timeout | salbuespen / itxaron_DENBORA_MUGA_salbuespen | 정상 처리에서 벗어남과 그 구체적 이유 |
+| exception / timeout | salbuespen / itxaron_DENBORA_MUGA_salbuespen | 정상 처리에서 벗어남과 그 구체적 arrazoi |
 
 ## 경로와 대응표
 
 | 구현 | Euskara Bide_izena |
 |---|---|
 | nukleo_balio·shell·Fitxategia maila_balio | `ITURBURUA/*.java` |
-| erabiltzaile JVM | `erabiltzaile/자바/자바가상기계.java` |
+| erabiltzaile JVM | `erabiltzaile/Java/자바가상기계.java` |
 | ARM64 gailu Konektatu | `gailu/*.c`, `부팅/` |
 | TCP·UDP·FTP | `sare_pila/sare_pila.c`, `sare_pila/fitxategi_transferitu.c` |
 | C 번역기 이식 | `시언어번역기/` |
@@ -68,7 +68,7 @@ Bide_izena 이동은 Fitxategia 대응표를 함께 본다. 기존 `tools/*.py`�
 표준 javac는 kate_balio 리터럴에 `java.lang.String`, kate_balio 결합에 `StringBuilder`
 같은 이름을 생성한다. 이들은 Euskara 소스에서도 바이트코드에 남을 수 있다.
 기존 표준 class를 실행하는 JVM의 대응 kate_balio, 아직 표준 라이브러리를 쓰는
-통신·Fitxategia 연결부까지 모두 한국어로 재구현한 것은 아니다. 이름만 일괄 치환하면
+Komunikazioa·Fitxategia 연결부까지 모두 한국어로 재구현한 것은 아니다. 이름만 일괄 치환하면
 서술자·재정의·native 연결이 달라져 호환성이 깨진다.
 
 C 표준 FUNTZIOA_balio·osoko_zenbaki_MOTA·POSIX ABI, CPU izena_eman_balio Izena, 어셈블리 Komandoa, 링커 절 Izena,
@@ -77,7 +77,7 @@ TinyCC·lwIP·MicroPython이 요구하는 Ezarpenak 매크로와 헤더 이름�
 자체 C 함수의 iturburu_zuhaitz 이름은 한국어이며, [기계연결이름.h](기계연결이름.h)가
 기존 AOT·어셈블리·SDK에 공개한 gailu 심볼과 연결한다.
 Python의 `__init__`, `setUp`, `handle`, 표준 modulu_balio atributu_balio, 명령행 옵션과 JSON 키도
-외부 계약이다. `build/`, 배포 바이너리 이름과 `/sdk`는 기존 exekutatu_komando 경로를 유지한다.
+외부 계약이다. `build/`, Banaketa 바이너리 이름과 `/sdk`는 기존 exekutatu_komando 경로를 유지한다.
 외부 원본은 `vendor/`에서 이용허락·해시와 함께 관리한다.
 
 ## 검사와 재실행
@@ -95,7 +95,7 @@ python3 Tresnak/exekutatu_komando.py --desktop --network
 `Tresnak/*이름반영.py`는 aldatu_balio 전 iturburu_zuhaitz·분석표를 필요로 하는 일회성 이행 도구다.
 이미 변경된 소스에 다시 적용하여 대응표를 덮어쓰지 않는다.
 
-## C 통신 구조체와 Python errorea
+## C Komunikazioa 구조체와 Python errorea
 
 C 통신에서 `갈래`는 helbide 체계를 구분하고 `ataka_zenbaki`는 port, `helbide_balio`은
 IPv4 주소의 32비트 값을 나타낸다. `전문전송규약`은 앞서 설명한 전문(電文)과
@@ -113,7 +113,7 @@ Euskara 구조체는 `#define` 치환이나 eremu_balio 별칭이 아닌 별개 
 표준 구조체와 같은 16바이트 배치를 선언하며 nukleo_balio SVC에서 byte_balio 복사로
 검사한다. `sortu_amaiera_puntu`·`자료전문보내기`와 Fitxategia 함수는 estatiko_balio 라이브러리에
 benetako_datuak Euskara 이름의 FUNTZIOA_balio 심볼을 갖는다. 기존 pk_* 심볼도 유지한다.
-이전 코드에서 Euskara 통신 함수에 pk_sockaddr*를 전달했다면 Euskara 구조체로
+이전 코드에서 Euskara Komunikazioa 함수에 pk_sockaddr*를 전달했다면 Euskara 구조체로
 옮기거나, 표준 구조체와 pk_* 함수의 짝을 유지한다.
 
 Python의 `sistema_errore`는 OSError의 Euskara 하위 클래스이며 연결부에서
@@ -138,14 +138,14 @@ ASCII 파일명과 Python의 영어 deklarazio 위치를 기록한다.
 기존 호환 진입점에는 영어 이름이 남아 있다. 따라서 전체 저장소가
 예약어 외 100% 한국어라고 판정하지 않는다.
 `Tresnak/명명검사.py --시언어`는 aktibo ARM64 소스의 deklarazio, C 의미 Analizatu_balio,
-x86 Java 커널과 공용 번역기의 자체 deklarazio, Java 예제 전체 identifikatzaile_balio,
+x86 Java 커널과 공용 번역기의 자체 deklarazio, Java adibide 전체 identifikatzaile_balio,
 ARM64 Python 예제와 직접 GUI/가닥에 표준 래퍼가 없는지를 별도로 검사한다.
 
 ## 현재 기능을 기준으로 보완한 Izena
 
 번역은 글자를 음역하는 대신 자료의 역할과 함수의 행동을 구분한다.
 동일한 영어 이름도 문맥이 다르면 Euskara 이름을 달리 정한다.
-Fitxategia 이름은 주된 기능을 나타내고, FUNTZIOA_balio 이름은 행동을, 변수 이름은 담는 자료를 나타낸다.
+Fitxategia 이름은 주된 기능을 나타내고, FUNTZIOA_balio 이름은 행동을, Aldakorra 이름은 담는 자료를 나타낸다.
 예약어, 표준 API 및 외부 Konektatu 규약은 따로 기록한다.
 
 | 이전 Izena | 적용한 Izena | 현재 기능 |
@@ -164,7 +164,7 @@ Fitxategia 이름은 주된 기능을 나타내고, FUNTZIOA_balio 이름은 행
 추가로 보존한 C·POSIX/lwIP/libassh 이름의 이유는
 [규격이름근거.json](규격이름근거.json)에 기록한다.
 `시언어번역기/번역기.c`는 TinyCC 외부 원문을 포함하는 Konektatu 파일로 자체 선언이 없어서
-C 자체 deklarazio 분석에서는 제외한다. benetako_datuak nukleo_balio 빌드에서는 계속 컴파일한다.
+C 자체 deklarazio 분석에서는 제외한다. benetako_datuak nukleo_balio 빌드에서는 Jarraitu 컴파일한다.
 
 ### 말의 뿌리와 새로운 복합 Izena
 
@@ -183,7 +183,7 @@ hiztegi 근거는 국립국어원 한국어기초사전의
 이 복합어가 옛 문헌에 그대로 있었다거나 특정 시대에 처음 나타났다는 뜻은 아니다.
 확인되지 않은 중세 형태나 최초 사용 연대는 어원 근거로 적지 않는다.
 
-생성되는 C의 내부 datu_mota·matrize_balio·FUNTZIOA_balio·lokal_esparru 변수·adar 이름도 한국어로 바꾼다.
+생성되는 C의 내부 datu_mota·matrize_balio·FUNTZIOA_balio·lokal_esparru Aldakorra·adar 이름도 한국어로 바꾼다.
 직접 한글 식별자를 읽지 못하는 예전 GCC를 위해 호환 API는 같은 Euskara 이름을
 표준 C 범용 문자 표기로 출력한다. benetako_datuak ARM64 빌드는 Clang으로 읽을 수 있는 한글 원문을 사용한다.
 kate_balio, C 표준 FUNTZIOA_balio, `java_entry` 같은 공개 Konektatu 이름은 바꾸지 않는다.

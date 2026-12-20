@@ -6,54 +6,54 @@ import java.util.Map;
 
 /** 과정마다 독립적인 서술자와 공유 가능한 열린 dosya 설명을 유지한다. */
 public final class Dosya_tanımlayıcı_tablo {
-    private static final int 최대서술자 = 32;
+    private static final int enBüyükTanımlayıcı = 32;
 
     private static final class tanımlayıcı_girdi {
-        private final dosya_sistemi.열린파일 열린파일;
-        private boolean 실행시닫기;
+        private final dosya_sistemi.açılanDosya açılanDosya;
+        private boolean çalıştırmadaKapat;
 
-        tanımlayıcı_girdi(dosya_sistemi.열린파일 열린파일) {
-            this.열린파일 = 열린파일;
+        tanımlayıcı_girdi(dosya_sistemi.açılanDosya açılanDosya) {
+            this.açılanDosya = açılanDosya;
         }
     }
 
     private final dosya_sistemi dosya_sistemi;
-    private final Map<Integer, tanımlayıcı_girdi> 서술자들 = new HashMap<Integer, tanımlayıcı_girdi>();
+    private final Map<Integer, tanımlayıcı_girdi> tanımlayıcıGirdileri = new HashMap<Integer, tanımlayıcı_girdi>();
 
     public Dosya_tanımlayıcı_tablo(dosya_sistemi dosya_sistemi) {
         this.dosya_sistemi = dosya_sistemi;
     }
 
     public int Aç(String İsim) {
-        dosya_sistemi.열린파일 열린파일 = dosya_sistemi.Aç(İsim);
-        if (열린파일 == null) {
+        dosya_sistemi.açılanDosya açılanDosya = dosya_sistemi.Aç(İsim);
+        if (açılanDosya == null) {
             return -2;
         }
         int Dizin = boş_Dizin(3);
         if (Dizin < 0) {
             return -24;
         }
-        서술자들.put(Integer.valueOf(Dizin), new tanımlayıcı_girdi(열린파일));
+        tanımlayıcıGirdileri.put(Integer.valueOf(Dizin), new tanımlayıcı_girdi(açılanDosya));
         return Dizin;
     }
 
     public int Okuma(int Dizin, byte[] almak_hedef, int Boyut) {
-        tanımlayıcı_girdi girdi_değer = 서술자들.get(Integer.valueOf(Dizin));
+        tanımlayıcı_girdi girdi_değer = tanımlayıcıGirdileri.get(Integer.valueOf(Dizin));
         if (girdi_değer == null) {
             return -9;
         }
         if (Boyut < 0 || Boyut > almak_hedef.length) {
             return -22;
         }
-        int 남음 = girdi_değer.열린파일.veri.length - girdi_değer.열린파일.konum;
-        int 읽을크기 = Math.min(Boyut, Math.max(남음, 0));
-        System.arraycopy(girdi_değer.열린파일.veri, girdi_değer.열린파일.konum, almak_hedef, 0, 읽을크기);
-        girdi_değer.열린파일.konum += 읽을크기;
-        return 읽을크기;
+        int bölümdenKalanVeri = girdi_değer.açılanDosya.veri.length - girdi_değer.açılanDosya.konum;
+        int okumaBoyutu = Math.min(Boyut, Math.max(bölümdenKalanVeri, 0));
+        System.arraycopy(girdi_değer.açılanDosya.veri, girdi_değer.açılanDosya.konum, almak_hedef, 0, okumaBoyutu);
+        girdi_değer.açılanDosya.konum += okumaBoyutu;
+        return okumaBoyutu;
     }
 
-    public int taşımak_konum(int Dizin, int 거리, int işlem_kök) {
-        tanımlayıcı_girdi girdi_değer = 서술자들.get(Integer.valueOf(Dizin));
+    public int taşımak_konum(int Dizin, int ara, int işlem_kök) {
+        tanımlayıcı_girdi girdi_değer = tanımlayıcıGirdileri.get(Integer.valueOf(Dizin));
         if (girdi_değer == null) {
             return -9;
         }
@@ -61,118 +61,118 @@ public final class Dosya_tanımlayıcı_tablo {
         if (işlem_kök == 0) {
             Arka_Plan_değer = 0;
         } else if (işlem_kök == 1) {
-            Arka_Plan_değer = girdi_değer.열린파일.konum;
+            Arka_Plan_değer = girdi_değer.açılanDosya.konum;
         } else if (işlem_kök == 2) {
-            Arka_Plan_değer = girdi_değer.열린파일.veri.length;
+            Arka_Plan_değer = girdi_değer.açılanDosya.veri.length;
         } else {
             return -22;
         }
-        int 새위치 = Arka_Plan_değer + 거리;
-        if (새위치 < 0) {
+        int yeniKonum = Arka_Plan_değer + ara;
+        if (yeniKonum < 0) {
             return -22;
         }
-        girdi_değer.열린파일.konum = 새위치;
-        return 새위치;
+        girdi_değer.açılanDosya.konum = yeniKonum;
+        return yeniKonum;
     }
 
     public int Kapat(int Dizin) {
-        tanımlayıcı_girdi girdi_değer = 서술자들.remove(Integer.valueOf(Dizin));
+        tanımlayıcı_girdi girdi_değer = tanımlayıcıGirdileri.remove(Integer.valueOf(Dizin));
         if (girdi_değer == null) {
             return -9;
         }
-        girdi_değer.열린파일.Başvuru_BAĞ_DEĞ_SAY--;
+        girdi_değer.açılanDosya.Başvuru_BAĞ_DEĞ_SAY--;
         return 0;
     }
 
-    public int 복제서술자(int Dizin, int 최소번호) {
-        tanımlayıcı_girdi girdi_değer = 서술자들.get(Integer.valueOf(Dizin));
+    public int çoğaltılanTanımlayıcı(int Dizin, int enKüçükSayı) {
+        tanımlayıcı_girdi girdi_değer = tanımlayıcıGirdileri.get(Integer.valueOf(Dizin));
         if (girdi_değer == null) {
             return -9;
         }
-        int Yeni_Numara = boş_Dizin(최소번호);
+        int Yeni_Numara = boş_Dizin(enKüçükSayı);
         if (Yeni_Numara < 0) {
             return -24;
         }
-        girdi_değer.열린파일.Başvuru_BAĞ_DEĞ_SAY++;
-        서술자들.put(Integer.valueOf(Yeni_Numara), new tanımlayıcı_girdi(girdi_değer.열린파일));
+        girdi_değer.açılanDosya.Başvuru_BAĞ_DEĞ_SAY++;
+        tanımlayıcıGirdileri.put(Integer.valueOf(Yeni_Numara), new tanımlayıcı_girdi(girdi_değer.açılanDosya));
         return Yeni_Numara;
     }
 
-    public int 지정복제(int Dizin, int Yeni_Numara) {
+    public int belirtilenKonumaÇoğalt(int Dizin, int Yeni_Numara) {
         if (Dizin == Yeni_Numara) {
-            return 서술자들.containsKey(Integer.valueOf(Dizin)) ? Dizin : -9;
+            return tanımlayıcıGirdileri.containsKey(Integer.valueOf(Dizin)) ? Dizin : -9;
         }
-        if (Yeni_Numara < 0 || Yeni_Numara >= 최대서술자) {
+        if (Yeni_Numara < 0 || Yeni_Numara >= enBüyükTanımlayıcı) {
             return -9;
         }
-        tanımlayıcı_girdi 원본 = 서술자들.get(Integer.valueOf(Dizin));
-        if (원본 == null) {
+        tanımlayıcı_girdi asıl = tanımlayıcıGirdileri.get(Integer.valueOf(Dizin));
+        if (asıl == null) {
             return -9;
         }
-        if (서술자들.containsKey(Integer.valueOf(Yeni_Numara))) {
+        if (tanımlayıcıGirdileri.containsKey(Integer.valueOf(Yeni_Numara))) {
             Kapat(Yeni_Numara);
         }
-        원본.열린파일.Başvuru_BAĞ_DEĞ_SAY++;
-        서술자들.put(Integer.valueOf(Yeni_Numara), new tanımlayıcı_girdi(원본.열린파일));
+        asıl.açılanDosya.Başvuru_BAĞ_DEĞ_SAY++;
+        tanımlayıcıGirdileri.put(Integer.valueOf(Yeni_Numara), new tanımlayıcı_girdi(asıl.açılanDosya));
         return Yeni_Numara;
     }
 
-    public int 실행시닫기설정(int Dizin, boolean değer) {
-        tanımlayıcı_girdi girdi_değer = 서술자들.get(Integer.valueOf(Dizin));
+    public int çalıştırmadaKapatmayıAyarla(int Dizin, boolean değer) {
+        tanımlayıcı_girdi girdi_değer = tanımlayıcıGirdileri.get(Integer.valueOf(Dizin));
         if (girdi_değer == null) {
             return -9;
         }
-        girdi_değer.실행시닫기 = değer;
+        girdi_değer.çalıştırmadaKapat = değer;
         return 0;
     }
 
-    public int 실행시닫기값(int Dizin) {
-        tanımlayıcı_girdi girdi_değer = 서술자들.get(Integer.valueOf(Dizin));
+    public int çalıştırmadaKapatDeğeri(int Dizin) {
+        tanımlayıcı_girdi girdi_değer = tanımlayıcıGirdileri.get(Integer.valueOf(Dizin));
         if (girdi_değer == null) {
             return -9;
         }
-        return girdi_değer.실행시닫기 ? 1 : 0;
+        return girdi_değer.çalıştırmadaKapat ? 1 : 0;
     }
 
     public Dosya_bilgi msinfo32_exe(int Dizin) {
         if (Dizin >= 0 && Dizin <= 2) {
             return new Dosya_bilgi(0, 0020666);
         }
-        tanımlayıcı_girdi girdi_değer = 서술자들.get(Integer.valueOf(Dizin));
+        tanımlayıcı_girdi girdi_değer = tanımlayıcıGirdileri.get(Integer.valueOf(Dizin));
         if (girdi_değer == null) {
             return null;
         }
-        return new Dosya_bilgi(girdi_değer.열린파일.veri.length, 0100444);
+        return new Dosya_bilgi(girdi_değer.açılanDosya.veri.length, 0100444);
     }
 
-    public void 실행시닫기() {
-        Integer[] 번호들 = 서술자들.keySet().toArray(new Integer[0]);
-        for (Integer Dizin : 번호들) {
-            tanımlayıcı_girdi girdi_değer = 서술자들.get(Dizin);
-            if (girdi_değer != null && girdi_değer.실행시닫기) {
+    public void çalıştırmadaKapat() {
+        Integer[] sayıListesi = tanımlayıcıGirdileri.keySet().toArray(new Integer[0]);
+        for (Integer Dizin : sayıListesi) {
+            tanımlayıcı_girdi girdi_değer = tanımlayıcıGirdileri.get(Dizin);
+            if (girdi_değer != null && girdi_değer.çalıştırmadaKapat) {
                 Kapat(Dizin.intValue());
             }
         }
     }
 
     public boolean bilgi_teknolojisi_açık(int Dizin) {
-        return 서술자들.containsKey(Integer.valueOf(Dizin));
+        return tanımlayıcıGirdileri.containsKey(Integer.valueOf(Dizin));
     }
 
     public Dosya_tanımlayıcı_tablo kopya_değer() {
         Dosya_tanımlayıcı_tablo sonuç = new Dosya_tanımlayıcı_tablo(dosya_sistemi);
-        for (Map.Entry<Integer, tanımlayıcı_girdi> girdi_değer : 서술자들.entrySet()) {
-            girdi_değer.getValue().열린파일.Başvuru_BAĞ_DEĞ_SAY++;
-            tanımlayıcı_girdi 새서술자 = new tanımlayıcı_girdi(girdi_değer.getValue().열린파일);
-            새서술자.실행시닫기 = girdi_değer.getValue().실행시닫기;
-            sonuç.서술자들.put(girdi_değer.getKey(), 새서술자);
+        for (Map.Entry<Integer, tanımlayıcı_girdi> girdi_değer : tanımlayıcıGirdileri.entrySet()) {
+            girdi_değer.getValue().açılanDosya.Başvuru_BAĞ_DEĞ_SAY++;
+            tanımlayıcı_girdi yeniTanımlayıcı = new tanımlayıcı_girdi(girdi_değer.getValue().açılanDosya);
+            yeniTanımlayıcı.çalıştırmadaKapat = girdi_değer.getValue().çalıştırmadaKapat;
+            sonuç.tanımlayıcıGirdileri.put(girdi_değer.getKey(), yeniTanımlayıcı);
         }
         return sonuç;
     }
 
-    private int boş_Dizin(int 최소번호) {
-        for (int Dizin = Math.max(0, 최소번호); Dizin < 최대서술자; Dizin++) {
-            if (!서술자들.containsKey(Integer.valueOf(Dizin))) {
+    private int boş_Dizin(int enKüçükSayı) {
+        for (int Dizin = Math.max(0, enKüçükSayı); Dizin < enBüyükTanımlayıcı; Dizin++) {
+            if (!tanımlayıcıGirdileri.containsKey(Integer.valueOf(Dizin))) {
                 return Dizin;
             }
         }

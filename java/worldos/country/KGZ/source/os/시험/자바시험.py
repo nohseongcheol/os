@@ -24,13 +24,13 @@ def түзөтүү_маани(машина, Аты, Мазмун_маани, с�
         машина.기다림('...> ', Жүргүзүү)
     Жүргүзүү = len(машина.жазуу_катар)
     машина.직렬.sendall(b'.save\n' if сактагыч_маани else b'.cancel\n')
-    결과 = машина.기다림('jkoros> ', Жүргүзүү)
-    assert ('Saved:' if сактагыч_маани else 'Cancelled; original preserved') in 결과, 결과
+    натыйжа = машина.기다림('jkoros> ', Жүргүзүү)
+    assert ('Saved:' if сактагыч_маани else 'Cancelled; original preserved') in натыйжа, натыйжа
 
 
 def файл_дарек():
-    결과 = subprocess.check_output(['nm', '-n', str(Турган_жери / 'build/kernel.elf')], universal_newlines=True)
-    for сап in 결과.splitlines():
+    натыйжа = subprocess.check_output(['nm', '-n', str(Турган_жери / 'build/kernel.elf')], universal_newlines=True)
+    for сап in натыйжа.splitlines():
         if сап.endswith(' ram_files'):
             return int(сап.split()[0], 16)
     raise AssertionError('ram_files symbol missing')
@@ -50,7 +50,7 @@ def 게스트파일(машина, оюкча_маани, Өлчөмү, ЖОЛ):
 
 def 실행시험(종류):
     машина = виртуалдык_машина(Турган_жери / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, Желе_маани=False)
-    결과 = {}
+    натыйжа = {}
     try:
         машина.Команда('javac -version', ['subset compiler; not OpenJDK', 'Exit: 0'])
         машина.Команда('java -version', ['class 45..52 subset; not OpenJDK', 'Exit: 0'])
@@ -99,7 +99,7 @@ def 실행시험(종류):
         기대 = ['720', '21', '0', 'true', 'false', 'true', '-2147483648', 'guest', '5', '2',
                 'sum=21', '12xfalse', 'logic=true', 'b', 'letter=b', '20']
         Чыгыш = машина.Команда('java Calc 6 guest', ['\r\n' + '\r\n'.join(기대) + '\r\n', 'Exit: 0'])
-        결과['guest_output'] = Чыгыш
+        натыйжа['guest_output'] = Чыгыш
         киргизме_жазуу_Тизме = машина.Команда('ls', ['Calc.class'])
         Өлчөмү = int(re.search(r'Calc\.class\s+(\d+) bytes', киргизме_жазуу_Тизме).group(1))
         with tempfile.TemporaryDirectory(prefix='jkoros-java-cross-') as каталог_маани:
@@ -107,8 +107,8 @@ def 실행시험(종류):
             берилмелер = 게스트파일(машина, 3, Өлчөмү, ЖОЛ)
             актуалдуу_берилмелер = subprocess.check_output(['java', '-Xverify:all', '-cp', каталог_маани, 'Calc', '6', 'guest'], universal_newlines=True)
             assert актуалдуу_берилмелер.splitlines() == 기대, актуалдуу_берилмелер
-            결과['class_sha256'] = hashlib.sha256(берилмелер).hexdigest()
-            결과['openjdk_output'] = актуалдуу_берилмелер
+            натыйжа['class_sha256'] = hashlib.sha256(берилмелер).hexdigest()
+            натыйжа['openjdk_output'] = актуалдуу_берилмелер
         # 실패한 түзөтүү_маани/컴파일은 기존 class를 보존한다.
         түзөтүү_маани(машина, 'Calc.java', 'not Java at all', сактагыч_маани=False)
         машина.Команда('javac Calc.java', ['Compiled:', 'Exit: 0'])
@@ -156,9 +156,9 @@ def 실행시험(종류):
         машина.Команда('javac Full.java', ['cannot save class: -28', 'Exit: 1'])
         машина.Команда('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         assert 'PANIC' not in машина.жазуу_катар.decode('utf-8', 'replace')
-        결과['serial'] = машина.жазуу_катар.decode('utf-8', 'replace')
+        натыйжа['serial'] = машина.жазуу_катар.decode('utf-8', 'replace')
         print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(종류))
-        return 결과
+        return натыйжа
     finally:
         машина.Жабуу()
 
@@ -259,6 +259,6 @@ if __name__ == '__main__':
     талдоо_маани = argparse.ArgumentParser()
     талдоо_маани.add_argument('--boot', choices=('elf', 'iso', 'both'), default='both')
     인수 = талдоо_маани.parse_args()
-    결과 = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
-    결과['import'] = 적재시험()
-    (Турган_жери / 'build/자바시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n')
+    натыйжа = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
+    натыйжа['import'] = 적재시험()
+    (Турган_жери / 'build/자바시험.json').write_text(json.dumps(натыйжа, ensure_ascii=False, indent=2) + '\n')

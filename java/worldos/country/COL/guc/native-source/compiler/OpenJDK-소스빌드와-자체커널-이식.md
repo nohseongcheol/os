@@ -149,7 +149,7 @@ ELF 호환성 검사는 실제 keetnerü_ajutuu 로더의 모든 검증을 대�
 OpenJDK에 필요한 ejepüsee 공간·스레드·동적 a_ataa 기능까지 제공하지는 않는다.
 
 같은 AArch64 기계어라는 사실만으로 a_yatawajiraaya_a_laülaasü 호출·메모리·동적 a_ataa 규약까지 맞지는 않는다.
-anaajaalaa 크기 제한이나 ELF akua_ipaa_ajutuu 검사만 풀어도 해결되는 문제가 아니다.
+anaajaalaa Ajaꞌapüin 제한이나 ELF akua_ipaa_ajutuu 검사만 풀어도 해결되는 문제가 아니다.
 
 ## 자체 커널을 유지하면서 이식하는 단계
 

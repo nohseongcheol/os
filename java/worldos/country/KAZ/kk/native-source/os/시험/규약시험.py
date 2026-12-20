@@ -43,7 +43,7 @@ def орындау_пәрмен():
                 компьютер.Команда('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 компьютер.Команда('run hello recovered', ['arg: recovered', 'Exit: 0'])
                 НӘТИЖЕ[종류] = компьютер.журнал_жол.decode('utf-8', 'replace')
-                print('PASS:', 종류, 'POSIX Файл/공유 Орны/삭제 수명/мекенжай қорғау_мән/UDP/표준 입력/기존 Java', flush=True)
+                print('PASS:', 종류, 'POSIX Файл/공유 Орны/삭제 수명/мекенжай қорғау_мән/UDP/표준 Кіріс/기존 Java', flush=True)
             finally:
                 компьютер.Жабу()
         assert b'posix-udp' in 받은자료 and b'truncate' in 받은자료 and b'' in 받은자료

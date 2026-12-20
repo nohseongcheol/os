@@ -7,7 +7,7 @@ from иҷро_кардан_фармон import 기준,фармон
 def порча():
     목적위치=기준/'build/verification/swing';목적위치.mkdir(parents=True,exist_ok=True)
     синф_масир=기준/'build/verification/new-java';синф_масир.mkdir(parents=True,exist_ok=True)
-    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(기준/'dist/jkoros-native-korean.jar'),'-d',str(синф_масир),str(기준/'시험/자바/스윙시험.java'),str(기준/'시험/자바/한글창시험.java')])
+    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(기준/'dist/jkoros-native-korean.jar'),'-d',str(синф_масир),str(기준/'시험/Java/스윙시험.java'),str(기준/'시험/Java/한글창시험.java')])
     санҷиши_эътибор_гузориш={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((기준/'build/kernel8.img').read_bytes()).hexdigest()};сабт_кардан_сабт=bytearray()
     with tempfile.TemporaryDirectory(prefix='native-windows-') as 작업경로:
         모의제어접속=Path(작업경로)/'qmp.sock'
@@ -47,10 +47,10 @@ def порча():
             자료위치.stdin.write('누리'.encode());자료위치.stdin.flush()
             анҷом_додан_Интиқолшавӣ=time.monotonic()+.3
             while time.monotonic()<анҷом_додан_Интиқолшавӣ:дастак_рӯйдод(.05)
-            결과=фиристодан(зер_кардан_тугма(200,255),'SWING CLICK 이름누리'.encode())
-            기다리기(b'true',len(сабт_кардан_сабт)-len(결과))
+            натиҷа=фиристодан(зер_кардан_тугма(200,255),'SWING CLICK 이름누리'.encode())
+            기다리기(b'true',len(сабт_кардан_сабт)-len(натиҷа))
             фиристодан(миёнбур_қимат(1),b'TERMINAL FOCUS 2')
-            결과=восит('echo GUI_SUSPENDED_OK');assert b'GUI_SUSPENDED_OK' in 결과
+            натиҷа=восит('echo GUI_SUSPENDED_OK');assert b'GUI_SUSPENDED_OK' in натиҷа
             фиристодан(зер_кардан_тугма(180,12),b'TERMINAL FOCUS 1')
             анҷом_додан_Интиқолшавӣ=time.monotonic()+.3
             while time.monotonic()<анҷом_додан_Интиқолшавӣ:дастак_рӯйдод(.05)

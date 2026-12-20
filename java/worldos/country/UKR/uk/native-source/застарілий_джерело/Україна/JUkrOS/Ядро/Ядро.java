@@ -3,7 +3,7 @@ package Україна.JUkrOS.Ядро;
 
 import Україна.JUkrOS.Пам_ять_область.기억공간관리자;
 import Україна.JUkrOS.Пам_ять_область.쪽관리자;
-import Україна.JUkrOS.입력.입력관리자;
+import Україна.JUkrOS.вхід.입력관리자;
 import Україна.JUkrOS.작업.процес_значення;
 import Україна.JUkrOS.작업.планувальник;
 import Україна.JUkrOS.системний_виклик.системний_виклик;

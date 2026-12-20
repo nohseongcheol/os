@@ -16,7 +16,7 @@ from 예제되돌림서버 import 되돌림서버
 from diragatsa_Taelo import 기준
 
 
-def test_언어(Puo,되돌림서버항목,결과자료):
+def test_loleme(Puo,되돌림서버항목,결과자료):
     with socket.socket() as 임시자원:
         임시자원.bind(('127.0.0.1',0));파일전송접속번호=임시자원.getsockname()[1]
     Thulaganyo=subprocess.Popen(['python3',str(기준/'Thuluse/diragatsa_Taelo.py'),'--desktop','--network','--port','0','--ftp-port',str(파일전송접속번호)],
@@ -107,13 +107,13 @@ def test_언어(Puo,되돌림서버항목,결과자료):
         elif Puo=='c':
             for leina,전달값,예상결과 in [('출력','', 'C 출력: 안녕하세요 😀'),('faele','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.전문접속번호),'C 네트워크 netefatsa: UDP 한글')]:
-                diragatsa_Taelo('cc '+leina+'예제.c -o diragatsa_Taelo','Compiled native ARM64 ELF:')
+                diragatsa_Taelo('cc '+leina+'Sekai.c -o diragatsa_Taelo','Compiled native ARM64 ELF:')
                 diragatsa_Taelo('./diragatsa_Taelo'+전달값,예상결과)
             diragatsa_Taelo('cc 그래픽예제.c -o diragatsa_Taelo','Compiled native ARM64 ELF:');그림명령='./diragatsa_Taelo'
         else:
             for leina,전달값,예상결과 in [('출력','','PYTHON 출력: 안녕하세요 😀'),('faele','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.전문접속번호),'PYTHON 네트워크 netefatsa: UDP 한글')]:
-                diragatsa_Taelo('python '+leina+'예제.py'+전달값,예상결과)
+                diragatsa_Taelo('python '+leina+'Sekai.py'+전달값,예상결과)
             그림명령='python 그래픽예제.py'
         simolola_sethalo=simolola_Baya_ka_Tekatekanyo(그림명령)
         SMS=수신하기('그림을 확인한 Morago_Boleng Enter를 누르세요.\r\n'.encode(),simolola_sethalo)
@@ -130,7 +130,7 @@ def test_언어(Puo,되돌림서버항목,결과자료):
         assert 'exit 0' in 수신하기(b'jkoros-native> ',simolola_sethalo)
         if Puo=='java':
             simolola_fensetere=simolola_Baya_ka_Tekatekanyo('java 창예제')
-            수신하기('GUI 예제 Baakanya: 창예제'.encode(),simolola_fensetere)
+            수신하기('GUI Sekai Baakanya: 창예제'.encode(),simolola_fensetere)
             def tobetsa_Boleng(가로,세로):
                 for konopo in (1,0):sedirelwa.sendall(struct.pack('>BBHH',5,konopo,가로,세로))
             time.sleep(.3)
@@ -176,7 +176,7 @@ def dirisa():
     try:
         with 되돌림서버() as 되돌림서버항목:
             for Puo in ('java','c','python'):
-                test_언어(Puo,되돌림서버항목,결과자료);netefatso_pego['languages'].append(Puo)
+                test_loleme(Puo,되돌림서버항목,결과자료);netefatso_pego['languages'].append(Puo)
             예상결과=[('tcp','JAVA TCP 한글\n'),('udp','JAVA UDP 한글'),('udp','C UDP 한글'),('udp','PYTHON UDP 한글')]
             assert 되돌림서버항목.수신됨==[(setlhopha_Boleng_4b6d6445,tshedimosetso.encode()) for setlhopha_Boleng_4b6d6445,tshedimosetso in 예상결과],되돌림서버항목.수신됨
             netefatso_pego['host_network_payloads']=[{'protocol':setlhopha_Boleng_4b6d6445,'text':tshedimosetso.decode()} for setlhopha_Boleng_4b6d6445,tshedimosetso in 되돌림서버항목.수신됨]

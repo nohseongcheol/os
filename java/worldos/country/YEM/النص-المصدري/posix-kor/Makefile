@@ -3,20 +3,20 @@ CC := gcc
 AR ?= ar
 AS ?= as
 LD ?= ld
-원문목록 := $(shell rg --files مصدر)
-구현이름 := ملف_إدخال_إخراج مأخذ_التوصيل_المشارك بايت_سلسلة مستخدم_يدخل
-عنصر_ملف_قائمة := $(addprefix build/,$(addsuffix .o,$(구현이름))) build/نظام_تشغيل_المكالمات.o
-시험이름 := 파일규약시험 مخطط_بيانات_يختبر إدخال_قياسي_يختبر 파일보존시험
-قائمة_الاخبارات := $(addprefix build/,$(addsuffix .elf,$(시험이름)))
+قائمة_المصادر := $(shell rg --files مصدر)
+أسماء_التطبيقات_البرمجية := ملف_إدخال_إخراج مأخذ_التوصيل_المشارك بايت_سلسلة مستخدم_يدخل
+عنصر_ملف_قائمة := $(addprefix build/,$(addsuffix .o,$(أسماء_التطبيقات_البرمجية))) build/نظام_تشغيل_المكالمات.o
+أسماء_الاختبارات := اختبار_واجهة_الملفات_الثنائية مخطط_بيانات_يختبر إدخال_قياسي_يختبر اختبار_حفظ_الملف
+قائمة_الاخبارات := $(addprefix build/,$(addsuffix .elf,$(أسماء_الاختبارات)))
 CFLAGS := -m32 -std=c11 -O2 -ffreestanding -fno-builtin -fno-pie -fno-pic -fno-stack-protector -fno-asynchronous-unwind-tables -fextended-identifiers -nostdinc -Wall -Wextra -Werror -Ibuild/مصدر/تصريحات
 .PHONY: all test test-tools
 all: build/libposix-kor.a $(قائمة_الاخبارات)
-build/변환완료: $(원문목록) أدوات/معرف_تحويل.py
+build/변환완료: $(قائمة_المصادر) أدوات/معرف_تحويل.py
 	mkdir -p build
 	$(PYTHON) أدوات/معرف_تحويل.py مصدر build/مصدر
 	touch $@
 build/%.o: build/변환완료
-	$(CC) $(CFLAGS) -c build/مصدر/구현/$*.c -o $@
+	$(CC) $(CFLAGS) -c build/مصدر/التنفيذ_البرمجي/$*.c -o $@
 build/نظام_تشغيل_المكالمات.o: جهاز/نظام_تشغيل_المكالمات.s
 	mkdir -p build
 	$(AS) --32 -o $@ $<

@@ -25,8 +25,8 @@ def Ekzekuto():
             while 확인표시 not in të_dhëna:
                 if time.monotonic()>mbaroj_OFFSET or Proçes.poll() is not None: raise AssertionError('UART timeout/exit: '+të_dhëna.decode('utf-8','replace'))
                 for 누름값,_ in 준비살피미.select(.1):
-                    조각=누름값.fileobj.read(4096)
-                    if 조각: të_dhëna.extend(조각); 대화기록.extend(조각)
+                    thyez=누름값.fileobj.read(4096)
+                    if thyez: të_dhëna.extend(thyez); 대화기록.extend(thyez)
                 if b'PANIC:' in të_dhëna or b'FAIL ' in të_dhëna: raise AssertionError(të_dhëna)
             return të_dhëna.decode('utf-8','replace').replace('\r\n','\n')
         def dërgoj(të_dhëna, 확인표시=b'jkoros-native> '):
@@ -72,11 +72,11 @@ def Ekzekuto():
             pasues('echo recovered | wc -c','10\n')
             pasues("python -c 'import jkoros; print(jkoros.read("+'"/작업/program_f5044b9b.txt"'+"))'",'456','exit 0')
             pasues('cd /; javac Hello.java','Compiled:','exit 0')
-            pasues('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in Kartelë('/작업/자바.txt')
+            pasues('java Hello > /작업/Java.txt'); assert '안녕하세요'.encode() in Kartelë('/작업/Java.txt')
             pasues('cd 작업; echo "echo script > 실행결과" > Komanda.sh; echo "false || echo recovered >> 실행결과" >> Komanda.sh; sh Komanda.sh')
             assert Kartelë('실행결과')==b'script\nrecovered\n'
             pasues('rm 실행결과; echo "exit 7" > dal_program.sh; sh dal_program.sh; echo $?','7\n')
-            pasues('rm dal_program.sh Komanda.sh program_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            pasues('rm dal_program.sh Komanda.sh program_f5044b9b.txt Java.txt 인사.txt; cd /; rmdir 작업')
             miratim_raport['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             pasues('echo history-proof','history-proof')
             llogaritje=dërgoj(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert llogaritje.count('history-proof')>=2, llogaritje

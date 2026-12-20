@@ -2,7 +2,7 @@
 package Türkiye.JTurOS.작업;
 
 import Türkiye.JTurOS.기억공간.쪽관리자;
-import Türkiye.JTurOS.파일체계.파일서술자표;
+import Türkiye.JTurOS.Pergala_Pelan.파일서술자표;
 
 public final class 과정 {
     private final int 식별자;
@@ -51,8 +51,8 @@ public final class 과정 {
         return 종료값;
     }
 
-    public void 종료(int 값) {
-        종료값 = 값 & 0xff;
+    public void 종료(int Nirx) {
+        종료값 = Nirx & 0xff;
         상태 = 과정상태.종료;
     }
 

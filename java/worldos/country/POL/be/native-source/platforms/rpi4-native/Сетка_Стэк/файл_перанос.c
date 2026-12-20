@@ -156,12 +156,12 @@ void 파일전송살피기(void) {
         if (개수 < 0) { спыніць_перанос(); адказаць("426 Data connection failed\r\n"); break; }
         дзеянні = 보드밀리초();
         if (개수 == 0) {
-            int 결과 = -1;
+            int рэзультат = -1;
             if (!실패여부) {
                 int файл_маркер = pk_open(перанос_імя, 쓰기전용 | 없으면만들기 | 내용비우기, 0600);
-                if (файл_маркер >= 0) { 결과 = pk_write(файл_маркер, перанос_стан, 사용량); pk_close(файл_маркер); }
+                if (файл_маркер >= 0) { рэзультат = pk_write(файл_маркер, перанос_стан, 사용량); pk_close(файл_маркер); }
             }
-            int 성공여부 = !실패여부 && 결과 == (int)사용량; спыніць_перанос(); адказаць(성공여부 ? "226 Upload committed to RAM\r\n" : "552 File exceeds RAM limit or storage full\r\n"); break;
+            int 성공여부 = !실패여부 && рэзультат == (int)사용량; спыніць_перанос(); адказаць(성공여부 ? "226 Upload committed to RAM\r\n" : "552 File exceeds RAM limit or storage full\r\n"); break;
         }
         if ((unsigned)개수 > sizeof(перанос_стан) - 사용량) 실패여부 = 1;
         if (!실패여부) { memcpy(перанос_стан + 사용량, дадзеныя_блакіраваць, 개수); 사용량 += 개수; }
@@ -177,3 +177,6 @@ void 파일전송살피기(void) {
     }
     if (응답전송량 == адказаць_памер) { адказаць_памер = 응답전송량 = 0; if (끝내기) адлучыць(); }
 }
+
+extern __typeof__(файл_перанос_кіраванне) ftp_control __attribute__((alias("файл_перанос_кіраванне")));
+extern __typeof__(파일전송살피기) ftp_poll __attribute__((alias("파일전송살피기")));

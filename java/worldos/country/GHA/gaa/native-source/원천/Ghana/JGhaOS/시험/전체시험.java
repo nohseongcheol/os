@@ -74,12 +74,12 @@ public final class 전체시험 {
         과정 부모 = 커널.첫과정();
         체계호출 호출 = 커널.체계호출();
         int 서술자 = 호출.열기(부모, "/시험", 체계호출.읽기만);
-        확인(서술자 >= 3, "파일 열기");
+        확인(서술자 >= 3, "Faili 열기");
 
         byte[] 받을곳 = new byte[내용.length];
-        확인(호출.읽기(부모, 서술자, 받을곳, 받을곳.length) == 내용.length, "파일 읽기");
-        확인(Arrays.equals(내용, 받을곳), "파일 내용");
-        확인(호출.위치옮기기(부모, 서술자, 0, 체계호출.찾기시작) == 0, "파일 위치 이동");
+        확인(호출.읽기(부모, 서술자, 받을곳, 받을곳.length) == 내용.length, "Faili 읽기");
+        확인(Arrays.equals(내용, 받을곳), "Faili 내용");
+        확인(호출.위치옮기기(부모, 서술자, 0, 체계호출.찾기시작) == 0, "Faili 위치 이동");
 
         int 복제서술자 = 호출.서술자복제(부모, 서술자);
         확인(복제서술자 >= 0, "서술자 복제");
@@ -217,16 +217,16 @@ public final class 전체시험 {
         확인(시계.지난밀리초() == 100, "시계 틱 변환");
     }
 
-    private static void 정수쓰기(byte[] 자료, int 위치, int 값) {
-        자료[위치] = (byte) 값;
-        자료[위치 + 1] = (byte) (값 >>> 8);
-        자료[위치 + 2] = (byte) (값 >>> 16);
-        자료[위치 + 3] = (byte) (값 >>> 24);
+    private static void 정수쓰기(byte[] 자료, int 위치, int Ejala) {
+        자료[위치] = (byte) Ejala;
+        자료[위치 + 1] = (byte) (Ejala >>> 8);
+        자료[위치 + 2] = (byte) (Ejala >>> 16);
+        자료[위치 + 3] = (byte) (Ejala >>> 24);
     }
 
-    private static void 짧은정수쓰기(byte[] 자료, int 위치, int 값) {
-        자료[위치] = (byte) 값;
-        자료[위치 + 1] = (byte) (값 >>> 8);
+    private static void 짧은정수쓰기(byte[] 자료, int 위치, int Ejala) {
+        자료[위치] = (byte) Ejala;
+        자료[위치 + 1] = (byte) (Ejala >>> 8);
     }
 
     private static void 확인(boolean 조건, String 이름) {

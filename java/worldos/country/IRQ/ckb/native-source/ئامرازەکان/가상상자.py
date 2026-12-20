@@ -20,16 +20,16 @@ class 실행오류(RuntimeError):
 
 def جێبەجێکردن_توێکڵ_فەرمان(인수):
     환경 = dict(os.environ, LC_ALL='C')
-    결과 = subprocess.run([str(نرخ) for نرخ in 인수], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+    ئەنجام = subprocess.run([str(نرخ) for نرخ in 인수], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                          env=환경, timeout=180)
-    ناوەرۆک_نرخ = 결과.stdout.decode('utf-8', 'replace')
-    if 결과.returncode:
+    ناوەرۆک_نرخ = ئەنجام.stdout.decode('utf-8', 'replace')
+    if ئەنجام.returncode:
         raise 실행오류('فەرمان شکستهێنان_نرخ: ' + ' '.join(str(نرخ) for نرخ in 인수) + '\n' + ناوەرۆک_نرخ[-10000:])
     return ناوەرۆک_نرخ
 
 
 def تایبەتمەندی_نرخ(ناوەرۆک_نرخ):
-    결과 = {}
+    ئەنجام = {}
     for دێڕ in ناوەرۆک_نرخ.splitlines():
         if '=' not in دێڕ:
             continue
@@ -43,16 +43,16 @@ def تایبەتمەندی_نرخ(ناوەرۆک_نرخ):
                 if 끝 == len(نرخ): نرخ = 읽은값
             except ValueError:
                 raise 실행오류('VirtualBox تایبەتمەندی_نرخ بیچم_نرخ هەڵە: ' + دێڕ)
-        결과[ناو] = نرخ
-    return 결과
+        ئەنجام[ناو] = نرخ
+    return ئەنجام
 
 
 def 등록목록(ناوەرۆک_نرخ):
-    결과 = {}
+    ئەنجام = {}
     for دێڕ in ناوەرۆک_نرخ.splitlines():
         일치 = re.fullmatch(r'"(.*)" \{([0-9a-fA-F-]{36})\}', دێڕ)
-        if 일치: 결과[일치.group(2).lower()] = 일치.group(1)
-    return 결과
+        if 일치: ئەنجام[일치.group(2).lower()] = 일치.group(1)
+    return ئەنجام
 
 
 def 검사합(گوزەر):
@@ -68,18 +68,18 @@ class بەرنامە_ئەندامی_ستاف:
         self.ناو, self.ڕێگا_دۆخ, self.فەرمان = ناو, ڕێگا_دۆخ, فەرمان
         self.보관 = self.뿌리 / '.vbox'
         if not re.fullmatch(r'[\w .()-]{1,80}', ناو) or ناو in ('.', '..'):
-            raise 실행오류('VM 이름은 문자·ڕه_نووس_نرخ·공백·밑줄·괄호·마침표·하이픈만 사용할 수 있습니다.')
+            raise 실행오류('VM 이름은 문자·ڕه_نووس_نرخ·공백·밑줄·괄호·마침표·하이픈만 사용할 زمارە 있습니다.')
         if ڕێگا_دۆخ not in ('gui', 'headless'): raise 실행오류('VBOX_TYPE은 gui 또는 headless여야 합니다.')
 
     def گوزەر(self, هاوتا_نرخ):
         if Path(هاوتا_نرخ).is_absolute() or '..' in Path(هاوتا_نرخ).parts:
             raise 실행오류('잘못된 관리 گوزەر: ' + str(هاوتا_نرخ))
-        결과 = self.보관
+        ئەنجام = self.보관
         for 부분 in ['.vbox'] + list(Path(هاوتا_نرخ).parts):
-            if 부분 == '.vbox': 결과 = self.보관
-            else: 결과 = 결과 / 부분
-            if 결과.is_symlink(): raise 실행오류('لكاندن 경로는 사용하지 않습니다: ' + str(결과))
-        return 결과
+            if 부분 == '.vbox': ئەنجام = self.보관
+            else: ئەنجام = ئەنجام / 부분
+            if ئەنجام.is_symlink(): raise 실행오류('لكاندن 경로는 사용하지 않습니다: ' + str(ئەنجام))
+        return ئەنجام
 
     def 읽기(self):
         گوزەر = self.گوزەر('state.json')
@@ -103,8 +103,8 @@ class بەرنامە_ئەندامی_ستاف:
         if دۆخ_نرخ['uuid'] not in 등록됨:
             raise 실행오류('관리 VM이 등록되어 있지 않습니다. 기존 .vbox/machines 안의 VM 등록을 복구하세요. 새 VM으로 덮어쓰지 않습니다.')
         msinfo32_exe = تایبەتمەندی_نرخ(self.فەرمان(['VBoxManage', 'showvminfo', دۆخ_نرخ['uuid'], '--machinereadable']))
-        위치 = Path(msinfo32_exe.get('CfgFile', '')).resolve()
-        if self.گوزەر('machines').resolve() not in 위치.parents or msinfo32_exe.get('UUID') != دۆخ_نرخ['uuid']:
+        شوێن = Path(msinfo32_exe.get('CfgFile', '')).resolve()
+        if self.گوزەر('machines').resolve() not in شوێن.parents or msinfo32_exe.get('UUID') != دۆخ_نرخ['uuid']:
             raise 실행오류('이 프로젝트의 VM ڕێكبەندەكان گوزەر/UUID와 일치하지 않아 변경하지 않습니다.')
         표식 = self.فەرمان(['VBoxManage', 'getextradata', دۆخ_نرخ['uuid'], 'JKOROS/Owner']).strip()
         if 표식 != 'Value: ' + دۆخ_نرخ['owner']:
@@ -220,7 +220,7 @@ def ڕادان():
         return
     if shutil.which('VBoxManage') is None: raise 실행오류('VBoxManage가 없습니다. VirtualBox 설치를 확인하세요.')
     if sys.platform.startswith('linux') and not Path('/dev/vboxdrv').exists():
-        raise 실행오류('/dev/vboxdrv에 접근할 수 없습니다. جێدەر 드라이버 또는 샌드박스 권한을 확인하세요. 자동 재설치/ڕێپێدان_نرخ 변경은 하지 않습니다.')
+        raise 실행오류('/dev/vboxdrv에 접근할 زمارە 없습니다. جێدەر 드라이버 또는 샌드박스 권한을 확인하세요. 자동 재설치/ڕێپێدان_نرخ 변경은 하지 않습니다.')
     os.umask(0o077)
     جێبەجێکردن_فەرمان.گوزەر('lock').parent.mkdir(parents=True, exist_ok=True)
     with جێبەجێکردن_فەرمان.گوزەر('lock').open('a') as 잠금:

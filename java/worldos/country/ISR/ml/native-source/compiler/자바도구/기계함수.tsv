@@ -5,7 +5,7 @@ kernel	അവസാനിപ്പിക്കുക_വിദൂര_കമാ�
 kernel	വിദൂര_കാക്കുക	(I)V	ബോർഡ്_വിദൂര_കാക്കുക
 kernel	직렬쓰기	(I)V	board_putc
 kernel	직렬읽기	()I	board_getc
-kernel	밀리초	()I	board_millis
+kernel	മില്ലിസെക്കൻഡ്	()I	board_millis
 kernel	화면준비	()I	board_framebuffer
 kernel	화면너비	()I	보드화면너비
 kernel	화면높이	()I	보드화면높이
@@ -54,6 +54,6 @@ user	അയയ്ക്കുക_നെറ്റ്_വർക്ക്	(II[II)I	
 user	അയയ്ക്കുക_നെറ്റ്_വർക്ക്	(III[II)I	tool_udp_send_address
 user	통신받기	(I[II)I	tool_udp_recv
 user	നെറ്റ്_വർക്ക്_പോര്_ട്ട്	(I)I	tool_udp_port
-user	밀리초	()I	tool_millis
+user	മില്ലിസെക്കൻഡ്	()I	tool_millis
 user	그림대기	()I	tool_graphics_wait
-user	사각형	(IIIII)I	tool_rectangle
+user	ചതുരം	(IIIII)I	tool_rectangle

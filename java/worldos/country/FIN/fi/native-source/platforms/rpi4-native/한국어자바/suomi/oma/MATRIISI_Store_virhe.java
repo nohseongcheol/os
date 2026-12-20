@@ -4,6 +4,6 @@ package suomi.oma;
 /** 한국어로 esittely·던지기·잡기를 할 numero 있는 MATRIISI_Store_virhe. */
 public class MATRIISI_Store_virhe extends java.lang.ArrayStoreException {
     public MATRIISI_Store_virhe() { super(); }
-    public MATRIISI_Store_virhe(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public MATRIISI_Store_virhe(String Kuvaus) { super(Kuvaus); }
+    public String Kuvaus() { return getMessage(); }
 }

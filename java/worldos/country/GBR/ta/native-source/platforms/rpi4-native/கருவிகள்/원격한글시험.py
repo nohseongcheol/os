@@ -29,21 +29,21 @@ def செயல்படுத்துக():
             else:
                 뿌리파일계층=திட்டப்பணி_மூலம்.parent/'rpi4/build/rootfs'
                 சேவையகம்_மதிப்பு=['qemu-aarch64','-L',str(뿌리파일계층),str(뿌리파일계층/'usr/bin/Xvfb')]
-            def செயல்படுத்துக(மதிப்புரு_கோவை,환경=None,**이름붙인인수):
+            def செயல்படுத்துக(மதிப்புரு_கோவை,சுற்றுச்_சூழல்=None,**이름붙인인수):
                 பதிவு_பதிவு=(அளவிடக்கூடியது_தரவு/('process-%d.log'%len(기록들))).open('wb');기록들.append(பதிவு_பதிவு)
-                தரவு_நிலை=subprocess.Popen(மதிப்புரு_கோவை,env=환경,stdout=பதிவு_பதிவு,stderr=subprocess.STDOUT,**이름붙인인수)
+                தரவு_நிலை=subprocess.Popen(மதிப்புரு_கோவை,env=சுற்றுச்_சூழல்,stdout=பதிவு_பதிவு,stderr=subprocess.STDOUT,**이름붙인인수)
                 실행과정들.append(தரவு_நிலை);return தரவு_நிலை
-            환경=dict(os.environ)
-            for பெயர் in ('DISPLAY','WAYLAND_DISPLAY','DBUS_SESSION_BUS_ADDRESS','XAUTHORITY'):환경.pop(பெயர்,None)
-            환경.update(GTK_IM_MODULE='gtk-im-context-simple',NO_AT_BRIDGE='1',
+            சுற்றுச்_சூழல்=dict(os.environ)
+            for பெயர் in ('DISPLAY','WAYLAND_DISPLAY','DBUS_SESSION_BUS_ADDRESS','XAUTHORITY'):சுற்றுச்_சூழல்.pop(பெயர்,None)
+            சுற்றுச்_சூழல்.update(GTK_IM_MODULE='gtk-im-context-simple',NO_AT_BRIDGE='1',
                 XDG_CONFIG_HOME=str(작업경로/'config'),XDG_DATA_HOME=str(작업경로/'data'),XDG_CACHE_HOME=str(작업경로/'cache'))
             수치=next(개수 for 개수 in range(80,200) if not Path('/tmp/.X11-unix/X'+str(개수)).exists() and not Path('/tmp/.X%d-lock'%개수).exists())
-            환경['DISPLAY']=':'+str(수치)
-            காட்சி=செயல்படுத்துக(சேவையகம்_மதிப்பு+[환경['DISPLAY'],'-screen','0','1024x768x24','-nolisten','tcp','-ac','-noreset','-extension','GLX'],환경=환경)
+            சுற்றுச்_சூழல்['DISPLAY']=':'+str(수치)
+            காட்சி=செயல்படுத்துக(சேவையகம்_மதிப்பு+[சுற்றுச்_சூழல்['DISPLAY'],'-screen','0','1024x768x24','-nolisten','tcp','-ac','-noreset','-extension','GLX'],சுற்றுச்_சூழல்=சுற்றுச்_சூழல்)
             마감시각=time.monotonic()+30
             while True:
                 assert காட்சி.poll() is None and time.monotonic()<마감시각,'Xvfb failed; see process-0.log'
-                준비완료=subprocess.run(['xdotool','getdisplaygeometry'],env=환경,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+                준비완료=subprocess.run(['xdotool','getdisplaygeometry'],env=சுற்றுச்_சூழல்,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
                 if 준비완료.returncode==0:break
                 time.sleep(.1)
             விருந்தினர்=subprocess.Popen(['python3',str(திட்டப்பணி_மூலம்/'கருவிகள்/இயக்கு_கட்டளை.py'),'--desktop','--port','0'],
@@ -60,15 +60,15 @@ def செயல்படுத்துக():
             முனைய_எண்=int(re.search(rb'DESKTOP VNC 127.0.0.1:(\d+)',직렬입출력).group(1))
             குறிப்பு=작업경로/'test.remmina'
             குறிப்பு.write_text('[remmina]\nname=JKOROS_KOREAN_TEST\nprotocol=VNC\nserver=127.0.0.1:%d\nviewmode=1\nquality=9\ncolordepth=32\nscale=0\nviewonly=0\n'%முனைய_எண்)
-            செயல்படுத்துக(['dbus-run-session','--','remmina','-c',str(குறிப்பு)],환경=환경,start_new_session=True)
-            def 가상입력도구(*மதிப்புரு_கோவை):return subprocess.check_output(['xdotool']+list(மதிப்புரு_கோவை),env=환경,stderr=subprocess.STDOUT)
+            செயல்படுத்துக(['dbus-run-session','--','remmina','-c',str(குறிப்பு)],சுற்றுச்_சூழல்=சுற்றுச்_சூழல்,start_new_session=True)
+            def 가상입력도구(*மதிப்புரு_கோவை):return subprocess.check_output(['xdotool']+list(மதிப்புரு_கோவை),env=சுற்றுச்_சூழல்,stderr=subprocess.STDOUT)
             마감시각=time.monotonic()+60;சாளரம்=None
             while time.monotonic()<마감시각:
-                தேடு_அளவிடக்கூடியது=subprocess.run(['xdotool','search','--onlyvisible','--name','JKOROS_KOREAN_TEST'],env=환경,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
+                தேடு_அளவிடக்கூடியது=subprocess.run(['xdotool','search','--onlyvisible','--name','JKOROS_KOREAN_TEST'],env=சுற்றுச்_சூழல்,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
                 if தேடு_அளவிடக்கூடியது.returncode==0:
                     후보=தேடு_அளவிடக்கூடியது.stdout.splitlines()[-1].decode()
                     time.sleep(.5)
-                    ஃபோகஸ்டு=subprocess.run(['xdotool','windowfocus','--sync',후보],env=환경,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+                    ஃபோகஸ்டு=subprocess.run(['xdotool','windowfocus','--sync',후보],env=சுற்றுச்_சூழல்,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
                     if ஃபோகஸ்டு.returncode==0:சாளரம்=후보;break
                 time.sleep(.1)
             assert சாளரம்,'Remmina window not found'
@@ -85,10 +85,10 @@ def செயல்படுத்துக():
             기다리기('한/영 சாவி_மதிப்பு, Shift+Space 또는 F9'.encode(),ஆஃப்செட்_மதிப்பு);기다리기(b'jkoros-native> ',ஆஃப்செட்_மதிப்பு)
             ஆஃப்செட்_மதிப்பு=len(직렬입출력);글자입력('echo ');누름값('F9');글자입력('gksrmf dlfr')
             기다리기('읽'.encode(),ஆஃப்செட்_மதிப்பு)
-            subprocess.check_call(['import','-display',환경['DISPLAY'],'-window',சாளரம்,str(அளவிடக்கூடியது_தரவு/'remmina-korean.png')])
+            subprocess.check_call(['import','-display',சுற்றுச்_சூழல்['DISPLAY'],'-window',சாளரம்,str(அளவிடக்கூடியது_தரவு/'remmina-korean.png')])
             누름값('F9','Return')
             기다리기(b'jkoros-native> ',ஆஃப்செட்_மதிப்பு)
-            # அசல்_தரவு Remmina의 화면 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
+            # அசல்_தரவு Remmina의 திரை 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
             from PIL import Image
             வரைதல்_மதிப்பு=Image.open(str(அளவிடக்கூடியது_தரவு/'remmina-korean.png')).convert('RGB')
             தலைப்புப்_பட்டி=None
@@ -101,7 +101,7 @@ def செயல்படுத்துக():
             def 화상기다리기(பெயர்,점들):
                 마감=time.monotonic()+15
                 while True:
-                    subprocess.check_call(['import','-display',환경['DISPLAY'],'-window',சாளரம்,str(அளவிடக்கூடியது_தரவு/பெயர்)])
+                    subprocess.check_call(['import','-display',சுற்றுச்_சூழல்['DISPLAY'],'-window',சாளரம்,str(அளவிடக்கூடியது_தரவு/பெயர்)])
                     பிட்_வரைபடம்_படம்=Image.open(str(அளவிடக்கூடியது_தரவு/பெயர்)).convert('RGB')
                     if all(பிட்_வரைபடம்_படம்.getpixel(இடம்)==빛 for இடம்,빛 in 점들):return
                     assert time.monotonic()<마감,'Remmina framebuffer did not settle: '+பெயர்
@@ -118,8 +118,8 @@ def செயல்படுத்துக():
             if shutil.which('dpkg-query'):
                 பதிப்புரு_எண்=subprocess.check_output(['dpkg-query','-W','-f','${Version}','remmina']).decode().strip()
             else:
-                பதிப்புரு_எண்=subprocess.check_output(['remmina','--version'],env=환경,stderr=subprocess.STDOUT).decode('utf-8','replace')
-            செல்லுபடியாக்கம்_அறிக்கை.update(passed=True,display=환경['DISPLAY'],remmina_version=பதிப்புரு_எண்,
+                பதிப்புரு_எண்=subprocess.check_output(['remmina','--version'],env=சுற்றுச்_சூழல்,stderr=subprocess.STDOUT).decode('utf-8','replace')
+            செல்லுபடியாக்கம்_அறிக்கை.update(passed=True,display=சுற்றுச்_சூழல்['DISPLAY'],remmina_version=பதிப்புரு_எண்,
                 checks=['actual Remmina VNC client, isolated X display and D-Bus',
                         'English ASCII keys -> F9 -> Korean composition -> English',
                         'Shift+Space toggles with compound vowels/final splitting',
@@ -127,9 +127,9 @@ def செயல்படுத்துக():
                         'actual Remmina left-button corner resize changes grid to 53x14'])
             print('PASS: actual Remmina F9/Shift+Space Korean input and help',flush=True)
         finally:
-            if not செல்லுபடியாக்கம்_அறிக்கை['passed'] and '환경' in locals() and 환경.get('DISPLAY','').startswith(':'):
+            if not செல்லுபடியாக்கம்_அறிக்கை['passed'] and 'சுற்றுச்_சூழல்' in locals() and சுற்றுச்_சூழல்.get('DISPLAY','').startswith(':'):
                 try:
-                    subprocess.run(['import','-display',환경['DISPLAY'],'-window','root',str(அளவிடக்கூடியது_தரவு/'failure.png')],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=10)
+                    subprocess.run(['import','-display',சுற்றுச்_சூழல்['DISPLAY'],'-window','root',str(அளவிடக்கூடியது_தரவு/'failure.png')],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=10)
                 except (OSError,subprocess.TimeoutExpired):pass
             for தரவு_நிலை in reversed(실행과정들):
                 if தரவு_நிலை.poll() is None:

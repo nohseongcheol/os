@@ -7,9 +7,9 @@ import An_Rìoghachd_Aonaichte.JGbrOS.작업.sgeidealaiche;
 import An_Rìoghachd_Aonaichte.JGbrOS.siostam_fhaidhlichean.실행파일적재기;
 import An_Rìoghachd_Aonaichte.JGbrOS.siostam_fhaidhlichean.siostam_fhaidhlichean;
 import An_Rìoghachd_Aonaichte.JGbrOS.siostam_fhaidhlichean.faidhle_fios;
-import An_Rìoghachd_Aonaichte.JGbrOS.eitean.하드웨어;
-import An_Rìoghachd_Aonaichte.JGbrOS.입력.입력관리자;
-import An_Rìoghachd_Aonaichte.JGbrOS.입력.입력사건;
+import An_Rìoghachd_Aonaichte.JGbrOS.eitean.bathar_cruaidh;
+import An_Rìoghachd_Aonaichte.JGbrOS.Innteart.입력관리자;
+import An_Rìoghachd_Aonaichte.JGbrOS.Innteart.입력사건;
 
 /** engos POSIX 1단계 호출의 Java 관리 계층이다. */
 public final class 체계호출 {
@@ -22,10 +22,10 @@ public final class 체계호출 {
     private final duilleag_manaidsear 쪽관리;
     private final sgeidealaiche sgeidealaiche;
     private final 실행파일적재기 적재기 = new 실행파일적재기();
-    private final 하드웨어 uidheam_VALUE;
+    private final bathar_cruaidh uidheam_VALUE;
     private final 입력관리자 입력관리;
 
-    public 체계호출(siostam_fhaidhlichean siostam_fhaidhlichean, duilleag_manaidsear 쪽관리, sgeidealaiche sgeidealaiche, 하드웨어 uidheam_VALUE, 입력관리자 입력관리) {
+    public 체계호출(siostam_fhaidhlichean siostam_fhaidhlichean, duilleag_manaidsear 쪽관리, sgeidealaiche sgeidealaiche, bathar_cruaidh uidheam_VALUE, 입력관리자 입력관리) {
         this.siostam_fhaidhlichean = siostam_fhaidhlichean;
         this.쪽관리 = 쪽관리;
         this.sgeidealaiche = sgeidealaiche;
@@ -54,7 +54,7 @@ public final class 체계호출 {
                 return 0;
             }
             입력사건 tachartas = 입력관리.air_adhart_tachartas();
-            if (tachartas == null || tachartas.사건종류() != 입력사건.종류.키누름) {
+            if (tachartas == null || tachartas.사건종류() != 입력사건.clò.키누름) {
                 return -11;
             }
             받을곳[0] = (byte) tachartas.첫째값();
@@ -78,8 +78,8 @@ public final class 체계호출 {
         return 현재과정.파일서술자().dùin(서술자);
     }
 
-    public int gluais_suidhich(Pròiseas_VALUE 현재과정, int 서술자, int 거리, int tilg_freumh) {
-        return 현재과정.파일서술자().gluais_suidhich(서술자, 거리, tilg_freumh);
+    public int gluais_suidhich(Pròiseas_VALUE 현재과정, int 서술자, int eadar_dhealachadh, int tilg_freumh) {
+        return 현재과정.파일서술자().gluais_suidhich(서술자, eadar_dhealachadh, tilg_freumh);
     }
 
     public int 서술자복제(Pròiseas_VALUE 현재과정, int 서술자) {
@@ -207,14 +207,14 @@ public final class 체계호출 {
         return gnìomhaich_àithne(현재과정, 실행파일, new String[0], new String[0]);
     }
 
-    public int gnìomhaich_àithne(Pròiseas_VALUE 현재과정, byte[] 실행파일, String[] 인자, String[] 환경) {
+    public int gnìomhaich_àithne(Pròiseas_VALUE 현재과정, byte[] 실행파일, String[] 인자, String[] àrainneachd) {
         실행파일적재기.IMAGE IMAGE_VALUE;
         try {
             IMAGE_VALUE = 적재기.검사(실행파일);
         } catch (IllegalArgumentException Mearachd) {
             return -8;
         }
-        if (인자 == null || 환경 == null || 인자.length > 16 || 환경.length > 16) {
+        if (인자 == null || àrainneachd == null || 인자.length > 16 || àrainneachd.length > 16) {
             return -7;
         }
         for (실행파일적재기.earrann_VALUE earrann_VALUE : IMAGE_VALUE.구역들()) {
@@ -233,11 +233,11 @@ public final class 체계호출 {
                 }
             }
             for (int INDEX = 0; INDEX < earrann_VALUE.atharraich_am_meud(); INDEX++) {
-                byte VALUE = earrann_VALUE.종류() == 8 ? 0 : 실행파일[earrann_VALUE.faidhle_suidhich() + INDEX];
+                byte VALUE = earrann_VALUE.clò() == 8 ? 0 : 실행파일[earrann_VALUE.faidhle_suidhich() + INDEX];
                 쪽관리.sgrìobh_baidht_VALUE(현재과정.ADDRESS_spàs(), earrann_VALUE.ADDRESS() + INDEX, VALUE);
             }
         }
-        현재과정.실행문맥설정(IMAGE_VALUE.Start_ADDRESS(), 인자, 환경);
+        현재과정.실행문맥설정(IMAGE_VALUE.Start_ADDRESS(), 인자, àrainneachd);
         현재과정.파일서술자().실행시닫기();
         return 0;
     }

@@ -20,8 +20,8 @@ static mp_obj_t нээх_файл_объект(size_t 개수, const mp_obj_t *�
 MP_DEFINE_CONST_FUN_OBJ_KW(mp_builtin_open_obj, 1, нээх_файл_объект);
 
 mp_uint_t mp_hal_stdout_tx_strn(const char *Бичвэр, size_t урт_утга) {
-    intptr_t 결과 = 사용자호출(1, 1, (uintptr_t)Бичвэр, урт_утга, 0, 0, 0);
-    return 결과 < 0 ? 0 : 결과;
+    intptr_t дүн = 사용자호출(1, 1, (uintptr_t)Бичвэр, урт_утга, 0, 0, 0);
+    return дүн < 0 ? 0 : дүн;
 }
 void mp_hal_stdout_tx_str(const char *мөр_өгөгдөл) { mp_hal_stdout_tx_strn(мөр_өгөгдөл, strlen(мөр_өгөгдөл)); }
 void mp_hal_stdout_tx_strn_cooked(const char *мөр_өгөгдөл, size_t 개수) { mp_hal_stdout_tx_strn(мөр_өгөгдөл, 개수); }
@@ -92,3 +92,5 @@ int хэрэглэгч_Эхлэл(int 미사용값) {
     }
     mp_deinit(); return төлөв_утга;
 }
+
+extern __typeof__(хэрэглэгч_Эхлэл) user_start __attribute__((alias("хэрэглэгч_Эхлэл")));

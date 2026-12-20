@@ -9,17 +9,17 @@ import java.util.regex.*;
 /** Java mofuta_Boleng 파일에서 독립 ARM64 커널용 C 원문을 만든다. pinagare JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class Thanolo_phoso extends RuntimeException {
-        Thanolo_phoso(String 설명) { super(설명); }
+        Thanolo_phoso(String Tlhaloso) { super(Tlhaloso); }
     }
     static final class tshedimosetso_mmuisi {
         final byte[] tshedimosetso;
-        int 위치;
+        int felo;
         tshedimosetso_mmuisi(byte[] 입력자료) { tshedimosetso = 입력자료; }
         byte[] 읽기(int boleele_Boleng) {
-            if (boleele_Boleng < 0 || boleele_Boleng > tshedimosetso.length - 위치) throw new Thanolo_phoso("잘린 mofuta_Boleng 또는 Taelo tshedimosetso");
-            byte[] 결과 = Arrays.copyOfRange(tshedimosetso, 위치, 위치 + boleele_Boleng); 위치 += boleele_Boleng; return 결과;
+            if (boleele_Boleng < 0 || boleele_Boleng > tshedimosetso.length - felo) throw new Thanolo_phoso("잘린 mofuta_Boleng 또는 Taelo tshedimosetso");
+            byte[] botso = Arrays.copyOfRange(tshedimosetso, felo, felo + boleele_Boleng); felo += boleele_Boleng; return botso;
         }
-        int 한바이트() { if (위치 >= tshedimosetso.length) throw new Thanolo_phoso("잘린 Taelo tshedimosetso"); return tshedimosetso[위치++] & 255; }
+        int 한바이트() { if (felo >= tshedimosetso.length) throw new Thanolo_phoso("잘린 Taelo tshedimosetso"); return tshedimosetso[felo++] & 255; }
         int 두바이트() { return (한바이트() << 8) | 한바이트(); }
         int 네바이트() { return (두바이트() << 16) | 두바이트(); }
         int 부호한바이트() { return (byte) 한바이트(); }
@@ -78,7 +78,7 @@ public final class 기계어미리번역 {
             if (!mofuta_leina(mmuisi_Boleng.두바이트()).equals("java/lang/Object") || mmuisi_Boleng.두바이트() != 0)
                 throw new Thanolo_phoso(leina + ": 상속 및 인터페이스 미지원");
             lefelo_Boleng = 멤버읽기(mmuisi_Boleng); TIRISO_Boleng = 멤버읽기(mmuisi_Boleng); 속성읽기(mmuisi_Boleng);
-            if (mmuisi_Boleng.위치 != mmuisi_Boleng.tshedimosetso.length) throw new Thanolo_phoso("mofuta_Boleng 뒤에 남은 tshedimosetso");
+            if (mmuisi_Boleng.felo != mmuisi_Boleng.tshedimosetso.length) throw new Thanolo_phoso("mofuta_Boleng 뒤에 남은 tshedimosetso");
         }
         String 문자(int tshupane) {
             if (tshupane < 1 || tshupane >= 상수종류.length || 상수종류[tshupane] != 1) throw new Thanolo_phoso("문자 tlhomameng_Boleng tshupane phoso");
@@ -94,21 +94,21 @@ public final class 기계어미리번역 {
             return new mokgwa_Tshupiso(mofuta_leina(pana_Boleng[0]), 문자(leina_pana[0]), 문자(leina_pana[1]));
         }
         Map<String, byte[]> 속성읽기(tshedimosetso_mmuisi mmuisi_Boleng) {
-            Map<String, byte[]> 결과 = new LinkedHashMap<>();
+            Map<String, byte[]> botso = new LinkedHashMap<>();
             int 개수 = mmuisi_Boleng.두바이트();
             for (int 순번 = 0; 순번 < 개수; 순번++) {
                 String nonofo_leina = 문자(mmuisi_Boleng.두바이트()); byte[] Boleng = mmuisi_Boleng.읽기(mmuisi_Boleng.네바이트());
-                if (결과.put(nonofo_leina, Boleng) != null) throw new Thanolo_phoso("겹친 nonofo_Boleng: " + nonofo_leina);
+                if (botso.put(nonofo_leina, Boleng) != null) throw new Thanolo_phoso("겹친 nonofo_Boleng: " + nonofo_leina);
             }
-            return 결과;
+            return botso;
         }
         List<karolo_tshedimosetso> 멤버읽기(tshedimosetso_mmuisi mmuisi_Boleng) {
-            List<karolo_tshedimosetso> 결과 = new ArrayList<>(); int 개수 = mmuisi_Boleng.두바이트();
+            List<karolo_tshedimosetso> botso = new ArrayList<>(); int 개수 = mmuisi_Boleng.두바이트();
             for (int 순번 = 0; 순번 < 개수; 순번++) {
                 int letlelesega_tsenyo = mmuisi_Boleng.두바이트(); String mokgwa_tsenyo_leina = 문자(mmuisi_Boleng.두바이트()), 서술 = 문자(mmuisi_Boleng.두바이트());
-                결과.add(new karolo_tshedimosetso(letlelesega_tsenyo, mokgwa_tsenyo_leina, 서술, 속성읽기(mmuisi_Boleng)));
+                botso.add(new karolo_tshedimosetso(letlelesega_tsenyo, mokgwa_tsenyo_leina, 서술, 속성읽기(mmuisi_Boleng)));
             }
-            return 결과;
+            return botso;
         }
     }
     static final class 함수형식 {
@@ -124,15 +124,15 @@ public final class 기계어미리번역 {
         }
     }
     static List<String> 형식읽기(String 서술) {
-        List<String> 결과 = new ArrayList<>();
+        List<String> botso = new ArrayList<>();
         String[] 허용형식 = {"Ljava/lang/String;", "[I", "I", "Z", "B", "C", "S", "V"};
-        for (int 위치 = 0; 위치 < 서술.length();) {
+        for (int felo = 0; felo < 서술.length();) {
             String tlhopho_Boleng = null;
-            for (String fometa_Boleng : 허용형식) if (서술.startsWith(fometa_Boleng, 위치)) { tlhopho_Boleng = fometa_Boleng; break; }
+            for (String fometa_Boleng : 허용형식) if (서술.startsWith(fometa_Boleng, felo)) { tlhopho_Boleng = fometa_Boleng; break; }
             if (tlhopho_Boleng == null) throw new Thanolo_phoso("지원하지 않는 mofutatshedimosetso: " + 서술);
-            결과.add(tlhopho_Boleng); 위치 += tlhopho_Boleng.length();
+            botso.add(tlhopho_Boleng); felo += tlhopho_Boleng.length();
         }
-        return 결과;
+        return botso;
     }
     static String letshwao(String 종류, String... 부분들) {
         try {
@@ -186,8 +186,8 @@ public final class 기계어미리번역 {
         return "static word " + letshwao("method", Tshupiso.부분들()) + "(" + (개수 == 0 ? "void" : String.join(", ", 인수들)) + ")";
     }
     void tlhola_e_e_gaufi(int tshupane, int 지역변수수) { if (tshupane < 0 || tshupane >= 지역변수수) throw new Thanolo_phoso("e_e_gaufi_Mothamo 변수 tshupane faelekhutshwe_ya_media phoso"); }
-    void 분기넣기(List<String> 출력, Set<Integer> lekala_lenaane, int 위치, int 이동량, String boemo) {
-        int bogorogelo_Boleng = 위치 + 이동량; lekala_lenaane.add(bogorogelo_Boleng);
+    void 분기넣기(List<String> 출력, Set<Integer> lekala_lenaane, int felo, int 이동량, String boemo) {
+        int bogorogelo_Boleng = felo + 이동량; lekala_lenaane.add(bogorogelo_Boleng);
         출력.add((boemo == null ? "" : "if (" + boemo + ") ") + "goto b" + bogorogelo_Boleng + ";");
     }
     String 함수본문(mokgwa_Tshupiso TIRISO_Boleng, karolo_tshedimosetso tshedimosetso) {
@@ -202,8 +202,8 @@ public final class 기계어미리번역 {
         for (int 순번 = 0; 순번 < fometa_Boleng.인수.size(); 순번++) 출력.add("l[" + 순번 + "] = a" + 순번 + ";");
         Set<Integer> 경계들 = new HashSet<>(), lekala_lenaane = new HashSet<>();
         String[] 비교들 = {"==", "!=", "<", ">=", ">", "<=", "==", "!="};
-        while (Taelo_tshedimosetso.위치 < Taelo_tshedimosetso.tshedimosetso.length) {
-            int 위치 = Taelo_tshedimosetso.위치, Taelo = Taelo_tshedimosetso.한바이트(); 경계들.add(위치); 출력.add("b" + 위치 + ":;");
+        while (Taelo_tshedimosetso.felo < Taelo_tshedimosetso.tshedimosetso.length) {
+            int felo = Taelo_tshedimosetso.felo, Taelo = Taelo_tshedimosetso.한바이트(); 경계들.add(felo); 출력.add("b" + felo + ":;");
             if (Taelo == 0) continue;
             if (Taelo == 1) 출력.add("PUSH(0);");
             else if (Taelo >= 2 && Taelo <= 8) 출력.add("PUSH((uint32_t)(" + (Taelo - 3) + "));");
@@ -234,26 +234,26 @@ public final class 기계어미리번역 {
                 출력.add("l[" + tshupane + "] = (uint32_t)l[" + tshupane + "] + (uint32_t)(" + 증가량 + ");");
             } else if (Taelo >= 145 && Taelo <= 147) 출력.add("a = POP(); PUSH((uint32_t)(" + (Taelo == 145 ? "int8_t" : Taelo == 146 ? "uint16_t" : "int16_t") + ")a);");
             else if (Taelo >= 153 && Taelo <= 158) {
-                출력.add("a = POP();"); 분기넣기(출력, lekala_lenaane, 위치, Taelo_tshedimosetso.부호두바이트(), "(int32_t)a " + 비교들[Taelo - 153] + " 0");
+                출력.add("a = POP();"); 분기넣기(출력, lekala_lenaane, felo, Taelo_tshedimosetso.부호두바이트(), "(int32_t)a " + 비교들[Taelo - 153] + " 0");
             } else if (Taelo >= 159 && Taelo <= 166) {
-                출력.add("b = POP(); a = POP();"); 분기넣기(출력, lekala_lenaane, 위치, Taelo_tshedimosetso.부호두바이트(), Taelo >= 165 ? "a " + 비교들[Taelo - 159] + " b" : "(int32_t)a " + 비교들[Taelo - 159] + " (int32_t)b");
-            } else if (Taelo == 167 || Taelo == 200) 분기넣기(출력, lekala_lenaane, 위치, Taelo == 167 ? Taelo_tshedimosetso.부호두바이트() : Taelo_tshedimosetso.네바이트(), null);
+                출력.add("b = POP(); a = POP();"); 분기넣기(출력, lekala_lenaane, felo, Taelo_tshedimosetso.부호두바이트(), Taelo >= 165 ? "a " + 비교들[Taelo - 159] + " b" : "(int32_t)a " + 비교들[Taelo - 159] + " (int32_t)b");
+            } else if (Taelo == 167 || Taelo == 200) 분기넣기(출력, lekala_lenaane, felo, Taelo == 167 ? Taelo_tshedimosetso.부호두바이트() : Taelo_tshedimosetso.네바이트(), null);
             else if (Taelo == 170 || Taelo == 171) {
-                while (Taelo_tshedimosetso.위치 % 4 != 0) Taelo_tshedimosetso.한바이트();
+                while (Taelo_tshedimosetso.felo % 4 != 0) Taelo_tshedimosetso.한바이트();
                 int boleng_jo_bo_rulaganyeditsweng_ruri = Taelo_tshedimosetso.네바이트(); 출력.add("a = POP();");
                 if (Taelo == 170) {
-                    int 아래 = Taelo_tshedimosetso.네바이트(), 위 = Taelo_tshedimosetso.네바이트(); long 개수 = (long)위 - 아래 + 1;
-                    if (개수 < 1 || 개수 > (Taelo_tshedimosetso.tshedimosetso.length - Taelo_tshedimosetso.위치) / 4) throw new Thanolo_phoso("switch faelekhutshwe_ya_media phoso");
-                    for (long Boleng = 아래; Boleng <= 위; Boleng++) 분기넣기(출력, lekala_lenaane, 위치, Taelo_tshedimosetso.네바이트(), "(int32_t)a == (" + Boleng + ")");
+                    int Botlase = Taelo_tshedimosetso.네바이트(), Godimo = Taelo_tshedimosetso.네바이트(); long 개수 = (long)Godimo - Botlase + 1;
+                    if (개수 < 1 || 개수 > (Taelo_tshedimosetso.tshedimosetso.length - Taelo_tshedimosetso.felo) / 4) throw new Thanolo_phoso("switch faelekhutshwe_ya_media phoso");
+                    for (long Boleng = Botlase; Boleng <= Godimo; Boleng++) 분기넣기(출력, lekala_lenaane, felo, Taelo_tshedimosetso.네바이트(), "(int32_t)a == (" + Boleng + ")");
                 } else {
                     int 개수 = Taelo_tshedimosetso.네바이트(), 앞값 = 0;
-                    if (개수 < 0 || 개수 > (Taelo_tshedimosetso.tshedimosetso.length - Taelo_tshedimosetso.위치) / 8) throw new Thanolo_phoso("switch lekanya phoso");
+                    if (개수 < 0 || 개수 > (Taelo_tshedimosetso.tshedimosetso.length - Taelo_tshedimosetso.felo) / 8) throw new Thanolo_phoso("switch lekanya phoso");
                     for (int 순번 = 0; 순번 < 개수; 순번++) {
                         int Boleng = Taelo_tshedimosetso.네바이트(); if (순번 > 0 && Boleng <= 앞값) throw new Thanolo_phoso("switch thulaganyo_Boleng phoso"); 앞값 = Boleng;
-                        분기넣기(출력, lekala_lenaane, 위치, Taelo_tshedimosetso.네바이트(), "(int32_t)a == (" + Boleng + ")");
+                        분기넣기(출력, lekala_lenaane, felo, Taelo_tshedimosetso.네바이트(), "(int32_t)a == (" + Boleng + ")");
                     }
                 }
-                분기넣기(출력, lekala_lenaane, 위치, boleng_jo_bo_rulaganyeditsweng_ruri, null);
+                분기넣기(출력, lekala_lenaane, felo, boleng_jo_bo_rulaganyeditsweng_ruri, null);
             } else if (Taelo == 172 || Taelo == 176 || Taelo == 177) 출력.add("return " + (Taelo == 177 ? "0" : "POP()") + ";");
             else if (Taelo == 178 || Taelo == 179) {
                 mokgwa_Tshupiso Tshupiso = mofuta_Boleng.Tshupiso(Taelo_tshedimosetso.두바이트()); if (!필드들.containsKey(Tshupiso)) throw new Thanolo_phoso("알 수 없는 lefelo_Boleng");
@@ -281,8 +281,8 @@ public final class 기계어미리번역 {
                 else if (katoloso_Boleng == 132) 출력.add("l[" + tshupane + "] = (uint32_t)l[" + tshupane + "] + (uint32_t)(" + Taelo_tshedimosetso.부호두바이트() + ");");
                 else throw new Thanolo_phoso("미지원 wide Taelo");
             } else if (Taelo == 198 || Taelo == 199) {
-                출력.add("a = POP();"); 분기넣기(출력, lekala_lenaane, 위치, Taelo_tshedimosetso.부호두바이트(), "a " + (Taelo == 198 ? "==" : "!=") + " 0");
-            } else throw new Thanolo_phoso(TIRISO_Boleng.mong_Boleng + "." + TIRISO_Boleng.leina + ", baete_Boleng " + 위치 + ": 미지원 Taelo " + Taelo);
+                출력.add("a = POP();"); 분기넣기(출력, lekala_lenaane, felo, Taelo_tshedimosetso.부호두바이트(), "a " + (Taelo == 198 ? "==" : "!=") + " 0");
+            } else throw new Thanolo_phoso(TIRISO_Boleng.mong_Boleng + "." + TIRISO_Boleng.leina + ", baete_Boleng " + felo + ": 미지원 Taelo " + Taelo);
         }
         if (!경계들.containsAll(lekala_lenaane)) throw new Thanolo_phoso("Taelo 경계가 아닌 곳으로 lekala");
         출력.add("kernel_panic(\"method fell through\"); }"); return String.join("\n", 출력);
@@ -347,7 +347,7 @@ public final class 기계어미리번역 {
             String[] pana_Boleng = Mola.split("\t"); leina_lenaneothalo.put(pana_Boleng[0], pana_Boleng[1]);
         }
         Pattern 토막식 = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
-        Matcher 찾개 = 토막식.matcher(Motswedi); StringBuffer 결과 = new StringBuffer();
+        Matcher 찾개 = 토막식.matcher(Motswedi); StringBuffer botso = new StringBuffer();
         while (찾개.find()) {
             String leina = 찾개.group(), 새이름 = leina;
             if (!leina.startsWith("//") && !leina.startsWith("/*") && !leina.startsWith("\"") && !leina.startsWith("'") && !공개이름.contains(leina)) {
@@ -360,9 +360,9 @@ public final class 기계어미리번역 {
                     새이름 = 표기.toString();
                 }
             }
-            찾개.appendReplacement(결과, Matcher.quoteReplacement(새이름));
+            찾개.appendReplacement(botso, Matcher.quoteReplacement(새이름));
         }
-        찾개.appendTail(결과); return 결과.toString();
+        찾개.appendTail(botso); return botso.toString();
     }
     String 엑스함수본문(mokgwa_Tshupiso TIRISO_Boleng, karolo_tshedimosetso tshedimosetso, Map<String,String> motšhine_lenaneothalo, String setotwa) {
         String 표식 = letshwao("method", TIRISO_Boleng.부분들());
@@ -381,9 +381,9 @@ public final class 기계어미리번역 {
         for (int 순번 = 0; 순번 < fometa_Boleng.인수.size(); 순번++) Collections.addAll(Mola,"movl " + (8 + 4 * (fometa_Boleng.인수.size() - 순번 - 1)) + "(%ebp), %eax","movl %eax, -" + (4 * (순번 + 1)) + "(%ebp)");
         mofuta_tshedimosetso mofuta_Boleng = 클래스들.get(TIRISO_Boleng.mong_Boleng); Set<Integer> 경계들 = new HashSet<>(), lekala_lenaane = new HashSet<>();
         String[] 비교들 = {"je","jne","jl","jge","jg","jle","je","jne"};
-        while (Taelo_tshedimosetso.위치 < Taelo_tshedimosetso.tshedimosetso.length) {
-            int 위치 = Taelo_tshedimosetso.위치, Taelo = Taelo_tshedimosetso.한바이트(); String 자리 = 표식 + "_b" + 위치;
-            Mola.add(자리 + ":"); 경계들.add(위치);
+        while (Taelo_tshedimosetso.felo < Taelo_tshedimosetso.tshedimosetso.length) {
+            int felo = Taelo_tshedimosetso.felo, Taelo = Taelo_tshedimosetso.한바이트(); String 자리 = 표식 + "_b" + felo;
+            Mola.add(자리 + ":"); 경계들.add(felo);
             if (Taelo == 0) Mola.add("nop");
             else if (Taelo == 1) Mola.add("pushl $0");
             else if (Taelo >= 2 && Taelo <= 8) Mola.add("pushl $" + (Taelo - 3));
@@ -413,17 +413,17 @@ public final class 기계어미리번역 {
             else if (Taelo >= 153 && Taelo <= 166) {
                 if (Taelo <= 158) Collections.addAll(Mola,"popl %eax","testl %eax, %eax");
                 else Collections.addAll(Mola,"popl %ecx","popl %eax","cmpl %ecx, %eax");
-                int bogorogelo_Boleng = 위치 + Taelo_tshedimosetso.부호두바이트(); lekala_lenaane.add(bogorogelo_Boleng); Mola.add(비교들[Taelo - (Taelo <= 158 ? 153 : 159)] + " " + 표식 + "_b" + bogorogelo_Boleng);
+                int bogorogelo_Boleng = felo + Taelo_tshedimosetso.부호두바이트(); lekala_lenaane.add(bogorogelo_Boleng); Mola.add(비교들[Taelo - (Taelo <= 158 ? 153 : 159)] + " " + 표식 + "_b" + bogorogelo_Boleng);
             } else if (Taelo == 167 || Taelo == 200) {
-                int bogorogelo_Boleng = 위치 + (Taelo == 167 ? Taelo_tshedimosetso.부호두바이트() : Taelo_tshedimosetso.네바이트()); lekala_lenaane.add(bogorogelo_Boleng); Mola.add("jmp " + 표식 + "_b" + bogorogelo_Boleng);
+                int bogorogelo_Boleng = felo + (Taelo == 167 ? Taelo_tshedimosetso.부호두바이트() : Taelo_tshedimosetso.네바이트()); lekala_lenaane.add(bogorogelo_Boleng); Mola.add("jmp " + 표식 + "_b" + bogorogelo_Boleng);
             } else if (Taelo == 170 || Taelo == 171) {
-                while (Taelo_tshedimosetso.위치 % 4 != 0) Taelo_tshedimosetso.한바이트();
-                int boleng_jo_bo_rulaganyeditsweng_ruri = 위치 + Taelo_tshedimosetso.네바이트(); lekala_lenaane.add(boleng_jo_bo_rulaganyeditsweng_ruri); Mola.add("popl %eax");
-                int 개수, 아래 = 0;
-                if (Taelo == 170) { 아래 = Taelo_tshedimosetso.네바이트(); int 위 = Taelo_tshedimosetso.네바이트(); long boleele_Boleng = (long)위 - 아래 + 1; if (boleele_Boleng < 1 || boleele_Boleng > (Taelo_tshedimosetso.tshedimosetso.length - Taelo_tshedimosetso.위치) / 4) throw new Thanolo_phoso("switch faelekhutshwe_ya_media phoso"); 개수 = (int)boleele_Boleng; }
-                else { 개수 = Taelo_tshedimosetso.네바이트(); if (개수 < 0 || 개수 > (Taelo_tshedimosetso.tshedimosetso.length - Taelo_tshedimosetso.위치) / 8) throw new Thanolo_phoso("switch lekanya phoso"); }
+                while (Taelo_tshedimosetso.felo % 4 != 0) Taelo_tshedimosetso.한바이트();
+                int boleng_jo_bo_rulaganyeditsweng_ruri = felo + Taelo_tshedimosetso.네바이트(); lekala_lenaane.add(boleng_jo_bo_rulaganyeditsweng_ruri); Mola.add("popl %eax");
+                int 개수, Botlase = 0;
+                if (Taelo == 170) { Botlase = Taelo_tshedimosetso.네바이트(); int Godimo = Taelo_tshedimosetso.네바이트(); long boleele_Boleng = (long)Godimo - Botlase + 1; if (boleele_Boleng < 1 || boleele_Boleng > (Taelo_tshedimosetso.tshedimosetso.length - Taelo_tshedimosetso.felo) / 4) throw new Thanolo_phoso("switch faelekhutshwe_ya_media phoso"); 개수 = (int)boleele_Boleng; }
+                else { 개수 = Taelo_tshedimosetso.네바이트(); if (개수 < 0 || 개수 > (Taelo_tshedimosetso.tshedimosetso.length - Taelo_tshedimosetso.felo) / 8) throw new Thanolo_phoso("switch lekanya phoso"); }
                 for (int 순번 = 0; 순번 < 개수; 순번++) {
-                    int Boleng = Taelo == 170 ? 아래 + 순번 : Taelo_tshedimosetso.네바이트(), bogorogelo_Boleng = 위치 + Taelo_tshedimosetso.네바이트(); lekala_lenaane.add(bogorogelo_Boleng);
+                    int Boleng = Taelo == 170 ? Botlase + 순번 : Taelo_tshedimosetso.네바이트(), bogorogelo_Boleng = felo + Taelo_tshedimosetso.네바이트(); lekala_lenaane.add(bogorogelo_Boleng);
                     Collections.addAll(Mola,"cmpl $" + Boleng + ", %eax","je " + 표식 + "_b" + bogorogelo_Boleng);
                 }
                 Mola.add("jmp " + 표식 + "_b" + boleng_jo_bo_rulaganyeditsweng_ruri);
@@ -451,7 +451,7 @@ public final class 기계어미리번역 {
                 else if (katoloso_Boleng == 132) Mola.add("addl $" + Taelo_tshedimosetso.부호두바이트() + ", -" + 4 * (tshupane + 1) + "(%ebp)");
                 else throw new Thanolo_phoso("wide Taelo 미지원");
             } else if (Taelo == 198 || Taelo == 199) {
-                int bogorogelo_Boleng = 위치 + Taelo_tshedimosetso.부호두바이트(); lekala_lenaane.add(bogorogelo_Boleng); Collections.addAll(Mola,"popl %eax","testl %eax, %eax",(Taelo == 198 ? "je " : "jne ") + 표식 + "_b" + bogorogelo_Boleng);
+                int bogorogelo_Boleng = felo + Taelo_tshedimosetso.부호두바이트(); lekala_lenaane.add(bogorogelo_Boleng); Collections.addAll(Mola,"popl %eax","testl %eax, %eax",(Taelo == 198 ? "je " : "jne ") + 표식 + "_b" + bogorogelo_Boleng);
             } else throw new Thanolo_phoso("미지원 Taelo: " + Taelo);
         }
         if (!경계들.containsAll(lekala_lenaane)) throw new Thanolo_phoso("Taelo 경계가 아닌 곳으로 lekala");
@@ -508,10 +508,10 @@ public final class 기계어미리번역 {
         try {
             List<String> 자바명령 = new ArrayList<>(Arrays.asList("javac","-J-XX:-UsePerfData","--release","8","-encoding","UTF-8","-g:none","-proc:none","-implicit:none","-classpath",mofuta_tsela.toString(),"-sourcepath",mofuta_tsela.toString(),"-d",mofuta_tsela.toString()));
             List<Path> 바이트코드 = new ArrayList<>(); int 원문수 = 0;
-            for (Path 입력 : 입력들) {
-                if (출력.toAbsolutePath().normalize().equals(입력.toAbsolutePath().normalize())) throw new Thanolo_phoso("출력 파일과 입력이 같음");
-                if (입력.toString().endsWith(".java")) { 자바명령.add(입력.toString()); 원문수++; }
-                else if (입력.toString().endsWith(".class")) 바이트코드.add(입력);
+            for (Path Tsenya : 입력들) {
+                if (출력.toAbsolutePath().normalize().equals(Tsenya.toAbsolutePath().normalize())) throw new Thanolo_phoso("출력 파일과 입력이 같음");
+                if (Tsenya.toString().endsWith(".java")) { 자바명령.add(Tsenya.toString()); 원문수++; }
+                else if (Tsenya.toString().endsWith(".class")) 바이트코드.add(Tsenya);
                 else throw new Thanolo_phoso(".java 또는 .class만 Thuso_Boleng");
             }
             if (원문수 > 0) diragatsa_sediriswa(자바명령);
@@ -535,9 +535,9 @@ public final class 기계어미리번역 {
             Files.writeString(Paths.get(출력 + ".s"),조립,StandardCharsets.UTF_8);
             List<String> letshwao_tshedimosetso = new ArrayList<>(), tshedimosetsomotswedi = new ArrayList<>();
             for (mokgwa_Tshupiso Tshupiso : 변환.함수들.keySet()) letshwao_tshedimosetso.add(tshedimosetso_dikwalwa(letshwao("method",Tshupiso.부분들())) + ":" + tshedimosetso_dikwalwa(Tshupiso.mong_Boleng + "." + Tshupiso.leina + Tshupiso.서술));
-            for (Path 입력 : 입력들) {
-                byte[] heše_faele = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(입력)); StringBuilder SMS = new StringBuilder(); for (byte Boleng : heše_faele) SMS.append(String.format(Locale.ROOT,"%02x",Boleng & 255));
-                tshedimosetsomotswedi.add(tshedimosetso_dikwalwa(입력.toAbsolutePath().toString()) + ":" + tshedimosetso_dikwalwa(SMS.toString()));
+            for (Path Tsenya : 입력들) {
+                byte[] heše_faele = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(Tsenya)); StringBuilder SMS = new StringBuilder(); for (byte Boleng : heše_faele) SMS.append(String.format(Locale.ROOT,"%02x",Boleng & 255));
+                tshedimosetsomotswedi.add(tshedimosetso_dikwalwa(Tsenya.toAbsolutePath().toString()) + ":" + tshedimosetso_dikwalwa(SMS.toString()));
             }
             Files.writeString(Paths.get(출력 + ".json"),"{\"target\":" + tshedimosetso_dikwalwa(setotwa) + ",\"entry\":" + tshedimosetso_dikwalwa(tsenyo_ntlha) + ",\"format\":\"ELF32 i386\",\"runtime_jvm\":false,\"symbols\":{" + String.join(",",letshwao_tshedimosetso) + "},\"sources\":{" + String.join(",",tshedimosetsomotswedi) + "}}\n",StandardCharsets.UTF_8);
         } finally {

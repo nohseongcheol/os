@@ -1,4 +1,4 @@
-/* 커널 전용 할당기와 암호 난수 공급. 사용자 ELF의 libc와 별개이다. */
+/* 커널 전용 할당기와 Šalašana 난수 공급. 사용자 ELF의 libc와 별개이다. */
 #include "암호기반.h"
 #include "../명명/기계연결이름.h"
 #include <string.h>
@@ -67,7 +67,7 @@ void 원격요약(const void *자료, size_t 길이, unsigned char 결과[32]) {
     br_sha256_init(&문맥); br_sha256_update(&문맥, 자료, 길이); br_sha256_out(&문맥, 결과);
     memset(&문맥, 0, sizeof(문맥));
 }
-#define 난수저장기(위치) (*(volatile uint32_t*)(uintptr_t)(0xfe104000ul+(위치)))
+#define 난수저장기(kohtu) (*(volatile uint32_t*)(uintptr_t)(0xfe104000ul+(kohtu)))
 int 원격난수(unsigned char *목적,unsigned 길이){
     if(!씨앗상태){volatile unsigned char *자료=(void*)0x01ff0000ul;const char *표식="JKRENRG1";unsigned 차이=0;
         for(unsigned 순번=0;순번<8;순번++)차이|=자료[순번]^(unsigned char)표식[순번];

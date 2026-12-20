@@ -38,5 +38,110 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "오른쪽": "lacyot",
+      "왼쪽": "lacsac",
+      "이름": "e",
+      "넷째": "ahkahkosr",
+      "다섯째": "ahklimekohsr",
+      "둘째": "ahkluo",
+      "셋째": "ahktolu",
+      "첫째": "ahkse",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "넷째": [
+      "ahkahkosr",
+      "number-tables/kosraean.htm"
+    ],
+    "다섯째": [
+      "ahklimekohsr",
+      "number-tables/kosraean.htm"
+    ],
+    "둘째": [
+      "ahkluo",
+      "number-tables/kosraean.htm"
+    ],
+    "셋째": [
+      "ahktolu",
+      "number-tables/kosraean.htm"
+    ],
+    "오른쪽": [
+      "lacyot",
+      "panlex/207/kos-000/199"
+    ],
+    "왼쪽": [
+      "lacsac",
+      "panlex/207/kos-000/200"
+    ],
+    "이름": [
+      "e",
+      "panlex/207/kos-000/207",
+      {
+        "entry_language_code": "kos",
+        "form": "*afi",
+        "language": "poz-mic-pro",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "ahkse",
+      "number-tables/kosraean.htm"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ]
+  },
+  "dictionary_sources": {
+    "number-tables/kosraean.htm": {
+      "language": "Kosraean",
+      "sha256": "05ae8a1b990d19b74f2c7bf4a2adc7574adf5f6da8f535686c6ab4392cb78b2c",
+      "url": "https://www.omniglot.com/language/numbers/kosraean.htm"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
   }
 }

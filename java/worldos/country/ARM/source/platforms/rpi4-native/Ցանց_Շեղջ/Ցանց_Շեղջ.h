@@ -5,14 +5,14 @@
 void Պատրաստել_Ցանց(void);
 void 통신망살피기(void);
 int 통신끝점만들기(int մուտքագրել_անվանակարգ);
-int 망주소묶기(int նիշք_բռնակ, uint32_t հասցե, unsigned 접속번호);
+int 망주소묶기(int նիշք_բռնակ, uint32_t հասցե, unsigned Հանգույցի_թիվը);
 int 연결기다리기(int նիշք_բռնակ);
 void 통신주소재사용(int նիշք_բռնակ);
-int 망연결하기(int նիշք_բռնակ, uint32_t հասցե, unsigned 접속번호);
+int 망연결하기(int նիշք_բռնակ, uint32_t հասցե, unsigned Հանգույցի_թիվը);
 int 망연결받기(int նիշք_բռնակ);
 int 통신읽기(int նիշք_բռնակ, void *տվյալ, unsigned 개수);
 int 통신쓰기(int նիշք_բռնակ, const void *տվյալ, unsigned 개수);
-int 전문보내기(int նիշք_բռնակ, const void *տվյալ, unsigned 개수, uint32_t հասցե, unsigned 접속번호);
+int 전문보내기(int նիշք_բռնակ, const void *տվյալ, unsigned 개수, uint32_t հասցե, unsigned Հանգույցի_թիվը);
 int 전문받기(int նիշք_բռնակ, void *տվյալ, unsigned 개수);
 unsigned 통신접속번호(int նիշք_բռնակ);
 unsigned 상대접속번호(int նիշք_բռնակ);

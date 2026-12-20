@@ -72,11 +72,11 @@ def Zaženi():
             lupina('echo recovered | wc -c','10\n')
             lupina("python -c 'import jkoros; print(jkoros.read("+'"/작업/aplikacija_f5044b9b.txt"'+"))'",'456','exit 0')
             lupina('cd /; javac Hello.java','Compiled:','exit 0')
-            lupina('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in Datoteka('/작업/자바.txt')
+            lupina('java Hello > /작업/Java.txt'); assert '안녕하세요'.encode() in Datoteka('/작업/Java.txt')
             lupina('cd 작업; echo "echo script > 실행결과" > Ukaz.sh; echo "false || echo recovered >> 실행결과" >> Ukaz.sh; sh Ukaz.sh')
             assert Datoteka('실행결과')==b'script\nrecovered\n'
             lupina('rm 실행결과; echo "exit 7" > Izhod_aplikacija.sh; sh Izhod_aplikacija.sh; echo $?','7\n')
-            lupina('rm Izhod_aplikacija.sh Ukaz.sh aplikacija_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            lupina('rm Izhod_aplikacija.sh Ukaz.sh aplikacija_f5044b9b.txt Java.txt 인사.txt; cd /; rmdir 작업')
             preverjanje_veljavnosti_prijavi['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             lupina('echo history-proof','history-proof')
             REZULTAT=poslati(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert REZULTAT.count('history-proof')>=2, REZULTAT

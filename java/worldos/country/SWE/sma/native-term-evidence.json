@@ -38,5 +38,185 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "크기": "Stoerre",
+      "파일": "fijle",
+      "글쇠판": "tastatuvre",
+      "둘": "göökte",
+      "언어": "Gïele",
+      "이름": "nomme",
+      "초": "sekunde",
+      "하나": "akte",
+      "화면": "monitovre",
+      "단어": "baakoe",
+      "test_낱말": "test_baakoe",
+      "test_언어": "test_Gïele",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "글쇠판": [
+      "tastatuvre",
+      "wd/Q250"
+    ],
+    "단어": [
+      "baakoe",
+      "wikt-native/Southern Sami",
+      {
+        "entry_language": "Southern Sami",
+        "form": "*pākō",
+        "language": "smi-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘": [
+      "göökte",
+      "wikt/two",
+      {
+        "entry_language": "Southern Sami",
+        "form": "*kuoktē",
+        "language": "smi-pro",
+        "relation": "inherited"
+      }
+    ],
+    "언어": [
+      "Gïele",
+      "mw/pagelang-language"
+    ],
+    "이름": [
+      "nomme",
+      "wd/Q82799"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "초": [
+      "sekunde",
+      "wd/Q11574"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "akte",
+      "wikt/one",
+      {
+        "entry_language": "Southern Sami",
+        "form": "*ëktë",
+        "language": "smi-pro",
+        "relation": "inherited"
+      }
+    ],
+    "화면": [
+      "monitovre",
+      "wikt/screen"
+    ]
+  },
+  "dictionary_sources": {
+    "wd/Q250": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q250.json",
+      "revision": 2582093251
+    },
+    "wikt-native/Southern Sami/baakoe": {
+      "url": "https://en.wiktionary.org/wiki/baakoe#Southern_Sami",
+      "language": "sma"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/screen": {
+      "url": "https://en.wiktionary.org/wiki/screen#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_baakoe",
+      "subject_role": "단어",
+      "attestation": [
+        "baakoe",
+        "wikt-native/Southern Sami",
+        {
+          "entry_language": "Southern Sami",
+          "form": "*pākō",
+          "language": "smi-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Southern Sami/baakoe": {
+          "url": "https://en.wiktionary.org/wiki/baakoe#Southern_Sami",
+          "language": "sma"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Gïele",
+      "subject_role": "언어",
+      "attestation": [
+        "Gïele",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

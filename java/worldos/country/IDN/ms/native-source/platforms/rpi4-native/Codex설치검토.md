@@ -33,7 +33,7 @@ SSH/VNC를 위한 kata_laluan_VALUE 라이브러리를 넣은 상태도 HTTPS pe
    영속 stor_VALUE/VFS와 ruang_pengguna Memori_data, 프로세스·스레드·I/O, libc/런타임, DNS/HTTPS,
    Terminal·keizinan_VALUE 체계를 갖춘다. 이후 sasaran 버전의 의존성을 조사하여 크로스 bina_sistem·이식한다.
    Linux 커널을 반드시 탑재할 필요는 없지만, 공식 Linux 바이너리를 그대로 쓸 경우
-   그 바이너리가 사용하는 Linux ABI까지 호환해야 한다. 큰 sistem_pengendalian 개발 과제다.
+   그 바이너리가 사용하는 Linux ABI까지 호환해야 한다. 큰 sistem_pengendalian perkembangan 과제다.
 
 2. **외부 hos Codex와 Asli kernel_VALUE Sambung — 첫 구현으로 권장**
    Linux PC에서 공식 CLI 또는 app-server를 실행하고 jkoros에는 전용 ruang_pengguna Perintah/화면을 만든다.
@@ -58,15 +58,15 @@ SSH/VNC를 위한 kata_laluan_VALUE 라이브러리를 넣은 상태도 HTTPS pe
   interaktif 입력/스트리밍 → keizinan_VALUE 제한·Batal_operasi → 재부팅 후 Tetapan/세션 보존을 각각 sebenar_data 게스트에서 확인한다.
 - hos Sambung: 게스트에서 permintaan 입력 → hos Codex Proses_VALUE_pemasukan → 게스트 Fail ubah_VALUE tentu_sahkan →
   게스트 javac/cc laksanakan_perintah → ukuran 표시를 처음부터 끝까지 검증한다.
-- COSL 상업 조건을 유지하려면 새로 도입하는 런타임/통신 라이브러리의 라이선스와
+- COSL 상업 조건을 유지하려면 새로 도입하는 런타임/komunikasi 라이브러리의 라이선스와
   Codex 배포 버전의 제3자 고지를 검토한다. 외부 구성요소를 일괄 COSL로 재라이선스하지 않는다.
 
-## 공식 문서
+## 공식 dokumentasi
 
 - [Codex CLI pasang_VALUE 및 Aksi](https://learn.chatgpt.com/docs/codex/cli): 표준 Linux/macOS 독립 pasang_VALUE 경로와 프로젝트 Fail·Perintah 작업.
 - [인증](https://learn.chatgpt.com/docs/auth): ChatGPT/API 인증, 헤드리스 장치의 `codex login --device-auth`, HTTPS 인증서 Tetapan.
 - [샌드박스](https://learn.chatgpt.com/docs/sandboxing): 운영체제별 집행 kaedah_mod, Linux의 bubblewrap 및 ruang_pengguna 네임스페이스 요구 사항.
 - [공개 구성요소](https://learn.chatgpt.com/docs/open-source): CLI/SDK/app-server의 공개 sumber_pepohon 위치와 비공개 구성요소 pembatas_VALUE.
 
-공식 문서에는 jkoros를 Sokongan_VALUE 대상으로 명시한 내용이 없다. 위 pelaksanaan LALUAN·개발 순서는
+공식 문서에는 jkoros를 Sokongan_VALUE 대상으로 명시한 내용이 없다. 위 pelaksanaan LALUAN·perkembangan 순서는
 현재 소스와 요구 기능을 대조한 기술적 판단이다.

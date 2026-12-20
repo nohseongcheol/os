@@ -60,7 +60,7 @@ def လုပ်ဆောင်():
             အကူတန်ဖိုး.write_text('#!/usr/bin/python3\nimport os\nprint(os.environ["JKOROS_TEST_PASSWORD"])\n')
             အကူတန်ဖိုး.chmod(0o700)
             ဝန်းကျင် = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(အကူတန်ဖိုး), SSH_ASKPASS_REQUIRE='force')
-            def 보안셸(စကားဝှက်တန်ဖိုး, စက်ညွှန်ကြားချက်တန်ဖိုး, အချက်နောက်တွဲ=()):
+            def လုံခြုံသောအမိန့်ခွံ(စကားဝှက်တန်ဖိုး, စက်ညွှန်ကြားချက်တန်ဖိုး, အချက်နောက်တွဲ=()):
                 ဝန်းကျင်['JKOROS_TEST_PASSWORD']=စကားဝှက်တန်ဖိုး
                 အချက်များ=['ssh','-v']+list(အချက်နောက်တွဲ)+['-p',str(အမိန့်ဝင်းဆက်သွယ်ပေါက်),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(ယာယီတန်ဖိုး)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
@@ -68,12 +68,12 @@ def လုပ်ဆောင်():
                 ရလဒ်=subprocess.run(အချက်များ,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
                                     env=ဝန်းကျင်,start_new_session=True,timeout=50)
                 return ရလဒ်
-            ရလဒ်=보안셸('!' + သတ်မှတ်ချက်['ssh_password'], 'echo SHOULD_NOT_RUN')
+            ရလဒ်=လုံခြုံသောအမိန့်ခွံ('!' + သတ်မှတ်ချက်['ssh_password'], 'echo SHOULD_NOT_RUN')
             (အထွက်/'ssh-rejected.log').write_bytes(ရလဒ်.stderr)
             assert ရလဒ်.returncode!=0 and b'Permission denied' in ရလဒ်.stderr and b'SHOULD_NOT_RUN' not in မှတ်တမ်းမှတ်တမ်းတစ်ခု, ရလဒ်.stderr
             အစီရင်ခံစာတန်ဖိုး['checks'].append('SSH incorrect password rejected')
             time.sleep(.5)
-            ရလဒ်=보안셸(သတ်မှတ်ချက်['ssh_password'], 'echo SSH_NATIVE_PASS')
+            ရလဒ်=လုံခြုံသောအမိန့်ခွံ(သတ်မှတ်ချက်['ssh_password'], 'echo SSH_NATIVE_PASS')
             (အထွက်/'ssh.log').write_bytes(ရလဒ်.stderr)
             (အထွက်/'ssh-output.txt').write_bytes(ရလဒ်.stdout)
             assert ရလဒ်.returncode==0 and b'SSH_NATIVE_PASS' in ရလဒ်.stdout, (ရလဒ်.returncode,ရလဒ်.stdout,ရလဒ်.stderr)
@@ -82,15 +82,15 @@ def လုပ်ဆောင်():
             အစီရင်ခံစာတန်ဖိုး['checks'].append('Negotiated allowlisted AES-CTR / HMAC-SHA256')
             print('SSH authentication / exec PASS',flush=True)
             time.sleep(.3)
-            ရလဒ်=보안셸(သတ်မှတ်ချက်['ssh_password'], 'cd /example/java; java ထုတ်ဥပမာ; cd /')
+            ရလဒ်=လုံခြုံသောအမိန့်ခွံ(သတ်မှတ်ချက်['ssh_password'], 'cd /example/java; java ထုတ်ဥပမာ; cd /')
             assert ရလဒ်.returncode==0 and 'JAVA အထွက်: 안녕하세요 😀'.encode() in ရလဒ်.stdout,ရလဒ်.stdout
             အစီရင်ခံစာတန်ဖိုး['checks'].append('SSH executes EL0 Java example with UTF-8 output')
             time.sleep(.3)
-            ရလဒ်=보안셸(သတ်မှတ်ချက်['ssh_password'], 'missing_remote_command')
+            ရလဒ်=လုံခြုံသောအမိန့်ခွံ(သတ်မှတ်ချက်['ssh_password'], 'missing_remote_command')
             assert ရလဒ်.returncode==127,ရလဒ်.returncode
             အစီရင်ခံစာတန်ဖိုး['checks'].append('SSH nonzero command exit status')
             time.sleep(.3)
-            ရလဒ်=보안셸(သတ်မှတ်ချက်['ssh_password'], 'cat /example/java/ဝင်းဥပမာ.java', ('-o', 'RekeyLimit=1K'))
+            ရလဒ်=လုံခြုံသောအမိန့်ခွံ(သတ်မှတ်ချက်['ssh_password'], 'cat /example/java/ဝင်းဥပမာ.java', ('-o', 'RekeyLimit=1K'))
             (အထွက်/'ssh-rekey.log').write_bytes(ရလဒ်.stderr)
             assert ရလဒ်.returncode==0 and 'class ဝင်းဥပမာ'.encode() in ရလဒ်.stdout, (ရလဒ်.returncode,ရလဒ်.stdout,ရလဒ်.stderr)
             assert ရလဒ်.stderr.count(b'SSH2_MSG_NEWKEYS received')>=2, ရလဒ်.stderr
@@ -162,12 +162,12 @@ def လုပ်ဆောင်():
                     ချိတ်ဆက်.sendall(struct.pack('!BBHI',4,1,0,သင်္ကေတ));ချိတ်ဆက်.sendall(struct.pack('!BBHI',4,0,0,သင်္ကေတ))
                 အခြေအနေစောင့်(b'VNC_NATIVE_PASS',အစဦးအချက်အလက်တစ်ခု)
                 အစီရင်ခံစာတန်ဖိုး['checks'].append('Authenticated VNC keyboard executes guest shell command')
-                def 글쇠(သင်္ကေတ,နှိပ်ထားမှု=1):ချိတ်ဆက်.sendall(struct.pack('!BBHI',4,နှိပ်ထားမှု,0,သင်္ကေတ))
+                def ခလုတ်နှိပ်ချက်(သင်္ကေတ,နှိပ်ထားမှု=1):ချိတ်ဆက်.sendall(struct.pack('!BBHI',4,နှိပ်ထားမှု,0,သင်္ကေတ))
                 အစဦးအချက်အလက်တစ်ခု=len(မှတ်တမ်းမှတ်တမ်းတစ်ခု)
-                for အက္ခရာတန်ဖိုး in 'echo ':글쇠(ord(အက္ခရာတန်ဖိုး))
-                글쇠(0xffc6)
-                for အက္ခရာတန်ဖိုး in 'gksrmf':글쇠(ord(အက္ခရာတန်ဖိုး))
-                글쇠(0xffc6);글쇠(0xff0d)
+                for အက္ခရာတန်ဖိုး in 'echo ':ခလုတ်နှိပ်ချက်(ord(အက္ခရာတန်ဖိုး))
+                ခလုတ်နှိပ်ချက်(0xffc6)
+                for အက္ခရာတန်ဖိုး in 'gksrmf':ခလုတ်နှိပ်ချက်(ord(အက္ခရာတန်ဖိုး))
+                ခလုတ်နှိပ်ချက်(0xffc6);ခလုတ်နှိပ်ချက်(0xff0d)
                 အခြေအနေစောင့်('\r\n한글\r\n'.encode(),အစဦးအချက်အလက်တစ်ခု)
                 အစီရင်ခံစာတန်ဖိုး['checks'].append('Native VNC F9 two-set Hangul composition')
                 ချိတ်ဆက်.sendall(struct.pack('!BBHH',5,0,120,100))

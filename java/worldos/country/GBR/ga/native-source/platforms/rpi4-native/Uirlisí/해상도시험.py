@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""iarbhír_sonraí QEMU/VNC에서 화면 Méid·경계·fuinneog bog_VALUE·Swing·언어별 그리기를 검사한다."""
+"""iarbhír_sonraí QEMU/VNC에서 scáileán Méid·teorainn·fuinneog bog_VALUE·Swing·언어별 그리기를 검사한다."""
 import ftplib
 import hashlib
 import io
@@ -15,19 +15,19 @@ from deasc_Amharc import EXACT_VALUE
 from Rith_ordú import teilgean_fréamh
 
 
-def 해상도시험(너비, 높이, tomhas_cosán):
+def 해상도시험(leithead, airde, tomhas_cosán):
     with socket.socket() as 임시:
         임시.bind(('127.0.0.1', 0)); uimhir_phoirt = 임시.getsockname()[1]
-    socraigh_méid_SMS = '{}x{}'.format(너비, 높이)
+    socraigh_méid_SMS = '{}x{}'.format(leithead, airde)
     Próiseas_VALUE = subprocess.Popen(['python3', str(teilgean_fréamh/'Uirlisí/Rith_ordú.py'), '--desktop', '--network', '--port', '0',
         '--ftp-port', str(uimhir_phoirt), '--resolution', socraigh_méid_SMS], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
     roghnóir_a916db4e = selectors.DefaultSelector(); roghnóir_a916db4e.register(Próiseas_VALUE.stdout, selectors.EVENT_READ)
     LOG_ró = bytearray(); cianda_VALUE = None; traschur_VALUE = None
 
     def 기다리기(seó_VALUE, Rith_2=0):
-        마감 = time.monotonic() + 60
+        spriocdháta = time.monotonic() + 60
         while seó_VALUE not in LOG_ró[Rith_2:]:
-            if time.monotonic() > 마감 or Próiseas_VALUE.poll() is not None or b'HALTED' in LOG_ró or b'PANIC:' in LOG_ró:
+            if time.monotonic() > spriocdháta or Próiseas_VALUE.poll() is not None or b'HALTED' in LOG_ró or b'PANIC:' in LOG_ró:
                 raise AssertionError(LOG_ró[Rith_2:].decode('utf-8', 'replace'))
             for ócáid, _ in roghnóir_a916db4e.select(.1):
                 sonraí = ócáid.fileobj.read(65536)
@@ -51,8 +51,8 @@ def 해상도시험(너비, 높이, tomhas_cosán):
 
     def mapa_giotán_IMAGE():
         # 비증분 요청의 모든 사각형을 합친다. 각 화소의 stride도 iarbhír_sonraí 너비를 쓴다.
-        cianda_VALUE.sendall(struct.pack('>BBHHHH', 3, 0, 0, 0, 너비, 높이))
-        líníocht_VALUE = Image.new('RGB', (너비, 높이)); catagóir_VALUE_9285603e = 0
+        cianda_VALUE.sendall(struct.pack('>BBHHHH', 3, 0, 0, 0, leithead, airde))
+        líníocht_VALUE = Image.new('RGB', (leithead, airde)); catagóir_VALUE_9285603e = 0
         while True:
             종류 = EXACT_VALUE(cianda_VALUE, 1)[0]
             if 종류 == 2: continue
@@ -62,19 +62,19 @@ def 해상도시험(너비, 높이, tomhas_cosán):
             mír_COUNT = struct.unpack('>H', EXACT_VALUE(cianda_VALUE, 3)[1:])[0]
             for _ in range(mír_COUNT):
                 가로, Ingearach_suíomh, 폭, fad_VALUE, ionchódú_VALUE = struct.unpack('>HHHHi', EXACT_VALUE(cianda_VALUE, 12))
-                assert ionchódú_VALUE == 0 and 가로+폭 <= 너비 and Ingearach_suíomh+fad_VALUE <= 높이
+                assert ionchódú_VALUE == 0 and 가로+폭 <= leithead and Ingearach_suíomh+fad_VALUE <= airde
                 líníocht_VALUE.paste(Image.frombytes('RGB', (폭, fad_VALUE), EXACT_VALUE(cianda_VALUE, 폭*fad_VALUE*4), 'raw', 'BGRX'), (가로, Ingearach_suíomh))
                 catagóir_VALUE_9285603e += 폭*fad_VALUE
             if catagóir_VALUE_9285603e:
-                assert catagóir_VALUE_9285603e == 너비*높이, catagóir_VALUE_9285603e
+                assert catagóir_VALUE_9285603e == leithead*airde, catagóir_VALUE_9285603e
                 return líníocht_VALUE
 
-    def seic_picteilín(comhordanáid_VALUE, 색):
-        마감 = time.monotonic()+10
+    def seic_picteilín(comhordanáid_VALUE, dath):
+        spriocdháta = time.monotonic()+10
         while True:
             líníocht_VALUE = mapa_giotán_IMAGE()
-            if líníocht_VALUE.getpixel(comhordanáid_VALUE) == 색: return líníocht_VALUE
-            if time.monotonic() > 마감: raise AssertionError((comhordanáid_VALUE, líníocht_VALUE.getpixel(comhordanáid_VALUE), 색))
+            if líníocht_VALUE.getpixel(comhordanáid_VALUE) == dath: return líníocht_VALUE
+            if time.monotonic() > spriocdháta: raise AssertionError((comhordanáid_VALUE, líníocht_VALUE.getpixel(comhordanáid_VALUE), dath))
 
     def uaslódáil_Comhaid(Ainm, sonraí): traschur_VALUE.storbinary('STOR '+Ainm, io.BytesIO(sonraí))
 
@@ -87,99 +87,99 @@ def 해상도시험(너비, 높이, tomhas_cosán):
         assert EXACT_VALUE(cianda_VALUE, 12) == b'RFB 003.008\n'; cianda_VALUE.sendall(b'RFB 003.008\n')
         assert 1 in EXACT_VALUE(cianda_VALUE, EXACT_VALUE(cianda_VALUE, 1)[0]); cianda_VALUE.sendall(b'\x01')
         assert EXACT_VALUE(cianda_VALUE, 4) == b'\0'*4; cianda_VALUE.sendall(b'\x01')
-        초기 = EXACT_VALUE(cianda_VALUE, 24); assert struct.unpack('>HH', 초기[:4]) == (너비, 높이)
+        초기 = EXACT_VALUE(cianda_VALUE, 24); assert struct.unpack('>HH', 초기[:4]) == (leithead, airde)
         EXACT_VALUE(cianda_VALUE, struct.unpack('>I', 초기[20:])[0])
         cianda_VALUE.sendall(b'\0\0\0\0'+struct.pack('>BBBBHHHBBB3x', 32, 24, 0, 1, 255, 255, 255, 16, 8, 0))
         cianda_VALUE.sendall(struct.pack('>BBHi', 2, 0, 1, 0))
-        seic_picteilín((너비-1, 높이-1), (24, 32, 48))
-        # 화면 RIGHT 아래까지 이동한다. 이전 640×480 경계 밖에서 X를 누른다.
-        가리키기(40, 60, 1); 가리키기(너비-568+28, 높이-360+12, 1); 가리키기(너비-568+28, 높이-360+12, 0)
-        seic_picteilín((너비-568, 높이-360), (32, 80, 144))
-        Rith_2 = len(LOG_ró); cliceáil_VALUE(너비-20, 높이-345); 기다리기(b'TERMINAL FOCUS 1', Rith_2)
-        seic_picteilín((너비-568, 높이-360), (24, 32, 48))
+        seic_picteilín((leithead-1, airde-1), (24, 32, 48))
+        # scáileán RIGHT 아래까지 이동한다. 이전 640×480 teorainn 밖에서 X를 누른다.
+        가리키기(40, 60, 1); 가리키기(leithead-568+28, airde-360+12, 1); 가리키기(leithead-568+28, airde-360+12, 0)
+        seic_picteilín((leithead-568, airde-360), (32, 80, 144))
+        Rith_2 = len(LOG_ró); cliceáil_VALUE(leithead-20, airde-345); 기다리기(b'TERMINAL FOCUS 1', Rith_2)
+        seic_picteilín((leithead-568, airde-360), (24, 32, 48))
         Rith_2 = len(LOG_ró); cliceáil_VALUE(80, 16); 기다리기(b'TERMINAL FOCUS 1', Rith_2)
         blaosc('ftpd start')
         traschur_VALUE = ftplib.FTP(); traschur_VALUE.encoding = 'utf-8'; traschur_VALUE.connect('127.0.0.1', uimhir_phoirt, timeout=20); traschur_VALUE.login()
-        # C 경계 검사는 32비트 unsigned 음수 CONVERT_VALUE·gearrthóg 밖·빈 사각형을 포함한다.
+        # C teorainn 검사는 32비트 unsigned Diúltach CONVERT_VALUE·gearrthóg 밖·빈 사각형을 포함한다.
         FOINSE = '''#include <화면규약.h>
 #include <파일규약.h>
 int main(void) {
-    unsigned 너비=화면너비(), 높이=화면높이();
-    if(너비!=WIDTH || 높이!=HEIGHT) return 1;
-    if(네모그리기(너비,높이,0,0,0)) return 2;
-    if(네모그리기(너비,높이-1,1,1,0)!=-22) return 3;
-    if(네모그리기(너비-1,높이,1,1,0)!=-22) return 4;
+    unsigned leithead=화면너비(), airde=화면높이();
+    if(leithead!=WIDTH || airde!=HEIGHT) return 1;
+    if(네모그리기(leithead,airde,0,0,0)) return 2;
+    if(네모그리기(leithead,airde-1,1,1,0)!=-22) return 3;
+    if(네모그리기(leithead-1,airde,1,1,0)!=-22) return 4;
     if(네모그리기(-1,0,1,1,0)!=-22) return 5;
     if(네모그리기(0,0,-1,1,0)!=-22) return 6;
-    if(네모그리기(너비-1,높이-1,1,1,0x332211)) return 7;
+    if(네모그리기(leithead-1,airde-1,1,1,0x332211)) return 7;
     scríobh_comhad_sonraí(1,"C RESOLUTION PASS\\n",18);
     그림기다리기(); return 0;
 }
-'''.replace('WIDTH', str(너비)).replace('HEIGHT', str(높이))
+'''.replace('WIDTH', str(leithead)).replace('HEIGHT', str(airde))
         uaslódáil_Comhaid('화면시험.c', FOINSE.encode())
         assert 'exit 0' in blaosc('cc /화면시험.c -o /화면시험')
         기다리기(b'C RESOLUTION PASS', SMS_a_sheoladh('run /화면시험\n'))
-        seic_picteilín((너비-1, 높이-1), (17, 34, 51))
+        seic_picteilín((leithead-1, airde-1), (17, 34, 51))
         기다리기(b'jkoros-native> ', SMS_a_sheoladh('q'))
         FOINSE = '''from Gaeilge import 화면크기, 네모그리기, 그림기다리기, Aschur, córas_earráid
-너비, 높이 = 화면크기()
-assert (너비, 높이) == (WIDTH, HEIGHT)
+leithead, airde = 화면크기()
+assert (leithead, airde) == (WIDTH, HEIGHT)
 try:
-    네모그리기(너비, 높이-1, 1, 1, 0)
+    네모그리기(leithead, airde-1, 1, 1, 0)
     raise AssertionError("boundary")
 except córas_earráid as ERREÁID:
     assert ERREÁID.INDEX == 22
-네모그리기(너비-1, 높이-1, 1, 1, 0x665544)
+네모그리기(leithead-1, airde-1, 1, 1, 0x665544)
 Aschur("PYTHON RESOLUTION PASS")
 그림기다리기()
-'''.replace('WIDTH', str(너비)).replace('HEIGHT', str(높이))
+'''.replace('WIDTH', str(leithead)).replace('HEIGHT', str(airde))
         uaslódáil_Comhaid('화면시험.py', FOINSE.encode())
         기다리기(b'PYTHON RESOLUTION PASS', SMS_a_sheoladh('python /화면시험.py\n'))
-        seic_picteilín((너비-1, 높이-1), (68, 85, 102))
+        seic_picteilín((leithead-1, airde-1), (68, 85, 102))
         기다리기(b'jkoros-native> ', SMS_a_sheoladh('q'))
         FOINSE = '''import Gaeilge.자체.*;
 public class 해상도시험 {
     public static void main(String[] Argóintí) {
-        int 너비=화면.너비(), 높이=화면.높이();
-        if (너비!=WIDTH || 높이!=HEIGHT) throw new staid_eisceacht("Méid");
-        try { 화면.사각형(너비,높이-1,1,1,0); throw new staid_eisceacht("gearrthóg"); }
+        int leithead=scáileán.leithead(), airde=scáileán.airde();
+        if (leithead!=WIDTH || airde!=HEIGHT) throw new staid_eisceacht("Méid");
+        try { scáileán.dronuilleog(leithead,airde-1,1,1,0); throw new staid_eisceacht("gearrthóg"); }
         catch (neamhbhailí_argóint_eisceacht ERREÁID) { }
-        화면.지우기(0x302018);
-        화면.사각형(너비-1,높이-1,1,1,0x998877);
+        scáileán.지우기(0x302018);
+        scáileán.dronuilleog(leithead-1,airde-1,1,1,0x998877);
         System.out.println("JAVA RESOLUTION PASS");
-        화면.기다리기();
+        scáileán.기다리기();
     }
 }
-'''.replace('WIDTH', str(너비)).replace('HEIGHT', str(높이))
+'''.replace('WIDTH', str(leithead)).replace('HEIGHT', str(airde))
         # eisceacht 처리는 óstach javac 결과를 자체 JVM에 올려 검사한다.
         경계원문 = tomhas_cosán/'해상도경계시험.java'
         경계원문.write_text(FOINSE.replace('class 해상도시험', 'class 해상도경계시험'))
         subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(teilgean_fréamh/'dist/jkoros-native-korean.jar'), '-d', str(tomhas_cosán), str(경계원문)])
         uaslódáil_Comhaid('해상도경계시험.class', (tomhas_cosán/'해상도경계시험.class').read_bytes())
         기다리기(b'JAVA RESOLUTION PASS', SMS_a_sheoladh('java 해상도경계시험\n'))
-        seic_picteilín((너비-1, 높이-1), (119, 136, 153))
+        seic_picteilín((leithead-1, airde-1), (119, 136, 153))
         기다리기(b'jkoros-native> ', SMS_a_sheoladh('q'))
         # 게스트 javac의 Tacaíocht_VALUE 문법으로 Méid iarratas_VALUE·지우기·다섯 Argóintí 그리기를 컴파일한다.
         FOINSE = '''public class 해상도시험 {
     public static void main(String[] Argóintí) {
-        int 너비=Gaeilge.자체.화면.너비();
-        int 높이=Gaeilge.자체.화면.높이();
-        if (너비!=WIDTH || 높이!=HEIGHT) return;
-        Gaeilge.자체.화면.지우기(3153944);
-        Gaeilge.자체.화면.사각형(너비-1,높이-1,1,1,10061943);
+        int leithead=Gaeilge.자체.scáileán.leithead();
+        int airde=Gaeilge.자체.scáileán.airde();
+        if (leithead!=WIDTH || airde!=HEIGHT) return;
+        Gaeilge.자체.scáileán.지우기(3153944);
+        Gaeilge.자체.scáileán.dronuilleog(leithead-1,airde-1,1,1,10061943);
         Gaeilge.자체.Aschur.scríobh_líne("JAVA RESOLUTION PASS");
-        Gaeilge.자체.화면.기다리기();
+        Gaeilge.자체.scáileán.기다리기();
     }
 }
-'''.replace('WIDTH', str(너비)).replace('HEIGHT', str(높이))
+'''.replace('WIDTH', str(leithead)).replace('HEIGHT', str(airde))
         uaslódáil_Comhaid('해상도시험.java', FOINSE.encode())
         tomhas = blaosc('javac 해상도시험.java'); assert 'exit 0' in tomhas, tomhas
         기다리기(b'JAVA RESOLUTION PASS', SMS_a_sheoladh('java 해상도시험\n'))
-        seic_picteilín((너비-1, 높이-1), (119, 136, 153))
+        seic_picteilín((leithead-1, airde-1), (119, 136, 153))
         기다리기(b'jkoros-native> ', SMS_a_sheoladh('q'))
         uaslódáil_Comhaid('스윙시험.class', (tomhas_cosán/'스윙시험.class').read_bytes())
         기다리기(b'SWING READY', SMS_a_sheoladh('java 스윙시험\n'))
-        가로, Ingearach_suíomh = (너비-400)//2, (높이-280)//2
+        가로, Ingearach_suíomh = (leithead-400)//2, (airde-280)//2
         líníocht_VALUE = seic_picteilín((가로, Ingearach_suíomh), (32, 80, 144))
         líníocht_VALUE.save(str(tomhas_cosán/(socraigh_méid_SMS+'.png')))
         Rith_2 = len(LOG_ró); cliceáil_VALUE(가로+80, Ingearach_suíomh+155)
@@ -205,9 +205,9 @@ def Rith_2():
         for neamhbhailí_VALUE in ('0x0', '639x480', '1920x1081', '1921x1080', '1920*1080'):
             tomhas = subprocess.run(['python3', str(teilgean_fréamh/'Uirlisí/Rith_ordú.py'), '--resolution', neamhbhailí_VALUE], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
             assert tomhas.returncode == 2 and b'--resolution' in tomhas.stderr
-        subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(tomhas_cosán), str(teilgean_fréamh/'시험/자바/스윙시험.java')])
-        for 너비, 높이 in ((1920,1080), (1280,720), (640,480)):
-            해상도시험(너비, 높이, tomhas_cosán); LOG_ró['resolutions'].append([너비, 높이])
+        subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(tomhas_cosán), str(teilgean_fréamh/'Tástálacha/Java/스윙시험.java')])
+        for leithead, airde in ((1920,1080), (1280,720), (640,480)):
+            해상도시험(leithead, airde, tomhas_cosán); LOG_ró['resolutions'].append([leithead, airde])
         LOG_ró.update(passed=True, linux_loaded=False, physical_board_tested=False,
             checks=['RFB actual geometry and full-frame RGB32 pixels', 'terminal drag and close at bottom right',
                     'guest cc/javac and Python: Korean size API, last pixel, rejected out-of-bounds drawing',

@@ -87,8 +87,8 @@ public class saama_tšekk {
                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
             CHOOSE_kaup = selectors.DefaultSelector()
             CHOOSE_kaup.register(Joonis_VALUE.stdout, selectors.EVENT_READ)
-            def saama(saade_VALUE=b'jkoros-native> ', 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def saama(saade_VALUE=b'jkoros-native> ', 처음=0, Piirväärtus=60):
+                끝 = time.monotonic() + Piirväärtus
                 while saade_VALUE not in LOG_kirje[처음:]:
                     if time.monotonic() > 끝 or Joonis_VALUE.poll() is not None:
                         raise AssertionError('Missing ' + repr(saade_VALUE) + '\n' + LOG_kirje[처음:].decode('utf-8', 'replace'))
@@ -164,7 +164,7 @@ public class saama_tšekk {
                     assert 'OUTBOUND_TCP_UDP_PASS' in Tekst and 'exit 0' in Tekst, Tekst
                     assert partner_VALUE.수신됨 == {'tcp': 'TCP 한글\n'.encode(), 'udp': 'UDP 한글'.encode()}, partner_VALUE.수신됨
                     assert not partner_VALUE.오류들, partner_VALUE.오류들
-                    aruanne_VALUE['outbound_peers'] = {종류: andmed.decode() for 종류, andmed in partner_VALUE.수신됨.items()}
+                    aruanne_VALUE['outbound_peers'] = {tüüp: andmed.decode() for tüüp, andmed in partner_VALUE.수신됨.items()}
                 처음 = len(LOG_kirje)
                 saatma('java saama_tšekk\n'.encode())
                 saama(b'INBOUND_READY\r\n', 처음)
@@ -184,7 +184,7 @@ public class saama_tšekk {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(LOG_kirje)
                 saatma('java AknaNäide\n'.encode())
-                saama('GUI 예제 Ettevalmistamine: AknaNäide\r\n'.encode(), 처음)
+                saama('GUI Näited Ettevalmistamine: AknaNäide\r\n'.encode(), 처음)
                 처음 = len(LOG_kirje)
                 saatma(bytes([30, 2, 1, 0, 0, 0, 0]))
                 saama(처음=처음)

@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define قۇرۇش_ھۆججەت open
-#define قۇرۇش_ھۆججەت_e47823fb creat
-#define 파일자료읽기 read
-#define يازماق_ھۆججەت_مەلۇمات write
-#define ئاياغ_ھۆججەت close
-#define ئىزدەش_ھۆججەت lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define چىقىرىۋەتمەك_ھۆججەت_كىرگۈزۈش_نامى unlink
-#define توپ_ھۆججەت_ئۇزۇنلۇق ftruncate
-#define 파일저장확정 fsync
-#define 파일상태읽기 fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int قۇرۇش_ھۆججەت(const char *ھۆججەت_كىرگۈزۈش_نامى, int قۇرۇش_تەڭشەك, ...);
+int قۇرۇش_ھۆججەت_e47823fb(const char *ھۆججەت_كىرگۈزۈش_نامى, mode_t 허가);
+ssize_t 파일자료읽기(int 파일서술자, void *مەلۇمات, size_t 바이트수);
+ssize_t يازماق_ھۆججەت_مەلۇمات(int 파일서술자, const void *مەلۇمات, size_t 바이트수);
+int ئاياغ_ھۆججەت(int 파일서술자);
+off_t ئىزدەش_ھۆججەت(int 파일서술자, off_t ئاغما_قىممىتى, int كۆرسىتىش_يىلتىز);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int چىقىرىۋەتمەك_ھۆججەت_كىرگۈزۈش_نامى(const char *ھۆججەت_كىرگۈزۈش_نامى);
+int توپ_ھۆججەت_ئۇزۇنلۇق(int 파일서술자, off_t 바이트수);
+int 파일저장확정(int 파일서술자);
+int 파일상태읽기(int 파일서술자, struct stat *ھالەت_قىممىتى);
+int 파일서술자제어(int 파일서술자, int بۇيرۇق, ...);
+#ifdef __cplusplus
+}
+#endif
 #define ئوقۇشقىلا_بولىدىغان_قىممىتى O_RDONLY
 #define 쓰기전용 O_WRONLY
 #define ئوقۇش_يېزىش O_RDWR

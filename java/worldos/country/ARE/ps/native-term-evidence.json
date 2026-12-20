@@ -51,5 +51,732 @@
     "etymology_review": "pending",
     "whole_roles": 535,
     "pending_roles": 3097
+  },
+  "residual_names": {
+    "global_roles": {
+      "도구": "توکي",
+      "파일명": "د_دوتنې_نوم",
+      "가운데": "منځ",
+      "개발": "پرمختګ",
+      "거리": "واټن",
+      "결과": "نتيجه",
+      "기계": "ماشين",
+      "기호": "سمبول",
+      "너비": "پراخوالی",
+      "높이": "جگوالی",
+      "둘": "دوه",
+      "둘째": "دوهم",
+      "모양": "شکل",
+      "목록": "نوملړ",
+      "밀리초": "ملی_ثانیه",
+      "사각형": "مستطيل",
+      "색": "رنگ",
+      "설명": "څرگندونه",
+      "성공": "کامراني",
+      "소유자": "مالک",
+      "오른쪽": "راست",
+      "왼쪽": "يسار",
+      "이유": "سبب",
+      "접두": "مختاړی",
+      "첫째": "لومړی",
+      "초": "ثانیه",
+      "하나": "یو",
+      "한쌍": "جوړه",
+      "나누기": "د_تقسيم_نښه",
+      "나라": "هېواد",
+      "단어": "ژبه",
+      "단위": "يوون",
+      "더하기": "د_جمع_نښه",
+      "바꾸기": "ځاېناستول",
+      "변환": "اړول",
+      "빼기": "د_منفي_نښه",
+      "연결끊기": "نانښلېدل",
+      "지금": "اوس",
+      "채움": "ډکول",
+      "화면": "پرده",
+      "test_낱말": "test_ژبه",
+      "계속": "دوام_ورکړئ",
+      "다음": "بل",
+      "도움말": "مرسته",
+      "뒤로": "شاته",
+      "자바": "Java",
+      "저장": "خوندي_کړئ",
+      "지우기": "ړنګول",
+      "찾기": "لټون",
+      "파이썬": "Python",
+      "판번호": "نسخه"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "منځ",
+      "wikt/middle"
+    ],
+    "값": [
+      "ارزښت",
+      "mw/redirect-value"
+    ],
+    "개발": [
+      "پرمختګ",
+      "wikt/development"
+    ],
+    "거리": [
+      "واټن",
+      "wikt/distance"
+    ],
+    "결과": [
+      "نتيجه",
+      "wikt/result",
+      {
+        "entry_language": "Pashto",
+        "form": "نَتِيجَة",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "계속": [
+      "دوام ورکړئ",
+      "commonvoice/ps/pages/contribute/common.ftl#continue"
+    ],
+    "기계": [
+      "ماشين",
+      "wikt/machine"
+    ],
+    "기호": [
+      "سمبول",
+      "wikt/symbol"
+    ],
+    "나누기": [
+      "د تقسيم نښه",
+      "cldr/annotation-➗"
+    ],
+    "나라": [
+      "هېواد",
+      "wikt-native/Pashto"
+    ],
+    "너비": [
+      "پراخوالی",
+      "wd/P2049"
+    ],
+    "높이": [
+      "جگوالی",
+      "wd/P2048"
+    ],
+    "다음": [
+      "بل",
+      "commonvoice/ps/pages/demo.ftl#card-button-next"
+    ],
+    "단어": [
+      "ژبه",
+      "wikt-native/Pashto",
+      {
+        "entry_language": "Pashto",
+        "form": "*hijwáHkaH",
+        "language": "ira-pro",
+        "relation": "inherited"
+      }
+    ],
+    "단위": [
+      "يوون",
+      "ui/gtk/05ba1407caa14510"
+    ],
+    "닫기": [
+      "بندول",
+      "ui/gtk/524b0a14d4e89900"
+    ],
+    "더하기": [
+      "د جمع نښه",
+      "cldr/annotation-➕"
+    ],
+    "도구": [
+      "توکي",
+      "mw/toolbox"
+    ],
+    "도움말": [
+      "مرسته",
+      "commonvoice/ps/pages/common.ftl#help"
+    ],
+    "동작": [
+      "چار",
+      "ui/gtk/31c4e9becb1436f8"
+    ],
+    "둘": [
+      "دوه",
+      "wikt/two",
+      {
+        "entry_language_code": "ps",
+        "form": "*dwa",
+        "language": "ira-pat-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "دوهم",
+      "wikt/second"
+    ],
+    "뒤로": [
+      "شاته",
+      "commonvoice/ps/pages/demo.ftl#card-button-back"
+    ],
+    "명령줄": [
+      "بولۍ ليکه",
+      "ui/gtk/0e4d38536d49d9ad"
+    ],
+    "모양": [
+      "شکل",
+      "wikt/shape"
+    ],
+    "목록": [
+      "نوملړ",
+      "wikt/list"
+    ],
+    "밀리초": [
+      "ملی ثانیه",
+      "cldr/duration-millisecond"
+    ],
+    "바꾸기": [
+      "ځاېناستول",
+      "ui/gtk/51c7679061863427"
+    ],
+    "변환": [
+      "اړول",
+      "ui/gtk/c3d9f540b5890330"
+    ],
+    "빼기": [
+      "د منفي نښه",
+      "cldr/annotation-➖"
+    ],
+    "사각형": [
+      "مستطيل",
+      "wikt/rectangle"
+    ],
+    "색": [
+      "رنگ",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "څرگندونه",
+      "mw/listfiles_description"
+    ],
+    "설정": [
+      "امستنې",
+      "ui/gtk/2762d4edf524f1a9"
+    ],
+    "성공": [
+      "کامراني",
+      "wikt/success"
+    ],
+    "소유자": [
+      "مالک",
+      "wikt/owner",
+      {
+        "entry_language_code": "ps",
+        "form": "مَالِك",
+        "language": "ar",
+        "relation": "derived"
+      }
+    ],
+    "연결": [
+      "نښلېدل",
+      "ui/gtk/4785f10a2c018e65"
+    ],
+    "연결끊기": [
+      "نانښلېدل",
+      "ui/gtk/a7622d32a2a68192"
+    ],
+    "열기": [
+      "پرانيستل",
+      "ui/gtk/37641390454eacb7"
+    ],
+    "오류": [
+      "تېروتنه",
+      "ui/gtk/74a3e7670ad9e74e"
+    ],
+    "오른쪽": [
+      "راست",
+      "wikt/right"
+    ],
+    "왼쪽": [
+      "يسار",
+      "wikt/left"
+    ],
+    "위치": [
+      "ځای",
+      "ui/gtk/0b99c5b0c00a3636"
+    ],
+    "이름": [
+      "نوم",
+      "wd/Q82799",
+      {
+        "entry_language": "Pashto",
+        "form": "*Hnā́ma",
+        "language": "ira-pro",
+        "relation": "inherited"
+      }
+    ],
+    "이유": [
+      "سبب",
+      "wikt/reason"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "저장": [
+      "خوندي کړئ",
+      "commonvoice/ps/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "접두": [
+      "مختاړی",
+      "mw/interwiki-prefix-label"
+    ],
+    "중지": [
+      "تمول",
+      "ui/gtk/6ffda5fd75fe43e2"
+    ],
+    "지금": [
+      "اوس",
+      "ui/gtk/14b30289393fb03b"
+    ],
+    "지우기": [
+      "ړنګول",
+      "commonvoice/ps/pages/common.ftl#delete"
+    ],
+    "창": [
+      "کړکۍ",
+      "ui/gtk/528cf8107333e52d"
+    ],
+    "찾기": [
+      "لټون",
+      "commonvoice/ps/pages/common.ftl#searchbox-default-aria-label"
+    ],
+    "채움": [
+      "ډکول",
+      "ui/gtk/fa54b9a80dc68ae8"
+    ],
+    "첫째": [
+      "لومړی",
+      "wikt/first"
+    ],
+    "초": [
+      "ثانیه",
+      "cldr/duration-second"
+    ],
+    "크기": [
+      "کچ",
+      "ui/gtk/00d9ea57eea249ec"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일": [
+      "دوتنه",
+      "ui/gtk/ba8235817b8cc2e5"
+    ],
+    "파일명": [
+      "د دوتنې نوم",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "판번호": [
+      "نسخه",
+      "commonvoice/ps/pages/datasets.ftl#dataset-version"
+    ],
+    "하나": [
+      "یو",
+      "wikt/one"
+    ],
+    "한쌍": [
+      "جوړه",
+      "wikt/pair"
+    ],
+    "화면": [
+      "پرده",
+      "ui/gtk/ae7e01f36b8da1ac"
+    ],
+    "활성": [
+      "چارند",
+      "ui/gtk/bf46653e269a7507"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/development": {
+      "url": "https://en.wiktionary.org/wiki/development#English"
+    },
+    "wikt/distance": {
+      "url": "https://en.wiktionary.org/wiki/distance#English"
+    },
+    "wikt/result": {
+      "url": "https://en.wiktionary.org/wiki/result#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "commonvoice/ps/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ps/pages/contribute/common.ftl"
+    },
+    "wikt/machine": {
+      "url": "https://en.wiktionary.org/wiki/machine#English"
+    },
+    "wikt/symbol": {
+      "url": "https://en.wiktionary.org/wiki/symbol#English"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt-native/Pashto/هېواد": {
+      "url": "https://en.wiktionary.org/wiki/%D9%87%DB%90%D9%88%D8%A7%D8%AF#Pashto",
+      "language": "ps"
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "commonvoice/ps/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ps/pages/demo.ftl"
+    },
+    "wikt-native/Pashto/ژبه": {
+      "url": "https://en.wiktionary.org/wiki/%DA%98%D8%A8%D9%87#Pashto",
+      "language": "ps"
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/05ba1407caa14510": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "단위",
+      "msgid": "Unit",
+      "roles": [
+        "단위"
+      ]
+    },
+    "ui/gtk/524b0a14d4e89900": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "닫기(_C)",
+      "msgid": "_Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "commonvoice/ps/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ps/pages/common.ftl"
+    },
+    "ui/gtk/31c4e9becb1436f8": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "동작",
+      "msgid": "Action",
+      "roles": [
+        "동작"
+      ]
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "commonvoice/ps/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ps/pages/demo.ftl"
+    },
+    "ui/gtk/0e4d38536d49d9ad": {
+      "component": "po",
+      "context": "",
+      "korean": "명령행",
+      "msgid": "Command Line",
+      "roles": [
+        "명령줄"
+      ]
+    },
+    "wikt/shape": {
+      "url": "https://en.wiktionary.org/wiki/shape#English"
+    },
+    "wikt/list": {
+      "url": "https://en.wiktionary.org/wiki/list#English"
+    },
+    "ui/gtk/51c7679061863427": {
+      "component": "po",
+      "context": "",
+      "korean": "바꾸기(_R)",
+      "msgid": "_Replace",
+      "roles": [
+        "바꾸기"
+      ]
+    },
+    "ui/gtk/c3d9f540b5890330": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "변환(_C)",
+      "msgid": "_Convert",
+      "roles": [
+        "변환"
+      ]
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "ui/gtk/2762d4edf524f1a9": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "설정",
+      "msgid": "Settings",
+      "roles": [
+        "설정"
+      ]
+    },
+    "wikt/success": {
+      "url": "https://en.wiktionary.org/wiki/success#English"
+    },
+    "wikt/owner": {
+      "url": "https://en.wiktionary.org/wiki/owner#English"
+    },
+    "ui/gtk/4785f10a2c018e65": {
+      "component": "po",
+      "context": "",
+      "korean": "연결(_N)",
+      "msgid": "Co_nnect",
+      "roles": [
+        "연결"
+      ]
+    },
+    "ui/gtk/a7622d32a2a68192": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "연결 끊기(_D)",
+      "msgid": "_Disconnect",
+      "roles": [
+        "연결끊기"
+      ]
+    },
+    "ui/gtk/37641390454eacb7": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "열기(_O)",
+      "msgid": "_Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "ui/gtk/74a3e7670ad9e74e": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "오류",
+      "msgid": "Error",
+      "roles": [
+        "오류"
+      ]
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "ui/gtk/0b99c5b0c00a3636": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "위치",
+      "msgid": "Position",
+      "roles": [
+        "위치"
+      ]
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "wikt/reason": {
+      "url": "https://en.wiktionary.org/wiki/reason#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/ps/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ps/pages/profile/info.ftl"
+    },
+    "ui/gtk/6ffda5fd75fe43e2": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "중지(_S)",
+      "msgid": "_Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "ui/gtk/14b30289393fb03b": {
+      "component": "po",
+      "context": "",
+      "korean": "지금(_N)",
+      "msgid": "_Now",
+      "roles": [
+        "지금"
+      ]
+    },
+    "commonvoice/ps/pages/common.ftl#delete": {
+      "key": "delete",
+      "english": "Delete",
+      "korean": "삭제",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ps/pages/common.ftl"
+    },
+    "ui/gtk/528cf8107333e52d": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "창",
+      "msgid": "Window",
+      "roles": [
+        "창"
+      ]
+    },
+    "commonvoice/ps/pages/common.ftl#searchbox-default-aria-label": {
+      "key": "searchbox-default-aria-label",
+      "english": "Search",
+      "korean": "검색",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ps/pages/common.ftl"
+    },
+    "ui/gtk/fa54b9a80dc68ae8": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "채움",
+      "msgid": "Fill",
+      "roles": [
+        "채움"
+      ]
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "ui/gtk/00d9ea57eea249ec": {
+      "component": "po",
+      "context": "",
+      "korean": "크기",
+      "msgid": "Size",
+      "roles": [
+        "크기"
+      ]
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "ui/gtk/ba8235817b8cc2e5": {
+      "component": "po",
+      "context": "",
+      "korean": "파일",
+      "msgid": "File",
+      "roles": [
+        "파일"
+      ]
+    },
+    "commonvoice/ps/pages/datasets.ftl#dataset-version": {
+      "key": "dataset-version",
+      "english": "Version",
+      "korean": "버전",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ps/pages/datasets.ftl"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    },
+    "ui/gtk/ae7e01f36b8da1ac": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "화면",
+      "msgid": "Screen",
+      "roles": [
+        "화면"
+      ]
+    },
+    "ui/gtk/bf46653e269a7507": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "활성",
+      "msgid": "Active",
+      "roles": [
+        "활성"
+      ]
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_ژبه",
+      "subject_role": "단어",
+      "attestation": [
+        "ژبه",
+        "wikt-native/Pashto",
+        {
+          "entry_language": "Pashto",
+          "form": "*hijwáHkaH",
+          "language": "ira-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Pashto/ژبه": {
+          "url": "https://en.wiktionary.org/wiki/%DA%98%D8%A8%D9%87#Pashto",
+          "language": "ps"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

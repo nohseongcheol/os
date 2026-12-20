@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""rzeczywisty_dane ring 3 ELF/host UDP 왕복/chronić_WARTOŚĆ błąd/wartość_czasu 제한/잘못된 ELF를 검증한다."""
+"""rzeczywisty_dane ring 3 ELF/host UDP 왕복/chronić_WARTOŚĆ błąd/wartość_czasu Ograniczenie/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -47,8 +47,8 @@ class maszyna_wirtualna:
             self.Zamknięte()
             raise
 
-    def stan_oczekiwania(self, 문구, Uruchom_2=0, 제한=15):
-        끝 = time.monotonic() + 제한
+    def stan_oczekiwania(self, 문구, Uruchom_2=0, Ograniczenie=15):
+        끝 = time.monotonic() + Ograniczenie
         while time.monotonic() < 끝:
             if 문구.encode() in self.LOG_zapis[Uruchom_2:]:
                 return self.LOG_zapis[Uruchom_2:].decode('utf-8', 'replace')
@@ -220,7 +220,7 @@ def Wykonaj_polecenie():
                     maszyna.polecenie('run ' + Nazwa, ['Exit: ' + str(Stan_WARTOŚĆ)])
                     maszyna.polecenie('run hello', ['USER MODE ring 3', 'Exit: 0'])
                 WYNIK['protection'] = maszyna.LOG_zapis.decode()
-                print('PASS: przestrzeń_użytkownika Pamięć_dane/sprzęt_port 격리, 잘못된 wskaźnik/ELF, CPU wyjątek, 무한 iteracja_WARTOŚĆ 제한', flush=True)
+                print('PASS: przestrzeń_użytkownika Pamięć_dane/sprzęt_port 격리, 잘못된 wskaźnik/ELF, CPU wyjątek, 무한 iteracja_WARTOŚĆ Ograniczenie', flush=True)
             finally:
                 (pozycja / 'build/Ochrona_test-last.log').write_bytes(maszyna.LOG_zapis)
                 maszyna.Zamknięte()

@@ -11,3 +11,5 @@ int käyttäjä_alku(int 전달값) {
 }
 void *memset(void *data_toimi, int ARVO, size_t merkintä_LASKE) { unsigned char *kohde_data = data_toimi; while (merkintä_LASKE--) *kohde_data++ = ARVO; return data_toimi; }
 void *memcpy(void *kohde_data, const void *merkkijono_data, size_t merkintä_LASKE) { unsigned char *첫째값 = kohde_data; const unsigned char *SEKUNNIT_ARVO = merkkijono_data; while (merkintä_LASKE--) *첫째값++ = *SEKUNNIT_ARVO++; return kohde_data; }
+
+extern __typeof__(käyttäjä_alku) user_start __attribute__((alias("käyttäjä_alku")));

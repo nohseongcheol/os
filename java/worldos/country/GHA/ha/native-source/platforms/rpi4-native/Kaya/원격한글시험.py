@@ -116,10 +116,10 @@ def Tafiyar_da():
             화상기다리기('remmina-resized.png',[
                 ((Taken_layi[0]+447,Taken_layi[1]+279),(39,49,64)),((가로,세로),(24,32,48))])
             if shutil.which('dpkg-query'):
-                판번호=subprocess.check_output(['dpkg-query','-W','-f','${Version}','remmina']).decode().strip()
+                Nau_i=subprocess.check_output(['dpkg-query','-W','-f','${Version}','remmina']).decode().strip()
             else:
-                판번호=subprocess.check_output(['remmina','--version'],env=환경,stderr=subprocess.STDOUT).decode('utf-8','replace')
-            amincewa_Rahoto.update(passed=True,display=환경['DISPLAY'],remmina_version=판번호,
+                Nau_i=subprocess.check_output(['remmina','--version'],env=환경,stderr=subprocess.STDOUT).decode('utf-8','replace')
+            amincewa_Rahoto.update(passed=True,display=환경['DISPLAY'],remmina_version=Nau_i,
                 checks=['actual Remmina VNC client, isolated X display and D-Bus',
                         'English ASCII keys -> F9 -> Korean composition -> English',
                         'Shift+Space toggles with compound vowels/final splitting',

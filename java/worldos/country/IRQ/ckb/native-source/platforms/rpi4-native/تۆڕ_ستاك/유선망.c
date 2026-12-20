@@ -148,7 +148,7 @@ static int 물리준비(void) {
 static void ئامادە_کردن_گێژەن(unsigned بن_زمینه_نرخ) {
     /* Default queue layout from FreeBSD gen_init_{rx,tx}ring. */
     unsigned گێژەن_نرخ = بن_زمینه_نرخ + 0xc00 + GENET_DMA_RING_SIZE * 고리번호;
-    for (unsigned 위치 = 0; 위치 <= 0x30; 위치 += 4) 유선저장기(گێژەن_نرخ + 위치) = 0;
+    for (unsigned شوێن = 0; شوێن <= 0x30; شوێن += 4) 유선저장기(گێژەن_نرخ + شوێن) = 0;
     유선저장기(گێژەن_نرخ + 0x10) = (고리개수 << 16) | نێوان_بیر_گۆڕینی_ئەندازە;
     유선저장기(گێژەن_نرخ + 0x1c) = 고리개수 * GENET_DMA_DESC_SIZE / 4 - 1;
     if (بن_زمینه_نرخ == GENET_RX_BASE) 유선저장기(گێژەن_نرخ + 0x28) = (5 << 16) | (고리개수 >> 4);
@@ -191,8 +191,8 @@ int 유선장치있음(void) {
 err_t 유선망준비(struct netif *ئامێر_نرخ) {
     unsigned char ناونیشان[6];
     if (!유선장치있음() || !보드기계주소(ناونیشان) || (ناونیشان[0] & 1)) return ERR_IF;
-    unsigned 합 = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) 합 |= ناونیشان[순번];
-    if (!합) return ERR_IF;
+    unsigned کۆ = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) کۆ |= ناونیشان[순번];
+    if (!کۆ) return ERR_IF;
     memset(&유선, 0, sizeof(유선));
     유선저장기(GENET_INTRL2_CPU_SET_MASK) = UINT32_MAX;
     유선저장기(GENET_RX_DMA_CTRL) = 유선저장기(GENET_TX_DMA_CTRL) = 0;
@@ -228,9 +228,9 @@ err_t 유선망준비(struct netif *ئامێر_نرخ) {
 }
 void 유선망살피기(struct netif *ئامێر_نرخ) {
     if (!유선.ئامادە_کردن_9ce364fc) return;
-    uintptr_t 지금 = 보드밀리초();
-    if (지금 >= 유선.다음확인) {
-        유선.다음확인 = 지금 + 500;
+    uintptr_t ئێستا = 보드밀리초();
+    if (ئێستا >= 유선.다음확인) {
+        유선.다음확인 = ئێستا + 500;
         물리읽기(BRGPHY_MII_BMSR);
         int دۆخ_نرخ = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned ڕێگا_دۆخ = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
@@ -253,8 +253,8 @@ void 유선망살피기(struct netif *ئامێر_نرخ) {
         هاودەمکردن();
         uint32_t دۆخ_نرخ = 유선저장기(GENET_RX_DESC_STATUS(자리));
         unsigned درێژی_نرخ = (دۆخ_نرخ & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
-        uint32_t 경계 = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
-        if ((دۆخ_نرخ & (경계 | GENET_RX_DESC_STATUS_RX_ERROR)) != 경계 || درێژی_نرخ < 16 || درێژی_نرخ > 1538) 유선.집계[4]++;
+        uint32_t سِنور = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
+        if ((دۆخ_نرخ & (سِنور | GENET_RX_DESC_STATUS_RX_ERROR)) != سِنور || درێژی_نرخ < 16 || درێژی_نرخ > 1538) 유선.집계[4]++;
         else {
             캐시정리(유선.받기[자리], درێژی_نرخ, 1);
             struct pbuf *دەیتا = pbuf_alloc(PBUF_RAW, درێژی_نرخ - 2, PBUF_POOL);

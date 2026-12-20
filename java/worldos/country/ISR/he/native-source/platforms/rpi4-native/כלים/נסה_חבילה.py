@@ -69,7 +69,7 @@ def הפעלה():
     חומרה_לרשום = json.loads((אחסון_נתיב/'micropython-bisect==3.3.3.json').read_text())
     assert חומרה_לרשום['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for שם, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .חישוב import סימן_חיבור\n', '검증꾸러미/חישוב.py': 'def סימן_חיבור(가,나):\n return 가+나\n'}),
             ('jkoros-space', {'space%d.py' % 수: 'ערך=1\n' for 수 in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         נתונים = נסה_הגה(שם, 파일들)
@@ -113,17 +113,17 @@ def הפעלה():
     try:
         기다리기()
         לבצע_פקודה('pip --help', 'MicroPython מקור_עץ 설치기')
-        העלה_קבצים('오류시험.py', (לשקף_בסיס/'시험/파이썬/한국어오류시험.py').read_bytes())
+        העלה_קבצים('오류시험.py', (לשקף_בסיס/'בדיקות/פייתון/한국어오류시험.py').read_bytes())
         לבצע_פקודה('python 오류시험.py', 'עברית קובץ חריגה ודא_אמת')
         לבצע_פקודה('pip install micropython-bisect==3.3.3 --port '+str(מספר_יציאה), 'התקן_ערך 완료: micropython-bisect 3.3.3')
         לבצע_פקודה('python -c \'from bisect import insort as 순서대로넣기; ערך=[1,5]; 순서대로넣기(ערך,3); print(ערך)\'', '[1, 3, 5]')
         לבצע_פקודה('python -m pip list', 'micropython-bisect 3.3.3')
         לבצע_פקודה('pip install micropython-bisect==3.3.3 --port '+str(מספר_יציאה), '이미 설치됨:')
         לבצע_פקודה('pip install jkoros-fixture==1.0 --port '+str(מספר_יציאה), 'התקן_ערך 완료: jkoros-fixture')
-        לבצע_פקודה('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        לבצע_פקודה('python -c \'from 검증꾸러미 import סימן_חיבור; print(סימן_חיבור(20,22))\'', '\n42\n')
         לבצע_פקודה('pip install jkoros-syntax==1.0 --port '+str(מספר_יציאה), 'חבילה שגיאה:', 1)
         לבצע_פקודה('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 שגיאה 보존")\'', '구문 שגיאה 보존')
-        העלה_קבצים('공간시험.py', (לשקף_בסיס/'시험/파이썬/חבילה_מרחב_שמות_נסה.py').read_bytes())
+        העלה_קבצים('공간시험.py', (לשקף_בסיס/'בדיקות/פייתון/חבילה_מרחב_שמות_נסה.py').read_bytes())
         לבצע_פקודה('python 공간시험.py '+str(מספר_יציאה), 'חבילה למען_אזור 부족 החזר_גשר ודא_אמת')
         לבצע_פקודה('pip uninstall jkoros-fixture', 'הסר_ערך 완료: jkoros-fixture')
         לבצע_פקודה('pip uninstall micropython-bisect', 'הסר_ערך 완료: micropython-bisect')

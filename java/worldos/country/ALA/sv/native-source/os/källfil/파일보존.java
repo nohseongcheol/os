@@ -70,9 +70,9 @@ public final class 파일보존 {
             SMS_Terminal.Skriv("STORE RAM only (no JKSTORE1 disk)\n"); return;
         }
         lagringsenhet_kontakt.informationsteknik_Aktiv_9e72441a = true;
-        int 첫째 = 보존본검사(0), 둘째 = 보존본검사(1);
-        if (첫째 < 0 && 둘째 < 0) { SMS_Terminal.Skriv("STORE ready; no valid snapshot\n"); return; }
-        현재보존본 = 첫째 >= 둘째 ? 0 : 1; 세대번호 = 첫째 >= 둘째 ? 첫째 : 둘째;
+        int förste = 보존본검사(0), andra = 보존본검사(1);
+        if (förste < 0 && andra < 0) { SMS_Terminal.Skriv("STORE ready; no valid snapshot\n"); return; }
+        현재보존본 = förste >= andra ? 0 : 1; 세대번호 = förste >= andra ? förste : andra;
         if (Belastning(현재보존본) < 0) {
             SMS_Terminal.Skriv("STORE read failed; halted to preserve files\n"); enhet_värde.정지();
         }

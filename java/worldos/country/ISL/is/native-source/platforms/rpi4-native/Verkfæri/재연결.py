@@ -19,7 +19,7 @@ def keyra_skipun(Word_SMS):
 def Keyra_2():
     þáttari_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     þáttari_48ee4b1b.add_argument('--verify', action='store_true', help='원래 이미지와 동일한 SHA256인지 sannprófa')
-    þáttari_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a 사용')
+    þáttari_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 Laga·컴파일한 libassh.a 사용')
     þáttari_48ee4b1b.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 다시 컴파일하고 커널에 탑재')
     þáttari_48ee4b1b.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
     Viðföng = þáttari_48ee4b1b.parse_args()
@@ -50,15 +50,15 @@ def Keyra_2():
     if Viðföng.tinycc:
         if not Viðföng.sdk:
             þáttari_48ee4b1b.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = Viðföng.sdk.resolve()
-        산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
-        if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
+        þroski = Viðföng.sdk.resolve()
+        산술 = sorted((þroski / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
+        if not 산술 or not (þroski / 'usr/include/stdio.h').is_file():
             þáttari_48ee4b1b.error('SDK must contain ARM64 musl headers and libgcc.a')
         설정시 = [val_VALUE for val_VALUE in Stillingar if val_VALUE != '-mgeneral-regs-only']
         endastaður_VALUE = 새묶음 / '번역기.o'
         keyra_skipun([번역기] + 설정시 + ['-ffunction-sections', '-fdata-sections',
              '-I', verk_rót / '시언어번역기', '-I', verk_rót / 'vendor/tinycc', '-I', verk_rót / 'notandi',
-             '-I', smíð_kerfi / 'ccompiler', '-isystem', 개발 / 'usr/include', '-c', verk_rót / '시언어번역기/번역기.c', '-o', endastaður_VALUE])
+             '-I', smíð_kerfi / 'ccompiler', '-isystem', þroski / 'usr/include', '-c', verk_rót / '시언어번역기/번역기.c', '-o', endastaður_VALUE])
         keyra_skipun([Tengill, '--gc-sections', '-T', verk_rót / 'notandi/tengja_útlit.ld', '-z', 'max-page-size=4096',
              '-o', smíð_kerfi / 'user/cc.elf', smíð_kerfi / 'user/start.o', smíð_kerfi / 'user/runtime.o', endastaður_VALUE] +
              [smíð_kerfi / 'ccompiler' / (Heiti + '.o') for Heiti in ('CLR_Aðstoð', 'Keyra_2', '미리번역', 'skila_brú')] +

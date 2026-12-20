@@ -92,3 +92,5 @@ int ຜູ້ໃຊ້_ເລີ່ມ(int 미사용값) {
     }
     mp_deinit(); return ສະຖານະ_ຄ່າ;
 }
+
+extern __typeof__(ຜູ້ໃຊ້_ເລີ່ມ) user_start __attribute__((alias("ຜູ້ໃຊ້_ເລີ່ມ")));

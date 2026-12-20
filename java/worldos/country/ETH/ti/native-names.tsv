@@ -1,4 +1,6 @@
 original	localized	status
+test_낱말	test_ቃል	functional-proposal
+test_언어	test_ቋንቋ	functional-proposal
 가닥	ፈትሊ_ዋጋ	functional-proposal
 가닥객체	ፈትሊ_ነገር	functional-proposal
 가닥대상	ፈትሊ_ዕላማ	functional-proposal
@@ -47,6 +49,7 @@ original	localized	status
 경로이름	መገዲ_ሽም	functional-proposal
 경로인수	መገዲ_ሓባሪ_ቁጽሪ	functional-proposal
 경로확인	አረጋግፅ_መገዲ	functional-proposal
+계속	ቀጽል	functional-proposal
 계층	ንጻፍ_ዋጋ	functional-proposal
 고객	ዓሚል_ዋጋ	functional-proposal
 고르기	ምረጽ_ውልቀ_ነገር	functional-proposal
@@ -153,6 +156,8 @@ original	localized	status
 끝점	ኣቑም_ነጥቢ	functional-proposal
 끝주소	ኣቑም_ኣድራሻ	functional-proposal
 끼워넣기	የእትው	functional-proposal
+나누기	ምምቃል	functional-proposal
+나라	ዓዲ	functional-proposal
 내려받기	ምውራድ	functional-proposal
 내보낼함수	ስደድ_ሜላ	functional-proposal
 내부값	ኣካባብያዊ	functional-proposal
@@ -162,7 +167,9 @@ original	localized	status
 내용자료	ጽዕነት_ክፍሊት_ሓበሬታ	functional-proposal
 넘침	ፍሳስ_ዋጋ	functional-proposal
 넘침여부	ፍሳስ	functional-proposal
+넷째	ኣርባዕተ	functional-proposal
 누르기	ጠዉቕ_መጠወቒ	functional-proposal
+다섯째	ሓሙሽት	functional-proposal
 단계	መድረኽ_ዋጋ	functional-proposal
 단어	ናይ_ቃል_ጸወታ_ዋጋ	functional-proposal
 단어값	ናይ_ቃል_ጸወታ_ሓበሬታ	functional-proposal
@@ -177,6 +184,7 @@ original	localized	status
 대화	ንተጠቃሚ_ቀሊል_ክፍለ_ግዘ	functional-proposal
 대화허용	ፍቐድ_ንተጠቃሚ_ቀሊል	functional-proposal
 대화형	ንተጠቃሚ_ቀሊል	functional-proposal
+더하기	ምድማር	functional-proposal
 도구	መሳርሒታት	functional-proposal
 도구글자	መሳርሒ_ፊደል	functional-proposal
 도구닫기	መሳርሒ_ዕጸው	functional-proposal
@@ -197,8 +205,10 @@ original	localized	status
 되돌림변경	ምለስ_ለውጥታት	functional-proposal
 되돌림자료	ምለስ_ሓበሬታ	functional-proposal
 되돌림저장	ቸክ	functional-proposal
+둘	ክልተ	functional-proposal
 뒤	ድሕሪት_ዋጋ	functional-proposal
 뒤길이	ድሕሪት_ዋጋ_ንውሓት	functional-proposal
+뒤로	ተመለስ	functional-proposal
 뒤형	ድሕሪት_ዋጋ_ዓይነት	functional-proposal
 들어가기	የእትው_851ea840	functional-proposal
 라이브러리	ቤት_ንባብ	functional-proposal
@@ -293,6 +303,7 @@ original	localized	status
 문자자료	ፊደል_መዕቖሪ_ማህደር	functional-proposal
 문자화면	ፊደል_መርኣዪ	functional-proposal
 문장	መግለጺ_ዋጋ_22f14643	functional-proposal
+밀리초	ሚሊሴኮንድ	functional-proposal
 밀어올리기	ጠቕልል	functional-proposal
 바꾸기	ተክእ_ዋጋ	functional-proposal
 바로가기	ኣቋራጭ_ዋጋ	functional-proposal
@@ -378,6 +389,7 @@ original	localized	status
 빌드	ህነጽ_ስርዓት	functional-proposal
 빌드경로	ህነጽ_መገዲ	functional-proposal
 빌드하기	ህነጽ	functional-proposal
+빼기	ምጉዳል	functional-proposal
 사건	ፍጻመ	functional-proposal
 사건들	ፍጻመታት_ዝርዝር	functional-proposal
 사건목록	ፍጻመ_ዝርዝር	functional-proposal
@@ -432,6 +444,7 @@ original	localized	status
 상태설정	እኩብ_ደረጃ	functional-proposal
 상태열	ደረጃ_ሪጋ	functional-proposal
 상태포트	ደረጃ_ወደብ	functional-proposal
+새라이브러리	ሓዱሽ_ቤተ_መጻሕፍቲ	functional-proposal
 서버	ኣገልጋሊ_ዋጋ	functional-proposal
 서버연결접속번호	ኣገልጋሊ_ወሓዚ_ወደብ	functional-proposal
 서버원문	ኣገልጋሊ_ምንጪ	functional-proposal
@@ -439,6 +452,7 @@ original	localized	status
 선택	ምሩጽ_ዋጋ	functional-proposal
 선택기	መራፂ_a916db4e	functional-proposal
 선택사항	ኣማራጽታት	functional-proposal
+설명	መግለጺ	functional-proposal
 설정	ኣቀማምጣታት	functional-proposal
 설정값	ኣቀማምጣታት_ዋጋ	functional-proposal
 설정경로	ኣቀማምጣታት_መገዲ	functional-proposal
@@ -449,8 +463,10 @@ original	localized	status
 설정확인	ኣረጋግጽ_ኣቀማምጣታት	functional-proposal
 설치	ጸዓን_ዋጋ	functional-proposal
 설치경로	ምጽዓን_መገዲ	functional-proposal
+성공	ዕዉት	functional-proposal
 세로이동	ትኹል	functional-proposal
 셈통	ቖፃሪ_ዋጋ	functional-proposal
+셋째	ሰለስተ	functional-proposal
 셸	ሽፋን	functional-proposal
 셸도구	ሽፋን_መሳርሒታት	functional-proposal
 셸암호	ሽፋን_መሕለፊ_ቃል	functional-proposal
@@ -465,6 +481,7 @@ original	localized	status
 속성이름	ባህሪ_ሽም	functional-proposal
 손잡이	መትሓዚ_ዋጋ	functional-proposal
 송신	ለኣኽ_ዋጋ	functional-proposal
+수	ቁጽሪ	functional-proposal
 수16	ኢንቲጀር_16	functional-proposal
 수32	ኢንቲጀር_32	functional-proposal
 수동배치	ብኢድ_ኣቀማምጣ	functional-proposal
@@ -481,6 +498,7 @@ original	localized	status
 스크립트끝	ስክሪፕት_ኣቑም	functional-proposal
 스택명령	ድርደራ_መምርሒ	functional-proposal
 슬롯	መሰኩዒ_ዋጋ	functional-proposal
+시간	ግዜ	functional-proposal
 시계	ሰዓት	functional-proposal
 시계값	ሰዓት_ዋጋ	functional-proposal
 시계객체	ሰዓት_ነገር	functional-proposal
@@ -597,6 +615,7 @@ original	localized	status
 원소형식	ክፍሊ_ኣካል	functional-proposal
 원천	ውርሻ_ምንጪ	functional-proposal
 원천파일	ውርሻ_ምንጪ_ፋይላት	functional-proposal
+위치	ኣቀማምጣ	functional-proposal
 윗글쇠	SHIFT_መፍትሕ	functional-proposal
 유니코드	ዩኒኮድ_ዋጋ	functional-proposal
 유형	ዓይነት_መደብ	functional-proposal
@@ -663,6 +682,7 @@ original	localized	status
 자르기	ቁረጽ_ዋጋ	functional-proposal
 자리값	መሐበሪ_ዋጋ	functional-proposal
 자릿값	ኣሃዝ	functional-proposal
+자바	Java	functional-proposal
 자식	ቆልዓ_ዋጋ	functional-proposal
 자식공간	ቆልዓ_ቦታ	functional-proposal
 자식식별자	ቆልዓ_ፈላዪ	functional-proposal
@@ -834,10 +854,12 @@ original	localized	status
 처리	መስርሕ_ዋጋ_ምእታው	functional-proposal
 처리방식	መስርሕ_ኹነት	functional-proposal
 첨자	ትሑት_ጽሑፍ_ዋጋ	functional-proposal
+첫째	ቀዳማይ	functional-proposal
 체계	ስርዓት_ስርሒት_ዋጋ	functional-proposal
 체계도구	ስርዓት_መሳርሒ	functional-proposal
 체계이름	ስርዓት_ሽም	functional-proposal
 체계조회	ሕቶ_ስርዓት	functional-proposal
+초	ሴኮንድ	functional-proposal
 초기화	ኣተስእ	functional-proposal
 초점	ጠመተ	functional-proposal
 초점요소	ዝተቶኮረ	functional-proposal
@@ -916,6 +938,7 @@ original	localized	status
 틀처리	መስርሕ_ከፈፍ	functional-proposal
 틀초기화	ኣተስእ_ከፈፍ	functional-proposal
 틀함수	ከፈፍ_ሜላ	functional-proposal
+파이썬	Python	functional-proposal
 파일	ፋይል	functional-proposal
 파일객체열기	ክፈት_ፋይል_ነገር	functional-proposal
 파일기술자	ፋይል_መትሓዚ	functional-proposal
@@ -956,6 +979,7 @@ original	localized	status
 파일항목	ፋይል_ምእታው	functional-proposal
 파일흐름호출	ፋይል_ወሓዚ_ደውል	functional-proposal
 판	ሕታም_ዋጋ	functional-proposal
+판번호	ሕታም	functional-proposal
 판이름	ሕታም_ሽም	functional-proposal
 패턴	ንድፊ_ዋጋ	functional-proposal
 편집	ምዕራይ_ዋጋ	functional-proposal
@@ -1000,6 +1024,7 @@ original	localized	status
 필드	ሜዳ_ዋጋ	functional-proposal
 필드상수	ሜዳ_መረራኽቦ	functional-proposal
 필드이름	ሽም_ሜዳ_98daa19b	functional-proposal
+하나	ሓደ	functional-proposal
 하드웨어	ሃርድዌር_ዋጋ	functional-proposal
 한국	ኢትዮጵያ	functional-proposal
 한국어	ትግርኛ	functional-proposal

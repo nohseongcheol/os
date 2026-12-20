@@ -53,7 +53,7 @@ public final class Kantri_käiviti {
     }
     static String räsikood_Fail(Path RADA) throws Exception {
         MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); byte[] andmed = new byte[1024 * 1024];
-        try (InputStream 입력 = Files.newInputStream(RADA)) { for (int 길이; (길이 = 입력.read(andmed)) >= 0;) 계산.update(andmed,0,길이); }
+        try (InputStream Sisend = Files.newInputStream(RADA)) { for (int pikkus; (pikkus = Sisend.read(andmed)) >= 0;) 계산.update(andmed,0,pikkus); }
         return räsikood_SMS(계산.digest());
     }
     static String räsikood_SMS(byte[] andmed) {
@@ -81,9 +81,9 @@ public final class Kantri_käiviti {
         int Olek_VALUE = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",Arhiiv_VALUE.toString(),"-C",sihtkoht_VALUE.toString()).inheritIO().start().waitFor();
         if (Olek_VALUE != 0) throw new IOException("의존성 Arhiiv_VALUE vabastama_salvesti tõrge_VALUE");
     }
-    static void 호출(Path 작업경로, Path Tööriistad, List<String> Argumendid, Map<String,String> 환경) throws Exception {
+    static void 호출(Path 작업경로, Path Tööriistad, List<String> Argumendid, Map<String,String> keskkond) throws Exception {
         List<String> Käsk = new ArrayList<>(Arrays.asList("python3", Tööriistad.toString())); Käsk.addAll(Argumendid);
-        ProcessBuilder Täida_käsk = new ProcessBuilder(Käsk).directory(작업경로.toFile()).inheritIO(); Täida_käsk.environment().putAll(환경);
+        ProcessBuilder Täida_käsk = new ProcessBuilder(Käsk).directory(작업경로.toFile()).inheritIO(); Täida_käsk.environment().putAll(keskkond);
         int Olek_VALUE = Täida_käsk.start().waitFor(); if (Olek_VALUE != 0) throw new IOException("Tööriistad tõrge_VALUE: " + Tööriistad + " (" + Olek_VALUE + ")");
     }
     @SuppressWarnings("unchecked")
@@ -104,40 +104,40 @@ public final class Kantri_käiviti {
         if (!räsikood_Fail(Arhiiv_VALUE).equals(기대해시)) throw new IOException("의존성 SHA-256 불일치");
         Path marker_VALUE = lähe_puu.resolve(".vendor-sha256");
         if (!Files.isRegularFile(marker_VALUE) || !Files.readString(marker_VALUE).trim().equals(기대해시)) { ekstraktima(Arhiiv_VALUE, lähe_puu); Files.writeString(marker_VALUE,기대해시 + "\n"); }
-        Map<String,String> 환경 = new HashMap<>(System.getenv());
+        Map<String,String> keskkond = new HashMap<>(System.getenv());
         Path ipConfig = null;
-        if (환경.containsKey("IP_CONFIG")) ipConfig = Paths.get(환경.get("IP_CONFIG")).toAbsolutePath().normalize();
+        if (keskkond.containsKey("IP_CONFIG")) ipConfig = Paths.get(keskkond.get("IP_CONFIG")).toAbsolutePath().normalize();
         else for (Path parent = Project_juur; parent != null; parent = parent.getParent()) {
             if (Files.isRegularFile(parent.resolve("ip.conf"))) { ipConfig = parent.resolve("ip.conf"); break; }
         }
         if (ipConfig == null) ipConfig = lähe_puu.resolve("ip.conf");
         if (!Files.isRegularFile(ipConfig)) throw new IOException("Missing ip.conf: " + ipConfig);
-        환경.put("IP_CONFIG", ipConfig.toString());
-        if (Arrays.asList("run","desktop","test-system").contains(Nimi) && !환경.containsKey("QEMU_AARCH64")) {
+        keskkond.put("IP_CONFIG", ipConfig.toString());
+        if (Arrays.asList("run","desktop","test-system").contains(Nimi) && !keskkond.containsKey("QEMU_AARCH64")) {
             Path programm_käiviti = ressurss_VALUE.resolve("host/qemu"), käiviti_marker = ressurss_VALUE.resolve("host/.qemu-sha256");
             String käiviti_räsikood = (String)Seaded.get("qemu_sha256");
             if (!Files.isRegularFile(programm_käiviti) || !Files.isRegularFile(käiviti_marker) || !Files.readString(käiviti_marker).trim().equals(käiviti_räsikood)) {
                 Path käiviti_Arhiiv = ressurss_VALUE.resolve("qemu-host.tar.gz"); if (!räsikood_Fail(käiviti_Arhiiv).equals(käiviti_räsikood)) throw new IOException("QEMU SHA-256 불일치");
                 ekstraktima(käiviti_Arhiiv,ressurss_VALUE.resolve("host")); Files.writeString(käiviti_marker,käiviti_räsikood + "\n");
             }
-            환경.put("QEMU_AARCH64",programm_käiviti.toString());
+            keskkond.put("QEMU_AARCH64",programm_käiviti.toString());
         }
         MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); Collections.sort(소유파일들);
         for (String Nimi_2 : 소유파일들) { 계산.update(Nimi_2.getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(sisemine_tee(lähe_puu,Nimi_2))); }
         계산.update("ip.conf\0".getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(ipConfig));
         String lähe_räsikood = räsikood_SMS(계산.digest()); Path järk_marker = tuum_VALUE.resolve("build/worldos-source.sha256");
         if (Nimi.equals("build") || !Files.isRegularFile(järk_marker) || !Files.readString(järk_marker).trim().equals(lähe_räsikood)) {
-            호출(tuum_VALUE,sisemine_tee(tuum_VALUE,(String)Seaded.get("builder")),Collections.emptyList(),환경);
+            호출(tuum_VALUE,sisemine_tee(tuum_VALUE,(String)Seaded.get("builder")),Collections.emptyList(),keskkond);
             Files.writeString(järk_marker,lähe_räsikood + "\n");
         }
         List<String> 추가인수 = new ArrayList<>(Arrays.asList(Argumendid).subList(1,Argumendid.length));
         if (Nimi.equals("run") || Nimi.equals("desktop")) {
             if (Nimi.equals("desktop")) 추가인수.add(0,"--desktop");
-            호출(tuum_VALUE,sisemine_tee(tuum_VALUE,(String)Seaded.get("runner")),추가인수,환경);
-        } else if (Nimi.equals("image")) 호출(tuum_VALUE,sisemine_tee(tuum_VALUE,(String)Seaded.get("image_builder")),추가인수,환경);
+            호출(tuum_VALUE,sisemine_tee(tuum_VALUE,(String)Seaded.get("runner")),추가인수,keskkond);
+        } else if (Nimi.equals("image")) 호출(tuum_VALUE,sisemine_tee(tuum_VALUE,(String)Seaded.get("image_builder")),추가인수,keskkond);
         else if (Nimi.equals("test-system")) {
             추가인수.add(0,Project_juur.toString()); 추가인수.add(0,"--edition");
-            호출(tuum_VALUE,sisemine_tee(tuum_VALUE,(String)Seaded.get("system_tester")),추가인수,환경);
+            호출(tuum_VALUE,sisemine_tee(tuum_VALUE,(String)Seaded.get("system_tester")),추가인수,keskkond);
         }
     }
 }

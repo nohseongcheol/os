@@ -19,13 +19,13 @@ import time
 
 
 def Выканаць():
-    аналізатар_48ee4b1b=argparse.ArgumentParser();аналізатар_48ee4b1b.add_argument('--edition',type=Path);аналізатар_48ee4b1b.add_argument('--output',type=Path);аналізатар_48ee4b1b.add_argument('--poweroff-only',action='store_true');인수=аналізатар_48ee4b1b.parse_args()
+    аналізатар_48ee4b1b=argparse.ArgumentParser();аналізатар_48ee4b1b.add_argument('--edition',type=Path);аналізатар_48ee4b1b.add_argument('--output',type=Path);аналізатар_48ee4b1b.add_argument('--poweroff-only',action='store_true');Аргументы=аналізатар_48ee4b1b.parse_args()
     기준=Path(__file__).resolve().parents[1];Усталёўкі={};імя_табліца={}
-    if 인수.edition:
-        나라=인수.edition.resolve();Усталёўкі=json.loads((나라/'native.json').read_text());імя_табліца=Усталёўкі['identifiers'];기준=나라/Усталёўкі['source']/Усталёўкі['native']
+    if Аргументы.edition:
+        краіна=Аргументы.edition.resolve();Усталёўкі=json.loads((краіна/'native.json').read_text());імя_табліца=Усталёўкі['identifiers'];기준=краіна/Усталёўкі['source']/Усталёўкі['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
-        subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
-        вузел=나라/'host/qemu'
+        subprocess.check_call([sys.executable,str(краіна/'native-edition.py'),'check'])
+        вузел=краіна/'host/qemu'
         if вузел.is_file():os.environ['QEMU_AARCH64']=str(вузел)
     Інструменты=기준/Path(Усталёўкі.get('runner','Інструменты/выканаць_каманда.py')).parent
     sys.path.insert(0,str(Інструменты))
@@ -43,7 +43,7 @@ def Выканаць():
                '10.0.2.2':ipSettings['GATEWAY'],'255.255.255.0':ipSettings['NETMASK']}
     def ipTestText(text):
         return re.sub(r'10\.0\.2\.(?:254|15|20|21|0|2)(?![0-9])|255\.255\.255\.0',lambda match:ipTestMap[match.group()],text)
-    Выхад=인수.output or 기준/'build/verification/system-tools';Выхад.mkdir(parents=True,exist_ok=True)
+    Выхад=Аргументы.output or 기준/'build/verification/system-tools';Выхад.mkdir(parents=True,exist_ok=True)
     справаздача_значэнне={'passed':False,'country':Усталёўкі.get('country','jkoros'),'linux_loaded':False,'kernel_sha256':hashlib.sha256((기준/'build/kernel8.img').read_bytes()).hexdigest(),'checks':[]}
     журнал_запіс=bytearray();차례=[0]
     with tempfile.TemporaryDirectory(prefix='native-system-') as 임시:
@@ -54,8 +54,8 @@ def Выканаць():
         with мост_друкаваць(нумар_порта,зняць=True,госць_адрас=ipTestText('10.0.2.20'),вузел_адрас='127.0.0.2') as мост_значэнне:
             Працэс_значэнне=subprocess.Popen(Загад()+['-display','none','-monitor','none','-serial','stdio','-qmp','unix:{},server=on,wait=off'.format(кіраванне_шлях)]+мост_значэнне.전달인수(),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0,start_new_session=True)
             выбіраць_элемент=selectors.DefaultSelector();выбіраць_элемент.register(Працэс_значэнне.stdout,selectors.EVENT_READ)
-            def 받기(паказаць_значэнне,Выканаць=0,제한=45):
-                끝=time.monotonic()+제한
+            def 받기(паказаць_значэнне,Выканаць=0,Абмежаванне=45):
+                끝=time.monotonic()+Абмежаванне
                 while паказаць_значэнне not in журнал_запіс[Выканаць:]:
                     if time.monotonic()>끝 or Працэс_значэнне.poll() is not None:raise AssertionError('Missing '+repr(паказаць_значэнне)+'\n'+журнал_запіс[Выканаць:].decode('utf-8','replace'))
                     for клавіша_значэнне,_ in выбіраць_элемент.select(.1):
@@ -77,7 +77,7 @@ def Выканаць():
                 return адказаць
             try:
                 받기(b'jkoros-native> ')
-                if not 인수.poweroff_only:
+                if not Аргументы.poweroff_only:
                     даведка_значэнне=праверыць('help system','ipconfig','ping','ps','top','df','poweroff')
                     for 별칭 in ярлык_значэнне_0a38607b.values():assert 별칭 in даведка_значэнне,(별칭,даведка_значэнне)
                     праверыць(ярлык_значэнне_0a38607b['help']+' system','Network / system')
@@ -123,7 +123,7 @@ def Выканаць():
                 with socket.socket(socket.AF_UNIX) as кіраванне_значэнне:
                     кіраванне_значэнне.settimeout(15);кіраванне_значэнне.connect(str(кіраванне_шлях));паток_значэнне=кіраванне_значэнне.makefile('rwb');json.loads(паток_значэнне.readline());паток_значэнне.write(b'{"execute":"qmp_capabilities"}\n');паток_значэнне.flush()
                     while 'return' not in json.loads(паток_значэнне.readline()):pass
-                    адправіць((('poweroff' if 인수.poweroff_only else ярлык_значэнне_0a38607b['poweroff'])+'\n').encode())
+                    адправіць((('poweroff' if Аргументы.poweroff_only else ярлык_значэнне_0a38607b['poweroff'])+'\n').encode())
                     while True:
                         Падзея=json.loads(паток_значэнне.readline())
                         if Падзея.get('event')=='SHUTDOWN':break
@@ -131,7 +131,7 @@ def Выканаць():
                     assert Працэс_значэнне.wait(timeout=15)==0
                     справаздача_значэнне['shutdown']=Падзея;справаздача_значэнне['checks'].append('guest poweroff causes QEMU SHUTDOWN and clean process exit')
                 справаздача_значэнне['network_trace']=мост_значэнне.след_журнал
-                assert 인수.poweroff_only or any(увядзенне_значэнне['protocol']==1 and увядзенне_значэнне['direction']=='from_guest' for увядзенне_значэнне in мост_значэнне.след_журнал)
+                assert Аргументы.poweroff_only or any(увядзенне_значэнне['protocol']==1 and увядзенне_значэнне['direction']=='from_guest' for увядзенне_значэнне in мост_значэнне.след_журнал)
                 справаздача_значэнне['passed']=True
             finally:
                 if Працэс_значэнне.poll() is None:os.killpg(Працэс_значэнне.pid,signal.SIGTERM)

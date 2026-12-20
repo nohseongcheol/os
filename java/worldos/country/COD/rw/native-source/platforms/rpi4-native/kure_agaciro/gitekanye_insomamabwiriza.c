@@ -31,7 +31,7 @@ static struct assh_session_s *kwihuza_e05f319b;
 static struct assh_channel_s *umurongo_icyinjizwa;
 static int 듣는곳=-1,Mugenzi_agaciro=-1,인증됨,셸시작됨,명령형,kurangiza_imimerere=-1,닫을예정,iyatsa_ikosa,셸대기중;
 static uintptr_t 접속시각,재접속시각,닫는시각;
-static unsigned char 입력줄[8192],출력줄[65536];
+static unsigned char Umurongo_w_iyinjiza[8192],출력줄[65536];
 static unsigned 입력앞,입력수,출력앞,출력수,이전출력;
 static void 진단(const char *Ijambo_SMS,unsigned agaciro) {
     while(*Ijambo_SMS)보드글자쓰기(*Ijambo_SMS++);
@@ -45,12 +45,12 @@ static assh_status_t Gutegura_ububiko(void *amakurushingiro,void **aderesi,size_
     if(!새주소)return ASSH_ERR_MEM;*aderesi=새주소;return ASSH_OK;
 }
 static assh_status_t 난수준비(struct assh_context_s *amakurushingiro,const struct assh_buffer_s *amakuru_agaciro) {
-    (void)amakurushingiro;(void)amakuru_agaciro;unsigned char 시험[32];int 결과=원격난수(시험,sizeof(시험));memset(시험,0,sizeof(시험));
-    return 결과?ASSH_ERR_CRYPTO:ASSH_OK;
+    (void)amakurushingiro;(void)amakuru_agaciro;unsigned char 시험[32];int Igisubizo=원격난수(시험,sizeof(시험));memset(시험,0,sizeof(시험));
+    return Igisubizo?ASSH_ERR_CRYPTO:ASSH_OK;
 }
-static assh_status_t 난수받기(struct assh_context_s *amakurushingiro,uint8_t *결과,size_t uburebure_agaciro,uint_fast8_t 종류) {
+static assh_status_t 난수받기(struct assh_context_s *amakurushingiro,uint8_t *Igisubizo,size_t uburebure_agaciro,uint_fast8_t 종류) {
     (void)amakurushingiro;(void)종류;if(uburebure_agaciro>65536)return ASSH_ERR_CRYPTO;
-    return 원격난수(결과,uburebure_agaciro)?ASSH_ERR_CRYPTO:ASSH_OK;
+    return 원격난수(Igisubizo,uburebure_agaciro)?ASSH_ERR_CRYPTO:ASSH_OK;
 }
 static void 난수끝(struct assh_context_s *amakurushingiro){(void)amakurushingiro;}
 static const struct assh_prng_s 난수기={난수준비,난수받기,난수끝};
@@ -61,11 +61,11 @@ static void gufunga_kwihuza(void) {
     입력앞=입력수=출력앞=출력수=이전출력=0;재접속시각=보드밀리초()+250;
 }
 int 원격입력넣기(const unsigned char *amakurushingiro,unsigned 수) {
-    if(수>sizeof(입력줄)-입력수)return -11;
-    for(unsigned 순번=0;순번<수;순번++)입력줄[(입력앞+입력수++)%sizeof(입력줄)]=amakurushingiro[순번];return 수;
+    if(수>sizeof(Umurongo_w_iyinjiza)-입력수)return -11;
+    for(unsigned 순번=0;순번<수;순번++)Umurongo_w_iyinjiza[(입력앞+입력수++)%sizeof(Umurongo_w_iyinjiza)]=amakurushingiro[순번];return 수;
 }
 int 원격입력(void) {
-    if(!입력수)return -1;int inyuguti_agaciro=입력줄[입력앞];입력앞=(입력앞+1)%sizeof(입력줄);입력수--;return inyuguti_agaciro;
+    if(!입력수)return -1;int inyuguti_agaciro=Umurongo_w_iyinjiza[입력앞];입력앞=(입력앞+1)%sizeof(Umurongo_w_iyinjiza);입력수--;return inyuguti_agaciro;
 }
 void 원격출력(unsigned char inyuguti_agaciro) {
     if(!셸시작됨||닫을예정)return;
@@ -97,8 +97,8 @@ static int Gutegura_insomamabwiriza(void) {
         if(IKOSA){진단("SSH init error ",IKOSA);assh_context_release(Imikoreshereze_agaciro);Imikoreshereze_agaciro=0;return -5;}
     }
     int poti_agaciro=통신끝점만들기(1);if(poti_agaciro<0)return poti_agaciro;통신주소재사용(poti_agaciro);
-    int 결과=망주소묶기(poti_agaciro,0,22);if(!결과)결과=연결기다리기(poti_agaciro);
-    if(결과<0){gufunga_Urusobemiyoboro(poti_agaciro);return 결과;}듣는곳=poti_agaciro;return 0;
+    int Igisubizo=망주소묶기(poti_agaciro,0,22);if(!Igisubizo)Igisubizo=연결기다리기(poti_agaciro);
+    if(Igisubizo<0){gufunga_Urusobemiyoboro(poti_agaciro);return Igisubizo;}듣는곳=poti_agaciro;return 0;
 }
 uintptr_t 보드원격제어(uintptr_t 종류,uintptr_t Igikorwa) {
     if(종류==1)return(uint32_t)icunga_kure_kwerekana(Igikorwa);
@@ -137,7 +137,7 @@ static void 요청처리(struct assh_event_request_s *icyabaye) {
         for(unsigned 순번=0;순번<uburebure_agaciro;순번++)if(!Icyo_wifuza[순번])return;
         명령형=1;
     }else if(!같은말(&icyabaye->type,"shell")||icyabaye->rq_data.size)return;
-    if(sizeof(입력줄)-입력수<uburebure_agaciro+2)return;
+    if(sizeof(Umurongo_w_iyinjiza)-입력수<uburebure_agaciro+2)return;
     const unsigned char 지움=21,끝=13;
     원격입력넣기(&지움,1);if(uburebure_agaciro)원격입력넣기(Icyo_wifuza,uburebure_agaciro);원격입력넣기(&끝,1);
     셸시작됨=1;icyabaye->reply=ASSH_CONNECTION_REPLY_SUCCESS;
@@ -203,7 +203,7 @@ void 원격살피기(void) {
         case ASSH_EVENT_CHANNEL_DATA: {
             struct assh_event_channel_data_s *amakurushingiro=&icyabaye.connection.channel_data;
             if(!셸시작됨||amakurushingiro->ch!=umurongo_icyinjizwa||amakurushingiro->ext){끊기=1;break;}
-            unsigned 수=amakurushingiro->data.size;if(수>sizeof(입력줄)-입력수)수=sizeof(입력줄)-입력수;
+            unsigned 수=amakurushingiro->data.size;if(수>sizeof(Umurongo_w_iyinjiza)-입력수)수=sizeof(Umurongo_w_iyinjiza)-입력수;
             for(unsigned 순번=0;순번<수;순번++)if(amakurushingiro->data.data[순번]==4){kurangiza_imimerere=0;수=순번;amakurushingiro->transferred=amakurushingiro->data.size;break;}
             원격입력넣기(amakurushingiro->data.data,수);if(!amakurushingiro->transferred)amakurushingiro->transferred=수;
             if(!수&&kurangiza_imimerere<0)쉬기=1;

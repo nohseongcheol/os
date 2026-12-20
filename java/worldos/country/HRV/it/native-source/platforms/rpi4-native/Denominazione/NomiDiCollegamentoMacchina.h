@@ -1,0 +1,71 @@
+/* Italiano fonte_albero 이름과 기존 computer Connetti valore_di_contratto. 자동 generare: Denominazione/NomiInC.json */
+#ifndef intestazioneDeiNomiDiCollegamentoNativi
+#define intestazioneDeiNomiDiCollegamentoNativi
+
+#pragma redefine_extname cambio_di_contesto context_switch
+
+#pragma redefine_extname ingressoJava java_entry
+#pragma redefine_extname attivitàJava java_task
+
+#pragma redefine_extname byteDellaVoceJava jfs_entry_byte
+#pragma redefine_extname numeroDiVociJava jfs_entry_count
+#pragma redefine_extname lunghezzaDellaVoceJava jfs_entry_length
+#pragma redefine_extname dimensioneDellaVoceJava jfs_entry_size
+
+#pragma redefine_extname inizioDelPercorsoJava jfs_path_start
+#pragma redefine_extname byteDelPercorsoJava jfs_path_byte
+#pragma redefine_extname creaDirectoryJava jfs_mkdir
+#pragma redefine_extname rimuoviDirectoryJava jfs_rmdir
+#pragma redefine_extname tipoDiVoceJava jfs_kind
+
+#pragma redefine_extname indirizzoDelDatagrammaLocale jloopnet_address
+#pragma redefine_extname associaDatagrammaLocale jloopnet_bind
+#pragma redefine_extname chiudiDatagrammaLocale jloopnet_close
+#pragma redefine_extname controparteDelDatagrammaLocale jloopnet_peer
+#pragma redefine_extname portaDelDatagrammaLocale jloopnet_port
+#pragma redefine_extname riceviDatagrammaLocale jloopnet_recv
+#pragma redefine_extname inviaDatagrammaLocale jloopnet_send
+#pragma redefine_extname creaSocketDatagrammaLocale jloopnet_socket
+#pragma redefine_extname accettaFlussoLocale jloopstream_accept
+#pragma redefine_extname associaFlussoLocale jloopstream_bind
+#pragma redefine_extname chiudiFlussoLocale jloopstream_close
+#pragma redefine_extname connettiFlussoLocale jloopstream_connect
+#pragma redefine_extname creaFlussoLocale jloopstream_create
+#pragma redefine_extname ascoltaFlussoLocale jloopstream_listen
+#pragma redefine_extname controparteDelFlussoLocale jloopstream_peer
+#pragma redefine_extname portaDelFlussoLocale jloopstream_port
+#pragma redefine_extname leggiDalFlussoLocale jloopstream_read
+#pragma redefine_extname scriviNelFlussoLocale jloopstream_write
+
+#pragma redefine_extname leggiDallaReteJava jnet_get
+
+#pragma redefine_extname scriviSullaReteJava jnet_put
+
+#pragma redefine_extname ingressoDellInterpreteJava jshell_input
+#pragma redefine_extname interpreteInterattivoJava jshell_interactive
+#pragma redefine_extname uscitaDellInterpreteJava jshell_output
+
+#pragma redefine_extname Terminale_tipo_di_carattere terminal_font
+
+#pragma redefine_extname USER_immettere user_enter
+
+#pragma redefine_extname salvaStatoInVirgolaMobileUtente user_fp_save
+#pragma redefine_extname USER_CV user_resume
+#pragma redefine_extname USER_Reso user_return
+
+#pragma redefine_extname AOT_Memoria_CERCA aot_heap_info
+#pragma redefine_extname CimaDellaPila __stack_top
+
+#pragma redefine_extname preparaDisegnoJava jdraw_prepare
+#pragma redefine_extname terminaDisegnoJava jdraw_end
+#pragma redefine_extname disegnaRettangoloJava jdraw_rectangle
+#pragma redefine_extname disegnaPuntatoreJava jdraw_pointer
+#pragma redefine_extname larghezzaDelDisegnoJava jdraw_width
+#pragma redefine_extname altezzaDelDisegnoJava jdraw_height
+#pragma redefine_extname parteBassaDelContatoreGraficoJava jdraw_count_low
+#pragma redefine_extname parteAltaDelContatoreGraficoJava jdraw_count_high
+#pragma redefine_extname ritagliaDisegnoJava jdraw_clip
+#pragma redefine_extname ritaglioGraficoJava jdraw_clip_value
+#pragma redefine_extname avviaDisegnoJava jdraw_begin
+#pragma redefine_extname disegnaPixelJava jdraw_pixel
+#endif

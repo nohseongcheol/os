@@ -57,19 +57,19 @@ def Ажиллуулах():
                         өгөгдөл=누름값.fileobj.read(65536)
                         if өгөгдөл:직렬입출력.extend(өгөгдөл)
             기다리기(b'TERMINAL READY');기다리기(b'jkoros-native> ',직렬입출력.rfind(b'TERMINAL READY'))
-            접속번호=int(re.search(rb'DESKTOP VNC 127.0.0.1:(\d+)',직렬입출력).group(1))
+            Портын_дугаар=int(re.search(rb'DESKTOP VNC 127.0.0.1:(\d+)',직렬입출력).group(1))
             Хувийн_тохиргоо=작업경로/'test.remmina'
-            Хувийн_тохиргоо.write_text('[remmina]\nname=JKOROS_KOREAN_TEST\nprotocol=VNC\nserver=127.0.0.1:%d\nviewmode=1\nquality=9\ncolordepth=32\nscale=0\nviewonly=0\n'%접속번호)
+            Хувийн_тохиргоо.write_text('[remmina]\nname=JKOROS_KOREAN_TEST\nprotocol=VNC\nserver=127.0.0.1:%d\nviewmode=1\nquality=9\ncolordepth=32\nscale=0\nviewonly=0\n'%Портын_дугаар)
             Ажиллуулах(['dbus-run-session','--','remmina','-c',str(Хувийн_тохиргоо)],환경=환경,start_new_session=True)
             def 가상입력도구(*аргумент_олонлог):return subprocess.check_output(['xdotool']+list(аргумент_олонлог),env=환경,stderr=subprocess.STDOUT)
             마감시각=time.monotonic()+60;цонх=None
             while time.monotonic()<마감시각:
                 찾은결과=subprocess.run(['xdotool','search','--onlyvisible','--name','JKOROS_KOREAN_TEST'],env=환경,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
                 if 찾은결과.returncode==0:
-                    후보=찾은결과.stdout.splitlines()[-1].decode()
+                    дэвшигч=찾은결과.stdout.splitlines()[-1].decode()
                     time.sleep(.5)
-                    Төвлөрсөн=subprocess.run(['xdotool','windowfocus','--sync',후보],env=환경,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
-                    if Төвлөрсөн.returncode==0:цонх=후보;break
+                    Төвлөрсөн=subprocess.run(['xdotool','windowfocus','--sync',дэвшигч],env=환경,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+                    if Төвлөрсөн.returncode==0:цонх=дэвшигч;break
                 time.sleep(.1)
             assert цонх,'Remmina window not found'
             # Click the VNC surface, away from its toolbar and title bar.
@@ -103,7 +103,7 @@ def Ажиллуулах():
                 while True:
                     subprocess.check_call(['import','-display',환경['DISPLAY'],'-window',цонх,str(결과자료/Нэр)])
                     цэглэвэр_зураг_зураг=Image.open(str(결과자료/Нэр)).convert('RGB')
-                    if all(цэглэвэр_зураг_зураг.getpixel(위치)==빛 for 위치,빛 in 점들):return
+                    if all(цэглэвэр_зураг_зураг.getpixel(Байрлал)==빛 for Байрлал,빛 in 점들):return
                     assert time.monotonic()<마감,'Remmina framebuffer did not settle: '+Нэр
                     time.sleep(.1)
             화상기다리기('remmina-resize-cursor.png',[
@@ -116,10 +116,10 @@ def Ажиллуулах():
             화상기다리기('remmina-resized.png',[
                 ((гарчгийн_мөр[0]+447,гарчгийн_мөр[1]+279),(39,49,64)),((가로,세로),(24,32,48))])
             if shutil.which('dpkg-query'):
-                판번호=subprocess.check_output(['dpkg-query','-W','-f','${Version}','remmina']).decode().strip()
+                Хувилбар=subprocess.check_output(['dpkg-query','-W','-f','${Version}','remmina']).decode().strip()
             else:
-                판번호=subprocess.check_output(['remmina','--version'],env=환경,stderr=subprocess.STDOUT).decode('utf-8','replace')
-            баталгаажуулалт_тайлан.update(passed=True,display=환경['DISPLAY'],remmina_version=판번호,
+                Хувилбар=subprocess.check_output(['remmina','--version'],env=환경,stderr=subprocess.STDOUT).decode('utf-8','replace')
+            баталгаажуулалт_тайлан.update(passed=True,display=환경['DISPLAY'],remmina_version=Хувилбар,
                 checks=['actual Remmina VNC client, isolated X display and D-Bus',
                         'English ASCII keys -> F9 -> Korean composition -> English',
                         'Shift+Space toggles with compound vowels/final splitting',

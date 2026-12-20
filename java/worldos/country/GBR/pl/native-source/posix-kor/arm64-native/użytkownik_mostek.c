@@ -5,31 +5,31 @@
 static int kod_błędu;
 int *pk_errno_location(void) { return &kod_błędu; }
 static intptr_t 결과검사(intptr_t WYNIK) { if (WYNIK < 0) { kod_błędu = -WYNIK; return -1; } return WYNIK; }
-int pk_open(const char *path, int flags, ...) { return 결과검사(사용자호출(3, (uintptr_t)path, flags, 0, 0, 0, 0)); }
-입출력결과형 pk_read(int fd, void *p, size_t n) { return 결과검사(사용자호출(2, fd, (uintptr_t)p, n, 0, 0, 0)); }
-입출력결과형 pk_write(int fd, const void *p, size_t n) { return 결과검사(사용자호출(1, fd, (uintptr_t)p, n, 0, 0, 0)); }
-int pk_close(int fd) { return 결과검사(사용자호출(4, fd, 0, 0, 0, 0, 0)); }
-Plik_przesunąć_TYP pk_lseek(int fd, Plik_przesunąć_TYP offset, int origin) { return 결과검사(사용자호출(5, fd, offset, origin, 0, 0, 0)); }
-int pk_unlink(const char *path) { return 결과검사(사용자호출(11, (uintptr_t)path, 0, 0, 0, 0, 0)); }
-int pk_ftruncate(int fd, Plik_przesunąć_TYP size) { return 결과검사(사용자호출(10, fd, size, 0, 0, 0, 0)); }
-int pk_fsync(int fd) { return 결과검사(사용자호출(12, fd, 0, 0, 0, 0, 0)); }
-int pk_size(int fd) { return 결과검사(사용자호출(9, fd, 0, 0, 0, 0, 0)); }
-int pk_socket(int domain, int type, int protocol) { return 결과검사(사용자호출(32, domain, type, protocol, 0, 0, 0)); }
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length) {
-    return 결과검사(사용자호출(33, fd, (uintptr_t)address, length, 0, 0, 0));
+int pk_open(const char *ścieżka_2, int otwarty_Ustawienia, ...) { return 결과검사(사용자호출(3, (uintptr_t)ścieżka_2, otwarty_Ustawienia, 0, 0, 0, 0)); }
+입출력결과형 pk_read(int Plik_deskryptor, void *dane_stanowisko, size_t n) { return 결과검사(사용자호출(2, Plik_deskryptor, (uintptr_t)dane_stanowisko, n, 0, 0, 0)); }
+입출력결과형 pk_write(int Plik_deskryptor, const void *dane_stanowisko, size_t n) { return 결과검사(사용자호출(1, Plik_deskryptor, (uintptr_t)dane_stanowisko, n, 0, 0, 0)); }
+int pk_close(int Plik_deskryptor) { return 결과검사(사용자호출(4, Plik_deskryptor, 0, 0, 0, 0, 0)); }
+Plik_przesunąć_TYP pk_lseek(int Plik_deskryptor, Plik_przesunąć_TYP przesunąć_WARTOŚĆ_450fc799, int szukać_źródło) { return 결과검사(사용자호출(5, Plik_deskryptor, przesunąć_WARTOŚĆ_450fc799, szukać_źródło, 0, 0, 0)); }
+int pk_unlink(const char *ścieżka_2) { return 결과검사(사용자호출(11, (uintptr_t)ścieżka_2, 0, 0, 0, 0, 0)); }
+int pk_ftruncate(int Plik_deskryptor, Plik_przesunąć_TYP Rozmiar) { return 결과검사(사용자호출(10, Plik_deskryptor, Rozmiar, 0, 0, 0, 0)); }
+int pk_fsync(int Plik_deskryptor) { return 결과검사(사용자호출(12, Plik_deskryptor, 0, 0, 0, 0, 0)); }
+int pk_size(int Plik_deskryptor) { return 결과검사(사용자호출(9, Plik_deskryptor, 0, 0, 0, 0, 0)); }
+int pk_socket(int ADRES_Rodzina, int komunikacja_tryb, int transfer_protokół) { return 결과검사(사용자호출(32, ADRES_Rodzina, komunikacja_tryb, transfer_protokół, 0, 0, 0)); }
+int pk_bind(int Plik_deskryptor, const struct pk_sockaddr *Adres, pk_socklen_t długość_WARTOŚĆ) {
+    return 결과검사(사용자호출(33, Plik_deskryptor, (uintptr_t)Adres, długość_WARTOŚĆ, 0, 0, 0));
 }
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length) {
-    return 결과검사(사용자호출(34, fd, (uintptr_t)buffer, count, flags, (uintptr_t)address, length));
+intptr_t pk_sendto(int Plik_deskryptor, const void *dane, size_t bajt_ILE_LICZB, int Ustawienia, const struct pk_sockaddr *Adres, pk_socklen_t długość_WARTOŚĆ) {
+    return 결과검사(사용자호출(34, Plik_deskryptor, (uintptr_t)dane, bajt_ILE_LICZB, Ustawienia, (uintptr_t)Adres, długość_WARTOŚĆ));
 }
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length) {
-    return 결과검사(사용자호출(35, fd, (uintptr_t)buffer, count, flags, (uintptr_t)address, (uintptr_t)length));
+intptr_t pk_recvfrom(int Plik_deskryptor, void *dane, size_t bajt_ILE_LICZB, int Ustawienia, struct pk_sockaddr *Adres, pk_socklen_t *długość_WARTOŚĆ) {
+    return 결과검사(사용자호출(35, Plik_deskryptor, (uintptr_t)dane, bajt_ILE_LICZB, Ustawienia, (uintptr_t)Adres, (uintptr_t)długość_WARTOŚĆ));
 }
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length) {
-    return 결과검사(사용자호출(36, fd, (uintptr_t)address, (uintptr_t)length, 0, 0, 0));
+int pk_getsockname(int Plik_deskryptor, struct pk_sockaddr *Adres, pk_socklen_t *długość_WARTOŚĆ) {
+    return 결과검사(사용자호출(36, Plik_deskryptor, (uintptr_t)Adres, (uintptr_t)długość_WARTOŚĆ, 0, 0, 0));
 }
-int pk_connect(int fd,const struct pk_sockaddr *address,pk_socklen_t length){return 결과검사(사용자호출(37,fd,(uintptr_t)address,length,0,0,0));}
-int pk_listen(int fd,int backlog){return 결과검사(사용자호출(38,fd,backlog,0,0,0,0));}
-int pk_accept(int fd,struct pk_sockaddr *address,pk_socklen_t *length){return 결과검사(사용자호출(39,fd,(uintptr_t)address,(uintptr_t)length,0,0,0));}
+int pk_connect(int Plik_deskryptor,const struct pk_sockaddr *Adres,pk_socklen_t długość_WARTOŚĆ){return 결과검사(사용자호출(37,Plik_deskryptor,(uintptr_t)Adres,długość_WARTOŚĆ,0,0,0));}
+int pk_listen(int Plik_deskryptor,int Czekam_ILE_LICZB){return 결과검사(사용자호출(38,Plik_deskryptor,Czekam_ILE_LICZB,0,0,0,0));}
+int pk_accept(int Plik_deskryptor,struct pk_sockaddr *Adres,pk_socklen_t *długość_WARTOŚĆ){return 결과검사(사용자호출(39,Plik_deskryptor,(uintptr_t)Adres,(uintptr_t)długość_WARTOŚĆ,0,0,0));}
 
 /* polski 공개 함수의 rzeczywisty_dane EL0 implementacja. 구조체는 SVC에서 kopiować_WARTOŚĆ·검증한다. */
 int Twórca_uczestnik(int ADRES_Rodzina,int komunikacja_tryb,int transfer_protokół) {
@@ -62,7 +62,7 @@ int otwarty_Plik(const char *ścieżka_2,int metoda_tryb,...) { return 결과검
 입출력결과형 파일자료읽기(int nazwa_pliku,void *dane,size_t towar_ILE_LICZB) { return 결과검사(사용자호출(2,nazwa_pliku,(uintptr_t)dane,towar_ILE_LICZB,0,0,0)); }
 입출력결과형 zapis_Plik_dane(int nazwa_pliku,const void *dane,size_t towar_ILE_LICZB) { return 결과검사(사용자호출(1,nazwa_pliku,(uintptr_t)dane,towar_ILE_LICZB,0,0,0)); }
 int Zamknij_Plik(int nazwa_pliku) { return 결과검사(사용자호출(4,nazwa_pliku,0,0,0,0,0)); }
-Plik_przesunąć_TYP szukać_Plik(int nazwa_pliku,Plik_przesunąć_TYP 거리,int Project_korzeń) { return 결과검사(사용자호출(5,nazwa_pliku,거리,Project_korzeń,0,0,0)); }
+Plik_przesunąć_TYP szukać_Plik(int nazwa_pliku,Plik_przesunąć_TYP dystans,int Project_korzeń) { return 결과검사(사용자호출(5,nazwa_pliku,dystans,Project_korzeń,0,0,0)); }
 int usuń_Plik_wpis_nazwa(const char *ścieżka_2) { return 결과검사(사용자호출(11,(uintptr_t)ścieżka_2,0,0,0,0,0)); }
 int set_Plik_długość(int nazwa_pliku,Plik_przesunąć_TYP Rozmiar) { return 결과검사(사용자호출(10,nazwa_pliku,Rozmiar,0,0,0,0)); }
 int przekazywać_Files(int nazwa_pliku) { return 결과검사(사용자호출(12,nazwa_pliku,0,0,0,0,0)); }

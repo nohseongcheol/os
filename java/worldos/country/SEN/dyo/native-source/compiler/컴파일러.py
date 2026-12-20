@@ -18,13 +18,13 @@ class 컴파일오류(Exception):
 class 자료읽기:
     def __init__(자신, 자료):
         자신.자료 = 자료
-        자신.위치 = 0
+        자신.baab = 0
 
     def 읽기(자신, 길이):
-        if 길이 < 0 or 자신.위치 + 길이 > len(자신.자료):
+        if 길이 < 0 or 자신.baab + 길이 > len(자신.자료):
             raise 컴파일오류('잘린 클래스 또는 명령 자료')
-        결과 = 자신.자료[자신.위치:자신.위치 + 길이]
-        자신.위치 += 길이
+        결과 = 자신.자료[자신.baab:자신.baab + 길이]
+        자신.baab += 길이
         return 결과
 
     def 수(자신, 형식):
@@ -108,12 +108,12 @@ class 클래스:
 
 def 형식읽기(문자열):
     결과 = []
-    위치 = 0
-    while 위치 < len(문자열):
+    baab = 0
+    while baab < len(문자열):
         for 형식 in ('Ljava/lang/String;', '[I', 'I', 'Z', 'B', 'C', 'S', 'V'):
-            if 문자열.startswith(형식, 위치):
+            if 문자열.startswith(형식, baab):
                 결과.append(형식)
-                위치 += len(형식)
+                baab += len(형식)
                 break
         else:
             raise 컴파일오류('지원하지 않는 자료형: ' + 문자열)

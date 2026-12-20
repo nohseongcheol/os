@@ -59,8 +59,8 @@ public final class 되돌림망 {
         if (창구번호 < 1 || 창구번호 > 65535) return -22;
         if (Ululyk < 0 || Ululyk > 512) return -90;
         if (port_baha[ýer_girizmeklik] == 0) {
-            int 결과 = 묶기(indeks, 0x7f000001, 0);
-            if (결과 < 0) return 결과;
+            int netije = 묶기(indeks, 0x7f000001, 0);
+            if (netije < 0) return netije;
         }
         int barylmaly_ýer_baha = -1;
         for (int 후보 = 0; 후보 < 8; 후보++) if (사용[후보] != 0 && port_baha[후보] == 창구번호) barylmaly_ýer_baha = 후보;

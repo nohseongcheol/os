@@ -8,7 +8,7 @@
 
 ## 배포물
 
-| Fáìlì | Ìwọ̀n(báìtì_iye) | 설명 |
+| Fáìlì | Ìwọ̀n(báìtì_iye) | Ìjúwe |
 |---|---:|---|
 | `dist/jkoros-rpi4-system.img.gz` | 1,218,093,871 | Ìpamọ_ọlọ́jọ́pípẹ́_iye 시스템 àtòpọ̀_àwòrán; dápadà_Ibi_ìpamọ́ 후 1,475,747,840 báìtì_iye |
 | `dist/jkoros-user.img.gz` | 18,761,147 | 빈 aṣàmúlò détà àtòpọ̀_àwòrán; dápadà_Ibi_ìpamọ́ 후 4 GiB |
@@ -28,11 +28,11 @@ ARM64 게스트에서 직접 확인한 버전은 OpenJDK/Javac 25.0.4, Python 3.
 | Pi àtòpọ̀_àwòrán 구조 | MBR 경계, FAT 부팅 파티션, Pi 펌웨어, ARM64 kánẹ́ẹ̀lì_iye, Pi 4 DTB, initramfs, SquashFS 및 burú_fáìlì | [image.json](build/verification/image.json) |
 | ARM64 JDK/JRE | 아카이브 해시와 ELF 아키텍처 검사, 부팅 후 두 런타임의 gangan_détà ṣiṣẹ́_àṣẹ | [런타임 àkọsílẹ̀_ìṣe_ìlà_ìbú](dist/java-runtimes.json), [seed.log](build/verification/seed.log) |
 | 첫 부팅 | Kàá 전용 시스템, Java Fáìlì·Unicode_iye·예외·nǹkan_iye·스레드·HTTP/TCP·ọmọ_iye 프로세스, Swing, CJK·아랍어·데바나가리 ìrísí_lẹ́tà_iye, Python Fáìlì·스레드·소켓·가상환경·pip, GCC pthread | [seed.log](build/verification/seed.log) |
-| ARM64 ṣiṣẹ́_àṣẹ Fáìlì 생성 | 게스트의 javac/GCC로 Java 프로그램을 ELF 실행기로 묶고 JRE를 동봉; 유효한 JAVA_HOME 없이 ṣiṣẹ́_àṣẹ 성공 | [seed.log](build/verification/seed.log) |
+| ARM64 ṣiṣẹ́_àṣẹ Fáìlì 생성 | 게스트의 javac/GCC로 Java 프로그램을 ELF 실행기로 묶고 JRE를 동봉; 유효한 JAVA_HOME 없이 ṣiṣẹ́_àṣẹ Àṣeyọrí | [seed.log](build/verification/seed.log) |
 | 재부팅 복원 | aṣàmúlò détà, `/etc` Àwọn_ààtò, `/usr/local/bin` àtòjọ_ètò_f5044b9b, APK로 설치한 tree, pip 패키지, Fáìlì 삭제 msinfo32_exe, 소유권, sudo, Java ṣiṣẹ́_àṣẹ Fáìlì 유지 | [restore.log](build/verification/restore.log) |
 | 오프라인 홈 gbé_iye | 기존 환경을 사용하지 않는 유지보수 부팅에서 `/user` 전체를 새 ext4 이미지에 `cp -a`로 ṣẹ̀dà_iye | [migrate.log](build/verification/migrate.log) |
 | gbé_iye 후 부팅 | 새 détà 이미지로 부팅하여 재부팅 복원 항목을 다시 ridájú | [migrated-restore.log](build/verification/migrated-restore.log) |
-| 정상 jáde_àtòjọ_ètò 및 détà 무결성 | 일반 부팅 3회 모두 OverlayFS/détà ohun_èlò_iye Kàá 전용 ṣèpapòdà_móòdù 성공; 원본·복사본 ext4의 `e2fsck -fn` jáde_àtòjọ_ètò 코드 0 | [원본 검사](build/verification/fsck-original.log), [복사본 검사](build/verification/fsck-migrated.log) |
+| 정상 jáde_àtòjọ_ètò 및 détà 무결성 | 일반 부팅 3회 모두 OverlayFS/détà ohun_èlò_iye Kàá 전용 ṣèpapòdà_móòdù Àṣeyọrí; 원본·복사본 ext4의 `e2fsck -fn` jáde_àtòjọ_ètò 코드 0 | [원본 검사](build/verification/fsck-original.log), [복사본 검사](build/verification/fsck-migrated.log) |
 
 네 ÀTẸ̀LÉRA_iye 부팅은 모두 QEMU `virt`, ARM64 Cortex-A72 TCG, RAM 2 GiB, vCPU 2개 환경에서 jáde_àtòjọ_ètò 코드 0으로 통과했다. [전체 부팅 결과와 àkọsílẹ̀_ìṣe_iye burú_fáìlì](build/verification/boot.json)
 
@@ -42,7 +42,7 @@ QEMU 가상 NIC의 DHCP àdírẹ́ẹ̀sì 취득도 확인했다. HTTP/TCP 시
 
 ### QEMU 그래픽 ṣiṣẹ́_àṣẹ 보완
 
-터미널 전용 실행에서 `인사.java`가 Swing 창을 만들 때 발생한 `HeadlessException`을 해결하기 위해 `make run`과 `make run-console`을 추가했다. 그래픽 실행은 bochs 가상 GPU, USB 키보드·태블릿, Xorg, 로컬 VNC를 사용한다. QEMU 전용 initramfs가 필요한 드라이버를 기존 루트 파일시스템에서 로딩한다. 배포 시스템 이미지와 base-id는 변경하지 않아 기존 aṣàmúlò détà 이미지를 계속 사용할 수 있다.
+터미널 전용 실행에서 `인사.java`가 Swing 창을 만들 때 발생한 `HeadlessException`을 해결하기 위해 `make run`과 `make run-console`을 추가했다. 그래픽 실행은 bochs 가상 GPU, USB 키보드·태블릿, Xorg, 로컬 VNC를 사용한다. QEMU 전용 initramfs가 필요한 드라이버를 기존 루트 파일시스템에서 로딩한다. 배포 시스템 이미지와 base-id는 변경하지 않아 기존 aṣàmúlò détà 이미지를 Tẹ̀_síwájú 사용할 수 있다.
 
 gangan_détà Xorg/VNC 화면에서 한국어 Java ààyèiṣẹ́, Swing 시험 wínńdò, 기존 이미지의 `인사.java` 창을 표시했다. VNC를 통한 USB 마우스 클릭과 키보드 입력이 Swing 이벤트로 전달되는 것도 확인했다. jáde_àtòjọ_ètò 시 시스템 OverlayFS와 détà 파일시스템의 Kàá 전용 전환을 확인했다. 이번 시험은 Xvfb를 사용하지 않는다.
 

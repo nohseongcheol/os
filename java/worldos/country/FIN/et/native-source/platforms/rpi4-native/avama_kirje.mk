@@ -73,12 +73,12 @@ image: build
 sdk: build
 	$(PYTHON) Tööriistad/eksportima_SDK.py
 
-.PHONY: 모두 järk_süsteem Täida_käsk 시험 통신 töölaud_Kuva pilt_VALUE arenduskomplekt
+.PHONY: 모두 järk_süsteem Täida_käsk 시험 Suhtlemine töölaud_Kuva pilt_VALUE arenduskomplekt
 모두: all
 järk_süsteem: build
 Täida_käsk: run
 시험: test
-통신: network
+Suhtlemine: network
 töölaud_Kuva: desktop
 pilt_VALUE: image
 arenduskomplekt: sdk

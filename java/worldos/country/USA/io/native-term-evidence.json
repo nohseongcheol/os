@@ -38,5 +38,921 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "단추": "butono",
+      "설정": "Parametri",
+      "오류": "Eroro",
+      "크기": "Grandeso",
+      "파일": "Dokumento",
+      "도구": "Utensili",
+      "취소": "Anular",
+      "파일명": "Arkivo_nomo",
+      "값": "Valoro",
+      "글쇠": "klavo",
+      "글쇠판": "klavaro",
+      "길이": "longeso",
+      "넷째": "quaresma",
+      "다섯째": "kinesma",
+      "동작": "ago",
+      "둘": "du",
+      "둘째": "duesma",
+      "모드": "modo",
+      "목록": "listo",
+      "문서": "dokumentigo",
+      "바이트": "bicoko",
+      "비트": "bico",
+      "사각형": "rektangulo",
+      "색": "koloro",
+      "설명": "Deskripto",
+      "셋째": "triesma",
+      "실패": "fiasko",
+      "암호": "pasovorto",
+      "언어": "Linguo",
+      "예제": "exemplo",
+      "오른쪽": "dextra",
+      "왼쪽": "sinistra",
+      "자료": "datumi",
+      "정수": "integro",
+      "차이": "difero",
+      "창": "fenestro",
+      "첫째": "unesma",
+      "체계": "operaco_sistemo",
+      "초": "sekundo",
+      "최소": "minimo",
+      "코드": "kodexo",
+      "판번호": "Versiono",
+      "하나": "un",
+      "하드웨어": "hardwaro",
+      "화면": "skreno",
+      "화소": "Pixelo",
+      "계층": "strato",
+      "규칙": "regulo",
+      "글꼴": "Tiparo",
+      "기계": "mashino",
+      "기호": "simbolo",
+      "내용": "kontenajo",
+      "너비": "larjeso",
+      "단계": "fazo",
+      "단어": "vorto",
+      "닫기": "Klozez",
+      "명령줄": "Imperala_Lineo",
+      "바꾸기": "Remplasez",
+      "소유자": "Proprietanto",
+      "수량": "quanteso",
+      "연결": "Konektez",
+      "열기": "Apertez",
+      "위치": "poziciono",
+      "접두": "prefixo",
+      "정보": "informo",
+      "종류": "speco",
+      "중지": "Haltez",
+      "지금": "Nun",
+      "파일체계": "Dokumenta_Sistemo",
+      "test_낱말": "test_vorto",
+      "test_언어": "test_Linguo",
+      "가운데": "mezo",
+      "결과": "rezultajo",
+      "나눗셈": "divido",
+      "성공": "rezulto",
+      "자바": "Java",
+      "정의": "defino",
+      "중앙처리장치": "procesoro",
+      "컴파일러": "kompilanto",
+      "파이썬": "Python",
+      "포인터": "apuntero",
+      "회전": "rotaco"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "mezo",
+      "wikt-fr/39819629/0"
+    ],
+    "값": [
+      "Valoro",
+      "mw/redirect-value"
+    ],
+    "결과": [
+      "rezultajo",
+      "wikt-fr/39819132/0"
+    ],
+    "계층": [
+      "strato",
+      "wikt-native/Ido",
+      {
+        "entry_language": "Ido",
+        "form": "stratum",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "규칙": [
+      "regulo",
+      "wikt-native/Ido"
+    ],
+    "글꼴": [
+      "Tiparo",
+      "ui/gtk/ad2dbca791c67614"
+    ],
+    "글쇠": [
+      "klavo",
+      "wikt/key",
+      {
+        "entry_language_code": "io",
+        "form": "klavo",
+        "language": "eo",
+        "relation": "derived"
+      }
+    ],
+    "글쇠판": [
+      "klavaro",
+      "wd/Q250"
+    ],
+    "기계": [
+      "mashino",
+      "wikt-native/Ido"
+    ],
+    "기호": [
+      "simbolo",
+      "wikt-native/Ido",
+      {
+        "entry_language": "Ido",
+        "form": "simbolo",
+        "language": "eo",
+        "relation": "borrowed"
+      }
+    ],
+    "길이": [
+      "longeso",
+      "wikt/length"
+    ],
+    "나눗셈": [
+      "divido",
+      "wikt-fr/40102092/2"
+    ],
+    "내용": [
+      "kontenajo",
+      "wikt-native/Ido"
+    ],
+    "너비": [
+      "larjeso",
+      "wikt-native/Ido"
+    ],
+    "넷째": [
+      "quaresma",
+      "wikt/fourth"
+    ],
+    "다섯째": [
+      "kinesma",
+      "wikt/fifth"
+    ],
+    "단계": [
+      "fazo",
+      "wikt-native/Ido"
+    ],
+    "단어": [
+      "vorto",
+      "wikt-native/Ido",
+      {
+        "entry_language": "Ido",
+        "form": "vorto",
+        "language": "eo",
+        "relation": "borrowed"
+      }
+    ],
+    "닫기": [
+      "Klozez",
+      "ui/nautilus/7034d1f8cb1ea033"
+    ],
+    "도구": [
+      "Utensili",
+      "mw/toolbox"
+    ],
+    "동작": [
+      "ago",
+      "wikt/action",
+      {
+        "entry_language_code": "io",
+        "form": "agō",
+        "language": "la",
+        "relation": "borrowed"
+      }
+    ],
+    "둘": [
+      "du",
+      "wikt/two",
+      {
+        "entry_language": "Ido",
+        "form": "du",
+        "language": "eo",
+        "relation": "derived"
+      }
+    ],
+    "둘째": [
+      "duesma",
+      "wikt/second"
+    ],
+    "명령줄": [
+      "Imperala Lineo",
+      "ui/gtk/0e4d38536d49d9ad"
+    ],
+    "모드": [
+      "modo",
+      "wikt/mode",
+      {
+        "entry_language_code": "io",
+        "form": "modo",
+        "language": "eo",
+        "relation": "derived"
+      }
+    ],
+    "목록": [
+      "listo",
+      "wikt/list",
+      {
+        "entry_language_code": "io",
+        "form": "listo",
+        "language": "eo",
+        "relation": "derived"
+      }
+    ],
+    "문서": [
+      "dokumentigo",
+      "wikt/documentation"
+    ],
+    "바꾸기": [
+      "Remplasez",
+      "ui/gtk/51c7679061863427"
+    ],
+    "바이트": [
+      "bicoko",
+      "wd/Q8799"
+    ],
+    "비트": [
+      "bico",
+      "wd/Q8805",
+      {
+        "entry_language_code": "io",
+        "form": "bit",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "사각형": [
+      "rektangulo",
+      "wikt/rectangle"
+    ],
+    "색": [
+      "koloro",
+      "wd/Q1075",
+      {
+        "entry_language_code": "io",
+        "form": "koloro",
+        "language": "eo",
+        "relation": "derived"
+      }
+    ],
+    "설명": [
+      "Deskripto",
+      "mw/listfiles_description"
+    ],
+    "성공": [
+      "rezulto",
+      "wikt-fr/39320838/0"
+    ],
+    "셋째": [
+      "triesma",
+      "wikt/third"
+    ],
+    "소유자": [
+      "Proprietanto",
+      "ui/nautilus/3e28ea53311746cb"
+    ],
+    "수량": [
+      "quanteso",
+      "wikt-native/Ido"
+    ],
+    "실패": [
+      "fiasko",
+      "wikt/failure",
+      {
+        "entry_language_code": "io",
+        "form": "fiasko",
+        "language": "eo",
+        "relation": "borrowed"
+      }
+    ],
+    "암호": [
+      "pasovorto",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Linguo",
+      "mw/pagelang-language",
+      {
+        "entry_language_code": "io",
+        "form": "lingvo",
+        "language": "eo",
+        "relation": "borrowed"
+      }
+    ],
+    "연결": [
+      "Konektez",
+      "ui/nautilus/bfdc4be015b68425"
+    ],
+    "열기": [
+      "Apertez",
+      "ui/nautilus/762bb841546f6657"
+    ],
+    "예제": [
+      "exemplo",
+      "wikt/example",
+      {
+        "entry_language": "Ido",
+        "form": "ekzemplo",
+        "language": "eo",
+        "relation": "borrowed"
+      }
+    ],
+    "오른쪽": [
+      "dextra",
+      "wikt/right",
+      {
+        "entry_language_code": "io",
+        "form": "dekstra",
+        "language": "eo",
+        "relation": "derived"
+      }
+    ],
+    "왼쪽": [
+      "sinistra",
+      "wikt/left",
+      {
+        "entry_language_code": "io",
+        "form": "sinistro",
+        "language": "it",
+        "relation": "borrowed"
+      }
+    ],
+    "위치": [
+      "poziciono",
+      "wikt-native/Ido"
+    ],
+    "자료": [
+      "datumi",
+      "wikt/data"
+    ],
+    "자바": [
+      "Java",
+      "wd/Q251"
+    ],
+    "접두": [
+      "prefixo",
+      "wikt-native/Ido",
+      {
+        "entry_language": "Ido",
+        "form": "prefikso",
+        "language": "eo",
+        "relation": "derived"
+      }
+    ],
+    "정보": [
+      "informo",
+      "wikt-native/Ido"
+    ],
+    "정수": [
+      "integro",
+      "wd/Q12503"
+    ],
+    "정의": [
+      "defino",
+      "wikt-fr/39815634/0"
+    ],
+    "종류": [
+      "speco",
+      "wikt-native/Ido",
+      {
+        "entry_language": "Ido",
+        "form": "speco",
+        "language": "eo",
+        "relation": "borrowed"
+      }
+    ],
+    "중앙처리장치": [
+      "procesoro",
+      "wikt-fr/39770912/0"
+    ],
+    "중지": [
+      "Haltez",
+      "ui/nautilus/4efdc7308a32ade8"
+    ],
+    "지금": [
+      "Nun",
+      "ui/gtk/14b30289393fb03b"
+    ],
+    "차이": [
+      "difero",
+      "wikt/difference"
+    ],
+    "창": [
+      "fenestro",
+      "wikt/window",
+      {
+        "entry_language_code": "io",
+        "form": "fenestro",
+        "language": "eo",
+        "relation": "derived"
+      }
+    ],
+    "첫째": [
+      "unesma",
+      "wikt/first"
+    ],
+    "체계": [
+      "operaco-sistemo",
+      "wikt/operating system"
+    ],
+    "초": [
+      "sekundo",
+      "wd/Q11574"
+    ],
+    "최소": [
+      "minimo",
+      "wikt/minimum"
+    ],
+    "컴파일러": [
+      "kompilanto",
+      "wikt-fr/39452463/2"
+    ],
+    "코드": [
+      "kodexo",
+      "wikt/code",
+      {
+        "entry_language_code": "io",
+        "form": "codex",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "크기": [
+      "Grandeso",
+      "ui/gtk/00d9ea57eea249ec"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일체계": [
+      "Dokumenta Sistemo",
+      "ui/gtk/beed4b8dd9c53e3d"
+    ],
+    "판번호": [
+      "Versiono",
+      "mw/version-software-version"
+    ],
+    "포인터": [
+      "apuntero",
+      "wikt-fr/39923565/1"
+    ],
+    "하나": [
+      "un",
+      "wikt/one",
+      {
+        "entry_language": "Ido",
+        "form": "un",
+        "language": "fr",
+        "relation": "borrowed"
+      }
+    ],
+    "하드웨어": [
+      "hardwaro",
+      "wikt/hardware"
+    ],
+    "화면": [
+      "skreno",
+      "wikt/screen",
+      {
+        "entry_language_code": "io",
+        "form": "screen",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "화소": [
+      "Pixelo",
+      "wd/Q355198"
+    ],
+    "회전": [
+      "rotaco",
+      "wikt-fr/39794090/0"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-fr/39819629/0": {
+      "entry": "milieu",
+      "role": "가운데",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39819629"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-fr/39819132/0": {
+      "entry": "résultat",
+      "role": "결과",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39819132"
+    },
+    "wikt-native/Ido/strato": {
+      "url": "https://en.wiktionary.org/wiki/strato#Ido",
+      "language": "io"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Ido/regulo": {
+      "url": "https://en.wiktionary.org/wiki/regulo#Ido",
+      "language": "io"
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/ad2dbca791c67614": {
+      "component": "po",
+      "context": "",
+      "korean": "글꼴",
+      "msgid": "Font",
+      "roles": [
+        "글꼴"
+      ]
+    },
+    "wikt/key": {
+      "url": "https://en.wiktionary.org/wiki/key#English"
+    },
+    "wd/Q250": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q250.json",
+      "revision": 2582093251
+    },
+    "wikt-native/Ido/mashino": {
+      "url": "https://en.wiktionary.org/wiki/mashino#Ido",
+      "language": "io"
+    },
+    "wikt-native/Ido/simbolo": {
+      "url": "https://en.wiktionary.org/wiki/simbolo#Ido",
+      "language": "io"
+    },
+    "wikt/length": {
+      "url": "https://en.wiktionary.org/wiki/length#English"
+    },
+    "wikt-fr/40102092/2": {
+      "entry": "division",
+      "role": "나눗셈",
+      "translation_section": 2,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40102092"
+    },
+    "wikt-native/Ido/kontenajo": {
+      "url": "https://en.wiktionary.org/wiki/kontenajo#Ido",
+      "language": "io"
+    },
+    "wikt-native/Ido/larjeso": {
+      "url": "https://en.wiktionary.org/wiki/larjeso#Ido",
+      "language": "io"
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "wikt-native/Ido/fazo": {
+      "url": "https://en.wiktionary.org/wiki/fazo#Ido",
+      "language": "io"
+    },
+    "wikt-native/Ido/vorto": {
+      "url": "https://en.wiktionary.org/wiki/vorto#Ido",
+      "language": "io"
+    },
+    "ui/nautilus": {
+      "sha256": "cda3f3ef758c682259cec0be96bc6515c03ecd298b798073ad6f03b0faa7c710",
+      "url": "https://download.gnome.org/sources/nautilus/47/nautilus-47.6.tar.xz"
+    },
+    "ui/nautilus/7034d1f8cb1ea033": {
+      "component": "po",
+      "context": "",
+      "korean": "닫기(_C)",
+      "msgid": "_Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "wikt/action": {
+      "url": "https://en.wiktionary.org/wiki/action#English"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "ui/gtk/0e4d38536d49d9ad": {
+      "component": "po",
+      "context": "",
+      "korean": "명령행",
+      "msgid": "Command Line",
+      "roles": [
+        "명령줄"
+      ]
+    },
+    "wikt/mode": {
+      "url": "https://en.wiktionary.org/wiki/mode#English"
+    },
+    "wikt/list": {
+      "url": "https://en.wiktionary.org/wiki/list#English"
+    },
+    "wikt/documentation": {
+      "url": "https://en.wiktionary.org/wiki/documentation#English"
+    },
+    "ui/gtk/51c7679061863427": {
+      "component": "po",
+      "context": "",
+      "korean": "바꾸기(_R)",
+      "msgid": "_Replace",
+      "roles": [
+        "바꾸기"
+      ]
+    },
+    "wd/Q8799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q8799.json",
+      "revision": 2578747101
+    },
+    "wd/Q8805": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q8805.json",
+      "revision": 2576960840
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wikt-fr/39320838/0": {
+      "entry": "succès",
+      "role": "성공",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39320838"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "ui/nautilus/3e28ea53311746cb": {
+      "component": "po",
+      "context": "",
+      "korean": "소유자",
+      "msgid": "Owner",
+      "roles": [
+        "소유자"
+      ]
+    },
+    "wikt-native/Ido/quanteso": {
+      "url": "https://en.wiktionary.org/wiki/quanteso#Ido",
+      "language": "io"
+    },
+    "wikt/failure": {
+      "url": "https://en.wiktionary.org/wiki/failure#English"
+    },
+    "ui/nautilus/bfdc4be015b68425": {
+      "component": "po",
+      "context": "",
+      "korean": "연결(_C)",
+      "msgid": "_Connect",
+      "roles": [
+        "연결"
+      ]
+    },
+    "ui/nautilus/762bb841546f6657": {
+      "component": "po",
+      "context": "",
+      "korean": "열기(_O)",
+      "msgid": "_Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "wikt/example": {
+      "url": "https://en.wiktionary.org/wiki/example#English"
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "wikt-native/Ido/poziciono": {
+      "url": "https://en.wiktionary.org/wiki/poziciono#Ido",
+      "language": "io"
+    },
+    "wikt/data": {
+      "url": "https://en.wiktionary.org/wiki/data#English"
+    },
+    "wd/Q251": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q251.json",
+      "revision": 2582093256
+    },
+    "wikt-native/Ido/prefixo": {
+      "url": "https://en.wiktionary.org/wiki/prefixo#Ido",
+      "language": "io"
+    },
+    "wikt-native/Ido/informo": {
+      "url": "https://en.wiktionary.org/wiki/informo#Ido",
+      "language": "io"
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "wikt-fr/39815634/0": {
+      "entry": "définition",
+      "role": "정의",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39815634"
+    },
+    "wikt-native/Ido/speco": {
+      "url": "https://en.wiktionary.org/wiki/speco#Ido",
+      "language": "io"
+    },
+    "wikt-fr/39770912/0": {
+      "entry": "processeur",
+      "role": "중앙처리장치",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39770912"
+    },
+    "ui/nautilus/4efdc7308a32ade8": {
+      "component": "po",
+      "context": "",
+      "korean": "중지(_S)",
+      "msgid": "_Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "ui/gtk/14b30289393fb03b": {
+      "component": "po",
+      "context": "",
+      "korean": "지금(_N)",
+      "msgid": "_Now",
+      "roles": [
+        "지금"
+      ]
+    },
+    "wikt/difference": {
+      "url": "https://en.wiktionary.org/wiki/difference#English"
+    },
+    "wikt/window": {
+      "url": "https://en.wiktionary.org/wiki/window#English"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "wikt/operating system": {
+      "url": "https://en.wiktionary.org/wiki/operating%20system#English"
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "wikt/minimum": {
+      "url": "https://en.wiktionary.org/wiki/minimum#English"
+    },
+    "wikt-fr/39452463/2": {
+      "entry": "compilateur",
+      "role": "컴파일러",
+      "translation_section": 2,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39452463"
+    },
+    "wikt/code": {
+      "url": "https://en.wiktionary.org/wiki/code#English"
+    },
+    "ui/gtk/00d9ea57eea249ec": {
+      "component": "po",
+      "context": "",
+      "korean": "크기",
+      "msgid": "Size",
+      "roles": [
+        "크기"
+      ]
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "ui/gtk/beed4b8dd9c53e3d": {
+      "component": "po",
+      "context": "",
+      "korean": "파일시스템",
+      "msgid": "File System",
+      "roles": [
+        "파일체계"
+      ]
+    },
+    "wikt-fr/39923565/1": {
+      "entry": "pointeur",
+      "role": "포인터",
+      "translation_section": 1,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39923565"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/hardware": {
+      "url": "https://en.wiktionary.org/wiki/hardware#English"
+    },
+    "wikt/screen": {
+      "url": "https://en.wiktionary.org/wiki/screen#English"
+    },
+    "wd/Q355198": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q355198.json",
+      "revision": 2576862428
+    },
+    "wikt-fr/39794090/0": {
+      "entry": "rotation",
+      "role": "회전",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39794090"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_vorto",
+      "subject_role": "단어",
+      "attestation": [
+        "vorto",
+        "wikt-native/Ido",
+        {
+          "entry_language": "Ido",
+          "form": "vorto",
+          "language": "eo",
+          "relation": "borrowed"
+        }
+      ],
+      "sources": {
+        "wikt-native/Ido/vorto": {
+          "url": "https://en.wiktionary.org/wiki/vorto#Ido",
+          "language": "io"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Linguo",
+      "subject_role": "언어",
+      "attestation": [
+        "Linguo",
+        "mw/pagelang-language",
+        {
+          "entry_language_code": "io",
+          "form": "lingvo",
+          "language": "eo",
+          "relation": "borrowed"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

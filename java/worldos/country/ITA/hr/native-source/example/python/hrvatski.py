@@ -1,4 +1,4 @@
-"""vlastiti 커널의 Datoteka·통신·화면 호출과 hrvatski iznimka. 표준 이름은 이 연결부에서만 쓴다."""
+"""vlastiti 커널의 Datoteka·komuniciranje·Zaslon 호출과 hrvatski iznimka. 표준 이름은 이 연결부에서만 쓴다."""
 import jkoros as operacijski_sustav
 import sys as CLR
 
@@ -13,10 +13,10 @@ cijeli_broj = int
 다시시도오류 = 11
 
 class sustav_pogreška(OSError):
-    def __init__(자신, INDEX, 설명="operacijski_sustav 작업에 실패했습니다."):
-        super().__init__(INDEX, 설명)
+    def __init__(자신, INDEX, Opis="operacijski_sustav 작업에 실패했습니다."):
+        super().__init__(INDEX, Opis)
         자신.INDEX = INDEX
-        자신.설명 = 설명
+        자신.Opis = Opis
 
 def 운영호출(FUNCTION_VALUE, *Argumenti):
     try:
@@ -58,10 +58,10 @@ def Zatvori_mreža(sudionik):
 def Crtanje_pravokutnik(*Argumenti):
     return 운영호출(operacijski_sustav.rect, *Argumenti)
 
-def 화면크기():
+def veličina_zaslona():
     return 운영호출(operacijski_sustav.screen_size)
 
 def 그림기다리기():
     return 운영호출(operacijski_sustav.wait_key)
 
-밀리초 = operacijski_sustav.ticks_ms
+milisekunda = operacijski_sustav.ticks_ms

@@ -25,7 +25,7 @@ def ruith():
     해석기 = argparse.ArgumentParser(description=__doc__)
     해석기.add_argument('--resolution', choices=('640x480', '1280x720', '1920x1080'), default='640x480', help='SD 부팅 HDMI/프레임버퍼 atharraich_am_meud')
     dùmhlachd_bhreacaidh_VALUE = 해석기.parse_args().resolution
-    너비, 높이 = map(int, dùmhlachd_bhreacaidh_VALUE.split('x'))
+    leud, àirde = map(int, dùmhlachd_bhreacaidh_VALUE.split('x'))
     화면무리, 화면방식 = {'640x480': (2, 4), '1280x720': (1, 4), '1920x1080': (1, 16)}[dùmhlachd_bhreacaidh_VALUE]
     기초제어프로그램 = tilg_freumh / 'vendor/pi4-firmware.tar.gz'
     예상결과 = 기초제어프로그램.with_name(기초제어프로그램.name + '.sha256')
@@ -55,7 +55,7 @@ def ruith():
         shutil.copyfile(str(tilg_freumh / 'build/kernel8.img'), str(부팅경로 / 'kernel8.img'))
         roghainnean = (tilg_freumh / '부팅/config.txt').read_text()
         roghainnean = roghainnean.replace('hdmi_group=2', 'hdmi_group=' + str(화면무리)).replace('hdmi_mode=4', 'hdmi_mode=' + str(화면방식))
-        roghainnean = roghainnean.replace('framebuffer_width=640', 'framebuffer_width=' + str(너비)).replace('framebuffer_height=480', 'framebuffer_height=' + str(높이))
+        roghainnean = roghainnean.replace('framebuffer_width=640', 'framebuffer_width=' + str(leud)).replace('framebuffer_height=480', 'framebuffer_height=' + str(àirde))
         (부팅경로 / 'config.txt').write_text(roghainnean)
         shutil.copyfile(str(ceadachas), str(부팅경로 / 'LICENCE.broadcom'))
         shutil.copyfile(str(tilg_freumh / 'vendor/LICENSE.micropython'), str(부팅경로 / 'LICENSE.micropython'))
@@ -120,7 +120,7 @@ def ruith():
                     'gui': 'four resizable terminal windows and native Swing subset peers',
                     'terminal_resize': 'hover corner; hold left mouse button and drag; live shell/vi grid',
                     'java_gui_example': '/example/java/창예제.java; run: java 창예제',
-                    'framebuffer_resolution': [너비, 높이], 'framebuffer_format': 'RGB32',
+                    'framebuffer_resolution': [leud, àirde], 'framebuffer_format': 'RGB32',
                     'vi': 'EL0 vi command subset', 'cooperative_user_sessions': 4, 'full_swing': False,
                     'shell': 'directories, scripts, variables, sequential 16 KiB pipes, redirects',
                     'qemu_input': 'host VNC-to-UART bridge', 'native_usb_input': False,

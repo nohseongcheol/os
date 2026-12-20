@@ -37,19 +37,19 @@ public final class Меморија_Датотеки {
         ПАТЕКА[INDEX] = VALUE; return 0;
     }
     static int FIND_внес() {
-        for (int датотека_INDEX = 0; датотека_INDEX < датотека_COUNT; датотека_INDEX++) if (이름길이[датотека_INDEX] > 0 && 이름길이[датотека_INDEX] == 정규길이 && 접두(Име, датотека_INDEX * 64, 이름길이[датотека_INDEX], 정규, 정규길이)) return датотека_INDEX;
+        for (int датотека_INDEX = 0; датотека_INDEX < датотека_COUNT; датотека_INDEX++) if (이름길이[датотека_INDEX] > 0 && 이름길이[датотека_INDEX] == 정규길이 && Претставка(Име, датотека_INDEX * 64, 이름길이[датотека_INDEX], 정규, 정규길이)) return датотека_INDEX;
         return -1;
     }
-    public static int Отвори(int 플래그) {
-        if (патека_должина == 0 || (플래그 & ~0x6c3) != 0 || (플래그 & 3) == 3) return -22;
+    public static int Отвори(int Знаменца) {
+        if (патека_должина == 0 || (Знаменца & ~0x6c3) != 0 || (Знаменца & 3) == 3) return -22;
         for (int Loop_INDEX = 0; Loop_INDEX < патека_должина; Loop_INDEX++) if (ПАТЕКА[Loop_INDEX] == 0) return -22;
-        if ((플래그 & 0x200) != 0 && (플래그 & 3) == 0) return -22;
+        if ((Знаменца & 0x200) != 0 && (Знаменца & 3) == 0) return -22;
         int мерка = нормализирање_VALUE(); if (мерка < 0) return мерка;
         if (FIND_Именик(정규길이) >= 0) return -21;
         мерка = 부모확인(); if (мерка < 0) return мерка;
         int Датотека = FIND_внес();
-        if (Датотека >= 0 && (플래그 & 0xc0) == 0xc0) return -17;
-        if (Датотека < 0 && (플래그 & 0x40) == 0) return -2;
+        if (Датотека >= 0 && (Знаменца & 0xc0) == 0xc0) return -17;
+        if (Датотека < 0 && (Знаменца & 0x40) == 0) return -2;
         int 서술자 = -1;
         for (int Loop_INDEX = 0; Loop_INDEX < 16; Loop_INDEX++) if (사용[Loop_INDEX] == 0) { 서술자 = Loop_INDEX; break; }
         if (서술자 < 0) return -24;
@@ -60,8 +60,8 @@ public final class Меморија_Датотеки {
             for (int Loop_INDEX = 0; Loop_INDEX < 정규길이; Loop_INDEX++) Име[Датотека * 64 + Loop_INDEX] = 정규[Loop_INDEX];
             должина_VALUE[Датотека] = 0;
         }
-        if ((플래그 & 0x200) != 0) должина_VALUE[Датотека] = 0;
-        사용[서술자] = 1; цел[서술자] = Датотека; Позиција[서술자] = 0; метод_MODE[서술자] = 플래그;
+        if ((Знаменца & 0x200) != 0) должина_VALUE[Датотека] = 0;
+        사용[서술자] = 1; цел[서술자] = Датотека; Позиција[서술자] = 0; метод_MODE[서술자] = Знаменца;
         Референци_COUNT[Датотека]++;
         return 서술자 + 3;
     }
@@ -86,11 +86,11 @@ public final class Меморија_Датотеки {
         if (должина_VALUE[Датотека] < Позиција[отвор_внес]) должина_VALUE[Датотека] = Позиција[отвор_внес];
         return 1;
     }
-    public static int пребарај_позиционирање(int 서술자, int 거리, int Project_корен) {
+    public static int пребарај_позиционирање(int 서술자, int диста́нца, int Project_корен) {
         int отвор_внес = провери(서술자);
         if (отвор_внес < 0) return -9;
-        if (Project_корен < 0 || Project_корен > 2 || 거리 < -16384 || 거리 > 16384) return -22;
-        int 새위치 = 거리 + (Project_корен == 0 ? 0 : Project_корен == 1 ? Позиција[отвор_внес] : должина_VALUE[цел[отвор_внес]]);
+        if (Project_корен < 0 || Project_корен > 2 || диста́нца < -16384 || диста́нца > 16384) return -22;
+        int 새위치 = диста́нца + (Project_корен == 0 ? 0 : Project_корен == 1 ? Позиција[отвор_внес] : должина_VALUE[цел[отвор_внес]]);
         if (새위치 < 0 || 새위치 > 16384) return -22;
         Позиција[отвор_внес] = 새위치; return 새위치;
     }
@@ -133,7 +133,7 @@ public final class Меморија_Датотеки {
     public static int 공개파일크기(int INDEX) { return INDEX >= 0 && INDEX < датотека_COUNT ? должина_VALUE[INDEX] : -22; }
     static int[] 정규 = new int[64], 현재 = new int[64], Именик_име = new int[16 * 64], Именик_должина = new int[16];
     static int 정규길이, 현재길이;
-    static boolean 접두(int[] 이름들, int Изврши_2, int патека_VALUE, int[] предна_VALUE, int проред_патека) {
+    static boolean Претставка(int[] 이름들, int Изврши_2, int патека_VALUE, int[] предна_VALUE, int проред_патека) {
         if (патека_VALUE < проред_патека) return false;
         for (int Loop_INDEX = 0; Loop_INDEX < проред_патека; Loop_INDEX++) if (이름들[Изврши_2 + Loop_INDEX] != предна_VALUE[Loop_INDEX]) return false;
         return true;
@@ -160,7 +160,7 @@ public final class Меморија_Датотеки {
     }
     static int FIND_Именик(int внес_COUNT) {
         if (внес_COUNT == 0) return 0;
-        for (int Loop_INDEX = 1; Loop_INDEX < 16; Loop_INDEX++) if (Именик_должина[Loop_INDEX] == внес_COUNT && 접두(Именик_име, Loop_INDEX * 64, внес_COUNT, 정규, внес_COUNT)) return Loop_INDEX;
+        for (int Loop_INDEX = 1; Loop_INDEX < 16; Loop_INDEX++) if (Именик_должина[Loop_INDEX] == внес_COUNT && Претставка(Именик_име, Loop_INDEX * 64, внес_COUNT, 정규, внес_COUNT)) return Loop_INDEX;
         return -1;
     }
     static int 부모확인() {
@@ -189,12 +189,12 @@ public final class Меморија_Датотеки {
     public static int отстрани_Именик() {
         int 처리값 = нормализирање_VALUE(); if (처리값 < 0) return 처리값;
         int 폴더번호 = FIND_Именик(정규길이); if (폴더번호 < 0) return -2; if (폴더번호 == 0) return -16;
-        if (현재길이 == 정규길이 && 접두(현재, 0, 현재길이, 정규, 정규길이)) return -16;
+        if (현재길이 == 정규길이 && Претставка(현재, 0, 현재길이, 정규, 정규길이)) return -16;
         for (int Loop_INDEX = 0; Loop_INDEX < датотека_COUNT; Loop_INDEX++) {
-            if (이름길이[Loop_INDEX] > 정규길이 && 접두(Име, Loop_INDEX * 64, 이름길이[Loop_INDEX], 정규, 정규길이) && Име[Loop_INDEX * 64 + 정규길이] == '/') return -39;
+            if (이름길이[Loop_INDEX] > 정규길이 && Претставка(Име, Loop_INDEX * 64, 이름길이[Loop_INDEX], 정규, 정규길이) && Име[Loop_INDEX * 64 + 정규길이] == '/') return -39;
         }
         for (int Loop_INDEX = 0; Loop_INDEX < 16; Loop_INDEX++) {
-            if (Именик_должина[Loop_INDEX] > 정규길이 && 접두(Именик_име, Loop_INDEX * 64, Именик_должина[Loop_INDEX], 정규, 정규길이) && Именик_име[Loop_INDEX * 64 + 정규길이] == '/') return -39;
+            if (Именик_должина[Loop_INDEX] > 정규길이 && Претставка(Именик_име, Loop_INDEX * 64, Именик_должина[Loop_INDEX], 정규, 정규길이) && Именик_име[Loop_INDEX * 64 + 정규길이] == '/') return -39;
         }
         Именик_должина[폴더번호] = 0; return 0;
     }
@@ -208,27 +208,27 @@ public final class Меморија_Датотеки {
         이름길이[원본번호] = 정규길이; for (int Loop_INDEX = 0; Loop_INDEX < 정규길이; Loop_INDEX++) Име[원본번호 * 64 + Loop_INDEX] = 정규[Loop_INDEX]; return 0;
     }
     static int внес_Start(int[] податоци_низа, int 시작점, int внес_COUNT) {
-        if (!접두(податоци_низа, 시작점, внес_COUNT, 정규, 정규길이)) return -1;
+        if (!Претставка(податоци_низа, 시작점, внес_COUNT, 정규, 정규길이)) return -1;
         int Start_позиционирање = 정규길이;
         if (Start_позиционирање > 0) { if (внес_COUNT <= Start_позиционирање || податоци_низа[시작점 + Start_позиционирање] != '/') return -1; Start_позиционирање++; }
         if (внес_COUNT <= Start_позиционирање) return -1;
         for (int Loop_INDEX = Start_позиционирање; Loop_INDEX < внес_COUNT; Loop_INDEX++) if (податоци_низа[시작점 + Loop_INDEX] == '/') return -1;
         return Start_позиционирање;
     }
-    static void 현재쓰기() { 단말.문자('/'); for (int Loop_INDEX = 0; Loop_INDEX < 현재길이; Loop_INDEX++) табла.직렬쓰기(현재[Loop_INDEX]); }
+    static void 현재쓰기() { термина́л.문자('/'); for (int Loop_INDEX = 0; Loop_INDEX < 현재길이; Loop_INDEX++) табла.직렬쓰기(현재[Loop_INDEX]); }
     static int 경로목록() {
         int 처리값 = нормализирање_VALUE(); if (처리값 < 0) return 처리값;
         int датотека_цел = FIND_внес();
-        if (датотека_цел >= 0) { for (int Loop_INDEX = 0; Loop_INDEX < 정규길이; Loop_INDEX++) табла.직렬쓰기(정규[Loop_INDEX]); 단말.Запиши("  "); 단말.수(должина_VALUE[датотека_цел]); 단말.Запиши("бајт_VALUE(주기억 Датотека)\n"); return 0; }
+        if (датотека_цел >= 0) { for (int Loop_INDEX = 0; Loop_INDEX < 정규길이; Loop_INDEX++) табла.직렬쓰기(정규[Loop_INDEX]); термина́л.Запиши("  "); термина́л.수(должина_VALUE[датотека_цел]); термина́л.Запиши("бајт_VALUE(주기억 Датотека)\n"); return 0; }
         if (FIND_Именик(정규길이) < 0) return -2;
         for (int 뒷값 = 1; 뒷값 < 16; 뒷값++) if (Именик_должина[뒷값] > 0) {
             int Start_позиционирање = внес_Start(Именик_име, 뒷값 * 64, Именик_должина[뒷값]); if (Start_позиционирање < 0) continue;
-            for (int Loop_INDEX = Start_позиционирање; Loop_INDEX < Именик_должина[뒷값]; Loop_INDEX++) табла.직렬쓰기(Именик_име[뒷값 * 64 + Loop_INDEX]); 단말.Запиши("/\n");
+            for (int Loop_INDEX = Start_позиционирање; Loop_INDEX < Именик_должина[뒷값]; Loop_INDEX++) табла.직렬쓰기(Именик_име[뒷값 * 64 + Loop_INDEX]); термина́л.Запиши("/\n");
         }
         for (int датотека_INDEX = 0; датотека_INDEX < датотека_COUNT; датотека_INDEX++) if (이름길이[датотека_INDEX] > 0) {
             int Start_позиционирање = внес_Start(Име, датотека_INDEX * 64, 이름길이[датотека_INDEX]); if (Start_позиционирање < 0) continue;
             for (int Loop_INDEX = Start_позиционирање; Loop_INDEX < 이름길이[датотека_INDEX]; Loop_INDEX++) табла.직렬쓰기(Име[датотека_INDEX * 64 + Loop_INDEX]);
-            단말.Запиши("  "); 단말.수(должина_VALUE[датотека_INDEX]); 단말.Запиши("бајт_VALUE(주기억 Датотека)\n");
+            термина́л.Запиши("  "); термина́л.수(должина_VALUE[датотека_INDEX]); термина́л.Запиши("бајт_VALUE(주기억 Датотека)\n");
         }
         return 0;
     }

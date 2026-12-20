@@ -2,7 +2,7 @@
 /** COM1 직렬 출력과 VGA 80x25 문자 화면. 한글은 직렬 단말에 UTF-8로 출력한다. */
 public final class 문자단말 {
     static int 칸 = 0;
-    static int 색 = 7;
+    static int ᐊᒥᐊᑦ = 7;
 
     static void Parnalli() {
         sunakkutaaq_atuutilik.입출력바이트쓰기(0x3f9, 0);
@@ -24,7 +24,7 @@ public final class 문자단말 {
     static void 지우기() {
         for (int nalunaiqsimavik = 0; nalunaiqsimavik < 2000; nalunaiqsimavik++) {
             sunakkutaaq_atuutilik.titiraq_puigujjaikkut(0xb8000 + nalunaiqsimavik * 2, 32);
-            sunakkutaaq_atuutilik.titiraq_puigujjaikkut(0xb8001 + nalunaiqsimavik * 2, 색);
+            sunakkutaaq_atuutilik.titiraq_puigujjaikkut(0xb8001 + nalunaiqsimavik * 2, ᐊᒥᐊᑦ);
         }
         칸 = 0;
         pigiarut_atuutilik();
@@ -48,7 +48,7 @@ public final class 문자단말 {
             }
         } else {
             sunakkutaaq_atuutilik.titiraq_puigujjaikkut(0xb8000 + 칸 * 2, atuutilik < 128 ? atuutilik : '?');
-            sunakkutaaq_atuutilik.titiraq_puigujjaikkut(0xb8001 + 칸 * 2, 색);
+            sunakkutaaq_atuutilik.titiraq_puigujjaikkut(0xb8001 + 칸 * 2, ᐊᒥᐊᑦ);
             칸++;
         }
         if (칸 >= 2000) {
@@ -56,7 +56,7 @@ public final class 문자단말 {
                 sunakkutaaq_atuutilik.titiraq_puigujjaikkut(0xb8000 + nalunaiqsimavik, sunakkutaaq_atuutilik.기억읽기(0xb80a0 + nalunaiqsimavik));
             for (int nalunaiqsimavik = 1920; nalunaiqsimavik < 2000; nalunaiqsimavik++) {
                 sunakkutaaq_atuutilik.titiraq_puigujjaikkut(0xb8000 + nalunaiqsimavik * 2, 32);
-                sunakkutaaq_atuutilik.titiraq_puigujjaikkut(0xb8001 + nalunaiqsimavik * 2, 색);
+                sunakkutaaq_atuutilik.titiraq_puigujjaikkut(0xb8001 + nalunaiqsimavik * 2, ᐊᒥᐊᑦ);
             }
             칸 = 1920;
         }

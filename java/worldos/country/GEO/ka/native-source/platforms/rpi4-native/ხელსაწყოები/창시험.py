@@ -34,7 +34,7 @@ def გაშვება():
             기다리기(b'jkoros-native> ',0)
             გარემო('terminal');სახელური_მოვლენა(.3)
             გარემო('mkdir first; cd first; export NAME=one')
-            გაგზავნა('vi 첫째.py\n'.encode(),b'NORMAL')
+            გაგზავნა('vi პირველი.py\n'.encode(),b'NORMAL')
             გაგზავნა('i값 = 21\nprint(მნიშვნელობა * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             დასასრული_ოფსეტი=time.monotonic()+3
@@ -42,22 +42,22 @@ def გაშვება():
             გაგზავნა(მალსახმობი_მნიშვნელობა(1),b'TERMINAL FOCUS 2');სახელური_მოვლენა(.2)
             assert b'/\r\n' in გარემო('pwd')
             გარემო('export NAME=two')
-            გაგზავნა('vi 둘째.txt\n'.encode(),b'NORMAL')
+            გაგზავნა('vi მეორე.txt\n'.encode(),b'NORMAL')
             გაგზავნა('i두 번째 ფანჯარა\n'.encode(),b'INSERT')
             გაგზავნა(დაწკაპუნება_ღილაკი(180,12),b'TERMINAL FOCUS 1');სახელური_მოვლენა(.2)
             ბრძანება_რეჟიმი();გაგზავნა(b':wq\r')
             assert b'one:/first' in გარემო('echo "$NAME:$PWD"')
-            assert 'მნიშვნელობა = 21\r\nprint(მნიშვნელობა * 2)'.encode() in გარემო('cat 첫째.py')
-            გაზომვა=გარემო('python 첫째.py');assert b'42\r\n' in გაზომვა,გაზომვა
+            assert 'მნიშვნელობა = 21\r\nprint(მნიშვნელობა * 2)'.encode() in გარემო('cat პირველი.py')
+            გაზომვა=გარემო('python პირველი.py');assert b'42\r\n' in გაზომვა,გაზომვა
             # Close the first shell with its actual title-bar X; second editor resumes.
             გაგზავნა(დაწკაპუნება_ღილაკი(560,63),b'TERMINAL FOCUS 2');სახელური_მოვლენა(.2)
             ბრძანება_რეჟიმი();გაგზავნა(b':wq\r')
             assert b'two:/' in გარემო('echo "$NAME:$PWD"')
-            assert '두 번째 ფანჯარა'.encode() in გარემო('cat 둘째.txt')
+            assert '두 번째 ფანჯარა'.encode() in გარემო('cat მეორე.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            გაგზავნა('vi 둘째.txt\n'.encode(),b'NORMAL');გაგზავნა(b'xu',b'NORMAL')
+            გაგზავნა('vi მეორე.txt\n'.encode(),b'NORMAL');გაგზავნა(b'xu',b'NORMAL')
             გაგზავნა(b'iX',b'INSERT');ბრძანება_რეჟიმი();გაგზავნა(b':q\r',b'Unsaved')
-            გაგზავნა(b':q!\r');assert '두 번째 ფანჯარა'.encode() in გარემო('cat 둘째.txt')
+            გაგზავნა(b':q!\r');assert '두 번째 ფანჯარა'.encode() in გარემო('cat მეორე.txt')
             გაგზავნა(მალსახმობი_მნიშვნელობა(1),b'TERMINAL FOCUS 1');სახელური_მოვლენა(.2)
             გაგზავნა(მალსახმობი_მნიშვნელობა(1),b'TERMINAL FOCUS 3');სახელური_მოვლენა(.2)
             გაგზავნა(მალსახმობი_მნიშვნელობა(1),b'TERMINAL FOCUS 4');სახელური_მოვლენა(.2)

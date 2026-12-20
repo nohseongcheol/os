@@ -43,7 +43,7 @@ public final class 체계호출 {
         }
         if (번호 == 2) return 실행관리.인수수;
         if (번호 == 3) return 가 >= 0 && 가 < 실행관리.인수수 ? 실행관리.인수주소[가] : 0;
-        if (번호 == 10) return 통신망.열기(가);
+        if (번호 == 10) return 통신망.ziezula(가);
         if (번호 == 11) {
             int 길이 = 배열길이(라);
             if (길이 < 0) return 길이;
@@ -59,7 +59,7 @@ public final class 체계호출 {
             if (결과 >= 0) for (int 위치 = 0; 위치 < 결과; 위치++) 실행관리.수쓰기(나 + 4 + 위치 * 4, 임시자료[위치]);
             return 결과;
         }
-        if (번호 == 13) return 통신망.닫기(가);
+        if (번호 == 13) return 통신망.kanga(가);
         if (번호 == 14) return 통신망.내주소;
         if (번호 == 15) return 통신망.상대주소(가);
         if (번호 == 16) return 통신망.상대접속번호(가);
@@ -78,18 +78,18 @@ public final class 체계호출 {
             }
             if (!주기억파일체계.이름검사(주기억파일체계.mbiekolo, 길이)) return -22;
             if (번호 == 20) {
-                int 파일 = 주기억파일체계.찾기(주기억파일체계.mbiekolo, 길이);
-                if (파일 < 0) return 파일;
-                int 크기 = 주기억파일체계.크기들[파일];
-                if (크기 > 자료크기) return -90;
-                int 주소 = 장치.파일기억() + 파일 * 주기억파일체계.최대크기;
-                for (int 수 = 0; 수 < 크기; 수++) 실행관리.수쓰기(나 + 4 + 수 * 4, 장치.기억읽기(주소 + 수));
-                return 크기;
+                int kilala = 주기억파일체계.찾기(주기억파일체계.mbiekolo, 길이);
+                if (kilala < 0) return kilala;
+                int deezolo = 주기억파일체계.크기들[kilala];
+                if (deezolo > 자료크기) return -90;
+                int 주소 = 장치.파일기억() + kilala * 주기억파일체계.최대크기;
+                for (int 수 = 0; 수 < deezolo; 수++) 실행관리.수쓰기(나 + 4 + 수 * 4, 장치.기억읽기(주소 + 수));
+                return deezolo;
             }
             if (다 < 0 || 다 > 자료크기) return -22;
             if (다 > 주기억파일체계.최대크기) return -90;
-            for (int 수 = 0; 수 < 다; 수++) 주기억파일체계.편집[수] = 실행관리.수(나 + 4 + 수 * 4) & 255;
-            return 주기억파일체계.저장(주기억파일체계.mbiekolo, 길이, 주기억파일체계.편집, 다);
+            for (int 수 = 0; 수 < 다; 수++) 주기억파일체계.sobulula[수] = 실행관리.수(나 + 4 + 수 * 4) & 255;
+            return 주기억파일체계.저장(주기억파일체계.mbiekolo, 길이, 주기억파일체계.sobulula, 다);
         }
         return -38;
     }

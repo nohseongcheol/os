@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""radice_del_repository 전체의 nativo 원문을 목록화한다. esterno_VALORE/generare 코드는 세기 전에 제외한다."""
+"""radice_del_repository 전체의 nativo 원문을 목록화한다. esterno_VALORE/generare 코드는 valoreDelConteggio 전에 제외한다."""
 import ast
 import hashlib
 import json
@@ -10,32 +10,32 @@ azione_radice = Path(__file__).resolve().parents[1]
 radice_del_repository = azione_radice.parents[1]
 
 def avvia():
-    제외 = {'build', 'dist', 'vendor', '.git', '.vbox', '__pycache__', '.venv'}
+    escludiValore = {'build', 'dist', 'vendor', '.git', '.vbox', '__pycache__', '.venv'}
     LOG_riga = []
-    for elenco_VALORE, 하위들, 파일들 in os.walk(str(radice_del_repository)):
-        하위들[:] = sorted(Nome for Nome in 하위들 if Nome not in 제외)
-        for Nome in sorted(파일들):
+    for elenco_VALORE, elencoDeiDiscendenti, vociDeiFile in os.walk(str(radice_del_repository)):
+        elencoDeiDiscendenti[:] = sorted(Nome for Nome in elencoDeiDiscendenti if Nome not in escludiValore)
+        for Nome in sorted(vociDeiFile):
             percorso = Path(elenco_VALORE)/Nome
             if percorso.suffix not in ('.java', '.c', '.h', '.cpp', '.py'): continue
             dati = percorso.read_bytes()
             voce_VALORE = {'path': str(percorso.relative_to(radice_del_repository)), 'sha256': hashlib.sha256(dati).hexdigest(),
                   'ascii_filename': all(ord(carattere_VALORE)<128 for carattere_VALORE in percorso.stem)}
             if percorso.suffix == '.py':
-                남은선언 = []
+                dichiarazioniRimanenti = []
                 try:
                     for nodo_VALORE in ast.walk(ast.parse(dati.decode('utf-8-sig'))):
-                        낱말 = ''
-                        if isinstance(nodo_VALORE, (ast.FunctionDef, ast.ClassDef)): 낱말 = nodo_VALORE.name
-                        elif isinstance(nodo_VALORE, ast.arg): 낱말 = nodo_VALORE.arg
-                        elif isinstance(nodo_VALORE, ast.Name) and isinstance(nodo_VALORE.ctx, ast.Store): 낱말 = nodo_VALORE.id
-                        if 낱말 and all(ord(carattere_VALORE)<128 for carattere_VALORE in 낱말) and 낱말 != '_' and not 낱말.startswith('__'):
-                            남은선언.append({'name': 낱말, 'line': nodo_VALORE.lineno})
-                    voce_VALORE['ascii_python_declarations'] = 남은선언
+                        elementoLessicale = ''
+                        if isinstance(nodo_VALORE, (ast.FunctionDef, ast.ClassDef)): elementoLessicale = nodo_VALORE.name
+                        elif isinstance(nodo_VALORE, ast.arg): elementoLessicale = nodo_VALORE.arg
+                        elif isinstance(nodo_VALORE, ast.Name) and isinstance(nodo_VALORE.ctx, ast.Store): elementoLessicale = nodo_VALORE.id
+                        if elementoLessicale and all(ord(carattere_VALORE)<128 for carattere_VALORE in elementoLessicale) and elementoLessicale != '_' and not elementoLessicale.startswith('__'):
+                            dichiarazioniRimanenti.append({'name': elementoLessicale, 'line': nodo_VALORE.lineno})
+                    voce_VALORE['ascii_python_declarations'] = dichiarazioniRimanenti
                 except (SyntaxError, UnicodeError) as errore:
                     voce_VALORE['parse_error'] = str(errore)
             LOG_riga.append(voce_VALORE)
     risultato = {'scope': 'first-party Java/C/C++/Python, entire jkoros repository',
-          'excluded_directory_names': sorted(제외), 'files': LOG_riga,
+          'excluded_directory_names': sorted(escludiValore), 'files': LOG_riga,
           'file_count': len(LOG_riga), 'ascii_filename_count': sum(voce_VALORE['ascii_filename'] for voce_VALORE in LOG_riga),
           'python_files_with_ascii_declarations': sum(bool(voce_VALORE.get('ascii_python_declarations')) for voce_VALORE in LOG_riga),
           'all_repository_identifiers_korean': False,

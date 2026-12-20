@@ -46,14 +46,14 @@ int پيوستول_جال(int 종단, const struct 통신주소 *پته, 통신�
 int 통신연결기다리기(int 종단, int 대기수);
 int 통신연결받기(int 종단, struct 통신주소 *پته, 통신주소길이형 *اوږدوالى_ارزښت);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
+int pk_connect(int fd, const struct pk_sockaddr *پته, pk_socklen_t اوږدوالى_ارزښت);
 int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_accept(int fd, struct pk_sockaddr *پته, pk_socklen_t *اوږدوالى_ارزښت);
+int pk_socket(int domain, int type, int لېږدول_باندره);
+int pk_bind(int fd, const struct pk_sockaddr *پته, pk_socklen_t اوږدوالى_ارزښت);
+intptr_t pk_sendto(int fd, const void *اومتوک, size_t count, int امستنې, const struct pk_sockaddr *پته, pk_socklen_t اوږدوالى_ارزښت);
+intptr_t pk_recvfrom(int fd, void *اومتوک, size_t count, int امستنې, struct pk_sockaddr *پته, pk_socklen_t *اوږدوالى_ارزښت);
+int pk_getsockname(int fd, struct pk_sockaddr *پته, pk_socklen_t *اوږدوالى_ارزښت);
 #ifdef __cplusplus
 }
 #endif

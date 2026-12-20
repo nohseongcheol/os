@@ -1,4 +1,4 @@
-#include "파일규약.h"
+#include "파일호출규약.h"
 class 문서관리 {
     int 번호;
 public:

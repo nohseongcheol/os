@@ -82,7 +82,7 @@ static struct {
     unsigned char 받기[고리개수][бафер_подесити_величину];
     unsigned char послати[고리개수][бафер_подесити_величину];
     uint16_t 소비, 생산;
-    int 물리주소, Припремити, 속도;
+    int 물리주소, Припремити, брзина;
     uint32_t 집계[5];
     uintptr_t потврдити_Даље_ставка;
 } ожичен_вриједност __attribute__((aligned(64)));
@@ -191,8 +191,8 @@ int 유선장치있음(void) {
 err_t Припремити_ожичен_Мрежа(struct netif *уређај_вриједност) {
     unsigned char адреса[6];
     if (!유선장치있음() || !Табла_рачунар_адреса(адреса) || (адреса[0] & 1)) return ERR_IF;
-    unsigned 합 = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) 합 |= адреса[순번];
-    if (!합) return ERR_IF;
+    unsigned Збир = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) Збир |= адреса[순번];
+    if (!Збир) return ERR_IF;
     memset(&ожичен_вриједност, 0, sizeof(ожичен_вриједност));
     유선저장기(GENET_INTRL2_CPU_SET_MASK) = UINT32_MAX;
     유선저장기(GENET_RX_DMA_CTRL) = 유선저장기(GENET_TX_DMA_CTRL) = 0;
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *уређај_вриједност) {
         물리읽기(BRGPHY_MII_BMSR);
         int стање_вриједност = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned метода_мод = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = метода_мод == 7 ? 1000 : метода_мод == 5 ? 100 : метода_мод == 2 ? 10 : 0;
-        ожичен_вриједност.속도 = стање_вриједност >= 0 && (стање_вриједност & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (ожичен_вриједност.속도) {
+        int брзина = метода_мод == 7 ? 1000 : метода_мод == 5 ? 100 : метода_мод == 2 ? 10 : 0;
+        ожичен_вриједност.брзина = стање_вриједност >= 0 && (стање_вриједност & BRGPHY_BMSR_LINK) ? брзина : 0;
+        if (ожичен_вриједност.брзина) {
             uint32_t Поставке = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             Поставке &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = Поставке | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             Поставке = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = Поставке | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = Поставке | (брзина == 1000 ? GENET_UMAC_CMD_SPEED_1000 : брзина == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(уређај_вриједност)) netif_set_link_up(уређај_вриједност);
         } else if (netif_is_link_up(уређај_вриједност)) netif_set_link_down(уређај_вриједност);
     }
@@ -268,5 +268,5 @@ void 유선망살피기(struct netif *уређај_вриједност) {
     }
 }
 uint32_t 유선망집계(unsigned унос_вриједност) {
-    return унос_вриједност < 5 ? ожичен_вриједност.집계[унос_вриједност] : унос_вриједност == 5 ? ожичен_вриједност.속도 : унос_вриједност == 6 ? ожичен_вриједност.Припремити : 0;
+    return унос_вриједност < 5 ? ожичен_вриједност.집계[унос_вриједност] : унос_вриједност == 5 ? ожичен_вриједност.брзина : унос_вриједност == 6 ? ожичен_вриједност.Припремити : 0;
 }

@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define креирати_фајл open
-#define Направи_фајл creat
-#define 파일자료읽기 read
-#define писати_фајл_подаци write
-#define затварање_фајл close
-#define тражити_фајл lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define уклонити_фајл_унос_име unlink
-#define скуп_фајл_дужина ftruncate
-#define 파일저장확정 fsync
-#define 파일상태읽기 fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int креирати_фајл(const char *фајл_унос_име, int креирати_Поставке, ...);
+int Направи_фајл(const char *фајл_унос_име, mode_t 허가);
+ssize_t 파일자료읽기(int 파일서술자, void *подаци, size_t 바이트수);
+ssize_t писати_фајл_подаци(int 파일서술자, const void *подаци, size_t 바이트수);
+int затварање_фајл(int 파일서술자);
+off_t тражити_фајл(int 파일서술자, off_t Помак_вриједност, int пројектовати_корен);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int уклонити_фајл_унос_име(const char *фајл_унос_име);
+int скуп_фајл_дужина(int 파일서술자, off_t 바이트수);
+int 파일저장확정(int 파일서술자);
+int 파일상태읽기(int 파일서술자, struct stat *стање_вриједност);
+int 파일서술자제어(int 파일서술자, int Наредба, ...);
+#ifdef __cplusplus
+}
+#endif
 #define само_за_читање_вриједност O_RDONLY
 #define 쓰기전용 O_WRONLY
 #define за_читање_писање O_RDWR

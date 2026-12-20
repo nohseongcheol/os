@@ -24,7 +24,7 @@ def sortu_sare(erro_bide_izen, 시언어번역기, artxibo_tresna, konfigurazio_
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(출력결과)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        exekutatu_komando([artxibo_tresna, 'rcs', 새라이브러리] + helburu_Fitxategiak)
-        새라이브러리.replace(liburutegi)
+        Liburutegi_berria=Path(임시경로)/'libnetwork.a'
+        exekutatu_komando([artxibo_tresna, 'rcs', Liburutegi_berria] + helburu_Fitxategiak)
+        Liburutegi_berria.replace(liburutegi)
     return liburutegi

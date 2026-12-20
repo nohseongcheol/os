@@ -50,10 +50,10 @@ def 모의기계():
 def 해상도읽기(Tekst):
     if not re.fullmatch(r'[0-9]{3,4}x[0-9]{3,4}', Tekst):
         raise argparse.ArgumentTypeError('opløsning_VÆRDI format_VÆRDI: 1920x1080')
-    너비, 높이 = map(int, Tekst.split('x'))
-    if not (640 <= 너비 <= 1920 and 480 <= 높이 <= 1080):
-        raise argparse.ArgumentTypeError('støtte_VÆRDI klippe: 너비 640~1920, 높이 480~1080')
-    return 너비, 높이
+    bredde, højde = map(int, Tekst.split('x'))
+    if not (640 <= bredde <= 1920 and 480 <= højde <= 1080):
+        raise argparse.ArgumentTypeError('støtte_VÆRDI klippe: bredde 640~1920, højde 480~1080')
+    return bredde, højde
 
 
 def Kommando(opløsning_VÆRDI=(640, 480)):
@@ -61,10 +61,10 @@ def Kommando(opløsning_VÆRDI=(640, 480)):
     지원목록 = subprocess.check_output(Baggrund_VÆRDI + ['-machine', 'help'], universal_newlines=True)
     if 'raspi4b ' not in 지원목록:
         raise SystemExit('이 QEMU는 raspi4b를 지원하지 않습니다. 최신 QEMU 경로를 QEMU_AARCH64로 지정하세요.')
-    너비, 높이 = 해상도읽기('{}x{}'.format(*opløsning_VÆRDI))
+    bredde, højde = 해상도읽기('{}x{}'.format(*opløsning_VÆRDI))
     return Baggrund_VÆRDI + ['-M', 'raspi4b', '-smp', '4', '-m', '2G',
-                   '-global', 'bcm2835-fb.xres=' + str(너비),
-                   '-global', 'bcm2835-fb.yres=' + str(높이), '-kernel',
+                   '-global', 'bcm2835-fb.xres=' + str(bredde),
+                   '-global', 'bcm2835-fb.yres=' + str(højde), '-kernel',
                    str(To_do_rod / 'build/kernel8.img'), '-no-reboot'] + 원격난수인수()
 
 

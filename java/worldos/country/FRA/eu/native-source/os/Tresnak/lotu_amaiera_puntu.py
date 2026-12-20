@@ -11,7 +11,7 @@ def lotu_amaiera_puntu():
     analizatu_balio.add_argument('files', nargs='+', help='Izena=ELF경로')
     parametro_arg = analizatu_balio.parse_args()
     if len(parametro_arg.files) > 32:
-        analizatu_balio.error('aplik_f5044b9b 최대 32개')
+        analizatu_balio.error('aplik_f5044b9b Gehienekoa 32개')
     항목들 = []
     이름들 = set()
     for sarrera_balio in parametro_arg.files:

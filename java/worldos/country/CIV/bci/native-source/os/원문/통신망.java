@@ -11,13 +11,13 @@ public final class 통신망 {
 
     static int 수16(int[] 틀, int 위치) { return (틀[위치] << 8) | 틀[위치 + 1]; }
     static int 수32(int[] 틀, int 위치) { return (수16(틀, 위치) << 16) | 수16(틀, 위치 + 2); }
-    static void 넣기16(int[] 틀, int 위치, int 값) { 틀[위치] = (값 >>> 8) & 255; 틀[위치 + 1] = 값 & 255; }
-    static void 넣기32(int[] 틀, int 위치, int 값) { 넣기16(틀, 위치, 값 >>> 16); 넣기16(틀, 위치 + 2, 값); }
-    static int 합(int[] 틀, int 시작, int 길이, int 값) {
+    static void 넣기16(int[] 틀, int 위치, int I_noun_ndè) { 틀[위치] = (I_noun_ndè >>> 8) & 255; 틀[위치 + 1] = I_noun_ndè & 255; }
+    static void 넣기32(int[] 틀, int 위치, int I_noun_ndè) { 넣기16(틀, 위치, I_noun_ndè >>> 16); 넣기16(틀, 위치 + 2, I_noun_ndè); }
+    static int 합(int[] 틀, int 시작, int 길이, int I_noun_ndè) {
         for (int 번호 = 0; 번호 < 길이; 번호 += 2)
-            값 += (틀[시작 + 번호] << 8) | (번호 + 1 < 길이 ? 틀[시작 + 번호 + 1] : 0);
-        while ((값 >>> 16) != 0) 값 = (값 & 65535) + (값 >>> 16);
-        return 값;
+            I_noun_ndè += (틀[시작 + 번호] << 8) | (번호 + 1 < 길이 ? 틀[시작 + 번호 + 1] : 0);
+        while ((I_noun_ndè >>> 16) != 0) I_noun_ndè = (I_noun_ndè & 65535) + (I_noun_ndè >>> 16);
+        return I_noun_ndè;
     }
     static int 가상머리합(int 출발, int 도착, int 길이) {
         return (출발 >>> 16) + (출발 & 65535) + (도착 >>> 16) + (도착 & 65535) + 17 + 길이;

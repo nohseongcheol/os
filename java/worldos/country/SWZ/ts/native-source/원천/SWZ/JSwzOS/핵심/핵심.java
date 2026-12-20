@@ -3,7 +3,7 @@ package SWZ.JSwzOS.핵심;
 
 import SWZ.JSwzOS.기억공간.기억공간관리자;
 import SWZ.JSwzOS.기억공간.쪽관리자;
-import SWZ.JSwzOS.입력.입력관리자;
+import SWZ.JSwzOS.Xinghenisiwa.입력관리자;
 import SWZ.JSwzOS.작업.과정;
 import SWZ.JSwzOS.작업.배정기;
 import SWZ.JSwzOS.체계호출.체계호출;

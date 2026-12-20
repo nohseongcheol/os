@@ -1,6 +1,6 @@
 # jkoros posix-kor
 
-**자체 ARM64 Java 커널용 C++ कनॅक्ट**은 [arm64-native](arm64-native/README_eb81d7d9.md)에 있다. कर्नेल_मोल 내부 직접 फायल 호출과 EL0 उपेगकर्तो 프로그램의 फायल/UDP 루프백 SVC 호출을 별도 라이브러리로 제공한다. 아래 i386 लायब्ररी 및 ARM64 Linux libc와는 लक्ष्य·ABI가 다르다.
+**자체 ARM64 Java 커널용 C++ कनॅक्ट**은 [arm64-native](arm64-native/README_eb81d7d9.md)에 있다. कर्नेल_मोल 내부 직접 फायल 호출과 EL0 उपेगकर्तो 프로그램의 फायल/UDP 루프백 SVC 호출을 별도 라이브러리로 제공한다. तळ i386 लायब्ररी 및 ARM64 Linux libc와는 लक्ष्य·ABI가 다르다.
 
 자체 jkoros 커널에서 실행되는 i386 C 라이브러리와 한국어 API다. येजमान libc를 연결하지 않고 `int 0x80`으로 प्रत्यक्ष_डेटा 커널의 파일서술자·단말·UDP·Store_मोल 계층을 호출한다. `लिगसी_स्त्रोत/`의 येजमान JVM 모형과 별개다.
 
@@ -59,10 +59,10 @@ int main(int 인수개수, char **युक्तीवाद_सुची) {
 | क्लिप | 구현 | 현재 제한 |
 |---|---|---|
 | फायल | open/creat/read/write/close/lseek/unlink/ftruncate/fstat/fsync | 루트의 단일 नांव, ASCII 63바이트, 8개 फायल, 파일당 16KiB |
-| 서술자 | dup/dup2, F_DUPFD/F_DUPFD_CLOEXEC/F_GETFD/F_SETFD/F_GETFL/F_SETFL | प्रक्रिया_मोल 하나, 최대 32개; 잠금·exec 미구현 |
+| 서술자 | dup/dup2, F_DUPFD/F_DUPFD_CLOEXEC/F_GETFD/F_SETFD/F_GETFL/F_SETFL | प्रक्रिया_मोल एक, कमाल 32개; 잠금·exec 미구현 |
 | I_O मांडावळी | O_RDONLY/O_WRONLY/O_RDWR/O_CREAT/O_EXCL/O_TRUNC/O_APPEND/O_NONBLOCK/O_CLOEXEC | 그 밖의 비트는 ENOTSUP; प्रत्यक्ष_डेटा उपेगकर्तो·그룹 ऍक्सॅस_प्रवेश अनुमती_मोल 검사는 없음 |
-| 표준 단말 | 0 읽기, 1·2 बरोवचें, बायट_मोल एकक_मोल 입력 | टर्मिनल संपादन_करचें_मोल·termios·시그널 없음, 한글 फाँट_मोल/입력기 없음 |
-| UDP | socket/bind/sendto/recvfrom/getsockname, SO_RCVTIMEO | IPv4 UDP만, 묶인 종단점 4개, 전문당 1,024바이트, 수신 대기 मांडावळी 최대 2초 |
+| 표준 단말 | 0 읽기, 1·2 बरोवचें, बायट_मोल एकक_मोल आदान | टर्मिनल संपादन_करचें_मोल·termios·시그널 없음, 한글 फाँट_मोल/입력기 없음 |
+| UDP | socket/bind/sendto/recvfrom/getsockname, SO_RCVTIMEO | IPv4 UDP만, 묶인 종단점 4개, 전문당 1,024바이트, 수신 대기 मांडावळी कमाल 2초 |
 | नामो | htons/ntohs/htonl/ntohl/inet_pton/inet_ntop | IPv4 अंक_मोल 주소만; DNS/IPv6 없음 |
 | 작은 C तेंको_मोल | strlen/strcmp/memcpy/memset/memcmp/puts/putchar | 전체 libc·stdio FILE·malloc 없음 |
 | Store_मोल | JKSTORE1 전용 IDE Store_मोल, 두 보존본과 검사합 | FAT/ext फायल_प्रणाली·디렉터리·하드 링크·심볼릭 링크 없음 |
@@ -82,6 +82,6 @@ UDP는 QEMU RTL8139의 प्रत्यक्ष_डेटा येजमा�
 
 `fsync`와 `sync`는 이름이 남아 있는 모든 파일의 현재 상태를 저장한다. 반대편 보존본을 무효화한 फाटीं_मोल फायल 표와 자료를 쓰고 ATA 캐시 비우기를 실행한다. 마지막에 세대 번호와 FNV-1a 검사합을 가진 완료 머리를 기록하고 다시 캐시를 비운다. 부팅 시 검사합과 표가 유효한 가장 हालीं_मोल 세대를 선택한다. 검사합은 우발적인 손상을 FIND_प्रवेश 위한 것이며 암호학적 무결성 검증은 아니다. प्रत्यक्ष_डेटा मोबायल_मोल 전원 차단 시험은 하지 않았다.
 
-복원된 फायल 목록은 부팅 이미지의 डिफॉल्ट_मोल 예제/`JAVA_FILES` 목록을 대체한다. 새 예제를 이미지에 추가해도 기존 Store_मोल 매체를 연결하면 저장된 목록이 우선한다. 동기화하지 않은 변경은 재부팅 후 사라진다.
+복원된 फायल 목록은 부팅 이미지의 डिफॉल्ट_मोल देख/`JAVA_FILES` 목록을 대체한다. 새 예제를 이미지에 추가해도 기존 Store_मोल 매체를 연결하면 저장된 목록이 우선한다. 동기화하지 않은 변경은 재부팅 후 사라진다.
 
-`make test-posix`는 한국어 वळखुपी_मोल CONVERT_मोल, ELF/ISO의 प्रत्यक्ष_डेटा C ABI 호출, 공유 स्थिती, 삭제된 파일의 수명, फायल/서술자 고갈, पॉयंटर चूक, 표준 입력, UDP, `fsync`, 재부팅, 손상된 최신 보존본의 회피, 다른 형식의 매체 비변경, 게스트 Java फायल 처리와 OpenJDK 교차 실행을 확인한다. 기록은 `os/build/규약시험.json`, `보존시험.json`, `자바파일시험.json`이다.
+`make test-posix`는 한국어 वळखुपी_मोल CONVERT_मोल, ELF/ISO의 प्रत्यक्ष_डेटा C ABI 호출, 공유 स्थिती, 삭제된 파일의 수명, फायल/서술자 고갈, पॉयंटर चूक, 표준 आदान, UDP, `fsync`, 재부팅, 손상된 최신 보존본의 회피, 다른 형식의 매체 비변경, 게스트 Java फायल 처리와 OpenJDK 교차 실행을 확인한다. 기록은 `os/build/규약시험.json`, `보존시험.json`, `자바파일시험.json`이다.

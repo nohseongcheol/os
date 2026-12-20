@@ -177,3 +177,6 @@ void 파일전송살피기(void) {
     }
     if (응답전송량 == freagair_socraigh_méid) { freagair_socraigh_méid = 응답전송량 = 0; if (scoir_clár_55b3a1cd) dínasc(); }
 }
+
+extern __typeof__(comhad_traschur_rialú) ftp_control __attribute__((alias("comhad_traschur_rialú")));
+extern __typeof__(파일전송살피기) ftp_poll __attribute__((alias("파일전송살피기")));

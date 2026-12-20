@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 네 터미널의 kest Olek_VALUE. Fail 저장소는 공유하고 RADA/변수/LOG_kirje/입력은 분리한다. */
+/** 네 터미널의 kest Olek_VALUE. Fail 저장소는 공유하고 RADA/Muutuja/LOG_kirje/입력은 분리한다. */
 public final class aken_seanss {
     static int[] 보관 = new int[4 * 30000], Ettevalmistamine = new int[4];
     static int tähtaja_piires_kaup, Asukoht;

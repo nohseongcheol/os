@@ -36,7 +36,7 @@ extern int uživatel_zadat(uintptr_t vstupní_bod, uintptr_t paměť_zásobníku
 extern void uživatel_Vratka(void);
 extern void 커널중단(const char *) __attribute__((noreturn));
 static uint64_t kořen_ODKAZ[512] __attribute__((aligned(4096)));
-static uint64_t 가운데[4][512] __attribute__((aligned(4096)));
+static uint64_t střed[4][512] __attribute__((aligned(4096)));
 static uint64_t stránka_Seznam[uživatel_stránka_POČET] __attribute__((aligned(4096)));
 static uint8_t Oprávnění_Seznam[uživatel_stránka_POČET];
 static int Aktivní, seznam_souborů[16], 리눅스규약;
@@ -101,22 +101,22 @@ static void Stop_TIMEOUT(void) {
     __asm__ volatile("dsb sy" ::: "memory");
 }
 static void START_TIMEOUT(void) {
-    uint64_t 간격 = ČETNOSTI * 2, povolit = 1;
-    konečný_termín_ČAS = Hodiny_HODNOTA() + 간격;
-    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(간격), "r"(povolit) : "memory");
+    uint64_t Rozestup = ČETNOSTI * 2, povolit = 1;
+    konečný_termín_ČAS = Hodiny_HODNOTA() + Rozestup;
+    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(Rozestup), "r"(povolit) : "memory");
 }
 void 사용자체계준비(void) {
     for (unsigned datový_blok = 0; datový_blok < 4; datový_blok++) {
-        kořen_ODKAZ[datový_blok] = (uintptr_t)가운데[datový_blok] | 3;
+        kořen_ODKAZ[datový_blok] = (uintptr_t)střed[datový_blok] | 3;
         for (unsigned 순번 = 0; 순번 < 512; 순번++) {
             uintptr_t Adresa = ((uintptr_t)datový_blok << 30) | ((uintptr_t)순번 << 21);
-            가운데[datový_blok][순번] = Adresa | 1 | přístup_značka | uživatel_ne_Provést;
-            if (Adresa >= 0xfc000000ul) 가운데[datový_blok][순번] |= ne_Provést_oprávnění; // Device-nGnRnE
-            else 가운데[datový_blok][순번] |= normální_Paměť; // Normal, non-cacheable
+            střed[datový_blok][순번] = Adresa | 1 | přístup_značka | uživatel_ne_Provést;
+            if (Adresa >= 0xfc000000ul) střed[datový_blok][순번] |= ne_Provést_oprávnění; // Device-nGnRnE
+            else střed[datový_blok][순번] |= normální_Paměť; // Normal, non-cacheable
         }
     }
     for (unsigned SEKUNDA_HODNOTA = 0; SEKUNDA_HODNOTA < uživatel_stránka_POČET / 512; SEKUNDA_HODNOTA++)
-        가운데[0][(uživatel_BASE >> 21) + SEKUNDA_HODNOTA] = (uintptr_t)(stránka_Seznam + SEKUNDA_HODNOTA * 512) | 3;
+        střed[0][(uživatel_BASE >> 21) + SEKUNDA_HODNOTA] = (uintptr_t)(stránka_Seznam + SEKUNDA_HODNOTA * 512) | 3;
     for (unsigned 순번 = 0; 순번 < uživatel_stránka_POČET; 순번++) stránka_Seznam[순번] = (uživatel_BASE + 순번 * velikost_stránky) | jádro_stránka;
     uint64_t Paměť_atribut_registr = 0x4400, ODKAZ_převod_řízení = 32 | (3ul << 12) | (1ul << 23), 체계제어저장값;
     __asm__ volatile("dsb sy; msr mair_el1, %0; msr tcr_el1, %1; msr ttbr0_el1, %2; msr ttbr1_el1, xzr; isb"
@@ -267,7 +267,7 @@ static intptr_t nativní_Systém_VOLAT(uživatel_rámec *Soubor_položka) {
         if (첫째값 == 1 || 첫째값 == 2) {
             uint64_t START_výstup=Hodiny_HODNOTA();
             for (size_t 순번 = 0; 순번 < bod_kódu; 순번++) Panel_Kanál(첫째값, ((const unsigned char *)SEKUNDA_HODNOTA)[순번]);
-            /* 큰 tty를 그린 jádro_HODNOTA 시간만 돌려준다. EL0 계산 기한은 늘리지 않는다. */
+            /* 큰 tty를 그린 jádro_HODNOTA 시간만 돌려준다. EL0 kalkulace 기한은 늘리지 않는다. */
             if(interaktivní){
                 konečný_termín_ČAS+=Hodiny_HODNOTA()-START_výstup;
                 __asm__ volatile("msr cntp_cval_el0, %0; isb" :: "r"(konečný_termín_ČAS) : "memory");
@@ -384,7 +384,7 @@ static intptr_t nativní_Systém_VOLAT(uživatel_rámec *Soubor_položka) {
     case 21:
         if(bod_kódu>127)return -22;if(!uživatel_oblast(SEKUNDA_HODNOTA,bod_kódu*sizeof(uint32_t),0))return -14;
         return 화면글(vlastník_objekt,첫째값,(const uint32_t *)SEKUNDA_HODNOTA,bod_kódu);
-    case 22: // 화면 Velikost dotaz_HODNOTA: 0=너비, 1=výška_HODNOTA. 사용자에게 주소를 노출하지 않는다.
+    case 22: // obrazovka Velikost dotaz_HODNOTA: 0=šířka, 1=výška_HODNOTA. 사용자에게 주소를 노출하지 않는다.
         if (첫째값 > 1) return -22;
         if (!보드화면기억공간()) return -19;
         return 첫째값 == 0 ? 보드화면너비() : 보드화면높이();
@@ -446,7 +446,7 @@ static intptr_t nativní_Systém_VOLAT(uživatel_rámec *Soubor_položka) {
 }
 #include "리눅스호환.inc"
 static intptr_t systémové_volání(uživatel_rámec *Soubor_položka) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(Soubor_položka) : nativní_Systém_VOLAT(Soubor_položka);
 }
 static void Vratka_jádro(uživatel_rámec *Soubor_položka, int VÝSLEDEK) {
@@ -581,3 +581,14 @@ uintptr_t Panel_uživatel_ověřit(void) {
         if (사용자실행파일검사(잘못된실행항목들[순번].data, 잘못된실행항목들[순번].Velikost) != uživatel_spustitelný_chyba) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(Panel_uživatel_Soubor) board_user_file __attribute__((alias("Panel_uživatel_Soubor")));
+extern __typeof__(Panel_uživatel_ověřit) board_user_validate __attribute__((alias("Panel_uživatel_ověřit")));
+extern __typeof__(Panel_uživatel_spustit) board_user_run __attribute__((alias("Panel_uživatel_spustit")));
+extern __typeof__(Panel_uživatelský_ovládací_prvek) board_user_control __attribute__((alias("Panel_uživatelský_ovládací_prvek")));
+extern __typeof__(výjimka_uživatelského_režimu) user_exception __attribute__((alias("výjimka_uživatelského_režimu")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

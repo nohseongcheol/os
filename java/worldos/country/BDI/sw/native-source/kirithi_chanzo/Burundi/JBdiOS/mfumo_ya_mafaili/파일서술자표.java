@@ -52,7 +52,7 @@ public final class 파일서술자표 {
         return 읽을크기;
     }
 
-    public int 위치옮기기(int kielezo, int 거리, int 기준) {
+    public int 위치옮기기(int kielezo, int umbali, int 기준) {
         서술자 ingizo_thamani = 서술자들.get(Integer.valueOf(kielezo));
         if (ingizo_thamani == null) {
             return -9;
@@ -67,7 +67,7 @@ public final class 파일서술자표 {
         } else {
             return -22;
         }
-        int 새위치 = nyuma_thamani + 거리;
+        int 새위치 = nyuma_thamani + umbali;
         if (새위치 < 0) {
             return -22;
         }
@@ -160,14 +160,14 @@ public final class 파일서술자표 {
     }
 
     public 파일서술자표 복제() {
-        파일서술자표 결과 = new 파일서술자표(mfumo_ya_mafaili);
+        파일서술자표 tokeo = new 파일서술자표(mfumo_ya_mafaili);
         for (Map.Entry<Integer, 서술자> ingizo_thamani : 서술자들.entrySet()) {
             ingizo_thamani.getValue().열린파일.참조수++;
             서술자 새서술자 = new 서술자(ingizo_thamani.getValue().열린파일);
             새서술자.실행시닫기 = ingizo_thamani.getValue().실행시닫기;
-            결과.서술자들.put(ingizo_thamani.getKey(), 새서술자);
+            tokeo.서술자들.put(ingizo_thamani.getKey(), 새서술자);
         }
-        return 결과;
+        return tokeo;
     }
 
     private int tupu_kielezo(int 최소번호) {

@@ -3,7 +3,7 @@ package NAM.JNamOS.Khenele;
 
 import NAM.JNamOS.기억공간.memori_motsamaisi;
 import NAM.JNamOS.기억공간.tsebe_motsamaisi;
-import NAM.JNamOS.입력.입력관리자;
+import NAM.JNamOS.Tsenya.입력관리자;
 import NAM.JNamOS.작업.Thulaganyo_Boleng;
 import NAM.JNamOS.작업.배정기;
 import NAM.JNamOS.체계호출.체계호출;

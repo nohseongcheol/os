@@ -117,10 +117,10 @@ def ක්_රියාත්මක_කරන්න_2():
                 තේරීම_අගය.close()
                 if අන්තර්ක්_රියාකාරී_සැසිය.poll() is None:අන්තර්ක්_රියාකාරී_සැසිය.kill();අන්තර්ක්_රියාකාරී_සැසිය.wait()
             වාර්තාව_අගය['checks'].append('SSH interactive terminal request, command, Ctrl-D disconnect')
-            def 정확히(සම්බන්ද_වන්න, 수):
+            def 정확히(සම්බන්ද_වන්න, අංක):
                 දත්ත=bytearray()
-                while len(දත්ත)<수:
-                    덩이=සම්බන්ද_වන්න.recv(수-len(දත්ත))
+                while len(දත්ත)<අංක:
+                    덩이=සම්බන්ද_වන්න.recv(අංක-len(දත්ත))
                     if not 덩이: raise AssertionError('RFB EOF')
                     දත්ත.extend(덩이)
                 return bytes(දත්ත)
@@ -130,7 +130,7 @@ def ක්_රියාත්මක_කරන්න_2():
                 සම්බන්ද_වන්න.sendall(b'RFB 003.008\n');assert 정확히(සම්බන්ද_වන්න,2)==b'\x01\x02'
                 සම්බන්ද_වන්න.sendall(b'\x02');අභියෝගය_අගය=정확히(සම්බන්ද_වන්න,16)
                 입력암호=මුර_පදය_අගය.encode('ascii')[:8].ljust(8, b'\0')
-                열쇠=bytes(int('{:08b}'.format(수)[::-1],2) for 수 in 입력암호)
+                열쇠=bytes(int('{:08b}'.format(අංක)[::-1],2) for අංක in 입력암호)
                 සම්බන්ද_වන්න.sendall(DES.new(열쇠,DES.MODE_ECB).encrypt(අභියෝගය_අගය))
                 තත්වය_අගය=struct.unpack('!I',정확히(සම්බන්ද_වන්න,4))[0]
                 return සම්බන්ද_වන්න,තත්වය_අගය
@@ -139,22 +139,22 @@ def ක්_රියාත්මක_කරන්න_2():
             වාර්තාව_අගය['checks'].append('VNC incorrect password rejected')
             සම්බන්ද_වන්න,තත්වය_අගය=화면인증(සැකසුම්['vnc_password']);assert තත්වය_අගය==0
             with සම්බන්ද_වන්න:
-                සම්බන්ද_වන්න.sendall(b'\x01');초기=정확히(සම්බන්ද_වන්න,24);너비,높이=struct.unpack('!HH',초기[:4]);නම=정확히(සම්බන්ද_වන්න,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==නම
-                def 화면(증분=0):
-                    සම්බන්ද_වන්න.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(සම්බන්ද_වන්න,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    චිත්_රය_අගය=bytearray(너비*높이*4)
-                    for _ in range(수):
-                        x_ඛණ්ඩාංකය,세로좌표,영역너비,영역높이,ක්_රමය_ප්_රකාරය=struct.unpack('!HHHHi',정확히(සම්බන්ද_වන්න,12));assert ක්_රමය_ප්_රකාරය==0 and x_ඛණ්ඩාංකය+영역너비<=너비 and 세로좌표+영역높이<=높이
+                සම්බන්ද_වන්න.sendall(b'\x01');초기=정확히(සම්බන්ද_වන්න,24);පළල,උස=struct.unpack('!HH',초기[:4]);නම=정확히(සම්බන්ද_වන්න,struct.unpack('!I',초기[20:24])[0])
+                assert (පළල,උස)==(640,480) and b'jkoros native'==නම
+                def තිරය(증분=0):
+                    සම්බන්ද_වන්න.sendall(struct.pack('!BBHHHH',3,증분,0,0,පළල,උස));머리=정확히(සම්බන්ද_වන්න,4);අංක=struct.unpack('!H',머리[2:])[0];합계=0
+                    චිත්_රය_අගය=bytearray(පළල*උස*4)
+                    for _ in range(අංක):
+                        x_ඛණ්ඩාංකය,세로좌표,영역너비,영역높이,ක්_රමය_ප්_රකාරය=struct.unpack('!HHHHi',정확히(සම්බන්ද_වන්න,12));assert ක්_රමය_ප්_රකාරය==0 and x_ඛණ්ඩාංකය+영역너비<=පළල and 세로좌표+영역높이<=උස
                         පික්සලය=정확히(සම්බන්ද_වන්න,영역너비*영역높이*4);합계+=len(පික්සලය)
-                        for පේළිය in range(영역높이):චිත්_රය_අගය[((세로좌표+පේළිය)*너비+x_ඛණ්ඩාංකය)*4:((세로좌표+පේළිය)*너비+x_ඛණ්ඩාංකය+영역너비)*4]=පික්සලය[පේළිය*영역너비*4:(පේළිය+1)*영역너비*4]
+                        for පේළිය in range(영역높이):චිත්_රය_අගය[((세로좌표+පේළිය)*පළල+x_ඛණ්ඩාංකය)*4:((세로좌표+පේළිය)*පළල+x_ඛණ්ඩාංකය+영역너비)*4]=පික්සලය[පේළිය*영역너비*4:(පේළිය+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(චිත්_රය_අගය),'raw','BGRX').save(str(출력/'native-vnc.png'))
-                    return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                        Image.frombytes('RGB',(පළල,උස),bytes(චිත්_රය_අගය),'raw','BGRX').save(str(출력/'native-vnc.png'))
+                    return අංක,합계
+                අංක,합계=තිරය();assert අංක>0 and 합계==පළල*උස*4
                 වාර්තාව_අගය['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                අංක,합계=තිරය(1);assert 합계<පළල*උස*4
                 වාර්තාව_අගය['checks'].append('RFB incremental update')
                 처음=len(ලොගය_පේළිය)
                 for අනුලකුණ_අගය in 'echo VNC_NATIVE_PASS\r':

@@ -23,7 +23,7 @@ void *memset(void *indawo_ekuyiwa_kuyo_ixabiso, int ixabiso, size_t 바이트수
 }
 int putchar(int 문자) { unsigned char ixabiso = 문자; return write(1, &ixabiso, 1) == 1 ? ixabiso : EOF; }
 int puts(const char *uluhlu_lweekharektha_ixabiso) {
-    size_t ubude_ixabiso = strlen(uluhlu_lweekharektha_ixabiso), 위치 = 0;
-    while (위치 < ubude_ixabiso) { ssize_t 결과 = write(1, uluhlu_lweekharektha_ixabiso + 위치, ubude_ixabiso - 위치); if (결과 <= 0) return EOF; 위치 += 결과; }
+    size_t ubude_ixabiso = strlen(uluhlu_lweekharektha_ixabiso), Indawo = 0;
+    while (Indawo < ubude_ixabiso) { ssize_t 결과 = write(1, uluhlu_lweekharektha_ixabiso + Indawo, ubude_ixabiso - Indawo); if (결과 <= 0) return EOF; Indawo += 결과; }
     return putchar('\n') == EOF ? EOF : 0;
 }

@@ -29,8 +29,8 @@ def 시작():
                         raise AssertionError('Unsafe relink archive member: ' + 항목.name)
                 묶음.extractall(str(경로))
             원문 = 경로 / 'jkoros-native-relink'
-            def 재연결(이름, 인수들):
-                with (출력 / 이름).open('wb') as 기록:
+            def 재연결(नामे, 인수들):
+                with (출력 / नामे).open('wb') as 기록:
                     subprocess.run(['python3', 'relink.py'] + 인수들, cwd=str(원문),
                                    stdout=기록, stderr=subprocess.STDOUT, check=True, timeout=180)
             재연결('original.log', ['--verify'])
@@ -76,10 +76,10 @@ def 시작():
                 for 자리 in range(0, len(시험), 64):
                     보내기(시험[자리:자리+64].hex(), b'hex> ')
                 assert b'LOADED' in 보내기('.')
-                결과 = 보내기('cc /relink.c -o /relink')
-                assert b'Compiled native ARM64 ELF' in 결과, 결과
-                결과 = 보내기('run /relink')
-                assert b'LGPL_RELINKED_TINYCC_2026' in 결과 and b'exit 0' in 결과, 결과
+                ख़ंजपा = 보내기('cc /relink.c -o /relink')
+                assert b'Compiled native ARM64 ELF' in ख़ंजपा, ख़ंजपा
+                ख़ंजपा = 보내기('run /relink')
+                assert b'LGPL_RELINKED_TINYCC_2026' in ख़ंजपा and b'exit 0' in ख़ंजपा, ख़ंजपा
                 보고['checks'].append('Booted modified kernel; guest cc compiled source requiring new macro; resulting ELF executed')
             finally:
                 선택.close()

@@ -51,5 +51,988 @@
     "etymology_review": "pending",
     "whole_roles": 1094,
     "pending_roles": 2539
+  },
+  "residual_names": {
+    "global_roles": {
+      "가운데": "дунд",
+      "개발": "хөгжил",
+      "거리": "зай",
+      "결과": "дүн",
+      "경계": "хил",
+      "넷째": "дөрөвдүгээр",
+      "높이": "өндөр",
+      "다섯째": "тавдугаар",
+      "덧셈": "нэмэх_үйлдэл",
+      "둘": "хоёр",
+      "둘째": "хоёрдугаар",
+      "밀리초": "миллисекунд",
+      "사각형": "тэгш_өнцөгт",
+      "색": "өнгө",
+      "성공": "амжилт",
+      "셋째": "гуравдугаар",
+      "오른쪽": "баруун",
+      "왼쪽": "зүүн",
+      "이유": "учир",
+      "첫째": "анхдугаар",
+      "초": "секунд",
+      "판번호": "Хувилбар",
+      "하나": "нэг",
+      "한쌍": "хос",
+      "간격": "Зайн_хэмжээ",
+      "나누기": "хуваах",
+      "너비": "Өргөн",
+      "더하기": "нэмэх",
+      "방향": "зүг",
+      "빼기": "хасах",
+      "설명": "Тодорхойлолт",
+      "예제": "жишээ",
+      "위치": "Байрлал",
+      "채움": "Дүүргэх",
+      "후보": "дэвшигч",
+      "test_낱말": "test_үг",
+      "test_언어": "test_хэл",
+      "거짓": "Худал",
+      "계속": "Үргэлжлүүлэх",
+      "깊이": "Гүн",
+      "나중에": "Хожим_нь",
+      "변수": "Хувьсагч",
+      "새라이브러리": "Шинэ_сан",
+      "새이름": "Шинэ_нэр",
+      "소켓": "Залгуур",
+      "수정": "Сайжруулах",
+      "시간": "Цаг",
+      "아래": "Доор",
+      "위": "Дээр",
+      "음수": "Сөрөг",
+      "이후": "Дараа_нь",
+      "입력": "Оролт",
+      "입력줄": "Оруулах_мөр",
+      "자바": "Java",
+      "접속번호": "Портын_дугаар",
+      "제한": "Хязгаарлалт",
+      "참": "Үнэн",
+      "최대": "Хамгийн_их",
+      "최소": "Хамгийн_бага",
+      "출력": "Хариу",
+      "통신": "Харилцаа",
+      "특수": "Тусгай",
+      "파이썬": "Python",
+      "표": "Хүснэгт",
+      "플래그": "Далбаа",
+      "합": "Нийлбэр"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "дунд",
+      "wikt/middle"
+    ],
+    "간격": [
+      "Зайн хэмжээ",
+      "ui/gtk/176e8c515ba16d7e"
+    ],
+    "개발": [
+      "хөгжил",
+      "wikt/development"
+    ],
+    "거리": [
+      "зай",
+      "wikt/distance"
+    ],
+    "거짓": [
+      "Худал",
+      "ui/libreoffice/6b1ce6e34b2305b9"
+    ],
+    "결과": [
+      "дүн",
+      "wikt/result"
+    ],
+    "경계": [
+      "хил",
+      "wikt/boundary"
+    ],
+    "계속": [
+      "Үргэлжлүүлэх",
+      "commonvoice/mn/pages/contribute/common.ftl#continue"
+    ],
+    "기호": [
+      "тэмдэг",
+      "wikt/symbol"
+    ],
+    "깊이": [
+      "Гүн",
+      "ui/libreoffice/81f12a100b2e348a"
+    ],
+    "나누기": [
+      "хуваах",
+      "cldr/annotation-➗"
+    ],
+    "나중에": [
+      "Хожим нь",
+      "ui/libreoffice/fd798b6e034b7a70"
+    ],
+    "너비": [
+      "Өргөн",
+      "ui/gtk/35b93ae761a78831",
+      {
+        "entry_language_code": "mn",
+        "form": "*örgen",
+        "language": "xgn-pro",
+        "relation": "inherited"
+      }
+    ],
+    "넷째": [
+      "дөрөвдүгээр",
+      "wikt/fourth"
+    ],
+    "높이": [
+      "өндөр",
+      "wikt/height",
+      {
+        "entry_language_code": "mn",
+        "form": "*öndü-r",
+        "language": "xgn-pro",
+        "relation": "inherited"
+      }
+    ],
+    "다섯째": [
+      "тавдугаар",
+      "wikt/fifth"
+    ],
+    "닫기": [
+      "Хаах",
+      "ui/nautilus/7034d1f8cb1ea033"
+    ],
+    "더하기": [
+      "нэмэх",
+      "cldr/annotation-➕"
+    ],
+    "덧셈": [
+      "нэмэх үйлдэл",
+      "wikt/addition"
+    ],
+    "동작": [
+      "Үйлдэл",
+      "ui/gtk/31c4e9becb1436f8"
+    ],
+    "둘": [
+      "хоёр",
+      "wikt/two",
+      {
+        "entry_language": "Mongolian",
+        "form": "ᠬᠣᠶ᠋ᠠᠷ",
+        "language": "cmg",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "хоёрдугаар",
+      "wikt/second"
+    ],
+    "마침": [
+      "Дуусгах",
+      "ui/libreoffice/7fd4c35f8df13346"
+    ],
+    "밀리초": [
+      "миллисекунд",
+      "cldr/duration-millisecond"
+    ],
+    "방향": [
+      "зүг",
+      "wikt-native/Mongolian",
+      {
+        "entry_language": "Mongolian",
+        "form": "*üǰüg",
+        "language": "xgn-pro",
+        "relation": "inherited"
+      }
+    ],
+    "변수": [
+      "Хувьсагч",
+      "ui/libreoffice/f610103f1760dc15"
+    ],
+    "빼기": [
+      "хасах",
+      "cldr/annotation-➖"
+    ],
+    "사각형": [
+      "тэгш өнцөгт",
+      "wikt/rectangle"
+    ],
+    "사전": [
+      "Толь бичиг",
+      "ui/libreoffice/6115ee9293292e86"
+    ],
+    "새라이브러리": [
+      "Шинэ сан",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "새이름": [
+      "Шинэ нэр",
+      "ui/libreoffice/2fd63ad46ce3f4b2"
+    ],
+    "색": [
+      "өнгө",
+      "wd/Q1075",
+      {
+        "entry_language": "Mongolian",
+        "form": "ᠥᠩᠭᠡ",
+        "language": "cmg",
+        "relation": "inherited"
+      }
+    ],
+    "선택사항": [
+      "Сонголтууд",
+      "ui/libreoffice/29c4cb07d8bf5f46"
+    ],
+    "설명": [
+      "Тодорхойлолт",
+      "ui/nautilus/e12d1cce9c3a0ac3"
+    ],
+    "성공": [
+      "амжилт",
+      "wikt/success"
+    ],
+    "셋째": [
+      "гуравдугаар",
+      "wikt/third"
+    ],
+    "소켓": [
+      "Залгуур",
+      "ui/libreoffice/c195335caddc066e"
+    ],
+    "수정": [
+      "Сайжруулах",
+      "ui/libreoffice/c9c4ca6370b242f4"
+    ],
+    "시간": [
+      "Цаг",
+      "ui/libreoffice/e57a31703aa1b1e8"
+    ],
+    "아래": [
+      "Доор",
+      "ui/libreoffice/140db5c02f36512e"
+    ],
+    "연결": [
+      "Холбох",
+      "ui/nautilus/bfdc4be015b68425"
+    ],
+    "열기": [
+      "Нээх",
+      "ui/nautilus/d704d29068fbb8ba"
+    ],
+    "예제": [
+      "жишээ",
+      "wikt-native/Mongolian"
+    ],
+    "오류": [
+      "Алдаа",
+      "ui/libreoffice/b50a6e41412bb184"
+    ],
+    "오른쪽": [
+      "баруун",
+      "wikt/right"
+    ],
+    "왼쪽": [
+      "зүүн",
+      "wikt/left",
+      {
+        "entry_language_code": "mn",
+        "form": "ᠵᠡᠭᠦᠨ",
+        "language": "cmg",
+        "relation": "inherited"
+      }
+    ],
+    "운영체제": [
+      "үйлдлийн систем",
+      "wikt-fr/39960505/1"
+    ],
+    "위": [
+      "Дээр",
+      "ui/libreoffice/249f07f66cac5ce9"
+    ],
+    "위치": [
+      "Байрлал",
+      "ui/gtk/0b99c5b0c00a3636"
+    ],
+    "음수": [
+      "Сөрөг",
+      "ui/libreoffice/c2742fbd8c63866e"
+    ],
+    "이유": [
+      "учир",
+      "wikt/reason"
+    ],
+    "이후": [
+      "Дараа нь",
+      "ui/libreoffice/b47c51753ad55bac"
+    ],
+    "입력": [
+      "Оролт",
+      "ui/libreoffice/5cae4a7f052f6bef"
+    ],
+    "입력줄": [
+      "Оруулах мөр",
+      "ui/libreoffice/f4f43a0b999be8b3"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "접속번호": [
+      "Портын дугаар",
+      "ui/libreoffice/9eb54facc7255ac2"
+    ],
+    "정수": [
+      "бүхэл тоо",
+      "wd/Q12503"
+    ],
+    "제한": [
+      "Хязгаарлалт",
+      "ui/libreoffice/407d857343cd6c8e"
+    ],
+    "조건": [
+      "нөхцөл",
+      "wikt-native/Mongolian"
+    ],
+    "중지": [
+      "Зогс",
+      "ui/nautilus/4efdc7308a32ade8"
+    ],
+    "참": [
+      "Үнэн",
+      "ui/libreoffice/9f9fa95c9ef33971"
+    ],
+    "채움": [
+      "Дүүргэх",
+      "ui/gtk/fa54b9a80dc68ae8"
+    ],
+    "첫째": [
+      "анхдугаар",
+      "wikt/first"
+    ],
+    "초": [
+      "секунд",
+      "cldr/duration-second"
+    ],
+    "최대": [
+      "Хамгийн их",
+      "ui/libreoffice/545df275cad7b585"
+    ],
+    "최소": [
+      "Хамгийн бага",
+      "ui/libreoffice/dbb6d68c23ac2c60"
+    ],
+    "출력": [
+      "Хариу",
+      "ui/libreoffice/5da14f20831f17a5"
+    ],
+    "통신": [
+      "Харилцаа",
+      "ui/libreoffice/38d789ae55867e43"
+    ],
+    "특수": [
+      "Тусгай",
+      "ui/libreoffice/cc89a04692e5af71"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Хувилбар",
+      "mw/version-software-version"
+    ],
+    "표": [
+      "Хүснэгт",
+      "ui/libreoffice/976fe587f6e22673"
+    ],
+    "플래그": [
+      "Далбаа",
+      "ui/libreoffice/c71b577c9238c294"
+    ],
+    "하나": [
+      "нэг",
+      "wikt/one",
+      {
+        "entry_language": "Mongolian",
+        "form": "ᠨᠢᠭᠡ",
+        "language": "cmg",
+        "relation": "inherited"
+      }
+    ],
+    "한쌍": [
+      "хос",
+      "wikt/pair"
+    ],
+    "합": [
+      "Нийлбэр",
+      "ui/libreoffice/31cc81ab3ef514dc"
+    ],
+    "후보": [
+      "дэвшигч",
+      "wikt-native/Mongolian"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/176e8c515ba16d7e": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "wikt/development": {
+      "url": "https://en.wiktionary.org/wiki/development#English"
+    },
+    "wikt/distance": {
+      "url": "https://en.wiktionary.org/wiki/distance#English"
+    },
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/6b1ce6e34b2305b9": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_FALSE",
+      "korean": "거짓",
+      "msgid": "False",
+      "roles": [
+        "거짓"
+      ]
+    },
+    "wikt/result": {
+      "url": "https://en.wiktionary.org/wiki/result#English"
+    },
+    "wikt/boundary": {
+      "url": "https://en.wiktionary.org/wiki/boundary#English"
+    },
+    "commonvoice/mn/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/mn/pages/contribute/common.ftl"
+    },
+    "wikt/symbol": {
+      "url": "https://en.wiktionary.org/wiki/symbol#English"
+    },
+    "ui/libreoffice/81f12a100b2e348a": {
+      "component": "svx",
+      "context": "extrustiondepthdialog|label2",
+      "korean": "깊이",
+      "msgid": "Depth",
+      "roles": [
+        "깊이"
+      ]
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "ui/libreoffice/fd798b6e034b7a70": {
+      "component": "dbaccess",
+      "context": "migrationwarndialog|later",
+      "korean": "나중에(_L)",
+      "msgid": "_Later",
+      "roles": [
+        "나중에"
+      ]
+    },
+    "ui/gtk/35b93ae761a78831": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "너비",
+      "msgid": "Width",
+      "roles": [
+        "너비"
+      ]
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wikt/height": {
+      "url": "https://en.wiktionary.org/wiki/height#English"
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "ui/nautilus": {
+      "sha256": "cda3f3ef758c682259cec0be96bc6515c03ecd298b798073ad6f03b0faa7c710",
+      "url": "https://download.gnome.org/sources/nautilus/47/nautilus-47.6.tar.xz"
+    },
+    "ui/nautilus/7034d1f8cb1ea033": {
+      "component": "po",
+      "context": "",
+      "korean": "닫기(_C)",
+      "msgid": "_Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "wikt/addition": {
+      "url": "https://en.wiktionary.org/wiki/addition#English"
+    },
+    "ui/gtk/31c4e9becb1436f8": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "동작",
+      "msgid": "Action",
+      "roles": [
+        "동작"
+      ]
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "ui/libreoffice/7fd4c35f8df13346": {
+      "component": "svx",
+      "context": "RID_SVXSTR_RECOVERYONLY_FINISH",
+      "korean": "마침(~F)",
+      "msgid": "~Finish",
+      "roles": [
+        "마침"
+      ]
+    },
+    "wikt-native/Mongolian/зүг": {
+      "url": "https://en.wiktionary.org/wiki/%D0%B7%D2%AF%D0%B3#Mongolian",
+      "language": "mn"
+    },
+    "ui/libreoffice/f610103f1760dc15": {
+      "component": "basctl",
+      "context": "dockingwatch|RID_STR_WATCHVARIABLE",
+      "korean": "변수",
+      "msgid": "Variable",
+      "roles": [
+        "변수"
+      ]
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "ui/libreoffice/6115ee9293292e86": {
+      "component": "svtools",
+      "context": "STR_SVT_COLLATE_DICTIONARY",
+      "korean": "사전",
+      "msgid": "Dictionary",
+      "roles": [
+        "사전"
+      ]
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "ui/libreoffice/2fd63ad46ce3f4b2": {
+      "component": "cui",
+      "context": "RID_SVXSTR_LABEL_NEW_NAME",
+      "korean": "새 이름(~N)",
+      "msgid": "~New name",
+      "roles": [
+        "새이름"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "ui/libreoffice/29c4cb07d8bf5f46": {
+      "component": "sfx2",
+      "context": "STR_GID_OPTIONS",
+      "korean": "선택사항",
+      "msgid": "Options",
+      "roles": [
+        "선택사항"
+      ]
+    },
+    "ui/nautilus/e12d1cce9c3a0ac3": {
+      "component": "po",
+      "context": "",
+      "korean": "설명",
+      "msgid": "Description",
+      "roles": [
+        "설명"
+      ]
+    },
+    "wikt/success": {
+      "url": "https://en.wiktionary.org/wiki/success#English"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "ui/libreoffice/c195335caddc066e": {
+      "component": "dbaccess",
+      "context": "generalspecialjdbcdetailspage|socketLabel",
+      "korean": "소켓:",
+      "msgid": "Socket:",
+      "roles": [
+        "소켓"
+      ]
+    },
+    "ui/libreoffice/c9c4ca6370b242f4": {
+      "component": "svx",
+      "context": "chinesedictionary|modify",
+      "korean": "수정(_M)",
+      "msgid": "_Modify",
+      "roles": [
+        "수정"
+      ]
+    },
+    "ui/libreoffice/e57a31703aa1b1e8": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_TIME",
+      "korean": "시간",
+      "msgid": "Time",
+      "roles": [
+        "시간"
+      ]
+    },
+    "ui/libreoffice/140db5c02f36512e": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "아래",
+      "msgid": "Bottom",
+      "roles": [
+        "아래"
+      ]
+    },
+    "ui/nautilus/bfdc4be015b68425": {
+      "component": "po",
+      "context": "",
+      "korean": "연결(_C)",
+      "msgid": "_Connect",
+      "roles": [
+        "연결"
+      ]
+    },
+    "ui/nautilus/d704d29068fbb8ba": {
+      "component": "po",
+      "context": "",
+      "korean": "열기",
+      "msgid": "Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "wikt-native/Mongolian/жишээ": {
+      "url": "https://en.wiktionary.org/wiki/%D0%B6%D0%B8%D1%88%D1%8D%D1%8D#Mongolian",
+      "language": "mn"
+    },
+    "ui/libreoffice/b50a6e41412bb184": {
+      "component": "vcl",
+      "context": "SV_MSGBOX_ERROR",
+      "korean": "오류",
+      "msgid": "Error",
+      "roles": [
+        "오류"
+      ]
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "wikt-fr/39960505/1": {
+      "entry": "système d’exploitation",
+      "role": "운영체제",
+      "translation_section": 1,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39960505"
+    },
+    "ui/libreoffice/249f07f66cac5ce9": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "위",
+      "msgid": "Top",
+      "roles": [
+        "위"
+      ]
+    },
+    "ui/gtk/0b99c5b0c00a3636": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "위치",
+      "msgid": "Position",
+      "roles": [
+        "위치"
+      ]
+    },
+    "ui/libreoffice/c2742fbd8c63866e": {
+      "component": "sfx2",
+      "context": "editdurationdialog|negative",
+      "korean": "음수(_N)",
+      "msgid": "_Negative",
+      "roles": [
+        "음수"
+      ]
+    },
+    "wikt/reason": {
+      "url": "https://en.wiktionary.org/wiki/reason#English"
+    },
+    "ui/libreoffice/b47c51753ad55bac": {
+      "component": "cui",
+      "context": "numberingoptionspage|suffixft",
+      "korean": "이후:",
+      "msgid": "After:",
+      "roles": [
+        "이후"
+      ]
+    },
+    "ui/libreoffice/5cae4a7f052f6bef": {
+      "component": "sc",
+      "context": "STR_UNDO_ENTERDATA",
+      "korean": "입력",
+      "msgid": "Input",
+      "roles": [
+        "입력"
+      ]
+    },
+    "ui/libreoffice/f4f43a0b999be8b3": {
+      "component": "sc",
+      "context": "SCSTR_QHELP_INPUTWND",
+      "korean": "입력줄",
+      "msgid": "Input line",
+      "roles": [
+        "입력줄"
+      ]
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "ui/libreoffice/9eb54facc7255ac2": {
+      "component": "dbaccess",
+      "context": "generalspecialjdbcdetailspage|label3",
+      "korean": "포트 번호(_P):",
+      "msgid": "_Port number:",
+      "roles": [
+        "접속번호"
+      ]
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "ui/libreoffice/407d857343cd6c8e": {
+      "component": "dbaccess",
+      "context": "querypropertiesdialog|limit-label",
+      "korean": "제한:",
+      "msgid": "Limit:",
+      "roles": [
+        "제한"
+      ]
+    },
+    "wikt-native/Mongolian/нөхцөл": {
+      "url": "https://en.wiktionary.org/wiki/%D0%BD%D3%A9%D1%85%D1%86%D3%A9%D0%BB#Mongolian",
+      "language": "mn"
+    },
+    "ui/nautilus/4efdc7308a32ade8": {
+      "component": "po",
+      "context": "",
+      "korean": "중지(_S)",
+      "msgid": "_Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "ui/libreoffice/9f9fa95c9ef33971": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_TRUE",
+      "korean": "참",
+      "msgid": "True",
+      "roles": [
+        "참"
+      ]
+    },
+    "ui/gtk/fa54b9a80dc68ae8": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "채움",
+      "msgid": "Fill",
+      "roles": [
+        "채움"
+      ]
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "ui/libreoffice/545df275cad7b585": {
+      "component": "sc",
+      "context": "SCSTR_VALID_MAXIMUM",
+      "korean": "최대(~M)",
+      "msgid": "~Maximum",
+      "roles": [
+        "최대"
+      ]
+    },
+    "ui/libreoffice/dbb6d68c23ac2c60": {
+      "component": "sc",
+      "context": "SCSTR_VALID_MINIMUM",
+      "korean": "최소(~M)",
+      "msgid": "~Minimum",
+      "roles": [
+        "최소"
+      ]
+    },
+    "ui/libreoffice/5da14f20831f17a5": {
+      "component": "dbaccess",
+      "context": "directsqldialog|label3",
+      "korean": "출력",
+      "msgid": "Output",
+      "roles": [
+        "출력"
+      ]
+    },
+    "ui/libreoffice/38d789ae55867e43": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_COMMUNICATION",
+      "korean": "통신",
+      "msgid": "Communication",
+      "roles": [
+        "통신"
+      ]
+    },
+    "ui/libreoffice/cc89a04692e5af71": {
+      "component": "starmath",
+      "context": "RID_UI_SYMBOLSET_NAMES",
+      "korean": "특수",
+      "msgid": "Special",
+      "roles": [
+        "특수"
+      ]
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "ui/libreoffice/976fe587f6e22673": {
+      "component": "svx",
+      "context": "RID_RSC_TABWIN_PREFIX",
+      "korean": "표",
+      "msgid": "Table",
+      "roles": [
+        "표"
+      ]
+    },
+    "ui/libreoffice/c71b577c9238c294": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_FLAGS",
+      "korean": "플래그",
+      "msgid": "Flags",
+      "roles": [
+        "플래그"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    },
+    "ui/libreoffice/31cc81ab3ef514dc": {
+      "component": "svx",
+      "context": "functionmenu|sum",
+      "korean": "합",
+      "msgid": "Sum",
+      "roles": [
+        "합"
+      ]
+    },
+    "wikt-native/Mongolian/дэвшигч": {
+      "url": "https://en.wiktionary.org/wiki/%D0%B4%D1%8D%D0%B2%D1%88%D0%B8%D0%B3%D1%87#Mongolian",
+      "language": "mn"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_үг",
+      "subject_role": "단어",
+      "attestation": [
+        "үг",
+        "wikt-native/Mongolian",
+        {
+          "entry_language": "Mongolian",
+          "form": "*üge",
+          "language": "xgn-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Mongolian/үг": {
+          "url": "https://en.wiktionary.org/wiki/%D2%AF%D0%B3#Mongolian",
+          "language": "mn"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_хэл",
+      "subject_role": "언어",
+      "attestation": [
+        "хэл",
+        "wikt/language",
+        {
+          "entry_language": "Mongolian",
+          "form": "ᠬᠡᠯᠡ",
+          "language": "cmg",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

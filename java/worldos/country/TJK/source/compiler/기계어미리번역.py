@@ -22,8 +22,8 @@ class 기계어번역기:
             if 범용문자표기: фармон.append('--ucn')
             for 지정 in 내보내기목록: фармон.extend(['--export', 지정])
             фармон.extend(str(масир) for масир in 자신.масир_Рӯйхат)
-            결과 = subprocess.run(фармон, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-            if 결과.returncode: raise 컴파일오류(결과.stderr.decode('utf-8', 'replace'))
+            натиҷа = subprocess.run(фармон, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            if натиҷа.returncode: raise 컴파일오류(натиҷа.stderr.decode('utf-8', 'replace'))
             return 결과경로.read_text()
 
 def порча():

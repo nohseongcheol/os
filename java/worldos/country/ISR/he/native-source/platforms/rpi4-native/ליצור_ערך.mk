@@ -14,7 +14,7 @@ test-passwords: build
 .PHONY: test-genet
 test-genet:
 	mkdir -p build
-	clang -std=c11 -Wall -Wextra -Werror -idirafter רשת_רמז -I vendor/lwip/src/include 시험/קווי_רשת_נסה.c -o build/genet-mock-test
+	clang -std=c11 -Wall -Wextra -Werror -idirafter רשת_רמז -I vendor/lwip/src/include בדיקות/קווי_רשת_נסה.c -o build/genet-mock-test
 	build/genet-mock-test
 build:
 	$(PYTHON) כלים/בנייה.py
@@ -73,12 +73,12 @@ image: build
 sdk: build
 	$(PYTHON) כלים/ייצא_ערכת_פיתוח_תוכנה.py
 
-.PHONY: 모두 בנייה לבצע_פקודה 시험 통신 מחשב_שולחני_הצג תמונה_ערך ערכת_פיתוח
+.PHONY: 모두 בנייה לבצע_פקודה בדיקות תקשורת מחשב_שולחני_הצג תמונה_ערך ערכת_פיתוח
 모두: all
 בנייה: build
 לבצע_פקודה: run
-시험: test
-통신: network
+בדיקות: test
+תקשורת: network
 מחשב_שולחני_הצג: desktop
 תמונה_ערך: image
 ערכת_פיתוח: sdk

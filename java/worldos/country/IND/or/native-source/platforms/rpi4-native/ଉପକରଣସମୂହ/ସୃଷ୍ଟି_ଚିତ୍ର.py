@@ -25,7 +25,7 @@ def ଚଳାନ୍ତୁ():
     해석기 = argparse.ArgumentParser(description=__doc__)
     해석기.add_argument('--resolution', choices=('640x480', '1280x720', '1920x1080'), default='640x480', help='SD 부팅 HDMI/프레임버퍼 ଆକାର')
     ସ୍ପଷ୍ଟତା_ମୂଲ୍ୟ = 해석기.parse_args().resolution
-    너비, 높이 = map(int, ସ୍ପଷ୍ଟତା_ମୂଲ୍ୟ.split('x'))
+    ପ୍ରସ୍ଥ, ଉଚ୍ଚତା = map(int, ସ୍ପଷ୍ଟତା_ମୂଲ୍ୟ.split('x'))
     화면무리, 화면방식 = {'640x480': (2, 4), '1280x720': (1, 4), '1920x1080': (1, 16)}[ସ୍ପଷ୍ଟତା_ମୂଲ୍ୟ]
     기초제어프로그램 = ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍ / 'vendor/pi4-firmware.tar.gz'
     예상결과 = 기초제어프로그램.with_name(기초제어프로그램.name + '.sha256')
@@ -55,7 +55,7 @@ def ଚଳାନ୍ତୁ():
         shutil.copyfile(str(ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍ / 'build/kernel8.img'), str(부팅경로 / 'kernel8.img'))
         ବିନ୍ଯାସ = (ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍ / '부팅/config.txt').read_text()
         ବିନ୍ଯାସ = ବିନ୍ଯାସ.replace('hdmi_group=2', 'hdmi_group=' + str(화면무리)).replace('hdmi_mode=4', 'hdmi_mode=' + str(화면방식))
-        ବିନ୍ଯାସ = ବିନ୍ଯାସ.replace('framebuffer_width=640', 'framebuffer_width=' + str(너비)).replace('framebuffer_height=480', 'framebuffer_height=' + str(높이))
+        ବିନ୍ଯାସ = ବିନ୍ଯାସ.replace('framebuffer_width=640', 'framebuffer_width=' + str(ପ୍ରସ୍ଥ)).replace('framebuffer_height=480', 'framebuffer_height=' + str(ଉଚ୍ଚତା))
         (부팅경로 / 'config.txt').write_text(ବିନ୍ଯାସ)
         shutil.copyfile(str(ଲାଇସେନ୍ସ_କରିବା), str(부팅경로 / 'LICENCE.broadcom'))
         shutil.copyfile(str(ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍ / 'vendor/LICENSE.micropython'), str(부팅경로 / 'LICENSE.micropython'))
@@ -120,7 +120,7 @@ def ଚଳାନ୍ତୁ():
                     'gui': 'four resizable terminal windows and native Swing subset peers',
                     'terminal_resize': 'hover corner; hold left mouse button and drag; live shell/vi grid',
                     'java_gui_example': '/example/java/창예제.java; run: java 창예제',
-                    'framebuffer_resolution': [너비, 높이], 'framebuffer_format': 'RGB32',
+                    'framebuffer_resolution': [ପ୍ରସ୍ଥ, ଉଚ୍ଚତା], 'framebuffer_format': 'RGB32',
                     'vi': 'EL0 vi command subset', 'cooperative_user_sessions': 4, 'full_swing': False,
                     'shell': 'directories, scripts, variables, sequential 16 KiB pipes, redirects',
                     'qemu_input': 'host VNC-to-UART bridge', 'native_usb_input': False,

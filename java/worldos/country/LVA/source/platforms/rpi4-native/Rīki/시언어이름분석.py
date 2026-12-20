@@ -43,7 +43,7 @@ def pozīcijas_indekss(ievade_VALUE):
 def Izpildīt_komanda():
     LOOKUP_INDEX = ģenerēt(0,0); 선언들 = {}; 참조들 = []; 오류들 = []
     # kompilators_rīks.c는 savs deklarācija 없이 TinyCC ārējs_VALUE 단일 translēt_avots 단위만 포함한다.
-    # ārējs_VALUE 선언을 savs 이름으로 세지 않으며, faktisks_dati 빌드에서는 계속 컴파일한다.
+    # ārējs_VALUE 선언을 savs 이름으로 세지 않으며, faktisks_dati 빌드에서는 Turpināt 컴파일한다.
     소유파일 = {str(CEĻŠ.resolve()) for CEĻŠ in Project_sakne.rglob('*') if CEĻŠ.suffix in ('.c','.h','.cpp','.inc')
               and not set(CEĻŠ.relative_to(Project_sakne).parts)&{'build','dist','vendor','__pycache__'}
               and CEĻŠ.relative_to(Project_sakne).as_posix() != 'C_kompilators/kompilators_rīks.c'}

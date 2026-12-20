@@ -6,10 +6,10 @@ final class 예외변환 {
     private 예외변환() {}
     public static ഇന്_പുട്ട്_ഔട്ട്_പുട്ട്_ഒഴിവാക്കൽ ഇന്_പുട്ട്_ഔട്ട്_പുട്ട്(java.io.IOException പിശക്) {
         if (പിശക് instanceof ഇന്_പുട്ട്_ഔട്ട്_പുട്ട്_ഒഴിവാക്കൽ) return (ഇന്_പുട്ട്_ഔട്ട്_പുട്ട്_ഒഴിവാക്കൽ)പിശക്;
-        if (പിശക് instanceof java.net.SocketTimeoutException) return new കാക്കുക_ടൈംഔട്ട്_ഒഴിവാക്കൽ("통신 대기시간을 넘었습니다.");
+        if (പിശക് instanceof java.net.SocketTimeoutException) return new കാക്കുക_ടൈംഔട്ട്_ഒഴിവാക്കൽ("ആശയവിനിമയം 대기시간을 넘었습니다.");
         if (പിശക് instanceof java.net.UnknownHostException) return new ഇമെയിൽ_തിരഞ്ഞു_നോക്കൽ_ഒഴിവാക്കൽ("주소를 확인할 수 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
         if (പിശക് instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 നിര_മൂല്യം 수 없습니다.");
-        if (പിശക് instanceof java.net.SocketException) return new 통신예외("통신 കണക്ടു്_ചെയ്യുക 작업 പരാജയം_മൂല്യം: " + പിശക്.getMessage());
+        if (പിശക് instanceof java.net.SocketException) return new 통신예외("ആശയവിനിമയം കണക്ടു്_ചെയ്യുക 작업 പരാജയം_മൂല്യം: " + പിശക്.getMessage());
         return new ഇന്_പുട്ട്_ഔട്ട്_പുട്ട്_ഒഴിവാക്കൽ("ഇന്_പുട്ട്_ഔട്ട്_പുട്ട് 작업 പരാജയം_മൂല്യം: " + പിശക്.getMessage());
     }
     public static RuntimeException നടപ്പാക്കുക_കമാന്_ഡ്(RuntimeException പിശക്) {

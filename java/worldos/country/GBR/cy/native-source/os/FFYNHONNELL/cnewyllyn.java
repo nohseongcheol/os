@@ -10,13 +10,13 @@ public final class cnewyllyn {
     static boolean 시험() {
         int[] 값들 = new int[4];
         값들[2] = 합계(10);
-        int 음수 = -7;
-        int 최소 = 0x80000000;
+        int Negyddol = -7;
+        int isafswm = 0x80000000;
         int rhannu_mesur = -1;
         int INDEX = 기억공간.dyrannu_Storio();
         boolean tocyn_VALUE = 값들[0] == 0 && 값들[2] == 55 && 값들.length == 4
-            && 음수 / 3 == -2 && 음수 % 3 == -1 && 최소 / rhannu_mesur == 최소
-            && 최소 % rhannu_mesur == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
+            && Negyddol / 3 == -2 && Negyddol % 3 == -1 && isafswm / rhannu_mesur == isafswm
+            && isafswm % rhannu_mesur == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
             && INDEX >= 0 && 기억공간.return_mesur(INDEX) && !기억공간.return_mesur(INDEX);
         SMS_Terfynell.Ysgrifennu(tocyn_VALUE ? "JAVA SELFTEST PASS\n" : "JAVA SELFTEST FAIL\n");
         return tocyn_VALUE;
@@ -25,7 +25,7 @@ public final class cnewyllyn {
     public static void Gweithredu_2() {
         SMS_Terfynell.Paratoi();
         SMS_Terfynell.Ysgrifennu("JKOROS NATIVE JAVA\n");
-        SMS_Terfynell.Ysgrifennu("자바 기계어 cnewyllyn_VALUE Gweithredu_2\n");
+        SMS_Terfynell.Ysgrifennu("Java 기계어 cnewyllyn_VALUE Gweithredu_2\n");
         if (dyfais_VALUE.부팅표식() != 0x2badb002) {
             SMS_Terfynell.Ysgrifennu("BAD MULTIBOOT MAGIC\n");
             dyfais_VALUE.정지();

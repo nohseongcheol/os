@@ -34,7 +34,7 @@ def Twórca_użytkownik_SPACJA(korzeń_ścieżka, repozytorium_ścieżka, C_komp
         Klasa_ścieżka = Path(작업경로)
         Wykonaj_polecenie(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', Klasa_ścieżka, '-sourcepath', Klasa_ścieżka, '-d', Klasa_ścieżka] +
-            [dane_stanowisko for dane_stanowisko in sorted((repozytorium_ścieżka / 'os/przestrzeń_użytkownika/자바').glob('*.java')) if dane_stanowisko.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [dane_stanowisko for dane_stanowisko in sorted((repozytorium_ścieżka / 'os/przestrzeń_użytkownika/Java').glob('*.java')) if dane_stanowisko.name != '자바가상기계.java'] + sorted((원본자료 / 'Java').glob('*.java')))
         Wykonaj_polecenie(['sh', repozytorium_ścieżka / 'compiler/미리번역.sh', '--entry', 'narzędzie_wpis.Uruchom_2',
              '--profile', 'user', '--heap-words', '1048576', '-o', produkt_wyjściowy / 'java-tools.c'] + sorted(Klasa_ścieżka.glob('*.class')))
     압축해제경로 = korzeń_ścieżka / 'vendor/uzlib'

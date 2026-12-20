@@ -73,10 +73,10 @@ class ජාලය_පාලම:
     def 실행틀(자신, 꾸러미자료):
         자신.대기중[1] += struct.pack('!I', len(꾸러미자료)) + 꾸러미자료
 
-    def 전문추적(자신, 방향, 꾸러미자료):
+    def 전문추적(자신, අත, 꾸러미자료):
         if not 자신.ග්_රහණය or len(꾸러미자료)<20: return
         ඕෆ්සෙට්_අගය=(꾸러미자료[0]&15)*4
-        පිවිසුම_අගය={'time':time.monotonic(),'direction':방향,'bytes':len(꾸러미자료),'protocol':꾸러미자료[9]}
+        පිවිසුම_අගය={'time':time.monotonic(),'direction':අත,'bytes':len(꾸러미자료),'protocol':꾸러미자료[9]}
         if 꾸러미자료[9]==6 and len(꾸러미자료)>=ඕෆ්සෙට්_අගය+20:
             원본자료,ගමනාන්තය_දත්ත_යොමුව,순서번호,확인번호,설정비트,කවුළුව=struct.unpack_from('!HHIIHH',꾸러미자료,ඕෆ්සෙට්_අගය)
             පිවිසුම_අගය.update(source=원본자료,destination=ගමනාන්තය_දත්ත_යොමුව,seq=순서번호,ack=확인번호,flags=설정비트&255,window=කවුළුව,

@@ -27,7 +27,7 @@ ntohl	Mobil_Reiefolleg_Ganzzuel	FUNCTION_VALUE	32비트 값을 ausféieren_Befee
 errno	오류번호	변수	실패한 C 호출의 양수 Feeler INDEX	errno.h
 fd	파일서술자	변수	Prozess_VALUE 안의 열린 대상을 식별하는 Ganzzuel	Fichier_I_O.c
 count	Byte_COUNT	변수	Daten 전송량의 단위가 바이트임을 드러낸다	Fichier_I_O.c
-offset	OFFSET_VALUE	변수	projezéieren_Racinn 위치에 더할 Codéierung_VALUE 있는 거리	Fichier_I_O.c
+offset	OFFSET_VALUE	변수	projezéieren_Racinn 위치에 더할 Codéierung_VALUE 있는 Distanz	Fichier_I_O.c
 flags	ariichten_Astellungen	변수	Fichier Zougrëff_Agab 방식과 ariichten Aktioun	Fichier_I_O.c
 mode	허가	변수	generéieren 파일에 기록할 허가 Bit_VALUE	Fichier_I_O.c
 timeout	수신대기밀리초	변수	수신 Waart_VALUE 시간의 단위를 명시한다	파일서술자관리.java

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ትክክለኛ_ውሂብ QEMU/VNC에서 화면 መጠን·경계·መስኮት አንቀሳቅስ_እሴት·Swing·언어별 그리기를 검사한다."""
+"""ትክክለኛ_ውሂብ QEMU/VNC에서 እስክሪን መጠን·ወሰን·መስኮት አንቀሳቅስ_እሴት·Swing·언어별 그리기를 검사한다."""
 import ftplib
 import hashlib
 import io
@@ -15,10 +15,10 @@ from ዴስክቶፕ_እየው import 정확한값
 from ፈጽም_ትእዛዝ import አሳይ_ስር
 
 
-def 해상도시험(너비, 높이, ልኬት_ዱካ):
+def 해상도시험(ስፋት, ቁመት, ልኬት_ዱካ):
     with socket.socket() as 임시:
         임시.bind(('127.0.0.1', 0)); የወደብ_ቁጥር = 임시.getsockname()[1]
-    መጠን_ቀይር_ጽሁፍ = '{}x{}'.format(너비, 높이)
+    መጠን_ቀይር_ጽሁፍ = '{}x{}'.format(ስፋት, ቁመት)
     ሂደት_እሴት = subprocess.Popen(['python3', str(አሳይ_ስር/'መሳሪያዎች/ፈጽም_ትእዛዝ.py'), '--desktop', '--network', '--port', '0',
         '--ftp-port', str(የወደብ_ቁጥር), '--resolution', መጠን_ቀይር_ጽሁፍ], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
     መራጭ_a916db4e = selectors.DefaultSelector(); መራጭ_a916db4e.register(ሂደት_እሴት.stdout, selectors.EVENT_READ)
@@ -51,8 +51,8 @@ def 해상도시험(너비, 높이, ልኬት_ዱካ):
 
     def ቢትማፕ_ምስል():
         # 비증분 요청의 모든 사각형을 합친다. 각 화소의 stride도 ትክክለኛ_ውሂብ 너비를 쓴다.
-        የሩቅ_እሴት.sendall(struct.pack('>BBHHHH', 3, 0, 0, 0, 너비, 높이))
-        ስዕል_እሴት = Image.new('RGB', (너비, 높이)); ምድብ_እሴት_9285603e = 0
+        የሩቅ_እሴት.sendall(struct.pack('>BBHHHH', 3, 0, 0, 0, ስፋት, ቁመት))
+        ስዕል_እሴት = Image.new('RGB', (ስፋት, ቁመት)); ምድብ_እሴት_9285603e = 0
         while True:
             종류 = 정확한값(የሩቅ_እሴት, 1)[0]
             if 종류 == 2: continue
@@ -62,19 +62,19 @@ def 해상도시험(너비, 높이, ልኬት_ዱካ):
             개수 = struct.unpack('>H', 정확한값(የሩቅ_እሴት, 3)[1:])[0]
             for _ in range(개수):
                 가로, ቋሚ_በቦታ_አስቀመጠ, 폭, ርዝመት_እሴት, በኮድ_መክተት_እሴት = struct.unpack('>HHHHi', 정확한값(የሩቅ_እሴት, 12))
-                assert በኮድ_መክተት_እሴት == 0 and 가로+폭 <= 너비 and ቋሚ_በቦታ_አስቀመጠ+ርዝመት_እሴት <= 높이
+                assert በኮድ_መክተት_እሴት == 0 and 가로+폭 <= ስፋት and ቋሚ_በቦታ_አስቀመጠ+ርዝመት_እሴት <= ቁመት
                 ስዕል_እሴት.paste(Image.frombytes('RGB', (폭, ርዝመት_እሴት), 정확한값(የሩቅ_እሴት, 폭*ርዝመት_እሴት*4), 'raw', 'BGRX'), (가로, ቋሚ_በቦታ_አስቀመጠ))
                 ምድብ_እሴት_9285603e += 폭*ርዝመት_እሴት
             if ምድብ_እሴት_9285603e:
-                assert ምድብ_እሴት_9285603e == 너비*높이, ምድብ_እሴት_9285603e
+                assert ምድብ_እሴት_9285603e == ስፋት*ቁመት, ምድብ_እሴት_9285603e
                 return ስዕል_እሴት
 
-    def ቼክ_ፒክስል(አቀነባብር_እሴት, 색):
+    def ቼክ_ፒክስል(አቀነባብር_እሴት, ቀለም):
         마감 = time.monotonic()+10
         while True:
             ስዕል_እሴት = ቢትማፕ_ምስል()
-            if ስዕል_እሴት.getpixel(አቀነባብር_እሴት) == 색: return ስዕል_እሴት
-            if time.monotonic() > 마감: raise AssertionError((አቀነባብር_እሴት, ስዕል_እሴት.getpixel(አቀነባብር_እሴት), 색))
+            if ስዕል_እሴት.getpixel(አቀነባብር_እሴት) == ቀለም: return ስዕል_እሴት
+            if time.monotonic() > 마감: raise AssertionError((አቀነባብር_እሴት, ስዕል_እሴት.getpixel(አቀነባብር_እሴት), ቀለም))
 
     def መጫን_ፋይሎች(ስም, ውሂብ): ትልልፍ_እሴት.storbinary('STOR '+ስም, io.BytesIO(ውሂብ))
 
@@ -87,99 +87,99 @@ def 해상도시험(너비, 높이, ልኬት_ዱካ):
         assert 정확한값(የሩቅ_እሴት, 12) == b'RFB 003.008\n'; የሩቅ_እሴት.sendall(b'RFB 003.008\n')
         assert 1 in 정확한값(የሩቅ_እሴት, 정확한값(የሩቅ_እሴት, 1)[0]); የሩቅ_እሴት.sendall(b'\x01')
         assert 정확한값(የሩቅ_እሴት, 4) == b'\0'*4; የሩቅ_እሴት.sendall(b'\x01')
-        초기 = 정확한값(የሩቅ_እሴት, 24); assert struct.unpack('>HH', 초기[:4]) == (너비, 높이)
+        초기 = 정확한값(የሩቅ_እሴት, 24); assert struct.unpack('>HH', 초기[:4]) == (ስፋት, ቁመት)
         정확한값(የሩቅ_እሴት, struct.unpack('>I', 초기[20:])[0])
         የሩቅ_እሴት.sendall(b'\0\0\0\0'+struct.pack('>BBBBHHHBBB3x', 32, 24, 0, 1, 255, 255, 255, 16, 8, 0))
         የሩቅ_እሴት.sendall(struct.pack('>BBHi', 2, 0, 1, 0))
-        ቼክ_ፒክስል((너비-1, 높이-1), (24, 32, 48))
-        # 화면 오른쪽 아래까지 이동한다. 이전 640×480 경계 밖에서 X를 누른다.
-        가리키기(40, 60, 1); 가리키기(너비-568+28, 높이-360+12, 1); 가리키기(너비-568+28, 높이-360+12, 0)
-        ቼክ_ፒክስል((너비-568, 높이-360), (32, 80, 144))
-        ማስኬጃ = len(መዝግብ_ረድፍ); ጠቅ_አድርግ_እሴት(너비-20, 높이-345); 기다리기(b'TERMINAL FOCUS 1', ማስኬጃ)
-        ቼክ_ፒክስል((너비-568, 높이-360), (24, 32, 48))
+        ቼክ_ፒክስል((ስፋት-1, ቁመት-1), (24, 32, 48))
+        # እስክሪን በ_ቀኝ 아래까지 이동한다. 이전 640×480 ወሰን 밖에서 X를 누른다.
+        가리키기(40, 60, 1); 가리키기(ስፋት-568+28, ቁመት-360+12, 1); 가리키기(ስፋት-568+28, ቁመት-360+12, 0)
+        ቼክ_ፒክስል((ስፋት-568, ቁመት-360), (32, 80, 144))
+        ማስኬጃ = len(መዝግብ_ረድፍ); ጠቅ_አድርግ_እሴት(ስፋት-20, ቁመት-345); 기다리기(b'TERMINAL FOCUS 1', ማስኬጃ)
+        ቼክ_ፒክስል((ስፋት-568, ቁመት-360), (24, 32, 48))
         ማስኬጃ = len(መዝግብ_ረድፍ); ጠቅ_አድርግ_እሴት(80, 16); 기다리기(b'TERMINAL FOCUS 1', ማስኬጃ)
         ሼል('ftpd start')
         ትልልፍ_እሴት = ftplib.FTP(); ትልልፍ_እሴት.encoding = 'utf-8'; ትልልፍ_እሴት.connect('127.0.0.1', የወደብ_ቁጥር, timeout=20); ትልልፍ_እሴት.login()
-        # C 경계 검사는 32비트 unsigned 음수 변환·ቅንጥብ 밖·빈 사각형을 포함한다.
+        # C ወሰን 검사는 32비트 unsigned አሉታዊ 변환·ቅንጥብ 밖·빈 사각형을 포함한다.
         ምንጭ = '''#include <화면규약.h>
 #include <파일규약.h>
 int main(void) {
-    unsigned 너비=화면너비(), 높이=화면높이();
-    if(너비!=WIDTH || 높이!=HEIGHT) return 1;
-    if(네모그리기(너비,높이,0,0,0)) return 2;
-    if(네모그리기(너비,높이-1,1,1,0)!=-22) return 3;
-    if(네모그리기(너비-1,높이,1,1,0)!=-22) return 4;
+    unsigned ስፋት=화면너비(), ቁመት=화면높이();
+    if(ስፋት!=WIDTH || ቁመት!=HEIGHT) return 1;
+    if(네모그리기(ስፋት,ቁመት,0,0,0)) return 2;
+    if(네모그리기(ስፋት,ቁመት-1,1,1,0)!=-22) return 3;
+    if(네모그리기(ስፋት-1,ቁመት,1,1,0)!=-22) return 4;
     if(네모그리기(-1,0,1,1,0)!=-22) return 5;
     if(네모그리기(0,0,-1,1,0)!=-22) return 6;
-    if(네모그리기(너비-1,높이-1,1,1,0x332211)) return 7;
+    if(네모그리기(ስፋት-1,ቁመት-1,1,1,0x332211)) return 7;
     ጻፍ_ፋይል_ውሂብ(1,"C RESOLUTION PASS\\n",18);
     그림기다리기(); return 0;
 }
-'''.replace('WIDTH', str(너비)).replace('HEIGHT', str(높이))
+'''.replace('WIDTH', str(ስፋት)).replace('HEIGHT', str(ቁመት))
         መጫን_ፋይሎች('화면시험.c', ምንጭ.encode())
         assert 'exit 0' in ሼል('cc /화면시험.c -o /화면시험')
         기다리기(b'C RESOLUTION PASS', ጽሁፍ_ላክ('run /화면시험\n'))
-        ቼክ_ፒክስል((너비-1, 높이-1), (17, 34, 51))
+        ቼክ_ፒክስል((ስፋት-1, ቁመት-1), (17, 34, 51))
         기다리기(b'jkoros-native> ', ጽሁፍ_ላክ('q'))
         ምንጭ = '''from አማርኛ import 화면크기, 네모그리기, 그림기다리기, ውጤት, ስርዓት_ስህተት
-너비, 높이 = 화면크기()
-assert (너비, 높이) == (WIDTH, HEIGHT)
+ስፋት, ቁመት = 화면크기()
+assert (ስፋት, ቁመት) == (WIDTH, HEIGHT)
 try:
-    네모그리기(너비, 높이-1, 1, 1, 0)
+    네모그리기(ስፋት, ቁመት-1, 1, 1, 0)
     raise AssertionError("boundary")
 except ስርዓት_ስህተት as ስህተት:
     assert ስህተት.መረጃ_ጠቆመ == 22
-네모그리기(너비-1, 높이-1, 1, 1, 0x665544)
+네모그리기(ስፋት-1, ቁመት-1, 1, 1, 0x665544)
 ውጤት("PYTHON RESOLUTION PASS")
 그림기다리기()
-'''.replace('WIDTH', str(너비)).replace('HEIGHT', str(높이))
+'''.replace('WIDTH', str(ስፋት)).replace('HEIGHT', str(ቁመት))
         መጫን_ፋይሎች('화면시험.py', ምንጭ.encode())
         기다리기(b'PYTHON RESOLUTION PASS', ጽሁፍ_ላክ('python /화면시험.py\n'))
-        ቼክ_ፒክስል((너비-1, 높이-1), (68, 85, 102))
+        ቼክ_ፒክስል((ስፋት-1, ቁመት-1), (68, 85, 102))
         기다리기(b'jkoros-native> ', ጽሁፍ_ላክ('q'))
         ምንጭ = '''import አማርኛ.자체.*;
 public class 해상도시험 {
     public static void main(String[] 인수) {
-        int 너비=화면.너비(), 높이=화면.높이();
-        if (너비!=WIDTH || 높이!=HEIGHT) throw new ዞን_ልዩነት("መጠን");
-        try { 화면.사각형(너비,높이-1,1,1,0); throw new ዞን_ልዩነት("ቅንጥብ"); }
+        int ስፋት=እስክሪን.ስፋት(), ቁመት=እስክሪን.ቁመት();
+        if (ስፋት!=WIDTH || ቁመት!=HEIGHT) throw new ዞን_ልዩነት("መጠን");
+        try { እስክሪን.사각형(ስፋት,ቁመት-1,1,1,0); throw new ዞን_ልዩነት("ቅንጥብ"); }
         catch (ልክ_ያልኾነ_ነጋሪ_እሴት_ልዩነት ስህተት) { }
-        화면.አስወግድ_ምዝግብ_c8dbc399(0x302018);
-        화면.사각형(너비-1,높이-1,1,1,0x998877);
+        እስክሪን.አስወግድ_ምዝግብ_c8dbc399(0x302018);
+        እስክሪን.사각형(ስፋት-1,ቁመት-1,1,1,0x998877);
         System.out.println("JAVA RESOLUTION PASS");
-        화면.기다리기();
+        እስክሪን.기다리기();
     }
 }
-'''.replace('WIDTH', str(너비)).replace('HEIGHT', str(높이))
+'''.replace('WIDTH', str(ስፋት)).replace('HEIGHT', str(ቁመት))
         # ልዩነት 처리는 አዘጋጅ_b78e430d javac 결과를 자체 JVM에 올려 검사한다.
         경계원문 = ልኬት_ዱካ/'해상도경계시험.java'
         경계원문.write_text(ምንጭ.replace('class 해상도시험', 'class 해상도경계시험'))
         subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(አሳይ_ስር/'dist/jkoros-native-korean.jar'), '-d', str(ልኬት_ዱካ), str(경계원문)])
         መጫን_ፋይሎች('해상도경계시험.class', (ልኬት_ዱካ/'해상도경계시험.class').read_bytes())
         기다리기(b'JAVA RESOLUTION PASS', ጽሁፍ_ላክ('java 해상도경계시험\n'))
-        ቼክ_ፒክስል((너비-1, 높이-1), (119, 136, 153))
+        ቼክ_ፒክስል((ስፋት-1, ቁመት-1), (119, 136, 153))
         기다리기(b'jkoros-native> ', ጽሁፍ_ላክ('q'))
         # 게스트 javac의 ድገፍ_እሴት 문법으로 መጠን መጠይቅ_እሴት·አስወግድ_ምዝግብ_c8dbc399·다섯 인수 그리기를 컴파일한다.
         ምንጭ = '''public class 해상도시험 {
     public static void main(String[] 인수) {
-        int 너비=አማርኛ.자체.화면.너비();
-        int 높이=አማርኛ.자체.화면.높이();
-        if (너비!=WIDTH || 높이!=HEIGHT) return;
-        አማርኛ.자체.화면.አስወግድ_ምዝግብ_c8dbc399(3153944);
-        አማርኛ.자체.화면.사각형(너비-1,높이-1,1,1,10061943);
+        int ስፋት=አማርኛ.자체.እስክሪን.ስፋት();
+        int ቁመት=አማርኛ.자체.እስክሪን.ቁመት();
+        if (ስፋት!=WIDTH || ቁመት!=HEIGHT) return;
+        አማርኛ.자체.እስክሪን.አስወግድ_ምዝግብ_c8dbc399(3153944);
+        አማርኛ.자체.እስክሪን.사각형(ስፋት-1,ቁመት-1,1,1,10061943);
         አማርኛ.자체.ውጤት.ጻፍ_መስመር("JAVA RESOLUTION PASS");
-        አማርኛ.자체.화면.기다리기();
+        አማርኛ.자체.እስክሪን.기다리기();
     }
 }
-'''.replace('WIDTH', str(너비)).replace('HEIGHT', str(높이))
+'''.replace('WIDTH', str(ስፋት)).replace('HEIGHT', str(ቁመት))
         መጫን_ፋይሎች('해상도시험.java', ምንጭ.encode())
         ልኬት = ሼል('javac 해상도시험.java'); assert 'exit 0' in ልኬት, ልኬት
         기다리기(b'JAVA RESOLUTION PASS', ጽሁፍ_ላክ('java 해상도시험\n'))
-        ቼክ_ፒክስል((너비-1, 높이-1), (119, 136, 153))
+        ቼክ_ፒክስል((ስፋት-1, ቁመት-1), (119, 136, 153))
         기다리기(b'jkoros-native> ', ጽሁፍ_ላክ('q'))
         መጫን_ፋይሎች('스윙시험.class', (ልኬት_ዱካ/'스윙시험.class').read_bytes())
         기다리기(b'SWING READY', ጽሁፍ_ላክ('java 스윙시험\n'))
-        가로, ቋሚ_በቦታ_አስቀመጠ = (너비-400)//2, (높이-280)//2
+        가로, ቋሚ_በቦታ_አስቀመጠ = (ስፋት-400)//2, (ቁመት-280)//2
         ስዕል_እሴት = ቼክ_ፒክስል((가로, ቋሚ_በቦታ_አስቀመጠ), (32, 80, 144))
         ስዕል_እሴት.save(str(ልኬት_ዱካ/(መጠን_ቀይር_ጽሁፍ+'.png')))
         ማስኬጃ = len(መዝግብ_ረድፍ); ጠቅ_አድርግ_እሴት(가로+80, ቋሚ_በቦታ_አስቀመጠ+155)
@@ -205,9 +205,9 @@ def ማስኬጃ():
         for ልክ_ያልኾነ_እሴት in ('0x0', '639x480', '1920x1081', '1921x1080', '1920*1080'):
             ልኬት = subprocess.run(['python3', str(አሳይ_ስር/'መሳሪያዎች/ፈጽም_ትእዛዝ.py'), '--resolution', ልክ_ያልኾነ_እሴት], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
             assert ልኬት.returncode == 2 and b'--resolution' in ልኬት.stderr
-        subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(ልኬት_ዱካ), str(አሳይ_ስር/'시험/자바/스윙시험.java')])
-        for 너비, 높이 in ((1920,1080), (1280,720), (640,480)):
-            해상도시험(너비, 높이, ልኬት_ዱካ); መዝግብ_ረድፍ['resolutions'].append([너비, 높이])
+        subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(ልኬት_ዱካ), str(አሳይ_ስር/'시험/ጃቫ/스윙시험.java')])
+        for ስፋት, ቁመት in ((1920,1080), (1280,720), (640,480)):
+            해상도시험(ስፋት, ቁመት, ልኬት_ዱካ); መዝግብ_ረድፍ['resolutions'].append([ስፋት, ቁመት])
         መዝግብ_ረድፍ.update(passed=True, linux_loaded=False, physical_board_tested=False,
             checks=['RFB actual geometry and full-frame RGB32 pixels', 'terminal drag and close at bottom right',
                     'guest cc/javac and Python: Korean size API, last pixel, rejected out-of-bounds drawing',

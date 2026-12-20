@@ -40,7 +40,7 @@ sewnde_lekki·tafde_yuɓɓo·부트 JDK 경로에 공백을 허용하지 않는�
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
 - `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI defterdu
-- `jkoros-openjdk-build.json`: 단계·ginol·sewnde_lekki 식별 해시·성공/ella_njaru·ABI 검사
+- `jkoros-openjdk-build.json`: 단계·ginol·sewnde_lekki 식별 해시·Moƴƴii/ella_njaru·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 suurnal_njaru
 
 실패하면 yaltude_tafirde 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아
@@ -82,7 +82,7 @@ java·libjvm 해시가 일치하는지도 확인한 결과다.
 [실행 시험](build/openjdk-port/smoke/report.json)을 각각 확인한다.
 실행 시험은 새로 빌드한 java/javac로 한글 sewnde_lekki, long/double, UTF-8 fiilde,
 Thread·Linux 루프백 TCP·Swing 이벤트 처리를 검사한다.
-`window_tested: false`인 결과는 laatii_keɓe JFrame 화면 시험을 뜻하지 않는다.
+`window_tested: false`인 결과는 laatii_keɓe JFrame peewnoowo 시험을 뜻하지 않는다.
 Linux에서 한 시험이 자체 aaluude_njaru 시험으로 바뀌는 것은 아니다.
 
 ```sh
@@ -94,7 +94,7 @@ python3 compiler/test_openjdk_image.py \
 경로만 지정해 실행할 수 없으며, 준비한 musl 환경 또는 일치하는 Linux 환경이 필요하다.
 Raspberry Pi용 ARM64 산출물이라고 표시하지 않는다.
 
-준비된 이 작업 공간에서는 다음 단축 명령으로 같은 musl 환경을 사용한다.
+준비된 이 작업 공간에서는 Yeeso 단축 명령으로 같은 musl 환경을 사용한다.
 kuutoro·마운트·PID 네임스페이스를 허용하는 호스트에서 실행하며, `build`는 앞의 고정 sewnde_lekki/전용 환경을 재사용한다. 마운트는 새 네임스페이스 안에서만 생성되고 종료하면 사라진다. 네임스페이스를 사용할 수 없으면 `openjdk_local.py --proot build` 형식의 느린 대체 경로가 있다.
 
 ```sh

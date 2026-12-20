@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""faktisk_data ring 3 ELF/vert UDP 왕복/verne_VALUE FEIL/TIME_VALUE 제한/잘못된 ELF를 검증한다."""
+"""faktisk_data ring 3 ELF/vert UDP 왕복/verne_VALUE FEIL/TIME_VALUE Avgrensing/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -47,8 +47,8 @@ class virtuell_maskin:
             self.Lukk()
             raise
 
-    def vent_status(self, 문구, Køyr_2=0, 제한=15):
-        끝 = time.monotonic() + 제한
+    def vent_status(self, 문구, Køyr_2=0, Avgrensing=15):
+        끝 = time.monotonic() + Avgrensing
         while time.monotonic() < 끝:
             if 문구.encode() in self.LOG_rad[Køyr_2:]:
                 return self.LOG_rad[Køyr_2:].decode('utf-8', 'replace')
@@ -220,7 +220,7 @@ def Utfør_kommando():
                     maskin.Kommando('run ' + Namn, ['Exit: ' + str(status_VALUE)])
                     maskin.Kommando('run hello', ['USER MODE ring 3', 'Exit: 0'])
                 forretningsmål['protection'] = maskin.LOG_rad.decode()
-                print('PASS: brukar Minne_data/포트 격리, 잘못된 peikar/ELF, CPU unntak, 무한 gjentaking_VALUE 제한', flush=True)
+                print('PASS: brukar Minne_data/포트 격리, 잘못된 peikar/ELF, CPU unntak, 무한 gjentaking_VALUE Avgrensing', flush=True)
             finally:
                 (Posisjon / 'build/보호시험-last.log').write_bytes(maskin.LOG_rad)
                 maskin.Lukk()

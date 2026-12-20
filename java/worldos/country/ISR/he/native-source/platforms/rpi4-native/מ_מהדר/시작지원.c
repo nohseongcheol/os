@@ -11,11 +11,13 @@ int משתמש_התחל(int 미사용값){
 void *memset(void*נתונים_עמדה,int נקודת_קוד,size_t 개수){unsigned char*יעד_נתונים=נתונים_עמדה;while(개수--)*יעד_נתונים++=נקודת_קוד;return נתונים_עמדה;}
 void *memcpy(void*יעד_נתונים,const void*מחרוזת_נתונים,size_t 개수){unsigned char*첫째값=יעד_נתונים;const unsigned char*둘째값=מחרוזת_נתונים;while(개수--)*첫째값++=*둘째값++;return יעד_נתונים;}
 /* 게스트 ELF는 16 KiB 이하: 두 이름이 같은 SVC 본문을 복제하지 않게 한다. */
-__attribute__((noinline)) int pk_rectangle(unsigned קואורדינטת_x,unsigned 세로좌표,unsigned 너비,unsigned גובה_ערך,unsigned 색상){return 화면사각형(קואורדינטת_x,세로좌표,너비,גובה_ערך,색상);}
+__attribute__((noinline)) int pk_rectangle(unsigned קואורדינטת_x,unsigned 세로좌표,unsigned רוחב,unsigned גובה_ערך,unsigned 색상){return 화면사각형(קואורדינטת_x,세로좌표,רוחב,גובה_ערך,색상);}
 __attribute__((noinline)) unsigned pk_ticks_ms(void){return 사용자호출(7,0,0,0,0,0,0);}
 __attribute__((noinline)) int pk_graphics_wait(void){return 화면키기다리기();}
-int ציור_מלבן(unsigned 가로,unsigned אנכי_עמדה,unsigned 너비,unsigned גובה_ערך,unsigned 색상){return pk_rectangle(가로,אנכי_עמדה,너비,גובה_ערך,색상);}
-unsigned 밀리초(void){return pk_ticks_ms();}
+int ציור_מלבן(unsigned 가로,unsigned אנכי_עמדה,unsigned רוחב,unsigned גובה_ערך,unsigned 색상){return pk_rectangle(가로,אנכי_עמדה,רוחב,גובה_ערך,색상);}
+unsigned אלפית_שנייה(void){return pk_ticks_ms();}
 int 그림기다리기(void){return pk_graphics_wait();}
 int 화면너비(void){return 화면너비읽기();}
 int 화면높이(void){return 화면높이읽기();}
+
+extern __typeof__(משתמש_התחל) user_start __attribute__((alias("משתמש_התחל")));

@@ -35,7 +35,7 @@ def Գործարկել():
     տառատեսակ_տվյալ = (արձակել_արմատ / 'vendor/terminal-font.bin').read_bytes()
     if len(տառատեսակ_տվյալ) != 65616 * 32 or hashlib.sha256(տառատեսակ_տվյալ).hexdigest() != տառատեսակ_տեղեկություն['sha256']:
         raise SystemExit('Տերմինալ տառատեսակ_արժեք Չափս/SHA256 불일치')
-    արտահանել_աղյուսակ = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.Ելք', 'jshell_input': '셸입출력.입력', 'java_task': 'միջուկ.작업', 'jfs_path_start': 'Հիշողություն_Նիշքեր.ուղի_Մեկնարկ',
+    արտահանել_աղյուսակ = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.Ելք', 'jshell_input': '셸입출력.Մուտք', 'java_task': 'միջուկ.작업', 'jfs_path_start': 'Հիշողություն_Նիշքեր.ուղի_Մեկնարկ',
                'jfs_path_byte': 'Հիշողություն_Նիշքեր.ուղի_բայթ', 'jfs_open': 'Հիշողություն_Նիշքեր.Բաց',
                'jfs_read': 'Հիշողություն_Նիշքեր.Ընթերցում', 'jfs_write': 'Հիշողություն_Նիշքեր.Գրել',
                'jfs_seek': 'Հիշողություն_Նիշքեր.որոնել_դիրք', 'jfs_close': 'Հիշողություն_Նիշքեր.Փակ',
@@ -58,7 +58,7 @@ def Գործարկել():
         if նշան_արժեք.startswith('jstream_') or նշան_արժեք.startswith('jnet_') and նշան_արժեք not in ('jnet_put', 'jnet_get'):
             արտահանել_աղյուսակ[նշան_արժեք.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = արտահանել_աղյուսակ.pop(նշան_արժեք)
     예제들 = ['public final class փաթեթ { public static void Պատրաստել() {']
-    for Ճանապարհ in sorted((արձակել_արմատ / '예제').iterdir()):
+    for Ճանապարհ in sorted((արձակել_արմատ / 'օրինակ').iterdir()):
         if Ճանապարհ.is_file():
             예제들.append('명령해석기.հաստատուն_նիշք(%s, %s);' %
                 (json.dumps(Ճանապարհ.name), json.dumps(Ճանապարհ.read_text(encoding='utf-8'), ensure_ascii=True)))
@@ -68,7 +68,7 @@ def Գործարկել():
         դաս_ուղի = Path(작업경로)
         կատարել_հրաման(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', դաս_ուղի, '-sourcepath', դաս_ուղի, '-d', դաս_ուղի] + sorted((արձակել_արմատ / 'ԱՂԲՅՈՒՐ').glob('*.java')) + [կառուցել_ուղի / 'փաթեթ.java', կառուցել_ուղի / '예제꾸러미.java'])
-        # Ֆայլ·խեցի·պատուհան 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
+        # Ֆայլ·խեցի·պատուհան 세션·통신과 Java էկրան 합성 배열을 모두 수용한다.
         արգումենտ_ԶԱՆԳՎԱԾ = ['sh', 저장소 / 'compiler/미리번역.sh', '--entry', 'միջուկ.Գործարկել', '--heap-words', '1048576', '-o', կառուցել_ուղի / 'kernel-java.c']
         for նշան_արժեք, եղանակ_մուտքագրում in sorted(արտահանել_աղյուսակ.items()):
             արգումենտ_ԶԱՆԳՎԱԾ += ['--export', նշան_արժեք + '=' + եղանակ_մուտքագրում]

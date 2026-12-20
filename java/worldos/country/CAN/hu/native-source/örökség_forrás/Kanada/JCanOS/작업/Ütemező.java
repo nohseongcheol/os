@@ -52,16 +52,16 @@ public final class Ütemező {
     }
 
     public int 자식기다리기(folyamat_ÉRTÉK szülő_ÉRTÉK, int gyermek_azonosító, boolean 기다리지않음) {
-        for (folyamat_ÉRTÉK 후보 : Folyamatlista.values()) {
-            if (후보.szülő_azonosító() != szülő_ÉRTÉK.azonosító_ÉRTÉK()) {
+        for (folyamat_ÉRTÉK jelölt : Folyamatlista.values()) {
+            if (jelölt.szülő_azonosító() != szülő_ÉRTÉK.azonosító_ÉRTÉK()) {
                 continue;
             }
-            if (gyermek_azonosító > 0 && 후보.azonosító_ÉRTÉK() != gyermek_azonosító) {
+            if (gyermek_azonosító > 0 && jelölt.azonosító_ÉRTÉK() != gyermek_azonosító) {
                 continue;
             }
-            if (후보.Állapot_ÉRTÉK() == folyamat_Állapot.kilép_app) {
-                int KR = (후보.kilép_KÓD() & 0xff) << 8;
-                Folyamatlista.remove(Integer.valueOf(후보.azonosító_ÉRTÉK()));
+            if (jelölt.Állapot_ÉRTÉK() == folyamat_Állapot.kilép_app) {
+                int KR = (jelölt.kilép_KÓD() & 0xff) << 8;
+                Folyamatlista.remove(Integer.valueOf(jelölt.azonosító_ÉRTÉK()));
                 return KR;
             }
             return 기다리지않음 ? 0 : -11;

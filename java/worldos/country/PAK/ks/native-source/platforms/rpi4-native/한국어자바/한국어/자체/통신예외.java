@@ -4,6 +4,6 @@ package 한국어.자체;
 /** 한국어로 선언·던지기·잡기를 할 수 있는 통신예외. */
 public class 통신예외 extends 입출력예외 {
     public 통신예외() { super(); }
-    public 통신예외(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public 통신예외(String وَضاحَت) { super(وَضاحَت); }
+    public String وَضاحَت() { return getMessage(); }
 }

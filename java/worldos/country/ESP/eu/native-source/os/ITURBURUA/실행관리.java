@@ -35,13 +35,13 @@ public final class 실행관리 {
         }
     }
 
-    static int Bilatu_sarrera(int[] 입력, int Exekutatu_2, int luzera_balio) {
+    static int Bilatu_sarrera(int[] Sarrera, int Exekutatu_2, int luzera_balio) {
         if (luzera_balio <= 0 || luzera_balio >= 16) return 0;
         for (int INDIZE = 0; INDIZE < talde_ZENBATU(); INDIZE++) {
             int sarrera_balio = gailu_balio.실행묶음() + 8 + INDIZE * 24;
             boolean 같음 = gailu_balio.기억읽기(sarrera_balio + luzera_balio) == 0;
             for (int karaktere_balio = 0; karaktere_balio < luzera_balio; karaktere_balio++)
-                if (입력[Exekutatu_2 + karaktere_balio] != gailu_balio.기억읽기(sarrera_balio + karaktere_balio)) 같음 = false;
+                if (Sarrera[Exekutatu_2 + karaktere_balio] != gailu_balio.기억읽기(sarrera_balio + karaktere_balio)) 같음 = false;
             if (같음) return sarrera_balio;
         }
         return 0;
@@ -78,11 +78,11 @@ public final class 실행관리 {
         return 실행가능 ? sarrera_p_balio : -8;
     }
 
-    static int exekutatu_komando(int[] 입력, int Exekutatu_2, int luzera_balio) {
-        while (Exekutatu_2 < luzera_balio && 입력[Exekutatu_2] == ' ') Exekutatu_2++;
+    static int exekutatu_komando(int[] Sarrera, int Exekutatu_2, int luzera_balio) {
+        while (Exekutatu_2 < luzera_balio && Sarrera[Exekutatu_2] == ' ') Exekutatu_2++;
         int 끝 = Exekutatu_2;
-        while (끝 < luzera_balio && 입력[끝] != ' ') 끝++;
-        int sarrera_balio = Bilatu_sarrera(입력, Exekutatu_2, 끝 - Exekutatu_2);
+        while (끝 < luzera_balio && Sarrera[끝] != ' ') 끝++;
+        int sarrera_balio = Bilatu_sarrera(Sarrera, Exekutatu_2, 끝 - Exekutatu_2);
         if (sarrera_balio == 0) return -2;
         int Posizioa = 수(sarrera_balio + 16), Tamaina = 수(sarrera_balio + 20);
         if (Posizioa < 8 + talde_ZENBATU() * 24 || Tamaina < 52 || Posizioa > gailu_balio.실행묶음크기() - Tamaina) return -8;
@@ -100,14 +100,14 @@ public final class 실행관리 {
         arg_ZENBATU = 0;
         int Store_balio = arg_HASI;
         while (끝 < luzera_balio) {
-            while (끝 < luzera_balio && 입력[끝] == ' ') 끝++;
+            while (끝 < luzera_balio && Sarrera[끝] == ' ') 끝++;
             if (끝 == luzera_balio) break;
             if (arg_ZENBATU == arg_helbide.length) return -22;
             Exekutatu_2 = 끝;
-            while (끝 < luzera_balio && 입력[끝] != ' ') 끝++;
+            while (끝 < luzera_balio && Sarrera[끝] != ' ') 끝++;
             arg_helbide[arg_ZENBATU++] = Store_balio;
             수쓰기(Store_balio, 끝 - Exekutatu_2);
-            for (int karaktere_balio = Exekutatu_2; karaktere_balio < 끝; karaktere_balio++) 수쓰기(Store_balio + 4 + (karaktere_balio - Exekutatu_2) * 4, 입력[karaktere_balio]);
+            for (int karaktere_balio = Exekutatu_2; karaktere_balio < 끝; karaktere_balio++) 수쓰기(Store_balio + 4 + (karaktere_balio - Exekutatu_2) * 4, Sarrera[karaktere_balio]);
             Store_balio += 4 + (끝 - Exekutatu_2) * 4;
         }
         sare_pila.GARBITU_prozesu();

@@ -70,9 +70,9 @@ public final class 파일보존 {
             SMS_Terminal.schreiwen("STORE RAM only (no JKSTORE1 disk)\n"); return;
         }
         Späicher_Mobil_Verbindung.사용가능 = true;
-        int 첫째 = 보존본검사(0), 둘째 = 보존본검사(1);
-        if (첫째 < 0 && 둘째 < 0) { SMS_Terminal.schreiwen("STORE ready; no valid snapshot\n"); return; }
-        현재보존본 = 첫째 >= 둘째 ? 0 : 1; 세대번호 = 첫째 >= 둘째 ? 첫째 : 둘째;
+        int éischt = 보존본검사(0), zweet = 보존본검사(1);
+        if (éischt < 0 && zweet < 0) { SMS_Terminal.schreiwen("STORE ready; no valid snapshot\n"); return; }
+        현재보존본 = éischt >= zweet ? 0 : 1; 세대번호 = éischt >= zweet ? éischt : zweet;
         if (Charge(현재보존본) < 0) {
             SMS_Terminal.schreiwen("STORE read failed; halted to preserve files\n"); Mobil_VALUE.정지();
         }

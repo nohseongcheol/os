@@ -2,7 +2,7 @@
 /** UTF-8 bayt_VALUE 경계를 지키는 삽입/삭제, 방향키, Əmr LOG_yaz, Tab 완성. */
 public final class xətt_Redaktor {
     static boolean əmr_sətri;
-    static int[] LOG_yaz = new int[16 * 1024], LOG_uzunluq = new int[16], Store_VALUE = new int[4096], 후보 = new int[64];
+    static int[] LOG_yaz = new int[16 * 1024], LOG_uzunluq = new int[16], Store_VALUE = new int[4096], namizəd = new int[64];
     static int LOG_COUNT, LOG_yaz_bitirmək, SEARCH_VALUE, 저장길이, Böyüklük, kursor_VALUE, 후보수, 후보길이, Başla_pəncərə;
     static boolean 가로보기;
     static String 명령들 = "help info pwd cd ls mkdir rmdir touch cp mv rm cat edit load hex echo clear wc grep head tail tee env export unset history sh source true false exit terminal gui vi javac java python pip jaot cc tcc ftpd sshd vncd təhlükəsiz_örtük uzaq_displey run samples example tasks selftest ipconfig ip ifconfig ping route netstat ss ps top free df uptime poweroff";
@@ -19,7 +19,7 @@ public final class xətt_Redaktor {
         if(bayt_COUNT<입력길이)return;
         for(int yerinə_qoymaq_INDEX=0;yerinə_qoymaq_INDEX<입력길이;yerinə_qoymaq_INDEX++)if(명령후보[yerinə_qoymaq_INDEX]!=명령해석기.Giriş[yerinə_qoymaq_INDEX])return;
         후보수++;후보길이=bayt_COUNT+1;
-        for(int yerinə_qoymaq_INDEX=0;yerinə_qoymaq_INDEX<bayt_COUNT;yerinə_qoymaq_INDEX++)후보[yerinə_qoymaq_INDEX]=명령후보[yerinə_qoymaq_INDEX];후보[bayt_COUNT]=' ';
+        for(int yerinə_qoymaq_INDEX=0;yerinə_qoymaq_INDEX<bayt_COUNT;yerinə_qoymaq_INDEX++)namizəd[yerinə_qoymaq_INDEX]=명령후보[yerinə_qoymaq_INDEX];namizəd[bayt_COUNT]=' ';
     }
     static int ön_VALUE(int 읽는자리) { if (읽는자리 > 0) { 읽는자리--; while (읽는자리 > 0 && (명령해석기.Giriş[읽는자리] & 192) == 128) 읽는자리--; } return 읽는자리; }
     static int GERİ_VALUE(int 읽는자리) { if (읽는자리 < Böyüklük) { 읽는자리++; while (읽는자리 < Böyüklük && (명령해석기.Giriş[읽는자리] & 192) == 128) 읽는자리++; } return 읽는자리; }
@@ -75,7 +75,7 @@ public final class xətt_Redaktor {
         if (daxiletmə_COUNT < 총수 || daxiletmə_COUNT > 62) return;
         for (int Loop_INDEX = 0; Loop_INDEX < 총수; Loop_INDEX++) if (verilənlər_ARRAY[Başla_yerinə_qoymaq + Loop_INDEX] != 명령해석기.Giriş[접두말 + Loop_INDEX]) return;
         후보수++; 후보길이 = daxiletmə_COUNT + 1;
-        for (int Loop_INDEX = 0; Loop_INDEX < daxiletmə_COUNT; Loop_INDEX++) 후보[Loop_INDEX] = verilənlər_ARRAY[Başla_yerinə_qoymaq + Loop_INDEX]; 후보[daxiletmə_COUNT] = 폴더번호 ? '/' : ' ';
+        for (int Loop_INDEX = 0; Loop_INDEX < daxiletmə_COUNT; Loop_INDEX++) namizəd[Loop_INDEX] = verilənlər_ARRAY[Başla_yerinə_qoymaq + Loop_INDEX]; namizəd[daxiletmə_COUNT] = 폴더번호 ? '/' : ' ';
     }
     static void 완성() {
         if (!əmr_sətri || kursor_VALUE != Böyüklük) return;
@@ -104,14 +104,14 @@ public final class xətt_Redaktor {
         }
         if (후보수 != 1) { lövhə.직렬쓰기(7); return; }
         for (int Loop_INDEX = daxiletmə_COUNT; Loop_INDEX < 후보길이 && Böyüklük < 명령해석기.Giriş.length - 1; Loop_INDEX++) {
-            if (후보[Loop_INDEX] == ' ' && Loop_INDEX != 후보길이 - 1) 명령해석기.Giriş[Böyüklük++] = '\\';
-            명령해석기.Giriş[Böyüklük++] = 후보[Loop_INDEX];
+            if (namizəd[Loop_INDEX] == ' ' && Loop_INDEX != 후보길이 - 1) 명령해석기.Giriş[Böyüklük++] = '\\';
+            명령해석기.Giriş[Böyüklük++] = namizəd[Loop_INDEX];
         }
         kursor_VALUE = Böyüklük; 다시();
     }
     static int 탈출읽기() {
-        int 시작점 = lövhə.밀리초();
-        while (lövhə.밀리초() - 시작점 < 80) { int bayt_verilənlər = lövhə.직렬읽기(); if (bayt_verilənlər >= 0) return bayt_verilənlər; lövhə.YIELD_CPU(); }
+        int 시작점 = lövhə.millisaniyə();
+        while (lövhə.millisaniyə() - 시작점 < 80) { int bayt_verilənlər = lövhə.직렬읽기(); if (bayt_verilənlər >= 0) return bayt_verilənlər; lövhə.YIELD_CPU(); }
         return -1;
     }
     static void 탈출() {

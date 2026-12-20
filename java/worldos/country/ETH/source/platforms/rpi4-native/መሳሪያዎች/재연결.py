@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""배포 묶음에서 libassh/TinyCC를 교체하고 자체 커널을 다시 연결한다."""
+"""ስርጭት 묶음에서 libassh/TinyCC를 교체하고 자체 커널을 다시 연결한다."""
 import argparse
 import hashlib
 import json
@@ -19,7 +19,7 @@ def ፈጽም_ትእዛዝ(ቃል_ጽሁፍ):
 def ማስኬጃ():
     አግልሎ_ማስቀመጥ_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     አግልሎ_ማስቀመጥ_48ee4b1b.add_argument('--verify', action='store_true', help='원래 이미지와 동일한 SHA256인지 አረጋግጥ')
-    አግልሎ_ማስቀመጥ_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a 사용')
+    አግልሎ_ማስቀመጥ_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 ማሻሻያ·컴파일한 libassh.a 사용')
     አግልሎ_ማስቀመጥ_48ee4b1b.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 다시 컴파일하고 커널에 탑재')
     አግልሎ_ማስቀመጥ_48ee4b1b.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
     인수 = አግልሎ_ማስቀመጥ_48ee4b1b.parse_args()

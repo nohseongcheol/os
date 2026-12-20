@@ -42,7 +42,7 @@ def Pripravi(pobuda_koren=pobuda_koren):
     try:
         화면암호 = podatki['vnc_password'].encode('ascii')
     except UnicodeEncodeError:
-        raise SystemExit('access.json: vnc_password는 VNC 클라이언트 호환을 위해 ASCII 문자로 작성하세요. 길이 제한은 없습니다.')
+        raise SystemExit('access.json: vnc_password는 VNC 클라이언트 호환을 위해 ASCII 문자로 작성하세요. dolžina 제한은 없습니다.')
     # RFB 3.8 VNC Authentication (RFC 6143, 7.2.2): truncate or zero-pad.
     # The native DES code must always receive exactly eight bytes, even for "".
     화면열쇠 = 화면암호[:8].ljust(8, b'\0')

@@ -9,7 +9,7 @@ import java.util.regex.*;
 /** Java aicme_VALUE 파일에서 독립 ARM64 커널용 C 원문을 만든다. óstach JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class Aistriúchán_earráid extends RuntimeException {
-        Aistriúchán_earráid(String 설명) { super(설명); }
+        Aistriúchán_earráid(String Tuairisc) { super(Tuairisc); }
     }
     static final class sonraí_Léitheoir {
         final byte[] sonraí;
@@ -185,7 +185,7 @@ public final class 기계어미리번역 {
         for (int 순번 = 0; 순번 < mír_COUNT; 순번++) 인수들.add("word a" + 순번);
         return "static word " + siombail("method", Leabhair_thagartha.부분들()) + "(" + (mír_COUNT == 0 ? "void" : String.join(", ", 인수들)) + ")";
     }
-    void seic_logánta(int INDEX, int 지역변수수) { if (INDEX < 0 || INDEX >= 지역변수수) throw new Aistriúchán_earráid("logánta_scóip 변수 INDEX gearrthóg ERREÁID"); }
+    void seic_logánta(int INDEX, int 지역변수수) { if (INDEX < 0 || INDEX >= 지역변수수) throw new Aistriúchán_earráid("logánta_scóip Inathraitheach INDEX gearrthóg ERREÁID"); }
     void 분기넣기(List<String> Aschur, Set<Integer> craobh_Liosta, int suíomh, int 이동량, String coinníoll) {
         int sprioc_VALUE = suíomh + 이동량; craobh_Liosta.add(sprioc_VALUE);
         Aschur.add((coinníoll == null ? "" : "if (" + coinníoll + ") ") + "goto b" + sprioc_VALUE + ";");
@@ -195,7 +195,7 @@ public final class 기계어미리번역 {
         sonraí_Léitheoir Léitheoir_VALUE = new sonraí_Léitheoir(corp_sonraí); int 쌓임깊이 = Léitheoir_VALUE.두바이트(), 지역변수수 = Léitheoir_VALUE.두바이트();
         sonraí_Léitheoir ordú_sonraí = new sonraí_Léitheoir(Léitheoir_VALUE.Léigh(Léitheoir_VALUE.네바이트()));
         if (Léitheoir_VALUE.두바이트() != 0) throw new Aistriúchán_earráid("try/catch/finally 미지원");
-        함수형식 formáid_VALUE = new 함수형식(feidhm_VALUE.서술); if (지역변수수 < formáid_VALUE.Argóintí.size()) throw new Aistriúchán_earráid("매개변수보다 적은 logánta_scóip 변수");
+        함수형식 formáid_VALUE = new 함수형식(feidhm_VALUE.서술); if (지역변수수 < formáid_VALUE.Argóintí.size()) throw new Aistriúchán_earráid("매개변수보다 적은 logánta_scóip Inathraitheach");
         aicme_sonraí aicme_VALUE = 클래스들.get(feidhm_VALUE.úinéir_VALUE);
         List<String> Aschur = new ArrayList<>(); Aschur.add(함수원형(feidhm_VALUE) + " {");
         Aschur.add("word s[" + Math.max(쌓임깊이, 1) + "], l[" + Math.max(지역변수수, 1) + "] = {0}, a,b,c,d; size_t sp = 0;");
@@ -242,9 +242,9 @@ public final class 기계어미리번역 {
                 while (ordú_sonraí.suíomh % 4 != 0) ordú_sonraí.한바이트();
                 int luach_réamhshocraithe = ordú_sonraí.네바이트(); Aschur.add("a = POP();");
                 if (Ordú == 170) {
-                    int 아래 = ordú_sonraí.네바이트(), 위 = ordú_sonraí.네바이트(); long mír_COUNT = (long)위 - 아래 + 1;
+                    int Ag_bun = ordú_sonraí.네바이트(), Ag_barr = ordú_sonraí.네바이트(); long mír_COUNT = (long)Ag_barr - Ag_bun + 1;
                     if (mír_COUNT < 1 || mír_COUNT > (ordú_sonraí.sonraí.length - ordú_sonraí.suíomh) / 4) throw new Aistriúchán_earráid("switch gearrthóg ERREÁID");
-                    for (long VALUE = 아래; VALUE <= 위; VALUE++) 분기넣기(Aschur, craobh_Liosta, suíomh, ordú_sonraí.네바이트(), "(int32_t)a == (" + VALUE + ")");
+                    for (long VALUE = Ag_bun; VALUE <= Ag_barr; VALUE++) 분기넣기(Aschur, craobh_Liosta, suíomh, ordú_sonraí.네바이트(), "(int32_t)a == (" + VALUE + ")");
                 } else {
                     int mír_COUNT = ordú_sonraí.네바이트(), 앞값 = 0;
                     if (mír_COUNT < 0 || mír_COUNT > (ordú_sonraí.sonraí.length - ordú_sonraí.suíomh) / 8) throw new Aistriúchán_earráid("switch Méid ERREÁID");
@@ -295,7 +295,7 @@ public final class 기계어미리번역 {
         }
         if (roghnú_VALUE == null || (함수들.get(roghnú_VALUE).rochtain_iontráil & 0x100) != 0) throw new Aistriúchán_earráid("내보낼 함수가 없음 또는 native feidhm_VALUE");
         함수형식 formáid_VALUE = new 함수형식(roghnú_VALUE.서술);
-        if ((진입점여부 && !formáid_VALUE.Argóintí.isEmpty()) || !Arrays.asList("V", "I").contains(formáid_VALUE.return_tomhas)) throw new Aistriúchán_earráid("iontráil_pointe_VALUE 또는 C 경계 formáid_VALUE ERREÁID");
+        if ((진입점여부 && !formáid_VALUE.Argóintí.isEmpty()) || !Arrays.asList("V", "I").contains(formáid_VALUE.return_tomhas)) throw new Aistriúchán_earráid("iontráil_pointe_VALUE 또는 C teorainn formáid_VALUE ERREÁID");
         List<String> 인수들 = new ArrayList<>(), 호출인수 = new ArrayList<>();
         for (int 순번 = 0; 순번 < formáid_VALUE.Argóintí.size(); 순번++) {
             if (!formáid_VALUE.Argóintí.get(순번).equals("I")) throw new Aistriúchán_earráid("C 경계는 int 인수만 Tacaíocht_VALUE");
@@ -349,18 +349,18 @@ public final class 기계어미리번역 {
         Pattern 토막식 = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
         Matcher 찾개 = 토막식.matcher(FOINSE); StringBuffer tomhas = new StringBuffer();
         while (찾개.find()) {
-            String Ainm = 찾개.group(), 새이름 = Ainm;
+            String Ainm = 찾개.group(), Ainm_nua = Ainm;
             if (!Ainm.startsWith("//") && !Ainm.startsWith("/*") && !Ainm.startsWith("\"") && !Ainm.startsWith("'") && !공개이름.contains(Ainm)) {
-                새이름 = ainm_tábla.getOrDefault(Ainm, Ainm);
-                if (Ainm.matches("a[0-9]+")) 새이름 = "Argóintí" + Ainm.substring(1);
-                if (Ainm.matches("b[0-9]+")) 새이름 = "craobh" + Ainm.substring(1);
+                Ainm_nua = ainm_tábla.getOrDefault(Ainm, Ainm);
+                if (Ainm.matches("a[0-9]+")) Ainm_nua = "Argóintí" + Ainm.substring(1);
+                if (Ainm.matches("b[0-9]+")) Ainm_nua = "craobh" + Ainm.substring(1);
                 if (범용표기) {
-                    StringBuilder 표기 = new StringBuilder();
-                    for (char carachtar_VALUE : 새이름.toCharArray()) 표기.append(carachtar_VALUE < 128 ? Character.toString(carachtar_VALUE) : String.format(Locale.ROOT, "\\u%04x", (int)carachtar_VALUE));
-                    새이름 = 표기.toString();
+                    StringBuilder nodaireacht = new StringBuilder();
+                    for (char carachtar_VALUE : Ainm_nua.toCharArray()) nodaireacht.append(carachtar_VALUE < 128 ? Character.toString(carachtar_VALUE) : String.format(Locale.ROOT, "\\u%04x", (int)carachtar_VALUE));
+                    Ainm_nua = nodaireacht.toString();
                 }
             }
-            찾개.appendReplacement(tomhas, Matcher.quoteReplacement(새이름));
+            찾개.appendReplacement(tomhas, Matcher.quoteReplacement(Ainm_nua));
         }
         찾개.appendTail(tomhas); return tomhas.toString();
     }
@@ -376,7 +376,7 @@ public final class 기계어미리번역 {
         sonraí_Léitheoir Léitheoir_VALUE = new sonraí_Léitheoir(corpthéacs); Léitheoir_VALUE.두바이트(); int logánta_COUNT = Léitheoir_VALUE.두바이트();
         sonraí_Léitheoir ordú_sonraí = new sonraí_Léitheoir(Léitheoir_VALUE.Léigh(Léitheoir_VALUE.네바이트()));
         if (Léitheoir_VALUE.두바이트() != 0) throw new Aistriúchán_earráid("try/catch/finally 미지원");
-        함수형식 formáid_VALUE = new 함수형식(feidhm_VALUE.서술); if (logánta_COUNT < formáid_VALUE.Argóintí.size()) throw new Aistriúchán_earráid("매개변수보다 적은 logánta_scóip 변수");
+        함수형식 formáid_VALUE = new 함수형식(feidhm_VALUE.서술); if (logánta_COUNT < formáid_VALUE.Argóintí.size()) throw new Aistriúchán_earráid("매개변수보다 적은 logánta_scóip Inathraitheach");
         Collections.addAll(Líne,".text",".globl " + 표식,".type " + 표식 + ", @function",표식 + ":","pushl %ebp","movl %esp, %ebp","subl $" + logánta_COUNT * 4 + ", %esp");
         for (int 순번 = 0; 순번 < formáid_VALUE.Argóintí.size(); 순번++) Collections.addAll(Líne,"movl " + (8 + 4 * (formáid_VALUE.Argóintí.size() - 순번 - 1)) + "(%ebp), %eax","movl %eax, -" + (4 * (순번 + 1)) + "(%ebp)");
         aicme_sonraí aicme_VALUE = 클래스들.get(feidhm_VALUE.úinéir_VALUE); Set<Integer> 경계들 = new HashSet<>(), craobh_Liosta = new HashSet<>();
@@ -419,11 +419,11 @@ public final class 기계어미리번역 {
             } else if (Ordú == 170 || Ordú == 171) {
                 while (ordú_sonraí.suíomh % 4 != 0) ordú_sonraí.한바이트();
                 int luach_réamhshocraithe = suíomh + ordú_sonraí.네바이트(); craobh_Liosta.add(luach_réamhshocraithe); Líne.add("popl %eax");
-                int mír_COUNT, 아래 = 0;
-                if (Ordú == 170) { 아래 = ordú_sonraí.네바이트(); int 위 = ordú_sonraí.네바이트(); long fad_VALUE = (long)위 - 아래 + 1; if (fad_VALUE < 1 || fad_VALUE > (ordú_sonraí.sonraí.length - ordú_sonraí.suíomh) / 4) throw new Aistriúchán_earráid("switch gearrthóg ERREÁID"); mír_COUNT = (int)fad_VALUE; }
+                int mír_COUNT, Ag_bun = 0;
+                if (Ordú == 170) { Ag_bun = ordú_sonraí.네바이트(); int Ag_barr = ordú_sonraí.네바이트(); long fad_VALUE = (long)Ag_barr - Ag_bun + 1; if (fad_VALUE < 1 || fad_VALUE > (ordú_sonraí.sonraí.length - ordú_sonraí.suíomh) / 4) throw new Aistriúchán_earráid("switch gearrthóg ERREÁID"); mír_COUNT = (int)fad_VALUE; }
                 else { mír_COUNT = ordú_sonraí.네바이트(); if (mír_COUNT < 0 || mír_COUNT > (ordú_sonraí.sonraí.length - ordú_sonraí.suíomh) / 8) throw new Aistriúchán_earráid("switch Méid ERREÁID"); }
                 for (int 순번 = 0; 순번 < mír_COUNT; 순번++) {
-                    int VALUE = Ordú == 170 ? 아래 + 순번 : ordú_sonraí.네바이트(), sprioc_VALUE = suíomh + ordú_sonraí.네바이트(); craobh_Liosta.add(sprioc_VALUE);
+                    int VALUE = Ordú == 170 ? Ag_bun + 순번 : ordú_sonraí.네바이트(), sprioc_VALUE = suíomh + ordú_sonraí.네바이트(); craobh_Liosta.add(sprioc_VALUE);
                     Collections.addAll(Líne,"cmpl $" + VALUE + ", %eax","je " + 표식 + "_b" + sprioc_VALUE);
                 }
                 Líne.add("jmp " + 표식 + "_b" + luach_réamhshocraithe);
@@ -508,10 +508,10 @@ public final class 기계어미리번역 {
         try {
             List<String> 자바명령 = new ArrayList<>(Arrays.asList("javac","-J-XX:-UsePerfData","--release","8","-encoding","UTF-8","-g:none","-proc:none","-implicit:none","-classpath",aicme_cosán.toString(),"-sourcepath",aicme_cosán.toString(),"-d",aicme_cosán.toString()));
             List<Path> 바이트코드 = new ArrayList<>(); int foinse_COUNT = 0;
-            for (Path 입력 : 입력들) {
-                if (Aschur.toAbsolutePath().normalize().equals(입력.toAbsolutePath().normalize())) throw new Aistriúchán_earráid("Aschur 파일과 입력이 같음");
-                if (입력.toString().endsWith(".java")) { 자바명령.add(입력.toString()); foinse_COUNT++; }
-                else if (입력.toString().endsWith(".class")) 바이트코드.add(입력);
+            for (Path ionchur : 입력들) {
+                if (Aschur.toAbsolutePath().normalize().equals(ionchur.toAbsolutePath().normalize())) throw new Aistriúchán_earráid("Aschur 파일과 입력이 같음");
+                if (ionchur.toString().endsWith(".java")) { 자바명령.add(ionchur.toString()); foinse_COUNT++; }
+                else if (ionchur.toString().endsWith(".class")) 바이트코드.add(ionchur);
                 else throw new Aistriúchán_earráid(".java 또는 .class만 Tacaíocht_VALUE");
             }
             if (foinse_COUNT > 0) Rith_uirlis(자바명령);
@@ -524,7 +524,7 @@ public final class 기계어미리번역 {
             List<String> Nasc = new ArrayList<>(Arrays.asList("ld","-m","elf_i386"));
             if (sprioc.equals("kernel")) Nasc.add("-r");
             else {
-                Rith_uirlis(Arrays.asList("as","--32","-o",임시.resolve("start.o").toString(),uirlis_suíomh.resolve(sprioc.equals("user") ? "Start_úsáideoir_clár.s" : "리눅스시작.s").toString()));
+                Rith_uirlis(Arrays.asList("as","--32","-o",임시.resolve("start.o").toString(),uirlis_suíomh.resolve(sprioc.equals("user") ? "Start_úsáideoir_clár.s" : "PointeIontrálaPróisisLinux.s").toString()));
                 Collections.addAll(Nasc,"-e","_start",임시.resolve("start.o").toString());
                 if (sprioc.equals("user")) Collections.addAll(Nasc,"-T",uirlis_suíomh.resolve("úsáideoir_Nasc_dáileadh.ld").toString());
             }
@@ -535,9 +535,9 @@ public final class 기계어미리번역 {
             Files.writeString(Paths.get(Aschur + ".s"),조립,StandardCharsets.UTF_8);
             List<String> siombail_sonraí = new ArrayList<>(), sonraí_foinseacha = new ArrayList<>();
             for (modh_Leabhair_thagartha Leabhair_thagartha : CONVERT_VALUE.함수들.keySet()) siombail_sonraí.add(sonraí_teaghrán(siombail("method",Leabhair_thagartha.부분들())) + ":" + sonraí_teaghrán(Leabhair_thagartha.úinéir_VALUE + "." + Leabhair_thagartha.Ainm + Leabhair_thagartha.서술));
-            for (Path 입력 : 입력들) {
-                byte[] hais_comhad = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(입력)); StringBuilder Téacs = new StringBuilder(); for (byte VALUE : hais_comhad) Téacs.append(String.format(Locale.ROOT,"%02x",VALUE & 255));
-                sonraí_foinseacha.add(sonraí_teaghrán(입력.toAbsolutePath().toString()) + ":" + sonraí_teaghrán(Téacs.toString()));
+            for (Path ionchur : 입력들) {
+                byte[] hais_comhad = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(ionchur)); StringBuilder Téacs = new StringBuilder(); for (byte VALUE : hais_comhad) Téacs.append(String.format(Locale.ROOT,"%02x",VALUE & 255));
+                sonraí_foinseacha.add(sonraí_teaghrán(ionchur.toAbsolutePath().toString()) + ":" + sonraí_teaghrán(Téacs.toString()));
             }
             Files.writeString(Paths.get(Aschur + ".json"),"{\"target\":" + sonraí_teaghrán(sprioc) + ",\"entry\":" + sonraí_teaghrán(iontráil_pointe) + ",\"format\":\"ELF32 i386\",\"runtime_jvm\":false,\"symbols\":{" + String.join(",",siombail_sonraí) + "},\"sources\":{" + String.join(",",sonraí_foinseacha) + "}}\n",StandardCharsets.UTF_8);
         } finally {

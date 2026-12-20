@@ -17,37 +17,37 @@ class 가짜상자:
         self.가상기계들 = {}
         self.বিফলতা_মান = None
 
-    def __call__(self, 인수):
-        인수 = list(map(str, 인수))
-        self.명령들.append(인수)
-        if self.বিফলতা_মান == 인수[1] or (인수[0] == 'make' and self.বিফলতা_মান == 'make'):
+    def __call__(self, তৰ্কসমূহ):
+        তৰ্কসমূহ = list(map(str, তৰ্কসমূহ))
+        self.명령들.append(তৰ্কসমূহ)
+        if self.বিফলতা_মান == তৰ্কসমূহ[1] or (তৰ্কসমূহ[0] == 'make' and self.বিফলতা_মান == 'make'):
             self.বিফলতা_মান = None
             raise মডিউল_মান.실행오류('시험용 বিফলতা_মান')
-        if 인수[0] == 'make':
+        if তৰ্কসমূহ[0] == 'make':
             পথ = self.ৰুট_মান / 'os/build/kernel.iso'
             পথ.parent.mkdir(parents=True, exist_ok=True)
             পথ.write_bytes(b'fake-iso-for-launcher-test')
             return 'build complete\n'
-        কাৰ্য্য = 인수[1]
+        কাৰ্য্য = তৰ্কসমূহ[1]
         if কাৰ্য্য == 'list':
             return '\n'.join('"{}" {{{}}}'.format(মান['name'], ইনডেক্স) for ইনডেক্স, মান in self.가상기계들.items())
         if কাৰ্য্য == 'createvm':
-            ইনডেক্স, নাম = 인수[인수.index('--uuid') + 1], 인수[인수.index('--name') + 1]
+            ইনডেক্স, নাম = তৰ্কসমূহ[তৰ্কসমূহ.index('--uuid') + 1], তৰ্কসমূহ[তৰ্কসমূহ.index('--name') + 1]
             self.가상기계들[ইনডেক্স] = {'UUID': ইনডেক্স, 'name': নাম, 'VMState': 'poweroff',
                 'CfgFile': str(self.ৰুট_মান / '.vbox/machines' / নাম / (নাম + '.vbox')), 'owner': None}
             return ''
-        মেচিন = self.가상기계들[인수[2]]
+        মেচিন = self.가상기계들[তৰ্কসমূহ[2]]
         if কাৰ্য্য == 'showvminfo':
             return '\n'.join('{}={}'.format(json.dumps(নাম), json.dumps(মান)) for নাম, মান in মেচিন.items() if নাম != 'owner')
         if কাৰ্য্য == 'getextradata': return 'Value: ' + মেচিন['owner'] if মেচিন['owner'] else 'No value set!'
-        if কাৰ্য্য == 'setextradata': মেচিন['owner'] = 인수[4]
+        if কাৰ্য্য == 'setextradata': মেচিন['owner'] = তৰ্কসমূহ[4]
         elif কাৰ্য্য == 'storagectl': মেচিন['storagecontrollername0'] = 'JKOROS IDE'
-        elif কাৰ্য্য == 'storageattach': মেচিন['JKOROS IDE-0-0'] = 인수[인수.index('--medium') + 1]
+        elif কাৰ্য্য == 'storageattach': মেচিন['JKOROS IDE-0-0'] = তৰ্কসমূহ[তৰ্কসমূহ.index('--medium') + 1]
         elif কাৰ্য্য == 'startvm': মেচিন['VMState'] = 'running'
         elif কাৰ্য্য == 'controlvm':
-            assert 인수[3] == 'resume'
+            assert তৰ্কসমূহ[3] == 'resume'
             মেচিন['VMState'] = 'running'
-        elif কাৰ্য্য != 'modifyvm': raise AssertionError(인수)
+        elif কাৰ্য্য != 'modifyvm': raise AssertionError(তৰ্কসমূহ)
         return ''
 
 

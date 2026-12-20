@@ -2,7 +2,7 @@
 /** COM1 직렬 출력과 VGA 80x25 문자 화면. 한글은 직렬 단말에 UTF-8로 출력한다. */
 public final class 문자단말 {
     static int oghere_ndebà = 0;
-    static int 색 = 7;
+    static int àgwà = 7;
 
     static void Kwado() {
         njìarụ_valuu.입출력바이트쓰기(0x3f9, 0);
@@ -12,7 +12,7 @@ public final class 문자단말 {
         njìarụ_valuu.입출력바이트쓰기(0x3fb, 3);
         njìarụ_valuu.입출력바이트쓰기(0x3fa, 0xc7);
         njìarụ_valuu.입출력바이트쓰기(0x3fc, 0x0b);
-        지우기();
+        Hichapụ();
     }
 
     static void 직렬바이트(int valuu) {
@@ -21,10 +21,10 @@ public final class 문자단말 {
         if (횟수 > 0) njìarụ_valuu.입출력바이트쓰기(0x3f8, valuu);
     }
 
-    static void 지우기() {
+    static void Hichapụ() {
         for (int indèks = 0; indèks < 2000; indèks++) {
             njìarụ_valuu.dee_memọrị(0xb8000 + indèks * 2, 32);
-            njìarụ_valuu.dee_memọrị(0xb8001 + indèks * 2, 색);
+            njìarụ_valuu.dee_memọrị(0xb8001 + indèks * 2, àgwà);
         }
         oghere_ndebà = 0;
         akàran̄ziebe_valuu();
@@ -48,7 +48,7 @@ public final class 문자단말 {
             }
         } else {
             njìarụ_valuu.dee_memọrị(0xb8000 + oghere_ndebà * 2, valuu < 128 ? valuu : '?');
-            njìarụ_valuu.dee_memọrị(0xb8001 + oghere_ndebà * 2, 색);
+            njìarụ_valuu.dee_memọrị(0xb8001 + oghere_ndebà * 2, àgwà);
             oghere_ndebà++;
         }
         if (oghere_ndebà >= 2000) {
@@ -56,7 +56,7 @@ public final class 문자단말 {
                 njìarụ_valuu.dee_memọrị(0xb8000 + indèks, njìarụ_valuu.기억읽기(0xb80a0 + indèks));
             for (int indèks = 1920; indèks < 2000; indèks++) {
                 njìarụ_valuu.dee_memọrị(0xb8000 + indèks * 2, 32);
-                njìarụ_valuu.dee_memọrị(0xb8001 + indèks * 2, 색);
+                njìarụ_valuu.dee_memọrị(0xb8001 + indèks * 2, àgwà);
             }
             oghere_ndebà = 1920;
         }

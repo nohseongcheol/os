@@ -10,7 +10,7 @@
     "LOHARANO/Workspace.java",
     "LOHARANO/SystemCalls.java"
   ],
-  "messages": "messages.properties",
+  "messages": "Hafatry_ny_rindrankajy.properties",
   "examples": "Lahatahiry",
   "posix": "posix-MDG/SystemCalls.h",
   "identifiers": {
@@ -20,7 +20,7 @@
     "append": "append",
     "arguments": "arguments",
     "button": "button",
-    "choose": "choose",
+    "choose": "Misafidia_rakitra_iray",
     "chooser": "chooser",
     "class": "Sokajy",
     "close": "hidio",
@@ -41,7 +41,7 @@
     "label": "Mari_tsoratra",
     "line": "line",
     "load": "Vesatra",
-    "messages": "messages",
+    "messages": "Hafatry_ny_rindrankajy",
     "mode": "Fomba",
     "name": "Anarana",
     "open": "Sokafy",
@@ -74,13 +74,22 @@
     "workspace": "Workspace",
     "write": "Manoratra"
   },
+  "posix_identifiers": {
+    "open": "Sokafy",
+    "read": "Mamaky",
+    "write": "Manoratra",
+    "close": "hidio",
+    "seek": "seek",
+    "sync": "SystemCalls_sync",
+    "remove": "Esory",
+    "connect": "Atomboy"
+  },
   "untranslated": [
     "address",
     "api",
     "append",
     "arguments",
     "button",
-    "choose",
     "chooser",
     "compile",
     "current",
@@ -92,7 +101,6 @@
     "initialize",
     "key",
     "line",
-    "messages",
     "output",
     "parser",
     "position",

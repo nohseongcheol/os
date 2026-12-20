@@ -4,7 +4,7 @@ package Latviešu.savs;
 public final class 문자 {
     public static int byte_COUNT(byte[] dati) { return dati.length; }
     private 문자() {}
-    public static int 길이(String Teksts) { return Teksts.length(); }
+    public static int garums(String Teksts) { return Teksts.length(); }
     public static boolean 같음(String priekšējā_VALUE, String ATPAKAĻ_VALUE) { return priekšējā_VALUE == null ? ATPAKAĻ_VALUE == null : priekšējā_VALUE.equals(ATPAKAĻ_VALUE); }
     public static String ielīmēt_SMS(String priekšējā_VALUE, String ATPAKAĻ_VALUE) { return priekšējā_VALUE.concat(ATPAKAĻ_VALUE); }
     public static String izgriezt_VALUE(String Teksts, int Palaist, int 끝) { return Teksts.substring(Palaist, 끝); }
@@ -37,10 +37,10 @@ public final class 문자 {
         for (int Loop_INDEX = 0; Loop_INDEX < byte_VALUE.length;) {
             int koda_punkts = byte_VALUE[Loop_INDEX++] & 255, numurs = koda_punkts < 128 ? 0 : koda_punkts >= 194 && koda_punkts < 224 ? 1 : koda_punkts >= 224 && koda_punkts < 240 ? 2 : koda_punkts >= 240 && koda_punkts <= 244 ? 3 : -1;
             if (numurs < 0 || byte_VALUE.length - Loop_INDEX < numurs) throw new nederīgs_arg_izņēmums("잘못된 UTF-8");
-            int 최소 = numurs == 1 ? 128 : numurs == 2 ? 2048 : numurs == 3 ? 65536 : 0;
+            int Minimums = numurs == 1 ? 128 : numurs == 2 ? 2048 : numurs == 3 ? 65536 : 0;
             if (numurs > 0) koda_punkts &= (1 << (6 - numurs)) - 1;
             for (int iekšējais_amats = 0; iekšējais_amats < numurs; iekšējais_amats++) { int ATPAKAĻ_VALUE = byte_VALUE[Loop_INDEX++] & 255; if ((ATPAKAĻ_VALUE & 192) != 128) throw new nederīgs_arg_izņēmums("잘못된 UTF-8"); koda_punkts = koda_punkts << 6 | ATPAKAĻ_VALUE & 63; }
-            if (koda_punkts < 최소 || koda_punkts > 0x10ffff || koda_punkts >= 0xd800 && koda_punkts <= 0xdfff) throw new nederīgs_arg_izņēmums("잘못된 UTF-8");
+            if (koda_punkts < Minimums || koda_punkts > 0x10ffff || koda_punkts >= 0xd800 && koda_punkts <= 0xdfff) throw new nederīgs_arg_izņēmums("잘못된 UTF-8");
             if (koda_punkts < 65536) mērs.append((char)koda_punkts);
             else { koda_punkts -= 65536; mērs.append((char)(0xd800 | koda_punkts >> 10)); mērs.append((char)(0xdc00 | koda_punkts & 1023)); }
         }

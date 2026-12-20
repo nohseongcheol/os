@@ -72,11 +72,11 @@ def Keyra_2():
             skel('echo recovered | wc -c','10\n')
             skel("python -c 'import jkoros; print(jkoros.read("+'"/작업/forrit_f5044b9b.txt"'+"))'",'456','exit 0')
             skel('cd /; javac Hello.java','Compiled:','exit 0')
-            skel('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in Skrá('/작업/자바.txt')
+            skel('java Hello > /작업/Java.txt'); assert '안녕하세요'.encode() in Skrá('/작업/Java.txt')
             skel('cd 작업; echo "echo script > 실행결과" > Skipun.sh; echo "false || echo recovered >> 실행결과" >> Skipun.sh; sh Skipun.sh')
             assert Skrá('실행결과')==b'script\nrecovered\n'
             skel('rm 실행결과; echo "exit 7" > loka_forrit.sh; sh loka_forrit.sh; echo $?','7\n')
-            skel('rm loka_forrit.sh Skipun.sh forrit_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            skel('rm loka_forrit.sh Skipun.sh forrit_f5044b9b.txt Java.txt 인사.txt; cd /; rmdir 작업')
             prófun_skrá['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             skel('echo history-proof','history-proof')
             NIÐURSTAÐA=senda(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert NIÐURSTAÐA.count('history-proof')>=2, NIÐURSTAÐA

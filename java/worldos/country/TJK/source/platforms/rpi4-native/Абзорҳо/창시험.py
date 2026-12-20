@@ -34,7 +34,7 @@ def порча():
             기다리기(b'jkoros-native> ',0)
             восит('terminal');дастак_рӯйдод(.3)
             восит('mkdir first; cd first; export NAME=one')
-            фиристодан('vi 첫째.py\n'.encode(),b'NORMAL')
+            фиристодан('vi аввал.py\n'.encode(),b'NORMAL')
             фиристодан('i값 = 21\nprint(қимат * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             анҷом_додан_Интиқолшавӣ=time.monotonic()+3
@@ -42,22 +42,22 @@ def порча():
             фиристодан(миёнбур_қимат(1),b'TERMINAL FOCUS 2');дастак_рӯйдод(.2)
             assert b'/\r\n' in восит('pwd')
             восит('export NAME=two')
-            фиристодан('vi 둘째.txt\n'.encode(),b'NORMAL')
+            фиристодан('vi дуюм.txt\n'.encode(),b'NORMAL')
             фиристодан('i두 번째 равзана\n'.encode(),b'INSERT')
             фиристодан(зер_кардан_тугма(180,12),b'TERMINAL FOCUS 1');дастак_рӯйдод(.2)
             фармон_ҳолат();фиристодан(b':wq\r')
             assert b'one:/first' in восит('echo "$NAME:$PWD"')
-            assert 'қимат = 21\r\nprint(қимат * 2)'.encode() in восит('cat 첫째.py')
-            결과=восит('python 첫째.py');assert b'42\r\n' in 결과,결과
+            assert 'қимат = 21\r\nprint(қимат * 2)'.encode() in восит('cat аввал.py')
+            натиҷа=восит('python аввал.py');assert b'42\r\n' in натиҷа,натиҷа
             # Close the first shell with its actual title-bar X; second editor resumes.
             фиристодан(зер_кардан_тугма(560,63),b'TERMINAL FOCUS 2');дастак_рӯйдод(.2)
             фармон_ҳолат();фиристодан(b':wq\r')
             assert b'two:/' in восит('echo "$NAME:$PWD"')
-            assert '두 번째 равзана'.encode() in восит('cat 둘째.txt')
+            assert '두 번째 равзана'.encode() in восит('cat дуюм.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            фиристодан('vi 둘째.txt\n'.encode(),b'NORMAL');фиристодан(b'xu',b'NORMAL')
+            фиристодан('vi дуюм.txt\n'.encode(),b'NORMAL');фиристодан(b'xu',b'NORMAL')
             фиристодан(b'iX',b'INSERT');фармон_ҳолат();фиристодан(b':q\r',b'Unsaved')
-            фиристодан(b':q!\r');assert '두 번째 равзана'.encode() in восит('cat 둘째.txt')
+            фиристодан(b':q!\r');assert '두 번째 равзана'.encode() in восит('cat дуюм.txt')
             фиристодан(миёнбур_қимат(1),b'TERMINAL FOCUS 1');дастак_рӯйдод(.2)
             фиристодан(миёнбур_қимат(1),b'TERMINAL FOCUS 3');дастак_рӯйдод(.2)
             фиристодан(миёнбур_қимат(1),b'TERMINAL FOCUS 4');дастак_рӯйдод(.2)

@@ -32,9 +32,9 @@ def порча():
         def фиристодан(иттилоот, 확인표시=b'jkoros-native> '):
             Раванд.stdin.write(иттилоот); Раванд.stdin.flush(); return 수신하기(확인표시)
         def восит(хат, *예상결과):
-            결과=фиристодан(хат.encode()+b'\n')
-            for қимат in 예상결과: assert қимат in 결과, (хат,қимат,결과)
-            return 결과
+            натиҷа=фиристодан(хат.encode()+b'\n')
+            for қимат in 예상결과: assert қимат in натиҷа, (хат,қимат,натиҷа)
+            return натиҷа
         def Файл(Ном):
             Матн=восит('hex '+Ном,'HEX BEGIN','HEX END'); 찾은결과=re.search(r'HEX BEGIN (\d+)\n(.*?)HEX END',Матн,re.S)
             иттилоот=bytes.fromhex(''.join(찾은결과.group(2).split())); assert len(иттилоот)==int(찾은결과.group(1)); return иттилоот
@@ -72,20 +72,20 @@ def порча():
             восит('echo recovered | wc -c','10\n')
             восит("python -c 'import jkoros; print(jkoros.read("+'"/작업/барнома_f5044b9b.txt"'+"))'",'456','exit 0')
             восит('cd /; javac Hello.java','Compiled:','exit 0')
-            восит('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in Файл('/작업/자바.txt')
+            восит('java Hello > /작업/Java.txt'); assert '안녕하세요'.encode() in Файл('/작업/Java.txt')
             восит('cd 작업; echo "echo script > 실행결과" > фармон.sh; echo "false || echo recovered >> 실행결과" >> фармон.sh; sh фармон.sh')
             assert Файл('실행결과')==b'script\nrecovered\n'
             восит('rm 실행결과; echo "exit 7" > Баромад_барнома.sh; sh Баромад_барнома.sh; echo $?','7\n')
-            восит('rm Баромад_барнома.sh фармон.sh барнома_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            восит('rm Баромад_барнома.sh фармон.sh барнома_f5044b9b.txt Java.txt 인사.txt; cd /; rmdir 작업')
             санҷиши_эътибор_гузориш['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             восит('echo history-proof','history-proof')
-            결과=фиристодан(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert 결과.count('history-proof')>=2, 결과
+            натиҷа=фиристодан(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert натиҷа.count('history-proof')>=2, натиҷа
             фиристодан(b'echo eraseX\x7f\n',b'\r\nerase\r\njkoros-native> ')
-            결과=фиристодан(b'echo ac\x1b[Db\n',b'\r\nabc\r\njkoros-native> '); assert '\nabc\n' in 결과, 결과
-            결과=фиристодан(b'ec\tcomplete\n',b'\r\ncomplete\r\njkoros-native> '); assert '\ncomplete\n' in 결과,결과
-            결과=фиристодан('echo 한글X'.encode()+b'\x7f\n', '\r\n한글\r\njkoros-native> '.encode()); assert '\n한글\n' in 결과,결과
+            натиҷа=фиристодан(b'echo ac\x1b[Db\n',b'\r\nabc\r\njkoros-native> '); assert '\nabc\n' in натиҷа, натиҷа
+            натиҷа=фиристодан(b'ec\tcomplete\n',b'\r\ncomplete\r\njkoros-native> '); assert '\ncomplete\n' in натиҷа,натиҷа
+            натиҷа=фиристодан('echo 한글X'.encode()+b'\x7f\n', '\r\n한글\r\njkoros-native> '.encode()); assert '\n한글\n' in натиҷа,натиҷа
             긴글='한글'*50
-            결과=фиристодан(('echo '+긴글+'X').encode()+b'\x7f\x01\x05\n', ('\r\n'+긴글+'\r\njkoros-native> ').encode()); assert '\n'+긴글+'\n' in 결과
+            натиҷа=фиристодан(('echo '+긴글+'X').encode()+b'\x7f\x01\x05\n', ('\r\n'+긴글+'\r\njkoros-native> ').encode()); assert '\n'+긴글+'\n' in натиҷа
             восит('terminal','TERMINAL READY')
             восит('clear')
             восит('echo "한글 터미널 ABC xyz 012 😀"','한글 터미널 ABC xyz 012 😀')
@@ -117,7 +117,7 @@ def порча():
                     for 순번 in range(27): восит('echo scroll-'+str(순번),'scroll-'+str(순번))
                     фиристодан(b'\x1b[5~\x1b[6~\n')
                     호출('screendump',{'filename':str(출력결과/'terminal-scroll.png'),'format':'png'})
-                    결과=фиристодан(b'\x1b[24~\n',b'jkoros-native> '); assert 'TERMINAL CLOSED' in 결과,결과
+                    натиҷа=фиристодан(b'\x1b[24~\n',b'jkoros-native> '); assert 'TERMINAL CLOSED' in натиҷа,натиҷа
                     восит('rm visible.txt')
                     호출('quit')
             Раванд.wait(timeout=5)

@@ -65,4 +65,4 @@ if __name__ == '__main__':
     if argomenti.Azione == 'show':
         print(json.dumps(dati, ensure_ascii=False, indent=2))
     else:
-        print('장치별 remoto_VALORE connessione_e05f319b Impostazioni 준비됨. password_VALORE verificare: python3 strumenti/remoto_Impostazioni.py show')
+        print('장치별 remoto_VALORE connessione_e05f319b Impostazioni èPreparato. password_VALORE verificare: python3 strumenti/remoto_Impostazioni.py show')

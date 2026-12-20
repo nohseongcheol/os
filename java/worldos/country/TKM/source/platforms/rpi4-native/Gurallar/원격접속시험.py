@@ -65,35 +65,35 @@ def Bitir():
                 인수=['ssh','-v']+list(추가)+['-p',str(gabyjak_port),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
                     '-o','ConnectTimeout=20','user@127.0.0.5',instruksiýa_baha]
-                결과=subprocess.run(인수,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
+                netije=subprocess.run(인수,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
                                     env=환경,start_new_session=True,timeout=50)
-                return 결과
-            결과=goragly_gabyjak('!' + Düzümler['ssh_password'], 'echo SHOULD_NOT_RUN')
-            (출력/'ssh-rejected.log').write_bytes(결과.stderr)
-            assert 결과.returncode!=0 and b'Permission denied' in 결과.stderr and b'SHOULD_NOT_RUN' not in hasaba_alyş_setir, 결과.stderr
+                return netije
+            netije=goragly_gabyjak('!' + Düzümler['ssh_password'], 'echo SHOULD_NOT_RUN')
+            (출력/'ssh-rejected.log').write_bytes(netije.stderr)
+            assert netije.returncode!=0 and b'Permission denied' in netije.stderr and b'SHOULD_NOT_RUN' not in hasaba_alyş_setir, netije.stderr
             hasabat_baha['checks'].append('SSH incorrect password rejected')
             time.sleep(.5)
-            결과=goragly_gabyjak(Düzümler['ssh_password'], 'echo SSH_NATIVE_PASS')
-            (출력/'ssh.log').write_bytes(결과.stderr)
-            (출력/'ssh-output.txt').write_bytes(결과.stdout)
-            assert 결과.returncode==0 and b'SSH_NATIVE_PASS' in 결과.stdout, (결과.returncode,결과.stdout,결과.stderr)
+            netije=goragly_gabyjak(Düzümler['ssh_password'], 'echo SSH_NATIVE_PASS')
+            (출력/'ssh.log').write_bytes(netije.stderr)
+            (출력/'ssh-output.txt').write_bytes(netije.stdout)
+            assert netije.returncode==0 and b'SSH_NATIVE_PASS' in netije.stdout, (netije.returncode,netije.stdout,netije.stderr)
             hasabat_baha['checks'].append('OpenSSH password authentication and native shell exec')
-            assert b'cipher: aes128-ctr MAC: hmac-sha2-256' in 결과.stderr, 결과.stderr
+            assert b'cipher: aes128-ctr MAC: hmac-sha2-256' in netije.stderr, netije.stderr
             hasabat_baha['checks'].append('Negotiated allowlisted AES-CTR / HMAC-SHA256')
             print('SSH authentication / exec PASS',flush=True)
             time.sleep(.3)
-            결과=goragly_gabyjak(Düzümler['ssh_password'], 'cd /example/java; java 출력예제; cd /')
-            assert 결과.returncode==0 and 'JAVA 출력: 안녕하세요 😀'.encode() in 결과.stdout,결과.stdout
+            netije=goragly_gabyjak(Düzümler['ssh_password'], 'cd /example/java; java 출력예제; cd /')
+            assert netije.returncode==0 and 'JAVA 출력: 안녕하세요 😀'.encode() in netije.stdout,netije.stdout
             hasabat_baha['checks'].append('SSH executes EL0 Java example with UTF-8 output')
             time.sleep(.3)
-            결과=goragly_gabyjak(Düzümler['ssh_password'], 'missing_remote_command')
-            assert 결과.returncode==127,결과.returncode
+            netije=goragly_gabyjak(Düzümler['ssh_password'], 'missing_remote_command')
+            assert netije.returncode==127,netije.returncode
             hasabat_baha['checks'].append('SSH nonzero command exit status')
             time.sleep(.3)
-            결과=goragly_gabyjak(Düzümler['ssh_password'], 'cat /example/java/창예제.java', ('-o', 'RekeyLimit=1K'))
-            (출력/'ssh-rekey.log').write_bytes(결과.stderr)
-            assert 결과.returncode==0 and 'class 창예제'.encode() in 결과.stdout, (결과.returncode,결과.stdout,결과.stderr)
-            assert 결과.stderr.count(b'SSH2_MSG_NEWKEYS received')>=2, 결과.stderr
+            netije=goragly_gabyjak(Düzümler['ssh_password'], 'cat /example/java/창예제.java', ('-o', 'RekeyLimit=1K'))
+            (출력/'ssh-rekey.log').write_bytes(netije.stderr)
+            assert netije.returncode==0 and 'class 창예제'.encode() in netije.stdout, (netije.returncode,netije.stdout,netije.stderr)
+            assert netije.stderr.count(b'SSH2_MSG_NEWKEYS received')>=2, netije.stderr
             hasabat_baha['checks'].append('OpenSSH rekey during native command output')
             time.sleep(.3)
             대화인수=['ssh','-tt','-p',str(gabyjak_port),'-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
@@ -139,22 +139,22 @@ def Bitir():
             hasabat_baha['checks'].append('VNC incorrect password rejected')
             Birikme,ýagdaý_baha=화면인증(Düzümler['vnc_password']);assert ýagdaý_baha==0
             with Birikme:
-                Birikme.sendall(b'\x01');초기=정확히(Birikme,24);너비,높이=struct.unpack('!HH',초기[:4]);Ad=정확히(Birikme,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==Ad
+                Birikme.sendall(b'\x01');초기=정확히(Birikme,24);너비,beýiklik=struct.unpack('!HH',초기[:4]);Ad=정확히(Birikme,struct.unpack('!I',초기[20:24])[0])
+                assert (너비,beýiklik)==(640,480) and b'jkoros native'==Ad
                 def 화면(증분=0):
-                    Birikme.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(Birikme,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    çyzgy_baha=bytearray(너비*높이*4)
+                    Birikme.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,beýiklik));머리=정확히(Birikme,4);수=struct.unpack('!H',머리[2:])[0];합계=0
+                    çyzgy_baha=bytearray(너비*beýiklik*4)
                     for _ in range(수):
-                        x_koordinatasy,세로좌표,영역너비,영역높이,usul_reje=struct.unpack('!HHHHi',정확히(Birikme,12));assert usul_reje==0 and x_koordinatasy+영역너비<=너비 and 세로좌표+영역높이<=높이
+                        x_koordinatasy,세로좌표,영역너비,영역높이,usul_reje=struct.unpack('!HHHHi',정확히(Birikme,12));assert usul_reje==0 and x_koordinatasy+영역너비<=너비 and 세로좌표+영역높이<=beýiklik
                         pel=정확히(Birikme,영역너비*영역높이*4);합계+=len(pel)
                         for setir in range(영역높이):çyzgy_baha[((세로좌표+setir)*너비+x_koordinatasy)*4:((세로좌표+setir)*너비+x_koordinatasy+영역너비)*4]=pel[setir*영역너비*4:(setir+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(çyzgy_baha),'raw','BGRX').save(str(출력/'native-vnc.png'))
+                        Image.frombytes('RGB',(너비,beýiklik),bytes(çyzgy_baha),'raw','BGRX').save(str(출력/'native-vnc.png'))
                     return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                수,합계=화면();assert 수>0 and 합계==너비*beýiklik*4
                 hasabat_baha['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                수,합계=화면(1);assert 합계<너비*beýiklik*4
                 hasabat_baha['checks'].append('RFB incremental update')
                 처음=len(hasaba_alyş_setir)
                 for nyşan_baha_068c2631 in 'echo VNC_NATIVE_PASS\r':

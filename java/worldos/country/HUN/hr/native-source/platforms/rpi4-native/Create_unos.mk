@@ -14,7 +14,7 @@ test-passwords: build
 .PHONY: test-genet
 test-genet:
 	mkdir -p build
-	clang -std=c11 -Wall -Wextra -Werror -idirafter mreža_hrpa -I vendor/lwip/src/include 시험/유선망시험.c -o build/genet-mock-test
+	clang -std=c11 -Wall -Wextra -Werror -idirafter mreža_hrpa -I vendor/lwip/src/include Testovi/유선망시험.c -o build/genet-mock-test
 	build/genet-mock-test
 build:
 	$(PYTHON) Alati/međuverzija_sustav.py
@@ -73,12 +73,12 @@ image: build
 sdk: build
 	$(PYTHON) Alati/izvezi_SDK.py
 
-.PHONY: 모두 međuverzija_sustav Izvrši_naredba 시험 통신 stolni_Prikaz IMAGE_VALUE set_razvojnih_alata
+.PHONY: 모두 međuverzija_sustav Izvrši_naredba Testovi komuniciranje stolni_Prikaz IMAGE_VALUE set_razvojnih_alata
 모두: all
 međuverzija_sustav: build
 Izvrši_naredba: run
-시험: test
-통신: network
+Testovi: test
+komuniciranje: network
 stolni_Prikaz: desktop
 IMAGE_VALUE: image
 set_razvojnih_alata: sdk

@@ -38,5 +38,133 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "오류": "Oniparin",
+      "파일": "Masinahikan",
+      "도구": "Irapitcitcikan",
+      "취소": "Ponipata",
+      "색": "aicipekahikan",
+      "설명": "E_witcikemakak",
+      "암호": "Pitakesinahotiso",
+      "언어": "arimwewin",
+      "둘": "nicw",
+      "하나": "peikw",
+      "나라": "askik",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_언어": "test_arimwewin"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "나라": [
+      "askik",
+      "wikt-fr/40057039/0"
+    ],
+    "도구": [
+      "Irapitcitcikan",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "nicw",
+      "number-tables/atikamekw.htm"
+    ],
+    "색": [
+      "aicipekahikan",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "E witcikemakak",
+      "mw/listfiles_description"
+    ],
+    "암호": [
+      "Pitakesinahotiso",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "arimwewin",
+      "wd/Q34770"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "peikw",
+      "number-tables/atikamekw.htm"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-fr/40057039/0": {
+      "entry": "pays",
+      "role": "나라",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40057039"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "number-tables/atikamekw.htm": {
+      "language": "Atikamekw",
+      "sha256": "86c78af050ff90996d68380c2362acf8c9495791666c377ec511853988dc1c7a",
+      "url": "https://www.omniglot.com/language/numbers/atikamekw.htm"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wd/Q34770": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+      "revision": 2581487674
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_arimwewin",
+      "subject_role": "언어",
+      "attestation": [
+        "arimwewin",
+        "wd/Q34770"
+      ],
+      "sources": {
+        "wd/Q34770": {
+          "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+          "revision": 2581487674
+        }
+      }
+    }
   }
 }

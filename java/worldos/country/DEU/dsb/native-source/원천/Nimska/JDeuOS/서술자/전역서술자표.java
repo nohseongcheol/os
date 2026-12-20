@@ -34,7 +34,7 @@ public final class 전역서술자표 {
         return Collections.unmodifiableList(조각들);
     }
 
-    public void 기본값설정() {
+    public void Ako_standard_nastajiś() {
         조각들.clear();
         추가(0, 0, 0);
         추가(0, 0xfffff, 0x9a);

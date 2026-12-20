@@ -1,7 +1,7 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 package Română.propriu;
 
-/** 입력(入力)과 flux_VALUE: 순서대로 들어오는 바이트를 읽는 Canal_intrare. */
+/** intrare(入力)과 flux_VALUE: 순서대로 들어오는 바이트를 읽는 Canal_intrare. */
 public final class flux_de_intrare {
     private final java.io.InputStream Standard_flux;
     flux_de_intrare(java.io.InputStream Standard_flux) { this.Standard_flux = Standard_flux; }

@@ -21,11 +21,11 @@ def 실행():
             목록 = 기계.명령('ls', ['java.txt  3 bytes'])
             크기 = int(re.search(r'FileDemo.class\s+(\d+) bytes', 목록)[1])
             with tempfile.TemporaryDirectory(prefix='jkoros-stream-class-') as 임시:
-                폴더 = Path(임시)
-                게스트파일(기계, 2, 크기, 폴더 / 'FileDemo.class')
-                호스트 = subprocess.check_output(['java', '-Xverify:all', '-cp', str(폴더), 'FileDemo'], cwd=str(폴더), universal_newlines=True)
+                faale_folda = Path(임시)
+                게스트파일(기계, 2, 크기, faale_folda / 'FileDemo.class')
+                호스트 = subprocess.check_output(['java', '-Xverify:all', '-cp', str(faale_folda), 'FileDemo'], cwd=str(faale_folda), universal_newlines=True)
                 assert 호스트 == '65\n255\n66\n-1\nJAVA FILE IO PASS\n', 호스트
-                assert (폴더 / 'java.txt').read_bytes() == b'A\xffB'
+                assert (faale_folda / 'java.txt').read_bytes() == b'A\xffB'
             편집(기계, 'FileDemo.java', 원문.replace('output.write(65);', 'output.close(); output.write(65);'))
             기계.명령('javac FileDemo.java', ['Exit: 0'])
             기계.명령('java FileDemo', ['IOException: stream closed', 'Exit: 1'])

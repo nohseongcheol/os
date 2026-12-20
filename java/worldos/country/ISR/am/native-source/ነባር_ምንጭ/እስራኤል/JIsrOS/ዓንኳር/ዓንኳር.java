@@ -3,7 +3,7 @@ package እስራኤል.JIsrOS.ዓንኳር;
 
 import እስራኤል.JIsrOS.기억공간.ማስቀመጫ_አስተዳዳሪ;
 import እስራኤል.JIsrOS.기억공간.ገጽ_አስተዳዳሪ;
-import እስራኤል.JIsrOS.입력.입력관리자;
+import እስራኤል.JIsrOS.ማስገቢያ.입력관리자;
 import እስራኤል.JIsrOS.작업.ሂደት_እሴት;
 import እስራኤል.JIsrOS.작업.መርሀግብር_ኣውጭ;
 import እስራኤል.JIsrOS.체계호출.체계호출;

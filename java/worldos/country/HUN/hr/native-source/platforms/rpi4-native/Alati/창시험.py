@@ -34,7 +34,7 @@ def Pokreni():
             기다리기(b'jkoros-native> ',0)
             ljuska('terminal');ustroj_događaj(.3)
             ljuska('mkdir first; cd first; export NAME=one')
-            slati('vi 첫째.py\n'.encode(),b'NORMAL')
+            slati('vi prvo.py\n'.encode(),b'NORMAL')
             slati('i값 = 21\nprint(VALUE * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             završiti_razgovor_pomak=time.monotonic()+3
@@ -47,8 +47,8 @@ def Pokreni():
             slati(klik_tipka(180,12),b'TERMINAL FOCUS 1');ustroj_događaj(.2)
             naredba_MODE();slati(b':wq\r')
             assert b'one:/first' in ljuska('echo "$NAME:$PWD"')
-            assert 'VALUE = 21\r\nprint(VALUE * 2)'.encode() in ljuska('cat 첫째.py')
-            REZULTAT=ljuska('python 첫째.py');assert b'42\r\n' in REZULTAT,REZULTAT
+            assert 'VALUE = 21\r\nprint(VALUE * 2)'.encode() in ljuska('cat prvo.py')
+            REZULTAT=ljuska('python prvo.py');assert b'42\r\n' in REZULTAT,REZULTAT
             # Close the first shell with its actual title-bar X; second editor resumes.
             slati(klik_tipka(560,63),b'TERMINAL FOCUS 2');ustroj_događaj(.2)
             naredba_MODE();slati(b':wq\r')

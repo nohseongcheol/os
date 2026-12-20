@@ -47,10 +47,10 @@ compiler/기계어미리번역.py	128	profile	실행대상
 compiler/기계어미리번역.py	128	heap_words	kopica_Word_COUNT
 compiler/기계어미리번역.py	128	profile	실행대상
 compiler/기계어미리번역.py	128	heap_words	kopica_Word_COUNT
-compiler/기계어미리번역.py	133	tag	종류
+compiler/기계어미리번역.py	133	tag	vrsta
 compiler/기계어미리번역.py	133	value	konstanta_podatki
-compiler/기계어미리번역.py	134	tag	종류
-compiler/기계어미리번역.py	136	tag	종류
+compiler/기계어미리번역.py	134	tag	vrsta
+compiler/기계어미리번역.py	136	tag	vrsta
 compiler/기계어미리번역.py	141	args	Argumenti
 compiler/기계어미리번역.py	147	cls	Razred_podatki
 compiler/기계어미리번역.py	147	name	Ime

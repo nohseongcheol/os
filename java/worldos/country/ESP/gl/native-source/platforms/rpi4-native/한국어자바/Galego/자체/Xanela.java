@@ -2,7 +2,7 @@
 package Galego.자체;
 /** 자체 JVM과 커널의 Xanela 관리 기능에 직접 연결되는 Xanela. */
 public final class Xanela extends 화면구성요소 {
-    public Xanela(String ventá_Título, int 폭, int 높이) {
+    public Xanela(String ventá_Título, int 폭, int altura) {
         throw new Estado_excepción("자체 JVM의 Galego Xanela xerar 기능이 필요합니다.");
     }
     public native void engadir_elemento(화면구성요소 elemento_VALOR);

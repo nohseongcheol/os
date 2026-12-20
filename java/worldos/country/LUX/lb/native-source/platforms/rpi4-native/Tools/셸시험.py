@@ -72,11 +72,11 @@ def Laf():
             Shell('echo recovered | wc -c','10\n')
             Shell("python -c 'import jkoros; print(jkoros.read("+'"/작업/App_f5044b9b.txt"'+"))'",'456','exit 0')
             Shell('cd /; javac Hello.java','Compiled:','exit 0')
-            Shell('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in Fichier('/작업/자바.txt')
+            Shell('java Hello > /작업/Java.txt'); assert '안녕하세요'.encode() in Fichier('/작업/Java.txt')
             Shell('cd 작업; echo "echo script > 실행결과" > Befeel.sh; echo "false || echo recovered >> 실행결과" >> Befeel.sh; sh Befeel.sh')
             assert Fichier('실행결과')==b'script\nrecovered\n'
             Shell('rm 실행결과; echo "exit 7" > Schluss_App.sh; sh Schluss_App.sh; echo $?','7\n')
-            Shell('rm Schluss_App.sh Befeel.sh App_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            Shell('rm Schluss_App.sh Befeel.sh App_f5044b9b.txt Java.txt 인사.txt; cd /; rmdir 작업')
             Validatioun_mellen['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             Shell('echo history-proof','history-proof')
             Mooss=mailen(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert Mooss.count('history-proof')>=2, Mooss

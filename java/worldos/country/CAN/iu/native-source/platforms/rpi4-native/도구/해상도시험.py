@@ -69,12 +69,12 @@ def 해상도시험(너비, 높이, 결과경로):
                 assert sukuttia_atuutilik_9285603e == 너비*높이, sukuttia_atuutilik_9285603e
                 return titiraujarniq_atuutilik
 
-    def qaujigiarli_pel(pittariik_atuutilik, 색):
+    def qaujigiarli_pel(pittariik_atuutilik, ᐊᒥᐊᑦ):
         마감 = time.monotonic()+10
         while True:
             titiraujarniq_atuutilik = Bitmap_ajjinnguaq()
-            if titiraujarniq_atuutilik.getpixel(pittariik_atuutilik) == 색: return titiraujarniq_atuutilik
-            if time.monotonic() > 마감: raise AssertionError((pittariik_atuutilik, titiraujarniq_atuutilik.getpixel(pittariik_atuutilik), 색))
+            if titiraujarniq_atuutilik.getpixel(pittariik_atuutilik) == ᐊᒥᐊᑦ: return titiraujarniq_atuutilik
+            if time.monotonic() > 마감: raise AssertionError((pittariik_atuutilik, titiraujarniq_atuutilik.getpixel(pittariik_atuutilik), ᐊᒥᐊᑦ))
 
     def 올리기(atiq, titiqqat): aullaaqtilli_atuutilik.storbinary('STOR '+atiq, io.BytesIO(titiqqat))
 
@@ -205,7 +205,7 @@ def 시작():
         for naammangittuq_atuutilik in ('0x0', '639x480', '1920x1081', '1921x1080', '1920*1080'):
             결과 = subprocess.run(['python3', str(기준/'도구/실행.py'), '--resolution', naammangittuq_atuutilik], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
             assert 결과.returncode == 2 and b'--resolution' in 결과.stderr
-        subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(결과경로), str(기준/'시험/자바/스윙시험.java')])
+        subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(결과경로), str(기준/'시험/Java/스윙시험.java')])
         for 너비, 높이 in ((1920,1080), (1280,720), (640,480)):
             해상도시험(너비, 높이, 결과경로); papattivik_sanimukutaak['resolutions'].append([너비, 높이])
         papattivik_sanimukutaak.update(passed=True, linux_loaded=False, physical_board_tested=False,

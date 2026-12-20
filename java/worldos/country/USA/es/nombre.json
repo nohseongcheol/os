@@ -219,7 +219,13 @@
     "identifier": "abrir",
     "status": "proposal",
     "source": "WorldOS functional naming proposal 2026-09-13",
-    "native_review": "pending"
+    "native_review": "pending",
+    "historical_stem": "abrir",
+    "stem_origin": "From Latin aperīre.",
+    "references": [
+      "https://dle.rae.es/abrir"
+    ],
+    "etymology_review": "lexeme checked"
   },
   "output": {
     "text": "salida",
@@ -276,11 +282,22 @@
     "native_review": "pending"
   },
   "read": {
-    "text": "leer",
-    "identifier": "leer",
+    "text": "leerBytes",
+    "identifier": "leerBytes",
     "status": "proposal",
-    "source": "WorldOS functional naming proposal 2026-09-13",
-    "native_review": "pending"
+    "source": "WorldOS function proposal 2026-12-01; naming/system-operations.tsv",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "leer",
+      "status": "proposal"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "historical_stem": "leer",
+    "stem_origin": "Latin legĕre",
+    "references": [
+      "https://dle.rae.es/leer"
+    ]
   },
   "reader": {
     "text": "lector",
@@ -416,10 +433,21 @@
     "native_review": "pending"
   },
   "write": {
-    "text": "escribir",
-    "identifier": "escribir",
+    "text": "escribirOctetos",
+    "identifier": "escribirOctetos",
     "status": "proposal",
-    "source": "WorldOS functional naming proposal 2026-09-13",
-    "native_review": "pending"
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "escribir",
+      "status": "proposal"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "historical_stem": "escribir",
+    "stem_origin": "Latin scribĕre",
+    "references": [
+      "https://dle.rae.es/escribir"
+    ]
   }
 }

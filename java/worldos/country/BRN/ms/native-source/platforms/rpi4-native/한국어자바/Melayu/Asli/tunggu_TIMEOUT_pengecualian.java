@@ -4,6 +4,6 @@ package Melayu.Asli;
 /** 한국어로 pengisytiharan_4f4f026b·던지기·잡기를 할 수 있는 tunggu_TIMEOUT_pengecualian. */
 public class tunggu_TIMEOUT_pengecualian extends I_O_pengecualian {
     public tunggu_TIMEOUT_pengecualian() { super(); }
-    public tunggu_TIMEOUT_pengecualian(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public tunggu_TIMEOUT_pengecualian(String Keterangan) { super(Keterangan); }
+    public String Keterangan() { return getMessage(); }
 }

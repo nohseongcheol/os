@@ -24,7 +24,7 @@ def ٺاھيو_نيٽ_ورڪ_48d29d6d(기준경로, 시언어번역기, محفو
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(출력결과)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        تعميل_ڪرڻ_حڪم([محفوظ_ٽول, 'rcs', 새라이브러리] + منزل_مقصود_فائلون)
-        새라이브러리.replace(لائبريري)
+        نئين_لائبرري=Path(임시경로)/'libnetwork.a'
+        تعميل_ڪرڻ_حڪم([محفوظ_ٽول, 'rcs', نئين_لائبرري] + منزل_مقصود_فائلون)
+        نئين_لائبرري.replace(لائبريري)
     return لائبريري

@@ -34,7 +34,7 @@ def ચલાવો_2():
             기다리기(b'jkoros-native> ',0)
             શેલ('terminal');હેન્ડલ_ઇવેંટ(.3)
             શેલ('mkdir first; cd first; export NAME=one')
-            મોકલો('vi 첫째.py\n'.encode(),b'NORMAL')
+            મોકલો('vi પહેલું.py\n'.encode(),b'NORMAL')
             મોકલો('i값 = 21\nprint(મૂલ્ય * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             અંત_કરો_ઑફસેટ=time.monotonic()+3
@@ -42,22 +42,22 @@ def ચલાવો_2():
             મોકલો(શૉર્ટકટ_મૂલ્ય(1),b'TERMINAL FOCUS 2');હેન્ડલ_ઇવેંટ(.2)
             assert b'/\r\n' in શેલ('pwd')
             શેલ('export NAME=two')
-            મોકલો('vi 둘째.txt\n'.encode(),b'NORMAL')
+            મોકલો('vi બીજું.txt\n'.encode(),b'NORMAL')
             મોકલો('i두 번째 વિંડો\n'.encode(),b'INSERT')
             મોકલો(ક્લિક_કરો_બટન(180,12),b'TERMINAL FOCUS 1');હેન્ડલ_ઇવેંટ(.2)
             આદેશ_મોડ();મોકલો(b':wq\r')
             assert b'one:/first' in શેલ('echo "$NAME:$PWD"')
-            assert 'મૂલ્ય = 21\r\nprint(મૂલ્ય * 2)'.encode() in શેલ('cat 첫째.py')
-            પરિમાણ=શેલ('python 첫째.py');assert b'42\r\n' in પરિમાણ,પરિમાણ
+            assert 'મૂલ્ય = 21\r\nprint(મૂલ્ય * 2)'.encode() in શેલ('cat પહેલું.py')
+            પરિમાણ=શેલ('python પહેલું.py');assert b'42\r\n' in પરિમાણ,પરિમાણ
             # Close the first shell with its actual title-bar X; second editor resumes.
             મોકલો(ક્લિક_કરો_બટન(560,63),b'TERMINAL FOCUS 2');હેન્ડલ_ઇવેંટ(.2)
             આદેશ_મોડ();મોકલો(b':wq\r')
             assert b'two:/' in શેલ('echo "$NAME:$PWD"')
-            assert '두 번째 વિંડો'.encode() in શેલ('cat 둘째.txt')
+            assert '두 번째 વિંડો'.encode() in શેલ('cat બીજું.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            મોકલો('vi 둘째.txt\n'.encode(),b'NORMAL');મોકલો(b'xu',b'NORMAL')
+            મોકલો('vi બીજું.txt\n'.encode(),b'NORMAL');મોકલો(b'xu',b'NORMAL')
             મોકલો(b'iX',b'INSERT');આદેશ_મોડ();મોકલો(b':q\r',b'Unsaved')
-            મોકલો(b':q!\r');assert '두 번째 વિંડો'.encode() in શેલ('cat 둘째.txt')
+            મોકલો(b':q!\r');assert '두 번째 વિંડો'.encode() in શેલ('cat બીજું.txt')
             મોકલો(શૉર્ટકટ_મૂલ્ય(1),b'TERMINAL FOCUS 1');હેન્ડલ_ઇવેંટ(.2)
             મોકલો(શૉર્ટકટ_મૂલ્ય(1),b'TERMINAL FOCUS 3');હેન્ડલ_ઇવેંટ(.2)
             મોકલો(શૉર્ટકટ_મૂલ્ય(1),b'TERMINAL FOCUS 4');હેન્ડલ_ઇવેંટ(.2)

@@ -4,6 +4,6 @@ package Svenska.eget;
 /** 한국어로 deklaration·던지기·잡기를 할 nummer 있는 indata_utleverans_fel. */
 public class indata_utleverans_fel extends java.io.IOException {
     public indata_utleverans_fel() { super(); }
-    public indata_utleverans_fel(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public indata_utleverans_fel(String Beskrivning) { super(Beskrivning); }
+    public String Beskrivning() { return getMessage(); }
 }

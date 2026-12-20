@@ -19,7 +19,7 @@ import Izrael.JIsrOS.sieć_Stos.sieć_Narzędzia;
 import Izrael.JIsrOS.sieć_Stos.warstwa_sieciowa;
 import Izrael.JIsrOS.urządzenie_WARTOŚĆ.Zegar;
 import Izrael.JIsrOS.deskryptor_wpis.zadanie_Stan_odcinek;
-import Izrael.JIsrOS.화면.znak_wyświetlać;
+import Izrael.JIsrOS.ekran.znak_wyświetlać;
 import Izrael.JIsrOS.system_plików.partycja_podstawowa_tabela;
 
 public final class 전체시험 {
@@ -98,7 +98,7 @@ public final class 전체시험 {
         확인(호출.접근가능("testy", 1) == -13, "Wykonaj_polecenie pozwolenie_WARTOŚĆ odrzucić_WARTOŚĆ");
         확인(호출.identyfikator_użytkownika() == 0 && 호출.grupa_identyfikator() == 0, "사용자와 무리 identyfikator_WARTOŚĆ");
         확인("/".equals(호출.bieżący_Lista_zadań(2)) && 호출.zmiana_Lista_zadań("/") == 0, "bieżący_towar 작업 wpis_Lista");
-        확인(호출.systemy_informacyjne_Terminal(nadrzędny_WARTOŚĆ, 1), "표준 pozycja_wyjścia 단말");
+        확인(호출.systemy_informacyjne_Terminal(nadrzędny_WARTOŚĆ, 1), "표준 pozycja_wyjścia terminal");
         확인("JIsrOS".equals(호출.System_Szczegóły().System_nazwa()), "system_operacyjny_WARTOŚĆ msinfo32_exe");
     }
 
@@ -207,9 +207,9 @@ public final class 전체시험 {
     }
 
     private static void 화면과시계시험() {
-        znak_wyświetlać 화면 = new znak_wyświetlać();
-        화면.pozycja_wyjścia("가나\n다");
-        확인(화면.문자(0, 0) == '가' && 화면.문자(0, 1) == '다', "문자 화면 pozycja_wyjścia");
+        znak_wyświetlać ekran = new znak_wyświetlać();
+        ekran.pozycja_wyjścia("가나\n다");
+        확인(ekran.문자(0, 0) == '가' && ekran.문자(0, 1) == '다', "문자 ekran pozycja_wyjścia");
         Zegar Zegar = new Zegar(100);
         for (int INDEKS = 0; INDEKS < 10; INDEKS++) {
             Zegar.틱();

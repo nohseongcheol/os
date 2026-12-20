@@ -71,7 +71,7 @@ int open(const char*Enw,int 설정비트,...){
 }
 int close(int ffeil_dolen){if(ffeil_dolen==100){출력열림=0;return 0;}if(ffeil_dolen>=128&&ffeil_dolen<152){열림[ffeil_dolen-128].사용량=0;return 0;}intptr_t 반환값=사용자호출(4,ffeil_dolen,0,0,0,0,0);if(반환값<0){Gwall=-반환값;return -1;}return 0;}
 long read(int ffeil_dolen,void*data,size_t eitem_COUNT){
-    if(ffeil_dolen>=128&&ffeil_dolen<152&&열림[ffeil_dolen-128].사용량){int 순번=ffeil_dolen-128;const 번역기자원*반환값=&번역기자원들[열림[순번].LOOKUP_INDEX];size_t 왼쪽=반환값->Maint-열림[순번].safle;if(eitem_COUNT>왼쪽)eitem_COUNT=왼쪽;memcpy(data,반환값->data+열림[순번].safle,eitem_COUNT);열림[순번].safle+=eitem_COUNT;return eitem_COUNT;}
+    if(ffeil_dolen>=128&&ffeil_dolen<152&&열림[ffeil_dolen-128].사용량){int 순번=ffeil_dolen-128;const 번역기자원*반환값=&번역기자원들[열림[순번].LOOKUP_INDEX];size_t chwith=반환값->Maint-열림[순번].safle;if(eitem_COUNT>chwith)eitem_COUNT=chwith;memcpy(data,반환값->data+열림[순번].safle,eitem_COUNT);열림[순번].safle+=eitem_COUNT;return eitem_COUNT;}
     intptr_t 반환값=사용자호출(2,ffeil_dolen,(uintptr_t)data,eitem_COUNT,0,0,0);if(반환값<0){Gwall=-반환값;return -1;}return 반환값;
 }
 long write(int ffeil_dolen,const void*data,size_t eitem_COUNT){
@@ -99,8 +99,8 @@ int fputs(const char*testun_data,FILE*ffeil_cofnod){return fwrite(testun_data,1,
 static void 넣기(char*mesur_data,size_t 용량한도,size_t*현재위치,char cod_nod){if(*현재위치+1<용량한도)mesur_data[*현재위치]=cod_nod;(*현재위치)++;}
 int vsnprintf(char*mesur_data,size_t 용량한도,const char*fformat,va_list 가변인수){
     size_t 현재위치=0;while(*fformat){if(*fformat!='%'){넣기(mesur_data,용량한도,&현재위치,*fformat++);continue;}fformat++;
-        int 왼쪽=0,영값=0,대체값=0;while(*fformat=='-'||*fformat=='0'||*fformat=='#'||*fformat=='+'||*fformat==' '){if(*fformat=='-')왼쪽=1;if(*fformat=='0')영값=1;if(*fformat=='#')대체값=1;fformat++;}
-        int 너비=0,정밀도=-1;if(*fformat=='*'){너비=va_arg(가변인수,int);fformat++;}else while(*fformat>='0'&&*fformat<='9')너비=너비*10+*fformat++-'0';
+        int chwith=0,영값=0,대체값=0;while(*fformat=='-'||*fformat=='0'||*fformat=='#'||*fformat=='+'||*fformat==' '){if(*fformat=='-')chwith=1;if(*fformat=='0')영값=1;if(*fformat=='#')대체값=1;fformat++;}
+        int lled=0,정밀도=-1;if(*fformat=='*'){lled=va_arg(가변인수,int);fformat++;}else while(*fformat>='0'&&*fformat<='9')lled=lled*10+*fformat++-'0';
         if(*fformat=='.'){fformat++;정밀도=0;if(*fformat=='*'){정밀도=va_arg(가변인수,int);fformat++;}else while(*fformat>='0'&&*fformat<='9')정밀도=정밀도*10+*fformat++-'0';}
         int 넓은글자=0;while(*fformat=='l'||*fformat=='z'||*fformat=='t'||*fformat=='j'||*fformat=='h'){if(*fformat!='h')넓은글자=1;fformat++;}
         char TYPE_ardal=*fformat?*fformat++:0,byffer_Storio[80];const char*testun_data=byffer_Storio;size_t eitem_COUNT=0;
@@ -115,11 +115,11 @@ int vsnprintf(char*mesur_data,size_t 용량한도,const char*fformat,va_list 가
             do{digid_COUNT[사용량++]="0123456789abcdef"[VALUE%Cefndir_VALUE];VALUE/=Cefndir_VALUE;}while(VALUE);
             if(음수표시)byffer_Storio[eitem_COUNT++]='-';if(TYPE_ardal=='p'||(대체값&&Cefndir_VALUE==16)){byffer_Storio[eitem_COUNT++]='0';byffer_Storio[eitem_COUNT++]='x';}
             for(int llenwi_VALUE=(int)사용량;정밀도>llenwi_VALUE&&eitem_COUNT<sizeof(byffer_Storio)-사용량;llenwi_VALUE++)byffer_Storio[eitem_COUNT++]='0';
-            if(영값&&!왼쪽&&정밀도<0)while(너비>(int)(eitem_COUNT+사용량)&&eitem_COUNT<sizeof(byffer_Storio)-사용량)byffer_Storio[eitem_COUNT++]='0';
+            if(영값&&!chwith&&정밀도<0)while(lled>(int)(eitem_COUNT+사용량)&&eitem_COUNT<sizeof(byffer_Storio)-사용량)byffer_Storio[eitem_COUNT++]='0';
             while(사용량)byffer_Storio[eitem_COUNT++]=digid_COUNT[--사용량];
         }else{byffer_Storio[0]='?';eitem_COUNT=1;}
-        if(너비>4096)너비=4096;while(!왼쪽&&너비>(int)eitem_COUNT){넣기(mesur_data,용량한도,&현재위치,' ');너비--;}
-        for(size_t 순번=0;순번<eitem_COUNT;순번++)넣기(mesur_data,용량한도,&현재위치,testun_data[순번]);while(왼쪽&&너비>(int)eitem_COUNT){넣기(mesur_data,용량한도,&현재위치,' ');너비--;}
+        if(lled>4096)lled=4096;while(!chwith&&lled>(int)eitem_COUNT){넣기(mesur_data,용량한도,&현재위치,' ');lled--;}
+        for(size_t 순번=0;순번<eitem_COUNT;순번++)넣기(mesur_data,용량한도,&현재위치,testun_data[순번]);while(chwith&&lled>(int)eitem_COUNT){넣기(mesur_data,용량한도,&현재위치,' ');lled--;}
     }if(용량한도)mesur_data[현재위치<용량한도?현재위치:용량한도-1]=0;return 현재위치;
 }
 int snprintf(char*mesur_data,size_t 용량한도,const char*ffeil_cofnod,...){va_list 첫째값;va_start(첫째값,ffeil_cofnod);int 반환값=vsnprintf(mesur_data,용량한도,ffeil_cofnod,첫째값);va_end(첫째값);return 반환값;}
@@ -127,3 +127,5 @@ int sprintf(char*mesur_data,const char*ffeil_cofnod,...){va_list 첫째값;va_st
 int vfprintf(FILE*ffrwd_VALUE,const char*ffeil_cofnod,va_list 첫째값){char SECOND_VALUE[2048];int eitem_COUNT=vsnprintf(SECOND_VALUE,sizeof(SECOND_VALUE),ffeil_cofnod,첫째값);if(eitem_COUNT>2047)eitem_COUNT=2047;return fwrite(SECOND_VALUE,1,eitem_COUNT,ffrwd_VALUE)==(size_t)eitem_COUNT?eitem_COUNT:-1;}
 int fprintf(FILE*ffrwd_VALUE,const char*ffeil_cofnod,...){va_list 첫째값;va_start(첫째값,ffeil_cofnod);int 반환값=vfprintf(ffrwd_VALUE,ffeil_cofnod,첫째값);va_end(첫째값);return 반환값;}
 int printf(const char*ffeil_cofnod,...){va_list 첫째값;va_start(첫째값,ffeil_cofnod);int 반환값=vfprintf(stdout,ffeil_cofnod,첫째값);va_end(첫째값);return 반환값;}
+
+extern __typeof__(시언어출력) cc_output __attribute__((alias("시언어출력")));

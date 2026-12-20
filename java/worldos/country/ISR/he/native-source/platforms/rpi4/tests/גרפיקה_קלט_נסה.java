@@ -41,10 +41,10 @@ public class גרפיקה_קלט_נסה {
     }
 
     public static void main(String[] ארגומנטים) throws Exception {
-        if (GraphicsEnvironment.isHeadless()) throw new AssertionError("그래픽 화면 없음");
+        if (GraphicsEnvironment.isHeadless()) throw new AssertionError("그래픽 מָסָךְ 없음");
         SwingUtilities.invokeAndWait(() -> {
-            חלון = new JFrame("QEMU 키보드·마우스 시험");
-            JButton לחצן = new JButton("한글 화면 · 이 단추를 누르고 K를 קלט_ערך");
+            חלון = new JFrame("QEMU 키보드·마우스 בדיקות");
+            JButton לחצן = new JButton("한글 מָסָךְ · 이 단추를 누르고 K를 קלט_ערך");
             לחצן.addActionListener(אירוע -> { 누름 = true; ודא_אמת(); });
             חלון.getRootPane().getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW)
                     .put(KeyStroke.getKeyStroke('k'), "키시험");

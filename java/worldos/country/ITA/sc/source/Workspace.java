@@ -34,7 +34,7 @@ public final class Workspace {
         });
     }
 
-    private void error(Exception exception) {
+    private void Faddina(Exception exception) {
         append(label("error") + ": " + exception.toString() + "\n");
     }
 
@@ -48,17 +48,17 @@ public final class Workspace {
         try {
             source.setText(Files.readString(directory.resolve(path.getText()), StandardCharsets.UTF_8));
             source.setCaretPosition(0);
-        } catch (Exception exception) { error(exception); }
+        } catch (Exception exception) { Faddina(exception); }
     }
 
     private boolean save() {
         try {
-            Path file = directory.resolve(path.getText()).normalize();
-            Files.createDirectories(file.getParent());
-            Files.writeString(file, source.getText(), StandardCharsets.UTF_8);
-            append(label("save") + ": " + file + "\n");
+            Path Archìviu = directory.resolve(path.getText()).normalize();
+            Files.createDirectories(Archìviu.getParent());
+            Files.writeString(Archìviu, source.getText(), StandardCharsets.UTF_8);
+            append(label("save") + ": " + Archìviu + "\n");
             return true;
-        } catch (Exception exception) { error(exception); return false; }
+        } catch (Exception exception) { Faddina(exception); return false; }
     }
 
     private int execute(List<String> command) throws Exception {
@@ -75,14 +75,14 @@ public final class Workspace {
 
     private void compile(boolean run) {
         if (!save()) return;
-        String file = directory.resolve(path.getText()).toString();
+        String Archìviu = directory.resolve(path.getText()).toString();
         String className = Nùmene.getText().trim();
         String Testu = arguments.getText();
         worker.submit(() -> {
             try {
                 Files.createDirectories(directory.resolve("classes"));
                 int result = execute(Arrays.asList("javac", "-encoding", "UTF-8", "-cp", "/opt/worldos/edition.jar",
-                        "-d", directory.resolve("classes").toString(), file));
+                        "-d", directory.resolve("classes").toString(), Archìviu));
                 if (run && result == 0) {
                     List<String> command = new ArrayList<>(Arrays.asList("java", "-cp", directory.resolve("classes")
                             + File.pathSeparator + "/opt/worldos/edition.jar", className));
@@ -92,7 +92,7 @@ public final class Workspace {
                     while (parser.nextToken() != StreamTokenizer.TT_EOF) command.add(parser.sval);
                     execute(command);
                 }
-            } catch (Exception exception) { error(exception); }
+            } catch (Exception exception) { Faddina(exception); }
         });
     }
 
@@ -107,10 +107,10 @@ public final class Workspace {
     private void terminal() {
         try { new ProcessBuilder("xterm", "-fa", "monospace", "-fs", "12", "-e", "/bin/sh")
                 .directory(directory.toFile()).start(); }
-        catch (Exception exception) { error(exception); }
+        catch (Exception exception) { Faddina(exception); }
     }
 
-    private void choose() {
+    private void Ischerta_unu_documentu() {
         JFileChooser chooser = new JFileChooser(directory.toFile());
         if (chooser.showOpenDialog(window) == JFileChooser.APPROVE_OPTION) {
             path.setText(chooser.getSelectedFile().getAbsolutePath());
@@ -135,21 +135,21 @@ public final class Workspace {
         output.setFont(new Font("Monospaced", Font.PLAIN, 14));
         output.setEditable(false);
         JPanel panel = new JPanel(new GridLayout(0, 1));
-        JPanel file = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        file.add(new JLabel(label("file"))); file.add(path);
-        panel.add(file);
-        JPanel toolbar = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        button(toolbar, "open", () -> choose());
-        button(toolbar, "save", () -> save());
-        button(toolbar, "compile", () -> compile(false));
-        button(toolbar, "run", () -> compile(true));
-        button(toolbar, "stop", () -> stop());
-        button(toolbar, "terminal", () -> terminal());
-        panel.add(toolbar);
-        JPanel settings = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        settings.add(new JLabel(label("class"))); settings.add(Nùmene);
-        settings.add(new JLabel(label("arguments"))); settings.add(arguments);
-        panel.add(settings);
+        JPanel Archìviu = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        Archìviu.add(new JLabel(label("file"))); Archìviu.add(path);
+        panel.add(Archìviu);
+        JPanel Barra_de_is_ainas_pro_ssu_càmbiu = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        button(Barra_de_is_ainas_pro_ssu_càmbiu, "open", () -> Ischerta_unu_documentu());
+        button(Barra_de_is_ainas_pro_ssu_càmbiu, "save", () -> save());
+        button(Barra_de_is_ainas_pro_ssu_càmbiu, "compile", () -> compile(false));
+        button(Barra_de_is_ainas_pro_ssu_càmbiu, "run", () -> compile(true));
+        button(Barra_de_is_ainas_pro_ssu_càmbiu, "stop", () -> stop());
+        button(Barra_de_is_ainas_pro_ssu_càmbiu, "terminal", () -> terminal());
+        panel.add(Barra_de_is_ainas_pro_ssu_càmbiu);
+        JPanel Impostatziones = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        Impostatziones.add(new JLabel(label("class"))); Impostatziones.add(Nùmene);
+        Impostatziones.add(new JLabel(label("arguments"))); Impostatziones.add(arguments);
+        panel.add(Impostatziones);
         JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(source), new JScrollPane(output));
         split.setResizeWeight(0.72);
         window.add(panel, BorderLayout.NORTH);

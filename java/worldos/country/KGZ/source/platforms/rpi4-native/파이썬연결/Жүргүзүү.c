@@ -20,8 +20,8 @@ static mp_obj_t ачуу_файл_объект(size_t 개수, const mp_obj_t *�
 MP_DEFINE_CONST_FUN_OBJ_KW(mp_builtin_open_obj, 1, ачуу_файл_объект);
 
 mp_uint_t mp_hal_stdout_tx_strn(const char *Текст, size_t узундук_маани) {
-    intptr_t 결과 = 사용자호출(1, 1, (uintptr_t)Текст, узундук_маани, 0, 0, 0);
-    return 결과 < 0 ? 0 : 결과;
+    intptr_t натыйжа = 사용자호출(1, 1, (uintptr_t)Текст, узундук_маани, 0, 0, 0);
+    return натыйжа < 0 ? 0 : натыйжа;
 }
 void mp_hal_stdout_tx_str(const char *сап_берилмелер) { mp_hal_stdout_tx_strn(сап_берилмелер, strlen(сап_берилмелер)); }
 void mp_hal_stdout_tx_strn_cooked(const char *сап_берилмелер, size_t 개수) { mp_hal_stdout_tx_strn(сап_берилмелер, 개수); }
@@ -92,3 +92,5 @@ int колдонуучу_Баштоо(int 미사용값) {
     }
     mp_deinit(); return абал_маани;
 }
+
+extern __typeof__(колдонуучу_Баштоо) user_start __attribute__((alias("колдонуучу_Баштоо")));

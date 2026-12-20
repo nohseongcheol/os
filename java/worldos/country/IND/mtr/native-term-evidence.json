@@ -38,5 +38,170 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "나라": "देस",
+      "넷째": "चोतो",
+      "다섯째": "पाँचमो",
+      "둘": "दो",
+      "둘째": "दूजो",
+      "뜻": "अरत",
+      "방향": "दसा",
+      "셋째": "तीजो",
+      "이름": "नाम",
+      "이유": "कारण",
+      "자바": "Java",
+      "첫째": "पेलो",
+      "파이썬": "Python",
+      "하나": "एक"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "나라": [
+      "देस",
+      "community/mtr/나라"
+    ],
+    "넷째": [
+      "चोतो",
+      "community/mtr/넷째"
+    ],
+    "다섯째": [
+      "पाँचमो",
+      "community/mtr/다섯째"
+    ],
+    "둘": [
+      "दो",
+      "community/mtr/둘"
+    ],
+    "둘째": [
+      "दूजो",
+      "community/mtr/둘째"
+    ],
+    "뜻": [
+      "अरत",
+      "community/mtr/뜻"
+    ],
+    "방향": [
+      "दसा",
+      "community/mtr/방향"
+    ],
+    "셋째": [
+      "तीजो",
+      "community/mtr/셋째"
+    ],
+    "이름": [
+      "नाम",
+      "community/mtr/이름"
+    ],
+    "이유": [
+      "कारण",
+      "community/mtr/이유"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "पेलो",
+      "community/mtr/첫째"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "एक",
+      "community/mtr/하나"
+    ]
+  },
+  "dictionary_sources": {
+    "community/mtr/나라": {
+      "language": "mtr",
+      "spelling": "देस",
+      "url": "https://www.eternalmewar.in/documents/mewari_dictionary.pdf#page=194"
+    },
+    "community/mtr/넷째": {
+      "language": "mtr",
+      "spelling": "चोतो",
+      "url": "https://www.eternalmewar.in/documents/mewari_dictionary.pdf#page=127"
+    },
+    "community/mtr/다섯째": {
+      "language": "mtr",
+      "spelling": "पाँचमो",
+      "url": "https://www.eternalmewar.in/documents/mewari_dictionary.pdf#page=227"
+    },
+    "community/mtr/둘": {
+      "language": "mtr",
+      "spelling": "दो",
+      "url": "https://www.eternalmewar.in/documents/mewari_dictionary.pdf#page=194"
+    },
+    "community/mtr/둘째": {
+      "language": "mtr",
+      "spelling": "दूजो",
+      "url": "https://www.eternalmewar.in/documents/mewari_dictionary.pdf#page=193"
+    },
+    "community/mtr/뜻": {
+      "language": "mtr",
+      "spelling": "अरत",
+      "url": "https://www.eternalmewar.in/documents/mewari_dictionary.pdf#page=27"
+    },
+    "community/mtr/방향": {
+      "language": "mtr",
+      "spelling": "दसा",
+      "url": "https://www.eternalmewar.in/documents/mewari_dictionary.pdf#page=189"
+    },
+    "community/mtr/셋째": {
+      "language": "mtr",
+      "spelling": "तीजो",
+      "url": "https://www.eternalmewar.in/documents/mewari_dictionary.pdf#page=180"
+    },
+    "community/mtr/이름": {
+      "language": "mtr",
+      "spelling": "नाम",
+      "url": "https://www.eternalmewar.in/documents/mewari_dictionary.pdf#page=208"
+    },
+    "community/mtr/이유": {
+      "language": "mtr",
+      "spelling": "कारण",
+      "url": "https://www.eternalmewar.in/documents/mewari_dictionary.pdf#page=73"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "community/mtr/첫째": {
+      "language": "mtr",
+      "spelling": "पेलो",
+      "url": "https://www.eternalmewar.in/documents/mewari_dictionary.pdf#page=241"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "community/mtr/하나": {
+      "language": "mtr",
+      "spelling": "एक",
+      "url": "https://www.eternalmewar.in/documents/mewari_dictionary.pdf#page=51"
+    }
   }
 }

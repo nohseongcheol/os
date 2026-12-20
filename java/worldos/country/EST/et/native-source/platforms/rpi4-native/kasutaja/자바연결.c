@@ -176,20 +176,20 @@ arvuti_Word tööriist_UDP_avama(arvuti_Word pordinumber) {
     if (Olek_VALUE < 0) { tööriist_Sule(Fail_pide); return (uint32_t)Olek_VALUE; }
     return Fail_pide;
 }
-arvuti_Word tööriist_UDP_saatma(arvuti_Word Fail_pide, arvuti_Word pordinumber, arvuti_Word ARRAY_VALUE, arvuti_Word 길이) {
+arvuti_Word tööriist_UDP_saatma(arvuti_Word Fail_pide, arvuti_Word pordinumber, arvuti_Word ARRAY_VALUE, arvuti_Word pikkus) {
     const arvuti_Word *원본주소 = (const arvuti_Word *)ARRAY_VALUE; unsigned char andmed[512];
-    if (길이 > 512 || 길이 > 원본주소[0]) return (uint32_t)-90;
-    for (arvuti_Word 순번 = 0; 순번 < 길이; 순번++) andmed[순번] = 원본주소[순번 + 1];
+    if (pikkus > 512 || pikkus > 원본주소[0]) return (uint32_t)-90;
+    for (arvuti_Word 순번 = 0; 순번 < pikkus; 순번++) andmed[순번] = 원본주소[순번 + 1];
     struct 자바주소 첫째값 = UDP_ADDRESS(pordinumber);
-    return (uint32_t)사용자호출(34, Fail_pide, (arvuti_Word)andmed, 길이, 0, (arvuti_Word)&첫째값, sizeof(첫째값));
+    return (uint32_t)사용자호출(34, Fail_pide, (arvuti_Word)andmed, pikkus, 0, (arvuti_Word)&첫째값, sizeof(첫째값));
 }
 static uint32_t 바이트순서뒤집기(uint32_t kaup_COUNT) { return (kaup_COUNT>>24)|((kaup_COUNT>>8)&0xff00)|((kaup_COUNT<<8)&0xff0000)|(kaup_COUNT<<24); }
-arvuti_Word tööriist_UDP_saatma_ADDRESS(arvuti_Word Fail_pide, arvuti_Word ADDRESS, arvuti_Word pordinumber, arvuti_Word ARRAY_VALUE, arvuti_Word 길이) {
+arvuti_Word tööriist_UDP_saatma_ADDRESS(arvuti_Word Fail_pide, arvuti_Word ADDRESS, arvuti_Word pordinumber, arvuti_Word ARRAY_VALUE, arvuti_Word pikkus) {
     const arvuti_Word *원본주소 = (const arvuti_Word *)ARRAY_VALUE; unsigned char andmed[512];
-    if (길이 > 512 || 길이 > 원본주소[0]) return (uint32_t)-90;
-    for (arvuti_Word 순번 = 0; 순번 < 길이; 순번++) andmed[순번] = 원본주소[순번 + 1];
+    if (pikkus > 512 || pikkus > 원본주소[0]) return (uint32_t)-90;
+    for (arvuti_Word 순번 = 0; 순번 < pikkus; 순번++) andmed[순번] = 원본주소[순번 + 1];
     struct 자바주소 첫째값 = UDP_ADDRESS(pordinumber); 첫째값.ADDRESS = 바이트순서뒤집기(ADDRESS);
-    return (uint32_t)사용자호출(34, Fail_pide, (arvuti_Word)andmed, 길이, 0, (arvuti_Word)&첫째값, sizeof(첫째값));
+    return (uint32_t)사용자호출(34, Fail_pide, (arvuti_Word)andmed, pikkus, 0, (arvuti_Word)&첫째값, sizeof(첫째값));
 }
 arvuti_Word tööriist_Ühenda(arvuti_Word Fail_pide, arvuti_Word ADDRESS, arvuti_Word pordinumber) {
     struct 자바주소 첫째값 = UDP_ADDRESS(pordinumber); 첫째값.ADDRESS = 바이트순서뒤집기(ADDRESS);
@@ -238,3 +238,28 @@ arvuti_Word tööriist_GUI_SMS(arvuti_Word identifikaator_VALUE,arvuti_Word ARRA
     for(arvuti_Word 순번=0;순번<kaup_COUNT;순번++){unsigned märk_kodeerimine=원본주소[순번+1];if(märk_kodeerimine>=0xd800&&märk_kodeerimine<=0xdbff&&순번+1<kaup_COUNT){unsigned 낮은값=원본주소[++순번+1];if(낮은값<0xdc00||낮은값>0xdfff)return (uint32_t)-22;märk_kodeerimine=0x10000+((märk_kodeerimine-0xd800)<<10)+낮은값-0xdc00;}if(kirje_COUNT==127)return (uint32_t)-22;andmed[kirje_COUNT++]=märk_kodeerimine;}
     return (uint32_t)사용자호출(21,identifikaator_VALUE,(arvuti_Word)andmed,kirje_COUNT,0,0,0);
 }
+
+extern __typeof__(tööriist_GUI) tool_gui __attribute__((alias("tööriist_GUI")));
+extern __typeof__(tööriist_GUI_SMS) tool_gui_text __attribute__((alias("tööriist_GUI_SMS")));
+extern __typeof__(tööriist_Sule) tool_close __attribute__((alias("tööriist_Sule")));
+extern __typeof__(tööriist_UDP_avama) tool_udp_open __attribute__((alias("tööriist_UDP_avama")));
+extern __typeof__(tööriist_UDP_port) tool_udp_port __attribute__((alias("tööriist_UDP_port")));
+extern __typeof__(tööriist_UDP_saatma) tool_udp_send __attribute__((alias("tööriist_UDP_saatma")));
+extern __typeof__(tööriist_UDP_saatma_ADDRESS) tool_udp_send_address __attribute__((alias("tööriist_UDP_saatma_ADDRESS")));
+extern __typeof__(tööriist_argument) tool_argument __attribute__((alias("tööriist_argument")));
+extern __typeof__(tööriist_avama) tool_open __attribute__((alias("tööriist_avama")));
+extern __typeof__(tööriist_graafika_Oota) tool_graphics_wait __attribute__((alias("tööriist_graafika_Oota")));
+extern __typeof__(tööriist_kirjutamine) tool_write __attribute__((alias("tööriist_kirjutamine")));
+extern __typeof__(tööriist_kirjutamine_bait) tool_write_byte __attribute__((alias("tööriist_kirjutamine_bait")));
+extern __typeof__(tööriist_märk) tool_character __attribute__((alias("tööriist_märk")));
+extern __typeof__(tööriist_printima) tool_print __attribute__((alias("tööriist_printima")));
+extern __typeof__(tööriist_ristkülik) tool_rectangle __attribute__((alias("tööriist_ristkülik")));
+extern __typeof__(tööriist_voog) tool_stream __attribute__((alias("tööriist_voog")));
+extern __typeof__(tööriist_Ühenda) tool_connect __attribute__((alias("tööriist_Ühenda")));
+extern __typeof__(도구밀리초) tool_millis __attribute__((alias("도구밀리초")));
+extern __typeof__(도구바이트읽기) tool_read_byte __attribute__((alias("도구바이트읽기")));
+extern __typeof__(도구분류) tool_kind __attribute__((alias("도구분류")));
+extern __typeof__(도구인수개수) tool_argc __attribute__((alias("도구인수개수")));
+extern __typeof__(도구읽기) tool_read __attribute__((alias("도구읽기")));
+extern __typeof__(도구전문받기) tool_udp_recv __attribute__((alias("도구전문받기")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

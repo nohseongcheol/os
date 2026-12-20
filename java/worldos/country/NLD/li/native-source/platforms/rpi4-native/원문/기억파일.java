@@ -13,16 +13,16 @@ public final class 기억파일 {
     static int[] 참조수 = new int[파일수];
     static int[] 사용 = new int[16];
     static int[] 대상 = new int[16];
-    static int[] 위치 = new int[16];
+    static int[] Posisie = new int[16];
     static int[] 방식 = new int[16];
     static int[] Paad = new int[64];
     static int 경로길이;
 
     public static int 파일한도() { return 파일수; }
     static int 자료읽기(int Besjtandj, int 자리) { return (내용[Besjtandj * 4096 + 자리 / 4] >>> ((자리 & 3) * 8)) & 255; }
-    static void 자료쓰기(int Besjtandj, int 자리, int 값) {
+    static void 자료쓰기(int Besjtandj, int 자리, int Waerd) {
         int 칸 = Besjtandj * 4096 + 자리 / 4, 이동 = (자리 & 3) * 8;
-        내용[칸] = (내용[칸] & ~(255 << 이동)) | ((값 & 255) << 이동);
+        내용[칸] = (내용[칸] & ~(255 << 이동)) | ((Waerd & 255) << 이동);
     }
 
     public static int 경로시작(int Gruutde) {
@@ -32,9 +32,9 @@ public final class 기억파일 {
         for (int 반복자리 = 0; 반복자리 < Gruutde; 반복자리++) Paad[반복자리] = 0;
         return 0;
     }
-    public static int 경로바이트(int 번호, int 값) {
-        if (번호 < 0 || 번호 >= 경로길이 || 값 < 1 || 값 > 255) return -22;
-        Paad[번호] = 값; return 0;
+    public static int 경로바이트(int 번호, int Waerd) {
+        if (번호 < 0 || 번호 >= 경로길이 || Waerd < 1 || Waerd > 255) return -22;
+        Paad[번호] = Waerd; return 0;
     }
     static int 찾기() {
         for (int 파일번호 = 0; 파일번호 < 파일수; 파일번호++) if (이름길이[파일번호] > 0 && 이름길이[파일번호] == 정규길이 && 접두(Naam, 파일번호 * 64, 이름길이[파일번호], 정규, 정규길이)) return 파일번호;
@@ -44,9 +44,9 @@ public final class 기억파일 {
         if (경로길이 == 0 || (플래그 & ~0x6c3) != 0 || (플래그 & 3) == 3) return -22;
         for (int 반복자리 = 0; 반복자리 < 경로길이; 반복자리++) if (Paad[반복자리] == 0) return -22;
         if ((플래그 & 0x200) != 0 && (플래그 & 3) == 0) return -22;
-        int 결과 = 정규화(); if (결과 < 0) return 결과;
+        int autkoms = 정규화(); if (autkoms < 0) return autkoms;
         if (폴더찾기(정규길이) >= 0) return -21;
-        결과 = 부모확인(); if (결과 < 0) return 결과;
+        autkoms = 부모확인(); if (autkoms < 0) return autkoms;
         int Besjtandj = 찾기();
         if (Besjtandj >= 0 && (플래그 & 0xc0) == 0xc0) return -17;
         if (Besjtandj < 0 && (플래그 & 0x40) == 0) return -2;
@@ -61,7 +61,7 @@ public final class 기억파일 {
             길이[Besjtandj] = 0;
         }
         if ((플래그 & 0x200) != 0) 길이[Besjtandj] = 0;
-        사용[서술자] = 1; 대상[서술자] = Besjtandj; 위치[서술자] = 0; 방식[서술자] = 플래그;
+        사용[서술자] = 1; 대상[서술자] = Besjtandj; Posisie[서술자] = 0; 방식[서술자] = 플래그;
         참조수[Besjtandj]++;
         return 서술자 + 3;
     }
@@ -72,27 +72,27 @@ public final class 기억파일 {
         int 칸 = 확인(서술자);
         if (칸 < 0 || (방식[칸] & 3) == 1) return -9;
         int Besjtandj = 대상[칸];
-        if (위치[칸] >= 길이[Besjtandj]) return 256; // EOF와 실제 0x00..0xff 구별
-        return 자료읽기(Besjtandj, 위치[칸]++);
+        if (Posisie[칸] >= 길이[Besjtandj]) return 256; // EOF와 실제 0x00..0xff 구별
+        return 자료읽기(Besjtandj, Posisie[칸]++);
     }
-    public static int Sjrieve(int 서술자, int 값) {
+    public static int Sjrieve(int 서술자, int Waerd) {
         int 칸 = 확인(서술자);
         if (칸 < 0 || (방식[칸] & 3) == 0) return -9;
         int Besjtandj = 대상[칸];
-        if ((방식[칸] & 0x400) != 0) 위치[칸] = 길이[Besjtandj];
-        if (위치[칸] >= 16384) return -28;
-        while (길이[Besjtandj] < 위치[칸]) 자료쓰기(Besjtandj, 길이[Besjtandj]++, 0);
-        자료쓰기(Besjtandj, 위치[칸]++, 값);
-        if (길이[Besjtandj] < 위치[칸]) 길이[Besjtandj] = 위치[칸];
+        if ((방식[칸] & 0x400) != 0) Posisie[칸] = 길이[Besjtandj];
+        if (Posisie[칸] >= 16384) return -28;
+        while (길이[Besjtandj] < Posisie[칸]) 자료쓰기(Besjtandj, 길이[Besjtandj]++, 0);
+        자료쓰기(Besjtandj, Posisie[칸]++, Waerd);
+        if (길이[Besjtandj] < Posisie[칸]) 길이[Besjtandj] = Posisie[칸];
         return 1;
     }
-    public static int 옮기기(int 서술자, int 거리, int 기준) {
+    public static int 옮기기(int 서술자, int aafstandj, int 기준) {
         int 칸 = 확인(서술자);
         if (칸 < 0) return -9;
-        if (기준 < 0 || 기준 > 2 || 거리 < -16384 || 거리 > 16384) return -22;
-        int 새위치 = 거리 + (기준 == 0 ? 0 : 기준 == 1 ? 위치[칸] : 길이[대상[칸]]);
+        if (기준 < 0 || 기준 > 2 || aafstandj < -16384 || aafstandj > 16384) return -22;
+        int 새위치 = aafstandj + (기준 == 0 ? 0 : 기준 == 1 ? Posisie[칸] : 길이[대상[칸]]);
         if (새위치 < 0 || 새위치 > 16384) return -22;
-        위치[칸] = 새위치; return 새위치;
+        Posisie[칸] = 새위치; return 새위치;
     }
     public static int Sjloete(int 서술자) {
         int 칸 = 확인(서술자);
@@ -112,14 +112,14 @@ public final class 기억파일 {
     }
     public static int 지우기() {
         if (경로길이 == 0) return -22;
-        int 결과 = 정규화(); if (결과 < 0) return 결과;
+        int autkoms = 정규화(); if (autkoms < 0) return autkoms;
         if (폴더찾기(정규길이) >= 0) return -21;
-        결과 = 부모확인(); if (결과 < 0) return 결과;
+        autkoms = 부모확인(); if (autkoms < 0) return autkoms;
         int Besjtandj = 찾기();
         if (Besjtandj < 0) return -2;
         이름길이[Besjtandj] = 0; return 0; // 열려 있는 파일은 마지막 close까지 유지
     }
-    static void 목록() {
+    static void lies() {
         경로시작(1); 경로바이트(0, '.'); 경로목록();
     }
     public static int 공개이름길이(int 번호) {
@@ -219,7 +219,7 @@ public final class 기억파일 {
     static int 경로목록() {
         int 처리값 = 정규화(); if (처리값 < 0) return 처리값;
         int 파일대상 = 찾기();
-        if (파일대상 >= 0) { for (int 반복자리 = 0; 반복자리 < 정규길이; 반복자리++) 보드.직렬쓰기(정규[반복자리]); 단말.Sjrieve("  "); 단말.수(길이[파일대상]); 단말.Sjrieve("바이트(주기억 Besjtandj)\n"); return 0; }
+        if (파일대상 >= 0) { for (int 반복자리 = 0; 반복자리 < 정규길이; 반복자리++) 보드.직렬쓰기(정규[반복자리]); 단말.Sjrieve("  "); 단말.nómmer(길이[파일대상]); 단말.Sjrieve("바이트(주기억 Besjtandj)\n"); return 0; }
         if (폴더찾기(정규길이) < 0) return -2;
         for (int 뒷값 = 1; 뒷값 < 16; 뒷값++) if (폴더길이[뒷값] > 0) {
             int 시작자리 = 항목시작(폴더이름, 뒷값 * 64, 폴더길이[뒷값]); if (시작자리 < 0) continue;
@@ -228,7 +228,7 @@ public final class 기억파일 {
         for (int 파일번호 = 0; 파일번호 < 파일수; 파일번호++) if (이름길이[파일번호] > 0) {
             int 시작자리 = 항목시작(Naam, 파일번호 * 64, 이름길이[파일번호]); if (시작자리 < 0) continue;
             for (int 반복자리 = 시작자리; 반복자리 < 이름길이[파일번호]; 반복자리++) 보드.직렬쓰기(Naam[파일번호 * 64 + 반복자리]);
-            단말.Sjrieve("  "); 단말.수(길이[파일번호]); 단말.Sjrieve("바이트(주기억 Besjtandj)\n");
+            단말.Sjrieve("  "); 단말.nómmer(길이[파일번호]); 단말.Sjrieve("바이트(주기억 Besjtandj)\n");
         }
         return 0;
     }

@@ -15,7 +15,7 @@ kernel	입출력짧은수읽기	(I)I	rt_in16
 kernel	Sediakan_pengguna_aplikasi	()V	rt_user_setup
 kernel	pengguna_buang_TOC	()V	rt_user_clear
 kernel	jalankan_pengguna_aplikasi	(II)I	rt_enter_user
-kernel	밀리초	()I	rt_millis
+kernel	milisaat	()I	rt_millis
 kernel	사용자남은밀리초	()I	rt_user_remaining
 kernel	fail_boleh_laku_pakej	()I	rt_app_blob
 kernel	fail_boleh_laku_pakej_saiz	()I	rt_app_blob_size
@@ -30,7 +30,7 @@ user	파일서술자닫기	(I)I	us_fd_close
 user	lakukan_storan_fail	(I)I	us_fd_sync
 user	Tulis	(Ljava/lang/String;)I	us_write
 user	인수개수	()I	us_argc
-user	인수	(I)Ljava/lang/String;	us_argv
+user	Argumen	(I)Ljava/lang/String;	us_argv
 user	buka_rangkaian	(I)I	us_open
 user	e_mel_data_5b5410b2	(III[II)I	us_send
 user	자료받기	(I[II)I	us_recv

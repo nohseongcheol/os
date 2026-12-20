@@ -6,7 +6,7 @@ import re
 
 ટોકન_મૂલ્ય = re.compile(r'(?P<보존>//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|^[ \t]*#[ \t]*include[ \t]*<[^>]*>)|(?P<ઓળખકર્તા_મૂલ્ય>[^\W\d]\w*)', re.S | re.M)
 
-def 변환(સ્રોત):
+def રુપાંતર_કરો(સ્રોત):
     def બદલો_મૂલ્ય(일치):
         if 일치.lastgroup == '보존':
             return 일치[0]
@@ -25,7 +25,7 @@ def અમલ_કરો_આદેશ():
             continue
         આઉટપુટ = દલીલો.આઉટપુટ / ફાઈલ.relative_to(દલીલો.원본)
         આઉટપુટ.parent.mkdir(parents=True, exist_ok=True)
-        새원문 = 변환(ફાઈલ.read_text())
+        새원문 = રુપાંતર_કરો(ફાઈલ.read_text())
         if not આઉટપુટ.exists() or આઉટપુટ.read_text() != 새원문:
             આઉટપુટ.write_text(새원문)
 

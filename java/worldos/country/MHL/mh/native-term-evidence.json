@@ -38,5 +38,243 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "둘": "ruo",
+      "시간": "awa",
+      "오른쪽": "anbwijmaroŋ",
+      "이름": "āt",
+      "파일": "baeļ",
+      "하나": "juon",
+      "넷째": "kein_kaemān",
+      "다섯째": "kein_kaļalem",
+      "단어": "naan",
+      "둘째": "kein_karuo",
+      "방향": "jab",
+      "셋째": "kein_kajilu",
+      "언어": "kaj",
+      "예제": "jemānāe",
+      "크기": "jaij",
+      "test_낱말": "test_naan",
+      "test_언어": "test_kaj",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "넷째": [
+      "kein kaemān",
+      "number-tables/marshallese.htm"
+    ],
+    "다섯째": [
+      "kein kaļalem",
+      "number-tables/marshallese.htm"
+    ],
+    "단어": [
+      "naan",
+      "wikt-native/Marshallese"
+    ],
+    "둘": [
+      "ruo",
+      "wikt/two",
+      {
+        "comparative_evidence": {
+          "etymon_id": "30558",
+          "form": "*duSa",
+          "language": "PAN",
+          "reference": "https://github.com/lexibank/acd/blob/16085f25f14b43878d3d84d484ee1092f9e40335/cldf/cognatesets.csv",
+          "relation": "cognate in reconstructed set"
+        },
+        "entry_language": "Marshallese",
+        "form": "*rua",
+        "language": "poz-mic-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "kein karuo",
+      "number-tables/marshallese.htm"
+    ],
+    "방향": [
+      "jab",
+      "wikt-native/Marshallese"
+    ],
+    "셋째": [
+      "kein kajilu",
+      "number-tables/marshallese.htm"
+    ],
+    "시간": [
+      "awa",
+      "wikt/time",
+      {
+        "entry_language_code": "mh",
+        "form": "hour",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "언어": [
+      "kaj",
+      "wikt-native/Marshallese"
+    ],
+    "예제": [
+      "jemānāe",
+      "wikt-native/Marshallese"
+    ],
+    "오른쪽": [
+      "anbwijmaroŋ",
+      "panlex/207/mah-000/199"
+    ],
+    "이름": [
+      "āt",
+      "wikt/name",
+      {
+        "entry_language": "Marshallese",
+        "form": "*ŋajan",
+        "language": "poz-pro",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "크기": [
+      "jaij",
+      "wikt-native/Marshallese",
+      {
+        "entry_language": "Marshallese",
+        "form": "size",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일": [
+      "baeļ",
+      "wikt/file",
+      {
+        "entry_language_code": "mh",
+        "form": "file",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "하나": [
+      "juon",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "number-tables/marshallese.htm": {
+      "language": "Marshallese",
+      "sha256": "8225f89cc57cec327aaa991d4a07730aa83f07634637ca1af78ae436ab9bd4ab",
+      "url": "https://www.omniglot.com/language/numbers/marshallese.htm"
+    },
+    "wikt-native/Marshallese/naan": {
+      "url": "https://en.wiktionary.org/wiki/naan#Marshallese",
+      "language": "mh"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Marshallese/jab": {
+      "url": "https://en.wiktionary.org/wiki/jab#Marshallese",
+      "language": "mh"
+    },
+    "wikt/time": {
+      "url": "https://en.wiktionary.org/wiki/time#English"
+    },
+    "wikt-native/Marshallese/kaj": {
+      "url": "https://en.wiktionary.org/wiki/kaj#Marshallese",
+      "language": "mh"
+    },
+    "wikt-native/Marshallese/jemānāe": {
+      "url": "https://en.wiktionary.org/wiki/jem%C4%81n%C4%81e#Marshallese",
+      "language": "mh"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Marshallese/jaij": {
+      "url": "https://en.wiktionary.org/wiki/jaij#Marshallese",
+      "language": "mh"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/file": {
+      "url": "https://en.wiktionary.org/wiki/file#English"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_naan",
+      "subject_role": "단어",
+      "attestation": [
+        "naan",
+        "wikt-native/Marshallese"
+      ],
+      "sources": {
+        "wikt-native/Marshallese/naan": {
+          "url": "https://en.wiktionary.org/wiki/naan#Marshallese",
+          "language": "mh"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_kaj",
+      "subject_role": "언어",
+      "attestation": [
+        "kaj",
+        "wikt-native/Marshallese"
+      ],
+      "sources": {
+        "wikt-native/Marshallese/kaj": {
+          "url": "https://en.wiktionary.org/wiki/kaj#Marshallese",
+          "language": "mh"
+        }
+      }
+    }
   }
 }

@@ -77,18 +77,18 @@ static mp_obj_t 전문전송(mp_obj_t แฟ้ม_จุดจับ, mp_obj_t 
 }
 static MP_DEFINE_CONST_FUN_OBJ_3(전문전송객체, 전문전송);
 static uint32_t 인터넷주소읽기(mp_obj_t ค่า) {
-    size_t 길이; const char *ข้อความ=mp_obj_str_get_data(ค่า,&길이);
+    size_t ความยาว; const char *ข้อความ=mp_obj_str_get_data(ค่า,&ความยาว);
     unsigned ปัจจุบัน_ตําแหน่ง=0; uint32_t อีเมล=0;
     for(unsigned 부분=0;부분<4;부분++) {
         unsigned ค่า=0,숫자수=0;
-        while(ปัจจุบัน_ตําแหน่ง<길이&&ข้อความ[ปัจจุบัน_ตําแหน่ง]>='0'&&ข้อความ[ปัจจุบัน_ตําแหน่ง]<='9') {
+        while(ปัจจุบัน_ตําแหน่ง<ความยาว&&ข้อความ[ปัจจุบัน_ตําแหน่ง]>='0'&&ข้อความ[ปัจจุบัน_ตําแหน่ง]<='9') {
             ค่า=ค่า*10+ข้อความ[ปัจจุบัน_ตําแหน่ง++]-'0'; if(++숫자수>3||ค่า>255)mp_raise_OSError(MP_EINVAL);
         }
         if(!숫자수)mp_raise_OSError(MP_EINVAL);
         อีเมล=อีเมล<<8|ค่า;
-        if(부분<3&&(ปัจจุบัน_ตําแหน่ง>=길이||ข้อความ[ปัจจุบัน_ตําแหน่ง++]!='.'))mp_raise_OSError(MP_EINVAL);
+        if(부분<3&&(ปัจจุบัน_ตําแหน่ง>=ความยาว||ข้อความ[ปัจจุบัน_ตําแหน่ง++]!='.'))mp_raise_OSError(MP_EINVAL);
     }
-    if(ปัจจุบัน_ตําแหน่ง!=길이)mp_raise_OSError(MP_EINVAL);
+    if(ปัจจุบัน_ตําแหน่ง!=ความยาว)mp_raise_OSError(MP_EINVAL);
     return อีเมล;
 }
 static mp_obj_t 전문주소전송(size_t 항목수, const mp_obj_t *อาร์กิวเมนต์_อาร์เรย์) {
@@ -121,9 +121,9 @@ static mp_obj_t เชื่อมต่อ_สตรีม(mp_obj_t ปลา�
 }
 static MP_DEFINE_CONST_FUN_OBJ_3(สตรีม_หัวต่อ_วัตถุ,เชื่อมต่อ_สตรีม);
 static mp_obj_t 흐름읽기(mp_obj_t ปลายทาง,mp_obj_t 한도) {
-    int 길이=mp_obj_get_int(한도); if(길이<1||길이>512)mp_raise_OSError(MP_EINVAL);
+    int ความยาว=mp_obj_get_int(한도); if(ความยาว<1||ความยาว>512)mp_raise_OSError(MP_EINVAL);
     unsigned char ข้อมูล[512];
-    intptr_t 개수=결과검사(사용자호출(2,mp_obj_get_int(ปลายทาง),(uintptr_t)ข้อมูล,길이,0,0,0));
+    intptr_t 개수=결과검사(사용자호출(2,mp_obj_get_int(ปลายทาง),(uintptr_t)ข้อมูล,ความยาว,0,0,0));
     return mp_obj_new_bytes(ข้อมูล,개수);
 }
 static MP_DEFINE_CONST_FUN_OBJ_2(สตรีม_ผู้อ่าน_วัตถุ,흐름읽기);

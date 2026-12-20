@@ -13,7 +13,7 @@ def Pokreni():
     출력결과 = projicirati_koijen / 'build/verification/jvm'
     klasa_put = 출력결과 / 'classes'; klasa_put.mkdir(parents=True, exist_ok=True)
     자바꾸러미 = projicirati_koijen / 'dist/jkoros-native-korean.jar'
-    원문목록 = sorted((projicirati_koijen / '시험/자바').rglob('*.java'))
+    원문목록 = sorted((projicirati_koijen / '시험/Java').rglob('*.java'))
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(자바꾸러미), '-d', str(klasa_put)] + [str(string_podaci) for string_podaci in 원문목록])
     시험목록 = [('객체시험', ['poster_VALUE', 'ogranak_VALUE', '계산가능']), ('예외시험', []), ('모음시험', []),
              ('가닥시험', ['brojač_VALUE', 'zadatak_radnja', 'nit_VALUE']), ('한글시험', []), ('통신시험', []), ('한국어통신시험', []), ('한국어예외시험', []), ('한글소스', []), ('경계시험', []), ('ovjeriti.꾸러미시험', []), ('진입호환시험', [])]
@@ -27,7 +27,7 @@ def Pokreni():
             명령인수 = ['python3', str(projicirati_koijen / 'Alati/Izvrši_fajl.py'), str(klasa_put / (Naziv.replace('.', '/') + '.class'))]
             if '.' in Naziv: 명령인수 += ['--class-name', Naziv]
             for 포함항목 in 포함인수: 명령인수 += ['--include', str(klasa_put / (포함항목 + '.class'))]
-            if Naziv == '한글소스': 명령인수[2] = str(projicirati_koijen / '시험/자바/한글소스.java')
+            if Naziv == '한글소스': 명령인수[2] = str(projicirati_koijen / '시험/Java/한글소스.java')
             완료량 = subprocess.run(명령인수, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
             stvaran_mjera = 완료량.stdout.decode('utf-8').replace('\r\n', '\n')
             (출력결과 / (Naziv + '.log')).write_text(stvaran_mjera, encoding='utf-8')

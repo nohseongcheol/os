@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""배포 자료만으로 LGPL 재연결과 수정한 TinyCC의 действителен_данни 게스트 실행을 검사한다."""
+"""Разпределение 자료만으로 LGPL 재연결과 수정한 TinyCC의 действителен_данни 게스트 실행을 검사한다."""
 import argparse
 import hashlib
 import json
@@ -71,10 +71,10 @@ def Стартиране():
                 return състояние_на_изчакване(показвам_стойност, 처음)
             try:
                 състояние_на_изчакване()
-                시험 = '#include <파일규약.h>\n#if JKOROS_RELINK_TEST != 2026\n#error Modified_TinyCC_required\n#endif\nint main(void){const char s[]="LGPL_RELINKED_TINYCC_2026\\n";return записване_Файл_данни(1,s,sizeof(s)-1)==sizeof(s)-1?0:1;}\n'.encode()
+                Тестове = '#include <파일규약.h>\n#if JKOROS_RELINK_TEST != 2026\n#error Modified_TinyCC_required\n#endif\nint main(void){const char s[]="LGPL_RELINKED_TINYCC_2026\\n";return записване_Файл_данни(1,s,sizeof(s)-1)==sizeof(s)-1?0:1;}\n'.encode()
                 изпращам('load /relink.c', b'hex> ')
-                for позиционен_указател in range(0, len(시험), 64):
-                    изпращам(시험[позиционен_указател:позиционен_указател+64].hex(), b'hex> ')
+                for позиционен_указател in range(0, len(Тестове), 64):
+                    изпращам(Тестове[позиционен_указател:позиционен_указател+64].hex(), b'hex> ')
                 assert b'LOADED' in изпращам('.')
                 РЕЗУЛТАТ = изпращам('cc /relink.c -o /relink')
                 assert b'Compiled native ARM64 ELF' in РЕЗУЛТАТ, РЕЗУЛТАТ

@@ -178,7 +178,7 @@ static int 모서리찾기(int 식별자,int 가로,int 세로) {
     int 위쪽=세로<(int)창->세로좌표+8,아래쪽=세로>=(int)(창->세로좌표+창->높이)-8;
     return (왼쪽||오른쪽)&&(위쪽||아래쪽)?1+오른쪽+아래쪽*2:0;
 }
-static int 사이값(int 값,int 최소,int 최대){return 값<최소?최소:값>최대?최대:값;}
+static int 사이값(int Kennung_oder_Dateinoame,int 최소,int 최대){return Kennung_oder_Dateinoame<최소?최소:Kennung_oder_Dateinoame>최대?최대:Kennung_oder_Dateinoame;}
 static void 크기옮기기(int 가로,int 세로) {
     터미널상태 *창=&창들[크기끌기];int 왼쪽=처음가로,위쪽=처음세로,오른쪽=처음가로+처음너비,아래쪽=처음세로+처음높이;
     if(잡은모서리==1||잡은모서리==3)왼쪽=사이값(처음가로+가로-잡은가로,0,오른쪽-360);
@@ -243,11 +243,19 @@ void 터미널바로가기키(unsigned 누름값){if(누름값==1)만들기();if
     if(동작==0){창닫기(초점);return 0;}if(동작==1)return (uint32_t)만들기();if(동작==2)return 초점>=0;
     if(동작==9){바탕화면=0;return 0;}if(동작==7)return 항목수;if(동작==10)return 초점+1;if(동작==11)return 출력결과;
     if(동작==13){터미널상태 *창=&창들[출력결과];return 창->살아있음?(창->행수<<16)|창->열수:(19<<16)|68;}
-    if(동작==14){unsigned 값=창들[출력결과].크기바뀜;창들[출력결과].크기바뀜=0;return 값;}
-    if(동작==12){unsigned 값=대기중;대기중=0;return 값;}
+    if(동작==14){unsigned Kennung_oder_Dateinoame=창들[출력결과].크기바뀜;창들[출력결과].크기바뀜=0;return Kennung_oder_Dateinoame;}
+    if(동작==12){unsigned Kennung_oder_Dateinoame=대기중;대기중=0;return Kennung_oder_Dateinoame;}
     if(동작>=20&&동작<24)return 창들[동작-20].살아있음;
     if(동작>=100&&동작<104){출력결과=동작-100;터미널항목=&창들[출력결과];return 0;}
     if(동작>=200&&동작<204){앞으로올리기(동작-200);return 0;}
     if(동작==3){다시그리기();return 0;}터미널항목=&창들[출력결과];if(!터미널항목->살아있음)return 0;
     if(동작==4)비우기();if(동작==5||동작==6){unsigned 이전=단추들;터미널가리킴(동작==5?8:16,0,0);단추들=이전;}return 1;
 }
+
+extern __typeof__(보드터미널) board_terminal __attribute__((alias("보드터미널")));
+extern __typeof__(터미널가리킴) terminal_pointer __attribute__((alias("터미널가리킴")));
+extern __typeof__(터미널글자그림) terminal_glyph __attribute__((alias("터미널글자그림")));
+extern __typeof__(터미널대기) terminal_pending __attribute__((alias("터미널대기")));
+extern __typeof__(터미널바로가기키) terminal_hotkey __attribute__((alias("터미널바로가기키")));
+extern __typeof__(터미널바이트) terminal_byte __attribute__((alias("터미널바이트")));
+extern __typeof__(터미널입력방식) terminal_input_mode __attribute__((alias("터미널입력방식")));

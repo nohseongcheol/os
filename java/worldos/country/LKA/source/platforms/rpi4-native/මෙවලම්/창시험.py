@@ -34,7 +34,7 @@ def ක්_රියාත්මක_කරන්න_2():
             기다리기(b'jkoros-native> ',0)
             කවචය('terminal');හසුරුව_සිද්ධිය(.3)
             කවචය('mkdir first; cd first; export NAME=one')
-            ඊමේල්('vi 첫째.py\n'.encode(),b'NORMAL')
+            ඊමේල්('vi පළමු.py\n'.encode(),b'NORMAL')
             ඊමේල්('i값 = 21\nprint(අගය * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             නිමා_කරන්න_ඕෆ්සෙට්=time.monotonic()+3
@@ -42,22 +42,22 @@ def ක්_රියාත්මක_කරන්න_2():
             ඊමේල්(කෙටිමඟ_අගය(1),b'TERMINAL FOCUS 2');හසුරුව_සිද්ධිය(.2)
             assert b'/\r\n' in කවචය('pwd')
             කවචය('export NAME=two')
-            ඊමේල්('vi 둘째.txt\n'.encode(),b'NORMAL')
+            ඊමේල්('vi දෙවැනි.txt\n'.encode(),b'NORMAL')
             ඊමේල්('i두 번째 කවුළුව\n'.encode(),b'INSERT')
             ඊමේල්(ක්ලික්_කරන්න_බොත්තම(180,12),b'TERMINAL FOCUS 1');හසුරුව_සිද්ධිය(.2)
             විධානය_ප්_රකාරය();ඊමේල්(b':wq\r')
             assert b'one:/first' in කවචය('echo "$NAME:$PWD"')
-            assert 'අගය = 21\r\nprint(අගය * 2)'.encode() in කවචය('cat 첫째.py')
-            결과=කවචය('python 첫째.py');assert b'42\r\n' in 결과,결과
+            assert 'අගය = 21\r\nprint(අගය * 2)'.encode() in කවචය('cat පළමු.py')
+            결과=කවචය('python පළමු.py');assert b'42\r\n' in 결과,결과
             # Close the first shell with its actual title-bar X; second editor resumes.
             ඊමේල්(ක්ලික්_කරන්න_බොත්තම(560,63),b'TERMINAL FOCUS 2');හසුරුව_සිද්ධිය(.2)
             විධානය_ප්_රකාරය();ඊමේල්(b':wq\r')
             assert b'two:/' in කවචය('echo "$NAME:$PWD"')
-            assert '두 번째 කවුළුව'.encode() in කවචය('cat 둘째.txt')
+            assert '두 번째 කවුළුව'.encode() in කවචය('cat දෙවැනි.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            ඊමේල්('vi 둘째.txt\n'.encode(),b'NORMAL');ඊමේල්(b'xu',b'NORMAL')
+            ඊමේල්('vi දෙවැනි.txt\n'.encode(),b'NORMAL');ඊමේල්(b'xu',b'NORMAL')
             ඊමේල්(b'iX',b'INSERT');විධානය_ප්_රකාරය();ඊමේල්(b':q\r',b'Unsaved')
-            ඊමේල්(b':q!\r');assert '두 번째 කවුළුව'.encode() in කවචය('cat 둘째.txt')
+            ඊමේල්(b':q!\r');assert '두 번째 කවුළුව'.encode() in කවචය('cat දෙවැනි.txt')
             ඊමේල්(කෙටිමඟ_අගය(1),b'TERMINAL FOCUS 1');හසුරුව_සිද්ධිය(.2)
             ඊමේල්(කෙටිමඟ_අගය(1),b'TERMINAL FOCUS 3');හසුරුව_සිද්ධිය(.2)
             ඊමේල්(කෙටිමඟ_අගය(1),b'TERMINAL FOCUS 4');හසුරුව_සිද්ධිය(.2)

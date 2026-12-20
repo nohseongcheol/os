@@ -50,10 +50,10 @@ def 모의기계():
 def 해상도읽기(tekst):
     if not re.fullmatch(r'[0-9]{3,4}x[0-9]{3,4}', tekst):
         raise argparse.ArgumentTypeError('rozdzielczość_WARTOŚĆ format_WARTOŚĆ: 1920x1080')
-    너비, wysokość_WARTOŚĆ = map(int, tekst.split('x'))
-    if not (640 <= 너비 <= 1920 and 480 <= wysokość_WARTOŚĆ <= 1080):
-        raise argparse.ArgumentTypeError('wsparcie_WARTOŚĆ obcinać: 너비 640~1920, wysokość_WARTOŚĆ 480~1080')
-    return 너비, wysokość_WARTOŚĆ
+    szerokość, wysokość_WARTOŚĆ = map(int, tekst.split('x'))
+    if not (640 <= szerokość <= 1920 and 480 <= wysokość_WARTOŚĆ <= 1080):
+        raise argparse.ArgumentTypeError('wsparcie_WARTOŚĆ obcinać: szerokość 640~1920, wysokość_WARTOŚĆ 480~1080')
+    return szerokość, wysokość_WARTOŚĆ
 
 
 def polecenie(rozdzielczość_WARTOŚĆ=(640, 480)):
@@ -61,9 +61,9 @@ def polecenie(rozdzielczość_WARTOŚĆ=(640, 480)):
     지원목록 = subprocess.check_output(Tło_WARTOŚĆ + ['-machine', 'help'], universal_newlines=True)
     if 'raspi4b ' not in 지원목록:
         raise SystemExit('이 QEMU는 raspi4b를 지원하지 않습니다. 최신 QEMU 경로를 QEMU_AARCH64로 지정하세요.')
-    너비, wysokość_WARTOŚĆ = 해상도읽기('{}x{}'.format(*rozdzielczość_WARTOŚĆ))
+    szerokość, wysokość_WARTOŚĆ = 해상도읽기('{}x{}'.format(*rozdzielczość_WARTOŚĆ))
     return Tło_WARTOŚĆ + ['-M', 'raspi4b', '-smp', '4', '-m', '2G',
-                   '-global', 'bcm2835-fb.xres=' + str(너비),
+                   '-global', 'bcm2835-fb.xres=' + str(szerokość),
                    '-global', 'bcm2835-fb.yres=' + str(wysokość_WARTOŚĆ), '-kernel',
                    str(Project_korzeń / 'build/kernel8.img'), '-no-reboot'] + 원격난수인수()
 
@@ -71,7 +71,7 @@ def polecenie(rozdzielczość_WARTOŚĆ=(640, 480)):
 def Uruchom_2():
     parser = argparse.ArgumentParser(description='własny Java Pi4 jądro_WARTOŚĆ. 직렬 셸은 Ctrl+A X, --desktop은 Ctrl+C로 wyjść_program.')
     parser.add_argument('--display', default='none', help='none 또는 gtk/sdl (host wsparcie_WARTOŚĆ 필요)')
-    parser.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='rozruch_maszyny 화면 Rozmiar. 예: 1920x1080; wartość_domyślna 640x480')
+    parser.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='rozruch_maszyny ekran Rozmiar. 예: 1920x1080; wartość_domyślna 640x480')
     parser.add_argument('--vnc', help='예: 127.0.0.1:2 → VNC sprzęt_port 5902. Klucz_WARTOŚĆ 입력은 UART 터미널에서 합니다.')
     parser.add_argument('--desktop', action='store_true', help='VNC 키보드/한글 입력을 UART로 연결하고 GUI 터미널을 엽니다.')
     parser.add_argument('--port', type=int, default=5902, help='--desktop의 localhost VNC sprzęt_port')

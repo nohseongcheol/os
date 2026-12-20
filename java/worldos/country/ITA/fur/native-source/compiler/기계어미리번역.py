@@ -22,8 +22,8 @@ class 기계어번역기:
             if 범용문자표기: Comant.append('--ucn')
             for 지정 in 내보내기목록: Comant.extend(['--export', 지정])
             Comant.extend(str(Percors) for Percors in 자신.경로들)
-            결과 = subprocess.run(Comant, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-            if 결과.returncode: raise 컴파일오류(결과.stderr.decode('utf-8', 'replace'))
+            ôfrin = subprocess.run(Comant, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            if ôfrin.returncode: raise 컴파일오류(ôfrin.stderr.decode('utf-8', 'replace'))
             return 결과경로.read_text()
 
 def Eseguis():

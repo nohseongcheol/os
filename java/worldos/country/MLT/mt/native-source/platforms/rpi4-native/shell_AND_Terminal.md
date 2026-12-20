@@ -123,7 +123,7 @@ shell 시험은 attwali_data raspi4b QEMU에서 mogħdija·fajl·변수·kondizz
 ## 마우스로 daqqas bidel_VALUE
 
 네 모서리의 안쪽 8픽셀에 마우스를 대면 방향에 맞는 대각선 양방향 포인터가
-나타난다. **왼쪽 버튼을 누른 채 끌고 놓는다.** RIGHT 버튼으로는 크기가 바뀌지 않는다.
+나타난다. **xellug 버튼을 누른 채 끌고 놓는다.** RIGHT 버튼으로는 크기가 바뀌지 않는다.
 tieqa_Titlu 표시줄의 나머지 부분은 mexxi_VALUE, RIGHT 위 X는 닫기다.
 최소 크기는 360×216이며 최대 크기는 현재 화면 안에 제한된다.
 각 창의 karattru_VALUE 칸은 `(폭-24)/8`COLUMN_VALUE, `(높이-56)/16`행이다. `terminal size`로 조회한다.
@@ -138,5 +138,5 @@ interattiv tty의 kernel_VALUE 화면 출력 시간은 utent 계산 기한에서
 커널이 프레임버퍼에 포인터를 그리며, Remmina 중계는 mill_bogħod_VALUE 포인터를 숨겨 중복을 피한다.
 로컬 VNC 중계는 valur_default Raw 인코딩을 사용한다.
 
-vvalida: `make test-resize` — 640×480·1920×1080에서 네 모서리, 왼쪽/RIGHT 버튼,
-최소·최대 daqqas, pointer 복원, 입력 보존, vi Store_VALUE·계속 입력, 창별 크기를 확인한다.
+vvalida: `make test-resize` — 640×480·1920×1080에서 네 모서리, xellug/RIGHT 버튼,
+최소·최대 daqqas, pointer 복원, 입력 보존, vi Store_VALUE·Kompli 입력, 창별 크기를 확인한다.

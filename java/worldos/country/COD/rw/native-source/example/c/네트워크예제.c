@@ -13,11 +13,11 @@ int main(int 인수수,char **인수) {
     aderesi.접속번호=망차례짧은수(poti_agaciro);aderesi.Aderesi_ya_Interineti.aderesi_agaciro=Urusobemiyoboro_umubare_wuzuye(0x0a000202);
     const char 전문[]="C UDP rw";
     if(자료전문보내기(종단,전문,sizeof(전문)-1,0,(struct 통신주소 *)&aderesi,sizeof(aderesi))!=sizeof(전문)-1)return 5;
-    char gusubiza[512];unsigned ihuriro=밀리초();int 받은수;
+    char gusubiza[512];unsigned ihuriro=milisegonda();int 받은수;
     do {
         받은수=자료전문받기(종단,gusubiza,sizeof(gusubiza),0,0,0);
         if(받은수<0&&오류번호!=다시시도오류)return 6;
-    } while(받은수<0&&(unsigned)(밀리초()-ihuriro)<700);
+    } while(받은수<0&&(unsigned)(milisegonda()-ihuriro)<700);
     gufunga_dosiye(종단);if(받은수!=sizeof(전문)-1)return 7;
     for(int 수=0;수<받은수;수++)if(전문[수]!=gusubiza[수])return 8;
     return 출력("C 네트워크 gusuzuma: UDP rw\n");

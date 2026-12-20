@@ -17,7 +17,7 @@ public final class destof {
         "0E10101E11110E" + "1F010204080808" + "0E11110E11110E" + "0E11110F01010E" +
         "0004041F040400" + "0000001F000000" + "00000000000C0C" + "000C0C000C0C00";
     static int lamba_Daraja(int Harafi_Daraja) { return Harafi_Daraja <= '9' ? Harafi_Daraja - '0' : Harafi_Daraja - 'A' + 10; }
-    static void SMS(int 가로, int 세로, String kunshiya_Daraja, int 색) {
+    static void SMS(int 가로, int 세로, String kunshiya_Daraja, int launi) {
         for (int Harafi_Daraja = 0; Harafi_Daraja < kunshiya_Daraja.length(); Harafi_Daraja++) {
             int 찾음 = -1;
             for (int 후보 = 0; 후보 < 문자들.length(); 후보++) if (문자들.charAt(후보) == kunshiya_Daraja.charAt(Harafi_Daraja)) 찾음 = 후보;
@@ -26,7 +26,7 @@ public final class destof {
                 int 위치 = 찾음 * 14 + layin_kwance_Daraja * 2;
                 int bit_Daraja = lamba_Daraja(모양들.charAt(위치)) * 16 + lamba_Daraja(모양들.charAt(위치 + 1));
                 for (int ginshiƙi_Daraja = 0; ginshiƙi_Daraja < 5; ginshiƙi_Daraja++) if ((bit_Daraja & (16 >> ginshiƙi_Daraja)) != 0)
-                    Kwara.사각형(가로 + Harafi_Daraja * 12 + ginshiƙi_Daraja * 2, 세로 + layin_kwance_Daraja * 2, 2, 2, 색);
+                    Kwara.사각형(가로 + Harafi_Daraja * 12 + ginshiƙi_Daraja * 2, 세로 + layin_kwance_Daraja * 2, 2, 2, launi);
             }
         }
     }

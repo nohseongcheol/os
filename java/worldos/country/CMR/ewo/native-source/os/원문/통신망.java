@@ -49,7 +49,7 @@ public final class 통신망 {
         }
         return -24;
     }
-    static int 닫기(int 손잡이) {
+    static int fɛ̄d(int 손잡이) {
         int 칸 = 번호(손잡이);
         if (칸 < 0) return -9;
         접속번호들[칸] = 0; 받은길이[칸] = -1;

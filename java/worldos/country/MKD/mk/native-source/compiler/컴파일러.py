@@ -148,8 +148,8 @@ def Изврши_наредба(Аргументи=None):
     анализатор_48ee4b1b.add_argument('--sysroot', help='교차 верзија_систем 대상의 libc/헤더/библиотека 루트')
     анализатор_48ee4b1b.add_argument('--configure-arg', action='append', default=[], help='공식 configure에 전달할 옵션; --configure-arg=--옵션 формат_VALUE')
     анализатор_48ee4b1b.add_argument('--export', action='append', default=[], help='외부기호=класа_VALUE.ФУНКЦИЈА_VALUE (자체 스택 ABI)')
-    анализатор_48ee4b1b.add_argument('--entry', help='예: 계산.Изврши_2 (openjdk-build 이외 대상에서 필수)')
-    анализатор_48ee4b1b.add_argument('-o', '--output', required=True, help='Изврши_наредба ELF/.o 출력; openjdk-build는 전용 верзија_систем 디렉터리')
+    анализатор_48ee4b1b.add_argument('--entry', help='예: калкулација.Изврши_2 (openjdk-build 이외 대상에서 필수)')
+    анализатор_48ee4b1b.add_argument('-o', '--output', required=True, help='Изврши_наредба ELF/.o излезен_податок; openjdk-build는 전용 верзија_систем 디렉터리')
     анализатор_48ee4b1b.add_argument('sources', nargs='+')
     параметар_аргумент = анализатор_48ee4b1b.parse_args(Аргументи)
     if параметар_аргумент.target == 'openjdk-build':

@@ -16,7 +16,7 @@ public class Netwọọkụ {
             입력흐름 입력 = Banye.입력();
             출력.수쓰기(입력.Wepụta_ọzi());
         } catch (대기시간초과예외 mmejọ) {
-            출력.dee_ahịrī(mmejọ.설명());
+            출력.dee_ahịrī(mmejọ.Nkówá());
         } finally {
             Banye.Mechie();
         }
@@ -50,8 +50,8 @@ UDP 전문은 현재 자체 커널에서 512바이트까지 받으며, 주소는
 
 ## 한국어 예외
 
-모든 아래 클래스는 Ngwa_ihe_dịadị 생성자, `새예외("설명")` 형태의 ùsòròokwū_valuu 생성자와
-`설명()`을 제공한다. ǹdịnezie_datà 생성 문법은 `new 대기시간초과예외("기다림 끝")`이다.
+모든 아래 클래스는 Ngwa_ihe_dịadị 생성자, `새예외("Nkówá")` 형태의 ùsòròokwū_valuu 생성자와
+`Nkówá()`을 제공한다. ǹdịnezie_datà 생성 문법은 `new 대기시간초과예외("기다림 끝")`이다.
 
 | 한국어 예외 | 상위 klaàsị_valuu / 용도 |
 |---|---|
@@ -92,7 +92,7 @@ UDP 전문은 현재 자체 커널에서 512바이트까지 받으며, 주소는
 cd /home/user/jkoros/platforms/rpi4-native
 make wue_sistèm
 javac --release 8 -encoding UTF-8 -cp dist/jkoros-native-korean.jar \
-  -d build/한국어사용 시험/자바/한국어통신시험.java
+  -d build/한국어사용 시험/Java/한국어통신시험.java
 python3 Ngwaọrụ/mee_ọbọakwụkwọ.py build/한국어사용/한국어통신시험.class
 make test-jvm
 ```
@@ -111,7 +111,7 @@ ebensìbịa_èsèrèsè_osisi 명명 원칙은 [명명 GỤ̀ỌM_eb81d7d9](../
 ## Swing windò 예제
 
 `/example/java/창예제.java`와 컴파일된 `.class`가 부팅 시 준비된다.
-`cd /example/java` 다음 `java 창예제`로 연다. Aha 입력, 인사하기 버튼,
+`cd /example/java` Òsòtè `java 창예제`로 연다. Aha 입력, 인사하기 버튼,
 인사말과 pịkịnye_valuu 횟수 mèkwa_ọhụrụ, X 닫기를 지원한다.
 
 | 기능 | 한국어 직접 API |
@@ -119,10 +119,10 @@ ebensìbịa_èsèrèsè_osisi 명명 원칙은 [명명 GỤ̀ỌM_eb81d7d9](../
 | Runnable / run | `실행할일.mee_ọrụ()` |
 | ActionListener / actionPerformed | `동작받이.동작받기(동작알림 알림)` |
 | ActionEvent | `동작알림.nnyemiwu_SMS()`, `mmèrème_ebensìbịa()`, `indèks()` |
-| JFrame | `windò(windò_Isi_okwu, 폭, 높이)`, `gbakwụnye_njìmebe(화면구성요소)`, `gòsi_windò()`, `Mechie()`, `보이는가()` |
-| JButton | `ọdụmbi(SMS, 가로, 세로, 폭, 높이, 받이)`, `동작맡기기(받이)` |
+| JFrame | `windò(windò_Isi_okwu, 폭, Ogo_Ogologo)`, `gbakwụnye_njìmebe(화면구성요소)`, `gòsi_windò()`, `Mechie()`, `보이는가()` |
+| JButton | `ọdụmbi(SMS, 가로, 세로, 폭, Ogo_Ogologo, 받이)`, `동작맡기기(받이)` |
 | JLabel / JTextField | `nnyeahà(...)`, `SMS_fild(...)` |
-| 공통 화면 njìmebe_valuu | `화면구성요소.글읽기()`, `dee_SMS(SMS)`, `자리정하기(가로, 세로, 폭, 높이)` |
+| 공통 화면 njìmebe_valuu | `화면구성요소.글읽기()`, `dee_SMS(SMS)`, `자리정하기(가로, 세로, 폭, Ogo_Ogologo)` |
 | SwingUtilities.invokeLater | `mmèrème_ọgbàrànchere.나중에실행(실행할일)`, `사건처리중인가()` |
 | Thread | `작업가닥(실행할일)`, `Mbido_ọrụ()`, `기다리기()`, `살아있는가()`, `kwụsịtụ_ọrụ()` |
 | 명령행 | `Bido()`, `실행인수.개수()`, `실행인수.SMS(순번)` |
@@ -152,7 +152,7 @@ public class 가닥예제 implements 실행할일 {
 
 `example/java`의 다섯 소스는 예약어·리터럴 외 식별자를 한국어로 작성한다.
 MKPOKỌTA_valuu 인수 대신 `실행인수`, 길이는 `문자.바이트수`를 사용한다.
-표준 Java의 `main(String[])`도 계속 지원한다. 둘 다 정의되어 있으면
+표준 Java의 `main(String[])`도 Gàá_n_íhú 지원한다. àbụ̀ọ 다 정의되어 있으면
 자체 실행기는 인수 없는 `Bido()`을 우선한다.
 기존 한국어 화면 래퍼의 표준 `Component`/`Runnable`/`ActionListener` 인수와
 `작업.Bido(Runnable)`을 사용하던 코드는 새 한국어 계약으로 수정하고 재컴파일한다.

@@ -4,7 +4,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
-from 컴파일러 import құрастыру_қатесі
+from компилятор import құрастыру_қатесі
 
 жоба_түбір = Path(__file__).resolve().parent
 

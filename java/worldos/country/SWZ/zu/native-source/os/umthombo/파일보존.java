@@ -7,11 +7,11 @@ public final class 파일보존 {
     static void sula_imininingwane() {
         for (int thola_inkomba = 0; thola_inkomba < 512; thola_inkomba++) Indawo_yokugcina_idivayisi_uxhumano.isigaba_imininingwane[thola_inkomba] = 0;
     }
-    static int ithebula_inamba(int 위치) {
-        return ifayela_ithebula[위치] | ifayela_ithebula[위치 + 1] << 8 | ifayela_ithebula[위치 + 2] << 16 | ifayela_ithebula[위치 + 3] << 24;
+    static int ithebula_inamba(int Isimo) {
+        return ifayela_ithebula[Isimo] | ifayela_ithebula[Isimo + 1] << 8 | ifayela_ithebula[Isimo + 2] << 16 | ifayela_ithebula[Isimo + 3] << 24;
     }
-    static void bhala_ithebula_inamba(int 위치, int inani) {
-        for (int thola_inkomba = 0; thola_inkomba < 4; thola_inkomba++) ifayela_ithebula[위치 + thola_inkomba] = (inani >>> (thola_inkomba * 8)) & 255;
+    static void bhala_ithebula_inamba(int Isimo, int inani) {
+        for (int thola_inkomba = 0; thola_inkomba < 4; thola_inkomba++) ifayela_ithebula[Isimo + thola_inkomba] = (inani >>> (thola_inkomba * 8)) & 255;
     }
     static boolean hlola_ithebula() {
         for (int Ihele = 0; Ihele < 8; Ihele++) {
@@ -70,9 +70,9 @@ public final class 파일보존 {
             문자단말.Bhala("STORE RAM only (no JKSTORE1 disk)\n"); return;
         }
         Indawo_yokugcina_idivayisi_uxhumano.사용가능 = true;
-        int 첫째 = 보존본검사(0), 둘째 = 보존본검사(1);
-        if (첫째 < 0 && 둘째 < 0) { 문자단말.Bhala("STORE ready; no valid snapshot\n"); return; }
-        현재보존본 = 첫째 >= 둘째 ? 0 : 1; 세대번호 = 첫째 >= 둘째 ? 첫째 : 둘째;
+        int okokuqala = 보존본검사(0), okwesibili = 보존본검사(1);
+        if (okokuqala < 0 && okwesibili < 0) { 문자단말.Bhala("STORE ready; no valid snapshot\n"); return; }
+        현재보존본 = okokuqala >= okwesibili ? 0 : 1; 세대번호 = okokuqala >= okwesibili ? okokuqala : okwesibili;
         if (faka(현재보존본) < 0) {
             문자단말.Bhala("STORE read failed; halted to preserve files\n"); idivayisi_inani.정지();
         }
@@ -81,7 +81,7 @@ public final class 파일보존 {
     static int i_sync() {
         if (!Indawo_yokugcina_idivayisi_uxhumano.사용가능) return -19;
         if (세대번호 == 2147483647) return -75;
-        int 다음 = 현재보존본 == 0 ? 1 : 0, qala_isigaba = 1 + 다음 * 259;
+        int Okulandelayo = 현재보존본 == 0 ? 1 : 0, qala_isigaba = 1 + Okulandelayo * 259;
         // 새 본문보다 먼저 이전 commit을 무효화하고 idivayisi_inani 캐시를 비운다.
         sula_imininingwane();
         if (Indawo_yokugcina_idivayisi_uxhumano.Bhala(qala_isigaba) < 0 || Indawo_yokugcina_idivayisi_uxhumano.밀어쓰기() < 0) return -5;
@@ -97,9 +97,9 @@ public final class 파일보존 {
                 int inani = 0;
                 if (isigaba_inani < 2) inani = ifayela_ithebula[isigaba_inani * 512 + isikhala_okufakwayo];
                 else {
-                    int Ihele = (isigaba_inani - 2) / 32, 위치 = (isigaba_inani - 2) % 32 * 512 + isikhala_okufakwayo;
-                    if (ifayela_ithebula[Ihele * 72] != 0 && 위치 < inkumbulo_isistimu_yefayela.linganisa_Uhlu[Ihele])
-                        inani = idivayisi_inani.기억읽기(idivayisi_inani.ifayela_inkumbulo() + Ihele * 16384 + 위치);
+                    int Ihele = (isigaba_inani - 2) / 32, Isimo = (isigaba_inani - 2) % 32 * 512 + isikhala_okufakwayo;
+                    if (ifayela_ithebula[Ihele * 72] != 0 && Isimo < inkumbulo_isistimu_yefayela.linganisa_Uhlu[Ihele])
+                        inani = idivayisi_inani.기억읽기(idivayisi_inani.ifayela_inkumbulo() + Ihele * 16384 + Isimo);
                 }
                 Indawo_yokugcina_idivayisi_uxhumano.isigaba_imininingwane[isikhala_okufakwayo] = inani; i_hash_ifayela = 바이트해시(i_hash_ifayela, inani);
             }
@@ -110,7 +110,7 @@ public final class 파일보존 {
         Indawo_yokugcina_idivayisi_uxhumano.bhala_inamba_inani(4, 세대번호 + 1); Indawo_yokugcina_idivayisi_uxhumano.bhala_inamba_inani(8, i_hash_ifayela);
         Indawo_yokugcina_idivayisi_uxhumano.bhala_inamba_inani(12, (세대번호 + 1) ^ i_hash_ifayela ^ 0x4a4b534e);
         if (Indawo_yokugcina_idivayisi_uxhumano.Bhala(qala_isigaba) < 0 || Indawo_yokugcina_idivayisi_uxhumano.밀어쓰기() < 0) return -5;
-        현재보존본 = 다음; 세대번호++;
+        현재보존본 = Okulandelayo; 세대번호++;
         return 0;
     }
 }

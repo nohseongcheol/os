@@ -82,7 +82,7 @@ static struct {
     unsigned char saada[Loop_LASKE][puskurin_koko];
     unsigned char lähettää[Loop_LASKE][puskurin_koko];
     uint16_t käyttää_ARVO, 생산;
-    int 물리주소, Valmistele, 속도;
+    int 물리주소, Valmistele, vauhti;
     uint32_t Tilastotiedot_ARVO[5];
     uintptr_t tarkistaa_Seuraava_kohde;
 } lanka_ARVO __attribute__((aligned(64)));
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *laite_ARVO) {
         물리읽기(BRGPHY_MII_BMSR);
         int Tila_ARVO = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned menetelmä_tila = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = menetelmä_tila == 7 ? 1000 : menetelmä_tila == 5 ? 100 : menetelmä_tila == 2 ? 10 : 0;
-        lanka_ARVO.속도 = Tila_ARVO >= 0 && (Tila_ARVO & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (lanka_ARVO.속도) {
+        int vauhti = menetelmä_tila == 7 ? 1000 : menetelmä_tila == 5 ? 100 : menetelmä_tila == 2 ? 10 : 0;
+        lanka_ARVO.vauhti = Tila_ARVO >= 0 && (Tila_ARVO & BRGPHY_BMSR_LINK) ? vauhti : 0;
+        if (lanka_ARVO.vauhti) {
             uint32_t Asetukset = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             Asetukset &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = Asetukset | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             Asetukset = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = Asetukset | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = Asetukset | (vauhti == 1000 ? GENET_UMAC_CMD_SPEED_1000 : vauhti == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(laite_ARVO)) netif_set_link_up(laite_ARVO);
         } else if (netif_is_link_up(laite_ARVO)) netif_set_link_down(laite_ARVO);
     }
@@ -268,5 +268,5 @@ void 유선망살피기(struct netif *laite_ARVO) {
     }
 }
 uint32_t lanka_verkko_Tilastotiedot(unsigned merkintä_ARVO_962f286b) {
-    return merkintä_ARVO_962f286b < 5 ? lanka_ARVO.Tilastotiedot_ARVO[merkintä_ARVO_962f286b] : merkintä_ARVO_962f286b == 5 ? lanka_ARVO.속도 : merkintä_ARVO_962f286b == 6 ? lanka_ARVO.Valmistele : 0;
+    return merkintä_ARVO_962f286b < 5 ? lanka_ARVO.Tilastotiedot_ARVO[merkintä_ARVO_962f286b] : merkintä_ARVO_962f286b == 5 ? lanka_ARVO.vauhti : merkintä_ARVO_962f286b == 6 ? lanka_ARVO.Valmistele : 0;
 }

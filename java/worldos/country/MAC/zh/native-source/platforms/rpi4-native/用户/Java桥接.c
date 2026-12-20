@@ -238,3 +238,28 @@ static uint32_t 反向字节排序(uint32_t 项目个数) { return (项目个数
     for(计算机机器字 序数索引=0;序数索引<项目个数;序数索引++){unsigned 字符编码状态=原始地址[序数索引+1];if(字符编码状态>=0xd800&&字符编码状态<=0xdbff&&序数索引+1<项目个数){unsigned 低位值=原始地址[++序数索引+1];if(低位值<0xdc00||低位值>0xdfff)return (uint32_t)-22;字符编码状态=0x10000+((字符编码状态-0xd800)<<10)+低位值-0xdc00;}if(条目个数==127)return (uint32_t)-22;数据[条目个数++]=字符编码状态;}
     return (uint32_t)用户调用(21,标识符值,(计算机机器字)数据,条目个数,0,0,0);
 }
+
+extern __typeof__(内核致命停止) kernel_panic __attribute__((alias("内核致命停止")));
+extern __typeof__(工具GUI) tool_gui __attribute__((alias("工具GUI")));
+extern __typeof__(工具GUI文本) tool_gui_text __attribute__((alias("工具GUI文本")));
+extern __typeof__(工具UDP发送) tool_udp_send __attribute__((alias("工具UDP发送")));
+extern __typeof__(工具UDP发送地址) tool_udp_send_address __attribute__((alias("工具UDP发送地址")));
+extern __typeof__(工具UDP打开) tool_udp_open __attribute__((alias("工具UDP打开")));
+extern __typeof__(工具UDP接收操作) tool_udp_recv __attribute__((alias("工具UDP接收操作")));
+extern __typeof__(工具UDP端口) tool_udp_port __attribute__((alias("工具UDP端口")));
+extern __typeof__(工具关闭) tool_close __attribute__((alias("工具关闭")));
+extern __typeof__(工具写入) tool_write __attribute__((alias("工具写入")));
+extern __typeof__(工具写入字节) tool_write_byte __attribute__((alias("工具写入字节")));
+extern __typeof__(工具参数) tool_argument __attribute__((alias("工具参数")));
+extern __typeof__(工具参数个数) tool_argc __attribute__((alias("工具参数个数")));
+extern __typeof__(工具图形等待状态) tool_graphics_wait __attribute__((alias("工具图形等待状态")));
+extern __typeof__(工具字符) tool_character __attribute__((alias("工具字符")));
+extern __typeof__(工具打印) tool_print __attribute__((alias("工具打印")));
+extern __typeof__(工具打开) tool_open __attribute__((alias("工具打开")));
+extern __typeof__(工具流) tool_stream __attribute__((alias("工具流")));
+extern __typeof__(工具矩形) tool_rectangle __attribute__((alias("工具矩形")));
+extern __typeof__(工具种类) tool_kind __attribute__((alias("工具种类")));
+extern __typeof__(工具经过毫秒) tool_millis __attribute__((alias("工具经过毫秒")));
+extern __typeof__(工具读取) tool_read __attribute__((alias("工具读取")));
+extern __typeof__(工具读取字节) tool_read_byte __attribute__((alias("工具读取字节")));
+extern __typeof__(工具连接) tool_connect __attribute__((alias("工具连接")));

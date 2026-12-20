@@ -1,18 +1,18 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 /** 화면 sny_VALUE·띠 합성·wyser 밑그림을 관리한다. werklik_data 화면 Geheue_data 접근은 보드가 담당한다. */
 public final class 화면합성 {
-    static int 너비, 높이, 합성중, 왼경계, 위경계, 오른경계, 아래경계;
+    static int breedte, hoogte, 합성중, 왼경계, 위경계, 오른경계, 아래경계;
     static int wyser_X, wyser_Y, wyser_vorm;
     static int 기록아래낱말, 기록위낱말;
     static int[] 완성그림 = new int[32 * 1920];
     static int[] wyser_muur = new int[21 * 21];
     static int[] 잘린범위 = new int[4];
     public static void Maak_gereed(int 폭, int lengte_VALUE) {
-        너비 = 폭; 높이 = lengte_VALUE; 합성중 = 0; wyser_vorm = 0;
+        breedte = 폭; hoogte = lengte_VALUE; 합성중 = 0; wyser_vorm = 0;
         기록아래낱말 = 0; 기록위낱말 = 0;
     }
-    public static int 너비얻기() { return 너비; }
-    public static int 높이얻기() { return 높이; }
+    public static int 너비얻기() { return breedte; }
+    public static int 높이얻기() { return hoogte; }
     public static int 기록아래얻기() { return 기록아래낱말; }
     public static int 기록위얻기() { return 기록위낱말; }
     public static int snit_VALUE(int 순번) { return 잘린범위[순번]; }
@@ -21,11 +21,11 @@ public final class 화면합성 {
         return BEGIN_VALUE + lengte_VALUE;
     }
     public static int snit(int 가로, int Vertikaal_plaas, int 폭, int lengte_VALUE) {
-        if (너비 == 0 || 폭 <= 0 || lengte_VALUE <= 0) return 0;
+        if (breedte == 0 || 폭 <= 0 || lengte_VALUE <= 0) return 0;
         int RIGHT = 양의길이더하기(가로, 폭), 아래쪽 = 양의길이더하기(Vertikaal_plaas, lengte_VALUE);
-        int 왼쪽 = 합성중 != 0 ? 왼경계 : 0, 위쪽 = 합성중 != 0 ? 위경계 : 0;
-        int 최대가로 = 합성중 != 0 ? 오른경계 : 너비, 최대세로 = 합성중 != 0 ? 아래경계 : 높이;
-        if (가로 < 왼쪽) 가로 = 왼쪽;
+        int links = 합성중 != 0 ? 왼경계 : 0, 위쪽 = 합성중 != 0 ? 위경계 : 0;
+        int 최대가로 = 합성중 != 0 ? 오른경계 : breedte, 최대세로 = 합성중 != 0 ? 아래경계 : hoogte;
+        if (가로 < links) 가로 = links;
         if (Vertikaal_plaas < 위쪽) Vertikaal_plaas = 위쪽;
         if (RIGHT > 최대가로) RIGHT = 최대가로;
         if (아래쪽 > 최대세로) 아래쪽 = 최대세로;
@@ -54,14 +54,14 @@ public final class 화면합성 {
             if (wyser_bis(가로 + gleuf_inskrywing, Vertikaal_plaas + lyn, wyser_vorm)) return 1;
         return 0;
     }
-    static void wys_pieksel(int 가로, int Vertikaal_plaas, int 색) {
+    static void wys_pieksel(int 가로, int Vertikaal_plaas, int kleur) {
         int gleuf_inskrywing = 가로 - wyser_X, lyn = Vertikaal_plaas - wyser_Y;
         if (wyser_vorm != 0 && gleuf_inskrywing >= 0 && lyn >= 0 && gleuf_inskrywing < 21 && lyn < 21) {
-            wyser_muur[lyn * 21 + gleuf_inskrywing] = 색;
-            int p_VALUE = wyser_pieksel(gleuf_inskrywing, lyn); if (p_VALUE != 0) 색 = p_VALUE == 2 ? 0xffffff : 0x101010;
+            wyser_muur[lyn * 21 + gleuf_inskrywing] = kleur;
+            int p_VALUE = wyser_pieksel(gleuf_inskrywing, lyn); if (p_VALUE != 0) kleur = p_VALUE == 2 ? 0xffffff : 0x101010;
         }
-        if (bord.표시화소읽기(가로, Vertikaal_plaas) != 색) {
-            bord.skryf_wys_pieksel(가로, Vertikaal_plaas, 색);
+        if (bord.표시화소읽기(가로, Vertikaal_plaas) != kleur) {
+            bord.skryf_wys_pieksel(가로, Vertikaal_plaas, kleur);
             기록아래낱말++; if (기록아래낱말 == 0) 기록위낱말++;
         }
     }
@@ -71,34 +71,34 @@ public final class 화면합성 {
             wys_pieksel(gleuf_inskrywing, lyn, 완성그림[(lyn - 위경계) * 1920 + gleuf_inskrywing]);
         합성중 = 0;
     }
-    public static int pieksel(int 가로, int Vertikaal_plaas, int 색) {
-        if (가로 < 0 || Vertikaal_plaas < 0 || 가로 >= 너비 || Vertikaal_plaas >= 높이) return 0;
+    public static int pieksel(int 가로, int Vertikaal_plaas, int kleur) {
+        if (가로 < 0 || Vertikaal_plaas < 0 || 가로 >= breedte || Vertikaal_plaas >= hoogte) return 0;
         if (합성중 != 0) {
             if (가로 >= 왼경계 && 가로 < 오른경계 && Vertikaal_plaas >= 위경계 && Vertikaal_plaas < 아래경계)
-                완성그림[(Vertikaal_plaas - 위경계) * 1920 + 가로] = 색;
-        } else wys_pieksel(가로, Vertikaal_plaas, 색);
+                완성그림[(Vertikaal_plaas - 위경계) * 1920 + 가로] = kleur;
+        } else wys_pieksel(가로, Vertikaal_plaas, kleur);
         return 0;
     }
-    public static void 사각그림(int 가로, int Vertikaal_plaas, int 폭, int lengte_VALUE, int 색) {
+    public static void 사각그림(int 가로, int Vertikaal_plaas, int 폭, int lengte_VALUE, int kleur) {
         if (snit(가로, Vertikaal_plaas, 폭, lengte_VALUE) == 0) return;
         가로 = 잘린범위[0]; Vertikaal_plaas = 잘린범위[1]; 폭 = 잘린범위[2]; lengte_VALUE = 잘린범위[3];
         for (int lyn = Vertikaal_plaas; lyn < Vertikaal_plaas + lengte_VALUE; lyn++) for (int gleuf_inskrywing = 가로; gleuf_inskrywing < 가로 + 폭; gleuf_inskrywing++) {
-            if (합성중 != 0) 완성그림[(lyn - 위경계) * 1920 + gleuf_inskrywing] = 색;
-            else wys_pieksel(gleuf_inskrywing, lyn, 색);
+            if (합성중 != 0) 완성그림[(lyn - 위경계) * 1920 + gleuf_inskrywing] = kleur;
+            else wys_pieksel(gleuf_inskrywing, lyn, kleur);
         }
     }
     public static void wyser(int 가로, int Vertikaal_plaas, int vorm_VALUE) {
-        if (너비 == 0) return;
+        if (breedte == 0) return;
         int 새가로 = 가로 - (vorm_VALUE >= 2 ? 10 : 0), 새세로 = Vertikaal_plaas - (vorm_VALUE >= 2 ? 10 : 0);
         if (wyser_vorm == vorm_VALUE && wyser_X == 새가로 && wyser_Y == 새세로) return;
         if (wyser_vorm != 0) for (int lyn = 0; lyn < 21; lyn++) for (int gleuf_inskrywing = 0; gleuf_inskrywing < 21; gleuf_inskrywing++) {
             int 가 = wyser_X + gleuf_inskrywing, 세 = wyser_Y + lyn;
-            if (가 >= 0 && 세 >= 0 && 가 < 너비 && 세 < 높이) bord.skryf_wys_pieksel(가, 세, wyser_muur[lyn * 21 + gleuf_inskrywing]);
+            if (가 >= 0 && 세 >= 0 && 가 < breedte && 세 < hoogte) bord.skryf_wys_pieksel(가, 세, wyser_muur[lyn * 21 + gleuf_inskrywing]);
         }
         wyser_vorm = vorm_VALUE; wyser_X = 새가로; wyser_Y = 새세로;
         if (vorm_VALUE != 0) for (int lyn = 0; lyn < 21; lyn++) for (int gleuf_inskrywing = 0; gleuf_inskrywing < 21; gleuf_inskrywing++) {
             int 가 = wyser_X + gleuf_inskrywing, 세 = wyser_Y + lyn;
-            if (가 >= 0 && 세 >= 0 && 가 < 너비 && 세 < 높이) {
+            if (가 >= 0 && 세 >= 0 && 가 < breedte && 세 < hoogte) {
                 wyser_muur[lyn * 21 + gleuf_inskrywing] = bord.표시화소읽기(가, 세);
                 int p_VALUE = wyser_pieksel(gleuf_inskrywing, lyn); if (p_VALUE != 0) bord.skryf_wys_pieksel(가, 세, p_VALUE == 2 ? 0xffffff : 0x101010);
             }

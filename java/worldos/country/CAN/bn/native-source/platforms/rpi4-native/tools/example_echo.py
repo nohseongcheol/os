@@ -9,6 +9,6 @@ if __name__ == '__main__':
     অ্যাপ_অ্যাপ_লঞ্চার.run_module('예제되돌림서버', run_name='__main__', alter_sys=True)
 else:
     구현 = 가져오기.import_module('예제되돌림서버')
-    대응 = {'data': 'ডাটা', 'sock': '소켓', 'tcp_port': 'ট্রান্সমিশন_কন্ট্রোল_প্রটোকল_পোর্ট', 'chunk': '조각', 'received': '수신됨', 'self': '자신', 'UDP': '전문요청처리', 'thread': '작업가닥', 'echo': '되돌림서버항목', 'TCP': '연결요청처리', 'EchoServers': '되돌림서버', 'parser': 'পার্সার', 'server': 'সার্ভার_মান', 'udp_port': '전문접속번호', 'args': 'যুক্তি_অ্যারে'}
+    대응 = {'data': 'ডাটা', 'sock': '소켓', 'tcp_port': 'ট্রান্সমিশন_কন্ট্রোল_প্রটোকল_পোর্ট', 'chunk': 'খণ্ড', 'received': '수신됨', 'self': '자신', 'UDP': '전문요청처리', 'thread': '작업가닥', 'echo': '되돌림서버항목', 'TCP': '연결요청처리', 'EchoServers': '되돌림서버', 'parser': 'পার্সার', 'server': 'সার্ভার_মান', 'udp_port': '전문접속번호', 'args': 'যুক্তি_অ্যারে'}
     for 이전, 현재 in 대응.items():
         if hasattr(구현, 현재): globals()[이전] = getattr(구현, 현재)

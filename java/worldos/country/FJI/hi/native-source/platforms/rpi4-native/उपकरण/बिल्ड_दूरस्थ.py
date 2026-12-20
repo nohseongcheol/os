@@ -1,4 +1,4 @@
-"""LGPL libassh와 MIT BearSSL을 각각 보존하여 재연결 가능한 정적 묶음을 만든다."""
+"""LGPL libassh와 MIT BearSSL을 각각 보존하여 재연결 가능한 स्थिर 묶음을 만든다."""
 from pathlib import Path
 import json
 import tempfile
@@ -22,10 +22,10 @@ def बनाएँ_दूरस्थ(प्रोजेक्ट_करें_
     तर्क = विन्यास + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
                     '-I', प्रोजेक्ट_करें_मूल / 'दूरस्थ_मान', '-I', निर्गम, '-I', सुरक्षित_शेल,
                     '-I', पासवर्ड_मान / 'inc', '-I', पासवर्ड_मान / 'src', '-isystem', '/usr/include/newlib']
-    def बाइंड_करें_एंडपॉइंट(नाम, पथ_सूची, 접두):
+    def बाइंड_करें_एंडपॉइंट(नाम, पथ_सूची, उपसर्ग):
         목적들 = []
         for पथ in पथ_सूची:
-            गंतव्य_मान = निर्गम / (접두 + पथ.stem + '.o')
+            गंतव्य_मान = निर्गम / (उपसर्ग + पथ.stem + '.o')
             निष्पादित_करें_आदेश([कंपाइलर_उपकरण] + तर्क + ['-c', पथ, '-o', गंतव्य_मान])
             목적들.append(गंतव्य_मान)
         with tempfile.TemporaryDirectory(dir=str(निर्गम)) as 임시:

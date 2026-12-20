@@ -24,8 +24,8 @@ public final class datagram_Csatorna {
         } catch (java.io.IOException HIBA) { throw konvertál_kivétel.I_O(HIBA); }
         catch (RuntimeException HIBA) { throw konvertál_kivétel.végrehajt_parancs(HIBA); }
     }
-    public void IDŐTÚLLÉPÉS(int 밀리초) throws I_O_kivétel {
-        try { kommunikáció.IDŐTÚLLÉPÉS(Standard_végpont, 밀리초);
+    public void IDŐTÚLLÉPÉS(int ezredmásodperc) throws I_O_kivétel {
+        try { kommunikáció.IDŐTÚLLÉPÉS(Standard_végpont, ezredmásodperc);
         } catch (java.io.IOException HIBA) { throw konvertál_kivétel.I_O(HIBA); }
         catch (RuntimeException HIBA) { throw konvertál_kivétel.végrehajt_parancs(HIBA); }
     }

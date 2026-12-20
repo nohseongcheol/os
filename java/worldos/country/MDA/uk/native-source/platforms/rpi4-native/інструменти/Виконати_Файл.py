@@ -30,7 +30,7 @@ def запустити():
     if область_значення not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         аналізатор.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(аргумент_масив.arguments) > 7 or any(len(рядок_дані.encode('utf-8')) > 255 or '\n' in рядок_дані or '\r' in рядок_дані for рядок_дані in аргумент_масив.arguments):
-        аналізатор.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        аналізатор.error('인수는 максимум 7개, 각각 UTF-8 255바이트 이하입니다.')
     Параметри = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if аргумент_масив.vnc: Параметри += ['-vnc', аргумент_масив.vnc]
     Процеси = subprocess.Popen(команда() + Параметри, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
@@ -40,8 +40,8 @@ def запустити():
         while маркер not in 출력결과:
             if time.monotonic() > завершити_виклик_Зміщена_копія: raise RuntimeError('UART timeout: ' + 출력결과.decode('utf-8', 'replace'))
             for 누름값, _ in селектор.select(0.1):
-                조각 = 누름값.fileobj.read(4096)
-                if 조각: 출력결과.extend(조각)
+                фрагмент = 누름값.fileobj.read(4096)
+                if фрагмент: 출력결과.extend(фрагмент)
             if b'PANIC:' in 출력결과 or b'FAIL ' in 출력결과: raise RuntimeError(출력결과.decode('utf-8', 'replace'))
             if Процеси.poll() is not None: raise RuntimeError('QEMU exited: ' + 출력결과.decode('utf-8', 'replace'))
         return bytes(출력결과)
@@ -64,7 +64,7 @@ def запустити():
         Файл_список = [(개수, місце_дані) for 개수, місце_дані in Файл_список if 개수 != Назва] + [(Назва, дані)]
         for передавати_ім_я, передавати_дані in Файл_список:
             if len(передавати_дані) > 16384 or len(передавати_ім_я.encode('utf-8')) > 63 or '\n' in передавати_ім_я or '\r' in передавати_ім_я:
-                raise ValueError('додавати_запис 파일의 Назва/Розмір 제한 초과: ' + передавати_ім_я)
+                raise ValueError('додавати_запис 파일의 Назва/Розмір Обмеження 초과: ' + передавати_ім_я)
             надсилати('load ' + shlex.quote(передавати_ім_я), b'hex> ')
             for 순번 in range(0, len(передавати_дані), 64): надсилати(передавати_дані[순번:순번+64].hex(), b'hex> ')
             if b'LOADED' not in надсилати('.'): raise RuntimeError('upload failed: ' + передавати_ім_я)

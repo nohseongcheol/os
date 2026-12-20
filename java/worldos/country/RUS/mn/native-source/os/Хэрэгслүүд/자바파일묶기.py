@@ -24,12 +24,12 @@ def 묶기(항목들):
         파일들.append((Нэр.encode('ascii'), өгөгдөл))
     if len(이름들) > 8:
         raise ValueError('RAM file limit: 8 files including the default Hello.java')
-    결과 = bytearray(struct.pack('<4sI', b'JKJF', len(파일들)))
-    결과.extend(bytes(72 * len(파일들)))
+    дүн = bytearray(struct.pack('<4sI', b'JKJF', len(파일들)))
+    дүн.extend(bytes(72 * len(파일들)))
     for 수, (Нэр, өгөгдөл) in enumerate(파일들):
-        struct.pack_into('<64sII', 결과, 8 + 수 * 72, Нэр, len(결과), len(өгөгдөл))
-        결과.extend(өгөгдөл)
-    return bytes(결과)
+        struct.pack_into('<64sII', дүн, 8 + 수 * 72, Нэр, len(дүн), len(өгөгдөл))
+        дүн.extend(өгөгдөл)
+    return bytes(дүн)
 
 
 if __name__ == '__main__':

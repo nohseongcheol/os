@@ -35,13 +35,13 @@ public final class 실행관리 {
         }
     }
 
-    static int Busca_introdución(int[] 입력, int Executar_2, int duración_VALOR) {
+    static int Busca_introdución(int[] Entrada, int Executar_2, int duración_VALOR) {
         if (duración_VALOR <= 0 || duración_VALOR >= 16) return 0;
         for (int ÍNDICE = 0; ÍNDICE < Grupo_CONTAR(); ÍNDICE++) {
             int introdución_VALOR = dispositivo_VALOR.실행묶음() + 8 + ÍNDICE * 24;
             boolean 같음 = dispositivo_VALOR.기억읽기(introdución_VALOR + duración_VALOR) == 0;
             for (int carácter_VALOR = 0; carácter_VALOR < duración_VALOR; carácter_VALOR++)
-                if (입력[Executar_2 + carácter_VALOR] != dispositivo_VALOR.기억읽기(introdución_VALOR + carácter_VALOR)) 같음 = false;
+                if (Entrada[Executar_2 + carácter_VALOR] != dispositivo_VALOR.기억읽기(introdución_VALOR + carácter_VALOR)) 같음 = false;
             if (같음) return introdución_VALOR;
         }
         return 0;
@@ -59,9 +59,9 @@ public final class 실행관리 {
         boolean 실행가능 = false;
         for (int ÍNDICE = 0; ÍNDICE < elemento_CONTAR; ÍNDICE++) {
             int Busca_táboa = Ficheiro + táboa_cargo + ÍNDICE * 32;
-            int 종류 = 수(Busca_táboa);
-            if (종류 == 2 || 종류 == 3) return -8; // 동적 Conectar/analizador_48ee4b1b 미지원
-            if (종류 != 1) continue;
+            int tipo = 수(Busca_táboa);
+            if (tipo == 2 || tipo == 3) return -8; // 동적 Conectar/analizador_48ee4b1b 미지원
+            if (tipo != 1) continue;
             int Posición = 수(Busca_táboa + 4), ENDEREZO = 수(Busca_táboa + 8), 파일크기 = 수(Busca_táboa + 16), 기억크기 = 수(Busca_táboa + 20);
             int aliñar_VALOR = 수(Busca_táboa + 28);
             if (ENDEREZO < START_usuario_apl || ENDEREZO >= IMAXE_finalizar_ENDEREZO || 기억크기 < 0 || 기억크기 > IMAXE_finalizar_ENDEREZO - ENDEREZO
@@ -78,11 +78,11 @@ public final class 실행관리 {
         return 실행가능 ? introdución_p_VALOR : -8;
     }
 
-    static int executar_comando(int[] 입력, int Executar_2, int duración_VALOR) {
-        while (Executar_2 < duración_VALOR && 입력[Executar_2] == ' ') Executar_2++;
+    static int executar_comando(int[] Entrada, int Executar_2, int duración_VALOR) {
+        while (Executar_2 < duración_VALOR && Entrada[Executar_2] == ' ') Executar_2++;
         int 끝 = Executar_2;
-        while (끝 < duración_VALOR && 입력[끝] != ' ') 끝++;
-        int introdución_VALOR = Busca_introdución(입력, Executar_2, 끝 - Executar_2);
+        while (끝 < duración_VALOR && Entrada[끝] != ' ') 끝++;
+        int introdución_VALOR = Busca_introdución(Entrada, Executar_2, 끝 - Executar_2);
         if (introdución_VALOR == 0) return -2;
         int Posición = 수(introdución_VALOR + 16), Tamaño = 수(introdución_VALOR + 20);
         if (Posición < 8 + Grupo_CONTAR() * 24 || Tamaño < 52 || Posición > dispositivo_VALOR.실행묶음크기() - Tamaño) return -8;
@@ -100,14 +100,14 @@ public final class 실행관리 {
         argumento_CONTAR = 0;
         int Store_VALOR = argumento_START;
         while (끝 < duración_VALOR) {
-            while (끝 < duración_VALOR && 입력[끝] == ' ') 끝++;
+            while (끝 < duración_VALOR && Entrada[끝] == ' ') 끝++;
             if (끝 == duración_VALOR) break;
             if (argumento_CONTAR == argumento_ENDEREZO.length) return -22;
             Executar_2 = 끝;
-            while (끝 < duración_VALOR && 입력[끝] != ' ') 끝++;
+            while (끝 < duración_VALOR && Entrada[끝] != ' ') 끝++;
             argumento_ENDEREZO[argumento_CONTAR++] = Store_VALOR;
             수쓰기(Store_VALOR, 끝 - Executar_2);
-            for (int carácter_VALOR = Executar_2; carácter_VALOR < 끝; carácter_VALOR++) 수쓰기(Store_VALOR + 4 + (carácter_VALOR - Executar_2) * 4, 입력[carácter_VALOR]);
+            for (int carácter_VALOR = Executar_2; carácter_VALOR < 끝; carácter_VALOR++) 수쓰기(Store_VALOR + 4 + (carácter_VALOR - Executar_2) * 4, Entrada[carácter_VALOR]);
             Store_VALOR += 4 + (끝 - Executar_2) * 4;
         }
         Rede_Montón.Limpo_Proceso();

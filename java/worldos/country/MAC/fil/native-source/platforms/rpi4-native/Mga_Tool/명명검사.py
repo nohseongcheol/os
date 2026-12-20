@@ -76,7 +76,7 @@ def run():
     for pangalan in ('cloud_Pamilya', '전문통신', '전문전송규약', '통신주소', '인터넷통신주소', '통신종단점만들기', '자료전문보내기'):
         if re.search(r'^#define\s+'+pangalan+r'\b', 머리, re.M): 실패들.append('C 직접 구현 대신 makro_VALUE 사용: '+pangalan)
     자바파일수 = 0
-    for root_VALUE in ('pinagmulan', 'gumagamit/자바', '한국어자바'):
+    for root_VALUE in ('pinagmulan', 'gumagamit/Java', '한국어자바'):
         for path in (Project_root/root_VALUE).rglob('*.java'):
             자바파일수 += 1
             pinagmulan = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/', ' ', path.read_text())

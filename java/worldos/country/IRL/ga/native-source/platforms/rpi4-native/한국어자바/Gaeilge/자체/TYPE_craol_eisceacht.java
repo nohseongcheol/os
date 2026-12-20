@@ -4,6 +4,6 @@ package Gaeilge.자체;
 /** 한국어로 선언·던지기·잡기를 할 수 있는 TYPE_craol_eisceacht. */
 public class TYPE_craol_eisceacht extends java.lang.ClassCastException {
     public TYPE_craol_eisceacht() { super(); }
-    public TYPE_craol_eisceacht(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public TYPE_craol_eisceacht(String Tuairisc) { super(Tuairisc); }
+    public String Tuairisc() { return getMessage(); }
 }

@@ -9,7 +9,7 @@ import java.util.regex.*;
 /** Java klasë_VALUE 파일에서 독립 ARM64 커널용 C 원문을 만든다. pritës JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class Përkthimi_gabim extends RuntimeException {
-        Përkthimi_gabim(String 설명) { super(설명); }
+        Përkthimi_gabim(String Përshkrimi) { super(Përshkrimi); }
     }
     static final class të_dhëna_lexues {
         final byte[] të_dhëna;
@@ -242,9 +242,9 @@ public final class 기계어미리번역 {
                 while (komandë_të_dhëna.Pozicioni % 4 != 0) komandë_të_dhëna.한바이트();
                 int vlerë_e_parazgjedhur = komandë_të_dhëna.네바이트(); 출력.add("a = POP();");
                 if (Komanda == 170) {
-                    int 아래 = komandë_të_dhëna.네바이트(), 위 = komandë_të_dhëna.네바이트(); long njësi_COUNT = (long)위 - 아래 + 1;
+                    int Poshtë = komandë_të_dhëna.네바이트(), Lartë = komandë_të_dhëna.네바이트(); long njësi_COUNT = (long)Lartë - Poshtë + 1;
                     if (njësi_COUNT < 1 || njësi_COUNT > (komandë_të_dhëna.të_dhëna.length - komandë_të_dhëna.Pozicioni) / 4) throw new Përkthimi_gabim("switch fragment GABIM");
-                    for (long VALUE = 아래; VALUE <= 위; VALUE++) 분기넣기(출력, degë_Listë, Pozicioni, komandë_të_dhëna.네바이트(), "(int32_t)a == (" + VALUE + ")");
+                    for (long VALUE = Poshtë; VALUE <= Lartë; VALUE++) 분기넣기(출력, degë_Listë, Pozicioni, komandë_të_dhëna.네바이트(), "(int32_t)a == (" + VALUE + ")");
                 } else {
                     int njësi_COUNT = komandë_të_dhëna.네바이트(), e_përparme_të_dhëna = 0;
                     if (njësi_COUNT < 0 || njësi_COUNT > (komandë_të_dhëna.të_dhëna.length - komandë_të_dhëna.Pozicioni) / 8) throw new Përkthimi_gabim("switch Madhësi GABIM");
@@ -349,18 +349,18 @@ public final class 기계어미리번역 {
         Pattern 토막식 = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
         Matcher 찾개 = 토막식.matcher(BURIMI); StringBuffer llogaritje = new StringBuffer();
         while (찾개.find()) {
-            String Emër = 찾개.group(), 새이름 = Emër;
+            String Emër = 찾개.group(), Emri_i_ri = Emër;
             if (!Emër.startsWith("//") && !Emër.startsWith("/*") && !Emër.startsWith("\"") && !Emër.startsWith("'") && !공개이름.contains(Emër)) {
-                새이름 = emër_tabelë.getOrDefault(Emër, Emër);
-                if (Emër.matches("a[0-9]+")) 새이름 = "Argumente" + Emër.substring(1);
-                if (Emër.matches("b[0-9]+")) 새이름 = "degë" + Emër.substring(1);
+                Emri_i_ri = emër_tabelë.getOrDefault(Emër, Emër);
+                if (Emër.matches("a[0-9]+")) Emri_i_ri = "Argumente" + Emër.substring(1);
+                if (Emër.matches("b[0-9]+")) Emri_i_ri = "degë" + Emër.substring(1);
                 if (범용표기) {
                     StringBuilder simbolet_VALUE = new StringBuilder();
-                    for (char karakter_VALUE : 새이름.toCharArray()) simbolet_VALUE.append(karakter_VALUE < 128 ? Character.toString(karakter_VALUE) : String.format(Locale.ROOT, "\\u%04x", (int)karakter_VALUE));
-                    새이름 = simbolet_VALUE.toString();
+                    for (char karakter_VALUE : Emri_i_ri.toCharArray()) simbolet_VALUE.append(karakter_VALUE < 128 ? Character.toString(karakter_VALUE) : String.format(Locale.ROOT, "\\u%04x", (int)karakter_VALUE));
+                    Emri_i_ri = simbolet_VALUE.toString();
                 }
             }
-            찾개.appendReplacement(llogaritje, Matcher.quoteReplacement(새이름));
+            찾개.appendReplacement(llogaritje, Matcher.quoteReplacement(Emri_i_ri));
         }
         찾개.appendTail(llogaritje); return llogaritje.toString();
     }
@@ -419,11 +419,11 @@ public final class 기계어미리번역 {
             } else if (Komanda == 170 || Komanda == 171) {
                 while (komandë_të_dhëna.Pozicioni % 4 != 0) komandë_të_dhëna.한바이트();
                 int vlerë_e_parazgjedhur = Pozicioni + komandë_të_dhëna.네바이트(); degë_Listë.add(vlerë_e_parazgjedhur); linjë.add("popl %eax");
-                int njësi_COUNT, 아래 = 0;
-                if (Komanda == 170) { 아래 = komandë_të_dhëna.네바이트(); int 위 = komandë_të_dhëna.네바이트(); long gjatësi_VALUE = (long)위 - 아래 + 1; if (gjatësi_VALUE < 1 || gjatësi_VALUE > (komandë_të_dhëna.të_dhëna.length - komandë_të_dhëna.Pozicioni) / 4) throw new Përkthimi_gabim("switch fragment GABIM"); njësi_COUNT = (int)gjatësi_VALUE; }
+                int njësi_COUNT, Poshtë = 0;
+                if (Komanda == 170) { Poshtë = komandë_të_dhëna.네바이트(); int Lartë = komandë_të_dhëna.네바이트(); long gjatësi_VALUE = (long)Lartë - Poshtë + 1; if (gjatësi_VALUE < 1 || gjatësi_VALUE > (komandë_të_dhëna.të_dhëna.length - komandë_të_dhëna.Pozicioni) / 4) throw new Përkthimi_gabim("switch fragment GABIM"); njësi_COUNT = (int)gjatësi_VALUE; }
                 else { njësi_COUNT = komandë_të_dhëna.네바이트(); if (njësi_COUNT < 0 || njësi_COUNT > (komandë_të_dhëna.të_dhëna.length - komandë_të_dhëna.Pozicioni) / 8) throw new Përkthimi_gabim("switch Madhësi GABIM"); }
                 for (int 순번 = 0; 순번 < njësi_COUNT; 순번++) {
-                    int VALUE = Komanda == 170 ? 아래 + 순번 : komandë_të_dhëna.네바이트(), vendmbërritje_VALUE = Pozicioni + komandë_të_dhëna.네바이트(); degë_Listë.add(vendmbërritje_VALUE);
+                    int VALUE = Komanda == 170 ? Poshtë + 순번 : komandë_të_dhëna.네바이트(), vendmbërritje_VALUE = Pozicioni + komandë_të_dhëna.네바이트(); degë_Listë.add(vendmbërritje_VALUE);
                     Collections.addAll(linjë,"cmpl $" + VALUE + ", %eax","je " + 표식 + "_b" + vendmbërritje_VALUE);
                 }
                 linjë.add("jmp " + 표식 + "_b" + vlerë_e_parazgjedhur);
@@ -508,10 +508,10 @@ public final class 기계어미리번역 {
         try {
             List<String> 자바명령 = new ArrayList<>(Arrays.asList("javac","-J-XX:-UsePerfData","--release","8","-encoding","UTF-8","-g:none","-proc:none","-implicit:none","-classpath",klasë_shteg.toString(),"-sourcepath",klasë_shteg.toString(),"-d",klasë_shteg.toString()));
             List<Path> 바이트코드 = new ArrayList<>(); int burim_COUNT = 0;
-            for (Path 입력 : 입력들) {
-                if (출력.toAbsolutePath().normalize().equals(입력.toAbsolutePath().normalize())) throw new Përkthimi_gabim("출력 파일과 입력이 같음");
-                if (입력.toString().endsWith(".java")) { 자바명령.add(입력.toString()); burim_COUNT++; }
-                else if (입력.toString().endsWith(".class")) 바이트코드.add(입력);
+            for (Path Hyrje : 입력들) {
+                if (출력.toAbsolutePath().normalize().equals(Hyrje.toAbsolutePath().normalize())) throw new Përkthimi_gabim("출력 파일과 입력이 같음");
+                if (Hyrje.toString().endsWith(".java")) { 자바명령.add(Hyrje.toString()); burim_COUNT++; }
+                else if (Hyrje.toString().endsWith(".class")) 바이트코드.add(Hyrje);
                 else throw new Përkthimi_gabim(".java 또는 .class만 Mbështetje_VALUE");
             }
             if (burim_COUNT > 0) zbatoj_vegël(자바명령);
@@ -535,9 +535,9 @@ public final class 기계어미리번역 {
             Files.writeString(Paths.get(출력 + ".s"),조립,StandardCharsets.UTF_8);
             List<String> simbol_të_dhëna = new ArrayList<>(), të_dhëna_burimore = new ArrayList<>();
             for (metoda_Referencë Referencë : CONVERT_VALUE.함수들.keySet()) simbol_të_dhëna.add(të_dhëna_varg(simbol("method",Referencë.부분들())) + ":" + të_dhëna_varg(Referencë.pronari_VALUE + "." + Referencë.Emër + Referencë.서술));
-            for (Path 입력 : 입력들) {
-                byte[] hash_skedar = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(입력)); StringBuilder Teksti = new StringBuilder(); for (byte VALUE : hash_skedar) Teksti.append(String.format(Locale.ROOT,"%02x",VALUE & 255));
-                të_dhëna_burimore.add(të_dhëna_varg(입력.toAbsolutePath().toString()) + ":" + të_dhëna_varg(Teksti.toString()));
+            for (Path Hyrje : 입력들) {
+                byte[] hash_skedar = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(Hyrje)); StringBuilder Teksti = new StringBuilder(); for (byte VALUE : hash_skedar) Teksti.append(String.format(Locale.ROOT,"%02x",VALUE & 255));
+                të_dhëna_burimore.add(të_dhëna_varg(Hyrje.toAbsolutePath().toString()) + ":" + të_dhëna_varg(Teksti.toString()));
             }
             Files.writeString(Paths.get(출력 + ".json"),"{\"target\":" + të_dhëna_varg(objektiv) + ",\"entry\":" + të_dhëna_varg(futje_p) + ",\"format\":\"ELF32 i386\",\"runtime_jvm\":false,\"symbols\":{" + String.join(",",simbol_të_dhëna) + "},\"sources\":{" + String.join(",",të_dhëna_burimore) + "}}\n",StandardCharsets.UTF_8);
         } finally {

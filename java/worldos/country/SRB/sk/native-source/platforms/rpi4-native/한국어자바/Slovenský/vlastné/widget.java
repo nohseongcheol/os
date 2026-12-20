@@ -1,6 +1,6 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 package Slovenský.vlastné;
-/** Slovenský 화면 구성요소를 만드는 편의 funkcia_VALUE. */
+/** Slovenský obrazovka 구성요소를 만드는 편의 funkcia_VALUE. */
 public final class widget {
     private widget() {}
     public static void 나중에실행(실행할일 úloha_Akcia) { udalosť_front.나중에실행(úloha_Akcia); }

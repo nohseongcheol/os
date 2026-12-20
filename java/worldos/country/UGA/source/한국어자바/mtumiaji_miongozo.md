@@ -4,16 +4,16 @@
 
 ## 1. 현재 제공하는 maktaba
 
-패키지는 `한국어.자바`, mfumo_endeshi 안의 JAR 경로는 `/opt/jkoros/lib/한국어자바.jar`다. **도우미 tabaka_thamani_55654bf1 5개, 공개 tuli_thamani mbinu_thamani 22개, 별도 GUI 프로그램인 eneokazi 1개**가 있다. JAR는 Java 11 이상을 대상으로 빌드하며 현재 ARM64 배포판에는 OpenJDK 25가 포함돼 있다.
+패키지는 `한국어.Java`, mfumo_endeshi 안의 JAR 경로는 `/opt/jkoros/lib/한국어자바.jar`다. **도우미 tabaka_thamani_55654bf1 5개, 공개 tuli_thamani mbinu_thamani 22개, 별도 GUI 프로그램인 eneokazi 1개**가 있다. JAR는 Java 11 이상을 대상으로 빌드하며 현재 ARM64 배포판에는 OpenJDK 25가 포함돼 있다.
 
 | tabaka_thamani_55654bf1 | mbinu_thamani 수 | 기능 | chanzo |
 |---|---:|---|---|
-| `faili` | 9 | UTF-8 텍스트·baiti_thamani faili, Saraka_thamani, ingizo_Orodha | [faili.java](chanzo/한국어/자바/faili.java) |
-| `문자` | 5 | UTF-8 변환, NFC kawaidisha_thamani, msimbo_thamani 포인트, tungo_thamani 경계 | [문자.java](chanzo/한국어/자바/문자.java) |
-| `통신` | 2 | HTTP(S) GET, TCP UNGANISHA | [통신.java](chanzo/한국어/자바/통신.java) |
-| `작업` | 4 | 스레드 tekeleza_amri·subiri_thamani, 고정 panga_ukubwa 작업 programu_droo_ya_programu | [작업.java](chanzo/한국어/자바/작업.java) |
-| `화면` | 2 | Swing 이벤트 Mchakato_thamani_ingizo 가닥에 작업 예약, dirisha 생성 | [화면.java](chanzo/한국어/자바/화면.java) |
-| `eneokazi` | ingizo_pointi `main` | Java chanzo hariri_thamani·Store_thamani·jenga_chanzo·tekeleza_amri | [eneokazi.java](chanzo/한국어/자바/eneokazi.java) |
+| `faili` | 9 | UTF-8 텍스트·baiti_thamani faili, Saraka_thamani, ingizo_Orodha | [faili.java](chanzo/한국어/Java/faili.java) |
+| `문자` | 5 | UTF-8 변환, NFC kawaidisha_thamani, msimbo_thamani 포인트, tungo_thamani mpaka | [문자.java](chanzo/한국어/Java/문자.java) |
+| `통신` | 2 | HTTP(S) GET, TCP UNGANISHA | [통신.java](chanzo/한국어/Java/통신.java) |
+| `작업` | 4 | 스레드 tekeleza_amri·subiri_thamani, 고정 panga_ukubwa 작업 programu_droo_ya_programu | [작업.java](chanzo/한국어/Java/작업.java) |
+| `화면` | 2 | Swing 이벤트 Mchakato_thamani_ingizo 가닥에 작업 예약, dirisha 생성 | [화면.java](chanzo/한국어/Java/화면.java) |
+| `eneokazi` | ingizo_pointi `main` | Java chanzo hariri_thamani·Store_thamani·jenga_chanzo·tekeleza_amri | [eneokazi.java](chanzo/한국어/Java/eneokazi.java) |
 
 표준 JDK 전체를 한국어로 번역한 라이브러리는 아니다. Java 키워드와 `String`, `Path`, `Socket`, `JFrame`, `IOException` 같은 표준 aina_ya_data·예외를 함께 사용한다. 이 도우미에 없는 기능은 OpenJDK의 표준 API 또는 별도 라이브러리로 구현한다. 예를 들어 HTTP POST, UDP, Swing kitufe·메뉴에는 각각 표준 Java API를 사용한다.
 
@@ -22,15 +22,15 @@
 게스트 운영체제의 작업 폴더에서 `사용예.java`를 작성한다.
 
 ```java
-import 한국어.자바.*;
+import 한국어.Java.*;
 import java.nio.file.Path;
 
 public class 사용예 {
     public static void main(String[] 인수) throws Exception {
         Path Saraka_thamani = faili.unda_Saraka(faili.njia("사용예자료"));
-        Path 문서 = Saraka_thamani.resolve("인사.txt");
-        faili.andika(문서, "한글 😀");
-        String maudhui_thamani = faili.읽기(문서);
+        Path Nyaraka = Saraka_thamani.resolve("인사.txt");
+        faili.andika(Nyaraka, "한글 😀");
+        String maudhui_thamani = faili.읽기(Nyaraka);
         System.out.println(maudhui_thamani);
         System.out.println(문자.코드포인트수(maudhui_thamani)); // 한, SMS, 공백, 😀 → 4
         Thread 일 = 작업.endesha("인사 작업", () -> System.out.println("작업 tekeleza_amri"));
@@ -51,15 +51,15 @@ mwenyeji 저장소에서는 다음처럼 jenga_mfumo·실행한다. mwenyeji 경
 ```sh
 cd /home/user/jkoros/한국어자바
 make
-javac -encoding UTF-8 -cp build/한국어자바.jar 예제/인사.java
-java -cp build/한국어자바.jar:예제 인사
+javac -encoding UTF-8 -cp build/한국어자바.jar mifano/인사.java
+java -cp build/한국어자바.jar:mifano 인사
 ```
 
 ## 3. 전체 도우미 API
 
 아래 메서드는 모두 `public static`이며, 객체를 만들지 않고 `faili.읽기(...)`처럼 호출한다. 표의 이름은 halisi_data chanzo_mti 및 JAR의 `javap -public` 결과와 대조했다. 선언된 검사 vighairi 외에도 잘못된 인수 등에 대한 표준 Java tekeleza_amri 시 예외가 발생할 수 있다.
 
-### faili: `한국어.자바.faili`
+### faili: `한국어.Java.faili`
 
 `Path`는 `java.nio.file.Path`, `List`는 `java.util.List`다.
 
@@ -77,7 +77,7 @@ java -cp build/한국어자바.jar:예제 인사
 
 `njia`, `있는가`를 제외한 위 메서드는 `IOException`을 선언한다. `andika`와 `andika_baiti_thamani`는 상위 폴더를 자동으로 만들거나 내용을 이어 쓰지 않는다. 필요한 폴더는 먼저 생성한다. 큰 파일은 전체 내용을 메모리에 담는 대신 표준 Java 스트림·mkondo_thamani API를 사용하는 방식으로 작성할 수 있다.
 
-### 문자: `한국어.자바.문자`
+### 문자: `한국어.Java.문자`
 
 | mbinu_thamani | 반환형 | Kitendo·sharti |
 |---|---|---|
@@ -89,7 +89,7 @@ java -cp build/한국어자바.jar:예제 인사
 
 `낱말`은 공백·문장부호 구간도 반환한다. 자연어 형태소 분석기나 공백을 제거한 Neno_thamani ingizo_Orodha API는 아니다. `kawaidisha_thamani`는 입력기나 Tafsiri_chanzo 기능이 아니다. msimbo_thamani 포인트 수 역시 사람이 보는 kibambo_thamani 수와 항상 같지는 않다. 여러 msimbo_thamani 포인트로 이루어진 결합 문자·가족 이모지 등을 구분해야 한다.
 
-### 통신: `한국어.자바.통신`
+### 통신: `한국어.Java.통신`
 
 | mbinu_thamani | 반환형 | Kitendo·sharti |
 |---|---|---|
@@ -110,23 +110,23 @@ System.out.println(jibu.body());
 
 위 조각은 mbinu_thamani 안에서 실행하며 별도로 해당 주소의 서버를 실행해야 한다. Java vighairi 처리가 필요하다.
 
-### 작업: `한국어.자바.작업`
+### 작업: `한국어.Java.작업`
 
 | mbinu_thamani | 반환형 | Kitendo·sharti |
 |---|---|---|
 | `endesha(String Jina, Runnable Kitendo)` | `Thread` | 이름을 지정한 스레드를 만들고 즉시 endesha |
 | `기다리기(Thread mtungo_thamani)` | `void` | 해당 스레드가 종료할 때까지 `join()` |
-| `쉬기(long 밀리초)` | `void` | 호출한 스레드를 pangia_thamani saa_thamani_4692cef5 동안 `sleep()` |
+| `쉬기(long millisekunde)` | `void` | 호출한 스레드를 pangia_thamani saa_thamani_4692cef5 동안 `sleep()` |
 | `작업대(int 가닥수)` | `ExecutorService` | 고정 panga_ukubwa 작업 programu_droo_ya_programu 생성. 가닥수는 양수 |
 
 `기다리기`, `쉬기`는 `InterruptedException`을 선언한다. 작업 실행기는 사용 후 `shutdown()`으로 종료하고 필요하면 `awaitTermination(...)`으로 완료를 기다린다. Swing 이벤트 Mchakato_thamani_ingizo 가닥에서 긴 작업이나 `기다리기`를 실행하면 화면이 멈출 수 있다.
 
-### 화면: `한국어.자바.화면`
+### 화면: `한국어.Java.화면`
 
 | mbinu_thamani | 반환형 | Kitendo·sharti |
 |---|---|---|
 | `나중에(Runnable Kitendo)` | `void` | Swing 이벤트 Mchakato_thamani_ingizo 가닥에 실행을 예약하고 반환 |
-| `dirisha(String dirisha_Kichwa, JComponent maudhui_thamani, int 너비, int 높이)` | `JFrame` | maudhui_thamani·크기를 지정한 창을 생성해 onyesha_thamani |
+| `dirisha(String dirisha_Kichwa, JComponent maudhui_thamani, int upana, int Urefu)` | `JFrame` | maudhui_thamani·크기를 지정한 창을 생성해 onyesha_thamani |
 
 `dirisha`을 Swing 이벤트 Mchakato_thamani_ingizo mtungo_thamani 밖에서 부르면 `IllegalStateException`이 발생한다. 그래픽 세션도 필요하다. QEMU에서는 VNC 데스크톱의 터미널에서 실행한다.
 
@@ -140,29 +140,29 @@ System.out.println(jibu.body());
 ### eneokazi: hariri_thamani·jenga_chanzo GUI
 
 ```sh
-java -cp /opt/jkoros/lib/한국어자바.jar 한국어.자바.eneokazi
+java -cp /opt/jkoros/lib/한국어자바.jar 한국어.Java.eneokazi
 ```
 
-`~/workspace`의 원문을 unda·저장하고, `javac`로 컴파일해 `java`로 실행한다. tekeleza_amri faili 만들기는 `jclassc --target openjdk` 경로를 사용한다. 작업마당은 개발용 프로그램이며 별도의 faili·문자 API 클래스가 아니다. 생성하는 tekeleza_amri faili 방식은 [컴파일러 설명](../compiler/OpenJDK-실행파일.md)을 따른다.
+`~/workspace`의 원문을 unda·저장하고, `javac`로 컴파일해 `java`로 실행한다. tekeleza_amri faili 만들기는 `jclassc --target openjdk` 경로를 사용한다. 작업마당은 개발용 프로그램이며 별도의 faili·문자 API 클래스가 아니다. 생성하는 tekeleza_amri faili 방식은 [컴파일러 Maelezo](../compiler/OpenJDK-실행파일.md)을 따른다.
 
 ## 4. Python과 C++에서 사용할 수 있는가?
 
 | mbinu_hali_tumizi | 현재 포함 hali_thamani | 호출 가능 dondoo |
 |---|---|---|
 | Java → 한국어 JAR | hali_ya_chaguo_msingi 포함 | 위 22개 메서드와 eneokazi |
-| Python → `java` mtoto_thamani 프로세스 | Python·Java hali_ya_chaguo_msingi 포함 | 작은 Java 진입점을 통해 호출하고 표준 출력·faili 등으로 결과 tuma_mbele_thamani |
+| Python → `java` mtoto_thamani 프로세스 | Python·Java hali_ya_chaguo_msingi 포함 | 작은 Java 진입점을 통해 호출하고 표준 출력·faili 등으로 tokeo tuma_mbele_thamani |
 | Python → JPype → JVM | JPype는 hali_ya_chaguo_msingi 배포에 없음 | 별도 sakinisha_thamani 후 Java tabaka_thamani_55654bf1·mbinu_thamani 호출 가능. 이 배포판의 ARM64/musl/Python 3.14 조합은 추가 hakikisha 필요 |
 | C++ → JNI → JVM | `g++`, JNI 헤더, `libjvm.so` 포함 | JVM을 생성하고 한국어 tabaka_thamani_55654bf1·메서드를 직접 호출할 수 있음 |
 | Python용 독립 한국어 maktaba | 현재 hali_ya_chaguo_msingi 제공 없음 | 필요하면 Python 표준 라이브러리를 감싸는 한국어 모듈을 별도로 작성 |
-| C/C++용 독립 한국어 maktaba | 자체 x86 `posix-kor`와 자체 ARM64 커널용 초기 RAM faili 연결이 별도로 존재 | 둘 다 이 Linux/OpenJDK 실행판의 libc 라이브러리는 아님 |
+| C/C++용 독립 한국어 maktaba | 자체 x86 `posix-kor`와 자체 ARM64 커널용 초기 RAM faili 연결이 별도로 존재 | wili 다 이 Linux/OpenJDK 실행판의 libc 라이브러리는 아님 |
 
 Python의 일반 `import`나 `ctypes.CDLL`로 JAR를 바로 읽을 수는 없다. C++의 `#include`나 일반 네이티브 링커만으로 Java 메서드를 연결할 수도 없다. JVM 프로세스 또는 JVM UNGANISHA 계층을 거쳐야 한다.
 
 ### Python: 추가 패키지 없이 호출
 
-tekeleza_amri 가능한 예제 원문은 [문자명령.java](예제/다른언어/문자명령.java), [파이썬호출.py](예제/다른언어/파이썬호출.py)다. Python이 Java 진입점을 실행하고 `문자.코드포인트수`의 namba_kamili 결과를 받는다. 인수 목록을 사용하며 sheli amri 문자열을 조립하지 않는다. `subprocess.run`의 프로세스 tekeleza_amri·toka_programu msimbo_thamani·출력 Mchakato_thamani_ingizo 방식은 [Python 공식 문서](https://docs.python.org/3/library/subprocess.html)를 따른다.
+tekeleza_amri 가능한 mifano 원문은 [문자명령.java](mifano/다른언어/문자명령.java), [파이썬호출.py](mifano/다른언어/파이썬호출.py)다. Python이 Java 진입점을 실행하고 `문자.코드포인트수`의 namba_kamili 결과를 받는다. 인수 목록을 사용하며 sheli amri 문자열을 조립하지 않는다. `subprocess.run`의 프로세스 tekeleza_amri·toka_programu msimbo_thamani·출력 Mchakato_thamani_ingizo 방식은 [Python 공식 Nyaraka](https://docs.python.org/3/library/subprocess.html)를 따른다.
 
-두 예제 파일을 게스트의 같은 폴더에 복사한 Nyuma_thamani 그 폴더에서 실행한다. 예제 faili 자체는 hali_ya_chaguo_msingi 시스템 이미지에 자동 설치돼 있지 않다.
+두 mifano 파일을 게스트의 같은 폴더에 복사한 Nyuma_thamani 그 폴더에서 실행한다. mifano faili 자체는 hali_ya_chaguo_msingi 시스템 이미지에 자동 설치돼 있지 않다.
 
 ```sh
 mkdir -p classes
@@ -170,13 +170,13 @@ javac -encoding UTF-8 -cp /opt/jkoros/lib/한국어자바.jar -d classes 문자�
 python3 파이썬호출.py --text '한글 😀'
 ```
 
-출력: `Python → 한국어.자바.문자.코드포인트수: 4`
+출력: `Python → 한국어.Java.문자.코드포인트수: 4`
 
-이 예제의 Python KITENDAKAZI_thamani `코드포인트수`는 이번 문서의 UNGANISHA 예제이며 기존에 설치된 Python 라이브러리는 아니다. 현재 예제는 호출할 때마다 JVM 프로세스를 시작한다. Java kipengee_thamani 자체를 Python으로 가져오는 방식은 아니며, 다른 메서드를 사용하려면 진입점의 인수·결과 형식을 확장한다.
+이 예제의 Python KITENDAKAZI_thamani `코드포인트수`는 이번 문서의 UNGANISHA 예제이며 기존에 설치된 Python 라이브러리는 아니다. 현재 예제는 호출할 때마다 JVM 프로세스를 시작한다. Java kipengee_thamani 자체를 Python으로 가져오는 방식은 아니며, 다른 메서드를 사용하려면 진입점의 인수·tokeo 형식을 확장한다.
 
 ### Python: JPype로 같은 프로세스에서 호출
 
-JPype를 별도 설치한 환경에서는 다음 형태로 연결할 수 있다. **아래는 uteuzi_thamani 가능한 UNGANISHA 방법이며, 현재 배포판에 JPype가 설치돼 있거나 tekeleza_amri 검증됐다는 뜻은 아니다.** JVM 시작과 `JClass`를 통한 tabaka_thamani_55654bf1 접근은 [JPype 공식 설명](https://jpype.readthedocs.io/en/latest/userguide.html)을 참고한다.
+JPype를 별도 설치한 환경에서는 Mbele 형태로 연결할 수 있다. **아래는 uteuzi_thamani 가능한 UNGANISHA 방법이며, 현재 배포판에 JPype가 설치돼 있거나 tekeleza_amri 검증됐다는 뜻은 아니다.** JVM 시작과 `JClass`를 통한 tabaka_thamani_55654bf1 접근은 [JPype 공식 Maelezo](https://jpype.readthedocs.io/en/latest/userguide.html)을 참고한다.
 
 ```python
 import jpype
@@ -185,20 +185,20 @@ jpype.startJVM(
     "/usr/lib/jvm/java-25-openjdk/lib/server/libjvm.so",
     classpath=["/opt/jkoros/lib/한국어자바.jar"])
 try:
-    문자 = jpype.JClass("한국어.자바.문자")
+    문자 = jpype.JClass("한국어.Java.문자")
     print(문자.코드포인트수(jpype.JString("한글 😀")))
 finally:
     jpype.shutdownJVM()
 ```
 
-Python·JVM·UNGANISHA 모듈의 CPU 아키텍처가 맞아야 한다. 이 실행판은 ARM64 + musl이므로 일반 x86_64/glibc용 바이너리를 그대로 설치하는 방식은 맞지 않는다. JPype sakinisha_thamani·패키지 빌드는 이번 문서 작업에서 수행하지 않았다.
+Python·JVM·UNGANISHA 모듈의 CPU 아키텍처가 맞아야 한다. 이 실행판은 ARM64 + musl이므로 일반 x86_64/glibc용 바이너리를 그대로 설치하는 방식은 맞지 않는다. JPype sakinisha_thamani·패키지 빌드는 이번 Nyaraka 작업에서 수행하지 않았다.
 
 ### C++: JNI로 직접 호출
 
-[자바호출.cpp](예제/다른언어/자바호출.cpp)는 halisi_data tekeleza_amri 가능한 예제다. JVM을 작업 스레드에서 생성하고 다음 메서드를 찾는다.
+[자바호출.cpp](mifano/다른언어/자바호출.cpp)는 halisi_data tekeleza_amri 가능한 예제다. JVM을 작업 스레드에서 생성하고 Mbele 메서드를 찾는다.
 
 ```cpp
-jclass type = env->FindClass("한국어/자바/문자");
+jclass type = env->FindClass("한국어/Java/문자");
 jmethodID method = env->GetStaticMethodID(
     type, "코드포인트수", "(Ljava/lang/String;)I");
 ```
@@ -215,15 +215,15 @@ g++ -std=c++11 -Wall -Wextra -pthread \
 ./자바호출 /opt/jkoros/lib/한국어자바.jar
 ```
 
-출력: `C++ → 한국어.자바.문자.코드포인트수: 4`
+출력: `C++ → 한국어.Java.문자.코드포인트수: 4`
 
 예제는 `한글 😀`을 UTF-16으로 만들어 `NewString`에 전달한다. `NewStringUTF`가 받는 modified UTF-8은 일반 UTF-8과 차이가 있으므로, 일반 UTF-8 이모지 바이트를 그대로 넘기는 예제로 작성하지 않았다. [JNI tungo_thamani umbiza_thamani](https://docs.oracle.com/en/java/javase/25/docs/specs/jni/types.html#modified-utf-8-strings)
 
-다른 한국어 메서드도 JNI 서명과 인수 자료형을 맞춰 호출할 수 있다. 예를 들어 `Path`를 받는 faili API는 먼저 `faili.njia`로 Java njia 객체를 얻어 전달한다. Swing 호출에는 그래픽 세션과 이벤트 Mchakato_thamani_ingizo mtungo_thamani 규칙도 그대로 적용된다. JNI는 Java 실행을 기계어로 대체하는 기능이 아니며 JVM이 계속 필요하다.
+다른 한국어 메서드도 JNI 서명과 인수 자료형을 맞춰 호출할 수 있다. 예를 들어 `Path`를 받는 faili API는 먼저 `faili.njia`로 Java njia 객체를 얻어 전달한다. Swing 호출에는 그래픽 세션과 이벤트 Mchakato_thamani_ingizo mtungo_thamani 규칙도 그대로 적용된다. JNI는 Java 실행을 기계어로 대체하는 기능이 아니며 JVM이 Endelea 필요하다.
 
 ### 기존 posix-kor와의 관계
 
-추가된 [자체 ARM64 UNGANISHA](../posix-kor/arm64-native/NISOME_eb81d7d9.md)은 C++에서 AOT Java 커널의 RAM faili API를 직접 호출하며, 별도 EL0 mtumiaji 라이브러리로 faili/UDP 루프백 SVC 호출도 제공한다. JNI를 사용하지 않는다. 이 문서의 ARM64 **Linux** 및 한국어 Java JAR와는 다른 tekeleza_amri 기반이며 자체 커널은 별도 제한형 Java 컴파일러/JVM과 MicroPython 1.24.1을 실행한다. MicroPython의 `import jkoros`로 Java kiini_thamani_0611a8a8 faili·UDP 루프백·사각형 호출이 가능하지만 이 문서의 JAR를 가져오는 기능은 아니다. 자체 커널의 전체 OpenJDK/JRE/CPython 이식은 아직 미완성이다.
+추가된 [자체 ARM64 UNGANISHA](../posix-kor/arm64-native/NISOME_eb81d7d9.md)은 C++에서 AOT Java 커널의 RAM faili API를 직접 호출하며, 별도 EL0 mtumiaji 라이브러리로 faili/UDP 루프백 SVC 호출도 제공한다. JNI를 사용하지 않는다. 이 문서의 ARM64 **Linux** 및 한국어 Java JAR와는 다른 tekeleza_amri 기반이며 자체 커널은 별도 제한형 Java 컴파일러/JVM과 MicroPython 1.24.1을 실행한다. MicroPython의 `import jkoros`로 Java kiini_thamani_0611a8a8 faili·UDP 루프백·mstatili 호출이 가능하지만 이 문서의 JAR를 가져오는 기능은 아니다. 자체 커널의 전체 OpenJDK/JRE/CPython 이식은 아직 미완성이다.
 
 [posix-kor](../posix-kor/NISOME_eb81d7d9.md)에는 `unda_faili`, `파일자료읽기`, `andika_faili_data`, `funga_faili`, `통신종단점만들기`, `자료전문보내기` 등의 한국어 C 별칭이 있다. 그러나 구현은 **자체 jkoros i386 커널의 `int 0x80` 호출 규약용**이다.
 
@@ -233,11 +233,11 @@ g++ -std=c++11 -Wall -Wextra -pthread \
 
 패키지 포함 여부는 [배포 패키지 ingizo_Orodha](../platforms/rpi4/dist/packages.lock.json) 및 jenga_mfumo 루트의 halisi_data 파일로 확인했다. JNI 헤더는 JDK의 `include/jni.h`, `include/linux/jni_md.h`, JVM 라이브러리는 `lib/server/libjvm.so`에 있다. 사용자가 이후 별도로 설치한 패키지는 이 hali_ya_chaguo_msingi 배포 목록과 다를 수 있다.
 
-이번에 **mwenyeji x86_64/OpenJDK 11에서** Python mtoto_thamani 프로세스 호출과 C++ JNI 직접 호출을 jenga_chanzo·실행해 각각 결과 4를 확인했다. JAR 공개 메서드도 소스와 대조했다. Python UNGANISHA 예제는 추가 패키지를 설치하지 않는다.
+이번에 **mwenyeji x86_64/OpenJDK 11에서** Python mtoto_thamani 프로세스 호출과 C++ JNI 직접 호출을 jenga_chanzo·실행해 각각 tokeo 4를 확인했다. JAR 공개 메서드도 소스와 대조했다. Python UNGANISHA 예제는 추가 패키지를 설치하지 않는다.
 
-문서의 Java 사용 예제도 jenga_chanzo·실행했고, 22개 메서드의 문서 포함 여부와 로컬 문서 링크를 확인했다. [예제 hakikisha batli_REKODI](build/다른언어/uhakikishi_ripoti.json)
+문서의 Java 사용 예제도 jenga_chanzo·실행했고, 22개 메서드의 Nyaraka 포함 여부와 로컬 Nyaraka 링크를 확인했다. [mifano hakikisha batli_REKODI](build/다른언어/uhakikishi_ripoti.json)
 
-기존 ARM64 QEMU에서는 Java의 faili·Msimbosare_thamani·스레드·HTTP 및 Swing 시험 결과가 있다. 이번 Python/C++ UNGANISHA 예제의 **ARM64 게스트 실행과 JPype 설치는 별도 검증하지 않았다.** 이미지와 tekeleza_amri 중인 mtumiaji 환경은 이 문서 작업에서 변경하지 않았다. [기존 mfumo_endeshi hakikisha batli_REKODI](../platforms/rpi4/VERIFICATION.md)
+기존 ARM64 QEMU에서는 Java의 faili·Msimbosare_thamani·스레드·HTTP 및 Swing Majaribio 결과가 있다. 이번 Python/C++ UNGANISHA 예제의 **ARM64 게스트 실행과 JPype 설치는 별도 검증하지 않았다.** 이미지와 tekeleza_amri 중인 mtumiaji 환경은 이 Nyaraka 작업에서 변경하지 않았다. [기존 mfumo_endeshi hakikisha batli_REKODI](../platforms/rpi4/VERIFICATION.md)
 
 호스트에서 Python 예제를 재현하려면:
 
@@ -246,9 +246,9 @@ cd /home/user/jkoros/한국어자바
 make
 mkdir -p build/다른언어
 javac -encoding UTF-8 --release 11 -cp build/한국어자바.jar \
-  -d build/다른언어 예제/다른언어/문자명령.java
-python3 예제/다른언어/파이썬호출.py \
+  -d build/다른언어 mifano/다른언어/문자명령.java
+python3 mifano/다른언어/파이썬호출.py \
   --jar build/한국어자바.jar --classes build/다른언어
 ```
 
-mwenyeji C++ 예제는 위 JNI jenga_chanzo 명령의 JDK 경로를 **mwenyeji JDK njia**로 바꾸고, chanzo `예제/다른언어/자바호출.cpp`와 JAR `build/한국어자바.jar`를 지정한다. ARM64 게스트 JDK의 헤더·maktaba 경로를 mwenyeji x86_64 링크 명령에 섞지 않는다.
+mwenyeji C++ 예제는 위 JNI jenga_chanzo 명령의 JDK 경로를 **mwenyeji JDK njia**로 바꾸고, chanzo `mifano/다른언어/자바호출.cpp`와 JAR `build/한국어자바.jar`를 지정한다. ARM64 게스트 JDK의 헤더·maktaba 경로를 mwenyeji x86_64 링크 명령에 섞지 않는다.

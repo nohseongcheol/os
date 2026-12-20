@@ -18,13 +18,13 @@ public final class Workspace {
     private final JTextField Percurso = new JTextField("Fonte.java", 26);
     private final JTextField Nomine = new JTextField("Fonte", 15);
     private final JTextField Argumentos = new JTextField(25);
-    private final Properties messages = new Properties();
+    private final Properties Messages_del_systema = new Properties();
     private final Path Directorio = Paths.get(System.getProperty("user.home"), "workspace");
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
-    private volatile Process process;
+    private volatile Process Processo;
 
     private String label(String Clave) {
-        return messages.getProperty(Clave, Clave);
+        return Messages_del_systema.getProperty(Clave, Clave);
     }
 
     private void append(String texto) {
@@ -51,7 +51,7 @@ public final class Workspace {
         } catch (Exception exception) { error(exception); }
     }
 
-    private boolean save() {
+    private boolean Salveguardar_modificationes() {
         try {
             Path file = Directorio.resolve(Percurso.getText()).normalize();
             Files.createDirectories(file.getParent());
@@ -62,19 +62,19 @@ public final class Workspace {
     }
 
     private int Executa(List<String> Commando) throws Exception {
-        process = new ProcessBuilder(Commando).directory(Directorio.toFile()).redirectErrorStream(true).start();
-        try (BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream(), StandardCharsets.UTF_8))) {
+        Processo = new ProcessBuilder(Commando).directory(Directorio.toFile()).redirectErrorStream(true).start();
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(Processo.getInputStream(), StandardCharsets.UTF_8))) {
             String rango;
             while ((rango = reader.readLine()) != null) append(rango + "\n");
         }
-        int result = process.waitFor();
-        process = null;
+        int result = Processo.waitFor();
+        Processo = null;
         append(label("result") + ": " + result + "\n");
         return result;
     }
 
     private void compile(boolean Exeque) {
-        if (!save()) return;
+        if (!Salveguardar_modificationes()) return;
         String file = Directorio.resolve(Percurso.getText()).toString();
         String Classe = Nomine.getText().trim();
         String texto = Argumentos.getText();
@@ -97,7 +97,7 @@ public final class Workspace {
     }
 
     private void Stoppa() {
-        Process current = process;
+        Process current = Processo;
         if (current != null) {
             current.descendants().forEach(ProcessHandle::destroyForcibly);
             current.destroyForcibly();
@@ -110,7 +110,7 @@ public final class Workspace {
         catch (Exception exception) { error(exception); }
     }
 
-    private void choose() {
+    private void Selige_un_file() {
         JFileChooser chooser = new JFileChooser(Directorio.toFile());
         if (chooser.showOpenDialog(window) == JFileChooser.APPROVE_OPTION) {
             Percurso.setText(chooser.getSelectedFile().getAbsolutePath());
@@ -120,7 +120,7 @@ public final class Workspace {
 
     private void initialize() {
         try (Reader reader = new InputStreamReader(Workspace.class.getResourceAsStream("/messages.properties"), StandardCharsets.UTF_8)) {
-            messages.load(reader);
+            Messages_del_systema.load(reader);
             Files.createDirectories(Directorio);
         } catch (Exception exception) { throw new IllegalStateException(exception); }
         window.setTitle(label("workspace") + " · WorldOS " + label("identity"));
@@ -139,17 +139,17 @@ public final class Workspace {
         file.add(new JLabel(label("file"))); file.add(Percurso);
         panel.add(file);
         JPanel Barra_de_Instrumento = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        button(Barra_de_Instrumento, "open", () -> choose());
-        button(Barra_de_Instrumento, "save", () -> save());
+        button(Barra_de_Instrumento, "open", () -> Selige_un_file());
+        button(Barra_de_Instrumento, "save", () -> Salveguardar_modificationes());
         button(Barra_de_Instrumento, "compile", () -> compile(false));
         button(Barra_de_Instrumento, "run", () -> compile(true));
         button(Barra_de_Instrumento, "stop", () -> Stoppa());
         button(Barra_de_Instrumento, "terminal", () -> terminal());
         panel.add(Barra_de_Instrumento);
-        JPanel settings = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        settings.add(new JLabel(label("class"))); settings.add(Nomine);
-        settings.add(new JLabel(label("arguments"))); settings.add(Argumentos);
-        panel.add(settings);
+        JPanel Configuration = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        Configuration.add(new JLabel(label("class"))); Configuration.add(Nomine);
+        Configuration.add(new JLabel(label("arguments"))); Configuration.add(Argumentos);
+        panel.add(Configuration);
         JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(Fonte), new JScrollPane(Exito));
         split.setResizeWeight(0.72);
         window.add(panel, BorderLayout.NORTH);

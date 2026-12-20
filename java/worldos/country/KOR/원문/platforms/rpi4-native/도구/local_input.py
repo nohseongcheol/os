@@ -1,90 +1,26 @@
-"""Edition-local UTF-8 input. No input daemon is required on the host.
+"""이전 입력 모듈·호출 이름의 호환 진입점."""
+from 언어입력 import 언어입력, 입력기만들기
 
-The editor receives logical Unicode text. Composition replaces only its own
-visible preedit; cursor movement, switching, and clicks commit that preedit.
-Tables are frozen from XKeyboardConfig / m17n-db with provenance and licenses.
-"""
-import json
-from pathlib import Path
-import unicodedata
+class 이전입력(언어입력):
+    def __init__(자신, *인수, **지정):
+        대응={'send':'보내기','profile':'설정'}
+        super().__init__(*인수, **{대응.get(항목,항목):값 for 항목,값 in 지정.items()})
 
+    def 글쇠넣기(자신, *인수, **지정):
+        대응={'key':'글쇠','altgr':'오른쪽보조'}
+        return super().글쇠넣기(*인수, **{대응.get(항목,항목):값 for 항목,값 in 지정.items()})
 
-class LocalInput:
-    def __init__(self, send, profile):
-        self.send = send
-        self.profile = profile
-        self.table = profile.get('map', {})
-        self.prefixes = {key[:n] for key in self.table for n in range(1, len(key) + 1)}
-        self.pending = ''
-        self.visible = ''
-        self.candidate = 0
-        self.accent = ''
+def 이전속성(이름):
+    return property(lambda 자신:getattr(자신,이름),lambda 자신,값:setattr(자신,이름,값))
 
-    def replace(self, value):
-        self.send(b'\x7f' * len(self.visible) + value.encode('utf-8'))
-        self.visible = value
+for 이전,현재 in {'send':'보내기','profile':'설정','table':'글자표','prefixes':'앞글자들','pending':'조합중','visible':'표시글','candidate':'후보번호','accent':'결합글자'}.items():
+    setattr(이전입력,이전,이전속성(현재))
+setattr(이전입력,'replace',언어입력.표시바꾸기)
+setattr(이전입력,'value',언어입력.조합값)
 
-    def 조합확정(self):
-        self.pending = self.visible = self.accent = ''
-        self.candidate = 0
+def 이전생성(*인수, **지정):
+    대응={'send':'보내기','directory':'기준폴더'}
+    결과=입력기만들기(*인수, **{대응.get(항목,항목):값 for 항목,값 in 지정.items()})
+    return 이전입력(결과.보내기,결과.설정) if isinstance(결과,언어입력) else 결과
 
-    def 앞글자지우기(self):
-        if self.accent:
-            self.accent = ''
-            return True
-        if not self.pending:
-            return False
-        self.pending = self.pending[:-1]
-        self.candidate = 0
-        self.replace(self.value())
-        return True
-
-    def value(self):
-        value = self.table.get(self.pending, self.pending)
-        if isinstance(value, list):
-            return value[self.candidate % len(value)]
-        return value
-
-    def 글쇠넣기(self, key, altgr=False):
-        mode = self.profile['kind']
-        if mode == 'keyboard':
-            value = self.profile.get('altgr' if altgr else 'map', {}).get(key, key)
-            if value.startswith('dead:'):
-                self.accent = chr(int(value[5:], 16))
-                return True
-            if self.accent:
-                value = unicodedata.normalize('NFC', value + self.accent)
-                self.accent = ''
-            self.send(value.encode('utf-8'))
-            return True
-        if key == ' ' and self.pending and isinstance(self.table.get(self.pending), list):
-            self.candidate += 1
-            self.replace(self.value())
-            return True
-        attempt = self.pending + key
-        if attempt in self.prefixes:
-            self.pending = attempt
-            self.candidate = 0
-            self.replace(self.value())
-            # Kana commit only at a leaf; Chinese candidates remain selectable.
-            if mode != 'candidates' and not any(k.startswith(attempt) and len(k) > len(attempt) for k in self.table):
-                self.조합확정()
-            return True
-        if mode == 'kana' and len(attempt) == 2 and attempt[0] == attempt[1] and key in 'bcdfghjkmprstvwxyz':
-            self.replace('っ')
-            self.조합확정()
-            return self.글쇠넣기(key)
-        self.조합확정()
-        if key in self.prefixes:
-            return self.글쇠넣기(key)
-        return False
-
-
-def create(send, directory):
-    path = Path(directory) / 'input.json'
-    profile = json.loads(path.read_text(encoding='utf-8'))
-    if profile['kind'] == 'hangul':
-        # This import is adapted when the edition's source names are generated.
-        from 한글입력 import 한글조합
-        return 한글조합(send)
-    return LocalInput(send, profile)
+globals().update({'LocalInput':이전입력,'create':이전생성})

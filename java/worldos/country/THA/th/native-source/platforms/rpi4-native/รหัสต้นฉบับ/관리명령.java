@@ -15,7 +15,7 @@ public final class 관리명령 {
         if (ดัชนี==10) return "ปิดเครื่อง";
         return "ช่วยเหลือ";
     }
-    static String 설명(int ดัชนี) {
+    static String คําอธิบาย(int ดัชนี) {
         if (ดัชนี==0) return "IPv4 settings: address, netmask, gateway";
         if (ดัชนี==1) return "IPv4 interface and route tools";
         if (ดัชนี==2) return "ICMP echo and round-trip time";

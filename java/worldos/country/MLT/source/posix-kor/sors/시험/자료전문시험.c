@@ -21,11 +21,11 @@ int main(int 인수개수, char **argument_Lista) {
     vverifika(BIND_ADDRESS(종단점, (struct sockaddr *)&lokali_ambitu, sizeof lokali_ambitu) == 0);
     vverifika(통신주소읽기(종단점, (struct sockaddr *)&lokali_ambitu, &tul_VALUE) == 0 && ntohs(lokali_ambitu.sin_port) >= 49152);
     vverifika(BIND_ADDRESS(종단점, (struct sockaddr *)&lokali_ambitu, sizeof lokali_ambitu) == -1 && errno == EINVAL);
-    int 둘째 = socket(AF_INET, SOCK_DGRAM, 0);
-    vverifika(bind(둘째, (struct sockaddr *)&lokali_ambitu, sizeof lokali_ambitu) == -1 && errno == EADDRINUSE);
-    vverifika(close(둘째) == 0);
-    둘째 = dup(종단점);
-    vverifika(close(종단점) == 0); 종단점 = 둘째;
+    int it_tieni = socket(AF_INET, SOCK_DGRAM, 0);
+    vverifika(bind(it_tieni, (struct sockaddr *)&lokali_ambitu, sizeof lokali_ambitu) == -1 && errno == EADDRINUSE);
+    vverifika(close(it_tieni) == 0);
+    it_tieni = dup(종단점);
+    vverifika(close(종단점) == 0); 종단점 = it_tieni;
     peer_VALUE.sin_family = AF_INET; peer_VALUE.sin_port = 망차례짧은수(접속번호);
     vverifika(analizza_netwerk_ADDRESS(AF_INET, "10.0.2.2", &peer_VALUE.sin_addr) == 1);
     struct timeval 대기 = {0, 200000};

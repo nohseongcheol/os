@@ -35,7 +35,7 @@ def ڕادان():
     جۆرەپیت_دەیتا = (기준 / 'vendor/terminal-font.bin').read_bytes()
     if len(جۆرەپیت_دەیتا) != 65616 * 32 or hashlib.sha256(جۆرەپیت_دەیتا).hexdigest() != جۆرەپیت_زانیاری['sha256']:
         raise SystemExit('터미널 جۆرەپیت_نرخ گۆڕینی_ئەندازە/SHA256 불일치')
-    دەرهێنان_خشتە = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.출력', 'jshell_input': '셸입출력.입력', 'java_task': 'کوورەک.작업', 'jfs_path_start': 'بیرگە_فایله_کان.گوزەر_دەستپێك',
+    دەرهێنان_خشتە = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.دەرخستە', 'jshell_input': '셸입출력.تێخستە', 'java_task': 'کوورەک.작업', 'jfs_path_start': 'بیرگە_فایله_کان.گوزەر_دەستپێك',
                'jfs_path_byte': 'بیرگە_فایله_کان.گوزەر_بایت', 'jfs_open': 'بیرگە_فایله_کان.کردنەوە',
                'jfs_read': 'بیرگە_فایله_کان.읽기', 'jfs_write': 'بیرگە_فایله_کان.ڕایت_کردن',
                'jfs_seek': 'بیرگە_فایله_کان.옮기기', 'jfs_close': 'بیرگە_فایله_کان.داخستن',
@@ -58,7 +58,7 @@ def ڕادان():
         if سیمبۆل_نرخ.startswith('jstream_') or سیمبۆل_نرخ.startswith('jnet_') and سیمبۆل_نرخ not in ('jnet_put', 'jnet_get'):
             دەرهێنان_خشتە[سیمبۆل_نرخ.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = دەرهێنان_خشتە.pop(سیمبۆل_نرخ)
     예제들 = ['public final class گورزە { public static void ئامادە_کردن_9ce364fc() {']
-    for گوزەر in sorted((기준 / '예제').iterdir()):
+    for گوزەر in sorted((기준 / 'نمونە').iterdir()):
         if گوزەر.is_file():
             예제들.append('명령해석기.ستاتیک_فایل(%s, %s);' %
                 (json.dumps(گوزەر.name), json.dumps(گوزەر.read_text(encoding='utf-8'), ensure_ascii=True)))

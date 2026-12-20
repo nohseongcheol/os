@@ -18,7 +18,7 @@ struct pk_sockaddr_in { uint16_t sin_family, sin_port; struct pk_in_addr sin_add
 enum сеть_константа {
     облако_Семья = 2, поток_сеть = 1, сокет_датаграмм = 2,
     поток_транспортный_протокол = 6, датаграмма_протокол = 17,
-    петлевой_адрес = 0x7f000001u, 모든접속주소 = 0, 다시시도오류 = 11
+    петлевой_адрес = 0x7f000001u, адресаВсехСоединений = 0, ОшибкаПовторнойПопытки = 11
 };
 typedef uint32_t сокет_АДРЕС_длина_ТИП;
 struct сокет_АДРЕС { uint16_t АДРЕС_Семья; unsigned char АДРЕС_данные[14]; };
@@ -43,24 +43,24 @@ intptr_t написать_датаграмма_данные(int участник
 intptr_t получить_датаграмма_данные(int участник, void *данные, size_t товар_СЧЁТ, int выделение_ЗНАЧЕН, struct сокет_АДРЕС *АДРЕС, сокет_АДРЕС_длина_ТИП *длина_ЗНАЧЕН);
 int чтение_сокет_АДРЕС(int участник, struct сокет_АДРЕС *АДРЕС, сокет_АДРЕС_длина_ТИП *длина_ЗНАЧЕН);
 int Connect_сеть(int участник, const struct сокет_АДРЕС *АДРЕС, сокет_АДРЕС_длина_ТИП длина_ЗНАЧЕН);
-int 통신연결기다리기(int участник, int Заждался_СЧЁТ);
+int дождатьсяСетевогоСоединения(int участник, int Заждался_СЧЁТ);
 int принять_сетевое_подключение(int участник, struct сокет_АДРЕС *АДРЕС, сокет_АДРЕС_длина_ТИП *длина_ЗНАЧЕН);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_connect(int файл_дескриптор, const struct pk_sockaddr *АДРЕС, pk_socklen_t длина_ЗНАЧЕН);
+int pk_listen(int файл_дескриптор, int Заждался_СЧЁТ);
+int pk_accept(int файл_дескриптор, struct pk_sockaddr *АДРЕС, pk_socklen_t *длина_ЗНАЧЕН);
+int pk_socket(int АДРЕС_Семья, int коммуникация_МОДА, int передать_протокол);
+int pk_bind(int файл_дескриптор, const struct pk_sockaddr *АДРЕС, pk_socklen_t длина_ЗНАЧЕН);
+intptr_t pk_sendto(int файл_дескриптор, const void *данные, size_t байт_СЧЁТ, int Настройки, const struct pk_sockaddr *АДРЕС, pk_socklen_t длина_ЗНАЧЕН);
+intptr_t pk_recvfrom(int файл_дескриптор, void *данные, size_t байт_СЧЁТ, int Настройки, struct pk_sockaddr *АДРЕС, pk_socklen_t *длина_ЗНАЧЕН);
+int pk_getsockname(int файл_дескриптор, struct pk_sockaddr *АДРЕС, pk_socklen_t *длина_ЗНАЧЕН);
 #ifdef __cplusplus
 }
 #endif
-static inline uint16_t 망차례짧은수(uint16_t ЗНАЧЕН) { return (uint16_t)((ЗНАЧЕН >> 8) | (ЗНАЧЕН << 8)); }
+static inline uint16_t короткоеЦелоеВСетевомПорядке(uint16_t ЗНАЧЕН) { return (uint16_t)((ЗНАЧЕН >> 8) | (ЗНАЧЕН << 8)); }
 static inline uint32_t сеть_целое_число(uint32_t ЗНАЧЕН) { return ((ЗНАЧЕН & 255u) << 24) | ((ЗНАЧЕН & 0xff00u) << 8) | ((ЗНАЧЕН >> 8) & 0xff00u) | (ЗНАЧЕН >> 24); }
-static inline uint16_t 장치차례짧은수(uint16_t ЗНАЧЕН) { return 망차례짧은수(ЗНАЧЕН); }
+static inline uint16_t короткоеЦелоеВПорядкеУстройства(uint16_t ЗНАЧЕН) { return короткоеЦелоеВСетевомПорядке(ЗНАЧЕН); }
 static inline uint32_t устройство_заказ_целое_число(uint32_t ЗНАЧЕН) { return сеть_целое_число(ЗНАЧЕН); }
-static inline uint16_t pk_htons(uint16_t x) { return 망차례짧은수(x); }
+static inline uint16_t pk_htons(uint16_t x) { return короткоеЦелоеВСетевомПорядке(x); }
 static inline uint32_t pk_htonl(uint32_t x) { return сеть_целое_число(x); }
 #endif

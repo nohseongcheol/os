@@ -55,7 +55,7 @@ def 만들기(args):
     from 컴파일러 import 컴파일오류
     output = Path(args.output).absolute()
     if ':' in str(output):
-        raise 컴파일오류('실행 파일 경로에는 Java 클래스 경로 구분자인 콜론(:)을 사용할 수 없음')
+        raise 컴파일오류('실행 Bhengkek 경로에는 Java 클래스 경로 구분자인 콜론(:)을 사용할 수 없음')
     if output.is_symlink():
         raise 컴파일오류('출력은 심볼릭 링크일 수 없음')
     inputs = [Path(p).resolve() for p in args.sources]
@@ -149,4 +149,4 @@ def 만들기(args):
             if old.exists():
                 old.rename(bundle)
             raise
-    print('OpenJDK 실행 파일 생성: {} (함께 이동: {})'.format(output, bundle))
+    print('OpenJDK 실행 Bhengkek 생성: {} (함께 이동: {})'.format(output, bundle))

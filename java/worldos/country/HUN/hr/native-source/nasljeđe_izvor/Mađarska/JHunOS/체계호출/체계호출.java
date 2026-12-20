@@ -7,9 +7,9 @@ import Mađarska.JHunOS.작업.Alat_za_zakazivanje;
 import Mađarska.JHunOS.datotečni_sustav.실행파일적재기;
 import Mađarska.JHunOS.datotečni_sustav.datotečni_sustav;
 import Mađarska.JHunOS.datotečni_sustav.Datoteka_informacija;
-import Mađarska.JHunOS.jezgra_sustava.하드웨어;
-import Mađarska.JHunOS.입력.입력관리자;
-import Mađarska.JHunOS.입력.입력사건;
+import Mađarska.JHunOS.jezgra_sustava.hardver;
+import Mađarska.JHunOS.Unos.입력관리자;
+import Mađarska.JHunOS.Unos.입력사건;
 
 /** engos POSIX 1단계 호출의 Java 관리 계층이다. */
 public final class 체계호출 {
@@ -22,10 +22,10 @@ public final class 체계호출 {
     private final dojaviti_Upravitelj 쪽관리;
     private final Alat_za_zakazivanje Alat_za_zakazivanje;
     private final 실행파일적재기 učitavač = new 실행파일적재기();
-    private final 하드웨어 uređaj_VALUE;
+    private final hardver uređaj_VALUE;
     private final 입력관리자 입력관리;
 
-    public 체계호출(datotečni_sustav datotečni_sustav, dojaviti_Upravitelj 쪽관리, Alat_za_zakazivanje Alat_za_zakazivanje, 하드웨어 uređaj_VALUE, 입력관리자 입력관리) {
+    public 체계호출(datotečni_sustav datotečni_sustav, dojaviti_Upravitelj 쪽관리, Alat_za_zakazivanje Alat_za_zakazivanje, hardver uređaj_VALUE, 입력관리자 입력관리) {
         this.datotečni_sustav = datotečni_sustav;
         this.쪽관리 = 쪽관리;
         this.Alat_za_zakazivanje = Alat_za_zakazivanje;
@@ -78,8 +78,8 @@ public final class 체계호출 {
         return redovno_Proces.파일서술자().Zatvori(서술자);
     }
 
-    public int pomicati_se_položaj(Proces_VALUE redovno_Proces, int 서술자, int 거리, int akcija_korijen) {
-        return redovno_Proces.파일서술자().pomicati_se_položaj(서술자, 거리, akcija_korijen);
+    public int pomicati_se_položaj(Proces_VALUE redovno_Proces, int 서술자, int udaljenost, int akcija_korijen) {
+        return redovno_Proces.파일서술자().pomicati_se_položaj(서술자, udaljenost, akcija_korijen);
     }
 
     public int 서술자복제(Proces_VALUE redovno_Proces, int 서술자) {

@@ -31,15 +31,15 @@ static struct assh_session_s *ceangal_e05f319b;
 static struct assh_channel_s *seanail_cur_a_steach;
 static int 듣는곳=-1,seise_VALUE=-1,인증됨,셸시작됨,àithne_TYPE,crìochnaich_cor=-1,닫을예정,tòiseachadh_mearachd,slige_A_feitheamh;
 static uintptr_t ceangal_TIME,재접속시각,닫는시각;
-static unsigned char 입력줄[8192],출력줄[65536];
+static unsigned char Loidhne_a_chuir_a_steach[8192],출력줄[65536];
 static unsigned 입력앞,입력수,출력앞,출력수,이전출력;
 static void 진단(const char *Word_SMS,unsigned VALUE) {
     while(*Word_SMS)보드글자쓰기(*Word_SMS++);
     char figear_VALUE[12];unsigned 수=0;do{figear_VALUE[수++]='0'+VALUE%10;VALUE/=10;}while(VALUE);
     while(수)보드글자쓰기(figear_VALUE[--수]);보드글자쓰기(10);
 }
-static assh_status_t Ullaich_cuimhne(void *dàta,void **ADDRESS,size_t atharraich_am_meud,enum assh_alloc_type_e 종류) {
-    (void)dàta;(void)종류;
+static assh_status_t Ullaich_cuimhne(void *dàta,void **ADDRESS,size_t atharraich_am_meud,enum assh_alloc_type_e clò) {
+    (void)dàta;(void)clò;
     if(!atharraich_am_meud){sgaoileadh_cian(*ADDRESS);*ADDRESS=0;return ASSH_OK;}
     void *새주소=원격재할당(*ADDRESS,atharraich_am_meud);
     if(!새주소)return ASSH_ERR_MEM;*ADDRESS=새주소;return ASSH_OK;
@@ -48,8 +48,8 @@ static assh_status_t 난수준비(struct assh_context_s *dàta,const struct assh
     (void)dàta;(void)sìol_VALUE;unsigned char 시험[32];int tomhas=원격난수(시험,sizeof(시험));memset(시험,0,sizeof(시험));
     return tomhas?ASSH_ERR_CRYPTO:ASSH_OK;
 }
-static assh_status_t 난수받기(struct assh_context_s *dàta,uint8_t *tomhas,size_t faid_VALUE,uint_fast8_t 종류) {
-    (void)dàta;(void)종류;if(faid_VALUE>65536)return ASSH_ERR_CRYPTO;
+static assh_status_t 난수받기(struct assh_context_s *dàta,uint8_t *tomhas,size_t faid_VALUE,uint_fast8_t clò) {
+    (void)dàta;(void)clò;if(faid_VALUE>65536)return ASSH_ERR_CRYPTO;
     return 원격난수(tomhas,faid_VALUE)?ASSH_ERR_CRYPTO:ASSH_OK;
 }
 static void 난수끝(struct assh_context_s *dàta){(void)dàta;}
@@ -61,11 +61,11 @@ static void dùin_ceangal(void) {
     입력앞=입력수=출력앞=출력수=이전출력=0;재접속시각=보드밀리초()+250;
 }
 int 원격입력넣기(const unsigned char *dàta,unsigned 수) {
-    if(수>sizeof(입력줄)-입력수)return -11;
-    for(unsigned 순번=0;순번<수;순번++)입력줄[(입력앞+입력수++)%sizeof(입력줄)]=dàta[순번];return 수;
+    if(수>sizeof(Loidhne_a_chuir_a_steach)-입력수)return -11;
+    for(unsigned 순번=0;순번<수;순번++)Loidhne_a_chuir_a_steach[(입력앞+입력수++)%sizeof(Loidhne_a_chuir_a_steach)]=dàta[순번];return 수;
 }
 int 원격입력(void) {
-    if(!입력수)return -1;int caractar_VALUE=입력줄[입력앞];입력앞=(입력앞+1)%sizeof(입력줄);입력수--;return caractar_VALUE;
+    if(!입력수)return -1;int caractar_VALUE=Loidhne_a_chuir_a_steach[입력앞];입력앞=(입력앞+1)%sizeof(Loidhne_a_chuir_a_steach);입력수--;return caractar_VALUE;
 }
 void 원격출력(unsigned char caractar_VALUE) {
     if(!셸시작됨||닫을예정)return;
@@ -100,8 +100,8 @@ static int Ullaich_slige(void) {
     int tomhas=망주소묶기(port_VALUE,0,22);if(!tomhas)tomhas=연결기다리기(port_VALUE);
     if(tomhas<0){dùin_lìonra(port_VALUE);return tomhas;}듣는곳=port_VALUE;return 0;
 }
-uintptr_t bòrd_co_sheisean(uintptr_t 종류,uintptr_t Gnìomh) {
-    if(종류==1)return(uint32_t)smachd_cian_taisbean(Gnìomh);
+uintptr_t bòrd_co_sheisean(uintptr_t clò,uintptr_t Gnìomh) {
+    if(clò==1)return(uint32_t)smachd_cian_taisbean(Gnìomh);
     if(Gnìomh==0){dùin_ceangal();if(듣는곳>=0)dùin_lìonra(듣는곳);듣는곳=-1;return 0;}
     if(Gnìomh==1){tòiseachadh_mearachd=Ullaich_slige();return(uint32_t)tòiseachadh_mearachd;}
     return(uint32_t)(듣는곳>=0?1:tòiseachadh_mearachd);
@@ -137,7 +137,7 @@ static void 요청처리(struct assh_event_request_s *tachartas) {
         for(unsigned 순번=0;순번<faid_VALUE;순번++)if(!àithne[순번])return;
         àithne_TYPE=1;
     }else if(!같은말(&tachartas->type,"shell")||tachartas->rq_data.size)return;
-    if(sizeof(입력줄)-입력수<faid_VALUE+2)return;
+    if(sizeof(Loidhne_a_chuir_a_steach)-입력수<faid_VALUE+2)return;
     const unsigned char 지움=21,끝=13;
     원격입력넣기(&지움,1);if(faid_VALUE)원격입력넣기(àithne,faid_VALUE);원격입력넣기(&끝,1);
     셸시작됨=1;tachartas->reply=ASSH_CONNECTION_REPLY_SUCCESS;
@@ -203,7 +203,7 @@ void 원격살피기(void) {
         case ASSH_EVENT_CHANNEL_DATA: {
             struct assh_event_channel_data_s *dàta=&tachartas.connection.channel_data;
             if(!셸시작됨||dàta->ch!=seanail_cur_a_steach||dàta->ext){끊기=1;break;}
-            unsigned 수=dàta->data.size;if(수>sizeof(입력줄)-입력수)수=sizeof(입력줄)-입력수;
+            unsigned 수=dàta->data.size;if(수>sizeof(Loidhne_a_chuir_a_steach)-입력수)수=sizeof(Loidhne_a_chuir_a_steach)-입력수;
             for(unsigned 순번=0;순번<수;순번++)if(dàta->data.data[순번]==4){crìochnaich_cor=0;수=순번;dàta->transferred=dàta->data.size;break;}
             원격입력넣기(dàta->data.data,수);if(!dàta->transferred)dàta->transferred=수;
             if(!수&&crìochnaich_cor<0)쉬기=1;

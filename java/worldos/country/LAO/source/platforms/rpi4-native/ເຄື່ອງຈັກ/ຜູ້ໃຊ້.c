@@ -36,7 +36,7 @@ extern int ຜູ້ໃຊ້_ປ້ອນ_ເຂົ້າ(uintptr_t ເຂົ�
 extern void 사용자복귀(void);
 extern void 커널중단(const char *) __attribute__((noreturn));
 static uint64_t ເລກຮາກ_ອີເມວ[512] __attribute__((aligned(4096)));
-static uint64_t 가운데[4][512] __attribute__((aligned(4096)));
+static uint64_t ກາງ[4][512] __attribute__((aligned(4096)));
 static uint64_t ຫນ້າ_ລາຍຊື່[사용자쪽수] __attribute__((aligned(4096)));
 static uint8_t ການອະນຸຍາດ_ລາຍຊື່[사용자쪽수];
 static int ວ່າງ, ຟາຍ_ລາຍຊື່[16], 리눅스규약;
@@ -101,22 +101,22 @@ static void 시간제한멈춤(void) {
     __asm__ volatile("dsb sy" ::: "memory");
 }
 static void 시간제한시작(void) {
-    uint64_t 간격 = 진동수 * 2, ເປີດ = 1;
-    마감시각 = ໂມງ_ຄ່າ() + 간격;
-    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(간격), "r"(ເປີດ) : "memory");
+    uint64_t ການເວັ້ນວ່າງ = 진동수 * 2, ເປີດ = 1;
+    마감시각 = ໂມງ_ຄ່າ() + ການເວັ້ນວ່າງ;
+    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(ການເວັ້ນວ່າງ), "r"(ເປີດ) : "memory");
 }
 void 사용자체계준비(void) {
     for (unsigned ຂໍ້ມູນ_ບລັອກ = 0; ຂໍ້ມູນ_ບລັອກ < 4; ຂໍ້ມູນ_ບລັອກ++) {
-        ເລກຮາກ_ອີເມວ[ຂໍ້ມູນ_ບລັອກ] = (uintptr_t)가운데[ຂໍ້ມູນ_ບລັອກ] | 3;
+        ເລກຮາກ_ອີເມວ[ຂໍ້ມູນ_ບລັອກ] = (uintptr_t)ກາງ[ຂໍ້ມູນ_ບລັອກ] | 3;
         for (unsigned 순번 = 0; 순번 < 512; 순번++) {
             uintptr_t ອີເມວ = ((uintptr_t)ຂໍ້ມູນ_ບລັອກ << 30) | ((uintptr_t)순번 << 21);
-            가운데[ຂໍ້ມູນ_ບລັອກ][순번] = ອີເມວ | 1 | 접근표시 | ຜູ້ໃຊ້_ບໍ່_ປະ_ຕິ_ບັດ;
-            if (ອີເມວ >= 0xfc000000ul) 가운데[ຂໍ້ມູນ_ບລັອກ][순번] |= ບໍ່_ປະ_ຕິ_ບັດ_ການອະນຸຍາດ; // Device-nGnRnE
-            else 가운데[ຂໍ້ມູນ_ບລັອກ][순번] |= 보통기억; // Normal, non-cacheable
+            ກາງ[ຂໍ້ມູນ_ບລັອກ][순번] = ອີເມວ | 1 | 접근표시 | ຜູ້ໃຊ້_ບໍ່_ປະ_ຕິ_ບັດ;
+            if (ອີເມວ >= 0xfc000000ul) ກາງ[ຂໍ້ມູນ_ບລັອກ][순번] |= ບໍ່_ປະ_ຕິ_ບັດ_ການອະນຸຍາດ; // Device-nGnRnE
+            else ກາງ[ຂໍ້ມູນ_ບລັອກ][순번] |= 보통기억; // Normal, non-cacheable
         }
     }
     for (unsigned 둘째값 = 0; 둘째값 < 사용자쪽수 / 512; 둘째값++)
-        가운데[0][(사용자바탕 >> 21) + 둘째값] = (uintptr_t)(ຫນ້າ_ລາຍຊື່ + 둘째값 * 512) | 3;
+        ກາງ[0][(사용자바탕 >> 21) + 둘째값] = (uintptr_t)(ຫນ້າ_ລາຍຊື່ + 둘째값 * 512) | 3;
     for (unsigned 순번 = 0; 순번 < 사용자쪽수; 순번++) ຫນ້າ_ລາຍຊື່[순번] = (사용자바탕 + 순번 * ຂະ_ຫນາດ_ຫນ້າ) | ແກນກາງ_ຫນ້າ;
     uint64_t ຄວາມຈໍາ_ຄຸນສົມບັດ_ລົງທະບຽນ = 0x4400, ອີເມວ_ການແປພາສາ_ຄວບຄຸມ = 32 | (3ul << 12) | (1ul << 23), 체계제어저장값;
     __asm__ volatile("dsb sy; msr mair_el1, %0; msr tcr_el1, %1; msr ttbr0_el1, %2; msr ttbr1_el1, xzr; isb"
@@ -363,7 +363,7 @@ static intptr_t 자체체계호출(ຜູ້ໃຊ້_ກອບ *ຟາຍ_ເ�
         ມາດຕະການ=(int32_t)보드글자읽기();
         if(ມາດຕະການ==-4096)return ມາດຕະການ;
         시간제한시작();return ມາດຕະການ<0?-11:ມາດຕະການ;
-    case 17: { // 유한한 협력 ລໍຖ້າ_ຄ່າ: 통신 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
+    case 17: { // 유한한 협력 ລໍຖ້າ_ຄ່າ: ການຕິດຕໍ່ 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
         if (첫째값 > 100) return -22;
         uint64_t ຈົບ_ເວລາ = ໂມງ_ຄ່າ() + 진동수 * 첫째값 / 1000;
         do { 통신망살피기(); 파일전송살피기(); __asm__ volatile("yield"); } while (ໂມງ_ຄ່າ() < ຈົບ_ເວລາ);
@@ -384,7 +384,7 @@ static intptr_t 자체체계호출(ຜູ້ໃຊ້_ກອບ *ຟາຍ_ເ�
     case 21:
         if(ຈຸດ_ລະ_ຫັດ>127)return -22;if(!사용자범위(둘째값,ຈຸດ_ລະ_ຫັດ*sizeof(uint32_t),0))return -14;
         return 화면글(ເຈົ້າຂອງ_ວັດ_ຖຸ,첫째값,(const uint32_t *)둘째값,ຈຸດ_ລະ_ຫັດ);
-    case 22: // 화면 ຂະ_ຫນາດ ຄິວຣີ_ຄ່າ: 0=너비, 1=높이. 사용자에게 주소를 노출하지 않는다.
+    case 22: // ຫນ້າຈໍ ຂະ_ຫນາດ ຄິວຣີ_ຄ່າ: 0=ຄວາມກວ້າງ, 1=ຄວາມສຸງ. 사용자에게 주소를 노출하지 않는다.
         if (첫째값 > 1) return -22;
         if (!보드화면기억공간()) return -19;
         return 첫째값 == 0 ? 보드화면너비() : 보드화면높이();
@@ -446,7 +446,7 @@ static intptr_t 자체체계호출(ຜູ້ໃຊ້_ກອບ *ຟາຍ_ເ�
 }
 #include "리눅스호환.inc"
 static intptr_t 체계호출(ຜູ້ໃຊ້_ກອບ *ຟາຍ_ເຂົ້າໃນ) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(ຟາຍ_ເຂົ້າໃນ) : 자체체계호출(ຟາຍ_ເຂົ້າໃນ);
 }
 static void 커널돌아가기(ຜູ້ໃຊ້_ກອບ *ຟາຍ_ເຂົ້າໃນ, int ມາດຕະການ) {
@@ -581,3 +581,14 @@ uintptr_t ກະດານ_ຜູ້ໃຊ້_ຮັບ_ຮອງ(void) {
         if (사용자실행파일검사(잘못된실행항목들[순번].ຂໍ້ມູນ, 잘못된실행항목들[순번].ຂະ_ຫນາດ) != 사용자실행파일오류) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(ກະດານ_ຕົວຄວບຄຸມຜູ້ໃຊ້) board_user_control __attribute__((alias("ກະດານ_ຕົວຄວບຄຸມຜູ້ໃຊ້")));
+extern __typeof__(ກະດານ_ຜູ້ໃຊ້_ຟາຍ) board_user_file __attribute__((alias("ກະດານ_ຜູ້ໃຊ້_ຟາຍ")));
+extern __typeof__(ກະດານ_ຜູ້ໃຊ້_ຮັບ_ຮອງ) board_user_validate __attribute__((alias("ກະດານ_ຜູ້ໃຊ້_ຮັບ_ຮອງ")));
+extern __typeof__(ກະດານ_ຜູ້ໃຊ້_ແລ່ນ) board_user_run __attribute__((alias("ກະດານ_ຜູ້ໃຊ້_ແລ່ນ")));
+extern __typeof__(ຜູ້ໃຊ້_ຂໍ້ຍົກເວັ້ນ) user_exception __attribute__((alias("ຜູ້ໃຊ້_ຂໍ້ຍົກເວັ້ນ")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

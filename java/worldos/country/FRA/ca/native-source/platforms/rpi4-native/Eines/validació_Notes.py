@@ -11,10 +11,10 @@ import zipfile
 Project_rel = Path(__file__).resolve().parents[1]
 
 def hash_arxiu(Camí):
-    계산 = hashlib.sha256()
+    càlcul = hashlib.sha256()
     with Camí.open('rb') as Fitxer:
-        for dades in iter(lambda: Fitxer.read(1048576), b''): 계산.update(dades)
-    return 계산.hexdigest()
+        for dades in iter(lambda: Fitxer.read(1048576), b''): càlcul.update(dades)
+    return càlcul.hexdigest()
 
 def Executa_2():
     validació_camí = Project_rel/'build/verification'
@@ -24,7 +24,7 @@ def Executa_2():
         상대경로 = 'report.json' if Nom == 'boot' else Nom+'/report.json'
         dades = json.loads((validació_camí/상대경로).read_text())
         if not dades.get('passed') or dades.get('kernel_sha256') != nucli_hash:
-            raise SystemExit('현재 커널에 대한 성공 기록이 필요합니다: '+상대경로)
+            raise SystemExit('현재 커널에 대한 succés 기록이 필요합니다: '+상대경로)
         기록들[Nom] = {'passed': True, 'report': 상대경로}
     xec_nom = json.loads((validació_camí/'naming/report.json').read_text())
     if not xec_nom['passed'] or not xec_nom['c_semantic_checked']: raise SystemExit('C 선언을 포함한 명명 검사 필요')
@@ -49,21 +49,21 @@ def Executa_2():
     if sorted(xec_canviar_la_mida['resolutions']) != [[640,480],[1920,1080]]:
         raise SystemExit('두 해상도의 모서리 Mida 조절 시험 필요')
     if not 예제검사.get('swing_example_korean_input_button_label_and_close') or 예제검사['examples_executed'] != 13:
-        raise SystemExit('Català Swing 창을 포함한 예제 13개 시험 필요')
+        raise SystemExit('Català Swing 창을 포함한 exemple 13개 시험 필요')
     if sorted(xec_resolució['resolutions']) != [[640,480], [1280,720], [1920,1080]]:
         raise SystemExit('640×480, 1280×720, 1920×1080 real_dades 화면 시험 필요')
     if 자바검사['korean_library_sha256'] != hash_arxiu(Project_rel/'dist/jkoros-native-korean.jar'):
-        raise SystemExit('자바 시험 ENRERE_VALOR 라이브러리가 바뀌었습니다.')
+        raise SystemExit('Java 시험 ENRERE_VALOR 라이브러리가 바뀌었습니다.')
     for Nom in ('한국어통신시험','한국어예외시험'):
         if not any(introducció_VALOR['name']==Nom and introducció_VALOR.get('openjdk_output_equal') for introducció_VALOR in 자바검사['tests']):
             raise SystemExit('OpenJDK 대조 시험 필요: '+Nom)
     excepció_Llista = sorted(Camí.stem for Camí in (Project_rel/'한국어자바/Català/propi').glob('*excepció.java'))
     excepció_LOG = (validació_camí/'jvm/한국어예외시험.log').read_text().replace('\r\n','\n')
     for Nom in excepció_Llista:
-        if '\n'+Nom+'\n' not in excepció_LOG: raise SystemExit('excepció generar·잡기·설명 시험 필요: '+Nom)
+        if '\n'+Nom+'\n' not in excepció_LOG: raise SystemExit('excepció generar·잡기·Descripció 시험 필요: '+Nom)
     명세 = json.loads((Project_rel/'dist/manifest.json').read_text())
     if 명세['image_sha256'] != hash_arxiu(Project_rel/'dist/jkoros-native-rpi4.img'):
-        raise SystemExit('배포 IMATGE_VALOR hash_arxiu 불일치')
+        raise SystemExit('Distribució IMATGE_VALOR hash_arxiu 불일치')
     with zipfile.ZipFile(str(Project_rel/'dist/jkoros-native-rpi4-boot.zip')) as paquet:
         if hashlib.sha256(paquet.read('kernel8.img')).hexdigest() != nucli_hash:
             raise SystemExit('부팅 ZIP nucli_VALOR 불일치')

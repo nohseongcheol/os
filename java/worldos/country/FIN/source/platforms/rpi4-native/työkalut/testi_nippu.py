@@ -69,7 +69,7 @@ def Suorita_2():
     laitteisto_LOG = json.loads((Tallennus_polku/'micropython-bisect==3.3.3.json').read_text())
     assert laitteisto_LOG['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for Nimi, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,SEKUNNIT_operandi):\n return 가+SEKUNNIT_operandi\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import plusmerkki\n', '검증꾸러미/계산.py': 'def plusmerkki(가,SEKUNNIT_operandi):\n return 가+SEKUNNIT_operandi\n'}),
             ('jkoros-space', {'space%d.py' % numero: 'ARVO=1\n' for numero in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         data = testi_valintakiekko(Nimi, 파일들)
@@ -92,9 +92,9 @@ def Suorita_2():
             if time.monotonic() > 끝 or Prosessi.poll() is not None:
                 raise AssertionError('게스트 palaute 없음: '+Sisältö_ARVO.decode('utf-8','replace'))
             for merkintä_ARVO_962f286b, _ in valitsin_a916db4e.select(.1):
-                조각 = merkintä_ARVO_962f286b.fileobj.read(4096)
-                Sisältö_ARVO.extend(조각)
-                transkriptio.extend(조각)
+                fragmentti = merkintä_ARVO_962f286b.fileobj.read(4096)
+                Sisältö_ARVO.extend(fragmentti)
+                transkriptio.extend(fragmentti)
         return Sisältö_ARVO.decode('utf-8', 'replace').replace('\r\n','\n')
     def liittymä(komento, näyttää_ARVO=b'jkoros-native> '):
         Prosessi.stdin.write(komento.encode()+b'\n')
@@ -120,7 +120,7 @@ def Suorita_2():
         Suorita_komento('python -m pip list', 'micropython-bisect 3.3.3')
         Suorita_komento('pip install micropython-bisect==3.3.3 --port '+str(portin_numero), '이미 설치됨:')
         Suorita_komento('pip install jkoros-fixture==1.0 --port '+str(portin_numero), 'asentaa_ARVO 완료: jkoros-fixture')
-        Suorita_komento('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        Suorita_komento('python -c \'from 검증꾸러미 import plusmerkki; print(plusmerkki(20,22))\'', '\n42\n')
         Suorita_komento('pip install jkoros-syntax==1.0 --port '+str(portin_numero), 'nippu VIRHE:', 1)
         Suorita_komento('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 VIRHE 보존")\'', '구문 VIRHE 보존')
         Upload_Files('공간시험.py', (aloite_juuri/'testit/PYTHON/nippu_nimitila_testi.py').read_bytes())

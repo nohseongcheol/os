@@ -36,7 +36,7 @@ extern int ተጠቃሚ_አስገባ(uintptr_t ምዝግብ_ቦታ, uintptr_t �
 extern void 사용자복귀(void);
 extern void 커널중단(const char *) __attribute__((noreturn));
 static uint64_t ስር_አድራሻ[512] __attribute__((aligned(4096)));
-static uint64_t 가운데[4][512] __attribute__((aligned(4096)));
+static uint64_t መሀከል[4][512] __attribute__((aligned(4096)));
 static uint64_t ገጽ_ዝርዝር[사용자쪽수] __attribute__((aligned(4096)));
 static uint8_t ፈቃዶች_ዝርዝር[사용자쪽수];
 static int ንቁ, ፋይል_ዝርዝር[16], 리눅스규약;
@@ -101,22 +101,22 @@ static void 시간제한멈춤(void) {
     __asm__ volatile("dsb sy" ::: "memory");
 }
 static void 시간제한시작(void) {
-    uint64_t 간격 = 진동수 * 2, አብራ = 1;
-    마감시각 = ሰዓት_እሴት() + 간격;
-    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(간격), "r"(አብራ) : "memory");
+    uint64_t ክፍተት = 진동수 * 2, አብራ = 1;
+    마감시각 = ሰዓት_እሴት() + ክፍተት;
+    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(ክፍተት), "r"(አብራ) : "memory");
 }
 void 사용자체계준비(void) {
     for (unsigned ውሂብ_አግድ = 0; ውሂብ_አግድ < 4; ውሂብ_አግድ++) {
-        ስር_አድራሻ[ውሂብ_አግድ] = (uintptr_t)가운데[ውሂብ_አግድ] | 3;
+        ስር_አድራሻ[ውሂብ_አግድ] = (uintptr_t)መሀከል[ውሂብ_አግድ] | 3;
         for (unsigned 순번 = 0; 순번 < 512; 순번++) {
             uintptr_t አድራሻ = ((uintptr_t)ውሂብ_አግድ << 30) | ((uintptr_t)순번 << 21);
-            가운데[ውሂብ_አግድ][순번] = አድራሻ | 1 | 접근표시 | ተጠቃሚ_አይደለም_ፈጽም;
-            if (አድራሻ >= 0xfc000000ul) 가운데[ውሂብ_አግድ][순번] |= አይደለም_ፈጽም_ፈቃድ; // Device-nGnRnE
-            else 가운데[ውሂብ_አግድ][순번] |= 보통기억; // Normal, non-cacheable
+            መሀከል[ውሂብ_አግድ][순번] = አድራሻ | 1 | 접근표시 | ተጠቃሚ_አይደለም_ፈጽም;
+            if (አድራሻ >= 0xfc000000ul) መሀከል[ውሂብ_አግድ][순번] |= አይደለም_ፈጽም_ፈቃድ; // Device-nGnRnE
+            else መሀከል[ውሂብ_አግድ][순번] |= 보통기억; // Normal, non-cacheable
         }
     }
     for (unsigned 둘째값 = 0; 둘째값 < 사용자쪽수 / 512; 둘째값++)
-        가운데[0][(사용자바탕 >> 21) + 둘째값] = (uintptr_t)(ገጽ_ዝርዝር + 둘째값 * 512) | 3;
+        መሀከል[0][(사용자바탕 >> 21) + 둘째값] = (uintptr_t)(ገጽ_ዝርዝር + 둘째값 * 512) | 3;
     for (unsigned 순번 = 0; 순번 < 사용자쪽수; 순번++) ገጽ_ዝርዝር[순번] = (사용자바탕 + 순번 * የገጽ_መጠን) | ዓንኳር_ገጽ;
     uint64_t ማስቀመጫ_ዓይነታ_መዝግብ = 0x4400, አድራሻ_ትርጉም_ቁጥጥር = 32 | (3ul << 12) | (1ul << 23), 체계제어저장값;
     __asm__ volatile("dsb sy; msr mair_el1, %0; msr tcr_el1, %1; msr ttbr0_el1, %2; msr ttbr1_el1, xzr; isb"
@@ -139,7 +139,7 @@ void 사용자체계준비(void) {
     ማሽን_መዝግብ(ማቋረጥ_ፕሮሰሰር_በይነገጽ + 4) = 0xff;
     ማሽን_መዝግብ(ማቋረጥ_ፕሮሰሰር_በይነገጽ + 8) = 0;
     // Security 확장이 없는 GICv2는 Secure 뷰로 보인다. Group1 enable과
-    // AckCtl을 함께 설정해야 IRQ 30을 IAR에서 정상 확인할 수 있다.
+    // AckCtl을 함께 설정해야 IRQ 30을 IAR에서 정상 확인할 ቁጥር 있다.
     int መድህን = (ማሽን_መዝግብ(ማቋረጥ_አከፋፋይ + 4) & (1u << 10)) != 0;
     ማሽን_መዝግብ(ማቋረጥ_አከፋፋይ) = መድህን ? 1 : 3;
     ማሽን_መዝግብ(ማቋረጥ_ፕሮሰሰር_በይነገጽ) = መድህን ? 1 : 7;
@@ -147,7 +147,7 @@ void 사용자체계준비(void) {
 }
 
 typedef struct {
-    unsigned char 형식식별[16]; uint16_t ተይብ_ምድብ, ማሽን_ተይብ; uint32_t 판번호;
+    unsigned char 형식식별[16]; uint16_t ተይብ_ምድብ, ማሽን_ተይብ; uint32_t ዝርያ;
     uint64_t ምዝግብ_ቦታ, ፕሮግራም_ርእስ_ዝንፍ, ክፍል_ርእስ_ዝንፍ; uint32_t ውቅረት_የበስተጀርባ_ብልህ_የማስተላለፍ_አገልግሎት;
     uint16_t 실행머리크기, ፕሮግራም_ርእስ_ምዝግብ_መጠን_ቀይር, 프로그램머리개수, ክፍል_ርእስ_ምዝግብ_መጠን_ቀይር, 구역머리개수, ክፍል_ስም_ሰንጠረዥ_መረጃ_ጠቆመ;
 } 실행파일머리;
@@ -167,9 +167,9 @@ static int 부가정보검사(const unsigned char *ውሂብ_በቦታ_አስቀ
         const unsigned char ስም[] = {'J','K','O','R','O','S',0};
         int 일치 = 낱말들[0] == sizeof(ስም) && 낱말들[1] == 4 && 낱말들[2] == 1;
         if (일치) for (unsigned 순번 = 0; 순번 < sizeof(ስም); 순번++) if (ውሂብ_በቦታ_አስቀመጠ[현재위치 + 순번] != ስም[순번]) 일치 = 0;
-        uint32_t 판번호 = 0;
-        if (일치) memcpy(&판번호, ውሂብ_በቦታ_አስቀመጠ + 현재위치 + 이름영역크기, 4);
-        if (일치 && 판번호 == 1) return 1;
+        uint32_t ዝርያ = 0;
+        if (일치) memcpy(&ዝርያ, ውሂብ_በቦታ_አስቀመጠ + 현재위치 + 이름영역크기, 4);
+        if (일치 && ዝርያ == 1) return 1;
         현재위치 += 이름영역크기 + 설명크기;
     }
     return 0;
@@ -179,7 +179,7 @@ static int 실행파일검사(const unsigned char *ውሂብ, size_t መጠን, 
     실행파일머리 실행머리; memcpy(&실행머리, ውሂብ, sizeof(실행머리));
     if (실행머리.형식식별[0] != 127 || 실행머리.형식식별[1] != 'E' || 실행머리.형식식별[2] != 'L' || 실행머리.형식식별[3] != 'F' ||
         실행머리.형식식별[4] != 2 || 실행머리.형식식별[5] != 1 || 실행머리.형식식별[6] != 1 || (실행머리.형식식별[7] != 0 && (!리눅스방식 || 실행머리.형식식별[7] != 3)) ||
-        실행머리.ተይብ_ምድብ != 2 || 실행머리.ማሽን_ተይብ != 183 || 실행머리.판번호 != 1 || 실행머리.ውቅረት_የበስተጀርባ_ብልህ_የማስተላለፍ_አገልግሎት || 실행머리.실행머리크기 != sizeof(실행머리) ||
+        실행머리.ተይብ_ምድብ != 2 || 실행머리.ማሽን_ተይብ != 183 || 실행머리.ዝርያ != 1 || 실행머리.ውቅረት_የበስተጀርባ_ብልህ_የማስተላለፍ_አገልግሎት || 실행머리.실행머리크기 != sizeof(실행머리) ||
         실행머리.ፕሮግራም_ርእስ_ምዝግብ_መጠን_ቀይር != sizeof(실행파일구획) || !실행머리.프로그램머리개수 || 실행머리.프로그램머리개수 > 16 ||
         실행머리.ፕሮግራም_ርእስ_ዝንፍ < sizeof(실행머리) || !포함된범위(실행머리.ፕሮግራም_ርእስ_ዝንፍ, (uint64_t)실행머리.프로그램머리개수 * sizeof(실행파일구획), መጠን)) return 사용자실행파일오류;
     uint8_t 사용량[(ተጠቃሚ_ምስል_ጨርስ - 사용자바탕) / የገጽ_መጠን] = {0};
@@ -384,7 +384,7 @@ static intptr_t 자체체계호출(ተጠቃሚ_ማዕቀፍ *ፋይል_ምዝ�
     case 21:
         if(የቁምፊ_ኮድ>127)return -22;if(!사용자범위(둘째값,የቁምፊ_ኮድ*sizeof(uint32_t),0))return -14;
         return 화면글(ባለቤት_ነገር,첫째값,(const uint32_t *)둘째값,የቁምፊ_ኮድ);
-    case 22: // 화면 መጠን መጠይቅ_እሴት: 0=너비, 1=높이. 사용자에게 주소를 노출하지 않는다.
+    case 22: // እስክሪን መጠን መጠይቅ_እሴት: 0=ስፋት, 1=ቁመት. 사용자에게 주소를 노출하지 않는다.
         if (첫째값 > 1) return -22;
         if (!보드화면기억공간()) return -19;
         return 첫째값 == 0 ? 보드화면너비() : 보드화면높이();
@@ -446,7 +446,7 @@ static intptr_t 자체체계호출(ተጠቃሚ_ማዕቀፍ *ፋይል_ምዝ�
 }
 #include "리눅스호환.inc"
 static intptr_t 체계호출(ተጠቃሚ_ማዕቀፍ *ፋይል_ምዝግብ) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(ፋይል_ምዝግብ) : 자체체계호출(ፋይል_ምዝግብ);
 }
 static void 커널돌아가기(ተጠቃሚ_ማዕቀፍ *ፋይል_ምዝግብ, int ልኬት) {
@@ -581,3 +581,14 @@ uintptr_t ቦርድ_ተጠቃሚ_ትክክለኛነት_አረጋግጥ(void) {
         if (사용자실행파일검사(잘못된실행항목들[순번].ውሂብ, 잘못된실행항목들[순번].መጠን) != 사용자실행파일오류) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(ቦርድ_ተጠቃሚ_ትክክለኛነት_አረጋግጥ) board_user_validate __attribute__((alias("ቦርድ_ተጠቃሚ_ትክክለኛነት_አረጋግጥ")));
+extern __typeof__(ቦርድ_ተጠቃሚ_አሂድ) board_user_run __attribute__((alias("ቦርድ_ተጠቃሚ_አሂድ")));
+extern __typeof__(ቦርድ_ተጠቃሚ_ፋይል) board_user_file __attribute__((alias("ቦርድ_ተጠቃሚ_ፋይል")));
+extern __typeof__(ቦርድ_የተጠቃሚ_ቁጥጥር) board_user_control __attribute__((alias("ቦርድ_የተጠቃሚ_ቁጥጥር")));
+extern __typeof__(ተጠቃሚ_ልዩነት) user_exception __attribute__((alias("ተጠቃሚ_ልዩነት")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

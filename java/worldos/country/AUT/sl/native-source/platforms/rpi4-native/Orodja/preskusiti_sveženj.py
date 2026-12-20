@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PyPI 실물 배포와 부정 입력·RAM 되돌림을 lastno 커널에서 검사한다."""
+"""PyPI 실물 배포와 부정 Vnos·RAM 되돌림을 lastno 커널에서 검사한다."""
 import argparse
 import hashlib
 import io
@@ -62,14 +62,14 @@ def Zaženi():
     KR_pot.mkdir(parents=True, exist_ok=True)
     Senzor_prostora_pot = KR_pot/'cache'
     Senzor_prostora_pot.mkdir(exist_ok=True)
-    # dejanski_podatki PyPI 배포 Datoteka. 시험용 wheel과 분리하고 PyPI SHA256도 기록한다.
+    # dejanski_podatki PyPI Porazdelitev Datoteka. 시험용 wheel과 분리하고 PyPI SHA256도 기록한다.
     sveženj_shramba(pobuda_koren/'build/pip-cache').Pripravi('micropython-bisect==3.3.3')
     for 꼬리 in ('.archive', '.json'):
         shutil.copyfile(str(pobuda_koren/'build/pip-cache'/('micropython-bisect==3.3.3'+꼬리)), str(Senzor_prostora_pot/('micropython-bisect==3.3.3'+꼬리)))
     strojna_oprema_LOG = json.loads((Senzor_prostora_pot/'micropython-bisect==3.3.3.json').read_text())
     assert strojna_oprema_LOG['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for Ime, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,SECOND_operand):\n return 가+SECOND_operand\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import plus\n', '검증꾸러미/계산.py': 'def plus(가,SECOND_operand):\n return 가+SECOND_operand\n'}),
             ('jkoros-space', {'space%d.py' % 수: 'VALUE=1\n' for 수 in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         podatki = preskusiti_kolesce(Ime, 파일들)
@@ -120,7 +120,7 @@ def Zaženi():
         Izvedi_ukaz('python -m pip list', 'micropython-bisect 3.3.3')
         Izvedi_ukaz('pip install micropython-bisect==3.3.3 --port '+str(številka_vrat), '이미 설치됨:')
         Izvedi_ukaz('pip install jkoros-fixture==1.0 --port '+str(številka_vrat), 'namesti_VALUE 완료: jkoros-fixture')
-        Izvedi_ukaz('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        Izvedi_ukaz('python -c \'from 검증꾸러미 import plus; print(plus(20,22))\'', '\n42\n')
         Izvedi_ukaz('pip install jkoros-syntax==1.0 --port '+str(številka_vrat), 'sveženj NAPAKA:', 1)
         Izvedi_ukaz('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 NAPAKA 보존")\'', '구문 NAPAKA 보존')
         Upload_Datoteke('공간시험.py', (pobuda_koren/'시험/PYTHON/sveženj_imenski_prostor_preskusiti.py').read_bytes())

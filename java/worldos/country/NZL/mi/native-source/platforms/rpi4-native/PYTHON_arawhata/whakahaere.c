@@ -92,3 +92,5 @@ int kaiwhakamahi_Start(int 미사용값) {
     }
     mp_deinit(); return tūnga_uara;
 }
+
+extern __typeof__(kaiwhakamahi_Start) user_start __attribute__((alias("kaiwhakamahi_Start")));

@@ -59,7 +59,7 @@ int main(int 인수개수, char **Tubalin_aiki_Jeri) {
 | darfi | 구현 | 현재 제한 |
 |---|---|---|
 | Fayil | open/creat/read/write/close/lseek/unlink/ftruncate/fstat/fsync | 루트의 단일 Suna, ASCII 63바이트, 8개 Fayil, 파일당 16KiB |
-| 서술자 | dup/dup2, F_DUPFD/F_DUPFD_CLOEXEC/F_GETFD/F_SETFD/F_GETFL/F_SETFL | haryar_aikin_na_ura_Daraja 하나, 최대 32개; 잠금·exec 미구현 |
+| 서술자 | dup/dup2, F_DUPFD/F_DUPFD_CLOEXEC/F_GETFD/F_SETFD/F_GETFL/F_SETFL | haryar_aikin_na_ura_Daraja ɗaya, 최대 32개; 잠금·exec 미구현 |
 | I_O Saituna | O_RDONLY/O_WRONLY/O_RDWR/O_CREAT/O_EXCL/O_TRUNC/O_APPEND/O_NONBLOCK/O_CLOEXEC | 그 밖의 비트는 ENOTSUP; Na_hakika_Tarin_bayani Mai_anfani_da_kwamfuta·그룹 isa_Mashigar_bayanai izini_Daraja 검사는 없음 |
 | 표준 단말 | 0 Yi_Karatu, 1·2 Yi_Rubutu, bayit_Daraja darasi_Daraja 입력 | 터미널 gyaran_Daraja·termios·시그널 없음, 한글 salon_rubutu_Daraja/입력기 없음 |
 | UDP | socket/bind/sendto/recvfrom/getsockname, SO_RCVTIMEO | IPv4 UDP만, 묶인 종단점 4개, 전문당 1,024바이트, 수신 jira_Daraja Saituna 최대 2초 |
@@ -74,7 +74,7 @@ int main(int 인수개수, char **Tubalin_aiki_Jeri) {
 
 UDP는 QEMU RTL8139의 Na_hakika_Tarin_bayani sauka 왕복을 지원한다. 짧은 수신 버퍼에는 앞부분을 복사하고 나머지 전문을 버린다. 빈 전문도 송수신한다. `SO_RCVTIMEO` 또는 비차단 수신의 Tarin_bayani 없음은 `EAGAIN`이다. TCP를 요청하면 `EPROTONOSUPPORT`를 반환한다. 루프백·브로드캐스트·멀티캐스트·연결형 소켓·listen/accept는 아직 없다. 기존 AOT Java UDP 손잡이는 이 POSIX 서술자와 별개이므로 서로 섞어 닫지 않는다.
 
-모든 Mai_anfani_da_kwamfuta 프로그램에는 기존 약 3초 gudanar_Umarni 상한이 적용된다. `errno`는 현재 단일 haryar_aikin_na_ura_Daraja·단일 스레드 변수다. JDK 전체, Swing/AWT/JavaFX, TCP/DNS/HTTP/TLS, 스레드·GC·JIT·동적 연결은 아직 구현하지 않았다. 전체 Java SE gudanar_Umarni 환경을 만들려면 해당 Kwara_Daraja 기반과 런타임 이식을 계속 진행하거나 별도 Linux 기반 gudanar_Umarni 방식을 결정해야 한다.
+모든 Mai_anfani_da_kwamfuta 프로그램에는 기존 약 3초 gudanar_Umarni 상한이 적용된다. `errno`는 현재 단일 haryar_aikin_na_ura_Daraja·단일 스레드 변수다. JDK 전체, Swing/AWT/JavaFX, TCP/DNS/HTTP/TLS, 스레드·GC·JIT·동적 연결은 아직 구현하지 않았다. 전체 Java SE gudanar_Umarni 환경을 만들려면 해당 Kwara_Daraja 기반과 런타임 이식을 Ci_gaba 진행하거나 별도 Linux 기반 gudanar_Umarni 방식을 결정해야 한다.
 
 ## Ajiye_Daraja 형식과 inganta
 

@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define sos_bara_denc open
-#define sos_bara_denc_e47823fb creat
-#define 파일자료읽기 read
-#define biir_bara_denc_mbir write
-#define Tej_bara_denc close
-#define seet_bara_denc lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define dandal_bara_denc_dugal_xabaar_tur unlink
-#define Boole_gi_bara_denc_diir ftruncate
-#define 파일저장확정 fsync
-#define 파일상태읽기 fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int sos_bara_denc(const char *bara_denc_dugal_xabaar_tur, int sos_Jekkal_yi, ...);
+int sos_bara_denc_e47823fb(const char *bara_denc_dugal_xabaar_tur, mode_t 허가);
+ssize_t 파일자료읽기(int 파일서술자, void *mbir, size_t 바이트수);
+ssize_t biir_bara_denc_mbir(int 파일서술자, const void *mbir, size_t 바이트수);
+int Tej_bara_denc(int 파일서술자);
+off_t seet_bara_denc(int 파일서술자, off_t Randal_xëyma, int 기준);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int dandal_bara_denc_dugal_xabaar_tur(const char *bara_denc_dugal_xabaar_tur);
+int Boole_gi_bara_denc_diir(int 파일서술자, off_t 바이트수);
+int 파일저장확정(int 파일서술자);
+int 파일상태읽기(int 파일서술자, struct stat *nekkin_xëyma);
+int 파일서술자제어(int 파일서술자, int ndigel, ...);
+#ifdef __cplusplus
+}
+#endif
 #define ngir_jaŋarek_la_xëyma O_RDONLY
 #define 쓰기전용 O_WRONLY
 #define jàng_bind O_RDWR

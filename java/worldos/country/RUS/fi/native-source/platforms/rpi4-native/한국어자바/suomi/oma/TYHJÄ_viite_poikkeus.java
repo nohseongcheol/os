@@ -4,6 +4,6 @@ package suomi.oma;
 /** 한국어로 esittely·던지기·잡기를 할 numero 있는 TYHJÄ_viite_poikkeus. */
 public class TYHJÄ_viite_poikkeus extends java.lang.NullPointerException {
     public TYHJÄ_viite_poikkeus() { super(); }
-    public TYHJÄ_viite_poikkeus(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public TYHJÄ_viite_poikkeus(String Kuvaus) { super(Kuvaus); }
+    public String Kuvaus() { return getMessage(); }
 }

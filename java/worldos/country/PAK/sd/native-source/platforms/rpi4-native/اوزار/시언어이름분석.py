@@ -8,18 +8,18 @@ from pathlib import Path
 기준 = Path(__file__).resolve().parents[1]
 구현 = 씨.CDLL('/usr/lib/llvm-6.0/lib/libclang.so.1')
 class اسٽرنگ_قدر(씨.Structure): _fields_ = [('ڪوائف',씨.c_void_p),('نمائش_ڪريو_قدر',씨.c_uint)]
-class ڪرسر_قدر(씨.Structure): _fields_ = [('종류',씨.c_uint),('보조',씨.c_int),('ڪوائف',씨.c_void_p*3)]
-class 위치(씨.Structure): _fields_ = [('ڪوائف',씨.c_void_p*2),('آف_سيٽ_قدر',씨.c_uint)]
+class ڪرسر_قدر(씨.Structure): _fields_ = [('قسم',씨.c_uint),('보조',씨.c_int),('ڪوائف',씨.c_void_p*3)]
+class بيهڪ(씨.Structure): _fields_ = [('ڪوائف',씨.c_void_p*2),('آف_سيٽ_قدر',씨.c_uint)]
 def فعل_قدر(نالو, 반환, *인수):
     داخلا_قدر = getattr(구현, نالو); داخلا_قدر.restype = 반환; داخلا_قدر.argtypes = list(인수); return داخلا_قدر
 글얻기 = فعل_قدر('clang_getCString',씨.c_char_p,اسٽرنگ_قدر)
 جاري_ڪريو_متن = فعل_قدر('clang_disposeString',None,اسٽرنگ_قدر)
 def متن(قدر):
-    결과 = (글얻기(قدر) or b'').decode('utf-8'); جاري_ڪريو_متن(قدر); return 결과
+    نتيجو = (글얻기(قدر) or b'').decode('utf-8'); جاري_ڪريو_متن(قدر); return نتيجو
 이름얻기 = فعل_قدر('clang_getCursorSpelling',اسٽرنگ_قدر,ڪرسر_قدر)
 참조얻기 = فعل_قدر('clang_getCursorReferenced',ڪرسر_قدر,ڪرسر_قدر)
-위치얻기 = فعل_قدر('clang_getCursorLocation',위치,ڪرسر_قدر)
-파일위치 = فعل_قدر('clang_getFileLocation',None,위치,씨.POINTER(씨.c_void_p),씨.POINTER(씨.c_uint),씨.POINTER(씨.c_uint),씨.POINTER(씨.c_uint))
+위치얻기 = فعل_قدر('clang_getCursorLocation',بيهڪ,ڪرسر_قدر)
+파일위치 = فعل_قدر('clang_getFileLocation',None,بيهڪ,씨.POINTER(씨.c_void_p),씨.POINTER(씨.c_uint),씨.POINTER(씨.c_uint),씨.POINTER(씨.c_uint))
 فائل_داخلا_نالو = فعل_قدر('clang_getFileName',اسٽرنگ_قدر,씨.c_void_p)
 منفرد_نالو = فعل_قدر('clang_getCursorUSR',اسٽرنگ_قدر,ڪرسر_قدر)
 연결종류 = فعل_قدر('clang_getCursorLinkage',씨.c_uint,ڪرسر_قدر)
@@ -43,7 +43,7 @@ def 자리(داخلا_قدر):
 def تعميل_ڪرڻ_حڪم():
     색인 = 생성(0,0); 선언들 = {}; 참조들 = []; 오류들 = []
     # 번역기.c는 자체 선언 없이 TinyCC 외부 단일 ترجمو_ماخذ 단위만 포함한다.
-    # 외부 선언을 자체 이름으로 세지 않으며, اصلي_ڪوائف 빌드에서는 계속 컴파일한다.
+    # 외부 선언을 자체 이름으로 세지 않으며, اصلي_ڪوائف 빌드에서는 جاري_رکو 컴파일한다.
     소유파일 = {str(راههه.resolve()) for راههه in 기준.rglob('*') if راههه.suffix in ('.c','.h','.cpp','.inc')
               and not set(راههه.relative_to(기준).parts)&{'build','dist','vendor','__pycache__'}
               and راههه.relative_to(기준).as_posix() != '시언어번역기/번역기.c'}
@@ -74,12 +74,12 @@ def تعميل_ڪرڻ_حڪم():
         @방문형
         def 살피기(داخلا_قدر,부모,ڪوائف):
             فائل,آف_سيٽ_قدر,لڪير = 자리(داخلا_قدر)
-            if فائل not in 소유파일: return 2 if داخلا_قدر.종류==300 else 1
+            if فائل not in 소유파일: return 2 if داخلا_قدر.قسم==300 else 1
             낱말 = متن(이름얻기(داخلا_قدر))
             if not 낱말 or any(ord(ڪريڪٽر_قدر)>127 for ڪريڪٽر_قدر in 낱말): return 2
-            if داخلا_قدر.종류 in (2,3,4,5,6,7,8,9,10,20,21,501):
+            if داخلا_قدر.قسم in (2,3,4,5,6,7,8,9,10,20,21,501):
                 منفرد_قدر = متن(منفرد_نالو(داخلا_قدر)) or فائل+':'+str(آف_سيٽ_قدر)
-                선언들[منفرد_قدر] = {'فائل':فائل,'آف_سيٽ_قدر':آف_سيٽ_قدر,'줄':لڪير,'종류':داخلا_قدر.종류,'نالو':낱말,'ڪنيڪٽ':연결종류(داخلا_قدر)}
+                선언들[منفرد_قدر] = {'فائل':فائل,'آف_سيٽ_قدر':آف_سيٽ_قدر,'줄':لڪير,'قسم':داخلا_قدر.قسم,'نالو':낱말,'ڪنيڪٽ':연결종류(داخلا_قدر)}
                 참조들.append((فائل,آف_سيٽ_قدر,낱말,منفرد_قدر))
             else:
                 حوالو = 참조얻기(داخلا_قدر)

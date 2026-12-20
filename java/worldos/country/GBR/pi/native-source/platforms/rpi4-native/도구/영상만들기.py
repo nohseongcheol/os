@@ -42,15 +42,15 @@ def 시작():
     총량, 시작 = 128 * 1024 * 1024, 2048
     섹터개수 = 총량 // 512 - 시작
     with tempfile.TemporaryDirectory(prefix='image-', dir=str(기준 / 'build')) as 작업경로:
-        단계 = Path(작업경로)
-        부팅경로 = 단계 / 'boot'
+        bhūmi = Path(작업경로)
+        부팅경로 = bhūmi / 'boot'
         (부팅경로 / 'overlays').mkdir(parents=True)
         파일목록 = ['start4.elf', 'fixup4.dat', 'bcm2711-rpi-4-b.dtb', 'overlays/disable-bt.dtbo']
         with tarfile.open(str(기초제어프로그램)) as 압축꾸러미:
-            for 이름 in 파일목록:
-                구성원 = 압축꾸러미.getmember('./' + 이름)
-                if not 구성원.isfile(): raise SystemExit('펌웨어에 일반 파일이 아님: ' + 이름)
-                with 압축꾸러미.extractfile(구성원) as 원본주소, (부팅경로 / 이름).open('wb') as 목적위치:
+            for nāma in 파일목록:
+                구성원 = 압축꾸러미.getmember('./' + nāma)
+                if not 구성원.isfile(): raise SystemExit('펌웨어에 일반 파일이 아님: ' + nāma)
+                with 압축꾸러미.extractfile(구성원) as 원본주소, (부팅경로 / nāma).open('wb') as 목적위치:
                     shutil.copyfileobj(원본주소, 목적위치)
         shutil.copyfile(str(기준 / 'build/kernel8.img'), str(부팅경로 / 'kernel8.img'))
         설정 = (기준 / '부팅/config.txt').read_text()
@@ -59,10 +59,10 @@ def 시작():
         (부팅경로 / 'config.txt').write_text(설정)
         shutil.copyfile(str(이용허락파일), str(부팅경로 / 'LICENCE.broadcom'))
         shutil.copyfile(str(기준 / 'vendor/LICENSE.micropython'), str(부팅경로 / 'LICENSE.micropython'))
-        for 이름 in ('LICENSE', 'THIRD_PARTY_NOTICES.md'):
-            shutil.copyfile(str(기준.parents[1] / 이름), str(부팅경로 / 이름))
+        for nāma in ('LICENSE', 'THIRD_PARTY_NOTICES.md'):
+            shutil.copyfile(str(기준.parents[1] / nāma), str(부팅경로 / nāma))
         shutil.copyfile(str(재연결꾸러미), str(부팅경로 / 재연결꾸러미.name))
-        for 원본자료, 이름 in ((기준/'vendor/lwip/COPYING','LICENSE.lwip'),
+        for 원본자료, nāma in ((기준/'vendor/lwip/COPYING','LICENSE.lwip'),
                              (기준/'vendor/libassh/COPYING','LICENSE.libassh'),
                              (기준/'vendor/bearssl/LICENSE.txt','LICENSE.bearssl'),
                              (기준/'vendor/LICENSE.genet','LICENSE.genet'),
@@ -70,9 +70,9 @@ def 시작():
                              (기준/'vendor/uzlib/uzlib.h','LICENSE.uzlib'),
                              (기준/'vendor/LICENSE.libgcc-runtime','LICENSE.libgcc-runtime'),
                              (기준/'vendor/LICENSE.gcc-gpl3','LICENSE.gcc-gpl3')):
-            shutil.copyfile(str(원본자료), str(부팅경로/이름))
-        for 이름 in ('LICENSE.fonts-noto-cjk', 'LICENSE.fonts-dejavu-core', 'terminal-font.json'):
-            shutil.copyfile(str(기준 / 'vendor' / 이름), str(부팅경로 / 이름))
+            shutil.copyfile(str(원본자료), str(부팅경로/nāma))
+        for nāma in ('LICENSE.fonts-noto-cjk', 'LICENSE.fonts-dejavu-core', 'terminal-font.json'):
+            shutil.copyfile(str(기준 / 'vendor' / nāma), str(부팅경로 / nāma))
         (부팅경로 / 'README.txt').write_text('JKOROS own Java AOT kernel for Raspberry Pi 4.\n'
             'COSL commercial terms apply to author-owned code; third-party terms take precedence.\n'
             'LGPL libassh/TinyCC sources and relink material: jkoros-native-relink.tar.gz (included).\n'
@@ -89,16 +89,16 @@ def 시작():
             'All 13 examples are ready at boot in /example/java, /example/c and /example/python (64 RAM files).\n'
             'Remmina Hangul: F9 / Shift+Space / Hangul key toggles EN/KO two-set input. Guest help ko.\n'
             'RAM files are volatile. See platforms/rpi4-native/안내.md.\n')
-        구획파일 = 단계 / 'boot.fat'
+        구획파일 = bhūmi / 'boot.fat'
         with 구획파일.open('wb') as 파일항목: 파일항목.truncate(섹터개수 * 512)
         subprocess.check_call(['mkfs.vfat', '-F', '32', '-h', str(시작), '-n', 'JKJAVA', str(구획파일)])
         subprocess.check_call(['mcopy', '-i', str(구획파일), '-s'] + [str(자료위치) for 자료위치 in sorted(부팅경로.iterdir())] + ['::/'])
         # 이미지에서 꺼낸 커널이 빌드 결과와 같은지 확인한다.
-        추출자료 = 단계 / 'checked-kernel.img'
+        추출자료 = bhūmi / 'checked-kernel.img'
         subprocess.check_call(['mcopy', '-i', str(구획파일), '::/kernel8.img', str(추출자료)])
         if 해시계산(추출자료) != 해시계산(기준 / 'build/kernel8.img'):
             raise SystemExit('FAT 이미지에서 읽은 커널 SHA256 불일치')
-        실행영상 = 단계 / 'jkoros-native-rpi4.img'
+        실행영상 = bhūmi / 'jkoros-native-rpi4.img'
         주부트기록 = bytearray(512)
         주부트기록[446:462] = struct.pack('<B3sB3sII', 0x80, b'\xfe\xff\xff', 0x0c, b'\xfe\xff\xff', 시작, 섹터개수)
         주부트기록[510:512] = b'\x55\xaa'
@@ -135,7 +135,7 @@ def 시작():
             if 자료위치.is_file(): 꾸러미명세['boot_files'][str(자료위치.relative_to(부팅경로))] = 해시계산(자료위치)
         # 네이티브 산출물 이름으로만 교체: 기존 Linux 이미지/사용자 디스크는 건드리지 않는다.
         os.replace(str(실행영상), str(배포경로 / 실행영상.name))
-        압축기준 = 단계 / 'jkoros-native-rpi4-boot'
+        압축기준 = bhūmi / 'jkoros-native-rpi4-boot'
         shutil.make_archive(str(압축기준), 'zip', str(부팅경로))
         os.replace(str(압축기준) + '.zip', str(배포경로 / 'jkoros-native-rpi4-boot.zip'))
         (배포경로 / 'manifest.json').write_text(json.dumps(꾸러미명세, indent=2) + '\n')

@@ -19,7 +19,7 @@ import Nijeer.JNerOS.통신망.통신망도구;
 import Nijeer.JNerOS.통신망.laylaytol_tekkeendi;
 import Nijeer.JNerOS.kaɓirgal_njaru.montor;
 import Nijeer.JNerOS.서술자.작업상태구역;
-import Nijeer.JNerOS.화면.alkulal_jaytino;
+import Nijeer.JNerOS.peewnoowo.alkulal_jaytino;
 import Nijeer.JNerOS.yuɓɓo_piille.기본분할영역표;
 
 public final class 전체시험 {
@@ -123,8 +123,8 @@ public final class 전체시험 {
         ƴeewtaade(natal_njaru.huɓɓude_ñiiɓirde() == 0x04001000, "ELF huutoraade ñiiɓirde");
         ƴeewtaade(natal_njaru.구역들().size() == 1 && natal_njaru.구역들().get(0).종류() == 8, "ELF 빈 keɓe taƴre_njaru");
         int 서술자 = aaluude_njaru.체계호출().udditde(aaluude_njaru.첫과정(), "시험", 체계호출.janngotooɗo_tan_maantaade);
-        ƴeewtaade(aaluude_njaru.체계호출().fiilde_yuurnitorde(aaluude_njaru.첫과정(), 서술자, 2, 1) == 0, "실행 시 uddude 설정");
-        ƴeewtaade(aaluude_njaru.체계호출().실행(aaluude_njaru.첫과정(), keɓe, new String[] {"시험", "값"}, new String[] {"언어=한국어"}) == 0, "ELF 실행 natal_njaru 적재");
+        ƴeewtaade(aaluude_njaru.체계호출().fiilde_yuurnitorde(aaluude_njaru.첫과정(), 서술자, 2, 1) == 0, "실행 시 uddude Dartinde");
+        ƴeewtaade(aaluude_njaru.체계호출().실행(aaluude_njaru.첫과정(), keɓe, new String[] {"시험", "값"}, new String[] {"ɗemŋgal=한국어"}) == 0, "ELF 실행 natal_njaru 적재");
         ƴeewtaade(aaluude_njaru.첫과정().실행시작주소() == 0x04001000, "실행 huutoraade ñiiɓirde 반영");
         ƴeewtaade(aaluude_njaru.첫과정().실행인자().length == 2 && aaluude_njaru.첫과정().환경값().length == 1, "실행 인자와 환경");
         ƴeewtaade(!aaluude_njaru.첫과정().파일서술자().열려있음(서술자), "실행 시 서술자 uddude");
@@ -207,9 +207,9 @@ public final class 전체시험 {
     }
 
     private static void 화면과시계시험() {
-        alkulal_jaytino 화면 = new alkulal_jaytino();
-        화면.출력("가나\n다");
-        ƴeewtaade(화면.문자(0, 0) == '가' && 화면.문자(0, 1) == '다', "문자 화면 출력");
+        alkulal_jaytino peewnoowo = new alkulal_jaytino();
+        peewnoowo.출력("가나\n다");
+        ƴeewtaade(peewnoowo.문자(0, 0) == '가' && peewnoowo.문자(0, 1) == '다', "문자 peewnoowo 출력");
         montor montor = new montor(100);
         for (int joopirdu = 0; joopirdu < 10; joopirdu++) {
             montor.틱();

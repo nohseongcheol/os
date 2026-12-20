@@ -4,7 +4,7 @@
 TCP/UDP·FTP, C 번역기 이식부, MicroPython 이식부, tog_siostam·gnìomhaich_àithne·시험 도구다.
 `golang/worldos/나라/KOR/tùs`의 원칙처럼 기능을 먼저 구분하고 이름을 정한다.
 x86 Java 커널과 공용 x86·ARM64 미리 번역기의 자체 선언도 명명 검사에 포함한다.
-Linux 실행판의 òstair innealan, OpenJDK 보조 innealan 및 외부 배포 tùs_craobh 전체를
+Linux 실행판의 òstair innealan, OpenJDK 보조 innealan 및 외부 Sgaoileadh tùs_craobh 전체를
 한국어로 다시 작성했다는 뜻은 아니다.
 
 ## 명명 원칙과 말의 근거
@@ -16,12 +16,12 @@ Linux 실행판의 òstair innealan, OpenJDK 보조 innealan 및 외부 배포 t
   순번·임시 산술값처럼 여러 역할에 재사용되는 변수는 `순번`, `첫째값`, `SECOND_VALUE`으로 구별한다.
 - 이름이 같아도 외부 구조체의 필드와 자체 변수는 별도로 분석한다.
 
-`seanail_cur_a_steach(通路)`는 이동이나 교류가 이루어지는 길이라는 기존 의미를 통신 연결에
+`seanail_cur_a_steach(通路)`는 이동이나 교류가 이루어지는 길이라는 기존 의미를 Conaltradh 연결에
 적용했다. `port_VALUE(窓口)`의 주고받는 접점이라는 의미를 연결을 받는 곳에 적용했다.
 이는 국립국어원 한국어기초사전의 [seanail_cur_a_steach](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=49310),
 [port_VALUE](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=24898)의 뜻에 근거한다.
 
-`전문(電文)`은 전보에 담는 글이라는 기존 통신 어휘에서 가져와, UDP 자료의
+`전문(電文)`은 전보에 담는 글이라는 기존 Conaltradh 어휘에서 가져와, UDP 자료의
 경계가 보존된다는 특징을 드러내는 데 쓴다. 근거는
 [한국어기초사전 전문](https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=74335)이다.
 `sruth_VALUE`, `snàithlean_VALUE`, `쌓임`은 우리말의 움직임·이어짐·쌓이는 모양을 빌린 표현이다.
@@ -29,22 +29,22 @@ Linux 실행판의 òstair innealan, OpenJDK 보조 innealan 및 외부 배포 t
 이 faclair 근거를 특정 중세 문헌의 최초 출현이나 공인 전산 번역으로 확대하지 않는다.
 공인 표준 TRANSLATE_tùs·국어사 전문 감수를 마쳤다는 뜻도 아니다.
 
-| 기능 | 채택한 Ainm | 이유 |
+| 기능 | 채택한 Ainm | Adhbhar |
 |---|---|---|
 | TCP Socket | ceangal | 상대와 연결되어 òrdugh_VALUE 있는 바이트를 주고받음 |
 | ServerSocket | 수신창구 | 새 연결이 들어오는 접점 |
-| DatagramSocket | 전문통로 | 각 자료의 경계를 보존하는 통신 |
+| DatagramSocket | 전문통로 | 각 자료의 경계를 보존하는 Conaltradh |
 | InputStream / OutputStream | 입력흐름 / 출력흐름 | 들어오고 나가는 바이트의 òrdugh_VALUE |
 | heap / stack | 동적기억공간 / stac_stòras | sònraich_stòras 방식과 쌓고 꺼내는 구조 |
 | thread / keyboard | 작업가닥 / meur_chlàr | 이어지는 실행과 글쇠의 ARRAY_VALUE |
-| exception / timeout | 예외 / 대기시간초과예외 | 정상 처리에서 벗어남과 그 구체적 이유 |
+| exception / timeout | 예외 / 대기시간초과예외 | 정상 처리에서 벗어남과 그 구체적 Adhbhar |
 
 ## 경로와 대응표
 
 | 구현 | 한국어 Slighe |
 |---|---|
 | eitean_VALUE·slige·faidhle breath_VALUE | `tùs/*.java` |
-| cleachdaiche JVM | `cleachdaiche/자바/자바가상기계.java` |
+| cleachdaiche JVM | `cleachdaiche/Java/자바가상기계.java` |
 | ARM64 inneal CONNECT | `inneal/*.c`, `부팅/` |
 | TCP·UDP·FTP | `lìonra_stac/lìonra_stac.c`, `lìonra_stac/faidhle_tar_chur.c` |
 | C 번역기 이식 | `시언어번역기/` |
@@ -61,14 +61,14 @@ Slighe 이동은 faidhle 대응표를 함께 본다. 기존 `tools/*.py`는 한�
 ## 보존하는 SD Ainm
 
 `public`, `class`, `int`는 예약어다. `String`, `main`, 배열의 `length`는 예약어가 아니다.
-현재 다섯 Java 예제는 `ruith()`·`실행인수`·한국어 화면/snàithlean_VALUE API를 사용해
-예약어·리터럴 외의 식별자를 한국어로 작성한다. 화면/가닥은 표준 객체를
+현재 다섯 Java 예제는 `ruith()`·`실행인수`·한국어 sgàilean/snàithlean_VALUE API를 사용해
+예약어·리터럴 외의 식별자를 한국어로 작성한다. sgàilean/가닥은 표준 객체를
 감싸지 않고 자체 JVM에 직접 구현했다. 자세한 계약은 [한국어 Java API](../한국어자바/LEUGHMI_eb81d7d9.md)를 본다.
 
 표준 javac는 sreang_VALUE 리터럴에 `java.lang.String`, sreang_VALUE 결합에 `StringBuilder`
 같은 이름을 생성한다. 이들은 한국어 소스에서도 바이트코드에 남을 수 있다.
 기존 표준 class를 실행하는 JVM의 대응 sreang_VALUE, 아직 표준 라이브러리를 쓰는
-통신·faidhle 연결부까지 모두 한국어로 재구현한 것은 아니다. 이름만 일괄 치환하면
+Conaltradh·faidhle 연결부까지 모두 한국어로 재구현한 것은 아니다. 이름만 일괄 치환하면
 서술자·재정의·native 연결이 달라져 호환성이 깨진다.
 
 C 표준 FUNCTION_VALUE·àireamh_shlàn_TYPE·POSIX ABI, CPU clàraich_VALUE Ainm, 어셈블리 àithne, 링커 절 Ainm,
@@ -77,7 +77,7 @@ TinyCC·lwIP·MicroPython이 요구하는 roghainnean 매크로와 헤더 이름
 자체 C 함수의 tùs_craobh 이름은 한국어이며, [기계연결이름.h](기계연결이름.h)가
 기존 AOT·어셈블리·SDK에 공개한 inneal 심볼과 연결한다.
 Python의 `__init__`, `setUp`, `handle`, 표준 mòideal_VALUE buadh_VALUE, 명령행 옵션과 JSON 키도
-외부 계약이다. `build/`, 배포 바이너리 이름과 `/sdk`는 기존 gnìomhaich_àithne 경로를 유지한다.
+외부 계약이다. `build/`, Sgaoileadh 바이너리 이름과 `/sdk`는 기존 gnìomhaich_àithne 경로를 유지한다.
 외부 원본은 `vendor/`에서 이용허락·해시와 함께 관리한다.
 
 ## 검사와 재실행
@@ -95,9 +95,9 @@ python3 innealan/gnìomhaich_àithne.py --desktop --network
 `innealan/*이름반영.py`는 atharraich_VALUE 전 tùs_craobh·분석표를 필요로 하는 일회성 이행 도구다.
 이미 변경된 소스에 다시 적용하여 대응표를 덮어쓰지 않는다.
 
-## C 통신 구조체와 Python Mearachd
+## C Conaltradh 구조체와 Python Mearachd
 
-C 통신에서 `갈래`는 ADDRESS 체계를 구분하고 `접속번호`는 port, `ADDRESS_VALUE`은
+C 통신에서 `갈래`는 ADDRESS 체계를 구분하고 `Àireamh_a_phuirt`는 port, `ADDRESS_VALUE`은
 IPv4 주소의 32비트 값을 나타낸다. `전문전송규약`은 앞서 설명한 전문(電文)과
 cùis_VALUE(規約)을 결합해 UDP의 기능을 드러낸 프로젝트 이름이다.
 
@@ -105,7 +105,7 @@ cùis_VALUE(規約)을 결합해 UDP의 기능을 드러낸 프로젝트 이름�
 |---|---|
 | AF_INET / SOCK_DGRAM / IPPROTO_UDP | enum의 neul_teaghlach / 전문통신 / 전문전송규약 |
 | struct pk_sockaddr_in | struct 인터넷통신주소 |
-| sin_family / sin_port | ADDRESS_teaghlach / 접속번호 |
+| sin_family / sin_port | ADDRESS_teaghlach / Àireamh_a_phuirt |
 | sin_addr.s_addr | Seòladh_eadar_lìn.ADDRESS_VALUE |
 | OSError / Mearachd.args[0] | siostam_mearachd / Mearachd.INDEX |
 
@@ -113,7 +113,7 @@ cùis_VALUE(規約)을 결합해 UDP의 기능을 드러낸 프로젝트 이름�
 표준 구조체와 같은 16바이트 배치를 선언하며 eitean_VALUE SVC에서 baidht_VALUE 복사로
 검사한다. `통신종단점만들기`·`자료전문보내기`와 faidhle 함수는 stadaigeach_VALUE 라이브러리에
 dearbh_dàta 한국어 이름의 FUNCTION_VALUE 심볼을 갖는다. 기존 pk_* 심볼도 유지한다.
-이전 코드에서 한국어 통신 함수에 pk_sockaddr*를 전달했다면 한국어 구조체로
+이전 코드에서 한국어 Conaltradh 함수에 pk_sockaddr*를 전달했다면 한국어 구조체로
 옮기거나, 표준 구조체와 pk_* 함수의 짝을 유지한다.
 
 Python의 `siostam_mearachd`는 OSError의 한국어 하위 클래스이며 연결부에서
@@ -138,14 +138,14 @@ ASCII 파일명과 Python의 영어 선언 위치를 기록한다.
 기존 호환 진입점에는 영어 이름이 남아 있다. 따라서 전체 저장소가
 예약어 외 100% 한국어라고 판정하지 않는다.
 `innealan/명명검사.py --시언어`는 gnìomhach ARM64 소스의 선언, C 의미 분석,
-x86 Java 커널과 공용 번역기의 자체 선언, Java 예제 전체 aithnichear_VALUE,
+x86 Java 커널과 공용 번역기의 자체 선언, Java Buill_eisimpleir 전체 aithnichear_VALUE,
 ARM64 Python 예제와 직접 GUI/가닥에 표준 래퍼가 없는지를 별도로 검사한다.
 
 ## 현재 기능을 기준으로 보완한 Ainm
 
 번역은 글자를 음역하는 대신 자료의 역할과 함수의 행동을 구분한다.
 동일한 영어 이름도 문맥이 다르면 한국어 이름을 달리 정한다.
-faidhle 이름은 주된 기능을 나타내고, FUNCTION_VALUE 이름은 행동을, 변수 이름은 담는 자료를 나타낸다.
+faidhle 이름은 주된 기능을 나타내고, FUNCTION_VALUE 이름은 행동을, Caochladair 이름은 담는 자료를 나타낸다.
 예약어, 표준 API 및 외부 CONNECT 규약은 따로 기록한다.
 
 | 이전 Ainm | 적용한 Ainm | 현재 기능 |
@@ -156,7 +156,7 @@ faidhle 이름은 주된 기능을 나타내고, FUNCTION_VALUE 이름은 행동
 | `profile`, `heap_words` | `실행대상`, `동적기억낱말수` | eitean_VALUE·cleachdaiche 구분과 sònraich_stòras cuimhne_VALUE 공간의 inneal 낱말 수 |
 | `pc`, `op` | `àithne_suidhich`, `명령번호` | 바이트코드에서의 위치와 수행할 명령의 INDEX |
 | `x`, `y`, `w`, `h` | `co_chomharra_x`, `세로좌표`, `영역너비`, `영역높이` | cian_VALUE 화면의 위치와 직사각형 atharraich_am_meud |
-| `p`, `n`, `i`, `j` | `dàta_suidhich`, `VALUE`, `순번`, `안쪽순번` | cian_VALUE 화면 dàta·figear_VALUE·ath_thriall_VALUE suidhich_INDEX; 파일별 기능을 확인해 적용 |
+| `p`, `n`, `i`, `j` | `dàta_suidhich`, `VALUE`, `순번`, `안쪽순번` | cian_VALUE sgàilean dàta·figear_VALUE·ath_thriall_VALUE suidhich_INDEX; 파일별 기능을 확인해 적용 |
 | `aot_heap_info`, `__stack_top` | `미리번역기억조회`, `커널쌓임공간끝` | inneal CONNECT 규약을 유지하면서 자체 소스에서 사용하는 Ainm |
 | `앞캐리지` | `앞줄복귀` | 앞서 받은 문자가 줄복귀였는지 기억하여 중복 줄바꿈을 막음 |
 
@@ -183,7 +183,7 @@ faclair 근거는 국립국어원 한국어기초사전의
 이 복합어가 옛 문헌에 그대로 있었다거나 특정 시대에 처음 나타났다는 뜻은 아니다.
 확인되지 않은 중세 형태나 최초 사용 연대는 어원 근거로 적지 않는다.
 
-생성되는 C의 내부 seòrsa_an_dàta·ARRAY_VALUE·FUNCTION_VALUE·ionadail_sgòp 변수·meur 이름도 한국어로 바꾼다.
+생성되는 C의 내부 seòrsa_an_dàta·ARRAY_VALUE·FUNCTION_VALUE·ionadail_sgòp Caochladair·meur 이름도 한국어로 바꾼다.
 직접 한글 식별자를 읽지 못하는 예전 GCC를 위해 호환 API는 같은 한국어 이름을
 표준 C 범용 문자 표기로 출력한다. dearbh_dàta ARM64 빌드는 Clang으로 읽을 수 있는 한글 원문을 사용한다.
 sreang_VALUE, C 표준 FUNCTION_VALUE, `java_entry` 같은 공개 CONNECT 이름은 바꾸지 않는다.

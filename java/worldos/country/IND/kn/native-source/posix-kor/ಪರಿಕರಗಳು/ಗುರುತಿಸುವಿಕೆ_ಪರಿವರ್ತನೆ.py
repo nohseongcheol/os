@@ -6,7 +6,7 @@ import re
 
 ಟೋಕನ್_ಮೌಲ್ಯ = re.compile(r'(?P<보존>//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|^[ \t]*#[ \t]*include[ \t]*<[^>]*>)|(?P<ಗುರುತಿಸುವಿಕೆ_ಮೌಲ್ಯ>[^\W\d]\w*)', re.S | re.M)
 
-def 변환(ಮೂಲ):
+def ಮಾರ್ಪಡಿಸು(ಮೂಲ):
     def ಬದಲಾಯಿಸು_ಮೌಲ್ಯ(일치):
         if 일치.lastgroup == '보존':
             return 일치[0]
@@ -19,13 +19,13 @@ def ಪೂರೈಸು_ಆದೇಶ():
     ಪಾರ್ಸರ್_48ee4b1b = argparse.ArgumentParser()
     ಪಾರ್ಸರ್_48ee4b1b.add_argument('원본', type=Path)
     ಪಾರ್ಸರ್_48ee4b1b.add_argument('ಔಟ್_ಪುಟ್', type=Path)
-    인수 = ಪಾರ್ಸರ್_48ee4b1b.parse_args()
-    for ಕಡತ in sorted(인수.원본.rglob('*')):
+    ಆರ್ಗ್ಯುಮೆಂಟುಗಳು = ಪಾರ್ಸರ್_48ee4b1b.parse_args()
+    for ಕಡತ in sorted(ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.원본.rglob('*')):
         if ಕಡತ.suffix not in ('.c', '.h'):
             continue
-        ಔಟ್_ಪುಟ್ = 인수.ಔಟ್_ಪುಟ್ / ಕಡತ.relative_to(인수.원본)
+        ಔಟ್_ಪುಟ್ = ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.ಔಟ್_ಪುಟ್ / ಕಡತ.relative_to(ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.원본)
         ಔಟ್_ಪುಟ್.parent.mkdir(parents=True, exist_ok=True)
-        새원문 = 변환(ಕಡತ.read_text())
+        새원문 = ಮಾರ್ಪಡಿಸು(ಕಡತ.read_text())
         if not ಔಟ್_ಪುಟ್.exists() or ಔಟ್_ಪುಟ್.read_text() != 새원문:
             ಔಟ್_ಪುಟ್.write_text(새원문)
 

@@ -70,9 +70,9 @@ public final class 파일보존 {
             SMS_Terminal.Yozish("STORE RAM only (no JKSTORE1 disk)\n"); return;
         }
         Xotira_qurilma_aloqa.사용가능 = true;
-        int 첫째 = 보존본검사(0), 둘째 = 보존본검사(1);
-        if (첫째 < 0 && 둘째 < 0) { SMS_Terminal.Yozish("STORE ready; no valid snapshot\n"); return; }
-        현재보존본 = 첫째 >= 둘째 ? 0 : 1; 세대번호 = 첫째 >= 둘째 ? 첫째 : 둘째;
+        int birinchi = 보존본검사(0), ikkinchi = 보존본검사(1);
+        if (birinchi < 0 && ikkinchi < 0) { SMS_Terminal.Yozish("STORE ready; no valid snapshot\n"); return; }
+        현재보존본 = birinchi >= ikkinchi ? 0 : 1; 세대번호 = birinchi >= ikkinchi ? birinchi : ikkinchi;
         if (Yuklash(현재보존본) < 0) {
             SMS_Terminal.Yozish("STORE read failed; halted to preserve files\n"); qurilma_VALUE.정지();
         }

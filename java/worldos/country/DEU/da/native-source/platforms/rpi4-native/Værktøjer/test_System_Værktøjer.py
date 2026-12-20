@@ -54,8 +54,8 @@ def Kør_2():
         with bro_Type(portnummer,optage=True,gæst_mail=ipTestText('10.0.2.20'),vært_mail='127.0.0.2') as bro_VÆRDI:
             Proces_VÆRDI=subprocess.Popen(Kommando()+['-display','none','-monitor','none','-serial','stdio','-qmp','unix:{},server=on,wait=off'.format(kontrol_sti)]+bro_VÆRDI.전달인수(),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0,start_new_session=True)
             VÆLG_vare=selectors.DefaultSelector();VÆLG_vare.register(Proces_VÆRDI.stdout,selectors.EVENT_READ)
-            def modtage(vise_VÆRDI,Kør_2=0,제한=45):
-                끝=time.monotonic()+제한
+            def modtage(vise_VÆRDI,Kør_2=0,Begrænsning=45):
+                끝=time.monotonic()+Begrænsning
                 while vise_VÆRDI not in LOG_post[Kør_2:]:
                     if time.monotonic()>끝 or Proces_VÆRDI.poll() is not None:raise AssertionError('Missing '+repr(vise_VÆRDI)+'\n'+LOG_post[Kør_2:].decode('utf-8','replace'))
                     for tast_VÆRDI,_ in VÆLG_vare.select(.1):

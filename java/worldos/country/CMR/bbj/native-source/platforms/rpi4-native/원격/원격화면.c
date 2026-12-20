@@ -1,5 +1,5 @@
 /* RFB 3.8 / VNC authentication / Raw true-colour rectangles.
- * 한 연결, 제한된 입력 길이, 비동기 송신, 요청한 영역의 변경된 타일만 전송한다.
+ * 한 연결, 제한된 입력 sák, 비동기 송신, 요청한 영역의 변경된 타일만 전송한다.
  * VNC의 화면 자료 자체는 암호화되지 않는다. SSH와 별도의 TCP 5900 서비스다. */
 #include "원격.h"
 #include "암호기반.h"
@@ -96,7 +96,7 @@ void 원격화면살피기(void){
         if(!보드터미널(7)){const unsigned char 사건[]={30,2,1,0,0,0,0};원격입력넣기(사건,7);}
         memset(출력,0,40);쓰기16(출력,너비);쓰기16(출력+2,높이);출력[4]=32;출력[5]=24;출력[7]=1;
         쓰기16(출력+8,255);쓰기16(출력+10,255);쓰기16(출력+12,255);출력[14]=16;출력[15]=8;
-        const char *이름="jkoros native";쓰기32(출력+20,strlen(이름));memcpy(출력+24,이름,strlen(이름));출력수=24+strlen(이름);보낸수=0;단계=5;return;}
+        const char *tsǒ="jkoros native";쓰기32(출력+20,strlen(tsǒ));memcpy(출력+24,tsǒ,strlen(tsǒ));출력수=24+strlen(tsǒ);보낸수=0;단계=5;return;}
     if(단계!=5||!입력수)return;
     unsigned 유형=입력[0],필요=유형==0?20:유형==2?4:유형==3?10:유형==4?8:유형==5?6:유형==6?8:0;
     if(!필요){닫기();return;}if(입력수<필요)return;

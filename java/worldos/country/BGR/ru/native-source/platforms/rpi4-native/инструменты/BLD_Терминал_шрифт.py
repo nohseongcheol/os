@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Noto CJK/DejaVu의 라이선스와 출처를 보존한 고정 폭 терминал 비트맵 генерировать. 평상시 빌드는 vendor файл использовать_ЗНАЧЕН."""
+"""Noto CJK/DejaVu의 라이선스와 출처를 보존한 고정 горизонтальнаяПротяжённость терминал 비트맵 генерировать. 평상시 빌드는 vendor файл использовать_ЗНАЧЕН."""
 from pathlib import Path
 import hashlib
 import json
@@ -20,8 +20,8 @@ def запустить():
             for координата_X in range(16): BITS_Список = BITS_Список * 2 + (рисунок_ЗНАЧЕН.getpixel((координата_X, Y_координата)) >= 96)
             данные += BITS_Список.to_bytes(2, 'big')
     целевое_значение = задача_корень / 'vendor/terminal-font.bin'; целевое_значение.write_bytes(данные)
-    이용허락목록 = [Path('/usr/share/doc/fonts-noto-cjk/copyright'), Path('/usr/share/doc/fonts-dejavu-core/copyright')]
-    for 원본주소 in 이용허락목록: (задача_корень / 'vendor' / ('LICENSE.' + 원본주소.parent.name)).write_bytes(원본주소.read_bytes())
+    лицензии = [Path('/usr/share/doc/fonts-noto-cjk/copyright'), Path('/usr/share/doc/fonts-dejavu-core/copyright')]
+    for исходныйАдрес in лицензии: (задача_корень / 'vendor' / ('LICENSE.' + исходныйАдрес.parent.name)).write_bytes(исходныйАдрес.read_bytes())
     (задача_корень / 'vendor/terminal-font.json').write_text(json.dumps({'name': 'JKOROS terminal bitmap', 'format': '16 rows, big-endian uint16 mask; BMP then U+1F600..1F64F', 'glyphs': 65536+80, 'sha256': hashlib.sha256(данные).hexdigest(), 'sources': {данные_позиция: hashlib.sha256(Path(данные_позиция).read_bytes()).hexdigest() for данные_позиция in путь_Список}}, indent=2) + '\n')
     print(целевое_значение)
 

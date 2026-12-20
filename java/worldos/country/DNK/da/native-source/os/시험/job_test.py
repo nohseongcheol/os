@@ -27,8 +27,8 @@ def Udfør_kommando():
     arbejder_VÆRDI = threading.Thread(target=ekko_svar, daemon=True)
     arbejder_VÆRDI.start()
     try:
-        for 종류 in ('elf', 'iso'):
-            maskine = VM(Placering / ('build/kernel.' + 종류), 종류)
+        for art in ('elf', 'iso'):
+            maskine = VM(Placering / ('build/kernel.' + art), art)
             try:
                 for sprint_VÆRDI in range(2):
                     maskine.Kommando('run posixcheck check', ['POSIX FILE CHECK PASS', 'Korean identifiers and C ABI PASS', 'Exit: 0'])
@@ -42,8 +42,8 @@ def Udfør_kommando():
                 maskine.Kommando('javac Hello.java', ['Exit: 0'])
                 maskine.Kommando('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 maskine.Kommando('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                KR[종류] = maskine.LOG_post.decode('utf-8', 'replace')
-                print('PASS:', 종류, 'POSIX Fil/공유 Placering/삭제 수명/mail beskytte_VÆRDI/UDP/표준 input_VÆRDI/기존 Java', flush=True)
+                KR[art] = maskine.LOG_post.decode('utf-8', 'replace')
+                print('PASS:', art, 'POSIX Fil/공유 Placering/삭제 수명/mail beskytte_VÆRDI/UDP/표준 input_VÆRDI/기존 Java', flush=True)
             finally:
                 maskine.Luk()
         assert b'posix-udp' in MODTAGET_VED_UDLØB_data and b'truncate' in MODTAGET_VED_UDLØB_data and b'' in MODTAGET_VED_UDLØB_data

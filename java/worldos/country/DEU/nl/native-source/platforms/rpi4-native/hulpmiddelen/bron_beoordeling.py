@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""opslagplaats_wortel 전체의 Eigen 원문을 목록화한다. extern_WAARDE/genereren 코드는 세기 전에 제외한다."""
+"""opslagplaats_wortel 전체의 Eigen 원문을 목록화한다. extern_WAARDE/genereren 코드는 telwaarde 전에 제외한다."""
 import ast
 import hashlib
 import json
@@ -10,32 +10,32 @@ Taken_wortel = Path(__file__).resolve().parents[1]
 opslagplaats_wortel = Taken_wortel.parents[1]
 
 def starten():
-    제외 = {'build', 'dist', 'vendor', '.git', '.vbox', '__pycache__', '.venv'}
+    sluitWaardeUit = {'build', 'dist', 'vendor', '.git', '.vbox', '__pycache__', '.venv'}
     LOG_RECORD = []
-    for map_WAARDE, 하위들, 파일들 in os.walk(str(opslagplaats_wortel)):
-        하위들[:] = sorted(Naam for Naam in 하위들 if Naam not in 제외)
-        for Naam in sorted(파일들):
+    for map_WAARDE, lijstVanKinderen, bestandsvermeldingen in os.walk(str(opslagplaats_wortel)):
+        lijstVanKinderen[:] = sorted(Naam for Naam in lijstVanKinderen if Naam not in sluitWaardeUit)
+        for Naam in sorted(bestandsvermeldingen):
             pad = Path(map_WAARDE)/Naam
             if pad.suffix not in ('.java', '.c', '.h', '.cpp', '.py'): continue
             gegevens = pad.read_bytes()
             invoer_WAARDE_962f286b = {'path': str(pad.relative_to(opslagplaats_wortel)), 'sha256': hashlib.sha256(gegevens).hexdigest(),
                   'ascii_filename': all(ord(teken_WAARDE)<128 for teken_WAARDE in pad.stem)}
             if pad.suffix == '.py':
-                남은선언 = []
+                resterendeDeclaraties = []
                 try:
                     for knooppunt_WAARDE in ast.walk(ast.parse(gegevens.decode('utf-8-sig'))):
-                        낱말 = ''
-                        if isinstance(knooppunt_WAARDE, (ast.FunctionDef, ast.ClassDef)): 낱말 = knooppunt_WAARDE.name
-                        elif isinstance(knooppunt_WAARDE, ast.arg): 낱말 = knooppunt_WAARDE.arg
-                        elif isinstance(knooppunt_WAARDE, ast.Name) and isinstance(knooppunt_WAARDE.ctx, ast.Store): 낱말 = knooppunt_WAARDE.id
-                        if 낱말 and all(ord(teken_WAARDE)<128 for teken_WAARDE in 낱말) and 낱말 != '_' and not 낱말.startswith('__'):
-                            남은선언.append({'name': 낱말, 'line': knooppunt_WAARDE.lineno})
-                    invoer_WAARDE_962f286b['ascii_python_declarations'] = 남은선언
+                        lexicaleEenheid = ''
+                        if isinstance(knooppunt_WAARDE, (ast.FunctionDef, ast.ClassDef)): lexicaleEenheid = knooppunt_WAARDE.name
+                        elif isinstance(knooppunt_WAARDE, ast.arg): lexicaleEenheid = knooppunt_WAARDE.arg
+                        elif isinstance(knooppunt_WAARDE, ast.Name) and isinstance(knooppunt_WAARDE.ctx, ast.Store): lexicaleEenheid = knooppunt_WAARDE.id
+                        if lexicaleEenheid and all(ord(teken_WAARDE)<128 for teken_WAARDE in lexicaleEenheid) and lexicaleEenheid != '_' and not lexicaleEenheid.startswith('__'):
+                            resterendeDeclaraties.append({'name': lexicaleEenheid, 'line': knooppunt_WAARDE.lineno})
+                    invoer_WAARDE_962f286b['ascii_python_declarations'] = resterendeDeclaraties
                 except (SyntaxError, UnicodeError) as fout:
                     invoer_WAARDE_962f286b['parse_error'] = str(fout)
             LOG_RECORD.append(invoer_WAARDE_962f286b)
     resultaat = {'scope': 'first-party Java/C/C++/Python, entire jkoros repository',
-          'excluded_directory_names': sorted(제외), 'files': LOG_RECORD,
+          'excluded_directory_names': sorted(sluitWaardeUit), 'files': LOG_RECORD,
           'file_count': len(LOG_RECORD), 'ascii_filename_count': sum(invoer_WAARDE_962f286b['ascii_filename'] for invoer_WAARDE_962f286b in LOG_RECORD),
           'python_files_with_ascii_declarations': sum(bool(invoer_WAARDE_962f286b.get('ascii_python_declarations')) for invoer_WAARDE_962f286b in LOG_RECORD),
           'all_repository_identifiers_korean': False,

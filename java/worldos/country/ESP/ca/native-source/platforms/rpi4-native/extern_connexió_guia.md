@@ -2,11 +2,11 @@
 
 대상은 `jkoros/platforms/rpi4-native`이다. Linux를 실행하지 않는다. SSH와 VNC의 TCP Connecta·인증·Ordre Procés_VALOR_introducció·화면 전송은 게스트 커널에서 수행한다. QEMU는 SLIP 통신로와 NAT만 제공한다. 기존 `--desktop`의 QEMU VNC 중계와 별개의 구현이다.
 
-| 기능 | 현재 구현 | validar clip |
+| 기능 | 현재 implementació | validar clip |
 |---|---|---|
 | per_cable_VALOR LAN | Pi4 GENET v5, BCM54213 계열 PHY, ARP, IPv4 TCP/UDP/ICMP, DHCP | ARM64 generar_sistema 및 모의 MMIO/MDIO 시험. **실물 Tauler 미검증** |
 | SSH | TCP 22, libassh 1.1 (LGPL-2.1-or-later), 장치별 ECDSA Clau_VALOR, contrasenya_VALOR 인증, interactiu 콘솔·Ordre Executa_ordre | real_dades OpenSSH 클라이언트로 QEMU 게스트에 connexió_e05f319b |
-| VNC | TCP 5900, RFB 3.8, contrasenya_VALOR 인증, real_dades 프레임버퍼·canviar_VALOR 타일, 키보드·마우스·두벌식 입력 | real_dades RFB 전문을 주고받는 클라이언트로 QEMU 게스트 시험 |
+| VNC | TCP 5900, RFB 3.8, contrasenya_VALOR 인증, real_dades 프레임버퍼·canviar_VALOR 타일, 키보드·마우스·두벌식 Entrada | real_dades RFB 전문을 주고받는 클라이언트로 QEMU 게스트 시험 |
 | RDP | 미구현 | Remmina에서 **VNC**를 선택한다 |
 
 SSH는 현재 nucli_VALOR shell 콘솔을 공유하며 별도 usuari·독립 프로세스·POSIX PTY를 만들지 않는다. 한 번에 SSH 한 Connecta, VNC 한 연결을 받는다. 로컬 셸이 Ordre/vi/프로그램을 Executa_ordre 중이면 새 SSH shell 요청은 거절한다. 콘솔을 조작하는 사람은 한 명으로 운영한다. SFTP/SCP, SSH 포트 desviar_VALOR, 공개키 usuari 인증은 아직 지원하지 않는다. VNC 화면 자료는 암호화되지 않으므로 신뢰하는 LAN 또는 VPN 안에서 사용한다.
@@ -29,9 +29,9 @@ Ajusts 작업은 **jkoros 게스트 안이 아니라 generar_sistema PC의 Linux
 | introducció_VALOR | 현재 Ajusts 방법과 제약 |
 |---|---|
 | SSH usuari | `user` 한 개로 고정. `root`나 임의 이름으로 로그인할 수 없음 |
-| SSH contrasenya_VALOR | `access.json`의 `ssh_password`. 최소 durada_VALOR 제한 없음. 서버의 UTF-8 256바이트 상한은 유지 |
+| SSH contrasenya_VALOR | `access.json`의 `ssh_password`. mínim durada_VALOR Límit 없음. 서버의 UTF-8 256바이트 상한은 유지 |
 | VNC usuari | 없음. Remmina의 usuari 이름은 비워 둠 |
-| VNC contrasenya_VALOR | `access.json`의 `vnc_password`. ASCII 문자열이며 durada_VALOR 제한 없음. 표준 인증에서는 frontal_VALOR 8바이트만 사용하고 짧으면 0으로 emplenar_VALOR |
+| VNC contrasenya_VALOR | `access.json`의 `vnc_password`. ASCII 문자열이며 durada_VALOR Límit 없음. 표준 인증에서는 frontal_VALOR 8바이트만 사용하고 짧으면 0으로 emplenar_VALOR |
 | 계정 관리 | 게스트 `useradd`, `passwd`, `/etc/passwd`, `/etc/ssh/sshd_config` 기반 관리 미구현 |
 | canviar_VALOR 적용 | Ajusts Fitxer Store_VALOR → generar_sistema → 새 nucli_VALOR/이미지로 재부팅 |
 
@@ -42,7 +42,7 @@ cd /home/user/jkoros/platforms/rpi4-native
 python3 Eines/remot_Configuració.py show
 ```
 
-Ajusts 파일의 구조는 다음과 같다. 아래 암호는 format_VALOR 설명용이며 real_dades 암호로 사용하지 않는다.
+Ajusts 파일의 구조는 다음과 같다. Part_inferior 암호는 format_VALOR 설명용이며 real_dades 암호로 사용하지 않는다.
 
 ```json
 {
@@ -52,7 +52,7 @@ Ajusts 파일의 구조는 다음과 같다. 아래 암호는 format_VALOR 설�
 }
 ```
 
-SSH의 16자 최소 길이와 VNC의 정확히 8자 조건을 제거했다. 1자·4자 암호와 빈 cadena_VALOR `""`도
+SSH의 16자 mínim 길이와 VNC의 정확히 8자 조건을 제거했다. 1자·4자 암호와 빈 cadena_VALOR `""`도
 설정할 수 있다. VNC의 8자 초과 부분은 인증에 반영되지 않는다. 예를 들어 `abcdefghX`와
 `abcdefghY`는 같은 VNC 인증 키가 된다. 이는 [RFB 표준의 contrasenya_VALOR Procés_VALOR_introducció](https://www.rfc-editor.org/rfc/rfc6143.html#section-7.2.2)에 따른다.
 VNC ASCII 조건과 SSH 서버의 256바이트 상한, 고정 usuari 이름은 별도 제약으로 유지한다.
@@ -83,7 +83,7 @@ make build
 python3 Eines/Executa_ordre.py --remote --resolution 1920x1080
 ```
 
-Pi4 SD 이미지에 적용할 때에는 `make cosl-dist RESOLUTION=1920x1080`으로 새 배포 이미지를 만들고,
+Pi4 SD 이미지에 적용할 때에는 `make cosl-dist RESOLUTION=1920x1080`으로 새 Distribució 이미지를 만들고,
 ús_VALOR 중인 SD 부팅 영역에도 새 커널을 적용한 ENRERE_VALOR 부팅한다. PC에서 Ajusts 파일만 바꾸면 SD의 커널은 바뀌지 않는다.
 
 usuari 이름을 바꾸는 Ajusts 기능은 아직 없다. JSON의 `user`만 바꾸면 generar 도구가 거부하며,
@@ -97,13 +97,13 @@ usuari 이름을 바꾸는 Ajusts 기능은 아직 없다. JSON의 `user`만 바
 
 ```sh
 ssh -p 2222 user@127.0.0.1
-# Ordre 하나 Executa_ordre
+# Ordre u Executa_ordre
 ssh -p 2222 user@127.0.0.1 'ipconfig'
 ```
 
-Remmina 새 연결에서 프로토콜 **VNC**, servidor_VALOR `127.0.0.1:5903`, 암호는 `vnc_password` 값을 사용한다. SSH 암호와 VNC 암호는 서로 다르다. VNC는 최초 인증 후 GUI 터미널을 연다. `F9`, `Shift+Space`, 한/영 키로 영어·한글을 전환한다. `Ctrl+Shift+T`는 새 Terminal, `F6`는 Finestra canvi_MODA, `F12`는 Finestra 닫기다. Finestra finestra_Títol 끌기와 모서리 왼쪽 버튼 끌기를 지원한다. remot_VALOR PC 입력기를 통해 전달한 Unicode 글쇠도 UTF-8로 입력된다. 게스트 VNC의 클립보드 전송은 아직 적용하지 않는다.
+Remmina 새 연결에서 프로토콜 **VNC**, servidor_VALOR `127.0.0.1:5903`, 암호는 `vnc_password` 값을 사용한다. SSH 암호와 VNC 암호는 서로 다르다. VNC는 최초 인증 후 GUI 터미널을 연다. `F9`, `Shift+Space`, 한/영 키로 영어·한글을 전환한다. `Ctrl+Shift+T`는 새 Terminal, `F6`는 Finestra canvi_MODA, `F12`는 Finestra 닫기다. Finestra finestra_Títol 끌기와 모서리 esquerre 버튼 끌기를 지원한다. remot_VALOR PC 입력기를 통해 전달한 Unicode 글쇠도 UTF-8로 입력된다. 게스트 VNC의 클립보드 전송은 아직 적용하지 않는다.
 
-SSH에서는 remot_VALOR PC의 입력기 또는 UTF-8 붙여넣기를 사용한다. 현재 콘솔의 한글 두벌식 전환은 VNC 글쇠 처리에 적용된다. SSH 연결만 종료하려면 `Ctrl+D`를 사용한다. `poweroff`는 게스트 sistema_operatiu 전체를 종료한다.
+SSH에서는 remot_VALOR PC의 입력기 또는 UTF-8 붙여넣기를 사용한다. 현재 콘솔의 한글 두벌식 전환은 VNC tecla 처리에 적용된다. SSH 연결만 종료하려면 `Ctrl+D`를 사용한다. `poweroff`는 게스트 sistema_operatiu 전체를 종료한다.
 
 `--remote`는 `--network`와 `--forward tcp:2222:22 --forward tcp:5903:5900`의 단축 옵션이다. `--desktop` 없이도 remot_VALOR 화면을 제공한다. 포트를 바꾸려면 직접 desviar_VALOR 규칙을 지정한다:
 
@@ -113,7 +113,7 @@ python3 Eines/Executa_ordre.py --network --forward tcp:2223:22 --forward tcp:590
 
 이 예에서는 SSH에 `-p 2223`, Remmina 서버에 `127.0.0.1:5904`를 사용한다.
 게스트 안에서 대기하는 포트 22·5900은 그대로다. 이 명령에서 `--remote`까지 추가하면
-valor_per_defecte 2222·5903 규칙도 함께 추가되므로 포트 교체 목적이라면 위 Ordre 그대로 사용한다.
+valor_per_defecte 2222·5903 규칙도 함께 추가되므로 포트 교체 목적이라면 Part_superior Ordre 그대로 사용한다.
 
 | connexió_e05f319b objectiu | SSH 클라이언트 Adreça | Remmina VNC servidor_VALOR |
 |---|---|---|
@@ -121,7 +121,7 @@ valor_per_defecte 2222·5903 규칙도 함께 추가되므로 포트 교체 목�
 | 다른 PC에서 QEMU (`--network-host` cedir_VALOR) | `ssh -p 2222 user@실행_PC_IP` | `실행_PC_IP:5903` |
 | 실물 Pi4의 주소가 정상 할당된 경우 | `ssh user@라즈베리파이_IP` | `라즈베리파이_IP:5900` |
 
-기존 `--desktop`의 5902 포트는 QEMU 화면/입력 중계다. 여기서 설명하는 게스트 `vncd`의
+기존 `--desktop`의 5902 포트는 QEMU 화면/Entrada 중계다. 여기서 설명하는 게스트 `vncd`의
 5900→5903 경로와 다르므로 `vncd stop`으로 `--desktop` 화면 서버가 중지되지는 않는다.
 
 ## 다른 PC에서 QEMU 게스트에 connexió_e05f319b
@@ -130,7 +130,7 @@ valor_per_defecte 2222·5903 규칙도 함께 추가되므로 포트 교체 목�
 python3 Eines/Executa_ordre.py --remote --network-host 0.0.0.0 --resolution 1920x1080
 ```
 
-이 실행에 한해 호스트의 extern_VALOR 인터페이스로 포트 전달을 연다. 기본값 `127.0.0.1`은 계속 이 PC에서만 접근할 수 있다. 다른 PC는 `ssh -p 2222 user@실행_PC의_LAN_IP`와 Remmina VNC `실행_PC의_LAN_IP:5903`으로 접속한다. allotjar 방화벽에서 TCP 2222·5903을 허용해야 하며, allotjar 자체가 가상 머신이면 상위 가상 머신의 브리지 또는 해당 포트 전달도 필요하다. 테스트 도구는 allotjar 방화벽을 변경하지 않는다.
+이 실행에 한해 호스트의 extern_VALOR 인터페이스로 포트 전달을 연다. 기본값 `127.0.0.1`은 Continua 이 PC에서만 접근할 수 있다. 다른 PC는 `ssh -p 2222 user@실행_PC의_LAN_IP`와 Remmina VNC `실행_PC의_LAN_IP:5903`으로 접속한다. allotjar 방화벽에서 TCP 2222·5903을 허용해야 하며, allotjar 자체가 가상 머신이면 상위 가상 머신의 브리지 또는 해당 포트 전달도 필요하다. 테스트 도구는 allotjar 방화벽을 변경하지 않는다.
 
 FTP는 기존 `ftpd start` 명령을 실행했을 때만 활성화된다. `--network-host 0.0.0.0`은 FTP desviar_VALOR 포트에도 적용된다. 현재 FTP는 익명 RAM Fitxer 서비스이므로 필요한 동안에만 사용한다.
 
@@ -158,11 +158,11 @@ ping -c 3 192.168.1.1
 
 Adreça canviar_VALOR 전에 connexió_e05f319b 중인 SSH/VNC/FTP와 일반 소켓을 닫는다. Adreça `0.0.0.0`에 묶인 대기용 SSH/VNC 창구는 유지할 수 있다. Adreça·Fitxer·게스트 programa_f5044b9b instal_lar_VALOR 자료는 현재 RAM 상태이므로 재부팅 후 유지되지 않는다.
 
-**실물 Pi4 Connecta 정보가 제공되지 않아 전원 투입·랜 케이블 송수신·extern_VALOR PC 접속은 확인하지 못했다.** GENET 드라이버가 추가되었다는 사실과 실물에서 작동이 검증되었다는 사실은 구분한다. `LINK DOWN`, DHCP 미할당, RNG200 이상 등이 발생하면 UART 로그와 `ipconfig` 결과로 보드별 확인이 필요하다. Wi-Fi와 USB 키보드 드라이버는 이번 구현 범위에 없다.
+**실물 Pi4 Connecta 정보가 제공되지 않아 전원 투입·랜 케이블 송수신·extern_VALOR PC 접속은 확인하지 못했다.** GENET 드라이버가 추가되었다는 사실과 실물에서 작동이 검증되었다는 사실은 구분한다. `LINK DOWN`, DHCP 미할당, RNG200 이상 등이 발생하면 UART 로그와 `ipconfig` 결과로 보드별 확인이 필요하다. Wi-Fi와 USB 키보드 드라이버는 이번 implementació 범위에 없다.
 
 ## 서비스 명령과 시험
 
-아래 명령은 **부팅한 jkoros Terminal**에서 실행한다. allotjar Linux의 `sshd`나 `systemctl` 명령이 아니다.
+Part_inferior 명령은 **부팅한 jkoros Terminal**에서 실행한다. allotjar Linux의 `sshd`나 `systemctl` 명령이 아니다.
 
 ```text
 sshd status       # segur_shell Estat_VALOR
@@ -207,11 +207,11 @@ make test-passwords
 make test-genet
 ```
 
-remot_VALOR 시험은 별도 QEMU를 띄우고 `127.0.0.5`의 임시 포트만 사용한다. 결과는 `build/verification/native-remote/report.json`, SSH/직렬 LOG_VALOR 및 화면 캡처에 남는다. LAN·공인 인터넷·실물 보드를 시험한 결과가 아니다. GENET 시험은 MMIO/MDIO 모형으로 inicialitzar, enviar_VALOR Loop_VALOR 포화·Cicle_VALOR, rebre_VALOR durada_VALOR 경계, 링크 끊김, resposta Hora_VALOR 초과를 확인한다.
+remot_VALOR 시험은 별도 QEMU를 띄우고 `127.0.0.5`의 임시 포트만 사용한다. 결과는 `build/verification/native-remote/report.json`, SSH/직렬 LOG_VALOR 및 화면 캡처에 남는다. LAN·공인 인터넷·실물 보드를 시험한 결과가 아니다. GENET 시험은 MMIO/MDIO 모형으로 inicialitzar, enviar_VALOR Loop_VALOR 포화·Cicle_VALOR, rebre_VALOR durada_VALOR frontera, 링크 끊김, resposta Hora_VALOR 초과를 확인한다.
 
 contrasenya_VALOR durada_VALOR 시험은 임시 Ajusts·커널을 만들어 짧은 contrasenya_VALOR·8자 초과 VNC contrasenya_VALOR·빈 암호로 SSH/VNC 인증을
 검사한다. 개인 `access.json`은 수정하지 않으며 결과는 `build/verification/password-length/`에 저장한다.
 
-remot_VALOR 서비스는 `remot_VALOR/`, per_cable_VALOR 드라이버는 `xarxa_Pila/per_cable_xarxa.c`에 있다. SSH는 libassh(LGPL-2.1-or-later), VNC 인증은 BearSSL(MIT)을 사용한다. GENET은 FreeBSD의 BSD 구현으로 교체했다. 버전·해시는 `vendor/remote-sources.json`, 배포 조건과 재연결 방법은 [COSL 배포 LLEGIU_ME_eb81d7d9](COSL배포안내.md)를 참고한다.
+remot_VALOR 서비스는 `remot_VALOR/`, per_cable_VALOR 드라이버는 `xarxa_Pila/per_cable_xarxa.c`에 있다. SSH는 libassh(LGPL-2.1-or-later), VNC 인증은 BearSSL(MIT)을 사용한다. GENET은 FreeBSD의 BSD 구현으로 교체했다. 버전·해시는 `vendor/remote-sources.json`, Distribució 조건과 재연결 방법은 [COSL Distribució LLEGIU_ME_eb81d7d9](COSL배포안내.md)를 참고한다.
 
 This product includes software developed by Bill Paul.

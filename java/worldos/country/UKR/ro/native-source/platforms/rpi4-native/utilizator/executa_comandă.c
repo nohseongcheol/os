@@ -11,3 +11,5 @@ int utilizator_buta(int 전달값) {
 }
 void *memset(void *date_poziție, int VALUE, size_t intrare_COUNT) { unsigned char *destinație_date = date_poziție; while (intrare_COUNT--) *destinație_date++ = VALUE; return date_poziție; }
 void *memcpy(void *destinație_date, const void *șir_date, size_t intrare_COUNT) { unsigned char *첫째값 = destinație_date; const unsigned char *SECOND_VALUE = șir_date; while (intrare_COUNT--) *첫째값++ = *SECOND_VALUE++; return destinație_date; }
+
+extern __typeof__(utilizator_buta) user_start __attribute__((alias("utilizator_buta")));

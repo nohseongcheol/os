@@ -22,10 +22,10 @@ def ħalaq_mill_bogħod(pprojetta_għerq, 번역기, Arkivju_għodda, Settings, 
     인수 = Settings + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
                     '-I', pprojetta_għerq / 'mill_bogħod_VALUE', '-I', 출력, '-I', sigur_shell,
                     '-I', password_VALUE / 'inc', '-I', password_VALUE / 'src', '-isystem', '/usr/include/newlib']
-    def 묶기(isem, mogħdija_Lista, 접두):
+    def 묶기(isem, mogħdija_Lista, Prefiss):
         목적들 = []
         for mogħdija in mogħdija_Lista:
-            destinazzjoni_VALUE = 출력 / (접두 + mogħdija.stem + '.o')
+            destinazzjoni_VALUE = 출력 / (Prefiss + mogħdija.stem + '.o')
             eżegwixxa_kmand([번역기] + 인수 + ['-c', mogħdija, '-o', destinazzjoni_VALUE])
             목적들.append(destinazzjoni_VALUE)
         with tempfile.TemporaryDirectory(dir=str(출력)) as 임시:

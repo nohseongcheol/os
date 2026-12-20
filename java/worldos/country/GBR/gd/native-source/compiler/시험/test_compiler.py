@@ -14,7 +14,7 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.eòlaire_VALUE = Path(self.임시.name)
 
-    def tog_tùs(self, tùs, 추가=None, 성공=True, targaid='linux', 내보냄=None):
+    def tog_tùs(self, tùs, 추가=None, sonas=True, targaid='linux', 내보냄=None):
         slighe_Liosta = []
         for Ainm, susbaint_VALUE in dict({'시험': tùs}, **(추가 or {})).items():
             Slighe = self.eòlaire_VALUE / (Ainm + '.java')
@@ -24,7 +24,7 @@ class 네이티브시험(unittest.TestCase):
         if 내보냄 is not None: àithne += ['--export', 내보냄]
         tomhas = subprocess.run(àithne + slighe_Liosta,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if sonas:
             self.assertEqual(tomhas.returncode, 0, tomhas.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(tomhas.returncode, 0)
@@ -37,12 +37,12 @@ class 네이티브시험(unittest.TestCase):
     def 자바대조(self, tùs, 추가=None):
         self.tog_tùs(tùs, 추가)
         (self.eòlaire_VALUE / 'òstair.java').write_text(
-            'public class òstair { public static void main(String[] 인수) { System.exit(시험.ruith()); } }', encoding='utf-8')
+            'public class òstair { public static void main(String[] Argamaidean) { System.exit(시험.ruith()); } }', encoding='utf-8')
         subprocess.run(['javac', '-encoding', 'UTF-8', '-d', str(self.eòlaire_VALUE)] +
                        [str(Slighe) for Slighe in self.eòlaire_VALUE.glob('*.java')], check=True, timeout=30)
         기대 = subprocess.run(['java', '-cp', str(self.eòlaire_VALUE), 'òstair'], timeout=5).returncode
         dearbh_dàta = self.실행결과()
-        self.assertGreaterEqual(dearbh_dàta, 0, '신호로 종료됨 (샌드박스의 32비트 syscall 제한 여부 dearbh)')
+        self.assertGreaterEqual(dearbh_dàta, 0, '신호로 종료됨 (샌드박스의 32비트 syscall Crìoch 여부 dearbh)')
         self.assertEqual(dearbh_dàta, 기대)
 
     def test_정수연산과이동(self):
@@ -133,7 +133,7 @@ class 네이티브시험(unittest.TestCase):
         선언 = '\n'.join('int VALUE{} = {};'.format(INDEX, INDEX) for INDEX in range(270))
         덧셈 = '+'.join('VALUE{}'.format(INDEX) for INDEX in range(270))
         self.자바대조('public class 시험 { public static int ruith() {' + 선언 +
-                    'VALUE_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'VALUE269 += 300; return (' + 덧셈 + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,13 +163,13 @@ class 네이티브시험(unittest.TestCase):
         ]
         for 몸체 in 경우들:
             with self.subTest(몸체=몸체):
-                self.tog_tùs('public class 시험 { ' + 몸체 + ' }', 성공=False)
+                self.tog_tùs('public class 시험 { ' + 몸체 + ' }', sonas=False)
 
     def test_실패시기존출력보존(self):
-        출력 = self.eòlaire_VALUE / 'native'
-        출력.write_bytes(b'original-output')
-        self.tog_tùs('public class 시험 { public static int ruith() { return missing; } }', 성공=False)
-        self.assertEqual(출력.read_bytes(), b'original-output')
+        às_chur = self.eòlaire_VALUE / 'native'
+        às_chur.write_bytes(b'original-output')
+        self.tog_tùs('public class 시험 { public static int ruith() { return missing; } }', sonas=False)
+        self.assertEqual(às_chur.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
         self.tog_tùs('public class 시험 { public static int ruith() { return 37; } }')
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.eòlaire_VALUE / 'native')]))
         # cleachdaiche ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.tog_tùs('public class 시험 { public static int ruith() { return uidheam_VALUE.포트읽기(1); } }',
-                    {'uidheam_VALUE': 'public class uidheam_VALUE { public static native int 포트읽기(int VALUE); }'}, 성공=False, targaid='user')
+                    {'uidheam_VALUE': 'public class uidheam_VALUE { public static native int 포트읽기(int VALUE); }'}, sonas=False, targaid='user')
 
     def test_내보내기검증(self):
         tùs = 'public class 시험 { public static int ruith() { return 0; } static int 호출(int VALUE) { return VALUE; } }'
         self.tog_tùs(tùs, targaid='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.eòlaire_VALUE / 'native')]))
-        self.tog_tùs(tùs, 성공=False, 내보냄='bad;name=시험.호출')
-        self.tog_tùs(tùs, 성공=False, 내보냄='missing=시험.없음')
+        self.tog_tùs(tùs, sonas=False, 내보냄='bad;name=시험.호출')
+        self.tog_tùs(tùs, sonas=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

@@ -17,7 +17,7 @@ class စက်ကုဒ်ဘာသာပြန်စက်:
     def ထုတ်လုပ်(자신, အချက်အမှတ်တစ်ခု, ထုတ်ပေးစာရင်း, 범용문자표기=False):
         with tempfile.TemporaryDirectory(prefix='java-aot-') as အလုပ်:
             ရလဒ်လမ်းကြောင်း = Path(အလုပ်)/'generated.c'
-            အမိန့် = ['sh', str(စီမံကိန်းအမြစ်/'미리번역.sh'), '--entry', အချက်အမှတ်တစ်ခု,
+            အမိန့် = ['sh', str(စီမံကိန်းအမြစ်/'ကြိုတင်ပြုစု.sh'), '--entry', အချက်အမှတ်တစ်ခု,
                     '--profile', 자신.လုပ်ဆောင်မှုဦးတည်ချက်, '--heap-words', str(자신.ပုံတင်မှတ်ဉာဏ်စကားလုံးအရေအတွက်), '-o', str(ရလဒ်လမ်းကြောင်း)]
             if 범용문자표기: အမိန့်.append('--ucn')
             for သတ်မှတ်ပေးတန်ဖိုး in ထုတ်ပေးစာရင်း: အမိန့်.extend(['--export', သတ်မှတ်ပေးတန်ဖိုး])
@@ -27,6 +27,6 @@ class စက်ကုဒ်ဘာသာပြန်စက်:
             return ရလဒ်လမ်းကြောင်း.read_text()
 
 def လုပ်ဆောင်():
-    raise SystemExit(subprocess.call(['sh', str(စီမံကိန်းအမြစ်/'미리번역.sh')] + sys.argv[1:]))
+    raise SystemExit(subprocess.call(['sh', str(စီမံကိန်းအမြစ်/'ကြိုတင်ပြုစု.sh')] + sys.argv[1:]))
 
 if __name__ == '__main__': လုပ်ဆောင်()

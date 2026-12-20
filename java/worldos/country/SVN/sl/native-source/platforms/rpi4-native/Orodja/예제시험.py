@@ -107,13 +107,13 @@ def preskusiti_jezik(jezik,odmev_strežnik_vnos,KR_podatki):
         elif jezik=='c':
             for Ime,전달값,예상결과 in [('Izpis','', 'C Izpis: 안녕하세요 😀'),('Datoteka','',예상파일),
                     ('네트워크',' '+str(odmev_strežnik_vnos.UDP_vrata),'C 네트워크 확인: UDP 한글')]:
-                Izvedi_ukaz('cc '+Ime+'예제.c -o Izvedi_ukaz','Compiled native ARM64 ELF:')
+                Izvedi_ukaz('cc '+Ime+'primer.c -o Izvedi_ukaz','Compiled native ARM64 ELF:')
                 Izvedi_ukaz('./Izvedi_ukaz'+전달값,예상결과)
             Izvedi_ukaz('cc PrimerRisanja.c -o Izvedi_ukaz','Compiled native ARM64 ELF:');grafični_elementi_ukaz='./Izvedi_ukaz'
         else:
             for Ime,전달값,예상결과 in [('Izpis','','PYTHON Izpis: 안녕하세요 😀'),('Datoteka','',예상파일),
                     ('네트워크',' '+str(odmev_strežnik_vnos.UDP_vrata),'PYTHON 네트워크 확인: UDP 한글')]:
-                Izvedi_ukaz('python '+Ime+'예제.py'+전달값,예상결과)
+                Izvedi_ukaz('python '+Ime+'primer.py'+전달값,예상결과)
             grafični_elementi_ukaz='python PrimerRisanja.py'
         Start_risba=Start_odmik(grafični_elementi_ukaz)
         Besedilo=sprejeti_sprejemati_prejeti_prejemati_e_pošta('그림을 확인한 ZAJ_VALUE Enter를 누르세요.\r\n'.encode(),Start_risba)
@@ -130,7 +130,7 @@ def preskusiti_jezik(jezik,odmev_strežnik_vnos,KR_podatki):
         assert 'exit 0' in sprejeti_sprejemati_prejeti_prejemati_e_pošta(b'jkoros-native> ',Start_risba)
         if jezik=='java':
             Start_okno=Start_odmik('java PrimerOkna')
-            sprejeti_sprejemati_prejeti_prejemati_e_pošta('GUI 예제 Pripravi: PrimerOkna'.encode(),Start_okno)
+            sprejeti_sprejemati_prejeti_prejemati_e_pošta('GUI primer Pripravi: PrimerOkna'.encode(),Start_okno)
             def klik_VALUE(가로,Navpično_položaj):
                 for Gumb in (1,0):odjemalec.sendall(struct.pack('>BBHH',5,Gumb,가로,Navpično_položaj))
             time.sleep(.3)

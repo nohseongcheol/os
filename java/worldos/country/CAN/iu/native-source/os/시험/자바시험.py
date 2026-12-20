@@ -127,7 +127,7 @@ def 실행시험(종류):
             기계.piqujijjut('javac Calc.java', ['javac error:', 'Exit: 1'])
             기계.piqujijjut('java Calc 6 guest', ['\r\n720\r\n', 'Exit: 0'])
         # utiqtaqtuq_atuutilik 실행은 atuqtuq 힙/프레임을 매번 초기화한다.
-        for 수 in range(12):
+        for ᓈᓴᐅᑦ in range(12):
             기계.piqujijjut('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         기계.piqujijjut('java Calc nope guest', ['NumberFormatException', 'Exit: 1'])
         기계.piqujijjut('java Calc 6', ['ArrayIndexOutOfBoundsException', 'Exit: 1'])
@@ -151,8 +151,8 @@ def 실행시험(종류):
         기계.piqujijjut('.save', ['Too much input; original preserved'])
         기계.piqujijjut('javac Hello.java', ['Compiled:', 'Exit: 0'])
         aaqqigiarli_atuutilik(기계, 'Full.java', 'public class Full { public static void main(String[] args) {} }')
-        for 수 in range(3):
-            aaqqigiarli_atuutilik(기계, 'f' + str(수), 'occupied')
+        for ᓈᓴᐅᑦ in range(3):
+            aaqqigiarli_atuutilik(기계, 'f' + str(ᓈᓴᐅᑦ), 'occupied')
         기계.piqujijjut('javac Full.java', ['cannot save class: -28', 'Exit: 1'])
         기계.piqujijjut('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         assert 'PANIC' not in 기계.papattivik_sanimukutaak.decode('utf-8', 'replace')
@@ -177,12 +177,12 @@ def 주코드(titiqqat):
         위치값 += 4
         return atuutilik
     문자들 = {}
-    for 수 in range(1, 짧()):
+    for ᓈᓴᐅᑦ in range(1, 짧()):
         종류 = titiqqat[위치값]
         위치값 += 1
         if 종류 == 1:
             takininga_atuutilik = 짧()
-            문자들[수] = titiqqat[위치값:위치값 + takininga_atuutilik]
+            문자들[ᓈᓴᐅᑦ] = titiqqat[위치값:위치값 + takininga_atuutilik]
             위치값 += takininga_atuutilik
         elif 종류 in (7, 8): 위치값 += 2
         elif 종류 in (3, 9, 10, 12): 위치값 += 4
@@ -191,11 +191,11 @@ def 주코드(titiqqat):
     개수 = 짧()
     위치값 += 개수 * 2
     assert 짧() == 0
-    for 수 in range(짧()):
+    for ᓈᓴᐅᑦ in range(짧()):
         짧()
         atiq = 짧()
         짧()
-        for 수 in range(짧()):
+        for ᓈᓴᐅᑦ in range(짧()):
             piuluqqutit_atuutilik = 짧()
             anininga = 정()
             if 문자들[atiq] == b'main' and 문자들[piuluqqutit_atuutilik] == b'Code':

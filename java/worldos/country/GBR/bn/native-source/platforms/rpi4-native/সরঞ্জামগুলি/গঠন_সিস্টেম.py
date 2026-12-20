@@ -35,7 +35,7 @@ def চালনা():
     হরফ_ডাটা = (প্রকল্প_মূল / 'vendor/terminal-font.bin').read_bytes()
     if len(হরফ_ডাটা) != 65616 * 32 or hashlib.sha256(হরফ_ডাটা).hexdigest() != হরফ_তথ্য['sha256']:
         raise SystemExit('আদেশ_ব্যাখ্যাকারী হরফ_মান আকার/SHA256 불일치')
-    রপ্তানি_সারণি = {'jshell_interactive': '셸입출력.তথ্য_প্রযুক্তি_মিথস্ক্রিয়', 'jshell_output': '셸입출력.নির্গম', 'jshell_input': '셸입출력.입력', 'java_task': 'কারনেল.작업', 'jfs_path_start': 'মেমরি_ফাইলগুলি.পথ_শুরু',
+    রপ্তানি_সারণি = {'jshell_interactive': '셸입출력.তথ্য_প্রযুক্তি_মিথস্ক্রিয়', 'jshell_output': '셸입출력.নির্গম', 'jshell_input': '셸입출력.ইনপুট', 'java_task': 'কারনেল.작업', 'jfs_path_start': 'মেমরি_ফাইলগুলি.পথ_শুরু',
                'jfs_path_byte': 'মেমরি_ফাইলগুলি.পথ_বাইট', 'jfs_open': 'মেমরি_ফাইলগুলি.খুলুন',
                'jfs_read': 'মেমরি_ফাইলগুলি.পড়া', 'jfs_write': 'মেমরি_ফাইলগুলি.লেখা',
                'jfs_seek': 'মেমরি_ফাইলগুলি.সিক_পদ', 'jfs_close': 'মেমরি_ফাইলগুলি.বন্ধ_করুন',
@@ -58,7 +58,7 @@ def চালনা():
         if প্রতীক_মান.startswith('jstream_') or প্রতীক_মান.startswith('jnet_') and প্রতীক_মান not in ('jnet_put', 'jnet_get'):
             রপ্তানি_সারণি[প্রতীক_মান.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = রপ্তানি_সারণি.pop(প্রতীক_মান)
     예제들 = ['public final class পাঁজা { public static void প্রস্তুত_করুন() {']
-    for পথ_2 in sorted((প্রকল্প_মূল / '예제').iterdir()):
+    for পথ_2 in sorted((প্রকল্প_মূল / 'উদাহরণ').iterdir()):
         if পথ_2.is_file():
             예제들.append('명령해석기.স্থির_ফাইল(%s, %s);' %
                 (json.dumps(পথ_2.name), json.dumps(পথ_2.read_text(encoding='utf-8'), ensure_ascii=True)))
@@ -68,7 +68,7 @@ def চালনা():
         শ্রেণী_পথ = Path(작업경로)
         কার্যকর_করুন_আদেশ(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', শ্রেণী_পথ, '-sourcepath', শ্রেণী_পথ, '-d', শ্রেণী_পথ] + sorted((প্রকল্প_মূল / 'উৎস_নথি').glob('*.java')) + [গঠন_পথ / 'পাঁজা.java', গঠন_পথ / '예제꾸러미.java'])
-        # নথির_নাম·শেল·উইন্ডো 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
+        # নথির_নাম·শেল·উইন্ডো 세션·통신과 Java পর্দা 합성 배열을 모두 수용한다.
         যুক্তি_অ্যারে = ['sh', সংগ্রহস্থলের_মূল / 'compiler/미리번역.sh', '--entry', 'কারনেল.চালনা', '--heap-words', '1048576', '-o', গঠন_পথ / 'kernel-java.c']
         for প্রতীক_মান, পদ্ধতি_ভুক্তি in sorted(রপ্তানি_সারণি.items()):
             যুক্তি_অ্যারে += ['--export', প্রতীক_মান + '=' + পদ্ধতি_ভুক্তি]

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PyPI 실물 배포와 부정 입력·RAM 되돌림을 자체 커널에서 검사한다."""
+"""PyPI 실물 배포와 부정 Ndingedzo·RAM 되돌림을 자체 커널에서 검사한다."""
 import argparse
 import hashlib
 import io
@@ -16,19 +16,19 @@ from 꾸러미중계 import 꾸러미저장소, 압축풀기
 from 실행 import 기준
 
 
-def 시험휠(이름, 파일들, 규약='Root-Is-Purelib: true\n', 의존성=''):
+def 시험휠(dzina, 파일들, 규약='Root-Is-Purelib: true\n', 의존성=''):
     자료 = io.BytesIO()
     with zipfile.ZipFile(자료, 'w', zipfile.ZIP_DEFLATED) as 꾸러미:
-        꾸러미.writestr(이름 + '-1.0.dist-info/WHEEL', 'Wheel-Version: 1.0\n' + 규약)
-        꾸러미.writestr(이름 + '-1.0.dist-info/METADATA', 'Metadata-Version: 2.1\nName: ' + 이름 + '\nVersion: 1.0\n' + 의존성)
-        for 경로, 내용 in 파일들.items():
-            꾸러미.writestr(경로, 내용)
+        꾸러미.writestr(dzina + '-1.0.dist-info/WHEEL', 'Wheel-Version: 1.0\n' + 규약)
+        꾸러미.writestr(dzina + '-1.0.dist-info/METADATA', 'Metadata-Version: 2.1\nName: ' + dzina + '\nVersion: 1.0\n' + 의존성)
+        for 경로, Zwire_ngomu in 파일들.items():
+            꾸러미.writestr(경로, Zwire_ngomu)
     return 자료.getvalue()
 
 
 def 호스트검사():
-    정상 = 시험휠('jkoros-fixture', {'mod.py': '값=42\n'})
-    assert 압축풀기('jkoros_fixture-1.0-py3-none-any.whl', 정상, 'jkoros-fixture', '1.0') == {'mod.py': '값=42\n'.encode()}
+    정상 = 시험휠('jkoros-fixture', {'mod.py': 'Ndeme=42\n'})
+    assert 압축풀기('jkoros_fixture-1.0-py3-none-any.whl', 정상, 'jkoros-fixture', '1.0') == {'mod.py': 'Ndeme=42\n'.encode()}
     for 자료 in (
             시험휠('jkoros-fixture', {'../escape.py': ''}),
             시험휠('jkoros-fixture', {'/abs.py': ''}),
@@ -42,7 +42,7 @@ def 호스트검사():
             pass
         else:
             raise AssertionError('지원하지 않는 wheel을 받아들였습니다.')
-    print('PASS: wheel 경로·크기·C 확장·의존성 거부')
+    print('PASS: wheel 경로·Muelo·C Ekisithensheni·의존성 거부')
 
 
 def 빈접속번호():
@@ -62,20 +62,20 @@ def 시작():
     결과경로.mkdir(parents=True, exist_ok=True)
     저장경로 = 결과경로/'cache'
     저장경로.mkdir(exist_ok=True)
-    # 실제 PyPI 배포 파일. 시험용 wheel과 분리하고 PyPI SHA256도 기록한다.
+    # 실제 PyPI 배포 Faila. 시험용 wheel과 분리하고 PyPI SHA256도 기록한다.
     꾸러미저장소(기준/'build/pip-cache').준비('micropython-bisect==3.3.3')
     for 꼬리 in ('.archive', '.json'):
         shutil.copyfile(str(기준/'build/pip-cache'/('micropython-bisect==3.3.3'+꼬리)), str(저장경로/('micropython-bisect==3.3.3'+꼬리)))
     실물기록 = json.loads((저장경로/'micropython-bisect==3.3.3.json').read_text())
     assert 실물기록['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
-    for 이름, 파일들 in (
+    for dzina, 파일들 in (
             ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
-            ('jkoros-space', {'space%d.py' % 수: '값=1\n' for 수 in range(4)}),
+            ('jkoros-space', {'space%d.py' % 수: 'Ndeme=1\n' for 수 in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
-        자료 = 시험휠(이름, 파일들)
-        (저장경로/(이름+'==1.0.archive')).write_bytes(자료)
-        (저장경로/(이름+'==1.0.json')).write_text(json.dumps({'name': 이름, 'version': '1.0',
-            'filename': 이름.replace('-', '_')+'-1.0-py3-none-any.whl', 'url': 'test-fixture-only', 'sha256': hashlib.sha256(자료).hexdigest()}))
+        자료 = 시험휠(dzina, 파일들)
+        (저장경로/(dzina+'==1.0.archive')).write_bytes(자료)
+        (저장경로/(dzina+'==1.0.json')).write_text(json.dumps({'name': dzina, 'version': '1.0',
+            'filename': dzina.replace('-', '_')+'-1.0-py3-none-any.whl', 'url': 'test-fixture-only', 'sha256': hashlib.sha256(자료).hexdigest()}))
     검증 = {'passed': False, 'kernel_sha256': hashlib.sha256((기준/'build/kernel8.img').read_bytes()).hexdigest(),
             'external_package': 실물기록, 'checks': []}
     접속번호 = 빈접속번호()
@@ -86,44 +86,44 @@ def 시작():
     선택기.register(실행과정.stdout, selectors.EVENT_READ)
     대화기록 = bytearray()
     def 기다리기(표시=b'jkoros-native> '):
-        내용 = bytearray()
+        Zwire_ngomu = bytearray()
         끝 = time.monotonic()+120
-        while 표시 not in 내용:
+        while 표시 not in Zwire_ngomu:
             if time.monotonic() > 끝 or 실행과정.poll() is not None:
-                raise AssertionError('게스트 응답 없음: '+내용.decode('utf-8','replace'))
+                raise AssertionError('게스트 응답 없음: '+Zwire_ngomu.decode('utf-8','replace'))
             for 항목, _ in 선택기.select(.1):
                 조각 = 항목.fileobj.read(4096)
-                내용.extend(조각)
+                Zwire_ngomu.extend(조각)
                 대화기록.extend(조각)
-        return 내용.decode('utf-8', 'replace').replace('\r\n','\n')
+        return Zwire_ngomu.decode('utf-8', 'replace').replace('\r\n','\n')
     def 셸(명령, 표시=b'jkoros-native> '):
         실행과정.stdin.write(명령.encode()+b'\n')
         실행과정.stdin.flush()
         return 기다리기(표시)
     def 실행(명령, 예상, 상태=0):
-        내용 = 셸(명령)
-        assert 예상 in 내용 and '\nexit '+str(상태)+'\n' in 내용, 내용
+        Zwire_ngomu = 셸(명령)
+        assert 예상 in Zwire_ngomu and '\nexit '+str(상태)+'\n' in Zwire_ngomu, Zwire_ngomu
         검증['checks'].append(명령)
-        return 내용
-    def 올리기(이름, 자료):
-        셸('load '+이름, b'hex> ')
+        return Zwire_ngomu
+    def 올리기(dzina, 자료):
+        셸('load '+dzina, b'hex> ')
         for 자리 in range(0, len(자료), 64):
             셸(자료[자리:자리+64].hex(), b'hex> ')
         assert 'LOADED' in 셸('.')
     try:
         기다리기()
         실행('pip --help', 'MicroPython 소스 설치기')
-        올리기('오류시험.py', (기준/'시험/파이썬/한국어오류시험.py').read_bytes())
-        실행('python 오류시험.py', '한국어 파일 예외 확인')
+        올리기('오류시험.py', (기준/'시험/Python/한국어오류시험.py').read_bytes())
+        실행('python 오류시험.py', '한국어 Faila 예외 확인')
         실행('pip install micropython-bisect==3.3.3 --port '+str(접속번호), '설치 완료: micropython-bisect 3.3.3')
-        실행('python -c \'from bisect import insort as 순서대로넣기; 값=[1,5]; 순서대로넣기(값,3); print(값)\'', '[1, 3, 5]')
+        실행('python -c \'from bisect import insort as 순서대로넣기; Ndeme=[1,5]; 순서대로넣기(Ndeme,3); print(Ndeme)\'', '[1, 3, 5]')
         실행('python -m pip list', 'micropython-bisect 3.3.3')
         실행('pip install micropython-bisect==3.3.3 --port '+str(접속번호), '이미 설치됨:')
         실행('pip install jkoros-fixture==1.0 --port '+str(접속번호), '설치 완료: jkoros-fixture')
         실행('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
-        실행('pip install jkoros-syntax==1.0 --port '+str(접속번호), '꾸러미 오류:', 1)
-        실행('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 오류 보존")\'', '구문 오류 보존')
-        올리기('공간시험.py', (기준/'시험/파이썬/꾸러미공간시험.py').read_bytes())
+        실행('pip install jkoros-syntax==1.0 --port '+str(접속번호), '꾸러미 Vhukhakhi:', 1)
+        실행('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 Vhukhakhi 보존")\'', '구문 Vhukhakhi 보존')
+        올리기('공간시험.py', (기준/'시험/Python/꾸러미공간시험.py').read_bytes())
         실행('python 공간시험.py '+str(접속번호), '꾸러미 공간 부족 되돌림 확인')
         실행('pip uninstall jkoros-fixture', '제거 완료: jkoros-fixture')
         실행('pip uninstall micropython-bisect', '제거 완료: micropython-bisect')

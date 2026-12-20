@@ -34,7 +34,7 @@ def هلائڻ():
             기다리기(b'jkoros-native> ',0)
             شيل('terminal');منهن_ڏيڻ_واقعو(.3)
             شيل('mkdir first; cd first; export NAME=one')
-            اي_ميل('vi 첫째.py\n'.encode(),b'NORMAL')
+            اي_ميل('vi پهريون.py\n'.encode(),b'NORMAL')
             اي_ميل('i값 = 21\nprint(قدر * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             ختم_ڪريو_آف_سيٽ=time.monotonic()+3
@@ -42,22 +42,22 @@ def هلائڻ():
             اي_ميل(تيز_راهه_قدر(1),b'TERMINAL FOCUS 2');منهن_ڏيڻ_واقعو(.2)
             assert b'/\r\n' in شيل('pwd')
             شيل('export NAME=two')
-            اي_ميل('vi 둘째.txt\n'.encode(),b'NORMAL')
+            اي_ميل('vi ٻيو.txt\n'.encode(),b'NORMAL')
             اي_ميل('i두 번째 دري\n'.encode(),b'INSERT')
             اي_ميل(ڪلڪ_ڪريو_بٽن(180,12),b'TERMINAL FOCUS 1');منهن_ڏيڻ_واقعو(.2)
             حڪم_موڊ();اي_ميل(b':wq\r')
             assert b'one:/first' in شيل('echo "$NAME:$PWD"')
-            assert 'قدر = 21\r\nprint(قدر * 2)'.encode() in شيل('cat 첫째.py')
-            결과=شيل('python 첫째.py');assert b'42\r\n' in 결과,결과
+            assert 'قدر = 21\r\nprint(قدر * 2)'.encode() in شيل('cat پهريون.py')
+            نتيجو=شيل('python پهريون.py');assert b'42\r\n' in نتيجو,نتيجو
             # Close the first shell with its actual title-bar X; second editor resumes.
             اي_ميل(ڪلڪ_ڪريو_بٽن(560,63),b'TERMINAL FOCUS 2');منهن_ڏيڻ_واقعو(.2)
             حڪم_موڊ();اي_ميل(b':wq\r')
             assert b'two:/' in شيل('echo "$NAME:$PWD"')
-            assert '두 번째 دري'.encode() in شيل('cat 둘째.txt')
+            assert '두 번째 دري'.encode() in شيل('cat ٻيو.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            اي_ميل('vi 둘째.txt\n'.encode(),b'NORMAL');اي_ميل(b'xu',b'NORMAL')
+            اي_ميل('vi ٻيو.txt\n'.encode(),b'NORMAL');اي_ميل(b'xu',b'NORMAL')
             اي_ميل(b'iX',b'INSERT');حڪم_موڊ();اي_ميل(b':q\r',b'Unsaved')
-            اي_ميل(b':q!\r');assert '두 번째 دري'.encode() in شيل('cat 둘째.txt')
+            اي_ميل(b':q!\r');assert '두 번째 دري'.encode() in شيل('cat ٻيو.txt')
             اي_ميل(تيز_راهه_قدر(1),b'TERMINAL FOCUS 1');منهن_ڏيڻ_واقعو(.2)
             اي_ميل(تيز_راهه_قدر(1),b'TERMINAL FOCUS 3');منهن_ڏيڻ_واقعو(.2)
             اي_ميل(تيز_راهه_قدر(1),b'TERMINAL FOCUS 4');منهن_ڏيڻ_واقعو(.2)

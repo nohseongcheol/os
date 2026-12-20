@@ -38,5 +38,369 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "오류": "Erōr",
+      "도구": "Strumèint",
+      "취소": "Scanşèla",
+      "파일명": "Nòm_dal_file",
+      "둘": "dû",
+      "시간": "tänp",
+      "암호": "Cêva_d_ingrès",
+      "하나": "ón",
+      "그림": "disàggn",
+      "기계": "mâchina",
+      "넷째": "quèrt",
+      "다섯째": "quént",
+      "단어": "parôla",
+      "둘째": "secånnd",
+      "방향": "säns",
+      "색": "culåur",
+      "셋째": "têrz",
+      "소유자": "padrån",
+      "언어": "langua",
+      "이름": "nómm",
+      "조건": "cundiziån",
+      "첫째": "prémm",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_낱말": "test_parôla",
+      "test_언어": "test_langua"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "그림": [
+      "disàggn",
+      "wikt-native/Emilian"
+    ],
+    "기계": [
+      "mâchina",
+      "wikt-native/Emilian",
+      {
+        "entry_language": "Emilian",
+        "form": "machina",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "넷째": [
+      "quèrt",
+      "wikt-native/Emilian",
+      {
+        "entry_language": "Emilian",
+        "form": "quartus",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "다섯째": [
+      "quént",
+      "wikt-native/Emilian",
+      {
+        "entry_language": "Emilian",
+        "form": "quintus",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "단어": [
+      "parôla",
+      "wikt-native/Emilian",
+      {
+        "entry_language": "Emilian",
+        "form": "parabola",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "도구": [
+      "Strumèint",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "dû",
+      "wikt/two",
+      {
+        "entry_language": "Emilian",
+        "form": "duo",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "secånnd",
+      "wikt-native/Emilian",
+      {
+        "entry_language": "Emilian",
+        "form": "secundus",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "방향": [
+      "säns",
+      "wikt-native/Emilian",
+      {
+        "entry_language": "Emilian",
+        "form": "sensus",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "색": [
+      "culåur",
+      "wikt-native/Emilian",
+      {
+        "entry_language": "Emilian",
+        "form": "colorem",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "셋째": [
+      "têrz",
+      "wikt-native/Emilian",
+      {
+        "entry_language": "Emilian",
+        "form": "tertius",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "소유자": [
+      "padrån",
+      "wikt-native/Emilian",
+      {
+        "entry_language": "Emilian",
+        "form": "patronus",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "시간": [
+      "tänp",
+      "wikt/time",
+      {
+        "entry_language_code": "egl",
+        "form": "tempus",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "암호": [
+      "Cêva 'd ingrès",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "langua",
+      "wikt-native/Emilian",
+      {
+        "entry_language": "Emilian",
+        "form": "lingua",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "이름": [
+      "nómm",
+      "wikt-native/Emilian",
+      {
+        "entry_language": "Emilian",
+        "form": "nomen",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "조건": [
+      "cundiziån",
+      "wikt-native/Emilian",
+      {
+        "entry_language": "Emilian",
+        "form": "conditionem",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "첫째": [
+      "prémm",
+      "wikt-native/Emilian",
+      {
+        "entry_language": "Emilian",
+        "form": "primus",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "ón",
+      "wikt/one",
+      {
+        "entry_language": "Emilian",
+        "form": "unus",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Emilian/disàggn": {
+      "url": "https://en.wiktionary.org/wiki/dis%C3%A0ggn#Emilian",
+      "language": "egl"
+    },
+    "wikt-native/Emilian/mâchina": {
+      "url": "https://en.wiktionary.org/wiki/m%C3%A2china#Emilian",
+      "language": "egl"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Emilian/quèrt": {
+      "url": "https://en.wiktionary.org/wiki/qu%C3%A8rt#Emilian",
+      "language": "egl"
+    },
+    "wikt-native/Emilian/quént": {
+      "url": "https://en.wiktionary.org/wiki/qu%C3%A9nt#Emilian",
+      "language": "egl"
+    },
+    "wikt-native/Emilian/parôla": {
+      "url": "https://en.wiktionary.org/wiki/par%C3%B4la#Emilian",
+      "language": "egl"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt-native/Emilian/secånnd": {
+      "url": "https://en.wiktionary.org/wiki/sec%C3%A5nnd#Emilian",
+      "language": "egl"
+    },
+    "wikt-native/Emilian/säns": {
+      "url": "https://en.wiktionary.org/wiki/s%C3%A4ns#Emilian",
+      "language": "egl"
+    },
+    "wikt-native/Emilian/culåur": {
+      "url": "https://en.wiktionary.org/wiki/cul%C3%A5ur#Emilian",
+      "language": "egl"
+    },
+    "wikt-native/Emilian/têrz": {
+      "url": "https://en.wiktionary.org/wiki/t%C3%AArz#Emilian",
+      "language": "egl"
+    },
+    "wikt-native/Emilian/padrån": {
+      "url": "https://en.wiktionary.org/wiki/padr%C3%A5n#Emilian",
+      "language": "egl"
+    },
+    "wikt/time": {
+      "url": "https://en.wiktionary.org/wiki/time#English"
+    },
+    "wikt-native/Emilian/langua": {
+      "url": "https://en.wiktionary.org/wiki/langua#Emilian",
+      "language": "egl"
+    },
+    "wikt-native/Emilian/nómm": {
+      "url": "https://en.wiktionary.org/wiki/n%C3%B3mm#Emilian",
+      "language": "egl"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Emilian/cundiziån": {
+      "url": "https://en.wiktionary.org/wiki/cundizi%C3%A5n#Emilian",
+      "language": "egl"
+    },
+    "wikt-native/Emilian/prémm": {
+      "url": "https://en.wiktionary.org/wiki/pr%C3%A9mm#Emilian",
+      "language": "egl"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_parôla",
+      "subject_role": "단어",
+      "attestation": [
+        "parôla",
+        "wikt-native/Emilian",
+        {
+          "entry_language": "Emilian",
+          "form": "parabola",
+          "language": "la",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Emilian/parôla": {
+          "url": "https://en.wiktionary.org/wiki/par%C3%B4la#Emilian",
+          "language": "egl"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_langua",
+      "subject_role": "언어",
+      "attestation": [
+        "langua",
+        "wikt-native/Emilian",
+        {
+          "entry_language": "Emilian",
+          "form": "lingua",
+          "language": "la",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Emilian/langua": {
+          "url": "https://en.wiktionary.org/wiki/langua#Emilian",
+          "language": "egl"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

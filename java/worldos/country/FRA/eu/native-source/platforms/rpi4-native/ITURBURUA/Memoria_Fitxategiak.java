@@ -1,7 +1,7 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 /** RAM Fitxategia 64개, 파일당 16384바이트, 서술자 16개. 모든 datuak/정책은 Java에 있다.
  * 호출 도중 양보하지 않으므로 현재의 단일 코어 협력식 작업 사이에서 원자적이다.
- * 디스크 저장이나 POSIX 전체 구현을 뜻하지 않는다. 음수 반환은 errorea 번호다.
+ * 디스크 저장이나 POSIX 전체 구현을 뜻하지 않는다. Negatiboa 반환은 errorea 번호다.
  */
 public final class Memoria_Fitxategiak {
     static final int fitxategi_ZENBATU = 64;
@@ -37,19 +37,19 @@ public final class Memoria_Fitxategiak {
         Bide_izena[INDIZE] = balio; return 0;
     }
     static int Bilatu_sarrera() {
-        for (int fitxategi_INDIZE = 0; fitxategi_INDIZE < fitxategi_ZENBATU; fitxategi_INDIZE++) if (이름길이[fitxategi_INDIZE] > 0 && 이름길이[fitxategi_INDIZE] == 정규길이 && 접두(Izena, fitxategi_INDIZE * 64, 이름길이[fitxategi_INDIZE], 정규, 정규길이)) return fitxategi_INDIZE;
+        for (int fitxategi_INDIZE = 0; fitxategi_INDIZE < fitxategi_ZENBATU; fitxategi_INDIZE++) if (이름길이[fitxategi_INDIZE] > 0 && 이름길이[fitxategi_INDIZE] == 정규길이 && Aurrizkia(Izena, fitxategi_INDIZE * 64, 이름길이[fitxategi_INDIZE], 정규, 정규길이)) return fitxategi_INDIZE;
         return -1;
     }
-    public static int Ireki(int 플래그) {
-        if (bide_izen_luzera == 0 || (플래그 & ~0x6c3) != 0 || (플래그 & 3) == 3) return -22;
+    public static int Ireki(int Banderak) {
+        if (bide_izen_luzera == 0 || (Banderak & ~0x6c3) != 0 || (Banderak & 3) == 3) return -22;
         for (int Loop_INDIZE = 0; Loop_INDIZE < bide_izen_luzera; Loop_INDIZE++) if (Bide_izena[Loop_INDIZE] == 0) return -22;
-        if ((플래그 & 0x200) != 0 && (플래그 & 3) == 0) return -22;
+        if ((Banderak & 0x200) != 0 && (Banderak & 3) == 0) return -22;
         int EMAITZA = normalizatu_balio(); if (EMAITZA < 0) return EMAITZA;
         if (Bilatu_direktorio(정규길이) >= 0) return -21;
         EMAITZA = 부모확인(); if (EMAITZA < 0) return EMAITZA;
         int Fitxategia = Bilatu_sarrera();
-        if (Fitxategia >= 0 && (플래그 & 0xc0) == 0xc0) return -17;
-        if (Fitxategia < 0 && (플래그 & 0x40) == 0) return -2;
+        if (Fitxategia >= 0 && (Banderak & 0xc0) == 0xc0) return -17;
+        if (Fitxategia < 0 && (Banderak & 0x40) == 0) return -2;
         int 서술자 = -1;
         for (int Loop_INDIZE = 0; Loop_INDIZE < 16; Loop_INDIZE++) if (사용[Loop_INDIZE] == 0) { 서술자 = Loop_INDIZE; break; }
         if (서술자 < 0) return -24;
@@ -60,8 +60,8 @@ public final class Memoria_Fitxategiak {
             for (int Loop_INDIZE = 0; Loop_INDIZE < 정규길이; Loop_INDIZE++) Izena[Fitxategia * 64 + Loop_INDIZE] = 정규[Loop_INDIZE];
             luzera_balio[Fitxategia] = 0;
         }
-        if ((플래그 & 0x200) != 0) luzera_balio[Fitxategia] = 0;
-        사용[서술자] = 1; helburu_balio[서술자] = Fitxategia; Posizioa[서술자] = 0; 방식[서술자] = 플래그;
+        if ((Banderak & 0x200) != 0) luzera_balio[Fitxategia] = 0;
+        사용[서술자] = 1; helburu_balio[서술자] = Fitxategia; Posizioa[서술자] = 0; 방식[서술자] = Banderak;
         Erreferentzia_materiala_ZENBATU[Fitxategia]++;
         return 서술자 + 3;
     }
@@ -86,11 +86,11 @@ public final class Memoria_Fitxategiak {
         if (luzera_balio[Fitxategia] < Posizioa[칸]) luzera_balio[Fitxategia] = Posizioa[칸];
         return 1;
     }
-    public static int bilatu_kargu(int 서술자, int 거리, int Project_erro) {
+    public static int bilatu_kargu(int 서술자, int distantzia, int Project_erro) {
         int 칸 = egiaztatu(서술자);
         if (칸 < 0) return -9;
-        if (Project_erro < 0 || Project_erro > 2 || 거리 < -16384 || 거리 > 16384) return -22;
-        int 새위치 = 거리 + (Project_erro == 0 ? 0 : Project_erro == 1 ? Posizioa[칸] : luzera_balio[helburu_balio[칸]]);
+        if (Project_erro < 0 || Project_erro > 2 || distantzia < -16384 || distantzia > 16384) return -22;
+        int 새위치 = distantzia + (Project_erro == 0 ? 0 : Project_erro == 1 ? Posizioa[칸] : luzera_balio[helburu_balio[칸]]);
         if (새위치 < 0 || 새위치 > 16384) return -22;
         Posizioa[칸] = 새위치; return 새위치;
     }
@@ -133,7 +133,7 @@ public final class Memoria_Fitxategiak {
     public static int 공개파일크기(int INDIZE) { return INDIZE >= 0 && INDIZE < fitxategi_ZENBATU ? luzera_balio[INDIZE] : -22; }
     static int[] 정규 = new int[64], 현재 = new int[64], direktorio_izen = new int[16 * 64], direktorio_luzera = new int[16];
     static int 정규길이, 현재길이;
-    static boolean 접두(int[] 이름들, int Exekutatu_2, int bide_izen_balio, int[] aurrekoa_balio, int lerroarte_bide_izen) {
+    static boolean Aurrizkia(int[] 이름들, int Exekutatu_2, int bide_izen_balio, int[] aurrekoa_balio, int lerroarte_bide_izen) {
         if (bide_izen_balio < lerroarte_bide_izen) return false;
         for (int Loop_INDIZE = 0; Loop_INDIZE < lerroarte_bide_izen; Loop_INDIZE++) if (이름들[Exekutatu_2 + Loop_INDIZE] != aurrekoa_balio[Loop_INDIZE]) return false;
         return true;
@@ -160,7 +160,7 @@ public final class Memoria_Fitxategiak {
     }
     static int Bilatu_direktorio(int sarrera_ZENBATU) {
         if (sarrera_ZENBATU == 0) return 0;
-        for (int Loop_INDIZE = 1; Loop_INDIZE < 16; Loop_INDIZE++) if (direktorio_luzera[Loop_INDIZE] == sarrera_ZENBATU && 접두(direktorio_izen, Loop_INDIZE * 64, sarrera_ZENBATU, 정규, sarrera_ZENBATU)) return Loop_INDIZE;
+        for (int Loop_INDIZE = 1; Loop_INDIZE < 16; Loop_INDIZE++) if (direktorio_luzera[Loop_INDIZE] == sarrera_ZENBATU && Aurrizkia(direktorio_izen, Loop_INDIZE * 64, sarrera_ZENBATU, 정규, sarrera_ZENBATU)) return Loop_INDIZE;
         return -1;
     }
     static int 부모확인() {
@@ -189,12 +189,12 @@ public final class Memoria_Fitxategiak {
     public static int kendu_direktorio() {
         int 처리값 = normalizatu_balio(); if (처리값 < 0) return 처리값;
         int 폴더번호 = Bilatu_direktorio(정규길이); if (폴더번호 < 0) return -2; if (폴더번호 == 0) return -16;
-        if (현재길이 == 정규길이 && 접두(현재, 0, 현재길이, 정규, 정규길이)) return -16;
+        if (현재길이 == 정규길이 && Aurrizkia(현재, 0, 현재길이, 정규, 정규길이)) return -16;
         for (int Loop_INDIZE = 0; Loop_INDIZE < fitxategi_ZENBATU; Loop_INDIZE++) {
-            if (이름길이[Loop_INDIZE] > 정규길이 && 접두(Izena, Loop_INDIZE * 64, 이름길이[Loop_INDIZE], 정규, 정규길이) && Izena[Loop_INDIZE * 64 + 정규길이] == '/') return -39;
+            if (이름길이[Loop_INDIZE] > 정규길이 && Aurrizkia(Izena, Loop_INDIZE * 64, 이름길이[Loop_INDIZE], 정규, 정규길이) && Izena[Loop_INDIZE * 64 + 정규길이] == '/') return -39;
         }
         for (int Loop_INDIZE = 0; Loop_INDIZE < 16; Loop_INDIZE++) {
-            if (direktorio_luzera[Loop_INDIZE] > 정규길이 && 접두(direktorio_izen, Loop_INDIZE * 64, direktorio_luzera[Loop_INDIZE], 정규, 정규길이) && direktorio_izen[Loop_INDIZE * 64 + 정규길이] == '/') return -39;
+            if (direktorio_luzera[Loop_INDIZE] > 정규길이 && Aurrizkia(direktorio_izen, Loop_INDIZE * 64, direktorio_luzera[Loop_INDIZE], 정규, 정규길이) && direktorio_izen[Loop_INDIZE * 64 + 정규길이] == '/') return -39;
         }
         direktorio_luzera[폴더번호] = 0; return 0;
     }
@@ -208,7 +208,7 @@ public final class Memoria_Fitxategiak {
         이름길이[원본번호] = 정규길이; for (int Loop_INDIZE = 0; Loop_INDIZE < 정규길이; Loop_INDIZE++) Izena[원본번호 * 64 + Loop_INDIZE] = 정규[Loop_INDIZE]; return 0;
     }
     static int sarrera_HASI(int[] datuak_matrize, int 시작점, int sarrera_ZENBATU) {
-        if (!접두(datuak_matrize, 시작점, sarrera_ZENBATU, 정규, 정규길이)) return -1;
+        if (!Aurrizkia(datuak_matrize, 시작점, sarrera_ZENBATU, 정규, 정규길이)) return -1;
         int HASI_kargu = 정규길이;
         if (HASI_kargu > 0) { if (sarrera_ZENBATU <= HASI_kargu || datuak_matrize[시작점 + HASI_kargu] != '/') return -1; HASI_kargu++; }
         if (sarrera_ZENBATU <= HASI_kargu) return -1;

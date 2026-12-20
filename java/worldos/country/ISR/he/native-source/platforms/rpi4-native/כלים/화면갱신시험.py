@@ -9,7 +9,7 @@ import subprocess
 לשקף_בסיס = Path(__file__).resolve().parents[1]
 
 def הפעלה():
-    מקור_קבצים = ['시험/화면갱신.c', 'מחשב/화면그림.c', 'מחשב/מסוף.c', 'מחשב/רכיב_גרפי.c']
+    מקור_קבצים = ['בדיקות/화면갱신.c', 'מחשב/화면그림.c', 'מחשב/מסוף.c', 'מחשב/רכיב_גרפי.c']
     검증원문들 = מקור_קבצים + ['קודמקור/화면합성.java', 'קודמקור/לוח.java', '../../compiler/자바도구/기계어미리번역.java']
     יעד_ערך = לשקף_בסיס/'build/verification/redraw'; יעד_ערך.mkdir(parents=True, exist_ok=True)
     לרשום_שיא = {'passed': False, 'test_environment': 'host CPU, Java AOT framebuffer composition and native terminal/widgets with memory framebuffer',

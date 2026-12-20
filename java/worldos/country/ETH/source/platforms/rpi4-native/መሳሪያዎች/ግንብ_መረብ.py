@@ -24,7 +24,7 @@ def ፍጠር_መረብ(ስር_ዱካ, 시언어번역기, ከዝን_መሳሪ�
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(출력결과)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        ፈጽም_ትእዛዝ([ከዝን_መሳሪያ, 'rcs', 새라이브러리] + መድረሻ_ፋይሎች)
-        새라이브러리.replace(ማከማቻ_ስፍራ)
+        አዲስ_መጻሕፍት_ቤት=Path(임시경로)/'libnetwork.a'
+        ፈጽም_ትእዛዝ([ከዝን_መሳሪያ, 'rcs', አዲስ_መጻሕፍት_ቤት] + መድረሻ_ፋይሎች)
+        አዲስ_መጻሕፍት_ቤት.replace(ማከማቻ_ስፍራ)
     return ማከማቻ_ስፍራ

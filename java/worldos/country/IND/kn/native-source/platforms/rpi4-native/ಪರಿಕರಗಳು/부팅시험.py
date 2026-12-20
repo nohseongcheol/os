@@ -47,7 +47,7 @@ def ಚಲಾಯಿಸು_2():
                        '안녕하세요 · 日本語 · العربية · 😀'.encode('utf-8'), b'NATIVE READY']
             for 확인표시 in 확인표시들:
                 assert 확인표시 in 대화기록, 확인표시
-            # GTK 없는 현재 호스트에서도 VNC로 ನಿಜವಾದ_ಡೇಟಾ GUI를 볼 수 있어야 한다.
+            # GTK 없는 현재 호스트에서도 VNC로 ನಿಜವಾದ_ಡೇಟಾ GUI를 볼 ಅಂಕಿ 있어야 한다.
             with socket.socket(socket.AF_UNIX) as 화면접속자:
                 화면접속자.settimeout(5); 화면접속자.connect(str(Path(작업경로) / 'vnc.sock'))
                 def 정확한값(ಗಾತ್ರ):
@@ -110,14 +110,14 @@ def ಚಲಾಯಿಸು_2():
             ಶೆಲ್('javac -version', ['subset compiler; not OpenJDK', 'exit 0'])
             ಶೆಲ್('java -version', ['not OpenJDK', 'exit 0'])
             ಶೆಲ್('javac Hello.java', ['Compiled: Hello.class', 'exit 0'])
-            ಶೆಲ್('java Hello "한글 인수 😀"', ['안녕하세요 · 日本語 · العربية · 😀', 'square=49', '한글 인수 😀', 'exit 0'])
+            ಶೆಲ್('java Hello "한글 ಆರ್ಗ್ಯುಮೆಂಟುಗಳು 😀"', ['안녕하세요 · 日本語 · العربية · 😀', 'square=49', '한글 ಆರ್ಗ್ಯುಮೆಂಟುಗಳು 😀', 'exit 0'])
             ಶೆಲ್('python --version', ['MicroPython 1.24.1', 'exit 0'])
             ಶೆಲ್('python hello.py', ['squares: [0, 1, 4, 9, 16, 25]', '한글 ಕಡತ', 'exit 0'])
             ಶೆಲ್('cat python.txt', ['한글 ಕಡತ'])
             # The guest-produced .class must also pass the independent OpenJDK verifier.
             자바클래스 = 출력결과 / 'Hello.class'; 자바클래스.write_bytes(ಡೌನ್_ಲೋಡ್('Hello.class'))
-            예상결과 = subprocess.check_output(['java', '-Xverify:all', '-cp', str(출력결과), 'Hello', '한글 인수 😀']).decode('utf-8')
-            assert 예상결과.splitlines() == ['안녕하세요 · 日本語 · العربية · 😀', 'square=49', '한글 인수 😀'], 예상결과
+            예상결과 = subprocess.check_output(['java', '-Xverify:all', '-cp', str(출력결과), 'Hello', '한글 ಆರ್ಗ್ಯುಮೆಂಟುಗಳು 😀']).decode('utf-8')
+            assert 예상결과.splitlines() == ['안녕하세요 · 日本語 · العربية · 😀', 'square=49', '한글 ಆರ್ಗ್ಯುಮೆಂಟುಗಳು 😀'], 예상결과
             ಸಂಪಾದನೆ_ಮೌಲ್ಯ('인사.java', 'public class 인사 { public static void main(String[] args) { int ಮೌಲ್ಯ = 7; System.out.println("한글=" + ಮೌಲ್ಯ); } }')
             ಶೆಲ್('javac 인사.java', ['Compiled: 인사.class', 'exit 0'])
             ಶೆಲ್('java 인사', ['한글=7', 'exit 0'])
@@ -192,7 +192,7 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             ಶೆಲ್('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             ಚಿತ್ರರಚನೆ_ಹಾದಿ = 출력결과 / 'java-framebuffer'; ಚಿತ್ರರಚನೆ_ಹಾದಿ.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(ಬಿಂಬಿಸು_ಮೂಲ / 'dist/jkoros-native-korean.jar'), '-d', str(ಚಿತ್ರರಚನೆ_ಹಾದಿ), str(ಬಿಂಬಿಸು_ಮೂಲ / '시험/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(ಬಿಂಬಿಸು_ಮೂಲ / 'dist/jkoros-native-korean.jar'), '-d', str(ಚಿತ್ರರಚನೆ_ಹಾದಿ), str(ಬಿಂಬಿಸು_ಮೂಲ / '시험/ಜಾವಾ/화면시험.java')])
             ಅಪ್_ಲೋಡ್_ಫೈಲ್_ಗಳು('화면시험.class', (ಚಿತ್ರರಚನೆ_ಹಾದಿ / '화면시험.class').read_bytes())
             ಶೆಲ್('java 화면시험', ['화면 ಕ್ಲಿಪ್ ನಿರಾಕರಿಸು_ಮೌಲ್ಯ', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             ಶೆಲ್('rm 화면시험.class', [])

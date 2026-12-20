@@ -20,8 +20,8 @@ static mp_obj_t کردنەوە_فایل_شت(size_t 개수, const mp_obj_t *인�
 MP_DEFINE_CONST_FUN_OBJ_KW(mp_builtin_open_obj, 1, کردنەوە_فایل_شت);
 
 mp_uint_t mp_hal_stdout_tx_strn(const char *دەق, size_t درێژی_نرخ) {
-    intptr_t 결과 = 사용자호출(1, 1, (uintptr_t)دەق, درێژی_نرخ, 0, 0, 0);
-    return 결과 < 0 ? 0 : 결과;
+    intptr_t ئەنجام = 사용자호출(1, 1, (uintptr_t)دەق, درێژی_نرخ, 0, 0, 0);
+    return ئەنجام < 0 ? 0 : ئەنجام;
 }
 void mp_hal_stdout_tx_str(const char *رست_دەیتا) { mp_hal_stdout_tx_strn(رست_دەیتا, strlen(رست_دەیتا)); }
 void mp_hal_stdout_tx_strn_cooked(const char *رست_دەیتا, size_t 개수) { mp_hal_stdout_tx_strn(رست_دەیتا, 개수); }
@@ -92,3 +92,5 @@ int بەکارهێنەر_دەستپێك(int 미사용값) {
     }
     mp_deinit(); return دۆخ_نرخ;
 }
+
+extern __typeof__(بەکارهێنەر_دەستپێك) user_start __attribute__((alias("بەکارهێنەر_دەستپێك")));

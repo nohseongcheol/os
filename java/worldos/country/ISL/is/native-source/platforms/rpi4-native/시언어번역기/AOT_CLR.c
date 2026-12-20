@@ -5,8 +5,8 @@
 typedef unsigned long vél_Word;
 static vél_Word 동적기억공간[8192];static unsigned 사용량;
 void 자바실패(void){const char Texti[]="AOT runtime error\n";skrifa_skrá_gögn(2,Texti,sizeof(Texti)-1);사용자호출(6,1,0,0,0,0,0);for(;;){}}
-void 자바쌓기(vél_Word *bunki_geymsla,int *깊이,vél_Word VALUE){if(*깊이<0||*깊이>=128)자바실패();bunki_geymsla[(*깊이)++]=VALUE;}
-vél_Word 자바꺼내기(vél_Word *bunki_geymsla,int *깊이){if(*깊이<=0||*깊이>128)자바실패();return bunki_geymsla[--*깊이];}
+void 자바쌓기(vél_Word *bunki_geymsla,int *Dýpt,vél_Word VALUE){if(*Dýpt<0||*Dýpt>=128)자바실패();bunki_geymsla[(*Dýpt)++]=VALUE;}
+vél_Word 자바꺼내기(vél_Word *bunki_geymsla,int *Dýpt){if(*Dýpt<=0||*Dýpt>128)자바실패();return bunki_geymsla[--*Dýpt];}
 vél_Word 자바배열(int vara_COUNT){if(vara_COUNT<0||(unsigned)vara_COUNT+1>8192-사용량)자바실패();vél_Word*gögn_staða=동적기억공간+사용량;사용량+=vara_COUNT+1;gögn_staða[0]=vara_COUNT;return (vél_Word)gögn_staða;}
 vél_Word *자바색인(vél_Word hlutur_tilvísun,int vara_COUNT){vél_Word*gögn_staða=(vél_Word*)hlutur_tilvísun;if(!gögn_staða||vara_COUNT<0||(vél_Word)vara_COUNT>=gögn_staða[0])자바실패();return gögn_staða+vara_COUNT+1;}
 int 자바길이(vél_Word hlutur_tilvísun){if(!hlutur_tilvísun)자바실패();return *(vél_Word*)hlutur_tilvísun;}
@@ -18,3 +18,14 @@ void 자바출력(vél_Word gögn_staða,int 수치,int 줄바꿈){
 }
 vél_Word 자바파일쓰기(vél_Word SLÓÐ,vél_Word VALUE){const char*strengur_gögn=(const char*)VALUE;unsigned vara_COUNT=lengd_VALUE(strengur_gögn);int skrá_hald=opið_skrá((const char*)SLÓÐ,쓰기전용|없으면만들기|내용비우기,0600);if(skrá_hald<0)자바실패();int 반환값=skrifa_skrá_gögn(skrá_hald,strengur_gögn,vara_COUNT);loka_skrá(skrá_hald);if(반환값!=(int)vara_COUNT)자바실패();return 0;}
 vél_Word 자바파일읽기(vél_Word SLÓÐ){int skrá_hald=opið_skrá((const char*)SLÓÐ,skrifvarið_VALUE,0);if(skrá_hald<0)자바실패();int vara_COUNT=skrá_breyta_stærð(skrá_hald);if(vara_COUNT<0||vara_COUNT>16384||(unsigned)(vara_COUNT+8)/8>8192-사용량)자바실패();char*gögn_staða=(char*)(동적기억공간+사용량);사용량+=(vara_COUNT+8)/8;int 반환값=파일자료읽기(skrá_hald,gögn_staða,vara_COUNT);loka_skrá(skrá_hald);if(반환값!=vara_COUNT)자바실패();gögn_staða[vara_COUNT]=0;return (vél_Word)gögn_staða;}
+
+extern __typeof__(자바길이) jlength __attribute__((alias("자바길이")));
+extern __typeof__(자바꺼내기) jpop __attribute__((alias("자바꺼내기")));
+extern __typeof__(자바나누기) jdivide __attribute__((alias("자바나누기")));
+extern __typeof__(자바배열) jarray __attribute__((alias("자바배열")));
+extern __typeof__(자바색인) jindex __attribute__((alias("자바색인")));
+extern __typeof__(자바실패) jfail __attribute__((alias("자바실패")));
+extern __typeof__(자바쌓기) jpush __attribute__((alias("자바쌓기")));
+extern __typeof__(자바출력) jprint __attribute__((alias("자바출력")));
+extern __typeof__(자바파일쓰기) jfwrite __attribute__((alias("자바파일쓰기")));
+extern __typeof__(자바파일읽기) jfread __attribute__((alias("자바파일읽기")));

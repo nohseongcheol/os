@@ -9,7 +9,7 @@ dup	파일서술자복제	FUNCTION_VALUE	같은 열린 Datoteka 상태를 가리
 dup2	파일서술자지정복제	FUNCTION_VALUE	지정한 서술자 번호에 열린 상태를 연결한다	파일규약.h
 unlink	ukloniti_Datoteka_unos_naziv	FUNCTION_VALUE	Ime 연결을 없애고 열린 자료의 수명은 유지한다	파일규약.h
 ftruncate	파일길이정하기	FUNCTION_VALUE	열린 파일의 bajt_VALUE 길이를 정한다	파일규약.h
-fstat	파일상태읽기	FUNCTION_VALUE	열린 대상의 종류 Veličina 링크 수 등을 읽는다	파일규약.h
+fstat	파일상태읽기	FUNCTION_VALUE	열린 대상의 종류 Veličina 링크 broj 등을 읽는다	파일규약.h
 fsync	izvršavanje_pohrana_datoteka	FUNCTION_VALUE	Store_VALUE 매체에 redovno_artikl Datoteka 상태를 반영한다	파일규약.h
 fcntl	파일서술자제어	FUNCTION_VALUE	서술자별 설정과 공유 Otvori 설정을 다룬다	파일규약.h
 socket	Create_sudionik	FUNCTION_VALUE	자료전문을 주고받을 논리적 끝점을 만든다	통신규약.h
@@ -27,7 +27,7 @@ ntohl	uređaj_narudžba_cijeli_broj	FUNCTION_VALUE	32비트 값을 Izvrši_nared
 errno	broj_pogreške	varijabla_VALUE	실패한 C 호출의 양수 GREŠKA INDEX	errno.h
 fd	파일서술자	varijabla_VALUE	Proces_VALUE 안의 열린 대상을 식별하는 cijeli_broj	Datoteka_U_I.c
 count	bajt_COUNT	varijabla_VALUE	podaci 전송량의 단위가 바이트임을 드러낸다	Datoteka_U_I.c
-offset	pomak_VALUE	varijabla_VALUE	akcija_korijen 위치에 더할 šifriranje_VALUE 있는 거리	Datoteka_U_I.c
+offset	pomak_VALUE	varijabla_VALUE	akcija_korijen 위치에 더할 šifriranje_VALUE 있는 udaljenost	Datoteka_U_I.c
 flags	otvoreno_Postavke	varijabla_VALUE	Datoteka pristup_unos 방식과 Otvori Aktivnost	Datoteka_U_I.c
 mode	허가	varijabla_VALUE	generirati 파일에 기록할 허가 bit_VALUE	Datoteka_U_I.c
 timeout	수신대기밀리초	varijabla_VALUE	primiti_VALUE čekaj_VALUE 시간의 단위를 명시한다	파일서술자관리.java

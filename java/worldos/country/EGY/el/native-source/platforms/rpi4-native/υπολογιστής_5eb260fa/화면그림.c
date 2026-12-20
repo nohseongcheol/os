@@ -9,8 +9,8 @@ extern int 자바그림범위(int,int,int,int),자바그림범위값(int),자바
 uintptr_t 보드표시화소읽기(uintptr_t 가로,uintptr_t τομέας_θέση){
     return 화소들&&가로<화면너비&&τομέας_θέση<화면높이?화소들[τομέας_θέση*화면줄낱말수+가로]:0;
 }
-void 보드표시화소쓰기(uintptr_t 가로,uintptr_t τομέας_θέση,uintptr_t 색){
-    if(화소들&&가로<화면너비&&τομέας_θέση<화면높이)화소들[τομέας_θέση*화면줄낱말수+가로]=(uint32_t)색;
+void 보드표시화소쓰기(uintptr_t 가로,uintptr_t τομέας_θέση,uintptr_t χρώμα){
+    if(화소들&&가로<화면너비&&τομέας_θέση<화면높이)화소들[τομέας_θέση*화면줄낱말수+가로]=(uint32_t)χρώμα;
 }
 void Πίνακας_Προετοίμασε_σχέδιο(volatile uint32_t *δεδομένα,unsigned 폭,unsigned διάρκεια_τιμή,unsigned διάστιχο_τιμή){
     화소들=δεδομένα;화면너비=폭;화면높이=διάρκεια_τιμή;화면줄낱말수=διάστιχο_τιμή/4;자바그림준비((int)폭,(int)διάρκεια_τιμή);
@@ -25,6 +25,10 @@ int 보드그림범위(int *가로,int *τομέας_θέση,int *폭,int *δι
 }
 int Πίνακας_αρχή_σχέδιο(int 가로,int τομέας_θέση,int 폭,int διάρκεια_τιμή){return 자바그림시작(가로,τομέας_θέση,폭,διάρκεια_τιμή);}
 void Πίνακας_Τέλος_σχέδιο(void){자바그림마침();}
-uintptr_t 보드화소(uintptr_t 가로,uintptr_t τομέας_θέση,uintptr_t 색){return (unsigned)자바그림화소((int)가로,(int)τομέας_θέση,(int)색);}
-void Πίνακας_ορθογώνιο_γεμίζω(int 가로,int τομέας_θέση,int 폭,int διάρκεια_τιμή,uint32_t 색){자바사각그림(가로,τομέας_θέση,폭,διάρκεια_τιμή,(int)색);}
+uintptr_t 보드화소(uintptr_t 가로,uintptr_t τομέας_θέση,uintptr_t χρώμα){return (unsigned)자바그림화소((int)가로,(int)τομέας_θέση,(int)χρώμα);}
+void Πίνακας_ορθογώνιο_γεμίζω(int 가로,int τομέας_θέση,int 폭,int διάρκεια_τιμή,uint32_t χρώμα){자바사각그림(가로,τομέας_θέση,폭,διάρκεια_τιμή,(int)χρώμα);}
 void Πίνακας_δείκτης(int 가로,int τομέας_θέση,unsigned σχήμα_τιμή){자바포인터(가로,τομέας_θέση,(int)σχήμα_τιμή);}
+
+extern __typeof__(보드표시화소쓰기) board_framebuffer_write __attribute__((alias("보드표시화소쓰기")));
+extern __typeof__(보드표시화소읽기) board_framebuffer_read __attribute__((alias("보드표시화소읽기")));
+extern __typeof__(보드화소) board_pixel __attribute__((alias("보드화소")));

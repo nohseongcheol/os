@@ -23,8 +23,8 @@ def चलाउनुहोस्():
     해석기.add_argument('--access', type=Path, default=परियोजना_रूट / 'build/remote/access.json')
     해석기.add_argument('--output', type=Path, default=परियोजना_रूट / 'build/verification/native-remote')
     तर्क = 해석기.parse_args()
-    출력 = तर्क.output
-    출력.mkdir(parents=True, exist_ok=True)
+    आगत = तर्क.output
+    आगत.mkdir(parents=True, exist_ok=True)
     सेटिङ = json.loads(तर्क.access.read_text())
     रिपोर्ट_मान = {'passed': False, 'physical_board_tested': False, 'linux_loaded': False,
           'kernel_sha256': hashlib.sha256(तर्क.kernel.read_bytes()).hexdigest(), 'checks': []}
@@ -59,23 +59,23 @@ def चलाउनुहोस्():
             도우미 = Path(임시)/'askpass'
             도우미.write_text('#!/usr/bin/python3\nimport os\nprint(os.environ["JKOROS_TEST_PASSWORD"])\n')
             도우미.chmod(0o700)
-            환경 = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
+            परिवेश = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
             def सुरक्षित_गर्नुहोस्_शेल(पासवर्ड_मान, निर्देशन_मान, 추가=()):
-                환경['JKOROS_TEST_PASSWORD']=पासवर्ड_मान
+                परिवेश['JKOROS_TEST_PASSWORD']=पासवर्ड_मान
                 तर्क=['ssh','-v']+list(추가)+['-p',str(शेल_पोर्ट),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
                     '-o','ConnectTimeout=20','user@127.0.0.5',निर्देशन_मान]
                 मापन=subprocess.run(तर्क,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
-                                    env=환경,start_new_session=True,timeout=50)
+                                    env=परिवेश,start_new_session=True,timeout=50)
                 return मापन
             मापन=सुरक्षित_गर्नुहोस्_शेल('!' + सेटिङ['ssh_password'], 'echo SHOULD_NOT_RUN')
-            (출력/'ssh-rejected.log').write_bytes(मापन.stderr)
+            (आगत/'ssh-rejected.log').write_bytes(मापन.stderr)
             assert मापन.returncode!=0 and b'Permission denied' in मापन.stderr and b'SHOULD_NOT_RUN' not in लग_रेकर्ड, मापन.stderr
             रिपोर्ट_मान['checks'].append('SSH incorrect password rejected')
             time.sleep(.5)
             मापन=सुरक्षित_गर्नुहोस्_शेल(सेटिङ['ssh_password'], 'echo SSH_NATIVE_PASS')
-            (출력/'ssh.log').write_bytes(मापन.stderr)
-            (출력/'ssh-output.txt').write_bytes(मापन.stdout)
+            (आगत/'ssh.log').write_bytes(मापन.stderr)
+            (आगत/'ssh-output.txt').write_bytes(मापन.stdout)
             assert मापन.returncode==0 and b'SSH_NATIVE_PASS' in मापन.stdout, (मापन.returncode,मापन.stdout,मापन.stderr)
             रिपोर्ट_मान['checks'].append('OpenSSH password authentication and native shell exec')
             assert b'cipher: aes128-ctr MAC: hmac-sha2-256' in मापन.stderr, मापन.stderr
@@ -83,7 +83,7 @@ def चलाउनुहोस्():
             print('SSH authentication / exec PASS',flush=True)
             time.sleep(.3)
             मापन=सुरक्षित_गर्नुहोस्_शेल(सेटिङ['ssh_password'], 'cd /example/java; java लेखनउदाहरण; cd /')
-            assert मापन.returncode==0 and 'JAVA 출력: 안녕하세요 😀'.encode() in मापन.stdout,मापन.stdout
+            assert मापन.returncode==0 and 'JAVA आगत: 안녕하세요 😀'.encode() in मापन.stdout,मापन.stdout
             रिपोर्ट_मान['checks'].append('SSH executes EL0 Java example with UTF-8 output')
             time.sleep(.3)
             मापन=सुरक्षित_गर्नुहोस्_शेल(सेटिङ['ssh_password'], 'missing_remote_command')
@@ -91,14 +91,14 @@ def चलाउनुहोस्():
             रिपोर्ट_मान['checks'].append('SSH nonzero command exit status')
             time.sleep(.3)
             मापन=सुरक्षित_गर्नुहोस्_शेल(सेटिङ['ssh_password'], 'cat /example/java/झ्यालउदाहरण.java', ('-o', 'RekeyLimit=1K'))
-            (출력/'ssh-rekey.log').write_bytes(मापन.stderr)
+            (आगत/'ssh-rekey.log').write_bytes(मापन.stderr)
             assert मापन.returncode==0 and 'class झ्यालउदाहरण'.encode() in मापन.stdout, (मापन.returncode,मापन.stdout,मापन.stderr)
             assert मापन.stderr.count(b'SSH2_MSG_NEWKEYS received')>=2, मापन.stderr
             रिपोर्ट_मान['checks'].append('OpenSSH rekey during native command output')
             time.sleep(.3)
             대화인수=['ssh','-tt','-p',str(शेल_पोर्ट),'-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                 '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1','user@127.0.0.5']
-            अन्तरक्रियाशील_सत्र=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=환경,start_new_session=True,bufsize=0)
+            अन्तरक्रियाशील_सत्र=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=परिवेश,start_new_session=True,bufsize=0)
             대화기록=bytearray();चयन_मान=selectors.DefaultSelector();चयन_मान.register(अन्तरक्रियाशील_सत्र.stdout,selectors.EVENT_READ)
             def 대화읽기(शो_मान):
                 마감=time.monotonic()+30
@@ -112,7 +112,7 @@ def चलाउनुहोस्():
                 अन्तरक्रियाशील_सत्र.stdin.write(b'echo SSH_INTERACTIVE_PASS\r');अन्तरक्रियाशील_सत्र.stdin.flush();대화읽기(b'\r\nSSH_INTERACTIVE_PASS\r\n')
                 अन्तरक्रियाशील_सत्र.stdin.write(b'\x04');अन्तरक्रियाशील_सत्र.stdin.flush();나머지,त्रुटि=अन्तरक्रियाशील_सत्र.communicate(timeout=15)
                 assert अन्तरक्रियाशील_सत्र.returncode==0 and b'PTY allocation request failed' not in त्रुटि,(अन्तरक्रियाशील_सत्र.returncode,त्रुटि)
-                (출력/'ssh-interactive.txt').write_bytes(대화기록+나머지)
+                (आगत/'ssh-interactive.txt').write_bytes(대화기록+나머지)
             finally:
                 चयन_मान.close()
                 if अन्तरक्रियाशील_सत्र.poll() is None:अन्तरक्रियाशील_सत्र.kill();अन्तरक्रियाशील_सत्र.wait()
@@ -139,22 +139,22 @@ def चलाउनुहोस्():
             रिपोर्ट_मान['checks'].append('VNC incorrect password rejected')
             जडान,स्थिति_मान=화면인증(सेटिङ['vnc_password']);assert स्थिति_मान==0
             with जडान:
-                जडान.sendall(b'\x01');초기=정확히(जडान,24);너비,높이=struct.unpack('!HH',초기[:4]);नाम=정확히(जडान,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==नाम
-                def 화면(증분=0):
-                    जडान.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(जडान,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    चित्रकारी_मान=bytearray(너비*높이*4)
+                जडान.sendall(b'\x01');초기=정확히(जडान,24);चौडाई,उचाई=struct.unpack('!HH',초기[:4]);नाम=정확히(जडान,struct.unpack('!I',초기[20:24])[0])
+                assert (चौडाई,उचाई)==(640,480) and b'jkoros native'==नाम
+                def पर्दा(증분=0):
+                    जडान.sendall(struct.pack('!BBHHHH',3,증분,0,0,चौडाई,उचाई));머리=정확히(जडान,4);수=struct.unpack('!H',머리[2:])[0];합계=0
+                    चित्रकारी_मान=bytearray(चौडाई*उचाई*4)
                     for _ in range(수):
-                        x_समन्वय,세로좌표,영역너비,영역높이,तरिका_मोड=struct.unpack('!HHHHi',정확히(जडान,12));assert तरिका_मोड==0 and x_समन्वय+영역너비<=너비 and 세로좌표+영역높이<=높이
+                        x_समन्वय,세로좌표,영역너비,영역높이,तरिका_मोड=struct.unpack('!HHHHi',정확히(जडान,12));assert तरिका_मोड==0 and x_समन्वय+영역너비<=चौडाई and 세로좌표+영역높이<=उचाई
                         पेल=정확히(जडान,영역너비*영역높이*4);합계+=len(पेल)
-                        for रेखा in range(영역높이):चित्रकारी_मान[((세로좌표+रेखा)*너비+x_समन्वय)*4:((세로좌표+रेखा)*너비+x_समन्वय+영역너비)*4]=पेल[रेखा*영역너비*4:(रेखा+1)*영역너비*4]
+                        for रेखा in range(영역높이):चित्रकारी_मान[((세로좌표+रेखा)*चौडाई+x_समन्वय)*4:((세로좌표+रेखा)*चौडाई+x_समन्वय+영역너비)*4]=पेल[रेखा*영역너비*4:(रेखा+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(चित्रकारी_मान),'raw','BGRX').save(str(출력/'native-vnc.png'))
+                        Image.frombytes('RGB',(चौडाई,उचाई),bytes(चित्रकारी_मान),'raw','BGRX').save(str(आगत/'native-vnc.png'))
                     return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                수,합계=पर्दा();assert 수>0 and 합계==चौडाई*उचाई*4
                 रिपोर्ट_मान['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                수,합계=पर्दा(1);assert 합계<चौडाई*उचाई*4
                 रिपोर्ट_मान['checks'].append('RFB incremental update')
                 처음=len(लग_रेकर्ड)
                 for वर्ण_मान in 'echo VNC_NATIVE_PASS\r':
@@ -179,8 +179,8 @@ def चलाउनुहोस्():
             प्रक्रिया_मान.terminate()
             try: प्रक्रिया_मान.wait(timeout=5)
             except subprocess.TimeoutExpired: प्रक्रिया_मान.kill();प्रक्रिया_मान.wait()
-        (출력/'serial.log').write_bytes(लग_रेकर्ड)
-        (출력/'report.json').write_text(json.dumps(रिपोर्ट_मान,ensure_ascii=False,indent=2)+'\n')
+        (आगत/'serial.log').write_bytes(लग_रेकर्ड)
+        (आगत/'report.json').write_text(json.dumps(रिपोर्ट_मान,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps(रिपोर्ट_मान,ensure_ascii=False,indent=2))
 
 

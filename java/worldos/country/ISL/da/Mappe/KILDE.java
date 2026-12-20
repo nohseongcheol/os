@@ -12,7 +12,7 @@ public class KILDE {
             JFrame Vindue = new JFrame("WorldOS · OpenJDK · Swing");
             JButton knap = new JButton("Hello / 안녕하세요 / こんにちは / مرحباً");
             knap.setFont(new Font("Dialog", Font.PLAIN, 24));
-            knap.addActionListener(event -> JOptionPane.showMessageDialog(Vindue, "Swing is running inside Linux."));
+            knap.addActionListener(hændelse -> JOptionPane.showMessageDialog(Vindue, "Swing is running inside Linux."));
             Vindue.add(knap);
             Vindue.setSize(720, 200);
             Vindue.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);

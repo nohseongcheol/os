@@ -35,8 +35,8 @@ static unsigned char 입력줄[8192],출력줄[65536];
 static unsigned 입력앞,입력수,출력앞,출력수,이전출력;
 static void 진단(const char *وشە_دەق,unsigned نرخ) {
     while(*وشە_دەق)보드글자쓰기(*وشە_دەق++);
-    char ڕه_نووس_نرخ[12];unsigned 수=0;do{ڕه_نووس_نرخ[수++]='0'+نرخ%10;نرخ/=10;}while(نرخ);
-    while(수)보드글자쓰기(ڕه_نووس_نرخ[--수]);보드글자쓰기(10);
+    char ڕه_نووس_نرخ[12];unsigned زمارە=0;do{ڕه_نووس_نرخ[زمارە++]='0'+نرخ%10;نرخ/=10;}while(نرخ);
+    while(زمارە)보드글자쓰기(ڕه_نووس_نرخ[--زمارە]);보드글자쓰기(10);
 }
 static assh_status_t ئامادە_کردن_بیرگە(void *دەیتا,void **ناونیشان,size_t گۆڕینی_ئەندازە,enum assh_alloc_type_e 종류) {
     (void)دەیتا;(void)종류;
@@ -45,12 +45,12 @@ static assh_status_t ئامادە_کردن_بیرگە(void *دەیتا,void **ن
     if(!새주소)return ASSH_ERR_MEM;*ناونیشان=새주소;return ASSH_OK;
 }
 static assh_status_t 난수준비(struct assh_context_s *دەیتا,const struct assh_buffer_s *تۆو_نرخ) {
-    (void)دەیتا;(void)تۆو_نرخ;unsigned char 시험[32];int 결과=원격난수(시험,sizeof(시험));memset(시험,0,sizeof(시험));
-    return 결과?ASSH_ERR_CRYPTO:ASSH_OK;
+    (void)دەیتا;(void)تۆو_نرخ;unsigned char 시험[32];int ئەنجام=원격난수(시험,sizeof(시험));memset(시험,0,sizeof(시험));
+    return ئەنجام?ASSH_ERR_CRYPTO:ASSH_OK;
 }
-static assh_status_t 난수받기(struct assh_context_s *دەیتا,uint8_t *결과,size_t درێژی_نرخ,uint_fast8_t 종류) {
+static assh_status_t 난수받기(struct assh_context_s *دەیتا,uint8_t *ئەنجام,size_t درێژی_نرخ,uint_fast8_t 종류) {
     (void)دەیتا;(void)종류;if(درێژی_نرخ>65536)return ASSH_ERR_CRYPTO;
-    return 원격난수(결과,درێژی_نرخ)?ASSH_ERR_CRYPTO:ASSH_OK;
+    return 원격난수(ئەنجام,درێژی_نرخ)?ASSH_ERR_CRYPTO:ASSH_OK;
 }
 static void 난수끝(struct assh_context_s *دەیتا){(void)دەیتا;}
 static const struct assh_prng_s 난수기={난수준비,난수받기,난수끝};
@@ -60,9 +60,9 @@ static void داخستن_گرێدان(void) {
     if(هاوتا_نرخ>=0)داخستن_تۆڕ(هاوتا_نرخ);هاوتا_نرخ=-1;فەرمان_چاپکردن=0;دوایی_کردن_دۆخ=-1;닫을예정=0;
     입력앞=입력수=출력앞=출력수=이전출력=0;재접속시각=보드밀리초()+250;
 }
-int 원격입력넣기(const unsigned char *دەیتا,unsigned 수) {
-    if(수>sizeof(입력줄)-입력수)return -11;
-    for(unsigned 순번=0;순번<수;순번++)입력줄[(입력앞+입력수++)%sizeof(입력줄)]=دەیتا[순번];return 수;
+int 원격입력넣기(const unsigned char *دەیتا,unsigned زمارە) {
+    if(زمارە>sizeof(입력줄)-입력수)return -11;
+    for(unsigned 순번=0;순번<زمارە;순번++)입력줄[(입력앞+입력수++)%sizeof(입력줄)]=دەیتا[순번];return زمارە;
 }
 int 원격입력(void) {
     if(!입력수)return -1;int نووسە_نرخ=입력줄[입력앞];입력앞=(입력앞+1)%sizeof(입력줄);입력수--;return نووسە_نرخ;
@@ -97,8 +97,8 @@ static int ئامادە_کردن_توێکڵ(void) {
         if(هەڵە){진단("SSH init error ",هەڵە);assh_context_release(ریزکردنی_سیاق_نرخ);ریزکردنی_سیاق_نرخ=0;return -5;}
     }
     int دەرگا_نرخ=통신끝점만들기(1);if(دەرگا_نرخ<0)return دەرگا_نرخ;통신주소재사용(دەرگا_نرخ);
-    int 결과=망주소묶기(دەرگا_نرخ,0,22);if(!결과)결과=연결기다리기(دەرگا_نرخ);
-    if(결과<0){داخستن_تۆڕ(دەرگا_نرخ);return 결과;}듣는곳=دەرگا_نرخ;return 0;
+    int ئەنجام=망주소묶기(دەرگا_نرخ,0,22);if(!ئەنجام)ئەنجام=연결기다리기(دەرگا_نرخ);
+    if(ئەنجام<0){داخستن_تۆڕ(دەرگا_نرخ);return ئەنجام;}듣는곳=دەرگا_نرخ;return 0;
 }
 uintptr_t 보드원격제어(uintptr_t 종류,uintptr_t ئاکشن) {
     if(종류==1)return(uint32_t)کۆنترۆڵ_دوورەدەس_نیشاندان(ئاکشن);
@@ -146,37 +146,37 @@ static void 요청처리(struct assh_event_request_s *پێشهات) {
 void 원격살피기(void) {
     원격화면살피기();
     if(듣는곳<0)return;
-    uintptr_t 지금=보드밀리초();
-    if(هاوتا_نرخ<0){if(지금<재접속시각)return;هاوتا_نرخ=망연결받기(듣는곳);if(هاوتا_نرخ<0)return;
-        گرێدان_کات=지금;assh_status_t هەڵە=assh_session_create(ریزکردنی_سیاق_نرخ,&گرێدان_e05f319b);
+    uintptr_t ئێستا=보드밀리초();
+    if(هاوتا_نرخ<0){if(ئێستا<재접속시각)return;هاوتا_نرخ=망연결받기(듣는곳);if(هاوتا_نرخ<0)return;
+        گرێدان_کات=ئێستا;assh_status_t هەڵە=assh_session_create(ریزکردنی_سیاق_نرخ,&گرێدان_e05f319b);
         if(هەڵە){گرێدان_e05f319b=0;진단("SSH session error ",هەڵە);داخستن_گرێدان();return;}}
-    if((!인증됨&&지금-گرێدان_کات>30000)||닫을예정==2||(닫을예정&&지금>=닫는시각)){داخستن_گرێدان();return;}
+    if((!인증됨&&ئێستا-گرێدان_کات>30000)||닫을예정==2||(닫을예정&&ئێستا>=닫는시각)){داخستن_گرێدان();return;}
     if(کاناڵ_تێنووسین&&셸시작됨&&!닫을예정) {
-        if(출력수){size_t 수=sizeof(출력줄)-출력앞;if(수>출력수)수=출력수;if(수>2048)수=2048;
-            assh_status_t هەڵە=assh_channel_data(کاناڵ_تێنووسین,출력줄+출력앞,&수);
-            if(!هەڵە){출력앞=(출력앞+수)%sizeof(출력줄);출력수-=수;}
+        if(출력수){size_t زمارە=sizeof(출력줄)-출력앞;if(زمارە>출력수)زمارە=출력수;if(زمارە>2048)زمارە=2048;
+            assh_status_t هەڵە=assh_channel_data(کاناڵ_تێنووسین,출력줄+출력앞,&زمارە);
+            if(!هەڵە){출력앞=(출력앞+زمارە)%sizeof(출력줄);출력수-=زمارە;}
             else if(هەڵە!=ASSH_NO_DATA){داخستن_گرێدان();return;}
         }
         if(دوایی_کردن_دۆخ>=0&&!출력수){unsigned char دۆخ_نرخ[4];assh_store_u32(دۆخ_نرخ,(uint32_t)دوایی_کردن_دۆخ);
             if(assh_request(گرێدان_e05f319b,کاناڵ_تێنووسین,"exit-status",11,دۆخ_نرخ,4,0)||assh_channel_eof(کاناڵ_تێنووسین)||assh_channel_close(کاناڵ_تێنووسین)) {داخستن_گرێدان();return;}
-            닫을예정=1;닫는시각=지금+3000;
+            닫을예정=1;닫는시각=ئێستا+3000;
         }
     }
     for(unsigned زنجیره_نرخ=0;زنجیره_نرخ<16;زنجیره_نرخ++) {
         struct assh_event_s پێشهات;
-        if(!assh_event_get(گرێدان_e05f319b,&پێشهات,지금/1000)){داخستن_گرێدان();return;}
+        if(!assh_event_get(گرێدان_e05f319b,&پێشهات,ئێستا/1000)){داخستن_گرێدان();return;}
         assh_status_t هەڵە=ASSH_OK;int 쉬기=0,끊기=0;
         switch(پێشهات.id) {
         case ASSH_EVENT_READ: {
-            int 수=통신읽기(هاوتا_نرخ,پێشهات.transport.read.buf.data,پێشهات.transport.read.buf.size);
-            if(수>0)پێشهات.transport.read.transferred=수;
-            else if(수==-11)쉬기=1;else 끊기=1;
+            int زمارە=통신읽기(هاوتا_نرخ,پێشهات.transport.read.buf.data,پێشهات.transport.read.buf.size);
+            if(زمارە>0)پێشهات.transport.read.transferred=زمارە;
+            else if(زمارە==-11)쉬기=1;else 끊기=1;
             break;
         }
         case ASSH_EVENT_WRITE: {
-            int 수=통신쓰기(هاوتا_نرخ,پێشهات.transport.write.buf.data,پێشهات.transport.write.buf.size);
-            if(수>0)پێشهات.transport.write.transferred=수;
-            else if(수==-11)쉬기=1;else 끊기=1;
+            int زمارە=통신쓰기(هاوتا_نرخ,پێشهات.transport.write.buf.data,پێشهات.transport.write.buf.size);
+            if(زمارە>0)پێشهات.transport.write.transferred=زمارە;
+            else if(زمارە==-11)쉬기=1;else 끊기=1;
             break;
         }
         case ASSH_EVENT_USERAUTH_SERVER_METHODS:
@@ -203,15 +203,15 @@ void 원격살피기(void) {
         case ASSH_EVENT_CHANNEL_DATA: {
             struct assh_event_channel_data_s *دەیتا=&پێشهات.connection.channel_data;
             if(!셸시작됨||دەیتا->ch!=کاناڵ_تێنووسین||دەیتا->ext){끊기=1;break;}
-            unsigned 수=دەیتا->data.size;if(수>sizeof(입력줄)-입력수)수=sizeof(입력줄)-입력수;
-            for(unsigned 순번=0;순번<수;순번++)if(دەیتا->data.data[순번]==4){دوایی_کردن_دۆخ=0;수=순번;دەیتا->transferred=دەیتا->data.size;break;}
-            원격입력넣기(دەیتا->data.data,수);if(!دەیتا->transferred)دەیتا->transferred=수;
-            if(!수&&دوایی_کردن_دۆخ<0)쉬기=1;
+            unsigned زمارە=دەیتا->data.size;if(زمارە>sizeof(입력줄)-입력수)زمارە=sizeof(입력줄)-입력수;
+            for(unsigned 순번=0;순번<زمارە;순번++)if(دەیتا->data.data[순번]==4){دوایی_کردن_دۆخ=0;زمارە=순번;دەیتا->transferred=دەیتا->data.size;break;}
+            원격입력넣기(دەیتا->data.data,زمارە);if(!دەیتا->transferred)دەیتا->transferred=زمارە;
+            if(!زمارە&&دوایی_کردن_دۆخ<0)쉬기=1;
             break;
         }
         case ASSH_EVENT_CHANNEL_EOF: break; /* stdin EOF does not close stdout. */
         case ASSH_EVENT_CHANNEL_CLOSE:
-        case ASSH_EVENT_CHANNEL_ABORT: کاناڵ_تێنووسین=0;셸시작됨=0;닫을예정=1;닫는시각=지금+1000;break;
+        case ASSH_EVENT_CHANNEL_ABORT: کاناڵ_تێنووسین=0;셸시작됨=0;닫을예정=1;닫는시각=ئێستا+1000;break;
         case ASSH_EVENT_SESSION_ERROR: 인증됨=셸시작됨=0;진단("SSH error ",پێشهات.session.error.code);끊기=1;break;
         case ASSH_EVENT_DISCONNECT: 끊기=1;break;
         default: break;

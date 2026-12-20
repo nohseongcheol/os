@@ -9,6 +9,6 @@ if __name__ == '__main__':
     app_app_lade.run_module('exporteren_SDK', run_name='__main__', alter_sys=True)
 else:
     implementatie = NEMEN_WAARDE.import_module('exporteren_SDK')
-    toewijzing_WAARDE = {'out': 'HR_gegevens', 'obj': 'doelbestand', 'relative': 'relatief_pad', 'compiler_archive': 'compiler_Archief', 'sdk': 'Development_Kit', 'dist': 'distributie_pad', 'archive': 'Archief', 'main': 'starten', 'posix': '포직스경로', 'files': 'bestandslijst', 'source': '원본자료', 'name': 'Naam', 'target': 'doel', 'ROOT': 'Taken_wortel', 'destination': 'doel_gegevens_ADRES', 'manifest': 'bundel_manifest', 'work': '작업경로'}
+    toewijzing_WAARDE = {'out': 'HR_gegevens', 'obj': 'doelbestand', 'relative': 'relatief_pad', 'compiler_archive': 'compiler_Archief', 'sdk': 'Development_Kit', 'dist': 'distributie_pad', 'archive': 'Archief', 'main': 'starten', 'posix': 'padNaarPOSIXBroncode', 'files': 'bestandslijst', 'source': 'oorspronkelijkeGegevens', 'name': 'Naam', 'target': 'doel', 'ROOT': 'Taken_wortel', 'destination': 'doel_gegevens_ADRES', 'manifest': 'bundel_manifest', 'work': 'werkpad'}
     for Vorige_item, actueel_item in toewijzing_WAARDE.items():
         if hasattr(implementatie, actueel_item): globals()[Vorige_item] = getattr(implementatie, actueel_item)

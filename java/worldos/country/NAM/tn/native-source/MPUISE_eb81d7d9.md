@@ -4,7 +4,7 @@ ga_jaana_selwana 자체 ARM64 배포판은 [LICENSE](LICENSE)의 COSL 상업 조
 
 자체 ARM64 판의 `ipconfig`/`ip`, `ping`, `ps`/`top`, `free`/`df`, `poweroff`와 한국어 명령은 [네트워크·Tsamaisotiriso_Boleng Taelo MPUISE_eb81d7d9](platforms/rpi4-native/네트워크와체계명령.md)를 참고한다. 새 커널을 부팅한 Morago_Boleng `help system`으로 볼 수 있다.
 
-Raspberry Pi 4 **자체 Java ARM64 Khenele_Boleng**은 [자체 Pi4 MPUISE_eb81d7d9](platforms/rpi4-native/MPUISE_eb81d7d9.md)에 있다. Linux 없이 부팅하며 GUI 터미널·vi, 자체 JVM의 Swing 일부 API, TCP/UDP·FTP, 게스트 TinyCC·MicroPython, C/C++의 posix-kor 호출을 제공한다. [한국어 Java 통신·예외 API](platforms/rpi4-native/한국어자바/MPUISE_eb81d7d9.md)와 [한국어 Motswedi_sebopego_sa_tshedimosetso 명명](platforms/rpi4-native/명명/MPUISE_eb81d7d9.md)을 지원한다. [자체 SSH·VNC 및 GENET 드라이버](platforms/rpi4-native/외부접속안내.md)를 포함하며, 네트워크는 QEMU의 UART SLIP 경로로 검증했다. tota_tshedimosetso Pi 4 GENET 동작은 미검증이고, USB 입력·영속 저장과 전체 OpenJDK·Swing은 아직 Thuso_Boleng faelekhutshwe_ya_media 밖이다.
+Raspberry Pi 4 **자체 Java ARM64 Khenele_Boleng**은 [자체 Pi4 MPUISE_eb81d7d9](platforms/rpi4-native/MPUISE_eb81d7d9.md)에 있다. Linux 없이 부팅하며 GUI 터미널·vi, 자체 JVM의 Swing 일부 API, TCP/UDP·FTP, 게스트 TinyCC·MicroPython, C/C++의 posix-kor 호출을 제공한다. [한국어 Java 통신·예외 API](platforms/rpi4-native/한국어자바/MPUISE_eb81d7d9.md)와 [한국어 Motswedi_sebopego_sa_tshedimosetso 명명](platforms/rpi4-native/명명/MPUISE_eb81d7d9.md)을 지원한다. [자체 SSH·VNC 및 GENET 드라이버](platforms/rpi4-native/외부접속안내.md)를 포함하며, 네트워크는 QEMU의 UART SLIP 경로로 검증했다. tota_tshedimosetso Pi 4 GENET 동작은 미검증이고, USB Tsenya·영속 저장과 전체 OpenJDK·Swing은 아직 Thuso_Boleng faelekhutshwe_ya_media 밖이다.
 
 Raspberry Pi 4용 Linux·OpenJDK 실행판과 modirisi 환경 sutisa_Boleng 기능은 [라즈베리파이 실행판](platforms/rpi4/README.md)에 있다. tota_tshedimosetso ARM64 JDK/JRE와 시스템·modirisi aga_Setshwantsho aga_tsamaiso 경로를 제공한다. 기존 자체 x86 커널과는 별도 diragatsa_Taelo 기반이다. 일반 Java `.class`/JAR의 diragatsa_Taelo faele 생성은 [OpenJDK diragatsa_Taelo faele](compiler/OpenJDK-실행파일.md), 한국어 API는 [한국어 Java laeborari](한국어자바/MPUISE_eb81d7d9.md)를 참고한다.
 
@@ -12,14 +12,14 @@ Raspberry Pi 4용 Linux·OpenJDK 실행판과 modirisi 환경 sutisa_Boleng 기�
 
 ## ga_jaana_selwana 구현
 
-아래 목록은 기존 `maloba_Motswedi/`의 JVM 관리 커널에 대한 것이다. tota_tshedimosetso 네이티브 커널의 범위는 `os/MPUISE_eb81d7d9.md`에서 별도로 설명한다.
+Botlase 목록은 기존 `maloba_Motswedi/`의 JVM 관리 커널에 대한 것이다. tota_tshedimosetso 네이티브 커널의 범위는 `os/MPUISE_eb81d7d9.md`에서 별도로 설명한다.
 
 - tlhamalatsa_Boleng 할당과 해제를 지원하는 기억공간 motsamaisi_Boleng
 - aterese 공간, tsebe_Boleng Golaganya, kwala 시 leloko_Boleng(COW)
 - Thulaganyo_Boleng setlhaodi_Boleng, Baakanya 대기열, fork/wait kemo_Boleng
 - 과정별 faele 서술자, open/read/seek/dup/close
 - ELF32 식별 및 karolo_Boleng 검사
-- 키보드·마우스 입력 tiragalo 대기열
+- 키보드·마우스 Tsenya tiragalo 대기열
 - 직렬 단말과 네이티브 하드웨어 경계
 - 관리 Khenele_Boleng 전체 자동 시험
 
@@ -31,21 +31,21 @@ Raspberry Pi 4용 Linux·OpenJDK 실행판과 modirisi 환경 sutisa_Boleng 기�
 
 ```sh
 cd /home/user/jkoros
-make                 # 네이티브 계산 예제 + Java Khenele_Boleng ELF
+make                 # 네이티브 계산 Sekai + Java Khenele_Boleng ELF
 make iso             # os/build/kernel.iso
-make run             # QEMU 직렬 단말; help 입력 (종료는 Ctrl+A, X)
+make run             # QEMU 직렬 단말; help Tsenya (종료는 Ctrl+A, X)
 make run-gui         # ISO를 QEMU 화면/PS2 키보드로 diragatsa_Taelo
 make vbox            # 전용 VirtualBox VM 자동 생성·diragatsa_Taelo (GUI)
 make vbox-status     # VirtualBox kemo_Boleng·ISO·직렬 rekota_mola tsela netefatsa
 make test-vbox       # VirtualBox Tiriso_llae_ya_sediriso kemo_Boleng Thulaganyo_Boleng_tsenyo 시험 (tota_tshedimosetso VM fetola_Boleng 없음)
-make test            # 컴파일러 시험 + ELF/ISO 부팅 및 Taelo 입력 시험
+make test            # 컴파일러 시험 + ELF/ISO 부팅 및 Taelo Tsenya 시험
 make apps            # 독립 modirisi ELF Tiriso_f5044b9b aga_tsamaiso
 make test-network    # modirisi mokgwa_Boleng_a83655ea·UDP 왕복·memori_tshedimosetso sireletsa_Boleng 시험
 make test-java       # 게스트 javac/JVM + OpenJDK 양방향 교차 diragatsa_Taelo 시험
 make posix-kor       # 한국어 C 헤더와 tota_tshedimosetso Khenele_Boleng 호출 laeborari
 make test-posix      # faele/UDP/Store_Boleng/Java faele I_O 시험
 make -C os run-store # 전용 Store_Boleng 매체로 QEMU 부팅
-make legacy-test     # 아래 기존 JVM 관리 커널의 47개 시험
+make legacy-test     # Botlase 기존 JVM 관리 커널의 47개 시험
 ```
 
 `compiler/`는 호스트의 `javac`를 문법·tlanya_Boleng 검사 전단으로 사용하고 자체 바이트코드→x86 변환기로 ELF32 기계어를 만든다. 빌드할 때는 JDK가 필요하지만 생성된 커널과 ELF는 외부 JVM 없이 실행된다. 전체 Java, selwana_Boleng 모델, 표준 라이브러리와 기존 관리 Khenele_Boleng 전체의 AOT 변환은 아직 지원하지 않는다. 자세한 Thuso_Boleng 문법과 명령은 [컴파일러 MPUISE_eb81d7d9](compiler/MPUISE_eb81d7d9.md), tota_tshedimosetso 부팅 기능과 한계는 [네이티브 Tsamaisotiriso MPUISE_eb81d7d9](os/MPUISE_eb81d7d9.md)를 참고한다.

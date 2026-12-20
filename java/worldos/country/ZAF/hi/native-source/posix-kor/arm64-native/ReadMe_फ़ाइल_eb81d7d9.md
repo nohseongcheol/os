@@ -23,6 +23,6 @@ make -C /home/user/jkoros/platforms/rpi4-native test
 lwIP TCP/UDP와 QEMU UART SLIP 연결을 사용한다. वास्तविक_डेटा Pi 4 GENET 드라이버는 미지원이다.
 소켓도 वास्तविक_डेटा फ़ंक्_शन_मान `बंद_फ़ाइल`로 닫는다.
 
-[사용법·구조·한계](../../platforms/rpi4-native/README.md), [उपयोगकर्ता ABI](../../platforms/rpi4-native/USER-ABI.md), [EL0 C++ संचिका 예제](../../platforms/rpi4-native/उपयोगकर्ता/संचिकाउदाहरण.cpp), [UDP 루프백 예제](../../platforms/rpi4-native/उपयोगकर्ता/통신예제.cpp), [기존 कर्नेल_मान 내부 호출 시험](../../platforms/rpi4-native/시험/फ़ाइल_कॉल्स.cpp)을 참고한다.
+[사용법·구조·한계](../../platforms/rpi4-native/README.md), [उपयोगकर्ता ABI](../../platforms/rpi4-native/USER-ABI.md), [EL0 C++ संचिका उदाहरण](../../platforms/rpi4-native/उपयोगकर्ता/संचिकाउदाहरण.cpp), [UDP 루프백 उदाहरण](../../platforms/rpi4-native/उपयोगकर्ता/통신예제.cpp), [기존 कर्नेल_मान 내부 호출 परीक्षण](../../platforms/rpi4-native/परीक्षण/फ़ाइल_कॉल्स.cpp)을 참고한다.
 
-C11/C++11의 한글 पहचानकर्ता_मान·헤더 사용, SDK बिल्ड_सिस्टम, ELF 업로드·निष्पादित_करें_आदेश, त्रुटि/부분 इनपुट_आउटपुट 처리는 [한글 개발 매뉴얼](../../platforms/rpi4-native/DEVELOPMENT-KO.md)에 정리했다. [C 연결형 통신 예제](../../platforms/rpi4-native/예제/한글코딩/स्ट्रीम_मान.c)도 제공한다.
+C11/C++11의 한글 पहचानकर्ता_मान·헤더 사용, SDK बिल्ड_सिस्टम, ELF 업로드·निष्पादित_करें_आदेश, त्रुटि/부분 इनपुट_आउटपुट 처리는 [한글 विकास 매뉴얼](../../platforms/rpi4-native/DEVELOPMENT-KO.md)에 정리했다. [C 연결형 संचार उदाहरण](../../platforms/rpi4-native/उदाहरण/한글코딩/स्ट्रीम_मान.c)도 제공한다.

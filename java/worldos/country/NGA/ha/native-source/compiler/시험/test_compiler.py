@@ -14,7 +14,7 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.ma_ajiya_Daraja = Path(self.임시.name)
 
-    def Gina_tushe(self, tushe, 추가=None, 성공=True, tageti='linux', 내보냄=None):
+    def Gina_tushe(self, tushe, 추가=None, sa_ida=True, tageti='linux', 내보냄=None):
         Hanyar_shiga_Jeri = []
         for Suna, kunshiya_Daraja in dict({'시험': tushe}, **(추가 or {})).items():
             Hanyar_shiga = self.ma_ajiya_Daraja / (Suna + '.java')
@@ -24,7 +24,7 @@ class 네이티브시험(unittest.TestCase):
         if 내보냄 is not None: Umarni += ['--export', 내보냄]
         결과 = subprocess.run(Umarni + Hanyar_shiga_Jeri,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if sa_ida:
             self.assertEqual(결과.returncode, 0, 결과.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(결과.returncode, 0)
@@ -133,7 +133,7 @@ class 네이티브시험(unittest.TestCase):
         bayyanarwa = '\n'.join('int Daraja{} = {};'.format(Indes, Indes) for Indes in range(270))
         덧셈 = '+'.join('Daraja{}'.format(Indes) for Indes in range(270))
         self.자바대조('public class 시험 { public static int Tafiyar_da() {' + bayyanarwa +
-                    'Daraja_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'Daraja269 += 300; return (' + 덧셈 + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,12 +163,12 @@ class 네이티브시험(unittest.TestCase):
         ]
         for jiki_Daraja in 경우들:
             with self.subTest(jiki_Daraja=jiki_Daraja):
-                self.Gina_tushe('public class 시험 { ' + jiki_Daraja + ' }', 성공=False)
+                self.Gina_tushe('public class 시험 { ' + jiki_Daraja + ' }', sa_ida=False)
 
     def test_실패시기존출력보존(self):
         출력 = self.ma_ajiya_Daraja / 'native'
         출력.write_bytes(b'original-output')
-        self.Gina_tushe('public class 시험 { public static int Tafiyar_da() { return missing; } }', 성공=False)
+        self.Gina_tushe('public class 시험 { public static int Tafiyar_da() { return missing; } }', sa_ida=False)
         self.assertEqual(출력.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.ma_ajiya_Daraja / 'native')]))
         # Mai_anfani_da_kwamfuta ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.Gina_tushe('public class 시험 { public static int Tafiyar_da() { return na_ura_Daraja.포트읽기(1); } }',
-                    {'na_ura_Daraja': 'public class na_ura_Daraja { public static native int 포트읽기(int Daraja); }'}, 성공=False, tageti='user')
+                    {'na_ura_Daraja': 'public class na_ura_Daraja { public static native int 포트읽기(int Daraja); }'}, sa_ida=False, tageti='user')
 
     def test_내보내기검증(self):
         tushe = 'public class 시험 { public static int Tafiyar_da() { return 0; } static int 호출(int Daraja) { return Daraja; } }'
         self.Gina_tushe(tushe, tageti='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.ma_ajiya_Daraja / 'native')]))
-        self.Gina_tushe(tushe, 성공=False, 내보냄='bad;name=시험.호출')
-        self.Gina_tushe(tushe, 성공=False, 내보냄='missing=시험.없음')
+        self.Gina_tushe(tushe, sa_ida=False, 내보냄='bad;name=시험.호출')
+        self.Gina_tushe(tushe, sa_ida=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

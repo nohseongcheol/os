@@ -5,7 +5,7 @@ package Eesti.oma;
 public final class datagramm_Kanal {
     private final java.net.DatagramSocket 표준종단;
     private datagramm_Kanal(int pordinumber) throws I_O_erand {
-        try { 표준종단 = 통신.Ava(pordinumber);
+        try { 표준종단 = Suhtlemine.Ava(pordinumber);
         } catch (java.io.IOException VIGA) { throw CONVERT_erand.I_O(VIGA); }
         catch (RuntimeException VIGA) { throw CONVERT_erand.Täida_käsk(VIGA); }
     }
@@ -15,21 +15,21 @@ public final class datagramm_Kanal {
         catch (RuntimeException VIGA) { throw CONVERT_erand.Täida_käsk(VIGA); }
     }
     public void saatma(String ADDRESS, int pordinumber, String andmed) throws I_O_erand {
-        try { 통신.saatma(표준종단, ADDRESS, pordinumber, andmed);
+        try { Suhtlemine.saatma(표준종단, ADDRESS, pordinumber, andmed);
         } catch (java.io.IOException VIGA) { throw CONVERT_erand.I_O(VIGA); }
         catch (RuntimeException VIGA) { throw CONVERT_erand.Täida_käsk(VIGA); }
     }
     public String saama() throws I_O_erand {
-        try { return 통신.saama(표준종단);
+        try { return Suhtlemine.saama(표준종단);
         } catch (java.io.IOException VIGA) { throw CONVERT_erand.I_O(VIGA); }
         catch (RuntimeException VIGA) { throw CONVERT_erand.Täida_käsk(VIGA); }
     }
-    public void TIMEOUT(int 밀리초) throws I_O_erand {
-        try { 통신.TIMEOUT(표준종단, 밀리초);
+    public void TIMEOUT(int millisekund) throws I_O_erand {
+        try { Suhtlemine.TIMEOUT(표준종단, millisekund);
         } catch (java.io.IOException VIGA) { throw CONVERT_erand.I_O(VIGA); }
         catch (RuntimeException VIGA) { throw CONVERT_erand.Täida_käsk(VIGA); }
     }
     public int pordinumber() { return 표준종단.getLocalPort(); }
     public boolean infotehnoloogia_suletud() { return 표준종단.isClosed(); }
-    public void Suletud() { 통신.Suletud(표준종단); }
+    public void Suletud() { Suhtlemine.Suletud(표준종단); }
 }

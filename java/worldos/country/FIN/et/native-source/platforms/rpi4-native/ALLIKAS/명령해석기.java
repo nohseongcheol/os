@@ -1,13 +1,13 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 /** UART UTF-8 käsurida. Tsitaat, Backspace, Ctrl-U, Ctrl-C와 RAM 편집기를 제공한다. */
 public final class 명령해석기 {
-    static int[] Joon = new int[4096], luba_VALUE_eb540501 = new int[4096], 시작점 = new int[32], 길이 = new int[32];
+    static int[] Joon = new int[4096], luba_VALUE_eb540501 = new int[4096], 시작점 = new int[32], pikkus = new int[32];
     static int[] Redigeeritud_Sisu = new int[16384], muudatus_nimetus = new int[63];
     static int luba_COUNT, 편집이름길이, TULEMUS;
     static boolean 앞줄;
     static void 원바이트(int VALUE) { Tahvel.직렬쓰기(VALUE); }
     static int 줄읽기() { return rearedaktor.Lugemine(); }
-    static boolean 나누기(int Suurus) {
+    static boolean jagamine(int Suurus) {
         int Asukoht = 0, 끝 = 0; luba_COUNT = 0;
         while (Asukoht < Suurus) {
             while (Asukoht < Suurus && (Joon[Asukoht] == 32 || Joon[Asukoht] == 9)) Asukoht++;
@@ -22,7 +22,7 @@ public final class 명령해석기 {
                 luba_VALUE_eb540501[끝++] = VALUE;
             }
             if (Tsitaat_VALUE != 0) { 단말.Kirjutamine("Käsk sõeluma_VALUE: 따옴표가 닫히지 않았습니다\n"); return false; }
-            길이[luba_COUNT] = 끝 - 시작점[luba_COUNT]; luba_COUNT++;
+            pikkus[luba_COUNT] = 끝 - 시작점[luba_COUNT]; luba_COUNT++;
         }
         return true;
     }
@@ -35,15 +35,15 @@ public final class 명령해석기 {
             int bait_COUNT=koodipunkt<128?1:koodipunkt<2048?2:koodipunkt<65536?3:4;
             for (int SEQUENCE_VALUE=bait_COUNT-1; SEQUENCE_VALUE>=0; SEQUENCE_VALUE--) {
                 int VALUE=bait_COUNT==1?koodipunkt:SEQUENCE_VALUE==bait_COUNT-1?(bait_COUNT==2?0xc0:bait_COUNT==3?0xe0:0xf0)|(koodipunkt>>(6*SEQUENCE_VALUE)):0x80|((koodipunkt>>(6*SEQUENCE_VALUE))&63);
-                if (asukohaindeks>=길이[INDEX] || luba_VALUE_eb540501[시작점[INDEX]+asukohaindeks++]!=VALUE) return false;
+                if (asukohaindeks>=pikkus[INDEX] || luba_VALUE_eb540501[시작점[INDEX]+asukohaindeks++]!=VALUE) return false;
             }
         }
-        return asukohaindeks==길이[INDEX];
+        return asukohaindeks==pikkus[INDEX];
     }
     static int RADA(int INDEX) {
         if (INDEX >= luba_COUNT) return -22;
-        int TULEMUS = Mälu_Failid.tee_START(길이[INDEX]); if (TULEMUS < 0) return TULEMUS;
-        for (int Loop_INDEX = 0; Loop_INDEX < 길이[INDEX]; Loop_INDEX++) {
+        int TULEMUS = Mälu_Failid.tee_START(pikkus[INDEX]); if (TULEMUS < 0) return TULEMUS;
+        for (int Loop_INDEX = 0; Loop_INDEX < pikkus[INDEX]; Loop_INDEX++) {
             TULEMUS = Mälu_Failid.tee_bait(Loop_INDEX, luba_VALUE_eb540501[시작점[INDEX] + Loop_INDEX]); if (TULEMUS < 0) return TULEMUS;
         }
         return 0;
@@ -59,16 +59,16 @@ public final class 명령해석기 {
     static void muudatus_VALUE() {
         if (luba_COUNT != 2) { 단말.Kirjutamine("사용법: edit Fail\n"); return; }
         int TULEMUS = RADA(1); if (TULEMUS < 0) { VIGA(TULEMUS); return; }
-        편집이름길이 = 길이[1];
+        편집이름길이 = pikkus[1];
         for (int Loop_INDEX = 0; Loop_INDEX < 편집이름길이; Loop_INDEX++) muudatus_nimetus[Loop_INDEX] = luba_VALUE_eb540501[시작점[1] + Loop_INDEX];
-        단말.Kirjutamine("EDIT: Fail 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(최대 16384바이트)\n");
+        단말.Kirjutamine("EDIT: Fail 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(Maksimum 16384바이트)\n");
         int Suurus = 0;
         while (true) {
-            단말.Kirjutamine("edit> "); int 입력 = 줄읽기();
-            if (입력 < 0) { 단말.Kirjutamine("EDIT CANCELLED\n"); return; }
-            if (입력 == 1 && Joon[0] == '.') break;
-            if (입력 + 1 > Redigeeritud_Sisu.length - Suurus) { 단말.Kirjutamine("EDIT CANCELLED: file too large\n"); return; }
-            for (int Loop_INDEX = 0; Loop_INDEX < 입력; Loop_INDEX++) Redigeeritud_Sisu[Suurus++] = Joon[Loop_INDEX];
+            단말.Kirjutamine("edit> "); int Sisend = 줄읽기();
+            if (Sisend < 0) { 단말.Kirjutamine("EDIT CANCELLED\n"); return; }
+            if (Sisend == 1 && Joon[0] == '.') break;
+            if (Sisend + 1 > Redigeeritud_Sisu.length - Suurus) { 단말.Kirjutamine("EDIT CANCELLED: file too large\n"); return; }
+            for (int Loop_INDEX = 0; Loop_INDEX < Sisend; Loop_INDEX++) Redigeeritud_Sisu[Suurus++] = Joon[Loop_INDEX];
             Redigeeritud_Sisu[Suurus++] = 10;
         }
         Mälu_Failid.tee_START(편집이름길이);
@@ -98,16 +98,16 @@ public final class 명령해석기 {
             if (kirje_COUNT % 32 != 0) 단말.문자(10);
             Mälu_Failid.Suletud(Fail); 단말.Kirjutamine("HEX END\n"); return;
         }
-        편집이름길이 = 길이[1];
+        편집이름길이 = pikkus[1];
         for (int Loop_INDEX = 0; Loop_INDEX < 편집이름길이; Loop_INDEX++) muudatus_nimetus[Loop_INDEX] = luba_VALUE_eb540501[시작점[1] + Loop_INDEX];
         단말.Kirjutamine("LOAD: 두 자리씩 십육진수를 입력하세요. .은 보존, Ctrl-C는 취소합니다\n");
         int Suurus = 0;
         while (true) {
-            단말.Kirjutamine("hex> "); int 입력 = 줄읽기();
-            if (입력 < 0) { 단말.Kirjutamine("LOAD CANCELLED\n"); return; }
-            if (입력 == 1 && Joon[0] == '.') break;
+            단말.Kirjutamine("hex> "); int Sisend = 줄읽기();
+            if (Sisend < 0) { 단말.Kirjutamine("LOAD CANCELLED\n"); return; }
+            if (Sisend == 1 && Joon[0] == '.') break;
             int esikaamera_VALUE = -1;
-            for (int Loop_INDEX = 0; Loop_INDEX < 입력; Loop_INDEX++) {
+            for (int Loop_INDEX = 0; Loop_INDEX < Sisend; Loop_INDEX++) {
                 if (Joon[Loop_INDEX] == 32 || Joon[Loop_INDEX] == 9) continue;
                 int VALUE = kuueteistkümnend_VALUE(Joon[Loop_INDEX]);
                 if (VALUE < 0 || Suurus >= Redigeeritud_Sisu.length) { 단말.Kirjutamine("LOAD CANCELLED: 십육진수가 잘못되었거나 파일이 너무 큽니다\n"); return; }
@@ -128,8 +128,8 @@ public final class 명령해석기 {
         if (luba_COUNT - Käivita_2 > 8) return -22;
         Tahvel.인수준비(luba_COUNT - Käivita_2);
         for (int 첫값 = Käivita_2; 첫값 < luba_COUNT; 첫값++) {
-            if (길이[첫값] > 255) return -36;
-            for (int Loop_INDEX = 0; Loop_INDEX < 길이[첫값]; Loop_INDEX++) Tahvel.argument_bait(첫값 - Käivita_2, Loop_INDEX, luba_VALUE_eb540501[시작점[첫값] + Loop_INDEX]);
+            if (pikkus[첫값] > 255) return -36;
+            for (int Loop_INDEX = 0; Loop_INDEX < pikkus[첫값]; Loop_INDEX++) Tahvel.argument_bait(첫값 - Käivita_2, Loop_INDEX, luba_VALUE_eb540501[시작점[첫값] + Loop_INDEX]);
         }
         return INDEX == -2 ? Tahvel.리눅스파일실행() : INDEX < 0 ? Tahvel.Täida_kasutaja_Fail() : Tahvel.sari_kasutaja_programm(INDEX);
     }
@@ -145,8 +145,8 @@ public final class 명령해석기 {
             else { Tahvel.argument_bait(0, asukohaindeks++, 0xe0 | (märk_VALUE >> 12)); Tahvel.argument_bait(0, asukohaindeks++, 0x80 | ((märk_VALUE >> 6) & 63)); Tahvel.argument_bait(0, asukohaindeks++, 0x80 | (märk_VALUE & 63)); }
         }
         for (int 순번 = 1; 순번 < luba_COUNT; 순번++) {
-            if (길이[순번] > 255) return -36;
-            for (int märk_VALUE = 0; märk_VALUE < 길이[순번]; märk_VALUE++) Tahvel.argument_bait(순번, märk_VALUE, luba_VALUE_eb540501[시작점[순번] + märk_VALUE]);
+            if (pikkus[순번] > 255) return -36;
+            for (int märk_VALUE = 0; märk_VALUE < pikkus[순번]; märk_VALUE++) Tahvel.argument_bait(순번, märk_VALUE, luba_VALUE_eb540501[시작점[순번] + märk_VALUE]);
         }
         return Tahvel.sari_kasutaja_programm(12);
     }
@@ -225,7 +225,7 @@ public final class 명령해석기 {
         단말.Kirjutamine("wc grep head tail tee env export unset history sh source true false exit\n");
         단말.Kirjutamine("Syntax: quotes, backslash, $NAME ${NAME} $? ; && || | < > >>\n");
         단말.Kirjutamine("terminal / F12: GUI terminal; arrows/history/Tab; pipes <= 16384 bytes\n");
-        단말.Kirjutamine("모서리 + 왼쪽 버튼 lohistama_VALUE: terminal Suurus muutma_VALUE; terminal size: veerg_VALUE/ROW_VALUE\n");
+        단말.Kirjutamine("모서리 + vasak 버튼 lohistama_VALUE: terminal Suurus muutma_VALUE; terminal size: veerg_VALUE/ROW_VALUE\n");
         단말.Kirjutamine("Ctrl+Shift+T: new terminal (max 4); F6: switch; drag title / X: close\n");
         단말.Kirjutamine("vi FILE: i to insert; Esc then :wq to save and quit\n");
         단말.Kirjutamine("load FILE | hex FILE | run FILE [ARGS] | ./FILE [ARGS] (ELF header, no suffix needed)\n");
@@ -252,10 +252,10 @@ public final class 명령해석기 {
         if (luba_COUNT == 0) return;
         if (süsteem_tööriist.Täida_käsk()) return;
         if (같음(0,"sshd") || 같음(0,"turvaline_kest") || 같음(0,"vncd") || 같음(0,"kauge_ekraan")) {
-            int 종류=같음(0,"vncd")||같음(0,"kauge_ekraan")?1:0;
+            int tüüp=같음(0,"vncd")||같음(0,"kauge_ekraan")?1:0;
             int Nimi=같음(1,"start")||같음(1,"Käivita_2")?1:같음(1,"stop")||같음(1,"Peata")?0:2;
-            int Olek_VALUE=Tahvel.varikasutus(종류,Nimi);
-            if(Olek_VALUE<0)VIGA(Olek_VALUE);else 단말.Kirjutamine(Tahvel.varikasutus(종류,2)>0?"RUNNING\n":"STOPPED\n");return;
+            int Olek_VALUE=Tahvel.varikasutus(tüüp,Nimi);
+            if(Olek_VALUE<0)VIGA(Olek_VALUE);else 단말.Kirjutamine(Tahvel.varikasutus(tüüp,2)>0?"RUNNING\n":"STOPPED\n");return;
         }
         if (같음(0, "help") || 같음(0, "h")) { if (같음(1, "ko") || 같음(1, "input")) 한글도움말(); else saade_spikker(); }
         else if (같음(0, "info") || 같음(0, "i")) tuum.msinfo32_exe();
@@ -280,14 +280,14 @@ public final class 명령해석기 {
         else if (같음(0, "env")) kest_süntaks.환경보기();
         else if (같음(0, "export") || 같음(0, "unset")) {
             if (luba_COUNT == 1) kest_süntaks.환경보기();
-            for (int Loop_INDEX = 1; Loop_INDEX < luba_COUNT; Loop_INDEX++) { int 처리값 = kest_süntaks.환경설정(Loop_INDEX, 같음(0, "unset")); if (처리값 != 0) { TULEMUS = 처리값; 단말.Kirjutamine("Käsk sõeluma_VALUE: 변수 이름이 잘못되었거나 예약된 이름이거나 환경 공간이 가득 찼습니다\n"); } }
+            for (int Loop_INDEX = 1; Loop_INDEX < luba_COUNT; Loop_INDEX++) { int 처리값 = kest_süntaks.환경설정(Loop_INDEX, 같음(0, "unset")); if (처리값 != 0) { TULEMUS = 처리값; 단말.Kirjutamine("Käsk sõeluma_VALUE: Muutuja 이름이 잘못되었거나 예약된 이름이거나 keskkond 공간이 가득 찼습니다\n"); } }
         }
         else if (같음(0, "sh") || 같음(0, "source")) kest_süntaks.Täida_Fail();
         else if (같음(0, "true")) TULEMUS = 0;
         else if (같음(0, "false")) TULEMUS = 1;
         else if (같음(0, "history")) rearedaktor.saade_LOG();
         else if (같음(0, "exit")) {
-            if (kest_süntaks.깊이 > 0) { TULEMUS = luba_COUNT == 1 ? kest_süntaks.Olek_VALUE : kest_Tööriistad.number_VALUE(1); if (TULEMUS < 0 || TULEMUS > 255) TULEMUS = 2; kest_süntaks.skript_lõpeta_kõne = true; }
+            if (kest_süntaks.Sügavus > 0) { TULEMUS = luba_COUNT == 1 ? kest_süntaks.Olek_VALUE : kest_Tööriistad.number_VALUE(1); if (TULEMUS < 0 || TULEMUS > 255) TULEMUS = 2; kest_süntaks.skript_lõpeta_kõne = true; }
             else if (Tahvel.terminal(2) != 0) terminal(true);
             else 단말.Kirjutamine("Use Ctrl+A then X to stop QEMU.\n");
         }
@@ -299,7 +299,7 @@ public final class 명령해석기 {
         }
         else if (같음(0, "echo")) {
             int START_ametikoht = 같음(1, "-n") ? 2 : 1;
-            for (int 첫값 = START_ametikoht; 첫값 < luba_COUNT; 첫값++) { if (첫값 > START_ametikoht) 단말.문자(32); for (int Loop_INDEX = 0; Loop_INDEX < 길이[첫값]; Loop_INDEX++) Tahvel.직렬쓰기(luba_VALUE_eb540501[시작점[첫값] + Loop_INDEX]); }
+            for (int 첫값 = START_ametikoht; 첫값 < luba_COUNT; 첫값++) { if (첫값 > START_ametikoht) 단말.문자(32); for (int Loop_INDEX = 0; Loop_INDEX < pikkus[첫값]; Loop_INDEX++) Tahvel.직렬쓰기(luba_VALUE_eb540501[시작점[첫값] + Loop_INDEX]); }
             if (START_ametikoht == 1) 단말.문자(10);
         }
         else if (같음(0, "clear")) 단말.Kirjutamine("\u001b[2J\u001b[H");
@@ -332,7 +332,7 @@ public final class 명령해석기 {
         else if (같음(0, "samples")) { kogum.Ettevalmistamine(); 단말.Kirjutamine("SAMPLES READY (existing files kept)\n"); }
         else if (같음(0, "example")) {
             int Keeled = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
-            if (luba_COUNT != 2 || Keeled < 0) 단말.Kirjutamine("example java|c|python: Väljund, Fail, 네트워크, 그래픽, Java Swing aken 예제\n");
+            if (luba_COUNT != 2 || Keeled < 0) 단말.Kirjutamine("example java|c|python: Väljund, Fail, 네트워크, 그래픽, Java Swing aken Näited\n");
             else { int 처리값 = 예제꾸러미.installima_VALUE(Keeled); if (처리값 < 0) { VIGA(처리값); if (처리값 == -28) 단말.Kirjutamine("RAM full: remove unused files, then retry example\n"); } else 단말.Kirjutamine("EXAMPLES READY /example (existing files kept)\n"); }
         }
         else {

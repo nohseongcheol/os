@@ -58,7 +58,7 @@ def 시작():
         if 심볼.startswith('jstream_') or 심볼.startswith('jnet_') and 심볼 not in ('jnet_put', 'jnet_get'):
             공개목록[심볼.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = 공개목록.pop(심볼)
     예제들 = ['public final class 꾸러미 { public static void 준비() {']
-    for 경로 in sorted((기준 / '예제').iterdir()):
+    for 경로 in sorted((기준 / 'ᰇᰧᰶ').iterdir()):
         if 경로.is_file():
             예제들.append('명령해석기.정적파일(%s, %s);' %
                 (json.dumps(경로.name), json.dumps(경로.read_text(encoding='utf-8'), ensure_ascii=True)))

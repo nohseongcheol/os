@@ -7,8 +7,8 @@ public final class Storio_dyfais_cyswllt {
         for (int INDEX = 0; INDEX < 4; INDEX++) dyfais_VALUE.입출력바이트읽기(0x3f6);
     }
     static int 준비기다리기(boolean 자료필요) {
-        int Gweithredu_2 = dyfais_VALUE.밀리초();
-        while (dyfais_VALUE.밀리초() - Gweithredu_2 < 500) {
+        int Gweithredu_2 = dyfais_VALUE.milieiliad();
+        while (dyfais_VALUE.milieiliad() - Gweithredu_2 < 500) {
             int cyflwr_VALUE = dyfais_VALUE.입출력바이트읽기(0x1f7);
             if (cyflwr_VALUE == 0 || cyflwr_VALUE == 255) return -19;
             if ((cyflwr_VALUE & 128) == 0) {

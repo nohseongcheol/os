@@ -7,7 +7,7 @@ public final class 핵심 {
         return 합;
     }
 
-    static boolean 시험() {
+    static boolean Pruebanan() {
         int[] 값들 = new int[4];
         값들[2] = 합계(10);
         int 음수 = -7;
@@ -25,12 +25,12 @@ public final class 핵심 {
     public static void 시작() {
         문자단말.준비();
         문자단말.쓰기("JKOROS NATIVE JAVA\n");
-        문자단말.쓰기("자바 기계어 커널 시작\n");
+        문자단말.쓰기("Java 기계어 커널 시작\n");
         if (장치.부팅표식() != 0x2badb002) {
             문자단말.쓰기("BAD MULTIBOOT MAGIC\n");
             장치.정지();
         }
-        if (!시험()) 장치.정지();
+        if (!Pruebanan()) 장치.정지();
         if (기억공간.위쪽기억크기() < 15360) {
             문자단말.쓰기("At least 16 MiB RAM required\n");
             장치.정지();

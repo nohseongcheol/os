@@ -26,7 +26,7 @@ build/START_korisnik_program.o: stroj/START_korisnik_program.s
 build/libposix-kor.a: $(objekt_Datoteka_Popis)
 	$(AR) rcs $@ $^
 build/%.elf: build/변환완료 build/START_korisnik_program.o build/libposix-kor.a ../compiler/korisnik_veza_Raspored.ld
-	$(CC) $(CFLAGS) -c build/IZVOR/시험/$*.c -o build/$*.o
+	$(CC) $(CFLAGS) -c build/IZVOR/Testovi/$*.c -o build/$*.o
 	$(LD) -m elf_i386 -T ../compiler/korisnik_veza_Raspored.ld -o $@ build/START_korisnik_program.o build/$*.o build/libposix-kor.a
 test:
 	$(MAKE) -C ../os test-posix

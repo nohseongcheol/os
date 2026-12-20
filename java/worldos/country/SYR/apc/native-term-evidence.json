@@ -38,5 +38,167 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "الإعدادات",
+      "오류": "غلطة",
+      "파일": "فايل",
+      "도구": "أدوات",
+      "취소": "لغي",
+      "암호": "پاسوورد",
+      "언어": "اللغة",
+      "기계": "مكنة",
+      "단어": "كلمة",
+      "둘": "تنين",
+      "뜻": "معنى",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_낱말": "test_كلمة",
+      "test_언어": "test_اللغة"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "기계": [
+      "مكنة",
+      "wikt-native/North Levantine Arabic"
+    ],
+    "단어": [
+      "كلمة",
+      "wikt-native/North Levantine Arabic",
+      {
+        "entry_language": "North Levantine Arabic",
+        "form": "كَلِمة",
+        "language": "ar",
+        "relation": "inherited"
+      }
+    ],
+    "도구": [
+      "أدوات",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "تنين",
+      "wikt-native/North Levantine Arabic",
+      {
+        "entry_language": "North Levantine Arabic",
+        "form": "اِثْنَيْن",
+        "language": "ar",
+        "relation": "inherited"
+      }
+    ],
+    "뜻": [
+      "معنى",
+      "wikt-native/North Levantine Arabic"
+    ],
+    "암호": [
+      "پاسوورد",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "اللغة",
+      "mw/pagelang-language"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/North Levantine Arabic/مكنة": {
+      "url": "https://en.wiktionary.org/wiki/%D9%85%D9%83%D9%86%D8%A9#North_Levantine_Arabic",
+      "language": "apc"
+    },
+    "wikt-native/North Levantine Arabic/كلمة": {
+      "url": "https://en.wiktionary.org/wiki/%D9%83%D9%84%D9%85%D8%A9#North_Levantine_Arabic",
+      "language": "apc"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/North Levantine Arabic/تنين": {
+      "url": "https://en.wiktionary.org/wiki/%D8%AA%D9%86%D9%8A%D9%86#North_Levantine_Arabic",
+      "language": "apc"
+    },
+    "wikt-native/North Levantine Arabic/معنى": {
+      "url": "https://en.wiktionary.org/wiki/%D9%85%D8%B9%D9%86%D9%89#North_Levantine_Arabic",
+      "language": "apc"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_كلمة",
+      "subject_role": "단어",
+      "attestation": [
+        "كلمة",
+        "wikt-native/North Levantine Arabic",
+        {
+          "entry_language": "North Levantine Arabic",
+          "form": "كَلِمة",
+          "language": "ar",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/North Levantine Arabic/كلمة": {
+          "url": "https://en.wiktionary.org/wiki/%D9%83%D9%84%D9%85%D8%A9#North_Levantine_Arabic",
+          "language": "apc"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_اللغة",
+      "subject_role": "언어",
+      "attestation": [
+        "اللغة",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

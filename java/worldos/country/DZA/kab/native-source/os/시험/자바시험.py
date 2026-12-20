@@ -10,47 +10,47 @@ import subprocess
 import sys
 import tempfile
 import time
-from 사용자통신시험 import 가상기계, 위치
+from 사용자통신시험 import 가상기계, Adeg
 
 
-def 편집(기계, 이름, 내용, 저장=True):
+def Ẓreg(기계, Isem, Agbur, Sekles=True):
     시작 = len(기계.기록)
-    기계.직렬.sendall(('edit ' + 이름 + '\n').encode())
+    기계.직렬.sendall(('edit ' + Isem + '\n').encode())
     기계.기다림('...> ', 시작)
-    for 줄 in 내용.splitlines():
-        assert len(줄) <= 128
+    for Izirig in Agbur.splitlines():
+        assert len(Izirig) <= 128
         시작 = len(기계.기록)
-        기계.직렬.sendall((줄 + '\n').encode())
+        기계.직렬.sendall((Izirig + '\n').encode())
         기계.기다림('...> ', 시작)
     시작 = len(기계.기록)
-    기계.직렬.sendall(b'.save\n' if 저장 else b'.cancel\n')
-    결과 = 기계.기다림('jkoros> ', 시작)
-    assert ('Saved:' if 저장 else 'Cancelled; original preserved') in 결과, 결과
+    기계.직렬.sendall(b'.save\n' if Sekles else b'.cancel\n')
+    Agmuḍ = 기계.기다림('jkoros> ', 시작)
+    assert ('Saved:' if Sekles else 'Cancelled; original preserved') in Agmuḍ, Agmuḍ
 
 
 def 파일주소():
-    결과 = subprocess.check_output(['nm', '-n', str(위치 / 'build/kernel.elf')], universal_newlines=True)
-    for 줄 in 결과.splitlines():
-        if 줄.endswith(' ram_files'):
-            return int(줄.split()[0], 16)
+    Agmuḍ = subprocess.check_output(['nm', '-n', str(Adeg / 'build/kernel.elf')], universal_newlines=True)
+    for Izirig in Agmuḍ.splitlines():
+        if Izirig.endswith(' ram_files'):
+            return int(Izirig.split()[0], 16)
     raise AssertionError('ram_files symbol missing')
 
 
-def 게스트파일(기계, 슬롯, 크기, 경로):
+def 게스트파일(기계, 슬롯, Teɣzi, Abrid):
     # 시험 VM의 메모리에서 실제 생성한 파일을 읽어 독립 OpenJDK로 검증한다.
-    주소 = 파일주소() + 슬롯 * 16384
-    기계.감시.sendall(('pmemsave 0x{:x} {} "{}"\n'.format(주소, 크기, 경로)).encode())
+    Tansa = 파일주소() + 슬롯 * 16384
+    기계.감시.sendall(('pmemsave 0x{:x} {} "{}"\n'.format(Tansa, Teɣzi, Abrid)).encode())
     끝 = time.monotonic() + 5
     while time.monotonic() < 끝:
-        if 경로.exists() and 경로.stat().st_size == 크기:
-            return 경로.read_bytes()
+        if Abrid.exists() and Abrid.stat().st_size == Teɣzi:
+            return Abrid.read_bytes()
         time.sleep(0.03)
     raise AssertionError('guest file export failed')
 
 
 def 실행시험(종류):
-    기계 = 가상기계(위치 / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, 망=False)
-    결과 = {}
+    기계 = 가상기계(Adeg / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, 망=False)
+    Agmuḍ = {}
     try:
         기계.명령('javac -version', ['subset compiler; not OpenJDK', 'Exit: 0'])
         기계.명령('java -version', ['class 45..52 subset; not OpenJDK', 'Exit: 0'])
@@ -59,7 +59,7 @@ def 실행시험(종류):
         기계.명령('java Missing', ['cannot read class: -2', 'Exit: 1'])
         기계.명령('javac Missing.java', ['cannot read source: -2', 'Exit: 1'])
         기계.명령('javac Hello.class', ['expected FILE.java', 'Exit: 2'])
-        내용 = '''public class Calc {
+        Agbur = '''public class Calc {
  public static int fact(int n) {
   if (n <= 1) { return 1; } else { return n * fact(n - 1); }
  }
@@ -94,23 +94,23 @@ def 실행시험(종류):
   System.out.println(extra);
  }
 }'''
-        편집(기계, 'Calc.java', 내용)
+        Ẓreg(기계, 'Calc.java', Agbur)
         기계.명령('javac Calc.java', ['Compiled: Calc.class', 'Exit: 0'])
         기대 = ['720', '21', '0', 'true', 'false', 'true', '-2147483648', 'guest', '5', '2',
                 'sum=21', '12xfalse', 'logic=true', 'b', 'letter=b', '20']
-        출력 = 기계.명령('java Calc 6 guest', ['\r\n' + '\r\n'.join(기대) + '\r\n', 'Exit: 0'])
-        결과['guest_output'] = 출력
-        목록 = 기계.명령('ls', ['Calc.class'])
-        크기 = int(re.search(r'Calc\.class\s+(\d+) bytes', 목록).group(1))
-        with tempfile.TemporaryDirectory(prefix='jkoros-java-cross-') as 폴더:
-            경로 = Path(폴더) / 'Calc.class'
-            자료 = 게스트파일(기계, 3, 크기, 경로)
-            실제 = subprocess.check_output(['java', '-Xverify:all', '-cp', 폴더, 'Calc', '6', 'guest'], universal_newlines=True)
+        tuffɣa = 기계.명령('java Calc 6 guest', ['\r\n' + '\r\n'.join(기대) + '\r\n', 'Exit: 0'])
+        Agmuḍ['guest_output'] = tuffɣa
+        Tabdart = 기계.명령('ls', ['Calc.class'])
+        Teɣzi = int(re.search(r'Calc\.class\s+(\d+) bytes', Tabdart).group(1))
+        with tempfile.TemporaryDirectory(prefix='jkoros-java-cross-') as akaram_n_ufaylu:
+            Abrid = Path(akaram_n_ufaylu) / 'Calc.class'
+            자료 = 게스트파일(기계, 3, Teɣzi, Abrid)
+            실제 = subprocess.check_output(['java', '-Xverify:all', '-cp', akaram_n_ufaylu, 'Calc', '6', 'guest'], universal_newlines=True)
             assert 실제.splitlines() == 기대, 실제
-            결과['class_sha256'] = hashlib.sha256(자료).hexdigest()
-            결과['openjdk_output'] = 실제
-        # 실패한 편집/컴파일은 기존 class를 보존한다.
-        편집(기계, 'Calc.java', 'not Java at all', 저장=False)
+            Agmuḍ['class_sha256'] = hashlib.sha256(자료).hexdigest()
+            Agmuḍ['openjdk_output'] = 실제
+        # 실패한 Ẓreg/컴파일은 기존 class를 보존한다.
+        Ẓreg(기계, 'Calc.java', 'not Java at all', Sekles=False)
         기계.명령('javac Calc.java', ['Compiled:', 'Exit: 0'])
         for 잘못 in [
             'public class Calc { public static void main(String[] args) { int x = ; } }',
@@ -123,25 +123,25 @@ def 실행시험(종류):
             'public class Calc { public static void main(String[] args) { if (true) int x = 3; } }',
             'public class Calc { public static void main(String[] args) { int x = 010; } }',
         ]:
-            편집(기계, 'Calc.java', 잘못)
+            Ẓreg(기계, 'Calc.java', 잘못)
             기계.명령('javac Calc.java', ['javac error:', 'Exit: 1'])
             기계.명령('java Calc 6 guest', ['\r\n720\r\n', 'Exit: 0'])
-        # 반복 실행은 사용자 힙/프레임을 매번 초기화한다.
+        # 반복 실행은 Aseqdac 힙/프레임을 매번 초기화한다.
         for 수 in range(12):
             기계.명령('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         기계.명령('java Calc nope guest', ['NumberFormatException', 'Exit: 1'])
         기계.명령('java Calc 6', ['ArrayIndexOutOfBoundsException', 'Exit: 1'])
-        편집(기계, 'Calc.java', '''public class Calc {
+        Ẓreg(기계, 'Calc.java', '''public class Calc {
  public static void main(String[] args) { while (true) { } }
 }''')
         기계.명령('javac Calc.java', ['Compiled:', 'Exit: 0'])
         기계.명령('java Calc', ['instruction limit', 'Exit: 1'])
         기계.명령('run hello after-java', ['USER MODE ring 3', 'after-java', 'Exit: 0'])
-        편집(기계, 'Bad.class', 'garbage')
+        Ẓreg(기계, 'Bad.class', 'garbage')
         기계.명령('java Bad', ['JVM error:', 'Exit: 1'])
         기계.명령('rm Bad.class', ['Removed'])
         기계.명령('java Bad', ['cannot read class: -2'])
-        # 편집 입력의 넘친 부분을 잘라서 저장하지 않는다.
+        # Ẓreg 입력의 넘친 부분을 잘라서 저장하지 않는다.
         시작 = len(기계.기록)
         기계.직렬.sendall(b'edit Hello.java\n')
         기계.기다림('...> ', 시작)
@@ -150,40 +150,40 @@ def 실행시험(종류):
         기계.기다림('...> ', 시작)
         기계.명령('.save', ['Too much input; original preserved'])
         기계.명령('javac Hello.java', ['Compiled:', 'Exit: 0'])
-        편집(기계, 'Full.java', 'public class Full { public static void main(String[] args) {} }')
+        Ẓreg(기계, 'Full.java', 'public class Full { public static void main(String[] args) {} }')
         for 수 in range(3):
-            편집(기계, 'f' + str(수), 'occupied')
+            Ẓreg(기계, 'f' + str(수), 'occupied')
         기계.명령('javac Full.java', ['cannot save class: -28', 'Exit: 1'])
         기계.명령('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         assert 'PANIC' not in 기계.기록.decode('utf-8', 'replace')
-        결과['serial'] = 기계.기록.decode('utf-8', 'replace')
+        Agmuḍ['serial'] = 기계.기록.decode('utf-8', 'replace')
         print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(종류))
-        return 결과
+        return Agmuḍ
     finally:
-        기계.닫기()
+        기계.Mdel()
 
 
 def 주코드(자료):
-    """손상 시험용 main Code의 실제 파일 오프셋/길이만 읽는다."""
+    """손상 시험용 main Code의 실제 Afaylu 오프셋/길이만 읽는다."""
     위치값 = 8
     def 짧():
         nonlocal 위치값
-        값 = struct.unpack_from('>H', 자료, 위치값)[0]
+        Azal = struct.unpack_from('>H', 자료, 위치값)[0]
         위치값 += 2
-        return 값
+        return Azal
     def 정():
         nonlocal 위치값
-        값 = struct.unpack_from('>I', 자료, 위치값)[0]
+        Azal = struct.unpack_from('>I', 자료, 위치값)[0]
         위치값 += 4
-        return 값
+        return Azal
     문자들 = {}
     for 수 in range(1, 짧()):
         종류 = 자료[위치값]
         위치값 += 1
         if 종류 == 1:
-            길이 = 짧()
-            문자들[수] = 자료[위치값:위치값 + 길이]
-            위치값 += 길이
+            Tanzagt = 짧()
+            문자들[수] = 자료[위치값:위치값 + Tanzagt]
+            위치값 += Tanzagt
         elif 종류 in (7, 8): 위치값 += 2
         elif 종류 in (3, 9, 10, 12): 위치값 += 4
         else: raise AssertionError(종류)
@@ -193,23 +193,23 @@ def 주코드(자료):
     assert 짧() == 0
     for 수 in range(짧()):
         짧()
-        이름 = 짧()
+        Isem = 짧()
         짧()
         for 수 in range(짧()):
-            속성 = 짧()
-            크기 = 정()
-            if 문자들[이름] == b'main' and 문자들[속성] == b'Code':
+            Ayla = 짧()
+            Teɣzi = 정()
+            if 문자들[Isem] == b'main' and 문자들[Ayla] == b'Code':
                 return 위치값 + 8, struct.unpack_from('>I', 자료, 위치값 + 4)[0]
-            위치값 += 크기
+            위치값 += Teɣzi
     raise AssertionError('main Code missing')
 
 
 def 적재시험():
     with tempfile.TemporaryDirectory(prefix='jkoros-java-import-') as 임시:
-        폴더 = Path(임시)
-        (폴더 / 'build').mkdir()
-        원문 = 폴더 / 'Imported.java'
-        원문.write_text('''public class Imported {
+        akaram_n_ufaylu = Path(임시)
+        (akaram_n_ufaylu / 'build').mkdir()
+        Tangalt_taɣbalut = akaram_n_ufaylu / 'Imported.java'
+        Tangalt_taɣbalut.write_text('''public class Imported {
  public static void main(String[] args) {
   int[] values = new int[3];
   values[0] = 9; values[1] = -4; values[2] = 7;
@@ -218,47 +218,47 @@ def 적재시험():
   System.out.println("한글");
  }
 }''')
-        subprocess.run(['javac', '--release', '8', '-encoding', 'UTF-8', str(원문)], check=True)
-        원본 = (폴더 / 'Imported.class').read_bytes()
-        코드, 길이 = 주코드(원본)
+        subprocess.run(['javac', '--release', '8', '-encoding', 'UTF-8', str(Tangalt_taɣbalut)], check=True)
+        원본 = (akaram_n_ufaylu / 'Imported.class').read_bytes()
+        코드, Tanzagt = 주코드(원본)
         변형 = {}
         자료 = bytearray(원본); 자료[0] = 0; 변형['BadMagic'] = 자료
         자료 = bytearray(원본); 자료[7] = 61; 변형['BadVer'] = 자료
         자료 = bytearray(원본); 자료[8:10] = b'\xff\xff'; 변형['BadPool'] = 자료
-        자료 = bytearray(원본); 자료[코드:코드 + 길이] = bytes(길이)
-        자료[코드:코드 + 3] = b'\xa7\x00\x01'; 자료[코드 + 길이 - 1] = 177; 변형['BadJump'] = 자료
-        자료 = bytearray(원본); 자료[코드:코드 + 길이] = bytes(길이)
-        자료[코드] = 87; 자료[코드 + 길이 - 1] = 177; 변형['BadStack'] = 자료
-        # 이름 검사를 통과시켜 실제 실행 중의 스택 오류까지 검사한다.
+        자료 = bytearray(원본); 자료[코드:코드 + Tanzagt] = bytes(Tanzagt)
+        자료[코드:코드 + 3] = b'\xa7\x00\x01'; 자료[코드 + Tanzagt - 1] = 177; 변형['BadJump'] = 자료
+        자료 = bytearray(원본); 자료[코드:코드 + Tanzagt] = bytes(Tanzagt)
+        자료[코드] = 87; 자료[코드 + Tanzagt - 1] = 177; 변형['BadStack'] = 자료
+        # Isem 검사를 통과시켜 실제 실행 중의 스택 오류까지 검사한다.
         변형['BadStack'] = 변형['BadStack'].replace(b'Imported', b'BadStack')
-        항목 = ['Imported.class=' + str(폴더 / 'Imported.class'), 'Imported.java=' + str(원문)]
-        for 이름, 자료 in 변형.items():
-            경로 = 폴더 / (이름 + '.class'); 경로.write_bytes(자료)
-            항목.append(이름 + '.class=' + str(경로))
-        묶음 = 폴더 / 'build/java-files.bin'
-        subprocess.run([sys.executable, str(위치 / '도구/자바파일묶기.py'), '-o', str(묶음)] + 항목, check=True)
-        subprocess.run(['as', '--32', '-o', str(폴더 / 'user.o'), str(위치 / '부팅/사용자.s')], cwd=str(폴더), check=True)
-        커널 = 폴더 / 'kernel.elf'
-        subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치 / '부팅/배치.ld'), '-o', str(커널),
-                        str(위치 / 'build/boot.o'), str(위치 / 'build/java.o'), str(폴더 / 'user.o'), str(위치 / 'build/apps.o')], check=True)
+        항목 = ['Imported.class=' + str(akaram_n_ufaylu / 'Imported.class'), 'Imported.java=' + str(Tangalt_taɣbalut)]
+        for Isem, 자료 in 변형.items():
+            Abrid = akaram_n_ufaylu / (Isem + '.class'); Abrid.write_bytes(자료)
+            항목.append(Isem + '.class=' + str(Abrid))
+        묶음 = akaram_n_ufaylu / 'build/java-files.bin'
+        subprocess.run([sys.executable, str(Adeg / 'Ifecka/자바파일묶기.py'), '-o', str(묶음)] + 항목, check=True)
+        subprocess.run(['as', '--32', '-o', str(akaram_n_ufaylu / 'user.o'), str(Adeg / '부팅/Aseqdac.s')], cwd=str(akaram_n_ufaylu), check=True)
+        커널 = akaram_n_ufaylu / 'kernel.elf'
+        subprocess.run(['ld', '-m', 'elf_i386', '-T', str(Adeg / '부팅/배치.ld'), '-o', str(커널),
+                        str(Adeg / 'build/boot.o'), str(Adeg / 'build/java.o'), str(akaram_n_ufaylu / 'user.o'), str(Adeg / 'build/apps.o')], check=True)
         기계 = 가상기계(커널, 망=False)
         try:
             기계.명령('java Imported guest', ['from OpenJDK: 12', '\r\nu\r\n', '한글', 'Exit: 0'])
             기계.명령('cat Imported.java', ['int[] values = new int[3]'])
-            for 이름, 문구 in [('BadMagic', 'not a class file'), ('BadVer', 'supported class versions'),
+            for Isem, 문구 in [('BadMagic', 'not a class file'), ('BadVer', 'supported class versions'),
                                  ('BadPool', 'constant pool limit'), ('BadJump', 'invalid branch target'), ('BadStack', 'operand stack underflow')]:
-                기계.명령('java ' + 이름, [문구, 'Exit: 1'])
+                기계.명령('java ' + Isem, [문구, 'Exit: 1'])
                 기계.명령('java Imported again', ['from OpenJDK: 12', 'Exit: 0'])
             print('PASS: OpenJDK -> guest class loading, int arrays, UTF-8, malformed classes')
             return 기계.기록.decode('utf-8', 'replace')
         finally:
-            기계.닫기()
+            기계.Mdel()
 
 
 if __name__ == '__main__':
     해석 = argparse.ArgumentParser()
     해석.add_argument('--boot', choices=('elf', 'iso', 'both'), default='both')
-    인수 = 해석.parse_args()
-    결과 = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
-    결과['import'] = 적재시험()
-    (위치 / 'build/자바시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n')
+    Ifukal = 해석.parse_args()
+    Agmuḍ = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if Ifukal.boot == 'both' else (Ifukal.boot,))}
+    Agmuḍ['import'] = 적재시험()
+    (Adeg / 'build/자바시험.json').write_text(json.dumps(Agmuḍ, ensure_ascii=False, indent=2) + '\n')

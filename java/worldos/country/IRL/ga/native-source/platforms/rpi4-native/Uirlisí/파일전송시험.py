@@ -84,7 +84,7 @@ def Rith_2():
             Téacs = blaosc('./인사.jar 세상')
             assert 'JAR Rith_ordú: 세상' in Téacs and 'exit 0' in Téacs, Téacs
             bailíochtú_tuairisc['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct sonraí { int 수; double 비율; };\nint SUM_VALUE(int n) { return n ? n + SUM_VALUE(n-1) : 0; }\nint main(void) { struct sonraí VALUE = {SUM_VALUE(10), 1.25}; if (VALUE.수 != 55 || VALUE.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = oscail_comhad("cc.txt", inléite_inscríofa | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; scríobh_comhad_sonraí(문서, 인사, sizeof(인사)-1); dún_comhad(문서); scríobh_comhad_sonraí(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct sonraí { int 수; double 비율; };\nint SUM_VALUE(int n) { return n ? n + SUM_VALUE(n-1) : 0; }\nint main(void) { struct sonraí VALUE = {SUM_VALUE(10), 1.25}; if (VALUE.수 != 55 || VALUE.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int Doiciméadú = oscail_comhad("cc.txt", inléite_inscríofa | 없으면만들기 | 내용비우기, 0600); if (Doiciméadú < 0) return 1; scríobh_comhad_sonraí(Doiciméadú, 인사, sizeof(인사)-1); dún_comhad(Doiciméadú); scríobh_comhad_sonraí(1, 인사, sizeof(인사)-1); return 0; }\n'
             comhad_traschur_nasc.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             Téacs = blaosc('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in Téacs and 'exit 0' in Téacs, Téacs
             Téacs = blaosc('run 한글.elf'); assert 'CC NATIVE PASS' in Téacs and 'exit 0' in Téacs, Téacs
@@ -115,9 +115,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
  byte[] FOINSE = "TCP 한글\\n".getBytes("UTF-8");
  for (int i=0;i<FOINSE.length;i++) if (Nasc.getInputStream().read() != (FOINSE[i]&255)) throw new RuntimeException("TCP mismatch");
  Nasc.close();
- DatagramSocket 종단 = Gaeilge.자체.통신.Oscail(0); Gaeilge.자체.통신.TIMEOUT(종단, 500);
- Gaeilge.자체.통신.seol(종단, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
- if (!Gaeilge.자체.통신.받기(종단).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
+ DatagramSocket 종단 = Gaeilge.자체.cumarsáid.Oscail(0); Gaeilge.자체.cumarsáid.TIMEOUT(종단, 500);
+ Gaeilge.자체.cumarsáid.seol(종단, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
+ if (!Gaeilge.자체.cumarsáid.받기(종단).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
  종단.close(); System.out.println(InetAddress.getByName("10.0.2.2").getHostAddress()); System.out.println("EXTERNAL TCP UDP PASS");
 } }''', encoding='utf-8')
                 subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(teilgean_fréamh/'build/java-library/classes'),'-d',str(tomhas_sonraí),str(통신원문)])

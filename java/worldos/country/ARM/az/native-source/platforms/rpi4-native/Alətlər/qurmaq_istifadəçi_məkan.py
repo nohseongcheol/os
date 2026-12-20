@@ -34,7 +34,7 @@ def yarat_istifadəçi_məkan(kök_yol, anbar_yol, 시언어번역기, 시플플
         Sinif_yol = Path(작업경로)
         icra_etmək_əmr(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', Sinif_yol, '-sourcepath', Sinif_yol, '-d', Sinif_yol] +
-            [verilənlər_yerinə_qoymaq for verilənlər_yerinə_qoymaq in sorted((anbar_yol / 'os/istifadəçi/자바').glob('*.java')) if verilənlər_yerinə_qoymaq.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [verilənlər_yerinə_qoymaq for verilənlər_yerinə_qoymaq in sorted((anbar_yol / 'os/istifadəçi/Java').glob('*.java')) if verilənlər_yerinə_qoymaq.name != '자바가상기계.java'] + sorted((원본자료 / 'Java').glob('*.java')))
         icra_etmək_əmr(['sh', anbar_yol / 'compiler/미리번역.sh', '--entry', 'alət_daxiletmə.İcra_Et',
              '--profile', 'user', '--heap-words', '1048576', '-o', 출력결과 / 'java-tools.c'] + sorted(Sinif_yol.glob('*.class')))
     압축해제경로 = kök_yol / 'vendor/uzlib'

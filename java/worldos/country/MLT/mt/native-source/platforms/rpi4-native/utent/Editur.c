@@ -3,7 +3,7 @@
 #include "파일규약.h"
 #define 편집용량 16384
 static unsigned char SMS[편집용량],erġa_lura_data[편집용량],복사자료[편집용량],miżura_data[1024];
-static int tul_VALUE,INDEX_VALUE,맨위,왼쪽,변경됨,daħħal,erġa_lura_tul,위쪽,erġa_lura_Bidliet,되돌림있음,kkopja_tul,사용량,COLUMNS=68,ROW_COUNT=19;
+static int tul_VALUE,INDEX_VALUE,맨위,xellug,변경됨,daħħal,erġa_lura_tul,위쪽,erġa_lura_Bidliet,되돌림있음,kkopja_tul,사용량,COLUMNS=68,ROW_COUNT=19;
 static char fajl_entrata_isem[64],kmand[128],sab_entrata[128];
 static const char *알림문="NORMAL  i:insert  :w:save  :q:quit";
 static unsigned pendenti_tast;
@@ -27,14 +27,14 @@ static void 화면그리기(void){
     if(INDEX_VALUE>tul_VALUE)INDEX_VALUE=tul_VALUE;if(맨위>INDEX_VALUE)맨위=serje(INDEX_VALUE);맨위=serje(맨위);
     int ROW_pożizzjoni=0;for(int 순번=맨위;순번<INDEX_VALUE;순번++)if(SMS[순번]=='\n')ROW_pożizzjoni++;
     while(ROW_pożizzjoni>=ROW_COUNT-1){맨위=ttermina_OFFSET(맨위);if(맨위<tul_VALUE)맨위++;ROW_pożizzjoni--;}
-    int COLUMN_pożizzjoni=COLUMN(INDEX_VALUE);if(COLUMN_pożizzjoni<왼쪽)왼쪽=COLUMN_pożizzjoni;if(COLUMN_pożizzjoni-왼쪽>=COLUMNS-1)왼쪽=COLUMN_pożizzjoni-COLUMNS+2;
+    int COLUMN_pożizzjoni=COLUMN(INDEX_VALUE);if(COLUMN_pożizzjoni<xellug)xellug=COLUMN_pożizzjoni;if(COLUMN_pożizzjoni-xellug>=COLUMNS-1)xellug=COLUMN_pożizzjoni-COLUMNS+2;
     글내보내기("\033[?25l");int data_pożizzjoni=맨위;
     for(int 반환값=0;반환값<ROW_COUNT-1;반환값++){
         mexxi_VALUE(반환값+1,1);글내보내기("\033[0m\033[2K");int kodiċi_tal_karattru=0,그려진상태=0;
         if(data_pożizzjoni>=tul_VALUE&&반환값>ROW_pożizzjoni){글내보내기("\033[90m~\033[0m");continue;}
         while(data_pożizzjoni<tul_VALUE&&SMS[data_pożizzjoni]!='\n'){
             int Li_Jmiss_OFFSET=Li_Jmiss_element(data_pożizzjoni),너비값=SMS[data_pożizzjoni]=='\t'?4-kodiċi_tal_karattru%4:너비(SMS[data_pożizzjoni]);
-            if(kodiċi_tal_karattru>=왼쪽&&kodiċi_tal_karattru-왼쪽+너비값<COLUMNS){
+            if(kodiċi_tal_karattru>=xellug&&kodiċi_tal_karattru-xellug+너비값<COLUMNS){
                 if(SMS[data_pożizzjoni]=='\t'){for(int 안쪽순번=0;안쪽순번<너비값;안쪽순번++)byte_data(' ');}else if(SMS[data_pożizzjoni]<32||SMS[data_pożizzjoni]==127){byte_data('?');}else for(int 안쪽순번=data_pożizzjoni;안쪽순번<Li_Jmiss_OFFSET;안쪽순번++)byte_data(SMS[안쪽순번]);그려진상태+=너비값;
             }kodiċi_tal_karattru+=너비값;data_pożizzjoni=Li_Jmiss_OFFSET;
         }
@@ -45,7 +45,7 @@ static void 화면그리기(void){
     글내보내기("L");int linja=1;for(int 순번=0;순번<INDEX_VALUE;순번++)if(SMS[순번]=='\n')linja++;수치(linja);글내보내기(" ");
     // A second status is printed only when it fits; command/message is ASCII.
     if(알림문){int element_COUNT=0;글내보내기(" | ");while(알림문[element_COUNT]&&element_COUNT<20)byte_data(알림문[element_COUNT++]);}
-    stat_IMAGE=0;글내보내기("\033[0m");mexxi_VALUE(ROW_pożizzjoni+1,COLUMN_pożizzjoni-왼쪽+1);글내보내기("\033[?25h");출력비우기();
+    stat_IMAGE=0;글내보내기("\033[0m");mexxi_VALUE(ROW_pożizzjoni+1,COLUMN_pożizzjoni-xellug+1);글내보내기("\033[?25h");출력비우기();
 }
 static int 누름값(void){
     if(pendenti_tast){int 셋째순번=pendenti_tast;pendenti_tast=0;return 셋째순번;}

@@ -2,7 +2,7 @@
 /** UTF-8 바이트 경계를 지키는 삽입/삭제, 방향키, 명령 기록, Tab 완성. */
 public final class 줄편집 {
     static boolean 명령줄;
-    static int[] 기록 = new int[16 * 1024], 기록길이 = new int[16], 저장 = new int[4096], 후보 = new int[64];
+    static int[] 기록 = new int[16 * 1024], 기록길이 = new int[16], ⵃⴹⵓ = new int[4096], 후보 = new int[64];
     static int 기록수, 기록끝, 탐색, 저장길이, 크기, 커서, 후보수, 후보길이, 창시작;
     static boolean 가로보기;
     static String 명령들 = "help info pwd cd ls mkdir rmdir touch cp mv rm cat edit load hex echo clear wc grep head tail tee env export unset history sh source true false exit terminal gui vi javac java python pip jaot cc tcc ftpd sshd vncd 보안셸 원격화면 run samples example tasks selftest ipconfig ip ifconfig ping route netstat ss ps top free df uptime poweroff";
@@ -59,9 +59,9 @@ public final class 줄편집 {
     }
     static void 기록이동(int 변화량) {
         if (!명령줄) return;
-        if (탐색 == 0 && 변화량 > 0) { 저장길이 = 크기; for (int 반복자리 = 0; 반복자리 < 크기; 반복자리++) 저장[반복자리] = 명령해석기.줄[반복자리]; }
+        if (탐색 == 0 && 변화량 > 0) { 저장길이 = 크기; for (int 반복자리 = 0; 반복자리 < 크기; 반복자리++) ⵃⴹⵓ[반복자리] = 명령해석기.줄[반복자리]; }
         int 다음자리 = 탐색 + 변화량; if (다음자리 < 0 || 다음자리 > 기록수) return; 탐색 = 다음자리;
-        if (탐색 == 0) { 크기 = 저장길이; for (int 반복자리 = 0; 반복자리 < 크기; 반복자리++) 명령해석기.줄[반복자리] = 저장[반복자리]; }
+        if (탐색 == 0) { 크기 = 저장길이; for (int 반복자리 = 0; 반복자리 < 크기; 반복자리++) 명령해석기.줄[반복자리] = ⵃⴹⵓ[반복자리]; }
         else { int 보관칸 = (기록끝 + 16 - 탐색) % 16; 크기 = 기록길이[보관칸]; for (int 반복자리 = 0; 반복자리 < 크기; 반복자리++) 명령해석기.줄[반복자리] = 기록[보관칸 * 1024 + 반복자리]; }
         커서 = 크기; 다시();
     }
@@ -94,8 +94,8 @@ public final class 줄편집 {
         } else {
             기억파일.경로시작(1); 기억파일.경로바이트(0, '.'); 기억파일.정규화();
             for (int 반복자리 = 0; 반복자리 < 기억파일.파일수; 반복자리++) {
-                int 시작자리 = 기억파일.항목시작(기억파일.이름, 반복자리 * 64, 기억파일.이름길이[반복자리]);
-                if (시작자리 >= 0) 후보넣기(기억파일.이름, 반복자리 * 64 + 시작자리, 기억파일.이름길이[반복자리] - 시작자리, 시작점, 항목수, false);
+                int 시작자리 = 기억파일.항목시작(기억파일.ⵉⵙⵎ, 반복자리 * 64, 기억파일.이름길이[반복자리]);
+                if (시작자리 >= 0) 후보넣기(기억파일.ⵉⵙⵎ, 반복자리 * 64 + 시작자리, 기억파일.이름길이[반복자리] - 시작자리, 시작점, 항목수, false);
             }
             for (int 반복자리 = 0; 반복자리 < 16; 반복자리++) {
                 int 시작자리 = 기억파일.항목시작(기억파일.폴더이름, 반복자리 * 64, 기억파일.폴더길이[반복자리]);

@@ -8,16 +8,16 @@ from тест_пользователь_сеть import VM
 
 позиция = Path(__file__).resolve().parents[1]
 
-def 실행():
+def ВыполнитьСистемнуюКоманду():
     результат = {}
     сервер_ЗНАЧЕН = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     сервер_ЗНАЧЕН.bind(('127.0.0.1', 0))
     сервер_ЗНАЧЕН.settimeout(0.1)
     номер_порта = сервер_ЗНАЧЕН.getsockname()[1]
     ПОЛУЧЕНО_данные = []
-    끝냄 = threading.Event()
+    состояниеЗавершения = threading.Event()
     def вывод_на_экран_ответ():
-        while not 끝냄.is_set():
+        while not состояниеЗавершения.is_set():
             try:
                 данные, АДРЕС = сервер_ЗНАЧЕН.recvfrom(4096)
             except socket.timeout:
@@ -34,9 +34,9 @@ def 실행():
                     компьютер_5eb260fa.команда('run posixcheck check', ['POSIX FILE CHECK PASS', 'Korean identifiers and C ABI PASS', 'Exit: 0'])
                     компьютер_5eb260fa.команда('run posixudp ' + str(номер_порта), ['POSIX UDP CHECK PASS', 'Exit: 0'])
                 запустить = len(компьютер_5eb260fa.LOG_ЗАПИСЬ)
-                компьютер_5eb260fa.직렬.sendall(b'run posixinput\n')
+                компьютер_5eb260fa.последовательноеЗначение.sendall(b'run posixinput\n')
                 компьютер_5eb260fa.состояние_ожидания('POSIX INPUT READY', запустить)
-                компьютер_5eb260fa.직렬.sendall(b'abcdef')
+                компьютер_5eb260fa.последовательноеЗначение.sendall(b'abcdef')
                 текстовыйВывод = компьютер_5eb260fa.состояние_ожидания('jkoros> ', запустить)
                 assert 'POSIX INPUT PASS' in текстовыйВывод and 'Exit: 0' in текстовыйВывод, текстовыйВывод
                 компьютер_5eb260fa.команда('javac Hello.java', ['Exit: 0'])
@@ -48,9 +48,9 @@ def 실행():
                 компьютер_5eb260fa.Закрыть()
         assert b'posix-udp' in ПОЛУЧЕНО_данные and b'truncate' in ПОЛУЧЕНО_данные and b'' in ПОЛУЧЕНО_данные
     finally:
-        끝냄.set(); работник_ЗНАЧЕН.join(timeout=2); сервер_ЗНАЧЕН.close()
+        состояниеЗавершения.set(); работник_ЗНАЧЕН.join(timeout=2); сервер_ЗНАЧЕН.close()
     результат['host_datagrams'] = [данные.decode() for данные in ПОЛУЧЕНО_данные]
     (позиция / 'build/задание_тест.json').write_text(json.dumps(результат, ensure_ascii=False, indent=2))
 
 if __name__ == '__main__':
-    실행()
+    ВыполнитьСистемнуюКоманду()

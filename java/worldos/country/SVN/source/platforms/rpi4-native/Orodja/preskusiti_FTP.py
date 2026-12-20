@@ -84,7 +84,7 @@ def Zaženi():
             Besedilo = lupina('./인사.jar 세상')
             assert 'JAR Izvedi_ukaz: 세상' in Besedilo and 'exit 0' in Besedilo, Besedilo
             preverjanje_veljavnosti_prijavi['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct podatki { int 수; double 비율; };\nint SUM_VALUE(int n) { return n ? n + SUM_VALUE(n-1) : 0; }\nint main(void) { struct podatki VALUE = {SUM_VALUE(10), 1.25}; if (VALUE.수 != 55 || VALUE.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = odprto_Datoteka("cc.txt", branje_pisanje | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; pisati_Datoteka_podatki(문서, 인사, sizeof(인사)-1); Zapri_Datoteka(문서); pisati_Datoteka_podatki(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct podatki { int 수; double 비율; };\nint SUM_VALUE(int n) { return n ? n + SUM_VALUE(n-1) : 0; }\nint main(void) { struct podatki VALUE = {SUM_VALUE(10), 1.25}; if (VALUE.수 != 55 || VALUE.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int dokumentacija = odprto_Datoteka("cc.txt", branje_pisanje | 없으면만들기 | 내용비우기, 0600); if (dokumentacija < 0) return 1; pisati_Datoteka_podatki(dokumentacija, 인사, sizeof(인사)-1); Zapri_Datoteka(dokumentacija); pisati_Datoteka_podatki(1, 인사, sizeof(인사)-1); return 0; }\n'
             prenos_datotek_povezava.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             Besedilo = lupina('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in Besedilo and 'exit 0' in Besedilo, Besedilo
             Besedilo = lupina('run 한글.elf'); assert 'CC NATIVE PASS' in Besedilo and 'exit 0' in Besedilo, Besedilo
@@ -115,9 +115,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
  byte[] VIR = "TCP 한글\\n".getBytes("UTF-8");
  for (int i=0;i<VIR.length;i++) if (Poveži.getInputStream().read() != (VIR[i]&255)) throw new RuntimeException("TCP mismatch");
  Poveži.close();
- DatagramSocket končna_točka = slovenščina.lastno.통신.Odpri(0); slovenščina.lastno.통신.TIMEOUT(končna_točka, 500);
- slovenščina.lastno.통신.poslati(končna_točka, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
- if (!slovenščina.lastno.통신.sprejeti_sprejemati_prejeti_prejemati(končna_točka).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
+ DatagramSocket končna_točka = slovenščina.lastno.Komunikacija.Odpri(0); slovenščina.lastno.Komunikacija.TIMEOUT(končna_točka, 500);
+ slovenščina.lastno.Komunikacija.poslati(končna_točka, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
+ if (!slovenščina.lastno.Komunikacija.sprejeti_sprejemati_prejeti_prejemati(končna_točka).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
  končna_točka.close(); System.out.println(InetAddress.getByName("10.0.2.2").getHostAddress()); System.out.println("EXTERNAL TCP UDP PASS");
 } }''', encoding='utf-8')
                 subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(pobuda_koren/'build/java-library/classes'),'-d',str(KR_podatki),str(NET_vir)])

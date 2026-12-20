@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ίδιο 커널의 κέλυφος, 프로세스 είσοδος_έξοδος, Unicode GUI 터미널을 πραγματικός_δεδομένα raspi4b에서 시험."""
+"""ίδιο 커널의 κέλυφος, 프로세스 είσοδος_έξοδος, Unicode GUI 터미널을 πραγματικός_δεδομένα raspi4b에서 Δοκιμές."""
 import hashlib
 import json
 from pathlib import Path
@@ -72,11 +72,11 @@ def Εκτέλεση_2():
             κέλυφος('echo recovered | wc -c','10\n')
             κέλυφος("python -c 'import jkoros; print(jkoros.read("+'"/작업/εφαρμογή_f5044b9b.txt"'+"))'",'456','exit 0')
             κέλυφος('cd /; javac Hello.java','Compiled:','exit 0')
-            κέλυφος('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in Αρχείο('/작업/자바.txt')
+            κέλυφος('java Hello > /작업/Java.txt'); assert '안녕하세요'.encode() in Αρχείο('/작업/Java.txt')
             κέλυφος('cd 작업; echo "echo script > εκτέλεση_μέτρηση" > Εντολή.sh; echo "false || echo recovered >> εκτέλεση_μέτρηση" >> Εντολή.sh; sh Εντολή.sh')
             assert Αρχείο('εκτέλεση_μέτρηση')==b'script\nrecovered\n'
             κέλυφος('rm εκτέλεση_μέτρηση; echo "exit 7" > Έξοδος_εφαρμογή.sh; sh Έξοδος_εφαρμογή.sh; echo $?','7\n')
-            κέλυφος('rm Έξοδος_εφαρμογή.sh Εντολή.sh εφαρμογή_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            κέλυφος('rm Έξοδος_εφαρμογή.sh Εντολή.sh εφαρμογή_f5044b9b.txt Java.txt 인사.txt; cd /; rmdir 작업')
             επικύρωση_έκθεση['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             κέλυφος('echo history-proof','history-proof')
             μέτρηση=στέλνω(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert μέτρηση.count('history-proof')>=2, μέτρηση
@@ -105,9 +105,9 @@ def Εκτέλεση_2():
                     εικόνα=출력결과/'terminal.ppm'; 호출('screendump',{'filename':str(εικόνα),'format':'ppm'})
                     호출('screendump',{'filename':str(출력결과/'terminal.png'),'format':'png'})
                     δεδομένα=εικόνα.read_bytes().split(b'\n',3)[3]
-                    def 화소(συντεταγμένη_x,κουμπί_Y_συντονισμός): return tuple(δεδομένα[(κουμπί_Y_συντονισμός*640+συντεταγμένη_x)*3:(κουμπί_Y_συντονισμός*640+συντεταγμένη_x)*3+3])
-                    assert 화소(12,48)==(32,80,144),화소(12,48)
-                    assert len(set(화소(συντεταγμένη_x,κουμπί_Y_συντονισμός) for κουμπί_Y_συντονισμός in range(100,116) for συντεταγμένη_x in range(24,56)))>1,'Hangul glyphs missing'
+                    def εικονοστοιχείο(συντεταγμένη_x,κουμπί_Y_συντονισμός): return tuple(δεδομένα[(κουμπί_Y_συντονισμός*640+συντεταγμένη_x)*3:(κουμπί_Y_συντονισμός*640+συντεταγμένη_x)*3+3])
+                    assert εικονοστοιχείο(12,48)==(32,80,144),εικονοστοιχείο(12,48)
+                    assert len(set(εικονοστοιχείο(συντεταγμένη_x,κουμπί_Y_συντονισμός) for κουμπί_Y_συντονισμός in range(100,116) for συντεταγμένη_x in range(24,56)))>1,'Hangul glyphs missing'
                     κέλυφος('python -c \'print("GUI PROCESS OUTPUT")\'','GUI PROCESS OUTPUT','exit 0')
                     κέλυφος("python -c 'import jkoros; jkoros.rect(0,0,640,480,0)'", 'exit 0')
                     호출('screendump',{'filename':str(εικόνα),'format':'ppm'})

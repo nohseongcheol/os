@@ -92,3 +92,5 @@ int उपेगकर्तो_Start(int 미사용값) {
     }
     mp_deinit(); return स्थिती_मोल_e10195a1;
 }
+
+extern __typeof__(उपेगकर्तो_Start) user_start __attribute__((alias("उपेगकर्तो_Start")));

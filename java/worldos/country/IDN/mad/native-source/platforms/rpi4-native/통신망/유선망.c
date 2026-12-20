@@ -108,9 +108,9 @@ static void 잠깐(void) {
     uintptr_t 끝 = 보드밀리초() + 1;
     while (보드밀리초() < 끝) {}
 }
-static int 물리전송(unsigned 주소, unsigned 번호, int 쓰기, unsigned 값) {
+static int 물리전송(unsigned 주소, unsigned 번호, int 쓰기, unsigned Ajhi) {
     uint32_t 명령 = (쓰기 ? GENET_MDIO_WRITE : GENET_MDIO_READ) |
-        (주소 << GENET_MDIO_ADDR_SHIFT) | (번호 << GENET_MDIO_REG_SHIFT) | (값 & 65535);
+        (주소 << GENET_MDIO_ADDR_SHIFT) | (번호 << GENET_MDIO_REG_SHIFT) | (Ajhi & 65535);
     유선저장기(GENET_MDIO_CMD) = 명령;
     유선저장기(GENET_MDIO_CMD) = 명령 | GENET_MDIO_START_BUSY;
     uintptr_t 끝 = 보드밀리초() + 20;
@@ -122,7 +122,7 @@ static int 물리전송(unsigned 주소, unsigned 번호, int 쓰기, unsigned �
     }
 }
 static int 물리읽기(unsigned 번호) { return 물리전송(유선.물리주소, 번호, 0, 0); }
-static int 물리쓰기(unsigned 번호, unsigned 값) { return 물리전송(유선.물리주소, 번호, 1, 값); }
+static int 물리쓰기(unsigned 번호, unsigned Ajhi) { return 물리전송(유선.물리주소, 번호, 1, Ajhi); }
 static int 물리준비(void) {
     유선.물리주소 = -1;
     for (unsigned 주소 = 0; 주소 < 32; 주소++) {
@@ -133,14 +133,14 @@ static int 물리준비(void) {
     /* FreeBSD brgphy_bcm54xx_clock_delay: Pi4 uses RGMII-RXID. */
     if (물리쓰기(BRGPHY_MII_AUXCTL, BRGPHY_AUXCTL_SHADOW_MISC |
         BRGPHY_AUXCTL_SHADOW_MISC << BRGPHY_AUXCTL_MISC_READ_SHIFT) < 0) return -1;
-    int 값 = 물리읽기(BRGPHY_MII_AUXCTL);
-    if (값 < 0 || 물리쓰기(BRGPHY_MII_AUXCTL, BRGPHY_AUXCTL_MISC_WRITE_EN |
-        BRGPHY_AUXCTL_SHADOW_MISC | (값 & BRGPHY_AUXCTL_MISC_DATA_MASK) |
+    int Ajhi = 물리읽기(BRGPHY_MII_AUXCTL);
+    if (Ajhi < 0 || 물리쓰기(BRGPHY_MII_AUXCTL, BRGPHY_AUXCTL_MISC_WRITE_EN |
+        BRGPHY_AUXCTL_SHADOW_MISC | (Ajhi & BRGPHY_AUXCTL_MISC_DATA_MASK) |
         BRGPHY_AUXCTL_MISC_RGMII_SKEW_EN) < 0) return -1;
     if (물리쓰기(BRGPHY_MII_SHADOW_1C, BRGPHY_SHADOW_1C_CLK_CTRL) < 0) return -1;
-    값 = 물리읽기(BRGPHY_MII_SHADOW_1C);
-    if (값 < 0 || 물리쓰기(BRGPHY_MII_SHADOW_1C, BRGPHY_SHADOW_1C_WRITE_EN |
-        BRGPHY_SHADOW_1C_CLK_CTRL | (값 & BRGPHY_SHADOW_1C_DATA_MASK & ~BRGPHY_SHADOW_1C_GTXCLK_EN)) < 0) return -1;
+    Ajhi = 물리읽기(BRGPHY_MII_SHADOW_1C);
+    if (Ajhi < 0 || 물리쓰기(BRGPHY_MII_SHADOW_1C, BRGPHY_SHADOW_1C_WRITE_EN |
+        BRGPHY_SHADOW_1C_CLK_CTRL | (Ajhi & BRGPHY_SHADOW_1C_DATA_MASK & ~BRGPHY_SHADOW_1C_GTXCLK_EN)) < 0) return -1;
     /* IEEE 802.3 autonegotiation: advertise full duplex 10/100/1000. */
     if (물리쓰기(4, 0x0141) < 0 || 물리쓰기(9, 0x0200) < 0) return -1;
     return 물리쓰기(BRGPHY_MII_BMCR, BRGPHY_BMCR_AUTOEN | BRGPHY_BMCR_STARTNEG);
@@ -237,11 +237,11 @@ void 유선망살피기(struct netif *장치) {
         int 속도 = 방식 == 7 ? 1000 : 방식 == 5 ? 100 : 방식 == 2 ? 10 : 0;
         유선.속도 = 상태 >= 0 && (상태 & BRGPHY_BMSR_LINK) ? 속도 : 0;
         if (유선.속도) {
-            uint32_t 설정 = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
-            설정 &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
-            유선저장기(GENET_EXT_RGMII_OOB_CTRL) = 설정 | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
-            설정 = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = 설정 | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            uint32_t Pangatoran = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
+            Pangatoran &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
+            유선저장기(GENET_EXT_RGMII_OOB_CTRL) = Pangatoran | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
+            Pangatoran = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
+            유선저장기(GENET_UMAC_CMD) = Pangatoran | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(장치)) netif_set_link_up(장치);
         } else if (netif_is_link_up(장치)) netif_set_link_down(장치);
     }

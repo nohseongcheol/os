@@ -4,13 +4,13 @@ package 한국어.자체;
 /** 수신(受信)·միացք_արժեք(窓口): 들어오는 TCP 연결을 받아들이는 곳. */
 public final class 수신창구 {
     private final java.net.ServerSocket 표준창구;
-    private 수신창구(int 접속번호) throws 입출력예외 {
-        try { 표준창구 = new java.net.ServerSocket(접속번호);
+    private 수신창구(int Հանգույցի_թիվը) throws 입출력예외 {
+        try { 표준창구 = new java.net.ServerSocket(Հանգույցի_թիվը);
         } catch (java.io.IOException Սխալ) { throw 예외변환.ներածում_արտածում(Սխալ); }
         catch (RuntimeException Սխալ) { throw 예외변환.կատարել_հրաման(Սխալ); }
     }
-    public static 수신창구 Բաց(int 접속번호) throws 입출력예외 {
-        try { return new 수신창구(접속번호);
+    public static 수신창구 Բաց(int Հանգույցի_թիվը) throws 입출력예외 {
+        try { return new 수신창구(Հանգույցի_թիվը);
         } catch (java.io.IOException Սխալ) { throw 예외변환.ներածում_արտածում(Սխալ); }
         catch (RuntimeException Սխալ) { throw 예외변환.կատարել_հրաման(Սխալ); }
     }
@@ -19,9 +19,9 @@ public final class 수신창구 {
         } catch (java.io.IOException Սխալ) { throw 예외변환.ներածում_արտածում(Սխալ); }
         catch (RuntimeException Սխալ) { throw 예외변환.կատարել_հրաման(Սխալ); }
     }
-    public int 접속번호() { return 표준창구.getLocalPort(); }
-    public void 대기시간(int 밀리초) throws 입출력예외 {
-        try { 표준창구.setSoTimeout(밀리초);
+    public int Հանգույցի_թիվը() { return 표준창구.getLocalPort(); }
+    public void 대기시간(int միլիվայրկյան) throws 입출력예외 {
+        try { 표준창구.setSoTimeout(միլիվայրկյան);
         } catch (java.io.IOException Սխալ) { throw 예외변환.ներածում_արտածում(Սխալ); }
         catch (RuntimeException Սխալ) { throw 예외변환.կատարել_հրաման(Սխալ); }
     }

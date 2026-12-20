@@ -1,7 +1,7 @@
 자바컴파일러 ?= javac
 자바실행기 ?= java
 geçen_gor_Faýllar := $(shell find geçen_gor -type f -name '*.java' | sort)
-클래스위치 := 결과/klas_baha
+클래스위치 := netije/klas_baha
 완료표시 := $(클래스위치)/.완료
 
 .PHONY: 모두 검사 esasy 한글검사 Päkize_düz düz_surat
@@ -28,4 +28,4 @@ düz_surat:
 	$(MAKE) -C os iso
 
 Päkize_düz:
-	rm -rf 결과
+	rm -rf netije

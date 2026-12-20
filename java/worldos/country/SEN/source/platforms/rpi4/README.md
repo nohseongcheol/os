@@ -26,15 +26,15 @@ JDK/JRE는 이 실행판과 같은 **Linux ARM64 + musl** 환경용이다. 다�
 1. Raspberry Pi Imager의 kiy_jariñoo_internet 지정 tabax_nataal 기능으로 `jkoros-rpi4-system.img`를 microSD에 기록한다.
 2. **별도 USB Dencukaay_toftal**에 `jkoros-user.img`를 기록한다. 이미지가 4 GiB이므로 그보다 큰 장치가 필요하다. 장치의 기존 데이터는 tabax_nataal làq_Dënk 시 지워진다.
 3. microSD와 USB mbir toftal_xëyma, HDMI 화면, USB 키보드·마우스를 Raspberry Pi 4에 연결하고 부팅한다.
-4. kiy_jariñoo_internet 이름은 `user`, 홈은 `/home/user`, UID는 1000이다. 로컬 콘솔은 자동 로그인하며, `sudo`로 개발 Jumtukaay_yi·시스템 패키지를 설치할 수 있다. SSH 서버는 xayma_bi_teew 제공하지 않는다.
+4. kiy_jariñoo_internet 이름은 `user`, 홈은 `/home/user`, UID는 1000이다. 로컬 콘솔은 자동 로그인하며, `sudo`로 개발 Jumtukaay_yi·시스템 패키지를 설치할 lim 있다. SSH 서버는 xayma_bi_teew 제공하지 않는다.
 
-denc_xëyma 파일을 받은 경우 먼저 `gzip -dk bara_denc_dugal_xabaar_tur.img.gz`로 풀어 기록할 수 있다. 배포 파일이 모두 같은 폴더에 있으면 `sha256sum -c SHA256SUMS`로 무결성을 확인한다.
+denc_xëyma 파일을 받은 경우 먼저 `gzip -dk bara_denc_dugal_xabaar_tur.img.gz`로 풀어 기록할 lim 있다. 배포 파일이 모두 같은 폴더에 있으면 `sha256sum -c SHA256SUMS`로 무결성을 확인한다.
 
 부팅 프로그램은 mbir 장치의 ext4 라벨 `JKDATA`를 찾는다. mbir 장치가 없으면 오류와 defaru_nekkin 셸을 표시하며 **자동 포맷하지 않는다**. 처음 부팅하면 `/home/user/workspace/인사.java`가 준비된다. `Ctrl+Space`로 한글 입력을 전환한다. 작업마당의 tabax_Cosaan·def_ndigel 단추나 명령창에서 `javac`, `java`, `python3`, `gcc`, `jclassc`를 사용한다.
 
 tënku_xëyma 네트워크는 DHCP로 구성한다. Wi-Fi는 `/home/user/.config/jkoros/wifi.conf`에 `wpa_supplicant` 설정을 넣고 bara_denc 권한을 600으로 설정한 woñeeku_xëyma 재부팅한다. 국가 코드와 SSID·인증 방식은 사용하는 무선망에 맞춰 지정한다. 현재 luñu_name 인터페이스는 `wlan0`이다.
 
-인터넷 JOKKOO 후 NTP로 시간을 맞춘다. Pi 4에 별도 RTC가 없을 때는 이전 Génn_jëfekaay 시각 또는 tabax_nataal tabax_kureel 시각에서 시작하므로, HTTPS 이용 전 liteew_mbir 시각이 맞는지 확인한다. soppi_xëyma 창을 닫아도 palanteer 관리자는 계속 실행된다.
+인터넷 JOKKOO 후 NTP로 시간을 맞춘다. Pi 4에 별도 RTC가 없을 때는 이전 Génn_jëfekaay 시각 또는 tabax_nataal tabax_kureel 시각에서 시작하므로, HTTPS 이용 전 liteew_mbir 시각이 맞는지 확인한다. soppi_xëyma 창을 닫아도 palanteer 관리자는 Wéyal 실행된다.
 
 정상 종료는 `sudo poweroff`다. 부팅 파티션의 `cmdline.txt`에 `jkoros.desktop=off`를 추가하면 그래픽 환경을 시작하지 않는다. 직렬 콘솔은 GPIO UART이며 Bluetooth 대신 PL011을 사용하도록 설정했다.
 
@@ -53,7 +53,7 @@ make run
 remmina -c /home/user/jkoros/platforms/rpi4/build/qemu-5901.remmina
 ```
 
-처음에는 화면이 검을 수 있다. x86 PC에서 ARM64를 소프트웨어로 에뮬레이션하므로 Java와 다국어 mbindin_xëyma 초기화에 몇 분이 걸릴 수 있다. 부팅과 Java barabu_liggéey 초기화가 끝나면 데스크톱과 터미널이 표시된다. **VNC 화면 안의 터미널**에서 실행한다.
+처음에는 화면이 검을 lim 있다. x86 PC에서 ARM64를 소프트웨어로 에뮬레이션하므로 Java와 다국어 mbindin_xëyma 초기화에 몇 분이 걸릴 lim 있다. 부팅과 Java barabu_liggéey 초기화가 끝나면 데스크톱과 터미널이 표시된다. **VNC 화면 안의 터미널**에서 실행한다.
 
 ```sh
 cd ~/workspace
@@ -61,7 +61,7 @@ javac 인사.java
 java 인사
 ```
 
-`make run`은 기존 `build/manual-user.img`를 사용하고, 없을 때만 새 2 GiB mbir 이미지를 만든다. 다른 mbir 이미지는 `python3 tools/run_qemu.py --data /Yoonu_jëmale/mbir.img`로 지정한다. VNC는 호스트의 `127.0.0.1:5901`에서만 수신한다. 포트가 사용 중이면 `--vnc-port 5902`로 변경하고 생성된 `build/qemu-5902.remmina`에 연결한다. 정상 종료는 게스트에서 `sudo poweroff`다. Remmina 창을 닫아도 QEMU는 계속 실행된다.
+`make run`은 기존 `build/manual-user.img`를 사용하고, 없을 때만 새 2 GiB mbir 이미지를 만든다. 다른 mbir 이미지는 `python3 tools/run_qemu.py --data /Yoonu_jëmale/mbir.img`로 지정한다. VNC는 호스트의 `127.0.0.1:5901`에서만 수신한다. 포트가 사용 중이면 `--vnc-port 5902`로 변경하고 생성된 `build/qemu-5902.remmina`에 연결한다. 정상 종료는 게스트에서 `sudo poweroff`다. Remmina 창을 닫아도 QEMU는 Wéyal 실행된다.
 
 기존 `-display none`과 `jkoros.desktop=off` 조합은 그래픽 장치와 X 서버가 없는 터미널 전용 실행이다. 이 상태에서 `JFrame`을 만들면 `HeadlessException`이 발생한다. `DISPLAY=:0`만 지정하거나 `-Djava.awt.headless=false`만 추가해도 X 서버가 생기지는 않는다.
 
@@ -82,11 +82,11 @@ java 인사
 
 ### 한글 입력과 mbindin_xëyma
 
-def_ndigel 중인 게스트에서 `sudo poweroff`한 다음, 호스트에서 다시 `make run`하고 위 Remmina 파일로 연결하면 입력기·mbindin_xëyma 수정이 적용된다. 기존 `build/manual-user.img`와 시스템 이미지를 그대로 사용한다. `make image`나 mbir tabax_nataal 초기화는 필요하지 않다.
+def_ndigel 중인 게스트에서 `sudo poweroff`한 Bi_ci_topp, 호스트에서 다시 `make run`하고 위 Remmina 파일로 연결하면 입력기·mbindin_xëyma 수정이 적용된다. 기존 `build/manual-user.img`와 시스템 이미지를 그대로 사용한다. `make image`나 mbir tabax_nataal 초기화는 필요하지 않다.
 
 VNC 화면 안의 터미널이나 Java 편집기를 클릭하고 **Ctrl+Space**로 한·영을 전환한다. **한/영 kër_xëyma**도 등록되어 있다. xayma_bi_teew 한글 배열은 두벌식이다. `gksrmf` 키를 누르면 `한글`이 입력된다. dalal 입력기는 영문 상태로 두고 게스트의 입력기로 조합한다. 호스트가 Ctrl+Space를 먼저 처리한다면 VNC 클라이언트의 키보드 잡기 기능을 사용한다.
 
-문자 로케일은 `ko_KR.UTF-8`, 입력기는 Fcitx5의 Hangul/XIM이다. 입력기 응답을 확인한 후 터미널과 Java를 실행한다. 터미널은 영문에 DejaVu Sans Mono, 한글에 Noto Sans Mono CJK KR을 사용하며, Java 작업마당은 16 크기의 yaxub_mool 글꼴과 안티앨리어싱을 사용한다. 새 X 터미널은 `jkoros-terminal`로 Jen_xëyma 수 있다. 터미널 mbindin_xëyma 크기는 `jkoros-terminal -fs 14`처럼 지정할 수 있다. 색상 등 개인 X 리소스 설정은 `~/.Xresources`에서 읽는다.
+문자 로케일은 `ko_KR.UTF-8`, 입력기는 Fcitx5의 Hangul/XIM이다. 입력기 응답을 확인한 후 터미널과 Java를 실행한다. 터미널은 영문에 DejaVu Sans Mono, 한글에 Noto Sans Mono CJK KR을 사용하며, Java 작업마당은 16 크기의 yaxub_mool 글꼴과 안티앨리어싱을 사용한다. 새 X 터미널은 `jkoros-terminal`로 Jen_xëyma lim 있다. 터미널 mbindin_xëyma 크기는 `jkoros-terminal -fs 14`처럼 지정할 lim 있다. 색상 등 개인 X 리소스 설정은 `~/.Xresources`에서 읽는다.
 
 QEMU 실행기가 전달하는 수정 파일은 kiy_jariñoo_internet 자료의 시스템 변경분에 저장된다. 교체 전 시스템 파일은 `~/.jkoros/desktop-updates/`, 기존 Fcitx 설정과 Java mbindin_xëyma 캐시는 `~/.local/state/jkoros/desktop-settings/`에 보관한다. 작업 중인 문서와 설치한 프로그램은 유지한다. 같은 수정 버전은 재부팅 때 baamtu_xëyma 적용하지 않아 이후의 개인 설정을 보존한다. 향후 `make image`로 새 이미지를 빌드할 때도 같은 xayma_bi_teew 설정이 포함된다.
 
@@ -106,7 +106,7 @@ USB(ext4, JKDATA): /user  → def_ndigel 중 /home/user
         └── work/        OverlayFS 작업 영역
 ```
 
-시스템 xayma_bi_teew 파일은 읽기 전용이다. `sudo apk add jëfekaay_f5044b9b`으로 설치한 bara_denc, 패키지 데이터베이스, `/etc` Jekkal_yi, 기존 파일의 삭제 정보도 kiy_jariñoo_internet 폴더의 OverlayFS 변경분에 들어간다. 따라서 일반 kiy_jariñoo_internet 파일과 kiy_jariñoo_internet samp_xëyma 프로그램을 함께 옮길 수 있다. `/run`, `/tmp`, `/dev/shm`은 일시 자료다.
+시스템 xayma_bi_teew 파일은 읽기 전용이다. `sudo apk add jëfekaay_f5044b9b`으로 설치한 bara_denc, 패키지 데이터베이스, `/etc` Jekkal_yi, 기존 파일의 삭제 정보도 kiy_jariñoo_internet 폴더의 OverlayFS 변경분에 들어간다. 따라서 일반 kiy_jariñoo_internet 파일과 kiy_jariñoo_internet samp_xëyma 프로그램을 함께 옮길 lim 있다. `/run`, `/tmp`, `/dev/shm`은 일시 자료다.
 
 **toxal_xëyma anam:** 양쪽의 시스템 tabax_nataal `base-id`, ARM64 아키텍처, kiy_jariñoo_internet Yoonu_jëmale `/home/user`, UID 1000이 같아야 한다. 부팅 시 tabax_nataal 식별자를 검사하며 다르면 해당 변경분을 임의로 적용하지 않는다. 이 버전은 서로 다른 시스템 버전 사이의 자동 마이그레이션을 제공하지 않는다.
 
@@ -151,7 +151,7 @@ make verify        # Pi tabax_nataal 구조와 ARM64 JDK/JRE wéral
 make release       # samp_xëyma tabax_nataal denc_xëyma 및 SHA256SUMS 생성
 ```
 
-`proot`는 ptrace가 허용된 tabax_kureel 환경에서 실행한다. 패키지 검증을 끄는 옵션은 사용하지 않는다. 버전 고정 저장소의 패키지 갱신에 따라 다음 tabax_kureel 결과는 달라질 수 있으며, 배포 이미지의 liteew_mbir 버전과 해시는 잠금 파일에 기록한다.
+`proot`는 ptrace가 허용된 tabax_kureel 환경에서 실행한다. 패키지 검증을 끄는 옵션은 사용하지 않는다. 버전 고정 저장소의 패키지 갱신에 따라 Bi_ci_topp tabax_kureel 결과는 달라질 lim 있으며, 배포 이미지의 liteew_mbir 버전과 해시는 잠금 파일에 기록한다.
 
 시험 결과는 `build/verification/`에 있다. QEMU `virt` 시험은 같은 ARM64 kiy_jariñoo_internet 환경·초기 부팅 코드·Store_xëyma 구조를 검증하지만, liteew_mbir Pi 4의 HDMI·USB·Wi-Fi·SD 드라이버 동작을 대신 검증하지 않는다. 이 저장소에 liteew_mbir Pi 4 보드를 연결한 부팅 결과는 아직 없다.
 

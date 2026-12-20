@@ -30,3 +30,7 @@ extern "C" uintptr_t pruebaProgramasCpp(void) {
     if (abrirArchivo("../valorVedado", leerValorSolamente) != -1) return 19;
     return 0;
 }
+
+extern "C" {
+extern __typeof__(pruebaProgramasCpp) cpp_test __attribute__((alias("pruebaProgramasCpp")));
+}

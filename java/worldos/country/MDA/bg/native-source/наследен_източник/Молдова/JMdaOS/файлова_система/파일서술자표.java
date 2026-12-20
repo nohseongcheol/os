@@ -52,7 +52,7 @@ public final class 파일서술자표 {
         return 읽을크기;
     }
 
-    public int движа_се_позиция(int индекс, int 거리, int проект_корен) {
+    public int движа_се_позиция(int индекс, int разстояние, int проект_корен) {
         서술자 запис_стойност = 서술자들.get(Integer.valueOf(индекс));
         if (запис_стойност == null) {
             return -9;
@@ -67,7 +67,7 @@ public final class 파일서술자표 {
         } else {
             return -22;
         }
-        int 새위치 = Фон_стойност + 거리;
+        int 새위치 = Фон_стойност + разстояние;
         if (새위치 < 0) {
             return -22;
         }

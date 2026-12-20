@@ -3,7 +3,7 @@ package Վրաստան.JGeoOS.միջուկ;
 
 import Վրաստան.JGeoOS.기억공간.Հիշողություն_կառավարիչ;
 import Վրաստան.JGeoOS.기억공간.էջ_կառավարիչ;
-import Վրաստան.JGeoOS.입력.입력관리자;
+import Վրաստան.JGeoOS.Մուտք.입력관리자;
 import Վրաստան.JGeoOS.작업.Ընթացք_արժեք;
 import Վրաստան.JGeoOS.작업.Ծրագրող;
 import Վրաստան.JGeoOS.체계호출.체계호출;

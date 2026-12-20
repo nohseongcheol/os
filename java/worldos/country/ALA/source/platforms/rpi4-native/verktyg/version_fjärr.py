@@ -22,10 +22,10 @@ def Skapa_fjärr(åtgärd_rot, kompilerare_verktyg, Arkiv_verktyg, Inställninga
     argument = Inställningar + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
                     '-I', åtgärd_rot / 'fjärr_värde', '-I', utmatningsposition, '-I', säker_Shell,
                     '-I', lösenord_värde / 'inc', '-I', lösenord_värde / 'src', '-isystem', '/usr/include/newlib']
-    def BIND_deltagare(Namn, väg_ange, 접두):
+    def BIND_deltagare(Namn, väg_ange, Prefix):
         목적들 = []
         for sökväg_2 in väg_ange:
-            mål_värde = utmatningsposition / (접두 + sökväg_2.stem + '.o')
+            mål_värde = utmatningsposition / (Prefix + sökväg_2.stem + '.o')
             köra_kommando([kompilerare_verktyg] + argument + ['-c', sökväg_2, '-o', mål_värde])
             목적들.append(mål_värde)
         with tempfile.TemporaryDirectory(dir=str(utmatningsposition)) as 임시:

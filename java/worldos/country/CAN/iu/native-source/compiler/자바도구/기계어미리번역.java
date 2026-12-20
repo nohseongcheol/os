@@ -256,11 +256,11 @@ public final class 기계어미리번역 {
                 분기넣기(출력, avalangajuq_Titiqpalliagaq, 위치, Aturniliuvagiiqtut, null);
             } else if (piqujijjut == 172 || piqujijjut == 176 || piqujijjut == 177) 출력.add("return " + (piqujijjut == 177 ? "0" : "POP()") + ";");
             else if (piqujijjut == 178 || piqujijjut == 179) {
-                함수참조 참조 = naliannuungavik_atuutilik.참조(piqujijjut_titiqqat.두바이트()); if (!필드들.containsKey(참조)) throw new 번역오류("알 수 없는 kisumuungavik_atuutilik");
+                함수참조 참조 = naliannuungavik_atuutilik.참조(piqujijjut_titiqqat.두바이트()); if (!필드들.containsKey(참조)) throw new 번역오류("알 ᓈᓴᐅᑦ 없는 kisumuungavik_atuutilik");
                 출력.add(기호("init", 참조.소유) + "();"); String kisumuungavik_atuutilik = 기호("field", 참조.부분들());
                 출력.add(piqujijjut == 178 ? "PUSH(" + kisumuungavik_atuutilik + ");" : kisumuungavik_atuutilik + " = POP();");
             } else if (piqujijjut == 184) {
-                함수참조 참조 = naliannuungavik_atuutilik.참조(piqujijjut_titiqqat.두바이트()); if (!함수들.containsKey(참조)) throw new 번역오류("알 수 없는 sugiakkannirut_atuutilik");
+                함수참조 참조 = naliannuungavik_atuutilik.참조(piqujijjut_titiqqat.두바이트()); if (!함수들.containsKey(참조)) throw new 번역오류("알 ᓈᓴᐅᑦ 없는 sugiakkannirut_atuutilik");
                 함수형식 호출형식 = new 함수형식(참조.서술); int 개수 = 호출형식.인수.size();
                 출력.add(기호("init", 참조.소유) + "();"); 출력.add("if(sp < " + 개수 + ") kernel_panic(\"call stack underflow\"); sp -= " + 개수 + ";");
                 List<String> 호출인수 = new ArrayList<>(); for (int 순번 = 0; 순번 < 개수; 순번++) 호출인수.add("s[sp + " + 순번 + "]");
@@ -430,10 +430,10 @@ public final class 기계어미리번역 {
             } else if (piqujijjut == 172 || piqujijjut == 176 || piqujijjut == 177) {
                 if (piqujijjut != 177) titikutaak.add("popl %eax"); Collections.addAll(titikutaak,"leave","ret");
             } else if (piqujijjut == 178 || piqujijjut == 179) {
-                함수참조 참조 = naliannuungavik_atuutilik.참조(piqujijjut_titiqqat.두바이트()); if (!필드들.containsKey(참조)) throw new 번역오류("알 수 없는 kisumuungavik_atuutilik");
+                함수참조 참조 = naliannuungavik_atuutilik.참조(piqujijjut_titiqqat.두바이트()); if (!필드들.containsKey(참조)) throw new 번역오류("알 ᓈᓴᐅᑦ 없는 kisumuungavik_atuutilik");
                 Collections.addAll(titikutaak,"call " + 기호("init",참조.소유),(piqujijjut == 178 ? "pushl " : "popl ") + 기호("field",참조.부분들()));
             } else if (piqujijjut == 184) {
-                함수참조 참조 = naliannuungavik_atuutilik.참조(piqujijjut_titiqqat.두바이트()); if (!함수들.containsKey(참조)) throw new 번역오류("알 수 없는 sugiakkannirut_atuutilik");
+                함수참조 참조 = naliannuungavik_atuutilik.참조(piqujijjut_titiqqat.두바이트()); if (!함수들.containsKey(참조)) throw new 번역오류("알 ᓈᓴᐅᑦ 없는 sugiakkannirut_atuutilik");
                 함수형식 호출형식 = new 함수형식(참조.서술); Collections.addAll(titikutaak,"call " + 기호("init",참조.소유),"call " + 기호("method",참조.부분들()));
                 if (!호출형식.인수.isEmpty()) titikutaak.add("addl $" + 호출형식.인수.size() * 4 + ", %esp");
                 if (!호출형식.반환.equals("V")) titikutaak.add("pushl %eax");
@@ -559,13 +559,13 @@ public final class 기계어미리번역 {
                     case "--export": 내보냄.add(인수[++순번]); break;
                     case "-o": 출력경로 = Paths.get(인수[++순번]); break;
                     case "--ucn": 범용표기 = true; break;
-                    default: if (atuutilik.startsWith("-")) throw new 번역오류("알 수 없는 옵션: " + atuutilik); aqqut_Titiqpalliagaq.add(Paths.get(atuutilik));
+                    default: if (atuutilik.startsWith("-")) throw new 번역오류("알 ᓈᓴᐅᑦ 없는 옵션: " + atuutilik); aqqut_Titiqpalliagaq.add(Paths.get(atuutilik));
                 }
             }
             if (Iliniku_puinti == null || 출력경로 == null || aqqut_Titiqpalliagaq.isEmpty()) throw new 번역오류("--entry, -o, naliannuungavik_atuutilik 파일이 필요합니다");
             Path qarasaujalirijjutiit_atuutilik = Paths.get(System.getProperty("jkoros.compiler.resources"));
             if (엑스대상 != null) {
-                if (!Arrays.asList("linux","kernel","user").contains(엑스대상)) throw new 번역오류("알 수 없는 실행 turaagaq");
+                if (!Arrays.asList("linux","kernel","user").contains(엑스대상)) throw new 번역오류("알 ᓈᓴᐅᑦ 없는 실행 turaagaq");
                 엑스번역(aqqut_Titiqpalliagaq,엑스대상,Iliniku_puinti,내보냄,출력경로,qarasaujalirijjutiit_atuutilik); return;
             }
             String pivviujuq = new 기계어미리번역(aqqut_Titiqpalliagaq, turaagaq, 낱말수, qarasaujalirijjutiit_atuutilik).생성(Iliniku_puinti, 내보냄, 범용표기);

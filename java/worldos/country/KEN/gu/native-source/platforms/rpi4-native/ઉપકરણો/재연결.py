@@ -19,7 +19,7 @@ def અમલ_કરો_આદેશ(શબ્દ_પાઠ):
 def ચલાવો_2():
     해석기 = argparse.ArgumentParser(description=__doc__)
     해석기.add_argument('--verify', action='store_true', help='원래 이미지와 동일한 SHA256인지 ચકાસવું')
-    해석기.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a 사용')
+    해석기.add_argument('--libassh-archive', type=Path, help='별도로 બદલો·컴파일한 libassh.a 사용')
     해석기.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 다시 컴파일하고 커널에 탑재')
     해석기.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
     દલીલો = 해석기.parse_args()
@@ -50,15 +50,15 @@ def ચલાવો_2():
     if દલીલો.tinycc:
         if not દલીલો.sdk:
             해석기.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = દલીલો.sdk.resolve()
-        산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
-        if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
+        વિકાસ = દલીલો.sdk.resolve()
+        산술 = sorted((વિકાસ / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
+        if not 산술 or not (વિકાસ / 'usr/include/stdio.h').is_file():
             해석기.error('SDK must contain ARM64 musl headers and libgcc.a')
         설정시 = [ચયન_મૂલ્ય for ચયન_મૂલ્ય in સુયોજના if ચયન_મૂલ્ય != '-mgeneral-regs-only']
         ગંતવ્ય_મૂલ્ય = 새묶음 / '번역기.o'
         અમલ_કરો_આદેશ([번역기] + 설정시 + ['-ffunction-sections', '-fdata-sections',
              '-I', પ્રોજેક્ટ_રૂટ / '시언어번역기', '-I', પ્રોજેક્ટ_રૂટ / 'vendor/tinycc', '-I', પ્રોજેક્ટ_રૂટ / 'ઉપયોગકર્તા',
-             '-I', બિલ્ડ_સિસ્ટમ / 'ccompiler', '-isystem', 개발 / 'usr/include', '-c', પ્રોજેક્ટ_રૂટ / '시언어번역기/번역기.c', '-o', ગંતવ્ય_મૂલ્ય])
+             '-I', બિલ્ડ_સિસ્ટમ / 'ccompiler', '-isystem', વિકાસ / 'usr/include', '-c', પ્રોજેક્ટ_રૂટ / '시언어번역기/번역기.c', '-o', ગંતવ્ય_મૂલ્ય])
         અમલ_કરો_આદેશ([કનેક્ટર, '--gc-sections', '-T', પ્રોજેક્ટ_રૂટ / 'ઉપયોગકર્તા/લિંક_લેઆઉટ.ld', '-z', 'max-page-size=4096',
              '-o', બિલ્ડ_સિસ્ટમ / 'user/cc.elf', બિલ્ડ_સિસ્ટમ / 'user/start.o', બિલ્ડ_સિસ્ટમ / 'user/runtime.o', ગંતવ્ય_મૂલ્ય] +
              [બિલ્ડ_સિસ્ટમ / 'ccompiler' / (નામ + '.o') for નામ in ('સામાન્ય_ભાષા_રનટાઇમ_સપોર્ટ', 'ચલાવો_2', '미리번역', '되돌림')] +

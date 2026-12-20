@@ -1,4 +1,4 @@
-"""자체 커널 MicroPython에서 사용하는 한글 함수 이름."""
+"""자체 커널 MicroPython에서 사용하는 한글 함수 ⲣⲁⲛ."""
 import jkoros as 운영체제
 출력 = print
 파일읽기 = 운영체제.read

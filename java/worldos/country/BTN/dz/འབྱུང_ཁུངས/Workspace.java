@@ -18,13 +18,13 @@ public final class Workspace {
     private final JTextField འགྲུལ_ལམ = new JTextField("འབྱུང_ཁུངས.java", 26);
     private final JTextField མིང = new JTextField("འབྱུང_ཁུངས", 15);
     private final JTextField arguments = new JTextField(25);
-    private final Properties messages = new Properties();
+    private final Properties རིམ_ལུགས_འཕྲིན_དོན = new Properties();
     private final Path སྣོད_ཐོ = Paths.get(System.getProperty("user.home"), "workspace");
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private volatile Process ལས_སྦྱོར;
 
     private String ཁ_ཡིག(String key) {
-        return messages.getProperty(key, key);
+        return རིམ_ལུགས_འཕྲིན_དོན.getProperty(key, key);
     }
 
     private void append(String བརྟག_ཞིབ) {
@@ -120,7 +120,7 @@ public final class Workspace {
 
     private void initialize() {
         try (Reader reader = new InputStreamReader(Workspace.class.getResourceAsStream("/messages.properties"), StandardCharsets.UTF_8)) {
-            messages.load(reader);
+            རིམ_ལུགས_འཕྲིན_དོན.load(reader);
             Files.createDirectories(སྣོད_ཐོ);
         } catch (Exception exception) { throw new IllegalStateException(exception); }
         window.setTitle(ཁ_ཡིག("workspace") + " · WorldOS " + ཁ_ཡིག("identity"));

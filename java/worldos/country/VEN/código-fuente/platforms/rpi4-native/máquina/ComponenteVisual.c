@@ -74,3 +74,11 @@ int invocarPantalla(int objetoPropietario,unsigned acción,int valorIdentificado
     if(mostradoEra||esPresentado(objetoPropietario,valorAnchuraSolicitado))terminalPlaca(3);return 0;
 }
 int textoPantalla(int objetoPropietario,int valorIdentificador,const uint32_t *Datos,unsigned númeroElementosElementoLista){estadoValorComponenteVisual *valorAnchuraSolicitado=valorElemento(objetoPropietario,valorIdentificador);if(!valorAnchuraSolicitado)return -9;if(númeroElementosElementoLista>127)return -22;for(unsigned índiceOrdinal=0;índiceOrdinal<númeroElementosElementoLista;índiceOrdinal++){unsigned codificaciónEstadoCarácter=Datos[índiceOrdinal];if(codificaciónEstadoCarácter>0x10ffff||(codificaciónEstadoCarácter>=0xd800&&codificaciónEstadoCarácter<=0xdfff))return -22;}for(unsigned índiceOrdinal=0;índiceOrdinal<númeroElementosElementoLista;índiceOrdinal++)valorAnchuraSolicitado->texto[índiceOrdinal]=Datos[índiceOrdinal];valorAnchuraSolicitado->longitud=númeroElementosElementoLista;if(esPresentado(objetoPropietario,valorAnchuraSolicitado))terminalPlaca(3);return 0;}
+
+extern __typeof__(inicializarPantalla) gui_reset __attribute__((alias("inicializarPantalla")));
+extern __typeof__(invocarPantalla) gui_call __attribute__((alias("invocarPantalla")));
+extern __typeof__(pantallaRedibujar) gui_redraw __attribute__((alias("pantallaRedibujar")));
+extern __typeof__(pulsarPantalla) gui_key __attribute__((alias("pulsarPantalla")));
+extern __typeof__(punteroPantalla) gui_pointer __attribute__((alias("punteroPantalla")));
+extern __typeof__(textoPantalla) gui_text __attribute__((alias("textoPantalla")));
+extern __typeof__(visiblePantalla) gui_visible __attribute__((alias("visiblePantalla")));

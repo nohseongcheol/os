@@ -27,14 +27,14 @@ public final class Workspace {
         return messages.getProperty(key, key);
     }
 
-    private void append(String text) {
+    private void append(String Xuufiya) {
         SwingUtilities.invokeLater(() -> {
-            output.append(text);
+            output.append(Xuufiya);
             output.setCaretPosition(output.getDocument().getLength());
         });
     }
 
-    private void error(Exception exception) {
+    private void Bala(Exception exception) {
         append(label("error") + ": " + exception.toString() + "\n");
     }
 
@@ -48,17 +48,17 @@ public final class Workspace {
         try {
             source.setText(Files.readString(directory.resolve(path.getText()), StandardCharsets.UTF_8));
             source.setCaretPosition(0);
-        } catch (Exception exception) { error(exception); }
+        } catch (Exception exception) { Bala(exception); }
     }
 
     private boolean save() {
         try {
-            Path file = directory.resolve(path.getText()).normalize();
-            Files.createDirectories(file.getParent());
-            Files.writeString(file, source.getText(), StandardCharsets.UTF_8);
-            append(label("save") + ": " + file + "\n");
+            Path Fayliya = directory.resolve(path.getText()).normalize();
+            Files.createDirectories(Fayliya.getParent());
+            Files.writeString(Fayliya, source.getText(), StandardCharsets.UTF_8);
+            append(label("save") + ": " + Fayliya + "\n");
             return true;
-        } catch (Exception exception) { error(exception); return false; }
+        } catch (Exception exception) { Bala(exception); return false; }
     }
 
     private int execute(List<String> command) throws Exception {
@@ -75,24 +75,24 @@ public final class Workspace {
 
     private void compile(boolean run) {
         if (!save()) return;
-        String file = directory.resolve(path.getText()).toString();
+        String Fayliya = directory.resolve(path.getText()).toString();
         String className = name.getText().trim();
-        String text = arguments.getText();
+        String Xuufiya = arguments.getText();
         worker.submit(() -> {
             try {
                 Files.createDirectories(directory.resolve("classes"));
                 int result = execute(Arrays.asList("javac", "-encoding", "UTF-8", "-cp", "/opt/worldos/edition.jar",
-                        "-d", directory.resolve("classes").toString(), file));
+                        "-d", directory.resolve("classes").toString(), Fayliya));
                 if (run && result == 0) {
                     List<String> command = new ArrayList<>(Arrays.asList("java", "-cp", directory.resolve("classes")
                             + File.pathSeparator + "/opt/worldos/edition.jar", className));
-                    StreamTokenizer parser = new StreamTokenizer(new StringReader(text));
+                    StreamTokenizer parser = new StreamTokenizer(new StringReader(Xuufiya));
                     parser.resetSyntax(); parser.wordChars(33, 65535); parser.whitespaceChars(0, 32);
                     parser.quoteChar('"'); parser.quoteChar('\'');
                     while (parser.nextToken() != StreamTokenizer.TT_EOF) command.add(parser.sval);
                     execute(command);
                 }
-            } catch (Exception exception) { error(exception); }
+            } catch (Exception exception) { Bala(exception); }
         });
     }
 
@@ -107,10 +107,10 @@ public final class Workspace {
     private void terminal() {
         try { new ProcessBuilder("xterm", "-fa", "monospace", "-fs", "12", "-e", "/bin/sh")
                 .directory(directory.toFile()).start(); }
-        catch (Exception exception) { error(exception); }
+        catch (Exception exception) { Bala(exception); }
     }
 
-    private void choose() {
+    private void Fayiliyaa_doora() {
         JFileChooser chooser = new JFileChooser(directory.toFile());
         if (chooser.showOpenDialog(window) == JFileChooser.APPROVE_OPTION) {
             path.setText(chooser.getSelectedFile().getAbsolutePath());
@@ -135,21 +135,21 @@ public final class Workspace {
         output.setFont(new Font("Monospaced", Font.PLAIN, 14));
         output.setEditable(false);
         JPanel panel = new JPanel(new GridLayout(0, 1));
-        JPanel file = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        file.add(new JLabel(label("file"))); file.add(path);
-        panel.add(file);
-        JPanel toolbar = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        button(toolbar, "open", () -> choose());
-        button(toolbar, "save", () -> save());
-        button(toolbar, "compile", () -> compile(false));
-        button(toolbar, "run", () -> compile(true));
-        button(toolbar, "stop", () -> stop());
-        button(toolbar, "terminal", () -> terminal());
-        panel.add(toolbar);
-        JPanel settings = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        settings.add(new JLabel(label("class"))); settings.add(name);
-        settings.add(new JLabel(label("arguments"))); settings.add(arguments);
-        panel.add(settings);
+        JPanel Fayliya = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        Fayliya.add(new JLabel(label("file"))); Fayliya.add(path);
+        panel.add(Fayliya);
+        JPanel Toolbaariya_giigissiiddi = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        button(Toolbaariya_giigissiiddi, "open", () -> Fayiliyaa_doora());
+        button(Toolbaariya_giigissiiddi, "save", () -> save());
+        button(Toolbaariya_giigissiiddi, "compile", () -> compile(false));
+        button(Toolbaariya_giigissiiddi, "run", () -> compile(true));
+        button(Toolbaariya_giigissiiddi, "stop", () -> stop());
+        button(Toolbaariya_giigissiiddi, "terminal", () -> terminal());
+        panel.add(Toolbaariya_giigissiiddi);
+        JPanel Giigissota = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        Giigissota.add(new JLabel(label("class"))); Giigissota.add(name);
+        Giigissota.add(new JLabel(label("arguments"))); Giigissota.add(arguments);
+        panel.add(Giigissota);
         JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(source), new JScrollPane(output));
         split.setResizeWeight(0.72);
         window.add(panel, BorderLayout.NORTH);

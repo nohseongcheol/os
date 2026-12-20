@@ -38,8 +38,8 @@ static void 진단(const char *Word_SMS,unsigned VALUE) {
     char digit_VALUE[12];unsigned 수=0;do{digit_VALUE[수++]='0'+VALUE%10;VALUE/=10;}while(VALUE);
     while(수)보드글자쓰기(digit_VALUE[--수]);보드글자쓰기(10);
 }
-static assh_status_t Sediakan_Memori(void *data,void **e_mel,size_t Saiz,enum assh_alloc_type_e 종류) {
-    (void)data;(void)종류;
+static assh_status_t Sediakan_Memori(void *data,void **e_mel,size_t Saiz,enum assh_alloc_type_e jenis) {
+    (void)data;(void)jenis;
     if(!Saiz){keluaran_jauh(*e_mel);*e_mel=0;return ASSH_OK;}
     void *새주소=원격재할당(*e_mel,Saiz);
     if(!새주소)return ASSH_ERR_MEM;*e_mel=새주소;return ASSH_OK;
@@ -48,8 +48,8 @@ static assh_status_t Sediakan_rawak(struct assh_context_s *data,const struct ass
     (void)data;(void)nilai_benih;unsigned char ujian[32];int ukuran=jauh_rawak(ujian,sizeof(ujian));memset(ujian,0,sizeof(ujian));
     return ukuran?ASSH_ERR_CRYPTO:ASSH_OK;
 }
-static assh_status_t 난수받기(struct assh_context_s *data,uint8_t *ukuran,size_t kepanjangan_VALUE,uint_fast8_t 종류) {
-    (void)data;(void)종류;if(kepanjangan_VALUE>65536)return ASSH_ERR_CRYPTO;
+static assh_status_t 난수받기(struct assh_context_s *data,uint8_t *ukuran,size_t kepanjangan_VALUE,uint_fast8_t jenis) {
+    (void)data;(void)jenis;if(kepanjangan_VALUE>65536)return ASSH_ERR_CRYPTO;
     return jauh_rawak(ukuran,kepanjangan_VALUE)?ASSH_ERR_CRYPTO:ASSH_OK;
 }
 static void rawak_tamat(struct assh_context_s *data){(void)data;}
@@ -100,8 +100,8 @@ static int Sediakan_cangkerang(void) {
     int ukuran=망주소묶기(port_VALUE,0,22);if(!ukuran)ukuran=연결기다리기(port_VALUE);
     if(ukuran<0){Tutup_rangkaian(port_VALUE);return ukuran;}Mendengar_peserta=port_VALUE;return 0;
 }
-uintptr_t Papan_pembayangan(uintptr_t 종류,uintptr_t Aksi) {
-    if(종류==1)return(uint32_t)kawalan_jauh_papar(Aksi);
+uintptr_t Papan_pembayangan(uintptr_t jenis,uintptr_t Aksi) {
+    if(jenis==1)return(uint32_t)kawalan_jauh_papar(Aksi);
     if(Aksi==0){Tutup_hubungan();if(Mendengar_peserta>=0)Tutup_rangkaian(Mendengar_peserta);Mendengar_peserta=-1;return 0;}
     if(Aksi==1){butstrap_ralat=Sediakan_cangkerang();return(uint32_t)butstrap_ralat;}
     return(uint32_t)(Mendengar_peserta>=0?1:butstrap_ralat);

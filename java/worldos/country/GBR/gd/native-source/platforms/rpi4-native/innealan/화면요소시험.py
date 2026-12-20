@@ -7,7 +7,7 @@ from gnìomhaich_àithne import tilg_freumh,àithne
 def ruith():
     ceann_uidhe_VALUE_suidhich=tilg_freumh/'build/verification/swing';ceann_uidhe_VALUE_suidhich.mkdir(parents=True,exist_ok=True)
     clas_slighe=tilg_freumh/'build/verification/new-java';clas_slighe.mkdir(parents=True,exist_ok=True)
-    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(tilg_freumh/'dist/jkoros-native-korean.jar'),'-d',str(clas_slighe),str(tilg_freumh/'시험/자바/스윙시험.java'),str(tilg_freumh/'시험/자바/한글창시험.java')])
+    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(tilg_freumh/'dist/jkoros-native-korean.jar'),'-d',str(clas_slighe),str(tilg_freumh/'시험/Java/스윙시험.java'),str(tilg_freumh/'시험/Java/한글창시험.java')])
     dearbhadh_aithisg={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((tilg_freumh/'build/kernel8.img').read_bytes()).hexdigest()};LOG_ràgh=bytearray()
     with tempfile.TemporaryDirectory(prefix='native-windows-') as 작업경로:
         모의제어접속=Path(작업경로)/'qmp.sock'

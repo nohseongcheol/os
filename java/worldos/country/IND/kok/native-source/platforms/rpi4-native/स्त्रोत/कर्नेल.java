@@ -61,9 +61,9 @@ public final class कर्नेल {
         पुनर्तपासणी_करची(कार्य_SUM[1] == 155 && कार्य_SUM[2] == 265, 23);
         단말.बरोवचें("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void 사각형(int 가로, int उबें_स्थिती, int 너비, int 높이, int 색) {
-        for (int 세로좌표 = उबें_स्थिती; 세로좌표 < उबें_स्थिती + 높이; 세로좌표++)
-            for (int x_coordinate = 가로; x_coordinate < 가로 + 너비; x_coordinate++) बोर्ड.화면점(x_coordinate, 세로좌표, 색);
+    static void 사각형(int 가로, int उबें_स्थिती, int रुंदाय, int उंचाय, int रंग) {
+        for (int 세로좌표 = उबें_स्थिती; 세로좌표 < उबें_स्थिती + उंचाय; 세로좌표++)
+            for (int x_coordinate = 가로; x_coordinate < 가로 + रुंदाय; x_coordinate++) बोर्ड.화면점(x_coordinate, 세로좌표, रंग);
     }
     static void 화면() {
         if (बोर्ड.화면준비() == 0) { 단말.बरोवचें("FRAMEBUFFER unavailable\n"); return; }

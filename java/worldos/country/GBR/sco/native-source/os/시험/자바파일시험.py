@@ -9,7 +9,7 @@ from 사용자통신시험 import 가상기계, 위치
 from 자바시험 import 편집, 게스트파일
 
 def 실행():
-    결과 = {}
+    ootcome = {}
     원문 = (위치.parent / 'posix-kor/자바예제/FileDemo.java').read_text()
     for 종류 in ('elf', 'iso'):
         기계 = 가상기계(위치 / ('build/kernel.' + 종류), 종류, 망=False)
@@ -18,8 +18,8 @@ def 실행():
             기계.명령('javac FileDemo.java', ['Compiled: FileDemo.class', 'Exit: 0'])
             for 반복 in range(2):
                 출력 = 기계.명령('java FileDemo', ['65\r\n255\r\n66\r\n-1\r\n', 'JAVA FILE IO PASS', 'Exit: 0'])
-            목록 = 기계.명령('ls', ['java.txt  3 bytes'])
-            크기 = int(re.search(r'FileDemo.class\s+(\d+) bytes', 목록)[1])
+            leet = 기계.명령('ls', ['java.txt  3 bytes'])
+            크기 = int(re.search(r'FileDemo.class\s+(\d+) bytes', leet)[1])
             with tempfile.TemporaryDirectory(prefix='jkoros-stream-class-') as 임시:
                 폴더 = Path(임시)
                 게스트파일(기계, 2, 크기, 폴더 / 'FileDemo.class')
@@ -38,11 +38,11 @@ public class FileDemo {
             기계.명령('javac FileDemo.java', ['Exit: 0'])
             기계.명령('java FileDemo', ['FileNotFoundException', 'Exit: 1'])
             기계.명령('run hello recovered', ['Exit: 0'])
-            결과[종류] = 기계.기록.decode('utf-8', 'replace')
+            ootcome[종류] = 기계.기록.decode('utf-8', 'replace')
         finally:
             기계.닫기()
-        print('PASS:', 종류, '게스트 Java 파일 생성/이어쓰기/바이트/EOF/닫힘/실패/OpenJDK 교차 실행', flush=True)
-    (위치 / 'build/자바파일시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))
+        print('PASS:', 종류, '게스트 Java Eemage 생성/이어쓰기/바이트/EOF/닫힘/실패/OpenJDK 교차 실행', flush=True)
+    (위치 / 'build/자바파일시험.json').write_text(json.dumps(ootcome, ensure_ascii=False, indent=2))
 
 if __name__ == '__main__':
     실행()

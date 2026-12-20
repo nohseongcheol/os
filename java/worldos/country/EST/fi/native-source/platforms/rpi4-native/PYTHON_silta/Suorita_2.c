@@ -92,3 +92,5 @@ int käyttäjä_alku(int 미사용값) {
     }
     mp_deinit(); return Tila_ARVO;
 }
+
+extern __typeof__(käyttäjä_alku) user_start __attribute__((alias("käyttäjä_alku")));

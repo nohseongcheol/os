@@ -3,7 +3,7 @@ package Soome.JFinOS.tuum;
 
 import Soome.JFinOS.Mälu_regioon.기억공간관리자;
 import Soome.JFinOS.Mälu_regioon.쪽관리자;
-import Soome.JFinOS.입력.입력관리자;
+import Soome.JFinOS.Sisend.입력관리자;
 import Soome.JFinOS.작업.Joonis_VALUE;
 import Soome.JFinOS.작업.plaanija;
 import Soome.JFinOS.체계호출.체계호출;

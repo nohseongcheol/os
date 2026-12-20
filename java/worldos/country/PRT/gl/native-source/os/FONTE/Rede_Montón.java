@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** estático_VALOR IPv4/ARP/UDP. 최대 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
+/** estático_VALOR IPv4/ARP/UDP. máximo 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
 public final class Rede_Montón {
     static final int 내주소 = 0xc0a80064; /* ip.conf:IP */
     static final int Rede_máscara = 0xffffff00; /* ip.conf:NETMASK */
@@ -58,12 +58,12 @@ public final class Rede_Montón {
     static int punto_ENDEREZO(int agarradoira_VALOR) { int 칸 = ÍNDICE(agarradoira_VALOR); return 칸 < 0 ? -9 : RECIBIDO_ENDEREZO[칸]; }
     static int punto_número_do_porto(int agarradoira_VALOR) { int 칸 = ÍNDICE(agarradoira_VALOR); return 칸 < 0 ? -9 : RECIBIDO_número_do_porto[칸]; }
 
-    static void 바깥머리(int 종류, boolean difundir_VALOR) {
+    static void 바깥머리(int tipo, boolean difundir_VALOR) {
         for (int ÍNDICE = 0; ÍNDICE < 6; ÍNDICE++) {
             출력틀[ÍNDICE] = difundir_VALOR ? 255 : 찾은장치[ÍNDICE];
             출력틀[6 + ÍNDICE] = Rede_controlador.dispositivo_ENDEREZO[ÍNDICE];
         }
-        넣기16(출력틀, 12, 종류);
+        넣기16(출력틀, 12, tipo);
     }
     static void solicitude_ENDEREZO(int destino_VALOR) {
         바깥머리(0x0806, true);
@@ -78,14 +78,14 @@ public final class Rede_Montón {
     static void Proceso_ENDEREZO(int duración_VALOR) {
         if (duración_VALOR < 42 || número_enteiro_16(입력틀, 14) != 1 || número_enteiro_16(입력틀, 16) != 0x0800
             || 입력틀[18] != 6 || 입력틀[19] != 4 || número_enteiro_32(입력틀, 38) != 내주소) { 폐기수++; return; }
-        int 종류 = número_enteiro_16(입력틀, 20), punto_VALOR = número_enteiro_32(입력틀, 28);
-        if (종류 == 2 && punto_VALOR == 찾을주소) {
+        int tipo = número_enteiro_16(입력틀, 20), punto_VALOR = número_enteiro_32(입력틀, 28);
+        if (tipo == 2 && punto_VALOR == 찾을주소) {
             for (int ÍNDICE = 0; ÍNDICE < 6; ÍNDICE++) {
                 if (입력틀[6 + ÍNDICE] != 입력틀[22 + ÍNDICE] || 입력틀[32 + ÍNDICE] != Rede_controlador.dispositivo_ENDEREZO[ÍNDICE]) return;
             }
             for (int ÍNDICE = 0; ÍNDICE < 6; ÍNDICE++) 찾은장치[ÍNDICE] = 입력틀[22 + ÍNDICE];
             찾은주소 = punto_VALOR;
-        } else if (종류 == 1) {
+        } else if (tipo == 1) {
             바깥머리(0x0806, false);
             넣기16(출력틀, 14, 1); 넣기16(출력틀, 16, 0x0800);
             출력틀[18] = 6; 출력틀[19] = 4; 넣기16(출력틀, 20, 2);
@@ -140,9 +140,9 @@ public final class Rede_Montón {
         int Seguinte_elemento = (ENDEREZO & Rede_máscara) == (내주소 & Rede_máscara) ? ENDEREZO : pasarela_VALOR;
         if (Seguinte_elemento == 찾은주소) return 0;
         찾을주소 = Seguinte_elemento;
-        int Executar_2 = dispositivo_VALOR.밀리초(), Seguinte_solicitude = Executar_2;
-        while (dispositivo_VALOR.밀리초() - Executar_2 < 1000) {
-            if (dispositivo_VALOR.밀리초() - Seguinte_solicitude >= 0) { solicitude_ENDEREZO(Seguinte_elemento); Seguinte_solicitude += 300; }
+        int Executar_2 = dispositivo_VALOR.milisegundo(), Seguinte_solicitude = Executar_2;
+        while (dispositivo_VALOR.milisegundo() - Executar_2 < 1000) {
+            if (dispositivo_VALOR.milisegundo() - Seguinte_solicitude >= 0) { solicitude_ENDEREZO(Seguinte_elemento); Seguinte_solicitude += 300; }
             verificar();
             if (찾은주소 == Seguinte_elemento) return 0;
             dispositivo_VALOR.잠시양보();
@@ -170,10 +170,10 @@ public final class Rede_Montón {
         RESULTANTE = Rede_controlador.enviar(출력틀, duración_VALOR + 42);
         return RESULTANTE < 0 ? RESULTANTE : duración_VALOR;
     }
-    static int 받기(int agarradoira_VALOR, int[] datos, int capacidade_VALOR, int 제한) {
+    static int 받기(int agarradoira_VALOR, int[] datos, int capacidade_VALOR, int Límite) {
         int 칸 = ÍNDICE(agarradoira_VALOR);
         if (칸 < 0) return -9;
-        int Executar_2 = dispositivo_VALOR.밀리초();
+        int Executar_2 = dispositivo_VALOR.milisegundo();
         while (true) {
             verificar();
             int duración_VALOR = RECIBIDO_duración[칸];
@@ -183,8 +183,8 @@ public final class Rede_Montón {
                 for (int ÍNDICE = 0; ÍNDICE < duración_VALOR; ÍNDICE++) datos[ÍNDICE] = RECIBIDO_datos[칸 * 1024 + ÍNDICE];
                 return duración_VALOR;
             }
-            if (제한 == 0) return -11;
-            if (dispositivo_VALOR.밀리초() - Executar_2 >= 제한) return -110;
+            if (Límite == 0) return -11;
+            if (dispositivo_VALOR.milisegundo() - Executar_2 >= Límite) return -110;
             dispositivo_VALOR.잠시양보();
         }
     }

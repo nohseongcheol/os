@@ -70,9 +70,9 @@ public final class 파일보존 {
             SMS_Terminal.쓰기("STORE RAM only (no JKSTORE1 disk)\n"); return;
         }
         uređaj_za_skladištenje_veza.informatičko_odeljenje_Aktivan_9e72441a = true;
-        int 첫째 = 보존본검사(0), 둘째 = 보존본검사(1);
-        if (첫째 < 0 && 둘째 < 0) { SMS_Terminal.쓰기("STORE ready; no valid snapshot\n"); return; }
-        현재보존본 = 첫째 >= 둘째 ? 0 : 1; 세대번호 = 첫째 >= 둘째 ? 첫째 : 둘째;
+        int prvi = 보존본검사(0), drugi = 보존본검사(1);
+        if (prvi < 0 && drugi < 0) { SMS_Terminal.쓰기("STORE ready; no valid snapshot\n"); return; }
+        현재보존본 = prvi >= drugi ? 0 : 1; 세대번호 = prvi >= drugi ? prvi : drugi;
         if (zbirka(현재보존본) < 0) {
             SMS_Terminal.쓰기("STORE read failed; halted to preserve files\n"); uređaj_VALUE.정지();
         }

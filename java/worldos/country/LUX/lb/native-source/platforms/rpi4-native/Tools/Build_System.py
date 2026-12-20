@@ -58,7 +58,7 @@ def Laf():
         if Symbol_VALUE.startswith('jstream_') or Symbol_VALUE.startswith('jnet_') and Symbol_VALUE not in ('jnet_put', 'jnet_get'):
             exportéieren_Tabell[Symbol_VALUE.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = exportéieren_Tabell.pop(Symbol_VALUE)
     예제들 = ['public final class Bëndel { public static void Préparéieren() {']
-    for Wee in sorted((projezéieren_Racinn / '예제').iterdir()):
+    for Wee in sorted((projezéieren_Racinn / 'Beispill').iterdir()):
         if Wee.is_file():
             예제들.append('명령해석기.statesch_Fichier(%s, %s);' %
                 (json.dumps(Wee.name), json.dumps(Wee.read_text(encoding='utf-8'), ensure_ascii=True)))
@@ -68,7 +68,7 @@ def Laf():
         Klass_Wee = Path(작업경로)
         ausféieren_Befeel(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', Klass_Wee, '-sourcepath', Klass_Wee, '-d', Klass_Wee] + sorted((projezéieren_Racinn / 'Quell').glob('*.java')) + [Build_Wee / 'Bëndel.java', Build_Wee / '예제꾸러미.java'])
-        # Fichier·Shell·Fënster 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
+        # Fichier·Shell·Fënster 세션·통신과 Java Ecran 합성 배열을 모두 수용한다.
         Argument_ARRAY = ['sh', 저장소 / 'compiler/미리번역.sh', '--entry', 'Kernel.Laf', '--heap-words', '1048576', '-o', Build_Wee / 'kernel-java.c']
         for Symbol_VALUE, Method_Agab in sorted(exportéieren_Tabell.items()):
             Argument_ARRAY += ['--export', Symbol_VALUE + '=' + Method_Agab]

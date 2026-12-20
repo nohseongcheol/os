@@ -27,8 +27,8 @@ def Täida_käsk():
     töötaja_VALUE = threading.Thread(target=kaja_vastus, daemon=True)
     töötaja_VALUE.start()
     try:
-        for 종류 in ('elf', 'iso'):
-            arvuti = VM(Asukoht / ('build/kernel.' + 종류), 종류)
+        for tüüp in ('elf', 'iso'):
+            arvuti = VM(Asukoht / ('build/kernel.' + tüüp), tüüp)
             try:
                 for sprint_VALUE in range(2):
                     arvuti.Käsk('run posixcheck check', ['POSIX FILE CHECK PASS', 'Korean identifiers and C ABI PASS', 'Exit: 0'])
@@ -42,8 +42,8 @@ def Täida_käsk():
                 arvuti.Käsk('javac Hello.java', ['Exit: 0'])
                 arvuti.Käsk('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 arvuti.Käsk('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                TULEMUS[종류] = arvuti.LOG_kirje.decode('utf-8', 'replace')
-                print('PASS:', 종류, 'POSIX Fail/공유 Asukoht/삭제 수명/ADDRESS kaitsma_VALUE/UDP/표준 입력/기존 Java', flush=True)
+                TULEMUS[tüüp] = arvuti.LOG_kirje.decode('utf-8', 'replace')
+                print('PASS:', tüüp, 'POSIX Fail/공유 Asukoht/삭제 수명/ADDRESS kaitsma_VALUE/UDP/표준 Sisend/기존 Java', flush=True)
             finally:
                 arvuti.Suletud()
         assert b'posix-udp' in RECEIVED_andmed and b'truncate' in RECEIVED_andmed and b'' in RECEIVED_andmed

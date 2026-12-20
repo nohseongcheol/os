@@ -41,11 +41,11 @@ public final class 배정기 {
     public Yuɓɓo_golle_njaru 다음과정() {
         int 검사수 = 준비대기열.size();
         for (int joopirdu = 0; joopirdu < 검사수; joopirdu++) {
-            Yuɓɓo_golle_njaru 다음 = 준비대기열.poll();
-            if (다음 != null && (다음.ngonka_njaru() == Yuɓɓo_golle_ngonka.Heblu || 다음.ngonka_njaru() == Yuɓɓo_golle_ngonka.실행)) {
-                다음.상태설정(Yuɓɓo_golle_ngonka.실행);
-                준비대기열.offer(다음);
-                return 다음;
+            Yuɓɓo_golle_njaru Yeeso = 준비대기열.poll();
+            if (Yeeso != null && (Yeeso.ngonka_njaru() == Yuɓɓo_golle_ngonka.Heblu || Yeeso.ngonka_njaru() == Yuɓɓo_golle_ngonka.실행)) {
+                Yeeso.상태설정(Yuɓɓo_golle_ngonka.실행);
+                준비대기열.offer(Yeeso);
+                return Yeeso;
             }
         }
         return null;

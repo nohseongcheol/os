@@ -19,14 +19,14 @@ public final class System_verktøy {
     }
     static boolean 주소읽기(int INDEKS) {
         if (INDEKS>=vare_ANTALL()) return false;
-        int VERDI=0, 덩이=0, siffer_ANTALL=0, peke_ANTALL=0;
+        int VERDI=0, bit=0, siffer_ANTALL=0, peke_ANTALL=0;
         for (int 순번=0; 순번<명령해석기.lengde_VERDI[INDEKS]; 순번++) {
             int tegn_VERDI=명령해석기.token_VERDI[명령해석기.시작점[INDEKS]+순번];
-            if (tegn_VERDI=='.') { if (siffer_ANTALL==0 || ++peke_ANTALL>3) return false; VERDI=(VERDI<<8)|덩이; 덩이=siffer_ANTALL=0; }
-            else { if (tegn_VERDI<'0' || tegn_VERDI>'9' || ++siffer_ANTALL>3) return false; 덩이=덩이*10+tegn_VERDI-'0'; if(덩이>255)return false; }
+            if (tegn_VERDI=='.') { if (siffer_ANTALL==0 || ++peke_ANTALL>3) return false; VERDI=(VERDI<<8)|bit; bit=siffer_ANTALL=0; }
+            else { if (tegn_VERDI<'0' || tegn_VERDI>'9' || ++siffer_ANTALL>3) return false; bit=bit*10+tegn_VERDI-'0'; if(bit>255)return false; }
         }
         if (peke_ANTALL!=3 || siffer_ANTALL==0) return false;
-        e_post_VERDI=(VERDI<<8)|덩이; return true;
+        e_post_VERDI=(VERDI<<8)|bit; return true;
     }
     static void skrive_e_post(int VERDI) {
         단말.nummer((VERDI>>>24)&255); 단말.문자('.'); 단말.nummer((VERDI>>>16)&255); 단말.문자('.');
@@ -74,20 +74,20 @@ public final class System_verktøy {
         }
         단말.Skriv("TCP queue: bytes; UDP queue: datagrams. IPv4 endpoints.\n");
     }
-    static boolean ventende_tilstand(int 밀리초) {
-        int Kjør_2=Tavle.밀리초();
-        while(Tavle.밀리초()-Kjør_2<밀리초) {
+    static boolean ventende_tilstand(int millisekund) {
+        int Kjør_2=Tavle.millisekund();
+        while(Tavle.millisekund()-Kjør_2<millisekund) {
             if(셸입출력.informasjonssystemer_interaktiv()!=0){int tegn_VERDI=Tavle.직렬읽기();if(tegn_VERDI==3 || tegn_VERDI=='q' || tegn_VERDI=='Q' || tegn_VERDI==27 || tegn_VERDI==-4096)return false;}
             Tavle.AVKAST_CPU();
         }
         return true;
     }
     static void test_svar() {
-        int 횟수=4, 제한=1000, mål=-1;
+        int 횟수=4, Grense=1000, mål=-1;
         for(int posisjonsindeks=1;posisjonsindeks<vare_ANTALL();posisjonsindeks++) {
             if(같음(posisjonsindeks,"-c")){횟수=siffer_VERDI(++posisjonsindeks,100);if(횟수<1){feil_VERDI("ping: -c 1..100");return;}}
-            else if(같음(posisjonsindeks,"-W")){제한=siffer_VERDI(++posisjonsindeks,10);if(제한<1){feil_VERDI("ping: -W 1..10 seconds");return;}제한*=1000;}
-            else if(mål<0)mål=posisjonsindeks;else{feil_VERDI("사용법: ping [-c 횟수] [-W 초] IPv4");return;}
+            else if(같음(posisjonsindeks,"-W")){Grense=siffer_VERDI(++posisjonsindeks,10);if(Grense<1){feil_VERDI("ping: -W 1..10 seconds");return;}Grense*=1000;}
+            else if(mål<0)mål=posisjonsindeks;else{feil_VERDI("사용법: ping [-c 횟수] [-W sekund] IPv4");return;}
         }
         if(mål<0 || !주소읽기(mål)){feil_VERDI("ping: an IPv4 address is required (DNS is not configured)");return;}
         int e_post=e_post_VERDI, 보낸수=0, MOTTATT_AVKAST_ANTALL=0, 누적=0, 최솟값=100000, 최댓값=0;
@@ -96,8 +96,8 @@ public final class System_verktøy {
         for(int ordre_VERDI=1;ordre_VERDI<=횟수 && 계속;ordre_VERDI++) {
             int 처리값=Tavle.sende_svar(e_post,ordre_VERDI);
             if(처리값<0){feil(처리값);break;}보낸수++;
-            int Kjør_2=Tavle.밀리초();
-            while(Tavle.응답읽기(0)==-11 && Tavle.밀리초()-Kjør_2<제한)if(!ventende_tilstand(1)){계속=false;break;}
+            int Kjør_2=Tavle.millisekund();
+            while(Tavle.응답읽기(0)==-11 && Tavle.millisekund()-Kjør_2<Grense)if(!ventende_tilstand(1)){계속=false;break;}
             if(!계속)break;
             if(Tavle.응답읽기(0)==0){
                 int TID_VERDI=Tavle.응답읽기(1);MOTTATT_AVKAST_ANTALL++;누적+=TID_VERDI;if(TID_VERDI<최솟값)최솟값=TID_VERDI;if(TID_VERDI>최댓값)최댓값=TID_VERDI;
@@ -109,7 +109,7 @@ public final class System_verktøy {
         if(MOTTATT_AVKAST_ANTALL>0){단말.Skriv("rtt min/avg/max = ");단말.nummer(최솟값);단말.문자('/');단말.nummer(누적/MOTTATT_AVKAST_ANTALL);단말.문자('/');단말.nummer(최댓값);단말.Skriv(" ms\n");}
         명령해석기.KR=계속?(MOTTATT_AVKAST_ANTALL==0?1:0):130;
     }
-    static void vise_Aktivitet() { 단말.Skriv("up ");단말.nummer(Tavle.밀리초()/1000);단말.Skriv(" seconds\n"); }
+    static void vise_Aktivitet() { 단말.Skriv("up ");단말.nummer(Tavle.millisekund()/1000);단말.Skriv(" seconds\n"); }
     static void vise_Minne() {
         nummer_oppføring("ARM RAM KiB (firmware): ",Tavle.spørre_System(0,0));
         nummer_oppføring("Kernel image+BSS+stack KiB: ",Tavle.spørre_System(1,0));
@@ -123,7 +123,7 @@ public final class System_verktøy {
     }
     static void vise_Tasks() {
         단말.Skriv("PID SLOT STATE MAPPED_KiB RUN_ms AGE_ms COMMAND\n");
-        단말.Skriv("1 - RUN - - ");단말.nummer(Tavle.밀리초());단말.Skriv(" kernel/shell\n");
+        단말.Skriv("1 - RUN - - ");단말.nummer(Tavle.millisekund());단말.Skriv(" kernel/shell\n");
         for(int INDEKS=1;INDEKS<3;INDEKS++)if(Tavle.oppgave_status(INDEKS)>0){단말.nummer(INDEKS+1);단말.Skriv(" - READY 64 - - kernel-task\n");}
         for(int INDEKS=0;INDEKS<4;INDEKS++){
             int status_VERDI=Tavle.spørre_System(20,INDEKS);if(status_VERDI==0)continue;
@@ -153,7 +153,7 @@ public final class System_verktøy {
     }
     static void vise_hjelp() {
         단말.Skriv("--- Network / system commands ---\n");
-        for(int INDEKS=0;INDEKS<12;INDEKS++){단말.Skriv(Standard_ord(INDEKS));단말.Skriv(" / ");단말.Skriv(관리명령.ord_SMS(INDEKS));단말.Skriv(" : ");단말.Skriv(관리명령.설명(INDEKS));단말.문자(10);}
+        for(int INDEKS=0;INDEKS<12;INDEKS++){단말.Skriv(Standard_ord(INDEKS));단말.Skriv(" / ");단말.Skriv(관리명령.ord_SMS(INDEKS));단말.Skriv(" : ");단말.Skriv(관리명령.Beskrivelse(INDEKS));단말.문자(10);}
         단말.Skriv("ipconfig set ADDRESS NETMASK GATEWAY | ip addr show | ip route show\n");
         단말.Skriv("ip link set dev sl0 up|down | ping -c 4 -W 1 IPv4 | top -n 1\n");
         단말.Skriv("ifconfig: ipconfig alias; ss: netstat alias. --network enables external QEMU SLIP.\n");

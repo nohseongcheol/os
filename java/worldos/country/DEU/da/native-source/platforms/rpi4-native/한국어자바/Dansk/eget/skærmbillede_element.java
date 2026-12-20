@@ -4,5 +4,5 @@ package Dansk.eget;
 public abstract class skærmbillede_element {
     public native String 글읽기();
     public native void skrive_sms(String Tekst);
-    public native void 자리정하기(int 가로, int Lodret_placere, int 폭, int 높이);
+    public native void 자리정하기(int 가로, int Lodret_placere, int 폭, int højde);
 }

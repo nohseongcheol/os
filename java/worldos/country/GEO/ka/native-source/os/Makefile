@@ -13,7 +13,7 @@ include მომხმარებელი/აპი_f5044b9b.mk
 USER_OBJECTS := $(addprefix build/apps/,$(addsuffix .elf,$(APP_NAMES)))
 POSIX_NAMES := posixcheck posixudp posixinput posixstore
 POSIX_OBJECTS := $(addprefix build/apps/,$(addsuffix .elf,$(POSIX_NAMES)))
-USER_SUPPORT := მომხმარებელი/선언/მომხმარებელი.java ../compiler/დაწყება_მომხმარებელი_აპი.s ../compiler/მომხმარებელი_ბმული_განლაგება.ld ../compiler/საერთო_ენობრივი_გარემო_მხარდაჭერა.s $(COMPILER) $(COMPILER_SOURCES)
+USER_SUPPORT := მომხმარებელი/დეკლარაცია/მომხმარებელი.java ../compiler/დაწყება_მომხმარებელი_აპი.s ../compiler/მომხმარებელი_ბმული_განლაგება.ld ../compiler/საერთო_ენობრივი_გარემო_მხარდაჭერა.s $(COMPILER) $(COMPILER_SOURCES)
 
 .PHONY: all iso run run-gui test apps test-network test-java
 .PHONY: vbox vbox-status FORCE
@@ -39,7 +39,7 @@ FORCE:
 
 define APP_RULE
 build/apps/$(1).elf: $$(APP_SOURCE_$(1)) $$(USER_SUPPORT)
-	sh $$(COMPILER) --target user --entry $$(APP_ENTRY_$(1)) -o $$@ მომხმარებელი/선언/მომხმარებელი.java $$(APP_SOURCE_$(1))
+	sh $$(COMPILER) --target user --entry $$(APP_ENTRY_$(1)) -o $$@ მომხმარებელი/დეკლარაცია/მომხმარებელი.java $$(APP_SOURCE_$(1))
 endef
 $(foreach app,$(APP_NAMES),$(eval $(call APP_RULE,$(app))))
 

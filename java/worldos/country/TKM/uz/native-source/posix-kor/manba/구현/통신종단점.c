@@ -2,26 +2,26 @@
 #include <errno.h>
 #include "호출경계.h"
 
-int socket(int 주소체계, int 통신종류, int 규약번호) {
+int 통신종단점만들기(int 주소체계, int 통신종류, int 규약번호) {
     return 호출결과(jkoros_syscall(41, 주소체계, 통신종류, 규약번호, 0, 0));
 }
-int bind(int 파일서술자, const struct sockaddr *manzil, socklen_t manzil_uzunlik) {
+int BOG_LAMOQ_manzil(int 파일서술자, const struct sockaddr *manzil, socklen_t manzil_uzunlik) {
     return 호출결과(jkoros_syscall(42, 파일서술자, (int)manzil, manzil_uzunlik, 0, 0));
 }
-ssize_t sendto(int 파일서술자, const void *ma_lumotlar, size_t bayt_COUNT, int Moslamalar,
+ssize_t 자료전문보내기(int 파일서술자, const void *ma_lumotlar, size_t bayt_COUNT, int Moslamalar,
                const struct sockaddr *manzil, socklen_t manzil_uzunlik) {
     int 요청[2] = {(int)manzil, manzil_uzunlik};
     return 호출결과(jkoros_syscall(43, 파일서술자, (int)ma_lumotlar, bayt_COUNT, Moslamalar, (int)요청));
 }
-ssize_t recvfrom(int 파일서술자, void *ma_lumotlar, size_t bayt_COUNT, int Moslamalar,
+ssize_t 자료전문받기(int 파일서술자, void *ma_lumotlar, size_t bayt_COUNT, int Moslamalar,
                  struct sockaddr *manzil, socklen_t *manzil_uzunlik) {
     int 요청[2] = {(int)manzil, (int)manzil_uzunlik};
     return 호출결과(jkoros_syscall(44, 파일서술자, (int)ma_lumotlar, bayt_COUNT, Moslamalar, (int)요청));
 }
-int getsockname(int 파일서술자, struct sockaddr *manzil, socklen_t *manzil_uzunlik) {
+int 통신주소읽기(int 파일서술자, struct sockaddr *manzil, socklen_t *manzil_uzunlik) {
     return 호출결과(jkoros_syscall(45, 파일서술자, (int)manzil, (int)manzil_uzunlik, 0, 0));
 }
-int setsockopt(int 파일서술자, int qatlam_VALUE, int Sozlamalar_nom, const void *VALUE, socklen_t VALUE_uzunlik) {
+int o_zgartirmoq_Tarmoq_Sozlamalar(int 파일서술자, int qatlam_VALUE, int Sozlamalar_nom, const void *VALUE, socklen_t VALUE_uzunlik) {
     if (qatlam_VALUE != SOL_SOCKET || Sozlamalar_nom != SO_RCVTIMEO) { errno = ENOPROTOOPT; return -1; }
     if (!VALUE) { errno = EFAULT; return -1; }
     if (VALUE_uzunlik != sizeof(struct timeval)) { errno = EINVAL; return -1; }
@@ -29,16 +29,16 @@ int setsockopt(int 파일서술자, int qatlam_VALUE, int Sozlamalar_nom, const 
     if (TIME_VALUE->tv_sec < 0 || TIME_VALUE->tv_sec > 2 || TIME_VALUE->tv_usec < 0 || TIME_VALUE->tv_usec >= 1000000) {
         errno = EINVAL; return -1;
     }
-    int 밀리초 = TIME_VALUE->tv_sec * 1000 + (TIME_VALUE->tv_usec + 999) / 1000;
-    return 호출결과(jkoros_syscall(46, 파일서술자, 밀리초, 0, 0, 0));
+    int millisoniya = TIME_VALUE->tv_sec * 1000 + (TIME_VALUE->tv_usec + 999) / 1000;
+    return 호출결과(jkoros_syscall(46, 파일서술자, millisoniya, 0, 0, 0));
 }
-uint16_t htons(uint16_t VALUE) { return (VALUE << 8) | (VALUE >> 8); }
-uint16_t ntohs(uint16_t VALUE) { return htons(VALUE); }
-uint32_t htonl(uint32_t VALUE) {
+uint16_t 망차례짧은수(uint16_t VALUE) { return (VALUE << 8) | (VALUE >> 8); }
+uint16_t 장치차례짧은수(uint16_t VALUE) { return 망차례짧은수(VALUE); }
+uint32_t Tarmoq_butun_son(uint32_t VALUE) {
     return (VALUE << 24) | ((VALUE << 8) & 0xff0000U) | ((VALUE >> 8) & 0xff00U) | (VALUE >> 24);
 }
-uint32_t ntohl(uint32_t VALUE) { return htonl(VALUE); }
-int inet_pton(int 주소체계, const char *satr_VALUE, void *manzil) {
+uint32_t qurilma_tartib_butun_son(uint32_t VALUE) { return Tarmoq_butun_son(VALUE); }
+int tahlil_qilmoq_Tarmoq_manzil(int 주소체계, const char *satr_VALUE, void *manzil) {
     if (주소체계 != AF_INET) { errno = EAFNOSUPPORT; return -1; }
     if (!satr_VALUE || !manzil) { errno = EFAULT; return -1; }
     unsigned char 임시[4];
@@ -57,7 +57,7 @@ int inet_pton(int 주소체계, const char *satr_VALUE, void *manzil) {
     for (int in_kiritish = 0; in_kiritish < 4; in_kiritish++) ((unsigned char *)manzil)[in_kiritish] = 임시[in_kiritish];
     return 1;
 }
-const char *inet_ntop(int 주소체계, const void *manzil, char *satr_VALUE, socklen_t 용량) {
+const char *format_Tarmoq_manzil(int 주소체계, const void *manzil, char *satr_VALUE, socklen_t 용량) {
     if (주소체계 != AF_INET) { errno = EAFNOSUPPORT; return 0; }
     if (!manzil || !satr_VALUE) { errno = EFAULT; return 0; }
     const unsigned char *수 = manzil;
@@ -73,4 +73,43 @@ const char *inet_ntop(int 주소체계, const void *manzil, char *satr_VALUE, so
     if (용량 < uzunlik_VALUE) { errno = ENOSPC; return 0; }
     for (unsigned int in_kiritish = 0; in_kiritish < uzunlik_VALUE; in_kiritish++) satr_VALUE[in_kiritish] = 임시[in_kiritish];
     return satr_VALUE;
+}
+
+int socket(int 주소체계, int 통신종류, int 규약번호) {
+    return 통신종단점만들기(주소체계, 통신종류, 규약번호);
+}
+int bind(int 파일서술자, const struct sockaddr *manzil, socklen_t manzil_uzunlik) {
+    return BOG_LAMOQ_manzil(파일서술자, manzil, manzil_uzunlik);
+}
+ssize_t sendto(int 파일서술자, const void *ma_lumotlar, size_t bayt_COUNT, int Moslamalar,
+               const struct sockaddr *manzil, socklen_t manzil_uzunlik) {
+    return 자료전문보내기(파일서술자, ma_lumotlar, bayt_COUNT, Moslamalar, manzil, manzil_uzunlik);
+}
+ssize_t recvfrom(int 파일서술자, void *ma_lumotlar, size_t bayt_COUNT, int Moslamalar,
+                 struct sockaddr *manzil, socklen_t *manzil_uzunlik) {
+    return 자료전문받기(파일서술자, ma_lumotlar, bayt_COUNT, Moslamalar, manzil, manzil_uzunlik);
+}
+int getsockname(int 파일서술자, struct sockaddr *manzil, socklen_t *manzil_uzunlik) {
+    return 통신주소읽기(파일서술자, manzil, manzil_uzunlik);
+}
+int setsockopt(int 파일서술자, int qatlam_VALUE, int Sozlamalar_nom, const void *VALUE, socklen_t VALUE_uzunlik) {
+    return o_zgartirmoq_Tarmoq_Sozlamalar(파일서술자, qatlam_VALUE, Sozlamalar_nom, VALUE, VALUE_uzunlik);
+}
+int inet_pton(int 주소체계, const char *satr_VALUE, void *manzil) {
+    return tahlil_qilmoq_Tarmoq_manzil(주소체계, satr_VALUE, manzil);
+}
+const char *inet_ntop(int 주소체계, const void *manzil, char *satr_VALUE, socklen_t 용량) {
+    return format_Tarmoq_manzil(주소체계, manzil, satr_VALUE, 용량);
+}
+uint16_t htons(uint16_t VALUE) {
+    return 망차례짧은수(VALUE);
+}
+uint32_t htonl(uint32_t VALUE) {
+    return Tarmoq_butun_son(VALUE);
+}
+uint16_t ntohs(uint16_t VALUE) {
+    return 장치차례짧은수(VALUE);
+}
+uint32_t ntohl(uint32_t VALUE) {
+    return qurilma_tartib_butun_son(VALUE);
 }

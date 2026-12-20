@@ -92,3 +92,5 @@ int bắtChạyNgườiDùng(int chưaDùng) {
     }
     mp_deinit(); return giáTrịTrạngThái;
 }
+
+extern __typeof__(bắtChạyNgườiDùng) user_start __attribute__((alias("bắtChạyNgườiDùng")));

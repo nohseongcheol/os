@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PyPI 실물 배포와 부정 입력·RAM 되돌림을 자체 커널에서 검사한다."""
+"""PyPI 실물 배포와 부정 ionchur·RAM 되돌림을 자체 커널에서 검사한다."""
 import argparse
 import hashlib
 import io
@@ -46,9 +46,9 @@ def seic_óstach():
 
 
 def folamh_uimhir_phoirt():
-    with socket.socket() as 소켓:
-        소켓.bind(('127.0.0.1', 0))
-        return 소켓.getsockname()[1]
+    with socket.socket() as Soicéad:
+        Soicéad.bind(('127.0.0.1', 0))
+        return Soicéad.getsockname()[1]
 
 
 def Rith_2():
@@ -62,14 +62,14 @@ def Rith_2():
     tomhas_cosán.mkdir(parents=True, exist_ok=True)
     Stóras_cosán = tomhas_cosán/'cache'
     Stóras_cosán.mkdir(exist_ok=True)
-    # iarbhír_sonraí PyPI 배포 Comhad. 시험용 wheel과 분리하고 PyPI SHA256도 기록한다.
+    # iarbhír_sonraí PyPI Dáileadh Comhad. 시험용 wheel과 분리하고 PyPI SHA256도 기록한다.
     꾸러미저장소(teilgean_fréamh/'build/pip-cache').Ullmhaigh('micropython-bisect==3.3.3')
     for earr_VALUE in ('.archive', '.json'):
         shutil.copyfile(str(teilgean_fréamh/'build/pip-cache'/('micropython-bisect==3.3.3'+earr_VALUE)), str(Stóras_cosán/('micropython-bisect==3.3.3'+earr_VALUE)))
     실물기록 = json.loads((Stóras_cosán/'micropython-bisect==3.3.3.json').read_text())
     assert 실물기록['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for Ainm, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import móide\n', '검증꾸러미/계산.py': 'def móide(가,나):\n return 가+나\n'}),
             ('jkoros-space', {'space%d.py' % 수: 'VALUE=1\n' for 수 in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         sonraí = 시험휠(Ainm, 파일들)
@@ -113,17 +113,17 @@ def Rith_2():
     try:
         기다리기()
         Rith_ordú('pip --help', 'MicroPython foinse_crann 설치기')
-        uaslódáil_Comhaid('오류시험.py', (teilgean_fréamh/'시험/PYTHON/한국어오류시험.py').read_bytes())
+        uaslódáil_Comhaid('오류시험.py', (teilgean_fréamh/'Tástálacha/PYTHON/한국어오류시험.py').read_bytes())
         Rith_ordú('python 오류시험.py', 'Gaeilge Comhad eisceacht fíoraigh')
         Rith_ordú('pip install micropython-bisect==3.3.3 --port '+str(uimhir_phoirt), 'suiteáil_VALUE 완료: micropython-bisect 3.3.3')
         Rith_ordú('python -c \'from bisect import insort as 순서대로넣기; VALUE=[1,5]; 순서대로넣기(VALUE,3); print(VALUE)\'', '[1, 3, 5]')
         Rith_ordú('python -m pip list', 'micropython-bisect 3.3.3')
         Rith_ordú('pip install micropython-bisect==3.3.3 --port '+str(uimhir_phoirt), '이미 설치됨:')
         Rith_ordú('pip install jkoros-fixture==1.0 --port '+str(uimhir_phoirt), 'suiteáil_VALUE 완료: jkoros-fixture')
-        Rith_ordú('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        Rith_ordú('python -c \'from 검증꾸러미 import móide; print(móide(20,22))\'', '\n42\n')
         Rith_ordú('pip install jkoros-syntax==1.0 --port '+str(uimhir_phoirt), 'beart ERREÁID:', 1)
         Rith_ordú('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 ERREÁID 보존")\'', '구문 ERREÁID 보존')
-        uaslódáil_Comhaid('공간시험.py', (teilgean_fréamh/'시험/PYTHON/꾸러미공간시험.py').read_bytes())
+        uaslódáil_Comhaid('공간시험.py', (teilgean_fréamh/'Tástálacha/PYTHON/꾸러미공간시험.py').read_bytes())
         Rith_ordú('python 공간시험.py '+str(uimhir_phoirt), 'beart 공간 부족 return_traschóiritheoir fíoraigh')
         Rith_ordú('pip uninstall jkoros-fixture', 'bain_iontráil 완료: jkoros-fixture')
         Rith_ordú('pip uninstall micropython-bisect', 'bain_iontráil 완료: micropython-bisect')

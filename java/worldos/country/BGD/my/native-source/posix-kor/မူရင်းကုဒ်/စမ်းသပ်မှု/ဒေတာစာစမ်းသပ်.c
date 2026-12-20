@@ -1,5 +1,5 @@
-#include <파일규약.h>
-#include <통신규약.h>
+#include <ဖိုင်ဒွိစုံကြားခံစံ.h>
+#include <ကွန်ရက်ဒွိစုံကြားခံစံ.h>
 #include <string.h>
 #include <stdio.h>
 

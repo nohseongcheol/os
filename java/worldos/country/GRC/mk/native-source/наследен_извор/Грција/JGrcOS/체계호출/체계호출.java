@@ -8,8 +8,8 @@ import Грција.JGrcOS.систем_на_датотеки.실행파일적재
 import Грција.JGrcOS.систем_на_датотеки.систем_на_датотеки;
 import Грција.JGrcOS.систем_на_датотеки.датотека_информации;
 import Грција.JGrcOS.јадро.하드웨어;
-import Грција.JGrcOS.입력.입력관리자;
-import Грција.JGrcOS.입력.입력사건;
+import Грција.JGrcOS.внос.입력관리자;
+import Грција.JGrcOS.внос.입력사건;
 
 /** engos POSIX 1단계 호출의 Java 관리 계층이다. */
 public final class 체계호출 {
@@ -78,8 +78,8 @@ public final class 체계호출 {
         return 현재과정.파일서술자().Затвори(서술자);
     }
 
-    public int премести_позиционирање(Процес_VALUE 현재과정, int 서술자, int 거리, int Project_корен) {
-        return 현재과정.파일서술자().премести_позиционирање(서술자, 거리, Project_корен);
+    public int премести_позиционирање(Процес_VALUE 현재과정, int 서술자, int диста́нца, int Project_корен) {
+        return 현재과정.파일서술자().премести_позиционирање(서술자, диста́нца, Project_корен);
     }
 
     public int 서술자복제(Процес_VALUE 현재과정, int 서술자) {

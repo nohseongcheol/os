@@ -10,7 +10,7 @@ public final class filnamn {
         FileInputStream flöde_värde = new FileInputStream(Namn);
         try {
             byte[] 임시 = new byte[16384]; int nummer = 0, värde;
-            while ((värde = flöde_värde.read()) != -1) { if (nummer == 임시.length) throw new indata_utleverans_fel("filnamn Storlek 제한"); 임시[nummer++] = (byte)värde; }
+            while ((värde = flöde_värde.read()) != -1) { if (nummer == 임시.length) throw new indata_utleverans_fel("filnamn Storlek Gräns"); 임시[nummer++] = (byte)värde; }
             byte[] RESULTAT = new byte[nummer]; System.arraycopy(임시, 0, RESULTAT, 0, nummer); return RESULTAT;
         } finally { flöde_värde.close(); }
         } catch (java.io.IOException fel) { throw KONVERTERA_fel.indata_utleverans(fel); }

@@ -19,13 +19,13 @@ import time
 
 
 def সঞ্চালন():
-    해석기=argparse.ArgumentParser();해석기.add_argument('--edition',type=Path);해석기.add_argument('--output',type=Path);해석기.add_argument('--poweroff-only',action='store_true');인수=해석기.parse_args()
+    해석기=argparse.ArgumentParser();해석기.add_argument('--edition',type=Path);해석기.add_argument('--output',type=Path);해석기.add_argument('--poweroff-only',action='store_true');তৰ্কসমূহ=해석기.parse_args()
     기준=Path(__file__).resolve().parents[1];বৈশিষ্ট্য={};নাম_তালিকা={}
-    if 인수.edition:
-        나라=인수.edition.resolve();বৈশিষ্ট্য=json.loads((나라/'native.json').read_text());নাম_তালিকা=বৈশিষ্ট্য['identifiers'];기준=나라/বৈশিষ্ট্য['source']/বৈশিষ্ট্য['native']
+    if তৰ্কসমূহ.edition:
+        ৰাষ্ট্ৰ=তৰ্কসমূহ.edition.resolve();বৈশিষ্ট্য=json.loads((ৰাষ্ট্ৰ/'native.json').read_text());নাম_তালিকা=বৈশিষ্ট্য['identifiers'];기준=ৰাষ্ট্ৰ/বৈশিষ্ট্য['source']/বৈশিষ্ট্য['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
-        subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
-        হ_ষ্ট=나라/'host/qemu'
+        subprocess.check_call([sys.executable,str(ৰাষ্ট্ৰ/'native-edition.py'),'check'])
+        হ_ষ্ট=ৰাষ্ট্ৰ/'host/qemu'
         if হ_ষ্ট.is_file():os.environ['QEMU_AARCH64']=str(হ_ষ্ট)
     সঁজুলিসমূহ=기준/Path(বৈশিষ্ট্য.get('runner','সঁজুলিসমূহ/নিষ্পাদন_আদেশ.py')).parent
     sys.path.insert(0,str(সঁজুলিসমূহ))
@@ -43,7 +43,7 @@ def সঞ্চালন():
                '10.0.2.2':ipSettings['GATEWAY'],'255.255.255.0':ipSettings['NETMASK']}
     def ipTestText(text):
         return re.sub(r'10\.0\.2\.(?:254|15|20|21|0|2)(?![0-9])|255\.255\.255\.0',lambda match:ipTestMap[match.group()],text)
-    নিৰ্গম=인수.output or 기준/'build/verification/system-tools';নিৰ্গম.mkdir(parents=True,exist_ok=True)
+    নিৰ্গম=তৰ্কসমূহ.output or 기준/'build/verification/system-tools';নিৰ্গম.mkdir(parents=True,exist_ok=True)
     ৰিপ_ৰ্ট_মান={'passed':False,'country':বৈশিষ্ট্য.get('country','jkoros'),'linux_loaded':False,'kernel_sha256':hashlib.sha256((기준/'build/kernel8.img').read_bytes()).hexdigest(),'checks':[]}
     লগ_শাৰী=bytearray();차례=[0]
     with tempfile.TemporaryDirectory(prefix='native-system-') as 임시:
@@ -77,7 +77,7 @@ def সঞ্চালন():
                 return প্ৰত্যুত্তৰ_দিয়ক
             try:
                 받기(b'jkoros-native> ')
-                if not 인수.poweroff_only:
+                if not তৰ্কসমূহ.poweroff_only:
                     সহায়_মান=প্ৰমাণিত_কৰক('help system','ipconfig','ping','ps','top','df','poweroff')
                     for 별칭 in উপনাম_মান.values():assert 별칭 in সহায়_মান,(별칭,সহায়_মান)
                     প্ৰমাণিত_কৰক(উপনাম_মান['help']+' system','Network / system')
@@ -123,7 +123,7 @@ def সঞ্চালন():
                 with socket.socket(socket.AF_UNIX) as নিয়ন্ত্রণ_মান:
                     নিয়ন্ত্রণ_মান.settimeout(15);নিয়ন্ত্রণ_মান.connect(str(নিয়ন্ত্রণ_পথ));ষ্ট্ৰিম_মান=নিয়ন্ত্রণ_মান.makefile('rwb');json.loads(ষ্ট্ৰিম_মান.readline());ষ্ট্ৰিম_মান.write(b'{"execute":"qmp_capabilities"}\n');ষ্ট্ৰিম_মান.flush()
                     while 'return' not in json.loads(ষ্ট্ৰিম_মান.readline()):pass
-                    ই_মেইল_কৰক((('poweroff' if 인수.poweroff_only else উপনাম_মান['poweroff'])+'\n').encode())
+                    ই_মেইল_কৰক((('poweroff' if তৰ্কসমূহ.poweroff_only else উপনাম_মান['poweroff'])+'\n').encode())
                     while True:
                         ইভেণ্ট=json.loads(ষ্ট্ৰিম_মান.readline())
                         if ইভেণ্ট.get('event')=='SHUTDOWN':break
@@ -131,7 +131,7 @@ def সঞ্চালন():
                     assert প্ৰক্ৰিয়া_মান.wait(timeout=15)==0
                     ৰিপ_ৰ্ট_মান['shutdown']=ইভেণ্ট;ৰিপ_ৰ্ট_মান['checks'].append('guest poweroff causes QEMU SHUTDOWN and clean process exit')
                 ৰিপ_ৰ্ট_মান['network_trace']=ব্ৰীজ_মান.ট্ৰেচ_লগ
-                assert 인수.poweroff_only or any(প্রবিষ্ট_মান['protocol']==1 and প্রবিষ্ট_মান['direction']=='from_guest' for প্রবিষ্ট_মান in ব্ৰীজ_মান.ট্ৰেচ_লগ)
+                assert তৰ্কসমূহ.poweroff_only or any(প্রবিষ্ট_মান['protocol']==1 and প্রবিষ্ট_মান['direction']=='from_guest' for প্রবিষ্ট_মান in ব্ৰীজ_মান.ট্ৰেচ_লগ)
                 ৰিপ_ৰ্ট_মান['passed']=True
             finally:
                 if প্ৰক্ৰিয়া_মান.poll() is None:os.killpg(প্ৰক্ৰিয়া_মান.pid,signal.SIGTERM)

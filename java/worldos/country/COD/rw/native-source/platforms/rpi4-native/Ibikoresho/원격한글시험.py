@@ -88,7 +88,7 @@ def ihuriro():
             subprocess.check_call(['import','-display',환경['DISPLAY'],'-window',idirishya,str(결과자료/'remmina-korean.png')])
             누름값('F9','Return')
             기다리기(b'jkoros-native> ',Ofuseti_agaciro)
-            # nyakuri_amakurushingiro Remmina의 화면 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
+            # nyakuri_amakurushingiro Remmina의 Ikirahuri 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
             from PIL import Image
             igishushanyo_agaciro=Image.open(str(결과자료/'remmina-korean.png')).convert('RGB')
             umwanya_w_umutwe=None
@@ -103,7 +103,7 @@ def ihuriro():
                 while True:
                     subprocess.check_call(['import','-display',환경['DISPLAY'],'-window',idirishya,str(결과자료/Izina)])
                     bitimapu_ishusho=Image.open(str(결과자료/Izina)).convert('RGB')
-                    if all(bitimapu_ishusho.getpixel(위치)==빛 for 위치,빛 in 점들):return
+                    if all(bitimapu_ishusho.getpixel(umwanya)==빛 for umwanya,빛 in 점들):return
                     assert time.monotonic()<마감,'Remmina framebuffer did not settle: '+Izina
                     time.sleep(.1)
             화상기다리기('remmina-resize-cursor.png',[

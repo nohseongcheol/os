@@ -34,7 +34,7 @@ static int 서술자(unsigned aithnichear_VALUE,int*tomhas){
 }
 static void 속성들(void){unsigned nì_COUNT=절반값();for(unsigned 순번=0;순번<nì_COUNT&&!잘못됨;순번++){절반값();unsigned atharraich_am_meud=가득참();TAKE_VALUE(atharraich_am_meud);}}
 static int 해석하기(void){
-    if(가득참()!=0xcafebabe)return -1;unsigned mion_aoiseach_tionndadh=절반값(),판번호=절반값();if(mion_aoiseach_tionndadh||판번호<45||판번호>52)return -1;
+    if(가득참()!=0xcafebabe)return -1;unsigned mion_aoiseach_tionndadh=절반값(),Tionndadh=절반값();if(mion_aoiseach_tionndadh||Tionndadh<45||Tionndadh>52)return -1;
     상수모음=절반값();if(상수모음<1||상수모음>512)return -1;
     for(unsigned 순번=1;순번<상수모음&&!잘못됨;순번++){
         tagaichean_Liosta[순번]=baidht_dàta();switch(tagaichean_Liosta[순번]){
@@ -86,7 +86,7 @@ static void 호출(unsigned aithnichear_VALUE,int mas_fhìor_CALL){
         if(buidheann_atharraich_am_meud==메소드개수||!(메소드목록[buidheann_atharraich_am_meud].설정비트&8)){잘못됨=1;return;}
         if(tomhas)내보내기("P(");내보내기("m%u(",buidheann_atharraich_am_meud);for(int 순번=0;순번<nì_COUNT;순번++)내보내기(순번?",x[%d]":"x[%d]",순번);내보내기(tomhas?"));":" );");return;
     }
-    if((mas_fhìor_CALL&&UNICODE_VALUE(sealbhadair_nì,"java/io/PrintStream")&& (UNICODE_VALUE(Ainm,"print")||UNICODE_VALUE(Ainm,"println")))||(!mas_fhìor_CALL&&UNICODE_VALUE(sealbhadair_nì,"한국어/자체/출력"))){
+    if((mas_fhìor_CALL&&UNICODE_VALUE(sealbhadair_nì,"java/io/PrintStream")&& (UNICODE_VALUE(Ainm,"print")||UNICODE_VALUE(Ainm,"println")))||(!mas_fhìor_CALL&&UNICODE_VALUE(sealbhadair_nì,"한국어/자체/às_chur"))){
         if(UNICODE_VALUE(서술값,"(I)V")&&(UNICODE_VALUE(Ainm,"print")||UNICODE_VALUE(Ainm,"println")||UNICODE_VALUE(Ainm,"수쓰기"))){내보내기("jprint(x[0],1,%d);",UNICODE_VALUE(Ainm,"print")?0:1);return;}
         if(UNICODE_VALUE(서술값,"(Ljava/lang/String;)V")&&(UNICODE_VALUE(Ainm,"print")||UNICODE_VALUE(Ainm,"println")||UNICODE_VALUE(Ainm,"sgrìobh")||UNICODE_VALUE(Ainm,"sgrìobh_loidhne"))){내보내기("jprint(x[0],0,%d);",UNICODE_VALUE(Ainm,"print")||UNICODE_VALUE(Ainm,"sgrìobh")?0:1);return;}
         if(UNICODE_VALUE(서술값,"()V")&&UNICODE_VALUE(Ainm,"println")){내보내기("jprint((W)\"\",0,1);");return;}
@@ -186,3 +186,5 @@ const char *자바미리번역원문(const char*Ainm){
     if(초기값>=0)내보내기("m%d();",초기값);내보내기("m%d((W)a);return 0;}\n",cur_a_steach_puing);
     return 잘못됨?0:SMS;
 }
+
+extern __typeof__(자바미리번역원문) jaot_source __attribute__((alias("자바미리번역원문")));

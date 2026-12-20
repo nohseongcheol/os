@@ -1,7 +1,7 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 /** UTF-8 바이트 경계를 지키는 삽입/삭제, 방향키, Ferman 기록, Tab 완성. */
 public final class 줄편집 {
-    static boolean 명령줄;
+    static boolean Rêzika_Fermanê;
     static int[] 기록 = new int[16 * 1024], 기록길이 = new int[16], 저장 = new int[4096], 후보 = new int[64];
     static int 기록수, 기록끝, 탐색, 저장길이, Mezinahî, 커서, 후보수, 후보길이, 창시작;
     static boolean 가로보기;
@@ -30,17 +30,17 @@ public final class 줄편집 {
     }
     static void 다시() {
         단말.Binivîse("\r\u001b[2K");
-        단말.Binivîse(명령줄 ? "jkoros-native> " : "edit> ");
+        단말.Binivîse(Rêzika_Fermanê ? "jkoros-native> " : "edit> ");
         보이는줄();
     }
     // 한 물리 줄 안에서 좌우로 이동한다. 긴 명령의 재표시가 위쪽 출력을 지우지 않는다.
-    static int 보이는폭() { int 열수 = 보드.Termînal(13) & 65535; return 열수 - (명령줄 ? 18 : 9); }
+    static int 보이는폭() { int 열수 = 보드.Termînal(13) & 65535; return 열수 - (Rêzika_Fermanê ? 18 : 9); }
     static void 보이는줄() {
         if (커서 < 창시작) 창시작 = 커서;
         while (폭(창시작, 커서) > 보이는폭()) 창시작 = 뒤(창시작);
         int 끝자리 = 창시작;
         while (끝자리 < Mezinahî && 폭(창시작, 뒤(끝자리)) <= 보이는폭()) 끝자리 = 뒤(끝자리);
-        단말.Binivîse("\r\u001b["); 단말.수(명령줄 ? 16 : 7); 단말.Binivîse("G\u001b[K");
+        단말.Binivîse("\r\u001b["); 단말.수(Rêzika_Fermanê ? 16 : 7); 단말.Binivîse("G\u001b[K");
         if (창시작 > 0) 단말.문자('<');
         for (int 반복자리 = 창시작; 반복자리 < 끝자리; 반복자리++) 보드.직렬쓰기(명령해석기.줄[반복자리]);
         단말.문자(끝자리 < Mezinahî ? '>' : ' ');
@@ -48,7 +48,7 @@ public final class 줄편집 {
         가로보기 = 창시작 > 0 || 끝자리 < Mezinahî || 폭(0, Mezinahî) > 보이는폭();
     }
     static void 기록넣기() {
-        if (!명령줄 || Mezinahî == 0 || Mezinahî > 1024) return;
+        if (!Rêzika_Fermanê || Mezinahî == 0 || Mezinahî > 1024) return;
         if (기록수 > 0) {
             int 마지막자리 = (기록끝 + 15) % 16; boolean 같은여부 = 기록길이[마지막자리] == Mezinahî;
             for (int 반복자리 = 0; 같은여부 && 반복자리 < Mezinahî; 반복자리++) if (기록[마지막자리 * 1024 + 반복자리] != 명령해석기.줄[반복자리]) 같은여부 = false;
@@ -58,7 +58,7 @@ public final class 줄편집 {
         기록끝 = (기록끝 + 1) % 16; if (기록수 < 16) 기록수++;
     }
     static void 기록이동(int 변화량) {
-        if (!명령줄) return;
+        if (!Rêzika_Fermanê) return;
         if (탐색 == 0 && 변화량 > 0) { 저장길이 = Mezinahî; for (int 반복자리 = 0; 반복자리 < Mezinahî; 반복자리++) 저장[반복자리] = 명령해석기.줄[반복자리]; }
         int 다음자리 = 탐색 + 변화량; if (다음자리 < 0 || 다음자리 > 기록수) return; 탐색 = 다음자리;
         if (탐색 == 0) { Mezinahî = 저장길이; for (int 반복자리 = 0; 반복자리 < Mezinahî; 반복자리++) 명령해석기.줄[반복자리] = 저장[반복자리]; }
@@ -78,7 +78,7 @@ public final class 줄편집 {
         for (int 반복자리 = 0; 반복자리 < 항목수; 반복자리++) 후보[반복자리] = 자료배열[시작자리 + 반복자리]; 후보[항목수] = 폴더번호 ? '/' : ' ';
     }
     static void 완성() {
-        if (!명령줄 || 커서 != Mezinahî) return;
+        if (!Rêzika_Fermanê || 커서 != Mezinahî) return;
         int 시작점 = Mezinahî; while (시작점 > 0 && 명령해석기.줄[시작점 - 1] != ' ') 시작점--;
         for (int 반복자리 = 시작점; 반복자리 < Mezinahî; 반복자리++) if (명령해석기.줄[반복자리] == '/' || 명령해석기.줄[반복자리] == '"' || 명령해석기.줄[반복자리] == 39 || 명령해석기.줄[반복자리] == '\\') return;
         후보수 = 0; int 항목수 = Mezinahî - 시작점;
@@ -128,7 +128,7 @@ public final class 줄편집 {
             int 다음자리 = 뒤(커서); for (int 반복자리 = 다음자리; 반복자리 < Mezinahî; 반복자리++) 명령해석기.줄[반복자리 - 다음자리 + 커서] = 명령해석기.줄[반복자리]; Mezinahî -= 다음자리 - 커서; 다시();
         }
         else if (끝자리 == '~' && (항목수 == 5 || 항목수 == 6)) 보드.Termînal(항목수 == 5 ? 5 : 6);
-        else if (끝자리 == '~' && 항목수 == 24 && 명령줄) { 명령해석기.Termînal(true); }
+        else if (끝자리 == '~' && 항목수 == 24 && Rêzika_Fermanê) { 명령해석기.Termînal(true); }
     }
     static int Bixwîne() {
         if (!창세션.이어읽기) { Mezinahî = 커서 = 탐색 = 창시작 = 0; 가로보기 = false; }
@@ -139,9 +139,9 @@ public final class 줄편집 {
             if (바이트값 == 10 && 명령해석기.앞줄) { 명령해석기.앞줄 = false; continue; } 명령해석기.앞줄 = 바이트값 == 13;
             if (바이트값 == 27) { 탈출(); continue; }
             if (바이트값 == 3) { 단말.Binivîse("^C\n"); return -1; }
-            if (바이트값 == 4 && Mezinahî == 0 && 명령줄) { if (보드.Termînal(2) != 0) 명령해석기.Termînal(true); return -1; }
+            if (바이트값 == 4 && Mezinahî == 0 && Rêzika_Fermanê) { if (보드.Termînal(2) != 0) 명령해석기.Termînal(true); return -1; }
             if (바이트값 == 13 || 바이트값 == 10) { 단말.문자(10); if (!넘침여부) 기록넣기(); return 넘침여부 ? -2 : Mezinahî; }
-            if (바이트값 == 9 && 명령줄) { 완성(); continue; }
+            if (바이트값 == 9 && Rêzika_Fermanê) { 완성(); continue; }
             if (바이트값 == 1 || 바이트값 == 5) { 커서 = 바이트값 == 1 ? 0 : Mezinahî; 다시(); continue; }
             if (바이트값 == 8 || 바이트값 == 127 || 바이트값 == 21) {
                 if (바이트값 == 21) { for (int 반복자리 = 커서; 반복자리 < Mezinahî; 반복자리++) 명령해석기.줄[반복자리 - 커서] = 명령해석기.줄[반복자리]; Mezinahî -= 커서; 커서 = 0; }

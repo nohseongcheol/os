@@ -32,9 +32,9 @@ def هلائڻ():
         def اي_ميل(ڪوائف, 확인표시=b'jkoros-native> '):
             عمل_a7054519.stdin.write(ڪوائف); عمل_a7054519.stdin.flush(); return 수신하기(확인표시)
         def شيل(لڪير, *예상결과):
-            결과=اي_ميل(لڪير.encode()+b'\n')
-            for قدر in 예상결과: assert قدر in 결과, (لڪير,قدر,결과)
-            return 결과
+            نتيجو=اي_ميل(لڪير.encode()+b'\n')
+            for قدر in 예상결과: assert قدر in نتيجو, (لڪير,قدر,نتيجو)
+            return نتيجو
         def فائل(نالو):
             متن=شيل('hex '+نالو,'HEX BEGIN','HEX END'); 찾은결과=re.search(r'HEX BEGIN (\d+)\n(.*?)HEX END',متن,re.S)
             ڪوائف=bytes.fromhex(''.join(찾은결과.group(2).split())); assert len(ڪوائف)==int(찾은결과.group(1)); return ڪوائف
@@ -72,20 +72,20 @@ def هلائڻ():
             شيل('echo recovered | wc -c','10\n')
             شيل("python -c 'import jkoros; print(jkoros.read("+'"/작업/ائپ_f5044b9b.txt"'+"))'",'456','exit 0')
             شيل('cd /; javac Hello.java','Compiled:','exit 0')
-            شيل('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in فائل('/작업/자바.txt')
+            شيل('java Hello > /작업/جاوا.txt'); assert '안녕하세요'.encode() in فائل('/작업/جاوا.txt')
             شيل('cd 작업; echo "echo script > 실행결과" > حڪم.sh; echo "false || echo recovered >> 실행결과" >> حڪم.sh; sh حڪم.sh')
             assert فائل('실행결과')==b'script\nrecovered\n'
             شيل('rm 실행결과; echo "exit 7" > خارج_ڪريو_ائپ.sh; sh خارج_ڪريو_ائپ.sh; echo $?','7\n')
-            شيل('rm خارج_ڪريو_ائپ.sh حڪم.sh ائپ_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            شيل('rm خارج_ڪريو_ائپ.sh حڪم.sh ائپ_f5044b9b.txt جاوا.txt 인사.txt; cd /; rmdir 작업')
             ڪارگر_رپورٽ['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             شيل('echo history-proof','history-proof')
-            결과=اي_ميل(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert 결과.count('history-proof')>=2, 결과
+            نتيجو=اي_ميل(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert نتيجو.count('history-proof')>=2, نتيجو
             اي_ميل(b'echo eraseX\x7f\n',b'\r\nerase\r\njkoros-native> ')
-            결과=اي_ميل(b'echo ac\x1b[Db\n',b'\r\nabc\r\njkoros-native> '); assert '\nabc\n' in 결과, 결과
-            결과=اي_ميل(b'ec\tcomplete\n',b'\r\ncomplete\r\njkoros-native> '); assert '\ncomplete\n' in 결과,결과
-            결과=اي_ميل('echo 한글X'.encode()+b'\x7f\n', '\r\n한글\r\njkoros-native> '.encode()); assert '\n한글\n' in 결과,결과
+            نتيجو=اي_ميل(b'echo ac\x1b[Db\n',b'\r\nabc\r\njkoros-native> '); assert '\nabc\n' in نتيجو, نتيجو
+            نتيجو=اي_ميل(b'ec\tcomplete\n',b'\r\ncomplete\r\njkoros-native> '); assert '\ncomplete\n' in نتيجو,نتيجو
+            نتيجو=اي_ميل('echo 한글X'.encode()+b'\x7f\n', '\r\n한글\r\njkoros-native> '.encode()); assert '\n한글\n' in نتيجو,نتيجو
             긴글='한글'*50
-            결과=اي_ميل(('echo '+긴글+'X').encode()+b'\x7f\x01\x05\n', ('\r\n'+긴글+'\r\njkoros-native> ').encode()); assert '\n'+긴글+'\n' in 결과
+            نتيجو=اي_ميل(('echo '+긴글+'X').encode()+b'\x7f\x01\x05\n', ('\r\n'+긴글+'\r\njkoros-native> ').encode()); assert '\n'+긴글+'\n' in نتيجو
             شيل('terminal','TERMINAL READY')
             شيل('clear')
             شيل('echo "한글 터미널 ABC xyz 012 😀"','한글 터미널 ABC xyz 012 😀')
@@ -117,7 +117,7 @@ def هلائڻ():
                     for 순번 in range(27): شيل('echo scroll-'+str(순번),'scroll-'+str(순번))
                     اي_ميل(b'\x1b[5~\x1b[6~\n')
                     호출('screendump',{'filename':str(출력결과/'terminal-scroll.png'),'format':'png'})
-                    결과=اي_ميل(b'\x1b[24~\n',b'jkoros-native> '); assert 'TERMINAL CLOSED' in 결과,결과
+                    نتيجو=اي_ميل(b'\x1b[24~\n',b'jkoros-native> '); assert 'TERMINAL CLOSED' in نتيجو,نتيجو
                     شيل('rm visible.txt')
                     호출('quit')
             عمل_a7054519.wait(timeout=5)

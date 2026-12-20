@@ -96,8 +96,8 @@ def 창크기시험(너비, 높이, 결과경로):
         원격.sendall(b'\0\0\0\0'+struct.pack('>BBBBHHHBBB3x', 32, 24, 0, 1, 255, 255, 255, 16, 8, 0))
         원격.sendall(struct.pack('>BBHii', 2, 0, 2, 0, -239))
         화소확인((너비-1, 높이-1), (24, 32, 48))
-        def 숨고르기(초=.25):
-            끝=time.monotonic()+초
+        def 숨고르기(Isekunde=.25):
+            끝=time.monotonic()+Isekunde
             while time.monotonic()<끝:
                 for 사건,_ in 선택기.select(.02):
                     자료=사건.fileobj.read(65536)

@@ -82,7 +82,7 @@ static struct {
     unsigned char 받기[Loop_COUNT][Puffer_d_Gréisst_veränneren];
     unsigned char mailen[Loop_COUNT][Puffer_d_Gréisst_veränneren];
     uint16_t 소비, 생산;
-    int 물리주소, Préparéieren, 속도;
+    int 물리주소, Préparéieren, Vitesse;
     uint32_t 집계[5];
     uintptr_t verifizéieren_Weider_Element;
 } verkabelt_VALUE __attribute__((aligned(64)));
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *Mobil_VALUE) {
         물리읽기(BRGPHY_MII_BMSR);
         int Status_VALUE = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned Method_MODE = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = Method_MODE == 7 ? 1000 : Method_MODE == 5 ? 100 : Method_MODE == 2 ? 10 : 0;
-        verkabelt_VALUE.속도 = Status_VALUE >= 0 && (Status_VALUE & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (verkabelt_VALUE.속도) {
+        int Vitesse = Method_MODE == 7 ? 1000 : Method_MODE == 5 ? 100 : Method_MODE == 2 ? 10 : 0;
+        verkabelt_VALUE.Vitesse = Status_VALUE >= 0 && (Status_VALUE & BRGPHY_BMSR_LINK) ? Vitesse : 0;
+        if (verkabelt_VALUE.Vitesse) {
             uint32_t Astellungen = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             Astellungen &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = Astellungen | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             Astellungen = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = Astellungen | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = Astellungen | (Vitesse == 1000 ? GENET_UMAC_CMD_SPEED_1000 : Vitesse == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(Mobil_VALUE)) netif_set_link_up(Mobil_VALUE);
         } else if (netif_is_link_up(Mobil_VALUE)) netif_set_link_down(Mobil_VALUE);
     }
@@ -268,5 +268,5 @@ void 유선망살피기(struct netif *Mobil_VALUE) {
     }
 }
 uint32_t 유선망집계(unsigned Agab_VALUE) {
-    return Agab_VALUE < 5 ? verkabelt_VALUE.집계[Agab_VALUE] : Agab_VALUE == 5 ? verkabelt_VALUE.속도 : Agab_VALUE == 6 ? verkabelt_VALUE.Préparéieren : 0;
+    return Agab_VALUE < 5 ? verkabelt_VALUE.집계[Agab_VALUE] : Agab_VALUE == 5 ? verkabelt_VALUE.Vitesse : Agab_VALUE == 6 ? verkabelt_VALUE.Préparéieren : 0;
 }

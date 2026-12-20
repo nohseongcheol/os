@@ -9,8 +9,8 @@ extern int 자바그림범위(int,int,int,int),자바그림범위값(int),자바
 uintptr_t 보드표시화소읽기(uintptr_t 가로,uintptr_t Vertical_càrrec){
     return 화소들&&가로<화면너비&&Vertical_càrrec<화면높이?화소들[Vertical_càrrec*화면줄낱말수+가로]:0;
 }
-void 보드표시화소쓰기(uintptr_t 가로,uintptr_t Vertical_càrrec,uintptr_t 색){
-    if(화소들&&가로<화면너비&&Vertical_càrrec<화면높이)화소들[Vertical_càrrec*화면줄낱말수+가로]=(uint32_t)색;
+void 보드표시화소쓰기(uintptr_t 가로,uintptr_t Vertical_càrrec,uintptr_t color){
+    if(화소들&&가로<화면너비&&Vertical_càrrec<화면높이)화소들[Vertical_càrrec*화면줄낱말수+가로]=(uint32_t)color;
 }
 void Tauler_Prepara_dibuix(volatile uint32_t *dades,unsigned 폭,unsigned durada_VALOR,unsigned interlineat_VALOR){
     화소들=dades;화면너비=폭;화면높이=durada_VALOR;화면줄낱말수=interlineat_VALOR/4;자바그림준비((int)폭,(int)durada_VALOR);
@@ -25,6 +25,10 @@ int 보드그림범위(int *가로,int *Vertical_càrrec,int *폭,int *durada_VA
 }
 int Tauler_Inici_dibuix(int 가로,int Vertical_càrrec,int 폭,int durada_VALOR){return 자바그림시작(가로,Vertical_càrrec,폭,durada_VALOR);}
 void Tauler_fi_dibuix(void){자바그림마침();}
-uintptr_t Tauler_píxel(uintptr_t 가로,uintptr_t Vertical_càrrec,uintptr_t 색){return (unsigned)자바그림화소((int)가로,(int)Vertical_càrrec,(int)색);}
-void 보드사각그림(int 가로,int Vertical_càrrec,int 폭,int durada_VALOR,uint32_t 색){자바사각그림(가로,Vertical_càrrec,폭,durada_VALOR,(int)색);}
+uintptr_t Tauler_píxel(uintptr_t 가로,uintptr_t Vertical_càrrec,uintptr_t color){return (unsigned)자바그림화소((int)가로,(int)Vertical_càrrec,(int)color);}
+void 보드사각그림(int 가로,int Vertical_càrrec,int 폭,int durada_VALOR,uint32_t color){자바사각그림(가로,Vertical_càrrec,폭,durada_VALOR,(int)color);}
 void Tauler_punter(int 가로,int Vertical_càrrec,unsigned forma_VALOR){자바포인터(가로,Vertical_càrrec,(int)forma_VALOR);}
+
+extern __typeof__(Tauler_píxel) board_pixel __attribute__((alias("Tauler_píxel")));
+extern __typeof__(보드표시화소쓰기) board_framebuffer_write __attribute__((alias("보드표시화소쓰기")));
+extern __typeof__(보드표시화소읽기) board_framebuffer_read __attribute__((alias("보드표시화소읽기")));

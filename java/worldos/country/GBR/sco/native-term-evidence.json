@@ -38,5 +38,414 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Settins",
+      "오류": "Mistak",
+      "파일": "Eemage",
+      "도구": "Tuilkist",
+      "값": "Value",
+      "기호": "seembol",
+      "길이": "lenth",
+      "넷째": "fourt",
+      "높이": "hicht",
+      "다섯째": "fift",
+      "둘": "twa",
+      "둘째": "second",
+      "목록": "leet",
+      "비트": "bit",
+      "색": "colour",
+      "설명": "Descreeption",
+      "셋째": "third",
+      "암호": "Trystwird",
+      "언어": "Leid",
+      "예제": "ensaumple",
+      "오른쪽": "richt",
+      "왼쪽": "left",
+      "이름": "name",
+      "첫째": "first",
+      "초": "seicont",
+      "파일명": "File_name",
+      "판번호": "Version",
+      "하나": "ane",
+      "결과": "ootcome",
+      "나라": "kintry",
+      "단어": "wird",
+      "동작": "action",
+      "뜻": "meanin",
+      "수": "nummer",
+      "시간": "tid",
+      "test_낱말": "test_wird",
+      "test_언어": "test_Leid",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Value",
+      "mw/redirect-value"
+    ],
+    "결과": [
+      "ootcome",
+      "plm/31732838/sco-000"
+    ],
+    "기호": [
+      "seembol",
+      "wikt/symbol"
+    ],
+    "길이": [
+      "lenth",
+      "wikt/length"
+    ],
+    "나라": [
+      "kintry",
+      "wikt-native/Scots"
+    ],
+    "넷째": [
+      "fourt",
+      "wikt/fourth",
+      {
+        "entry_language": "Scots",
+        "form": "ferthe",
+        "language": "enm",
+        "relation": "inherited"
+      }
+    ],
+    "높이": [
+      "hicht",
+      "wd/P2048"
+    ],
+    "다섯째": [
+      "fift",
+      "wikt/fifth",
+      {
+        "entry_language": "Scots",
+        "form": "fifthe",
+        "language": "enm",
+        "relation": "inherited"
+      }
+    ],
+    "단어": [
+      "wird",
+      "plm/27961480/sco-000",
+      {
+        "entry_language_code": "sco",
+        "form": "word",
+        "language": "gmw-msc",
+        "relation": "inherited"
+      }
+    ],
+    "도구": [
+      "Tuilkist",
+      "mw/toolbox"
+    ],
+    "동작": [
+      "action",
+      "wikt-native/Scots",
+      {
+        "entry_language": "Scots",
+        "form": "accioun",
+        "language": "enm",
+        "relation": "inherited"
+      }
+    ],
+    "둘": [
+      "twa",
+      "wikt/two",
+      {
+        "entry_language": "Scots",
+        "form": "twa",
+        "language": "enm",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "second",
+      "wikt/second",
+      {
+        "entry_language": "Scots",
+        "form": "secunde",
+        "language": "enm",
+        "relation": "inherited"
+      }
+    ],
+    "뜻": [
+      "meanin",
+      "wikt-native/Scots"
+    ],
+    "목록": [
+      "leet",
+      "wikt/list",
+      {
+        "entry_language_code": "sco",
+        "form": "hlēt",
+        "language": "ang",
+        "relation": "derived"
+      }
+    ],
+    "비트": [
+      "bit",
+      "wd/Q8805"
+    ],
+    "색": [
+      "colour",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "Descreeption",
+      "mw/listfiles_description"
+    ],
+    "셋째": [
+      "third",
+      "wikt/third",
+      {
+        "entry_language": "Scots",
+        "form": "thirde",
+        "language": "enm",
+        "relation": "inherited"
+      }
+    ],
+    "수": [
+      "nummer",
+      "plm/37301377/sco-000",
+      {
+        "entry_language_code": "sco",
+        "form": "nowmer",
+        "language": "gmw-msc",
+        "relation": "inherited"
+      }
+    ],
+    "시간": [
+      "tid",
+      "plm/28534963/sco-000"
+    ],
+    "암호": [
+      "Trystwird",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Leid",
+      "mw/pagelang-language"
+    ],
+    "예제": [
+      "ensaumple",
+      "wikt/example",
+      {
+        "entry_language": "Scots",
+        "form": "-",
+        "language": "xno",
+        "relation": "derived"
+      }
+    ],
+    "오른쪽": [
+      "richt",
+      "panlex/207/sco-000/199",
+      {
+        "entry_language_code": "sco",
+        "form": "riȝt",
+        "language": "enm",
+        "relation": "inherited"
+      }
+    ],
+    "왼쪽": [
+      "left",
+      "panlex/207/sco-000/200"
+    ],
+    "이름": [
+      "name",
+      "wikt/name"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "first",
+      "wikt/first",
+      {
+        "entry_language": "Scots",
+        "form": "first",
+        "language": "enm",
+        "relation": "inherited"
+      }
+    ],
+    "초": [
+      "seicont",
+      "wd/Q11574"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "File name",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "판번호": [
+      "Version",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "ane",
+      "wikt/one",
+      {
+        "entry_language": "Scots",
+        "form": "an",
+        "language": "enm-nor",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt/symbol": {
+      "url": "https://en.wiktionary.org/wiki/symbol#English"
+    },
+    "wikt/length": {
+      "url": "https://en.wiktionary.org/wiki/length#English"
+    },
+    "wikt-native/Scots/kintry": {
+      "url": "https://en.wiktionary.org/wiki/kintry#Scots",
+      "language": "sco"
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "wikt-native/Scots/action": {
+      "url": "https://en.wiktionary.org/wiki/action#Scots",
+      "language": "sco"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "wikt-native/Scots/meanin": {
+      "url": "https://en.wiktionary.org/wiki/meanin#Scots",
+      "language": "sco"
+    },
+    "wikt/list": {
+      "url": "https://en.wiktionary.org/wiki/list#English"
+    },
+    "wd/Q8805": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q8805.json",
+      "revision": 2576960840
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "wikt/example": {
+      "url": "https://en.wiktionary.org/wiki/example#English"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_wird",
+      "subject_role": "단어",
+      "attestation": [
+        "wird",
+        "plm/27961480/sco-000",
+        {
+          "entry_language_code": "sco",
+          "form": "word",
+          "language": "gmw-msc",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "plm": {
+          "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+          "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Leid",
+      "subject_role": "언어",
+      "attestation": [
+        "Leid",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

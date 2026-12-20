@@ -13,16 +13,16 @@ public final class 명령해석기 {
         return 길이 == 이름.length() || 입력[이름.length()] == ' ';
     }
 
-    static void 도움말() {
+    static void ܥܘܕܪܢܐ() {
         문자단말.쓰기("help | info | mem | alloc | free N | echo TEXT | clear | test | halt\n");
         문자단말.쓰기("apps | run NAME [ARGS] | net\n");
         문자단말.쓰기("ls | cat FILE | edit FILE | rm FILE | javac FILE.java | java CLASS [ARGS]\n");
-        문자단말.쓰기("sync (연결된 JKSTORE1 저장 장치에 파일 보존)\n");
+        문자단말.쓰기("sync (연결된 JKSTORE1 ܐܚܕ 장치에 파일 보존)\n");
     }
 
     static void 처리() {
         if (길이 == 0) return;
-        if (명령("help")) 도움말();
+        if (명령("help")) ܥܘܕܪܢܐ();
         else if (명령("sync")) {
             int 결과 = 파일보존.동기화();
             문자단말.쓰기("Sync: "); 문자단말.수쓰기(결과); 문자단말.문자(10);
@@ -44,7 +44,7 @@ public final class 명령해석기 {
             문자단말.쓰기("JKOROS: Java AOT / x86 32-bit / embedded subset JVM / polling kernel\n");
         } else if (명령("mem")) {
             문자단말.쓰기("위쪽 기억 공간(KiB): "); 문자단말.수쓰기(기억공간.위쪽기억크기());
-            문자단말.쓰기("\n배열 동적 기억 공간(바이트): "); 문자단말.수쓰기(장치.배열사용량());
+            문자단말.쓰기("\n배열 동적 기억 공간(ܒܐܝܬ): "); 문자단말.수쓰기(장치.배열사용량());
             문자단말.쓰기(" / 262144\n작업 공간 구역: "); 문자단말.수쓰기(기억공간.사용개수());
             문자단말.쓰기(" / 8 (각 4096바이트)\n");
         } else if (명령("alloc")) {
@@ -88,7 +88,7 @@ public final class 명령해석기 {
     }
 
     static void 시작() {
-        도움말();
+        ܥܘܕܪܢܐ();
         문자단말.쓰기("READY\njkoros> ");
         while (true) {
             int 값 = 문자단말.직렬읽기();

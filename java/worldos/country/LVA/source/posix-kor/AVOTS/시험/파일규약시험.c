@@ -8,9 +8,9 @@ static void 검사(int nosacījums, int Līniju) {
     검사항목수++;
     if (!nosacījums) {
         puts("POSIX CHECK FAILED");
-        char cipars_VALUE[12]; int 길이 = 0;
-        do { cipars_VALUE[길이++] = '0' + Līniju % 10; Līniju /= 10; } while (Līniju);
-        while (길이) putchar(cipars_VALUE[--길이]);
+        char cipars_VALUE[12]; int garums = 0;
+        do { cipars_VALUE[garums++] = '0' + Līniju % 10; Līniju /= 10; } while (Līniju);
+        while (garums) putchar(cipars_VALUE[--garums]);
         putchar('\n'); _exit(1);
     }
 }

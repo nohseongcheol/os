@@ -4,6 +4,6 @@ package ไทย.เอง;
 /** 한국어로 การประกาศ·던지기·잡기를 할 หมายเลข 있는 산술예외. */
 public class 산술예외 extends java.lang.ArithmeticException {
     public 산술예외() { super(); }
-    public 산술예외(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public 산술예외(String คําอธิบาย) { super(คําอธิบาย); }
+    public String คําอธิบาย() { return getMessage(); }
 }

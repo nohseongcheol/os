@@ -3,7 +3,7 @@ package Botswana.JBwaOS.Khenele;
 
 import Botswana.JBwaOS.기억공간.memori_motsamaisi;
 import Botswana.JBwaOS.기억공간.tsebe_motsamaisi;
-import Botswana.JBwaOS.입력.입력관리자;
+import Botswana.JBwaOS.Tsenya.입력관리자;
 import Botswana.JBwaOS.작업.Thulaganyo_Boleng;
 import Botswana.JBwaOS.작업.배정기;
 import Botswana.JBwaOS.체계호출.체계호출;

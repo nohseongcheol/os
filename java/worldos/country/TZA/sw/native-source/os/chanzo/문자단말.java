@@ -2,7 +2,7 @@
 /** COM1 직렬 출력과 VGA 80x25 문자 화면. 한글은 직렬 단말에 UTF-8로 출력한다. */
 public final class 문자단말 {
     static int Sloti_ingizo = 0;
-    static int 색 = 7;
+    static int rangi = 7;
 
     static void Andaa() {
         kifaa_thamani.입출력바이트쓰기(0x3f9, 0);
@@ -24,7 +24,7 @@ public final class 문자단말 {
     static void futa_ingizo() {
         for (int kielezo = 0; kielezo < 2000; kielezo++) {
             kifaa_thamani.andika_kumbukumbu(0xb8000 + kielezo * 2, 32);
-            kifaa_thamani.andika_kumbukumbu(0xb8001 + kielezo * 2, 색);
+            kifaa_thamani.andika_kumbukumbu(0xb8001 + kielezo * 2, rangi);
         }
         Sloti_ingizo = 0;
         kielekezi_thamani();
@@ -48,7 +48,7 @@ public final class 문자단말 {
             }
         } else {
             kifaa_thamani.andika_kumbukumbu(0xb8000 + Sloti_ingizo * 2, thamani < 128 ? thamani : '?');
-            kifaa_thamani.andika_kumbukumbu(0xb8001 + Sloti_ingizo * 2, 색);
+            kifaa_thamani.andika_kumbukumbu(0xb8001 + Sloti_ingizo * 2, rangi);
             Sloti_ingizo++;
         }
         if (Sloti_ingizo >= 2000) {
@@ -56,7 +56,7 @@ public final class 문자단말 {
                 kifaa_thamani.andika_kumbukumbu(0xb8000 + kielezo, kifaa_thamani.기억읽기(0xb80a0 + kielezo));
             for (int kielezo = 1920; kielezo < 2000; kielezo++) {
                 kifaa_thamani.andika_kumbukumbu(0xb8000 + kielezo * 2, 32);
-                kifaa_thamani.andika_kumbukumbu(0xb8001 + kielezo * 2, 색);
+                kifaa_thamani.andika_kumbukumbu(0xb8001 + kielezo * 2, rangi);
             }
             Sloti_ingizo = 1920;
         }

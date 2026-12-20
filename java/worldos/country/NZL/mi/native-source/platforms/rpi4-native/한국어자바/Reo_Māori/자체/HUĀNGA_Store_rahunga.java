@@ -4,6 +4,6 @@ package Reo_Māori.자체;
 /** 한국어로 선언·던지기·잡기를 할 수 있는 HUĀNGA_Store_rahunga. */
 public class HUĀNGA_Store_rahunga extends java.lang.ArrayStoreException {
     public HUĀNGA_Store_rahunga() { super(); }
-    public HUĀNGA_Store_rahunga(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public HUĀNGA_Store_rahunga(String Whakaaturanga) { super(Whakaaturanga); }
+    public String Whakaaturanga() { return getMessage(); }
 }

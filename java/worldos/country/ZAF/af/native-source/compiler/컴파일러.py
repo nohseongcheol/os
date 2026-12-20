@@ -27,7 +27,7 @@ class 자료읽기:
         자신.Posisie += lengte_VALUE
         return maatreël
 
-    def 수(자신, formaat_VALUE):
+    def aantal(자신, formaat_VALUE):
         return struct.unpack('>' + formaat_VALUE, 자신.Lees(struct.calcsize('>' + formaat_VALUE)))[0]
 
 
@@ -41,36 +41,36 @@ class Klas_VALUE:
     def __init__(자신, Pad):
         자신.Pad = Pad
         Leser_VALUE = 자료읽기(Pad.read_bytes())
-        if Leser_VALUE.수('I') != 0xcafebabe:
+        if Leser_VALUE.aantal('I') != 0xcafebabe:
             raise 컴파일오류('Java Klas_VALUE 표식이 아님')
         Leser_VALUE.Lees(4)
-        item_COUNT = Leser_VALUE.수('H')
+        item_COUNT = Leser_VALUE.aantal('H')
         자신.konstante_VALUE = [None] * item_COUNT
         INDEX = 1
         while INDEX < item_COUNT:
-            종류 = Leser_VALUE.수('B')
+            종류 = Leser_VALUE.aantal('B')
             if 종류 == 1:
-                VALUE = 수정유티에프해독(Leser_VALUE.Lees(Leser_VALUE.수('H')))
+                VALUE = 수정유티에프해독(Leser_VALUE.Lees(Leser_VALUE.aantal('H')))
             elif 종류 == 3:
-                VALUE = Leser_VALUE.수('i')
+                VALUE = Leser_VALUE.aantal('i')
             elif 종류 == 4:
                 VALUE = Leser_VALUE.Lees(4)
             elif 종류 in (5, 6):
                 VALUE = Leser_VALUE.Lees(8)
             elif 종류 in (7, 8, 16):
-                VALUE = Leser_VALUE.수('H')
+                VALUE = Leser_VALUE.aantal('H')
             elif 종류 in (9, 10, 11, 12, 18):
-                VALUE = (Leser_VALUE.수('H'), Leser_VALUE.수('H'))
+                VALUE = (Leser_VALUE.aantal('H'), Leser_VALUE.aantal('H'))
             elif 종류 == 15:
-                VALUE = (Leser_VALUE.수('B'), Leser_VALUE.수('H'))
+                VALUE = (Leser_VALUE.aantal('B'), Leser_VALUE.aantal('H'))
             else:
                 raise 컴파일오류('지원하지 않는 konstante_VALUE 종류: {}'.format(종류))
             자신.konstante_VALUE[INDEX] = (종류, VALUE)
             INDEX += 2 if 종류 in (5, 6) else 1
-        자신.toegang_inskrywing = Leser_VALUE.수('H')
-        자신.Naam = 자신.Klas_naam(Leser_VALUE.수('H'))
-        부모 = Leser_VALUE.수('H')
-        if 자신.Klas_naam(부모) != 'java/lang/Object' or Leser_VALUE.수('H') != 0:
+        자신.toegang_inskrywing = Leser_VALUE.aantal('H')
+        자신.Naam = 자신.Klas_naam(Leser_VALUE.aantal('H'))
+        부모 = Leser_VALUE.aantal('H')
+        if 자신.Klas_naam(부모) != 'java/lang/Object' or Leser_VALUE.aantal('H') != 0:
             raise 컴파일오류(자신.Naam + ': 상속 및 인터페이스는 아직 지원하지 않음')
         자신.veld_VALUE = 자신.멤버읽기(Leser_VALUE)
         자신.funksie_VALUE = 자신.멤버읽기(Leser_VALUE)
@@ -91,17 +91,17 @@ class Klas_VALUE:
 
     def 속성읽기(자신, Leser_VALUE):
         maatreël = {}
-        for _ in range(Leser_VALUE.수('H')):
-            Naam = 자신.문자(Leser_VALUE.수('H'))
-            maatreël[Naam] = Leser_VALUE.Lees(Leser_VALUE.수('I'))
+        for _ in range(Leser_VALUE.aantal('H')):
+            Naam = 자신.문자(Leser_VALUE.aantal('H'))
+            maatreël[Naam] = Leser_VALUE.Lees(Leser_VALUE.aantal('I'))
         return maatreël
 
     def 멤버읽기(자신, Leser_VALUE):
         maatreël = []
-        for _ in range(Leser_VALUE.수('H')):
-            toegang_inskrywing = Leser_VALUE.수('H')
-            Naam = 자신.문자(Leser_VALUE.수('H'))
-            formaat_VALUE = 자신.문자(Leser_VALUE.수('H'))
+        for _ in range(Leser_VALUE.aantal('H')):
+            toegang_inskrywing = Leser_VALUE.aantal('H')
+            Naam = 자신.문자(Leser_VALUE.aantal('H'))
+            formaat_VALUE = 자신.문자(Leser_VALUE.aantal('H'))
             maatreël.append((toegang_inskrywing, Naam, formaat_VALUE, 자신.속성읽기(Leser_VALUE)))
         return maatreël
 
@@ -143,7 +143,7 @@ def uitvoer_bevel(인수=None):
     ontleder_48ee4b1b.add_argument('--bundle-runtime', help='uitvoer_bevel 파일과 함께 제공할 같은 CPU/OS용 JDK/JRE 디렉터리')
     ontleder_48ee4b1b.add_argument('--cc', default='cc', help='OpenJDK program_oopmaker/bron_boom 빌드의 C 컴파일러')
     ontleder_48ee4b1b.add_argument('--cxx', help='openjdk-build의 C++ 컴파일러')
-    ontleder_48ee4b1b.add_argument('--jobs', type=int, default=2, help='openjdk-build의 bou_stelsel 작업 수')
+    ontleder_48ee4b1b.add_argument('--jobs', type=int, default=2, help='openjdk-build의 bou_stelsel 작업 aantal')
     ontleder_48ee4b1b.add_argument('--openjdk-target', help='공식 OpenJDK 교차 bou_stelsel teiken (예: aarch64-linux-gnu)')
     ontleder_48ee4b1b.add_argument('--sysroot', help='교차 bou_stelsel 대상의 libc/헤더/biblioteek 루트')
     ontleder_48ee4b1b.add_argument('--configure-arg', action='append', default=[], help='공식 configure에 전달할 옵션; --configure-arg=--옵션 formaat_VALUE')

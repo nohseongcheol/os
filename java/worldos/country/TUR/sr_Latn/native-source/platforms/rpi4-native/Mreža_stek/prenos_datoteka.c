@@ -177,3 +177,6 @@ void 파일전송살피기(void) {
     }
     if (응답전송량 == odgovor_promeniti_veličinu) { odgovor_promeniti_veličinu = 응답전송량 = 0; if (Napusti_program) prekinuti_vezu(); }
 }
+
+extern __typeof__(prenos_datoteka_kontrola) ftp_control __attribute__((alias("prenos_datoteka_kontrola")));
+extern __typeof__(파일전송살피기) ftp_poll __attribute__((alias("파일전송살피기")));

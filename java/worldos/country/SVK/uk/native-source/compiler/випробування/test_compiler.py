@@ -14,7 +14,7 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.Каталог_значення = Path(self.임시.name)
 
-    def компілювати_джерело(self, вихіднийКод, додавати_запис=None, 성공=True, мета='linux', 내보냄=None):
+    def компілювати_джерело(self, вихіднийКод, додавати_запис=None, успіх=True, мета='linux', 내보냄=None):
         шлях_список = []
         for Назва, Вміст_значення in dict({'випробування': вихіднийКод}, **(додавати_запис or {})).items():
             шлях = self.Каталог_значення / (Назва + '.java')
@@ -24,7 +24,7 @@ class 네이티브시험(unittest.TestCase):
         if 내보냄 is not None: команда += ['--export', 내보냄]
         результат = subprocess.run(команда + шлях_список,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if успіх:
             self.assertEqual(результат.returncode, 0, результат.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(результат.returncode, 0)
@@ -42,7 +42,7 @@ class 네이티브시험(unittest.TestCase):
                        [str(шлях) for шлях in self.Каталог_значення.glob('*.java')], check=True, timeout=30)
         기대 = subprocess.run(['java', '-cp', str(self.Каталог_значення), 'хост'], timeout=5).returncode
         фактично_дані = self.실행결과()
-        self.assertGreaterEqual(фактично_дані, 0, '신호로 종료됨 (샌드박스의 32비트 syscall 제한 여부 перевіряти)')
+        self.assertGreaterEqual(фактично_дані, 0, '신호로 종료됨 (샌드박스의 32비트 syscall Обмеження 여부 перевіряти)')
         self.assertEqual(фактично_дані, 기대)
 
     def test_정수연산과이동(self):
@@ -52,14 +52,14 @@ class 네이티브시험(unittest.TestCase):
                     + (가 << 나) + (가 >> 나) + (가 >>> 나);
             }
             public static int запустити() {
-                int 합 = 7;
+                int сума = 7;
                 int значення = 12345;
                 for (int індекс = -65; індекс <= 65; індекс++) {
                     значення = значення * 1664525 + 1013904223;
-                    합 = 합 * 31 + 섞기(значення, індекс);
-                    합 += (byte)значення + (short)значення + (char)значення;
+                    сума = сума * 31 + 섞기(значення, індекс);
+                    сума += (byte)значення + (short)значення + (char)значення;
                 }
-                return (합 & 0x7fffffff) % 251;
+                return (сума & 0x7fffffff) % 251;
             }
         }''')
 
@@ -67,11 +67,11 @@ class 네이티브시험(unittest.TestCase):
         self.자바대조('''public class випробування {
             static int[] значення = {0, 1, -1, 7, -7, 2147483647, -2147483648};
             public static int запустити() {
-                int 합 = 13;
+                int сума = 13;
                 for (int 가 = 0; 가 < значення.length; 가++)
                     for (int 나 = 1; 나 < значення.length; 나++)
-                        합 = 합 * 31 + значення[가] / значення[나] + значення[가] % значення[나];
-                return (합 & 0x7fffffff) % 251;
+                        сума = сума * 31 + значення[가] / значення[나] + значення[가] % значення[나];
+                return (сума & 0x7fffffff) % 251;
             }
         }''')
 
@@ -131,9 +131,9 @@ class 네이티브시험(unittest.TestCase):
 
     def test_wide지역변수(self):
         оголошення_4f4f026b = '\n'.join('int значення{} = {};'.format(індекс, індекс) for індекс in range(270))
-        덧셈 = '+'.join('значення{}'.format(індекс) for індекс in range(270))
+        додавання = '+'.join('значення{}'.format(індекс) for індекс in range(270))
         self.자바대조('public class випробування { public static int запустити() {' + оголошення_4f4f026b +
-                    'значення_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'значення269 += 300; return (' + додавання + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,12 +163,12 @@ class 네이티브시험(unittest.TestCase):
         ]
         for тіло_повідомлення_значення in 경우들:
             with self.subTest(тіло_повідомлення_значення=тіло_повідомлення_значення):
-                self.компілювати_джерело('public class випробування { ' + тіло_повідомлення_значення + ' }', 성공=False)
+                self.компілювати_джерело('public class випробування { ' + тіло_повідомлення_значення + ' }', успіх=False)
 
     def test_실패시기존출력보존(self):
         Вивід = self.Каталог_значення / 'native'
         Вивід.write_bytes(b'original-output')
-        self.компілювати_джерело('public class випробування { public static int запустити() { return missing; } }', 성공=False)
+        self.компілювати_джерело('public class випробування { public static int запустити() { return missing; } }', успіх=False)
         self.assertEqual(Вивід.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.Каталог_значення / 'native')]))
         # простір_користувача ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.компілювати_джерело('public class випробування { public static int запустити() { return пристрій_значення.포트읽기(1); } }',
-                    {'пристрій_значення': 'public class пристрій_значення { public static native int 포트읽기(int значення); }'}, 성공=False, мета='user')
+                    {'пристрій_значення': 'public class пристрій_значення { public static native int 포트읽기(int значення); }'}, успіх=False, мета='user')
 
     def test_내보내기검증(self):
         вихіднийКод = 'public class випробування { public static int запустити() { return 0; } static int 호출(int значення) { return значення; } }'
         self.компілювати_джерело(вихіднийКод, мета='kernel', 내보냄='kernel_dispatch=випробування.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.Каталог_значення / 'native')]))
-        self.компілювати_джерело(вихіднийКод, 성공=False, 내보냄='bad;name=випробування.호출')
-        self.компілювати_джерело(вихіднийКод, 성공=False, 내보냄='missing=випробування.없음')
+        self.компілювати_джерело(вихіднийКод, успіх=False, 내보냄='bad;name=випробування.호출')
+        self.компілювати_джерело(вихіднийКод, успіх=False, 내보냄='missing=випробування.없음')
 
 
 if __name__ == '__main__':

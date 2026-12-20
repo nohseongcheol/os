@@ -9,7 +9,7 @@ import tempfile
 from 사용자통신시험 import 가상기계
 
 གནས_ས = Path(__file__).resolve().parents[1]
-명세 = importlib.util.spec_from_file_location('매체도구', གནས_ས / '도구/저장매체만들기.py')
+명세 = importlib.util.spec_from_file_location('매체도구', གནས_ས / 'ལག_ཆས_ཚུ/저장매체만들기.py')
 매체도구 = importlib.util.module_from_spec(명세)
 명세.loader.exec_module(매체도구)
 

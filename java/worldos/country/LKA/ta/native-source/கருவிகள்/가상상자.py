@@ -19,9 +19,9 @@ class 실행오류(RuntimeError):
 
 
 def இயக்கு_கூடு_கட்டளை(செயலுருபுகள்):
-    환경 = dict(os.environ, LC_ALL='C')
+    சுற்றுச்_சூழல் = dict(os.environ, LC_ALL='C')
     அளவிடக்கூடியது = subprocess.run([str(மதிப்பு) for மதிப்பு in செயலுருபுகள்], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                         env=환경, timeout=180)
+                         env=சுற்றுச்_சூழல், timeout=180)
     உள்ளடக்கம்_மதிப்பு = அளவிடக்கூடியது.stdout.decode('utf-8', 'replace')
     if அளவிடக்கூடியது.returncode:
         raise 실행오류('கட்டளை செயலிழப்பு_மதிப்பு: ' + ' '.join(str(மதிப்பு) for மதிப்பு in செயலுருபுகள்) + '\n' + உள்ளடக்கம்_மதிப்பு[-10000:])

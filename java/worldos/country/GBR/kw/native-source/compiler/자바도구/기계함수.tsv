@@ -43,7 +43,7 @@ user	파일쓰기	([I[II)I	tool_write
 user	쓰기	(Ljava/lang/String;)I	tool_print
 user	문자쓰기	(I)I	tool_character
 user	인수개수	()I	tool_argc
-user	인수	(I)Ljava/lang/String;	tool_argument
+user	oberadow	(I)Ljava/lang/String;	tool_argument
 user	도구번호	()I	tool_kind
 user	화면연결	(IIIIII)I	tool_gui
 user	화면글	(I[II)I	tool_gui_text

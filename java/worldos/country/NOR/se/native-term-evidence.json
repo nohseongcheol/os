@@ -38,5 +38,623 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Ásahusat",
+      "크기": "Sturrodat",
+      "도구": "Reaiddut",
+      "취소": "Gaskkalduhte",
+      "파일명": "Fiilanamma",
+      "값": "Árvu",
+      "글쇠": "boallu",
+      "글쇠판": "boallobeavdi",
+      "기계": "mašiidna",
+      "너비": "govdodat",
+      "넷째": "njealját",
+      "다섯째": "viđát",
+      "둘": "guokte",
+      "둘째": "nubbi",
+      "밀리초": "millisekunda",
+      "사각형": "rektáŋgel",
+      "색": "ivdni",
+      "설명": "Govvádus",
+      "셋째": "goalmmát",
+      "암호": "Beassansátni",
+      "언어": "Giella",
+      "예제": "ovdamearka",
+      "오른쪽": "olgeš",
+      "정수": "čavdelohku",
+      "첫째": "vuosttaš",
+      "초": "sekunda",
+      "판번호": "Veršuvdna",
+      "하나": "okta",
+      "화면": "šearbma",
+      "화소": "piksel",
+      "결과": "boađus",
+      "계산": "luoitu",
+      "그림": "sárgun",
+      "길이": "guhkkodat",
+      "까닭": "álgga",
+      "나라": "riika",
+      "내용": "sisdoallu",
+      "높이": "allatvuohta",
+      "단계": "dássi",
+      "단어": "sátni",
+      "소유자": "eaiggát",
+      "수": "nummar",
+      "시간": "áigi",
+      "이유": "sudja",
+      "정보": "informašuvdna",
+      "정의": "definišuvdna",
+      "통신": "gulahallan",
+      "환경": "luondu",
+      "test_낱말": "test_sátni",
+      "test_언어": "test_Giella",
+      "가운데": "guovddáš",
+      "거리": "gaska",
+      "네트워크": "neahtta",
+      "문자": "čálamearka",
+      "서버": "bálvá",
+      "입력": "biebman",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "guovddáš",
+      "wikt-fr/39819629/0"
+    ],
+    "값": [
+      "Árvu",
+      "mw/redirect-value",
+      {
+        "entry_language_code": "se",
+        "form": "*ārvō",
+        "language": "smi-pro",
+        "relation": "inherited"
+      }
+    ],
+    "거리": [
+      "gaska",
+      "wikt-fr/40097202/0"
+    ],
+    "결과": [
+      "boađus",
+      "wikt-native/Northern Sami"
+    ],
+    "계산": [
+      "luoitu",
+      "wikt-native/Northern Sami"
+    ],
+    "그림": [
+      "sárgun",
+      "wikt-native/Northern Sami"
+    ],
+    "글쇠": [
+      "boallu",
+      "wikt/key"
+    ],
+    "글쇠판": [
+      "boallobeavdi",
+      "wd/Q250"
+    ],
+    "기계": [
+      "mašiidna",
+      "wikt/machine"
+    ],
+    "길이": [
+      "guhkkodat",
+      "plm/28197344/sme-000"
+    ],
+    "까닭": [
+      "álgga",
+      "wikt-native/Northern Sami"
+    ],
+    "나라": [
+      "riika",
+      "wikt-native/Northern Sami",
+      {
+        "entry_language": "Northern Sami",
+        "form": "rike",
+        "language": "nds",
+        "relation": "borrowed"
+      }
+    ],
+    "내용": [
+      "sisdoallu",
+      "wikt-native/Northern Sami"
+    ],
+    "너비": [
+      "govdodat",
+      "wd/P2049"
+    ],
+    "네트워크": [
+      "neahtta",
+      "wikt-fr/40090341/3"
+    ],
+    "넷째": [
+      "njealját",
+      "wikt/fourth",
+      {
+        "entry_language": "Northern Sami",
+        "form": "*nealjāntë",
+        "language": "smi-pro",
+        "relation": "inherited"
+      }
+    ],
+    "높이": [
+      "allatvuohta",
+      "wikt-native/Northern Sami"
+    ],
+    "다섯째": [
+      "viđát",
+      "wikt/fifth"
+    ],
+    "단계": [
+      "dássi",
+      "wikt-native/Northern Sami"
+    ],
+    "단어": [
+      "sátni",
+      "wikt-native/Northern Sami",
+      {
+        "entry_language": "Northern Sami",
+        "form": "sana",
+        "language": "fi",
+        "relation": "borrowed"
+      }
+    ],
+    "도구": [
+      "Reaiddut",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "guokte",
+      "wikt/two",
+      {
+        "entry_language": "Northern Sami",
+        "form": "*kuoktē",
+        "language": "smi-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "nubbi",
+      "wikt/second",
+      {
+        "entry_language": "Northern Sami",
+        "form": "*mumpē",
+        "language": "smi-pro",
+        "relation": "inherited"
+      }
+    ],
+    "문자": [
+      "čálamearka",
+      "wikt-fr/40026968/3"
+    ],
+    "밀리초": [
+      "millisekunda",
+      "cldr/duration-millisecond"
+    ],
+    "사각형": [
+      "rektáŋgel",
+      "wikt/rectangle"
+    ],
+    "색": [
+      "ivdni",
+      "wd/Q1075",
+      {
+        "entry_language_code": "se",
+        "form": "*ivnē",
+        "language": "smi-pro",
+        "relation": "inherited"
+      }
+    ],
+    "서버": [
+      "bálvá",
+      "wikt-fr/39921280/1"
+    ],
+    "설명": [
+      "Govvádus",
+      "mw/listfiles_description"
+    ],
+    "셋째": [
+      "goalmmát",
+      "wikt/third",
+      {
+        "entry_language": "Northern Sami",
+        "form": "*koalmāntë",
+        "language": "smi-pro",
+        "relation": "inherited"
+      }
+    ],
+    "소유자": [
+      "eaiggát",
+      "wikt-native/Northern Sami"
+    ],
+    "수": [
+      "nummar",
+      "plm/37301377/sme-000"
+    ],
+    "시간": [
+      "áigi",
+      "plm/28281918/sme-000",
+      {
+        "entry_language_code": "se",
+        "form": "*ājkē",
+        "language": "smi-pro",
+        "relation": "inherited"
+      }
+    ],
+    "암호": [
+      "Beassansátni",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Giella",
+      "mw/pagelang-language",
+      {
+        "entry_language_code": "se",
+        "form": "*kielë",
+        "language": "smi-pro",
+        "relation": "inherited"
+      }
+    ],
+    "예제": [
+      "ovdamearka",
+      "wikt/example"
+    ],
+    "오른쪽": [
+      "olgeš",
+      "panlex/207/sme-000/199"
+    ],
+    "이유": [
+      "sudja",
+      "wikt-native/Northern Sami",
+      {
+        "entry_language": "Northern Sami",
+        "form": "syy",
+        "language": "fi",
+        "relation": "borrowed"
+      }
+    ],
+    "입력": [
+      "biebman",
+      "wikt-fr/40097572/5"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "정보": [
+      "informašuvdna",
+      "wikt-native/Northern Sami",
+      {
+        "entry_language": "Northern Sami",
+        "form": "informasjon",
+        "language": "no",
+        "relation": "borrowed"
+      }
+    ],
+    "정수": [
+      "čavdelohku",
+      "wd/Q12503"
+    ],
+    "정의": [
+      "definišuvdna",
+      "wikt-native/Northern Sami",
+      {
+        "entry_language": "Northern Sami",
+        "form": "definisjon",
+        "language": "no",
+        "relation": "borrowed"
+      }
+    ],
+    "첫째": [
+      "vuosttaš",
+      "wikt/first"
+    ],
+    "초": [
+      "sekunda",
+      "cldr/duration-second"
+    ],
+    "통신": [
+      "gulahallan",
+      "wikt-native/Northern Sami"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "Fiilanamma",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "판번호": [
+      "Veršuvdna",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "okta",
+      "wikt/one",
+      {
+        "entry_language": "Northern Sami",
+        "form": "*ëktë",
+        "language": "smi-pro",
+        "relation": "inherited"
+      }
+    ],
+    "화면": [
+      "šearbma",
+      "wikt/screen"
+    ],
+    "화소": [
+      "piksel",
+      "wd/Q355198"
+    ],
+    "환경": [
+      "luondu",
+      "wikt-native/Northern Sami",
+      {
+        "entry_language": "Northern Sami",
+        "form": "luonto",
+        "language": "fi",
+        "relation": "borrowed"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-fr/39819629/0": {
+      "entry": "milieu",
+      "role": "가운데",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39819629"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-fr/40097202/0": {
+      "entry": "distance",
+      "role": "거리",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40097202"
+    },
+    "wikt-native/Northern Sami/boađus": {
+      "url": "https://en.wiktionary.org/wiki/boa%C4%91us#Northern_Sami",
+      "language": "se"
+    },
+    "wikt-native/Northern Sami/luoitu": {
+      "url": "https://en.wiktionary.org/wiki/luoitu#Northern_Sami",
+      "language": "se"
+    },
+    "wikt-native/Northern Sami/sárgun": {
+      "url": "https://en.wiktionary.org/wiki/s%C3%A1rgun#Northern_Sami",
+      "language": "se"
+    },
+    "wikt/key": {
+      "url": "https://en.wiktionary.org/wiki/key#English"
+    },
+    "wd/Q250": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q250.json",
+      "revision": 2582093251
+    },
+    "wikt/machine": {
+      "url": "https://en.wiktionary.org/wiki/machine#English"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt-native/Northern Sami/álgga": {
+      "url": "https://en.wiktionary.org/wiki/%C3%A1lgga#Northern_Sami",
+      "language": "se"
+    },
+    "wikt-native/Northern Sami/riika": {
+      "url": "https://en.wiktionary.org/wiki/riika#Northern_Sami",
+      "language": "se"
+    },
+    "wikt-native/Northern Sami/sisdoallu": {
+      "url": "https://en.wiktionary.org/wiki/sisdoallu#Northern_Sami",
+      "language": "se"
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "wikt-fr/40090341/3": {
+      "entry": "réseau",
+      "role": "네트워크",
+      "translation_section": 3,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40090341"
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wikt-native/Northern Sami/allatvuohta": {
+      "url": "https://en.wiktionary.org/wiki/allatvuohta#Northern_Sami",
+      "language": "se"
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "wikt-native/Northern Sami/dássi": {
+      "url": "https://en.wiktionary.org/wiki/d%C3%A1ssi#Northern_Sami",
+      "language": "se"
+    },
+    "wikt-native/Northern Sami/sátni": {
+      "url": "https://en.wiktionary.org/wiki/s%C3%A1tni#Northern_Sami",
+      "language": "se"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "wikt-fr/40026968/3": {
+      "entry": "caractère",
+      "role": "문자",
+      "translation_section": 3,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40026968"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wikt-fr/39921280/1": {
+      "entry": "serveur",
+      "role": "서버",
+      "translation_section": 1,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39921280"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "wikt-native/Northern Sami/eaiggát": {
+      "url": "https://en.wiktionary.org/wiki/eaigg%C3%A1t#Northern_Sami",
+      "language": "se"
+    },
+    "wikt/example": {
+      "url": "https://en.wiktionary.org/wiki/example#English"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "wikt-native/Northern Sami/sudja": {
+      "url": "https://en.wiktionary.org/wiki/sudja#Northern_Sami",
+      "language": "se"
+    },
+    "wikt-fr/40097572/5": {
+      "entry": "entrée",
+      "role": "입력",
+      "translation_section": 5,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40097572"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Northern Sami/informašuvdna": {
+      "url": "https://en.wiktionary.org/wiki/informa%C5%A1uvdna#Northern_Sami",
+      "language": "se"
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "wikt-native/Northern Sami/definišuvdna": {
+      "url": "https://en.wiktionary.org/wiki/defini%C5%A1uvdna#Northern_Sami",
+      "language": "se"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "wikt-native/Northern Sami/gulahallan": {
+      "url": "https://en.wiktionary.org/wiki/gulahallan#Northern_Sami",
+      "language": "se"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/screen": {
+      "url": "https://en.wiktionary.org/wiki/screen#English"
+    },
+    "wd/Q355198": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q355198.json",
+      "revision": 2576862428
+    },
+    "wikt-native/Northern Sami/luondu": {
+      "url": "https://en.wiktionary.org/wiki/luondu#Northern_Sami",
+      "language": "se"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_sátni",
+      "subject_role": "단어",
+      "attestation": [
+        "sátni",
+        "wikt-native/Northern Sami",
+        {
+          "entry_language": "Northern Sami",
+          "form": "sana",
+          "language": "fi",
+          "relation": "borrowed"
+        }
+      ],
+      "sources": {
+        "wikt-native/Northern Sami/sátni": {
+          "url": "https://en.wiktionary.org/wiki/s%C3%A1tni#Northern_Sami",
+          "language": "se"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Giella",
+      "subject_role": "언어",
+      "attestation": [
+        "Giella",
+        "mw/pagelang-language",
+        {
+          "entry_language_code": "se",
+          "form": "*kielë",
+          "language": "smi-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

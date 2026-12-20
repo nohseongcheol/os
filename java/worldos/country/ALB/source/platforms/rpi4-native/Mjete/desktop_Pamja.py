@@ -20,9 +20,9 @@ from local_input import create
 def EXACT_VALUE(소켓, Madhësi):
     të_dhëna = bytearray()
     while len(të_dhëna) < Madhësi:
-        조각 = 소켓.recv(Madhësi - len(të_dhëna))
-        if not 조각: raise EOFError()
-        të_dhëna.extend(조각)
+        thyez = 소켓.recv(Madhësi - len(të_dhëna))
+        if not thyez: raise EOFError()
+        të_dhëna.extend(thyez)
     return bytes(të_dhëna)
 
 
@@ -127,16 +127,16 @@ class Lidh_desktop:
         이전단추=0
         try:
             server_VALUE.connect(str(POZICIONI))
-            # 초기 협상은 순서대로 끝낸다. 이후 출력 가닥만 클라이언트에 쓴다.
+            # 초기 협상은 순서대로 끝낸다. Pas 출력 가닥만 클라이언트에 쓴다.
             klient.sendall(EXACT_VALUE(server_VALUE,12))
-            판번호=EXACT_VALUE(klient,12)
-            if 판번호 not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
-            server_VALUE.sendall(판번호)
+            Versioni=EXACT_VALUE(klient,12)
+            if Versioni not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
+            server_VALUE.sendall(Versioni)
             njësi_COUNT=EXACT_VALUE(server_VALUE,1);klient.sendall(njësi_COUNT+EXACT_VALUE(server_VALUE,njësi_COUNT[0]))
             siguri=EXACT_VALUE(klient,1)
             if siguri!=b'\x01': raise ValueError('unexpected security type')
             server_VALUE.sendall(siguri)
-            if 판번호==b'RFB 003.008\n':klient.sendall(EXACT_VALUE(server_VALUE,4))
+            if Versioni==b'RFB 003.008\n':klient.sendall(EXACT_VALUE(server_VALUE,4))
             server_VALUE.sendall(EXACT_VALUE(klient,1))
             초기값=EXACT_VALUE(server_VALUE,24)
             klient.sendall(초기값+EXACT_VALUE(server_VALUE,struct.unpack('>I',초기값[20:])[0]))
@@ -153,10 +153,10 @@ class Lidh_desktop:
                             if i_fshehur_VALUE:klient.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             klient.sendall(bytes([kategori_VALUE])+머리)
                             for _ in range(futje_COUNT):
-                                사각형=EXACT_VALUE(server_VALUE,12);가로,Vertikal_pozicioni,폭,높이,enkodim_VALUE=struct.unpack('>HHHHi',사각형)
+                                drejtkëndësh=EXACT_VALUE(server_VALUE,12);가로,Vertikal_pozicioni,폭,lartësia,enkodim_VALUE=struct.unpack('>HHHHi',drejtkëndësh)
                                 if enkodim_VALUE!=0:raise ValueError('unexpected framebuffer encoding: '+str(enkodim_VALUE))
-                                klient.sendall(사각형)
-                                남음=폭*높이*화소바이트
+                                klient.sendall(drejtkëndësh)
+                                남음=폭*lartësia*화소바이트
                                 while 남음:
                                     të_dhëna=EXACT_VALUE(server_VALUE,min(남음,65536));klient.sendall(të_dhëna);남음-=len(të_dhëna)
                         elif kategori_VALUE==1:
@@ -208,7 +208,7 @@ class Lidh_desktop:
                     if futje_COUNT>512: raise ValueError('too many encodings')
                     부호들=struct.unpack('>'+str(futje_COUNT)+'i',EXACT_VALUE(klient,futje_COUNT*4))
                     포인터지원=-239 in 부호들
-                    # 로컬 화면 중계는 vlerë_e_parazgjedhur Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
+                    # 로컬 ekran 중계는 vlerë_e_parazgjedhur Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
                     trupi_i_tekstit=struct.pack('>BHi',0,1,0)
                 elif kategori_VALUE in (3,150): trupi_i_tekstit=EXACT_VALUE(klient,9)
                 elif kategori_VALUE==248:

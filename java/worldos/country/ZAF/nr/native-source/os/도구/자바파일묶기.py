@@ -13,21 +13,21 @@ def 묶기(항목들):
     for 항목 in 항목들:
         if '=' not in 항목:
             raise ValueError('expected NAME=PATH: ' + 항목)
-        이름, 경로 = 항목.split('=', 1)
-        if not re.fullmatch(r'[A-Za-z0-9_-][A-Za-z0-9_.-]{0,62}', 이름) or 이름 in 명시:
-            raise ValueError('invalid or duplicate file name: ' + 이름)
-        명시.add(이름)
-        이름들.add(이름)
+        ibizo, 경로 = 항목.split('=', 1)
+        if not re.fullmatch(r'[A-Za-z0-9_-][A-Za-z0-9_.-]{0,62}', ibizo) or ibizo in 명시:
+            raise ValueError('invalid or duplicate file name: ' + ibizo)
+        명시.add(ibizo)
+        이름들.add(ibizo)
         자료 = Path(경로).read_bytes()
         if len(자료) > 16384:
-            raise ValueError('file exceeds 16384 bytes: ' + 이름)
-        파일들.append((이름.encode('ascii'), 자료))
+            raise ValueError('file exceeds 16384 bytes: ' + ibizo)
+        파일들.append((ibizo.encode('ascii'), 자료))
     if len(이름들) > 8:
         raise ValueError('RAM file limit: 8 files including the default Hello.java')
     결과 = bytearray(struct.pack('<4sI', b'JKJF', len(파일들)))
     결과.extend(bytes(72 * len(파일들)))
-    for 수, (이름, 자료) in enumerate(파일들):
-        struct.pack_into('<64sII', 결과, 8 + 수 * 72, 이름, len(결과), len(자료))
+    for 수, (ibizo, 자료) in enumerate(파일들):
+        struct.pack_into('<64sII', 결과, 8 + 수 * 72, ibizo, len(결과), len(자료))
         결과.extend(자료)
     return bytes(결과)
 
@@ -44,5 +44,5 @@ if __name__ == '__main__':
             임시 = 목적.with_name(목적.name + '.tmp')
             임시.write_bytes(자료)
             임시.replace(목적)
-    except (ValueError, OSError) as 오류:
-        해석.error(str(오류))
+    except (ValueError, OSError) as Iphoso:
+        해석.error(str(Iphoso))

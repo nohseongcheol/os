@@ -13,7 +13,7 @@ def Køyr_2():
     출력결과 = spegle_rot / 'build/verification/jvm'
     time_bane = 출력결과 / 'classes'; time_bane.mkdir(parents=True, exist_ok=True)
     자바꾸러미 = spegle_rot / 'dist/jkoros-native-korean.jar'
-    원문목록 = sorted((spegle_rot / '시험/자바').rglob('*.java'))
+    원문목록 = sorted((spegle_rot / '시험/Programmeringsspråket_Java').rglob('*.java'))
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(자바꾸러미), '-d', str(time_bane)] + [str(streng_data) for streng_data in 원문목록])
     시험목록 = [('객체시험', ['bakgrunn_VALUE', 'grein_VALUE', '계산가능']), ('예외시험', []), ('모음시험', []),
              ('가닥시험', ['teljar_VALUE', 'oppgåve_handling', 'tråd_VALUE']), ('한글시험', []), ('통신시험', []), ('한국어통신시험', []), ('한국어예외시험', []), ('한글소스', []), ('경계시험', []), ('bekrefte.꾸러미시험', []), ('진입호환시험', [])]
@@ -27,7 +27,7 @@ def Køyr_2():
             명령인수 = ['python3', str(spegle_rot / 'Verktøy/Utfør_fil.py'), str(time_bane / (Namn.replace('.', '/') + '.class'))]
             if '.' in Namn: 명령인수 += ['--class-name', Namn]
             for 포함항목 in 포함인수: 명령인수 += ['--include', str(time_bane / (포함항목 + '.class'))]
-            if Namn == '한글소스': 명령인수[2] = str(spegle_rot / '시험/자바/한글소스.java')
+            if Namn == '한글소스': 명령인수[2] = str(spegle_rot / '시험/Programmeringsspråket_Java/한글소스.java')
             완료량 = subprocess.run(명령인수, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
             faktisk_forretningsmål = 완료량.stdout.decode('utf-8').replace('\r\n', '\n')
             (출력결과 / (Namn + '.log')).write_text(faktisk_forretningsmål, encoding='utf-8')

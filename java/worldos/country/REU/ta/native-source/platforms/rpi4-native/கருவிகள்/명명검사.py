@@ -22,7 +22,7 @@ def செயல்படுத்துக():
     가변매개함수 = set()
     나무들 = {}
     공용번역기들 = [தொகுபதிவகம்_மூலம்/'compiler/컴파일러.py', தொகுபதிவகம்_மூலம்/'compiler/기계어미리번역.py']
-    for பாதை_2 in list((திட்டப்பணி_மூலம்/'கருவிகள்').glob('*.py')) + list((திட்டப்பணி_மூலம்/'예제').rglob('*.py')) + 공용번역기들:
+    for பாதை_2 in list((திட்டப்பணி_மூலம்/'கருவிகள்').glob('*.py')) + list((திட்டப்பணி_மூலம்/'எடுத்துக்காட்டு').rglob('*.py')) + 공용번역기들:
         if பாதை_2.name.endswith(('이름반영.py', '이름분석.py')): continue
         파일수 += 1
         나무 = ast.parse(பாதை_2.read_text()); 나무들[பாதை_2] = 나무
@@ -52,9 +52,9 @@ def செயல்படுத்துக():
         이전, 현재, செயலகம்_மதிப்பு_உள்ளீடு = உள்ளீட்டு_வரி.split('\t')
         if not (திட்டப்பணி_மூலம்/현재).is_file(): 실패들.append('நகர்த்து_மதிப்பு கோப்பின்_பெயர் 없음: '+현재)
         if செயலகம்_மதிப்பு_உள்ளீடு == '호환진입점유지' and not (திட்டப்பணி_மூலம்/이전).is_file(): 실패들.append('호환 நுழைவுப்_புள்ளி 없음: '+이전)
-    예제 = (திட்டப்பணி_மூலம்.parents[1]/'example/java/네트워크예제.java').read_text()
+    எடுத்துக்காட்டு = (திட்டப்பணி_மூலம்.parents[1]/'example/java/네트워크예제.java').read_text()
     for 금지호출 in ('java.net.', '.getOutputStream(', '.getInputStream(', '.write(', '.read(', '.close('):
-        if 금지호출 in 예제: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
+        if 금지호출 in எடுத்துக்காட்டு: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
     # 사용자가 읽는 Java 예제는 예약어/리터럴을 제외한 식별자도 모두 한국어다.
     예약어 = set('abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while true false null'.split())
     for பாதை_2 in sorted((திட்டப்பணி_மூலம்.parents[1]/'example/java').glob('*.java')):
@@ -69,14 +69,14 @@ def செயல்படுத்துக():
             실패들.append(பெயர்+': தமிழ் 직접 구현에 표준 பொருள்_மதிப்பு 래퍼가 남았습니다.')
     시언어예제 = (திட்டப்பணி_மூலம்.parents[1]/'example/c/네트워크예제.c').read_text()
     for பெயர் in ('AF_INET', 'SOCK_DGRAM', 'IPPROTO_UDP', 'pk_sockaddr', 'sin_family', 'sin_port', 'sin_addr', 's_addr'):
-        if பெயர் in 시언어예제: 실패들.append('C 통신 예제에 남은 표준 பெயர்: '+பெயர்)
+        if பெயர் in 시언어예제: 실패들.append('C தொடர்பு 예제에 남은 표준 பெயர்: '+பெயர்)
     파이썬예제 = (திட்டப்பணி_மூலம்.parents[1]/'example/python/네트워크예제.py').read_text()
-    if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python 통신 예제에 남은 표준 விதிவிலக்கு 직접 사용')
+    if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python தொடர்பு 예제에 남은 표준 விதிவிலக்கு 직접 사용')
     머리 = (திட்டப்பணி_மூலம்.parents[1]/'posix-kor/arm64-native/포함/통신규약.h').read_text()
     for பெயர் in ('இணையம்_குடும்பம்', '전문통신', '전문전송규약', '통신주소', '인터넷통신주소', 'உருவாக்கு_முடிவுப்_புள்ளி', '자료전문보내기'):
         if re.search(r'^#define\s+'+பெயர்+r'\b', 머리, re.M): 실패들.append('C 직접 구현 대신 மேக்ரோ_மதிப்பு 사용: '+பெயர்)
     자바파일수 = 0
-    for மூலம்_மதிப்பு in ('மூலக்_கோப்பு', 'பயனர்/자바', '한국어자바'):
+    for மூலம்_மதிப்பு in ('மூலக்_கோப்பு', 'பயனர்/ஜாவா', '한국어자바'):
         for பாதை_2 in (திட்டப்பணி_மூலம்/மூலம்_மதிப்பு).rglob('*.java'):
             자바파일수 += 1
             மூலக்_கோப்பு = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/', ' ', பாதை_2.read_text())
@@ -112,6 +112,6 @@ def செயல்படுத்துக():
     இலக்கு_மதிப்பு = திட்டப்பணி_மூலம்/'build/verification/naming'; இலக்கு_மதிப்பு.mkdir(parents=True, exist_ok=True)
     (இலக்கு_மதிப்பு/'report.json').write_text(json.dumps(பதிவு_பதிவு, ensure_ascii=False, indent=2)+'\n')
     if 실패들: raise SystemExit('\n'.join(실패들))
-    print('PASS: தமிழ் அறிவிப்பு·கோப்பின்_பெயர் பாதை_2·호환 நுழைவுப்_புள்ளி·통신 예제')
+    print('PASS: தமிழ் அறிவிப்பு·கோப்பின்_பெயர் பாதை_2·호환 நுழைவுப்_புள்ளி·தொடர்பு எடுத்துக்காட்டு')
 
 if __name__ == '__main__': செயல்படுத்துக()

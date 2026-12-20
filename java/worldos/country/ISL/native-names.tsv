@@ -1,4 +1,6 @@
 original	localized	status
+test_낱말	test_orð	functional-proposal
+test_언어	test_Tungumál	functional-proposal
 가닥	þráður_VALUE	functional-proposal
 가닥객체	þráður_hlutur	functional-proposal
 가닥대상	þráður_markmið	functional-proposal
@@ -20,14 +22,17 @@ original	localized	status
 가상주소	sýndarvistfang	functional-proposal
 가상표시장치	sýndar_birta	functional-proposal
 가상호출	sýndar_CALL	functional-proposal
+가운데	Miðja	functional-proposal
 가져오기	TAKE_VALUE	functional-proposal
 가지	grein_VALUE	functional-proposal
+간격	Millibil	functional-proposal
 감시	skjár_VALUE	functional-proposal
 감시경로	skjár_slóð	functional-proposal
 값	VALUE	functional-proposal
 값269	VALUE_269	functional-proposal
 값길이	VALUE_lengd	functional-proposal
 같은말	samsvörun_Word	functional-proposal
+개발	þroski	functional-proposal
 개수	vara_COUNT	functional-proposal
 개인설정	persónustillingar	functional-proposal
 개인쪽	einka_síða	functional-proposal
@@ -38,6 +43,7 @@ original	localized	status
 객체	hlutur_VALUE	functional-proposal
 객체참조	hlutur_tilvísun	functional-proposal
 갱신	uppfæra	functional-proposal
+거리	fjarlægð	functional-proposal
 거부	hafna_VALUE	functional-proposal
 거짓	FALSE_VALUE	functional-proposal
 검사수	athuga_COUNT	functional-proposal
@@ -58,6 +64,7 @@ original	localized	status
 결과경로	mæld_stærð_slóð	functional-proposal
 결과자료	mæld_stærð_gögn	functional-proposal
 겹	yfirlögn_VALUE	functional-proposal
+경계	jaðar	functional-proposal
 경로	SLÓÐ	functional-proposal
 경로검사	athuga_slóð	functional-proposal
 경로길이	slóð_lengd	functional-proposal
@@ -70,6 +77,8 @@ original	localized	status
 경로이름	slóð_heiti	functional-proposal
 경로인수	slóð_frumbreyta	functional-proposal
 경로확인	staðfesta_slóð	functional-proposal
+계산	útreikningur	functional-proposal
+계속	Halda_áfram	functional-proposal
 계승	hrópmerkt	functional-proposal
 계층	lag_VALUE	functional-proposal
 고객	biðlari_VALUE	functional-proposal
@@ -135,6 +144,7 @@ original	localized	status
 글바이트	SMS_bæti	functional-proposal
 글보내기	senda_SMS	functional-proposal
 글상자	textasvæði	functional-proposal
+글쇠	takki	functional-proposal
 글쇠기호	Lykill_tákn	functional-proposal
 글쇠넣기	straumur_Lykill	functional-proposal
 글쇠누르기	ýta_Lykill	functional-proposal
@@ -199,6 +209,8 @@ original	localized	status
 길이주소	lengd_slóð	functional-proposal
 길이포인터	lengd_bendill	functional-proposal
 깃발	flagg_VALUE	functional-proposal
+깊이	Dýpt	functional-proposal
+까닭	orsök	functional-proposal
 꺼내기	POP_VALUE	functional-proposal
 꼬리	hali_VALUE	functional-proposal
 꼬리표들	Merki_Listi	functional-proposal
@@ -221,7 +233,10 @@ original	localized	status
 끝점	ljúka_P	functional-proposal
 끝주소	ljúka_slóð	functional-proposal
 끼워넣기	setja_inn	functional-proposal
+나누기	deiling	functional-proposal
 나눔	deiling_mæld_stærð	functional-proposal
+나라	land	functional-proposal
+나중에	Síðar	functional-proposal
 내려받기	sækja	functional-proposal
 내보낼함수	flytja_út_aðferð	functional-proposal
 내부값	staðbundið	functional-proposal
@@ -229,13 +244,17 @@ original	localized	status
 내용길이	Efni_lengd	functional-proposal
 내용시작	Efni_Opna	functional-proposal
 내용자료	farmur_gögn	functional-proposal
+너비	breidd	functional-proposal
 넘침	yfirflæði_VALUE	functional-proposal
 넘침여부	yfirflæði	functional-proposal
 네트워크예제	Netdæmi	functional-proposal
+넷째	fjórði	functional-proposal
+높이	hæð	functional-proposal
 누르기	smella_hnappur	functional-proposal
 누름	ýta_VALUE	functional-proposal
 다리	brú_VALUE	functional-proposal
 다리형	brú_TYPE	functional-proposal
+다섯째	fimmti	functional-proposal
 다음	Áfram_vara	functional-proposal
 다음가닥	Áfram_þráður	functional-proposal
 다음과정	Áfram_Ferli	functional-proposal
@@ -273,6 +292,8 @@ original	localized	status
 대화가능	upplýsingatækni_gagnvirkur	functional-proposal
 대화허용	leyfa_gagnvirkur	functional-proposal
 대화형	gagnvirkur	functional-proposal
+더하기	plús	functional-proposal
+덧셈	samlagning	functional-proposal
 도구	Verkfæri	functional-proposal
 도구글자	verkfæri_stafur	functional-proposal
 도구닫기	verkfæri_loka	functional-proposal
@@ -304,6 +325,8 @@ original	localized	status
 되돌림변경	afturkalla_Breytingar	functional-proposal
 되돌림자료	afturkalla_gögn	functional-proposal
 되돌림저장	gátstaður	functional-proposal
+둘	tveir	functional-proposal
+둘째	annar	functional-proposal
 둘째값	SECOND_VALUE	functional-proposal
 둘째글자	SECOND_stafur	functional-proposal
 둘째사건	SECOND_atvik	functional-proposal
@@ -312,6 +335,7 @@ original	localized	status
 둘째화면	SECOND_GUI	functional-proposal
 뒤	TIL_BAKA_VALUE	functional-proposal
 뒤길이	TIL_BAKA_VALUE_lengd	functional-proposal
+뒤로	Til_baka	functional-proposal
 뒤형	TIL_BAKA_VALUE_TYPE	functional-proposal
 듣기	hlusta_endastöð	functional-proposal
 듣는곳	Hlustar_endastöð	functional-proposal
@@ -320,6 +344,7 @@ original	localized	status
 들어온연결	Innhringing_tenging	functional-proposal
 등록	skrá_færsla	functional-proposal
 따옴표	Tilvitnun	functional-proposal
+뜻	þýðing	functional-proposal
 라이브러리	safn	functional-proposal
 라이선스검토	leyfi_umsögn	functional-proposal
 량	magn_VALUE	functional-proposal
@@ -418,6 +443,7 @@ original	localized	status
 묶음도구	Safn_verkfæri	functional-proposal
 묶음수	Hópur_breyta_stærð	functional-proposal
 문맥	Samhengi_VALUE	functional-proposal
+문서	hjálparskjöl	functional-proposal
 문서관리	skjal_stjórnandi	functional-proposal
 문자값	stafkóði	functional-proposal
 문자단말	SMS_Endastöð	functional-proposal
@@ -439,6 +465,7 @@ original	localized	status
 미리번역기억조회	AOT_Minni_LOOKUP	functional-proposal
 미리번역실행	AOT_CLR	functional-proposal
 미리번역원문	AOT_uppruni	functional-proposal
+밀리초	millisekúnda	functional-proposal
 밀어올리기	fletta	functional-proposal
 밑	BASE_VALUE	functional-proposal
 바꾸기	REPLACE_VALUE	functional-proposal
@@ -474,6 +501,7 @@ original	localized	status
 받음	samþykkja_tenging	functional-proposal
 방송	senda_út_VALUE	functional-proposal
 방식	aðferð_MODE	functional-proposal
+방향	átt	functional-proposal
 배열	ARRAY_VALUE	functional-proposal
 배열길이	ARRAY_lengd	functional-proposal
 배열돌려주기	skila_ARRAY	functional-proposal
@@ -504,6 +532,7 @@ original	localized	status
 벡터	vigur_VALUE	functional-proposal
 변경	breyta_VALUE_16f64fe4	functional-proposal
 변경들	Breytingar_Listi	functional-proposal
+변수	Breyta	functional-proposal
 변위	OFFSET_VALUE	functional-proposal
 변형	afbrigði_VALUE	functional-proposal
 변화량	DELTA_VALUE	functional-proposal
@@ -603,8 +632,10 @@ original	localized	status
 빌드	smíð_kerfi	functional-proposal
 빌드경로	smíð_slóð	functional-proposal
 빌드하기	smíð	functional-proposal
+빼기	mínus	functional-proposal
 뿌리	rót_VALUE	functional-proposal
 뿌리주소	rót_slóð	functional-proposal
+사각형	rétthyrningur	functional-proposal
 사건	atvik	functional-proposal
 사건들	Events_Listi	functional-proposal
 사건목록	atvik_Listi	functional-proposal
@@ -684,6 +715,9 @@ original	localized	status
 상태포트	staða_gátt	functional-proposal
 상호통신망규약사판인가	upplýsingatækni_verðfrávik_reiknings_4_samskiptaregla	functional-proposal
 상호통신망등록	skrá_IP	functional-proposal
+새라이브러리	Nýtt_aðgerðasafn	functional-proposal
+새이름	Nýtt_heiti	functional-proposal
+색	litur	functional-proposal
 색인	LOOKUP_INDEX	functional-proposal
 생성	skapa	functional-proposal
 서버	þjónn_VALUE	functional-proposal
@@ -696,6 +730,7 @@ original	localized	status
 선택	val_VALUE	functional-proposal
 선택기	val_a916db4e	functional-proposal
 선택사항	valkostir	functional-proposal
+설명	Lýsing	functional-proposal
 설정	Stillingar	functional-proposal
 설정값	Stillingar_VALUE	functional-proposal
 설정경로	Stillingar_slóð	functional-proposal
@@ -707,10 +742,12 @@ original	localized	status
 설정확인	sannprófa_Stillingar	functional-proposal
 설치	setja_upp_VALUE	functional-proposal
 설치경로	uppsetning_slóð	functional-proposal
+성공	velgengni	functional-proposal
 세로	Lóðrétt_staða	functional-proposal
 세로이동	Lóðrétt	functional-proposal
 세로좌표	Y_hnit	functional-proposal
 셈통	teljari_VALUE	functional-proposal
+셋째	þriðji	functional-proposal
 셸	skel	functional-proposal
 셸과터미널	skel_AND_Endastöð	functional-proposal
 셸대기중	skel_Bíður	functional-proposal
@@ -727,6 +764,8 @@ original	localized	status
 소유	eigandi_VALUE	functional-proposal
 소유자	eigandi_hlutur	functional-proposal
 소유종	eigandi	functional-proposal
+소켓	Sökkull	functional-proposal
+속도	ferð	functional-proposal
 속성	eigind_VALUE	functional-proposal
 속성값	eigind_gögn	functional-proposal
 속성들	eigind	functional-proposal
@@ -746,6 +785,7 @@ original	localized	status
 수문자	tölustafur_stafur	functional-proposal
 수쓰기	skrifa_númer	functional-proposal
 수용량	biðminni_afkastageta	functional-proposal
+수정	Laga	functional-proposal
 수항목	númer_færsla	functional-proposal
 순서	röð_VALUE	functional-proposal
 순서들	röð_Listi	functional-proposal
@@ -818,6 +858,7 @@ original	localized	status
 쓰기위치	skrifa_staða	functional-proposal
 씨앗	fræ_VALUE	functional-proposal
 씨앗상태	fræ_staða	functional-proposal
+아래	Neðst	functional-proposal
 아이피	IP_tala	functional-proposal
 안내	LESTUMIG_eb81d7d9	functional-proposal
 안내문	biðja	functional-proposal
@@ -891,6 +932,7 @@ original	localized	status
 예외종	undantekning_klasi	functional-proposal
 예외참조	undantekning_tilvísun	functional-proposal
 예외처리	hald_undantekning	functional-proposal
+예제	Dæmi	functional-proposal
 오류	Villa	functional-proposal
 오류값	villukóði	functional-proposal
 오류번호	villa_númer	functional-proposal
@@ -911,6 +953,7 @@ original	localized	status
 완충크기	biðminni_breyta_stærð	functional-proposal
 외부원문	fyrir_ofan	functional-proposal
 왼	LEFT_VALUE	functional-proposal
+왼쪽	vinstri	functional-proposal
 요소	eining_VALUE	functional-proposal
 요약	samantekt_VALUE	functional-proposal
 용량	afkastageta_VALUE	functional-proposal
@@ -950,6 +993,7 @@ original	localized	status
 원소형식	þáttur	functional-proposal
 원천	eldra_uppruni	functional-proposal
 원천파일	eldra_uppruni_Skrár	functional-proposal
+위	Efst	functional-proposal
 위쪽기억크기	UPPER_Minni_breyta_stærð	functional-proposal
 위치	Staðsetning	functional-proposal
 위치값	staða_VALUE	functional-proposal
@@ -965,6 +1009,7 @@ original	localized	status
 유형	TYPE_tegund	functional-proposal
 유효무리식별자	virkt_Hópur_auðkenni	functional-proposal
 유효사용자식별자	virkt_notandi_auðkenni	functional-proposal
+음수	Neikvætt	functional-proposal
 응답	svara	functional-proposal
 응답크기	svara_breyta_stærð	functional-proposal
 이더넷등록	skrá_Ethernet	functional-proposal
@@ -993,7 +1038,9 @@ original	localized	status
 이름형식	heiti_snið	functional-proposal
 이미지	smíð_mynd	functional-proposal
 이용허락파일	leyfi	functional-proposal
+이유	ástæða	functional-proposal
 이파일대응	skrá_vörpun	functional-proposal
+이후	Á_eftir	functional-proposal
 인수	Viðföng	functional-proposal
 인수기억	frumbreyta_Minni	functional-proposal
 인수목록	frumbreyta_Listi	functional-proposal
@@ -1023,6 +1070,8 @@ original	localized	status
 읽기작업	Lesari	functional-proposal
 읽기전용	skrifvarið_VALUE	functional-proposal
 읽기전용값	skrifvarið_CODE	functional-proposal
+입력	Inntak	functional-proposal
+입력줄	Inntakslína	functional-proposal
 입력칸	SMS_reitur	functional-proposal
 입출력	I_Ú	functional-proposal
 입출력예외	I_Ú_undantekning	functional-proposal
@@ -1050,6 +1099,7 @@ original	localized	status
 자리	staða_INDEX	functional-proposal
 자리값	INDEX_VALUE	functional-proposal
 자릿값	tölustafur	functional-proposal
+자바	Java	functional-proposal
 자식	barn_VALUE	functional-proposal
 자식공간	barn_svæði	functional-proposal
 자식식별자	barn_auðkenni	functional-proposal
@@ -1132,6 +1182,7 @@ original	localized	status
 접근	aðgangur_færsla	functional-proposal
 접근값	aðgangur_VALUE	functional-proposal
 접근권한	heimildir	functional-proposal
+접두	Forskeyti	functional-proposal
 접면수	viðmót_COUNT	functional-proposal
 접속	tenging_e05f319b	functional-proposal
 접속번호	tengisnúmer	functional-proposal
@@ -1165,6 +1216,7 @@ original	localized	status
 제어연결	stýring	functional-proposal
 제어열처리	hald_stýring_SEQUENCE	functional-proposal
 제이코로스	JIslOS	functional-proposal
+제한	Takmörk	functional-proposal
 제한시간	tímamörk	functional-proposal
 조건	skilyrði	functional-proposal
 조합	samsetning_VALUE	functional-proposal
@@ -1177,6 +1229,7 @@ original	localized	status
 종료	loka_forrit	functional-proposal
 종료값	loka_CODE	functional-proposal
 종료정책	regla	functional-proposal
+종류	stíll	functional-proposal
 종부모	klasi_Skilgreining_yfireining	functional-proposal
 종상태	klasi_Skilgreining_staða	functional-proposal
 종수	klasi_Skilgreining_COUNT	functional-proposal
@@ -1268,6 +1321,7 @@ original	localized	status
 쪽크기	síðustærð	functional-proposal
 쪽표	síða_tafla	functional-proposal
 차례	SEQUENCE_VALUE	functional-proposal
+차이	mismunur	functional-proposal
 참	TRUE_VALUE	functional-proposal
 참조	tilvísun	functional-proposal
 참조수	tilvísun_COUNT	functional-proposal
@@ -1298,10 +1352,12 @@ original	localized	status
 처리방식	Ferli_MODE	functional-proposal
 처리한도	fjárhagsáætlun	functional-proposal
 첨자	hnéletur_VALUE	functional-proposal
+첫째	fyrstur	functional-proposal
 체계	stýrikerfi_VALUE	functional-proposal
 체계도구	kerfi_verkfæri	functional-proposal
 체계이름	kerfi_heiti	functional-proposal
 체계조회	fyrirspurn_kerfi	functional-proposal
+초	sekúnda	functional-proposal
 초기화	frumstilla	functional-proposal
 초점	Fókus	functional-proposal
 초점알리기	merki_Fókus	functional-proposal
@@ -1309,6 +1365,8 @@ original	localized	status
 총량	samtala_afkastageta	functional-proposal
 총수	samtala_COUNT	functional-proposal
 최근	nýlegt_VALUE	functional-proposal
+최대	Hámark	functional-proposal
+최소	lágmark	functional-proposal
 추적기록	spor_LOG	functional-proposal
 출력	úttak	functional-proposal
 출력결과	úttak_54cd5e1d	functional-proposal
@@ -1345,6 +1403,7 @@ original	localized	status
 커널해시	kjarni_tæting	functional-proposal
 커서	bendill_VALUE	functional-proposal
 컴파일	þýða_uppruni	functional-proposal
+컴파일러	þýðandi	functional-proposal
 코드	CODE_VALUE	functional-proposal
 코드길이	CODE_lengd	functional-proposal
 코드상수	CODE_fasti	functional-proposal
@@ -1399,6 +1458,7 @@ original	localized	status
 통과수	senda_COUNT	functional-proposal
 통로	rás_færsla	functional-proposal
 통로번호	rás	functional-proposal
+통신	Samskipti	functional-proposal
 통신기억	Net_Minni	functional-proposal
 통신다리	Net_brú	functional-proposal
 통신다리항목	Net_brú_færsla	functional-proposal
@@ -1428,6 +1488,7 @@ original	localized	status
 통신종단점만들기	stofna_endastöð	functional-proposal
 통신주소묶기	BIND_slóð	functional-proposal
 통신창구	Net_gátt	functional-proposal
+특수	Sérstakt	functional-proposal
 특수문자	sértákn	functional-proposal
 틀	ramma_INDEX	functional-proposal
 틀명령	ramma_skipun	functional-proposal
@@ -1547,13 +1608,17 @@ original	localized	status
 프로그램머리크기	forrit_Haus_breyta_stærð	functional-proposal
 프로그램머리항목크기	forrit_Haus_færsla_breyta_stærð	functional-proposal
 프로그램실행	runa_forrit	functional-proposal
+플래그	Fánar	functional-proposal
 필드	reitur_VALUE	functional-proposal
 필드상수	reitur_fasti	functional-proposal
 필드수	reitur_COUNT	functional-proposal
 필드이름	heiti_reits	functional-proposal
+하나	einn	functional-proposal
+하드웨어	vélbúnaður	functional-proposal
 한국	Ísland	functional-proposal
 한국어	Íslenska	functional-proposal
 한단계실행	keyra_skref	functional-proposal
+한쌍	par	functional-proposal
 할당	úthluta_geymsla	functional-proposal
 할당마당	úthlutun_Arena	functional-proposal
 할일	verk_aðgerð	functional-proposal
@@ -1631,11 +1696,13 @@ original	localized	status
 확인합	sannprófun_prófsumma	functional-proposal
 확장	viðbót_VALUE	functional-proposal
 확장오류	viðbót_villa	functional-proposal
+환경	Umhverfi	functional-proposal
 활동시각	Virkni	functional-proposal
 활성	Laus	functional-proposal
 활성인가	upplýsingatækni_Laus	functional-proposal
 활성화	kveikja	functional-proposal
 회전	snúningur_COUNT	functional-proposal
+후보	frambjóðandi	functional-proposal
 흐름	Stream_VALUE	functional-proposal
 흐름쓰기	skrifa_Stream	functional-proposal
 흐름쓰기객체	Stream_Writer_hlutur	functional-proposal

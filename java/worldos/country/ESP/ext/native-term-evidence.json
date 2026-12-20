@@ -38,5 +38,210 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Ajustamientus",
+      "오류": "Marru",
+      "크기": "Grandol",
+      "파일": "Archivu",
+      "도구": "Herramientas",
+      "취소": "Suspendel",
+      "파일명": "Nombri_el_archivu",
+      "길이": "largol",
+      "너비": "anchol",
+      "높이": "altol",
+      "둘": "dos",
+      "색": "colol",
+      "설명": "Descrición",
+      "암호": "Contrasseña",
+      "언어": "lengua",
+      "이름": "nombri",
+      "판번호": "Vessión",
+      "하나": "unu",
+      "도움": "ayua",
+      "속도": "velociá",
+      "이유": "razón",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_언어": "test_lengua"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "길이": [
+      "largol",
+      "wd/P2043"
+    ],
+    "너비": [
+      "anchol",
+      "wd/P2049"
+    ],
+    "높이": [
+      "altol",
+      "wd/P2048"
+    ],
+    "도구": [
+      "Herramientas",
+      "mw/toolbox"
+    ],
+    "도움": [
+      "ayua",
+      "wikt-native/Extremaduran"
+    ],
+    "둘": [
+      "dos",
+      "wikt/two",
+      {
+        "entry_language": "Extremaduran",
+        "form": "duōs",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "색": [
+      "colol",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "Descrición",
+      "mw/listfiles_description"
+    ],
+    "속도": [
+      "velociá",
+      "plm/27943520/ext-000"
+    ],
+    "암호": [
+      "Contrasseña",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "lengua",
+      "wd/Q34770"
+    ],
+    "이름": [
+      "nombri",
+      "wd/Q82799"
+    ],
+    "이유": [
+      "razón",
+      "wikt-native/Extremaduran",
+      {
+        "entry_language": "Extremaduran",
+        "form": "ratio",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Vessión",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "unu",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "wd/P2043": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2043.json",
+      "revision": 2581058780
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Extremaduran/ayua": {
+      "url": "https://en.wiktionary.org/wiki/ayua#Extremaduran",
+      "language": "ext"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wd/Q34770": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+      "revision": 2581487674
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "wikt-native/Extremaduran/razón": {
+      "url": "https://en.wiktionary.org/wiki/raz%C3%B3n#Extremaduran",
+      "language": "ext"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_lengua",
+      "subject_role": "언어",
+      "attestation": [
+        "lengua",
+        "wd/Q34770"
+      ],
+      "sources": {
+        "wd/Q34770": {
+          "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+          "revision": 2581487674
+        }
+      }
+    }
   }
 }

@@ -17,10 +17,10 @@ from 실행 import 명령
 from local_input import create
 
 
-def 정확한값(소켓, 크기):
+def 정확한값(소켓, sukuran):
     자료 = bytearray()
-    while len(자료) < 크기:
-        조각 = 소켓.recv(크기 - len(자료))
+    while len(자료) < sukuran:
+        조각 = 소켓.recv(sukuran - len(자료))
         if not 조각: raise EOFError()
         자료.extend(조각)
     return bytes(자료)
@@ -153,10 +153,10 @@ class 바탕화면연결:
                             if 숨김:접속자.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             접속자.sendall(bytes([분류])+머리)
                             for _ in range(항목수):
-                                사각형=정확한값(서버,12);가로,세로,폭,높이,부호=struct.unpack('>HHHHi',사각형)
+                                mustatil=정확한값(서버,12);가로,세로,폭,tas,부호=struct.unpack('>HHHHi',mustatil)
                                 if 부호!=0:raise ValueError('unexpected framebuffer encoding: '+str(부호))
-                                접속자.sendall(사각형)
-                                남음=폭*높이*화소바이트
+                                접속자.sendall(mustatil)
+                                남음=폭*tas*화소바이트
                                 while 남음:
                                     자료=정확한값(서버,min(남음,65536));접속자.sendall(자료);남음-=len(자료)
                         elif 분류==1:

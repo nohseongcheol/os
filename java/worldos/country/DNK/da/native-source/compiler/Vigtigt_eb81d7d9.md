@@ -19,11 +19,11 @@ build_System vært: Linux, Python 3.6 이상, JDK 11 이상(`javac --release 8`)
 ```sh
 cd /home/user/jkoros/compiler
 make
-./build/계산
-echo $?                  # 0이면 예제 시험 성공
+./build/regning
+echo $?                  # 0이면 Eksempler 시험 succes
 
-python3 compiler.py --target linux --entry 계산.Kør_2 \
-    -o build/계산 예제/계산.java
+python3 compiler.py --target linux --entry regning.Kør_2 \
+    -o build/regning Eksempler/regning.java
 
 make test
 ```
@@ -47,24 +47,24 @@ Java 파일은 필요한 클래스들을 한꺼번에 전달한다. Udgang 옆�
 
 ## støtte_VÆRDI klippe
 
-- `int`, `boolean`, `byte`, `short`, `char`의 32비트 계산 및 Type_VÆRDI KONVERTER_VÆRDI.
+- `int`, `boolean`, `byte`, `short`, `char`의 32비트 regning 및 Type_VÆRDI KONVERTER_VÆRDI.
 - statisk_VÆRDI 필드와 statisk_VÆRDI FUNKTION_VÆRDI, 매개변수·반환값, 재귀, 클래스별 지연 초기화와 starte Cyklus_VÆRDI.
 - 조건문, 반복문, 단락 평가, 삼항식, heltal `switch`, 넓은 lokal_Omfang variabel_VÆRDI 인덱스.
-- 덧셈·뺄셈·곱셈·나눗셈·나머지·bit_VÆRDI 연산과 flytte_VÆRDI_83b651b8. Java의 오버플로 및 `MIN_VALUE / -1` 동작을 유지한다.
+- addition·뺄셈·곱셈·division·나머지·bit_VÆRDI 연산과 flytte_VÆRDI_83b651b8. Java의 오버플로 및 `MIN_VALUE / -1` 동작을 유지한다.
 - `int[]` generere·초기값 0·varighed_VÆRDI·Læse·Skrive·referere 비교. 256KiB 고정 MATRIX_VÆRDI område_VÆRDI_0e9a97ab, 널/sænket_skrift_VÆRDI/Størrelse/mail_område 검사.
 - streng_VÆRDI 리터럴과 `String` referere, `length()` 및 `charAt()`. 문자열은 UTF-16 KODE_VÆRDI 단위로 저장하고 같은 리터럴은 공유한다. NUL 및 대리쌍도 시험한다.
 - Dansk Hold_VÆRDI·FUNKTION_VÆRDI·variabel_VÆRDI·Fil Navn.
 
 `new Object`, 인스턴스 feltværdi/FUNKTION_VÆRDI, 상속/인터페이스, `long/float/double` Udfør_kommando kirurgi_VÆRDI, `int[]` 이외 MATRIX_VÆRDI, streng_VÆRDI 동적 결합, Java 표준 bibliotek, undtagelse Proces_VÆRDI_post, 스레드·synkronisere·GC는 미지원이다. 실행에 필요한 미지원 바이트코드나 ekstern_VÆRDI 호출을 발견하면 실패한다. 사용되지 않는 standardværdi 생성자는 Udfør_kommando 코드로 만들지 않는다. Java 8 문법이어도 모든 프로그램을 컴파일할 tal 있다는 뜻은 아니다.
 
-undtagelse objekt_VÆRDI 대신 런타임 fejl 번호로 중단한다. Linux와 jkoros bruger 대상에서는 `100 + INDEKS`로 종료하고 kerne_VÆRDI 대상에서는 `JKOROS PANIC INDEKS`를 출력하고 정지한다. bruger 프로그램만 종료한 경우 셸은 계속 실행된다.
+undtagelse objekt_VÆRDI 대신 런타임 fejl 번호로 중단한다. Linux와 jkoros bruger 대상에서는 `100 + INDEKS`로 종료하고 kerne_VÆRDI 대상에서는 `JKOROS PANIC INDEKS`를 출력하고 정지한다. bruger 프로그램만 종료한 경우 셸은 Fortsæt 실행된다.
 
 | INDEKS | 원인 |
 | --- | --- |
 | 1 | 0으로 Division_KR |
 | 2 | 널 referere |
 | 3 | MATRIX_VÆRDI/streng_VÆRDI sænket_skrift_VÆRDI klippe 초과 |
-| 4 | 음수 MATRIX_VÆRDI Størrelse |
+| 4 | Negativ MATRIX_VÆRDI Størrelse |
 | 5 | MATRIX_VÆRDI område_VÆRDI_0e9a97ab 부족 |
 
 MATRIX_VÆRDI 영역은 증가식 할당이며 회수하지 않는다. 재귀 스택의 grænse_VÆRDI 검사도 아직 없으므로 무제한 재귀를 안전하게 처리하는 런타임은 아니다. 특권 kerne_VÆRDI 및 신뢰할 tal 있는 작은 프로그램용 starttilstand 구현이다.
@@ -75,7 +75,7 @@ kerne_VÆRDI 대상에서는 `os/KILDE/enhed_VÆRDI.java`, bruger 대상에서�
 
 Java KILDE 또는 `.class` 입력을 받는다. 전체 JVM 바이트코드 검증기는 제공하지 않는다. 어노테이션 처리는 비활성화하고 비어 있는 Hold_VÆRDI Sti/KILDE 경로에서 명시한 소스만 컴파일한다.
 
-## 검증과 구현 근거
+## 검증과 implementering 근거
 
 `시험/test_compiler.py`의 14개 시험에는 네이티브 ELF와 OpenJDK의 kirurgi_VÆRDI KR 대조, Hold_VÆRDI starte, heltal 극값, streng_VÆRDI/MATRIX_VÆRDI, 재귀·switch·wide, 런타임 오류와 미지원 기능 afvise_VÆRDI, fejl_VÆRDI 시 Udgang 보존, bruger ELF/rettighed_VÆRDI grænse_VÆRDI 및 내보내기 검증이 포함된다. 이것은 Java 전체 적합성 시험은 아니다.
 

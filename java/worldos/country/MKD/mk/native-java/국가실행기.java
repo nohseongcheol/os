@@ -52,9 +52,9 @@ public final class 국가실행기 {
         }
     }
     static String хаш_датотека(Path ПАТЕКА) throws Exception {
-        MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); byte[] податоци = new byte[1024 * 1024];
-        try (InputStream 입력 = Files.newInputStream(ПАТЕКА)) { for (int должина_VALUE; (должина_VALUE = 입력.read(податоци)) >= 0;) 계산.update(податоци,0,должина_VALUE); }
-        return хаш_СМС(계산.digest());
+        MessageDigest калкулација = MessageDigest.getInstance("SHA-256"); byte[] податоци = new byte[1024 * 1024];
+        try (InputStream внос = Files.newInputStream(ПАТЕКА)) { for (int должина_VALUE; (должина_VALUE = внос.read(податоци)) >= 0;) калкулација.update(податоци,0,должина_VALUE); }
+        return хаш_СМС(калкулација.digest());
     }
     static String хаш_СМС(byte[] податоци) {
         StringBuilder Текст = new StringBuilder(); for (byte VALUE : податоци) Текст.append(String.format(Locale.ROOT,"%02x",VALUE & 255)); return Текст.toString();
@@ -76,7 +76,7 @@ public final class 국가실행기 {
     static void извлекува(Path Архива_VALUE, Path одредиште_VALUE) throws Exception {
         for (String Име : 명령출력(Arrays.asList("tar","-tzf",Архива_VALUE.toString())).split("\n")) 내부경로(одредиште_VALUE, Име);
         for (String ред : 명령출력(Arrays.asList("tar","-tvzf",Архива_VALUE.toString())).split("\n"))
-            if (!ред.isEmpty() && ред.charAt(0) != '-' && ред.charAt(0) != 'd') throw new IOException("외부 링크 또는 특수 파일을 포함한 의존성");
+            if (!ред.isEmpty() && ред.charAt(0) != '-' && ред.charAt(0) != 'd') throw new IOException("외부 링크 또는 специјални 파일을 포함한 의존성");
         Files.createDirectories(одредиште_VALUE);
         int статус_VALUE = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",Архива_VALUE.toString(),"-C",одредиште_VALUE.toString()).inheritIO().start().waitFor();
         if (статус_VALUE != 0) throw new IOException("의존성 Архива_VALUE издание_Склад неуспех_VALUE");
@@ -122,10 +122,10 @@ public final class 국가실행기 {
             }
             환경.put("QEMU_AARCH64",програма_стартувач.toString());
         }
-        MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); Collections.sort(소유파일들);
-        for (String Име : 소유파일들) { 계산.update(Име.getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(내부경로(извор_дрво,Име))); }
-        계산.update("ip.conf\0".getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(ipConfig));
-        String извор_хаш = хаш_СМС(계산.digest()); Path 빌드표식 = јадро_VALUE.resolve("build/worldos-source.sha256");
+        MessageDigest калкулација = MessageDigest.getInstance("SHA-256"); Collections.sort(소유파일들);
+        for (String Име : 소유파일들) { калкулација.update(Име.getBytes(StandardCharsets.UTF_8)); калкулација.update(Files.readAllBytes(내부경로(извор_дрво,Име))); }
+        калкулација.update("ip.conf\0".getBytes(StandardCharsets.UTF_8)); калкулација.update(Files.readAllBytes(ipConfig));
+        String извор_хаш = хаш_СМС(калкулација.digest()); Path 빌드표식 = јадро_VALUE.resolve("build/worldos-source.sha256");
         if (Дејство.equals("build") || !Files.isRegularFile(빌드표식) || !Files.readString(빌드표식).trim().equals(извор_хаш)) {
             호출(јадро_VALUE,내부경로(јадро_VALUE,(String)Подесувања.get("builder")),Collections.emptyList(),환경);
             Files.writeString(빌드표식,извор_хаш + "\n");

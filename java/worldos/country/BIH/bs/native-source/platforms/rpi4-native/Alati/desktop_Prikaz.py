@@ -153,10 +153,10 @@ class povezati_desktop:
                             if Skriveno_VALUE:klijent.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             klijent.sendall(bytes([oblast_VALUE])+머리)
                             for _ in range(unos_COUNT):
-                                사각형=EXACT_VALUE(server_VALUE,12);가로,Vertikalno_položaj,폭,높이,kodiranje_VALUE=struct.unpack('>HHHHi',사각형)
+                                pravougaonik=EXACT_VALUE(server_VALUE,12);가로,Vertikalno_položaj,폭,visina,kodiranje_VALUE=struct.unpack('>HHHHi',pravougaonik)
                                 if kodiranje_VALUE!=0:raise ValueError('unexpected framebuffer encoding: '+str(kodiranje_VALUE))
-                                klijent.sendall(사각형)
-                                남음=폭*높이*화소바이트
+                                klijent.sendall(pravougaonik)
+                                남음=폭*visina*화소바이트
                                 while 남음:
                                     podaci=EXACT_VALUE(server_VALUE,min(남음,65536));klijent.sendall(podaci);남음-=len(podaci)
                         elif oblast_VALUE==1:
@@ -208,7 +208,7 @@ class povezati_desktop:
                     if unos_COUNT>512: raise ValueError('too many encodings')
                     부호들=struct.unpack('>'+str(unos_COUNT)+'i',EXACT_VALUE(klijent,unos_COUNT*4))
                     포인터지원=-239 in 부호들
-                    # 로컬 화면 중계는 zadana_vrijednost Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
+                    # 로컬 Ekran 중계는 zadana_vrijednost Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
                     tijelo_teksta=struct.pack('>BHi',0,1,0)
                 elif oblast_VALUE in (3,150): tijelo_teksta=EXACT_VALUE(klijent,9)
                 elif oblast_VALUE==248:

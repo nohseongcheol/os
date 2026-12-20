@@ -18,22 +18,22 @@ from 되돌림시험서버 import 되돌림시험서버
 
 
 def koristiti():
-    출력 = radnja_koren / 'build/verification/execution-network-review'
-    출력.mkdir(parents=True, exist_ok=True)
+    izlaz = radnja_koren / 'build/verification/execution-network-review'
+    izlaz.mkdir(parents=True, exist_ok=True)
     izveštaj_VALUE = {'passed': False, 'linux_loaded': False, 'checks': [],
           'kernel_sha256': hashlib.sha256((radnja_koren / 'build/kernel8.img').read_bytes()).hexdigest(),
           'network_scope': 'QEMU guest <-> independent host TCP/UDP peers; not a public Internet or remote LAN test'}
     izvor_Datoteke = {
         'dozvola_proveriti': '''public class dozvola_proveriti {
- public static void main(String[] 인수) {
+ public static void main(String[] Argumenti) {
   System.out.println("EL0_PROBE_READY");
   int 수 = 0; while (true) { 수++; }
  }
 }''',
         'Mreža_proveriti': '''import java.net.*;
 public class Mreža_proveriti {
- public static void main(String[] 인수) throws Exception {
-  Socket veze = new Socket("10.0.2.2", Integer.parseInt(인수[0]));
+ public static void main(String[] Argumenti) throws Exception {
+  Socket veze = new Socket("10.0.2.2", Integer.parseInt(Argumenti[0]));
   veze.setSoTimeout(3000);
   byte[] SMS = "TCP 한글\\n".getBytes("UTF-8");
   veze.getOutputStream().write(SMS);
@@ -42,7 +42,7 @@ public class Mreža_proveriti {
   veze.close();
   DatagramSocket učesnik = new DatagramSocket(); učesnik.setSoTimeout(3000);
   SMS = "UDP 한글".getBytes("UTF-8");
-  učesnik.send(new DatagramPacket(SMS, SMS.length, InetAddress.getByName("10.0.2.2"), Integer.parseInt(인수[1])));
+  učesnik.send(new DatagramPacket(SMS, SMS.length, InetAddress.getByName("10.0.2.2"), Integer.parseInt(Argumenti[1])));
   byte[] odgovor = new byte[64]; DatagramPacket datagram = new DatagramPacket(odgovor, odgovor.length);
   učesnik.receive(datagram);
   if (datagram.getLength() != SMS.length) throw new RuntimeException("UDP length");
@@ -53,7 +53,7 @@ public class Mreža_proveriti {
 }''',
         'primiti_proveriti': '''import java.net.*;
 public class primiti_proveriti {
- public static void main(String[] 인수) throws Exception {
+ public static void main(String[] Argumenti) throws Exception {
   ServerSocket server_VALUE = new ServerSocket(9300); server_VALUE.setSoTimeout(5000);
   DatagramSocket učesnik = new DatagramSocket(9301); učesnik.setSoTimeout(5000);
   System.out.println("INBOUND_READY");
@@ -67,9 +67,9 @@ public class primiti_proveriti {
 }''',
     }
     for ime, izvor in izvor_Datoteke.items():
-        (출력 / (ime + '.java')).write_text(izvor, encoding='utf-8')
-    subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(출력)] +
-                          [str(출력 / (ime + '.java')) for ime in izvor_Datoteke])
+        (izlaz / (ime + '.java')).write_text(izvor, encoding='utf-8')
+    subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(izlaz)] +
+                          [str(izlaz / (ime + '.java')) for ime in izvor_Datoteke])
     LOG_snimi = bytearray()
     def 빈접속번호(tip_oblast=socket.SOCK_STREAM):
         with socket.socket(socket.AF_INET, tip_oblast) as SEARCH_VALUE:
@@ -111,10 +111,10 @@ public class primiti_proveriti {
                 kontrola_VALUE.connect(str(kontrola_putanja))
                 tok_VALUE = kontrola_VALUE.makefile('rwb')
                 json.loads(tok_VALUE.readline())
-                def zahtev(명령어, 인수=None):
+                def zahtev(명령어, Argumenti=None):
                     podaci = {'execute': 명령어}
-                    if 인수 is not None:
-                        podaci['arguments'] = 인수
+                    if Argumenti is not None:
+                        podaci['arguments'] = Argumenti
                     tok_VALUE.write((json.dumps(podaci) + '\n').encode())
                     tok_VALUE.flush()
                     while True:
@@ -144,7 +144,7 @@ public class primiti_proveriti {
                     prenos_VALUE.connect('127.0.0.4', Datoteka_broj_porta, timeout=20)
                     prenos_VALUE.login()
                     for ime in izvor_Datoteke:
-                        prenos_VALUE.storbinary('STOR ' + ime + '.class', io.BytesIO((출력 / (ime + '.class')).read_bytes()))
+                        prenos_VALUE.storbinary('STOR ' + ime + '.class', io.BytesIO((izlaz / (ime + '.class')).read_bytes()))
                 처음 = len(LOG_snimi)
                 poslati('java dozvola_proveriti\n'.encode())
                 primiti(b'EL0_PROBE_READY\r\n', 처음)
@@ -184,7 +184,7 @@ public class primiti_proveriti {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(LOG_snimi)
                 poslati('java 창예제\n'.encode())
-                primiti('GUI 예제 Pripremi: 창예제\r\n'.encode(), 처음)
+                primiti('GUI Primeri Pripremi: 창예제\r\n'.encode(), 처음)
                 처음 = len(LOG_snimi)
                 poslati(bytes([30, 2, 1, 0, 0, 0, 0]))
                 primiti(처음=처음)
@@ -210,8 +210,8 @@ public class primiti_proveriti {
             except subprocess.TimeoutExpired:
                 Proces_VALUE.kill()
                 Proces_VALUE.wait()
-        (출력 / 'serial.log').write_bytes(LOG_snimi)
-        (출력 / 'report.json').write_text(json.dumps(izveštaj_VALUE, ensure_ascii=False, indent=2) + '\n')
+        (izlaz / 'serial.log').write_bytes(LOG_snimi)
+        (izlaz / 'report.json').write_text(json.dumps(izveštaj_VALUE, ensure_ascii=False, indent=2) + '\n')
     print(json.dumps({Ključ_VALUE: izveštaj_VALUE[Ključ_VALUE] for Ključ_VALUE in ('passed', 'checks', 'network_scope')}, ensure_ascii=False, indent=2))
 
 

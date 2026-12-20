@@ -28,8 +28,8 @@ def Rith_2():
             def scríobh_Socruithe(sonraí):
                 Socruithe_comhad.write_text(json.dumps(sonraí, ensure_ascii=False) + '\n')
                 Socruithe_comhad.chmod(0o600)
-            def fíoraigh_Socruithe(blaosc, 화면):
-                scríobh_Socruithe({'user': 'user', 'ssh_password': blaosc, 'vnc_password': 화면})
+            def fíoraigh_Socruithe(blaosc, scáileán):
+                scríobh_Socruithe({'user': 'user', 'ssh_password': blaosc, 'vnc_password': scáileán})
                 원본 = Socruithe_comhad.read_bytes()
                 Ullmhaigh(시험터)
                 assert Socruithe_comhad.read_bytes() == 원본, 'Settings were rewritten'
@@ -37,9 +37,9 @@ def Rith_2():
                 일치 = re.search(r'화면암호\[\] = \{([^}]+)\}', 머리)
                 assert 일치 and len(일치.group(1).split(',')) == 8, 'Native VNC key must be eight bytes'
                 assert (Socruithe_cosán / 'Próifíl.h').stat().st_mode & 0o777 == 0o600
-            for blaosc, 화면 in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
+            for blaosc, scáileán in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
                               ('a' * 15, '12345678'), ('a' * 16, '123456789'), ('a' * 256, 'v' * 1024)]:
-                fíoraigh_Socruithe(blaosc, 화면)
+                fíoraigh_Socruithe(blaosc, scáileán)
             tuairisc_VALUE['checks'].append('Configuration accepts empty, one-character, short, long and UTF-8 SSH passwords; VNC key has fixed storage')
             for athraigh_VALUE, iontráil_VALUE in [({'user': 'other'}, 'user'), ({'ssh_password': 1234}, 'ssh_password'),
                                ({'ssh_password': '한' * 86}, 'ssh_password'),
@@ -61,9 +61,9 @@ def Rith_2():
             def Rith_ordú(Argóintí, LOG_ró):
                 subprocess.run(list(map(str, Argóintí)), cwd=str(teilgean_fréamh), stdout=LOG_ró,
                                stderr=subprocess.STDOUT, check=True, timeout=240)
-            for Ainm, blaosc, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
+            for Ainm, blaosc, scáileán in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + Ainm, flush=True)
-                fíoraigh_Socruithe(blaosc, 화면)
+                fíoraigh_Socruithe(blaosc, scáileán)
                 tomhas = Aschur / Ainm
                 tomhas.mkdir(exist_ok=True)
                 with (tomhas / 'build.log').open('wb') as LOG_ró:

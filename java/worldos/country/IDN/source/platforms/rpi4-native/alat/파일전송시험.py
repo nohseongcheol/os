@@ -43,8 +43,8 @@ def jalankan():
                 if time.monotonic() > mengakhiri_OFFSET or Proses.poll() is not None:
                     raise AssertionError('UART timeout/exit: ' + data.decode('utf-8', 'replace'))
                 for 누름값, _ in pemilih.select(.1):
-                    조각 = 누름값.fileobj.read(4096)
-                    if 조각: data.extend(조각); transkrip.extend(조각)
+                    fragmen = 누름값.fileobj.read(4096)
+                    if fragmen: data.extend(fragmen); transkrip.extend(fragmen)
                 if b'PANIC:' in data or b'FAIL ' in data: raise AssertionError(data)
             return data.decode('utf-8', 'replace').replace('\r\n', '\n')
         def shell(baris_masukan):
@@ -84,7 +84,7 @@ def jalankan():
             teks = shell('./인사.jar 세상')
             assert 'JAR Jalankan_perintah: 세상' in teks and 'exit 0' in teks, teks
             validasi_lapor['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct data { int 수; double 비율; };\nint SUM_VALUE(int n) { return n ? n + SUM_VALUE(n-1) : 0; }\nint main(void) { struct data VALUE = {SUM_VALUE(10), 1.25}; if (VALUE.수 != 55 || VALUE.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = buat_file("cc.txt", baca_tulis | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; tulis_file_data(문서, 인사, sizeof(인사)-1); Tutup_file(문서); tulis_file_data(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct data { int 수; double 비율; };\nint SUM_VALUE(int n) { return n ? n + SUM_VALUE(n-1) : 0; }\nint main(void) { struct data VALUE = {SUM_VALUE(10), 1.25}; if (VALUE.수 != 55 || VALUE.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int Dokumentasi = buat_file("cc.txt", baca_tulis | 없으면만들기 | 내용비우기, 0600); if (Dokumentasi < 0) return 1; tulis_file_data(Dokumentasi, 인사, sizeof(인사)-1); Tutup_file(Dokumentasi); tulis_file_data(1, 인사, sizeof(인사)-1); return 0; }\n'
             transfer_file_koneksi.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             teks = shell('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in teks and 'exit 0' in teks, teks
             teks = shell('run 한글.elf'); assert 'CC NATIVE PASS' in teks and 'exit 0' in teks, teks
@@ -191,8 +191,8 @@ public class eksternal_komunikasi { public static void main(String[] args) throw
             print('PASS native ARM64 TCP/FTP upload, download, Unicode, failed overwrite preservation')
         finally:
             for 누름값,_ in pemilih.select(0):
-                조각=누름값.fileobj.read(65536)
-                if 조각: transkrip.extend(조각)
+                fragmen=누름값.fileobj.read(65536)
+                if fragmen: transkrip.extend(fragmen)
             bridge.Jeda_acara.set()
             Proses.terminate()
             try: Proses.wait(timeout=5)

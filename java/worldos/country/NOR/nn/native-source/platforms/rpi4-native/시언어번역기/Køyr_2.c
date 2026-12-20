@@ -6,7 +6,7 @@
 #include <stdint.h>
 extern const unsigned char *시언어출력(size_t *);
 extern const char *자바미리번역원문(const char *);
-typedef struct { unsigned char identifikator_VALUE[16];uint16_t TYPE_kategori,maskin_TYPE;uint32_t 판번호;uint64_t oppføring_p,app_hode_OFFSET,del_hode_OFFSET;uint32_t 설정비트;uint16_t Storleik,app_hode_endre_storleik,app_hode_COUNT,del_hode_endre_storleik,del_hode_COUNT,del_namn_tabell; } hode_VALUE;
+typedef struct { unsigned char identifikator_VALUE[16];uint16_t TYPE_kategori,maskin_TYPE;uint32_t Versjon;uint64_t oppføring_p,app_hode_OFFSET,del_hode_OFFSET;uint32_t 설정비트;uint16_t Storleik,app_hode_endre_storleik,app_hode_COUNT,del_hode_endre_storleik,del_hode_COUNT,del_namn_tabell; } hode_VALUE;
 typedef struct {uint32_t TYPE_kategori,설정비트;uint64_t OFFSET_VALUE,ADDRESS,물리주소,파일영역크기,기억영역크기,맞춤;} segment_VALUE;
 static unsigned char IMAGE[16384];
 static int publiser_oppføring(const char *Namn){

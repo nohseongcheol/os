@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PyPI 실물 배포와 부정 입력·RAM 되돌림을 자체 커널에서 검사한다."""
+"""PyPI 실물 배포와 부정 kōkuhunga·RAM 되돌림을 자체 커널에서 검사한다."""
 import argparse
 import hashlib
 import io
@@ -69,7 +69,7 @@ def whakahaere():
     실물기록 = json.loads((Rokiroki_ara/'micropython-bisect==3.3.3.json').read_text())
     assert 실물기록['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for Ingoa, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import tohu_tāpiri_taumaha\n', '검증꾸러미/계산.py': 'def tohu_tāpiri_taumaha(가,나):\n return 가+나\n'}),
             ('jkoros-space', {'space%d.py' % 수: 'uara=1\n' for 수 in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         raraunga = 시험휠(Ingoa, 파일들)
@@ -92,9 +92,9 @@ def whakahaere():
             if time.monotonic() > 끝 or Hātepe.poll() is not None:
                 raise AssertionError('게스트 whakautu 없음: '+Ihirangi_uara.decode('utf-8','replace'))
             for tāurunga_uara, _ in pūtīpako_a916db4e.select(.1):
-                조각 = tāurunga_uara.fileobj.read(4096)
-                Ihirangi_uara.extend(조각)
-                대화기록.extend(조각)
+                kongakonga = tāurunga_uara.fileobj.read(4096)
+                Ihirangi_uara.extend(kongakonga)
+                대화기록.extend(kongakonga)
         return Ihirangi_uara.decode('utf-8', 'replace').replace('\r\n','\n')
     def anga(tono, whakaatu_uara=b'jkoros-native> '):
         Hātepe.stdin.write(tono.encode()+b'\n')
@@ -120,7 +120,7 @@ def whakahaere():
         kawe_tono('python -m pip list', 'micropython-bisect 3.3.3')
         kawe_tono('pip install micropython-bisect==3.3.3 --port '+str(접속번호), '이미 설치됨:')
         kawe_tono('pip install jkoros-fixture==1.0 --port '+str(접속번호), 'tāuta_uara 완료: jkoros-fixture')
-        kawe_tono('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        kawe_tono('python -c \'from 검증꾸러미 import tohu_tāpiri_taumaha; print(tohu_tāpiri_taumaha(20,22))\'', '\n42\n')
         kawe_tono('pip install jkoros-syntax==1.0 --port '+str(접속번호), 'pūpū Pōhēhē:', 1)
         kawe_tono('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 Pōhēhē 보존")\'', '구문 Pōhēhē 보존')
         tukuatu_Ngā_Kōnae('공간시험.py', (whakaatu_pūtake/'시험/PYTHON/꾸러미공간시험.py').read_bytes())

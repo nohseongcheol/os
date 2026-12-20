@@ -1,4 +1,6 @@
 original	localized	status
+test_낱말	test_kalima	functional-proposal
+test_언어	test_Lugha	functional-proposal
 가닥	mtungo_thamani	functional-proposal
 가닥객체	mtungo_kipengee	functional-proposal
 가닥대상	mtungo_lengo	functional-proposal
@@ -15,15 +17,20 @@ original	localized	status
 가림	barakoa_thamani	functional-proposal
 가림값	biti_barakoa	functional-proposal
 가상기계	pepe_mashine	functional-proposal
+가상기계들	mashinePepe	functional-proposal
+가상상자	KidhibitiChaVirtualBox	functional-proposal
+가상상자실행	KuendeshaKwaVirtualBox	functional-proposal
 가상주소	anwani_sibayana	functional-proposal
 가상표시장치	pepe_onyesha	functional-proposal
 가상호출	pepe_ita	functional-proposal
 가지	tawi_thamani	functional-proposal
+가짜상자	KiigajiChaVirtualBox	functional-proposal
 감시	monita_thamani	functional-proposal
 감시경로	monita_njia	functional-proposal
 값	thamani	functional-proposal
 값269	thamani_269	functional-proposal
 값길이	thamani_urefu	functional-proposal
+개발	khuendelea	functional-proposal
 개발꾸러미내보내기	hamisha_SDK	functional-proposal
 개발꾸러미번역	SDK_jenga	functional-proposal
 개인설정	mipangizo_binafsi	functional-proposal
@@ -34,6 +41,7 @@ original	localized	status
 객체	kipengee_thamani	functional-proposal
 객체참조	kipengee_Marejeleo	functional-proposal
 갱신	onyesha_upya	functional-proposal
+거리	umbali	functional-proposal
 거부	kataa_thamani	functional-proposal
 검사식	hundi_usemi	functional-proposal
 검사합	jumla	functional-proposal
@@ -46,7 +54,9 @@ original	localized	status
 게스트주소	mgeni_anwani	functional-proposal
 게스트파일	mgeni_faili	functional-proposal
 게시	chapisha_thamani	functional-proposal
+결과	tokeo	functional-proposal
 겹	tandazo_thamani	functional-proposal
+경계	mpaka	functional-proposal
 경로	njia	functional-proposal
 경로검사	hundi_njia	functional-proposal
 경로길이	njia_urefu	functional-proposal
@@ -59,6 +69,7 @@ original	localized	status
 경로이름	njia_jina	functional-proposal
 경로인수	njia_hoja	functional-proposal
 경로확인	hakikisha_njia	functional-proposal
+계속	Endelea	functional-proposal
 계승	namba_kamilifu_2474c4d7	functional-proposal
 계층	tabaka_thamani	functional-proposal
 고객	teja_thamani	functional-proposal
@@ -116,6 +127,7 @@ original	localized	status
 글바이트	SMS_baiti	functional-proposal
 글보내기	tuma_SMS	functional-proposal
 글상자	eneo_la_matini	functional-proposal
+글쇠	kibonyezo	functional-proposal
 글쇠기호	Kitufe_ishara	functional-proposal
 글쇠넣기	mlisho_Kitufe	functional-proposal
 글쇠배열	Kitufe_Muundo	functional-proposal
@@ -172,6 +184,7 @@ original	localized	status
 길이주소	urefu_anwani	functional-proposal
 길이포인터	urefu_kielekezi	functional-proposal
 깃발	alama_thamani	functional-proposal
+까닭	sababu	functional-proposal
 꺼내기	POP_thamani	functional-proposal
 꼬리	mkia_thamani	functional-proposal
 꼬리표들	Lebo_Orodha	functional-proposal
@@ -190,6 +203,7 @@ original	localized	status
 끝점	tamatia_pointi	functional-proposal
 끝주소	tamatia_anwani	functional-proposal
 끼워넣기	chomeka	functional-proposal
+나누기	gawanya	functional-proposal
 내려받기	pakua	functional-proposal
 내보낼함수	hamisha_mbinu	functional-proposal
 내부값	jirani	functional-proposal
@@ -197,11 +211,16 @@ original	localized	status
 내용길이	maudhui_urefu	functional-proposal
 내용시작	maudhui_Anza	functional-proposal
 내용자료	data_muhimu_data	functional-proposal
+너비	upana	functional-proposal
 넘침	ziada_thamani	functional-proposal
 넘침여부	ziada	functional-proposal
+넷째	ya_nne	functional-proposal
+높이	Urefu	functional-proposal
 누르기	bofya_kitufe	functional-proposal
 다리	daraja_thamani	functional-proposal
 다리형	daraja_aina	functional-proposal
+다섯째	ya_tano	functional-proposal
+다음	Mbele	functional-proposal
 단계	hatua_thamani	functional-proposal
 단어	Neno_thamani	functional-proposal
 단어값	Neno_data	functional-proposal
@@ -219,6 +238,7 @@ original	localized	status
 대화가능	teknolojia_ya_maelezo_ingiliani	functional-proposal
 대화허용	Ruhusu_ingiliani	functional-proposal
 대화형	ingiliani	functional-proposal
+더하기	kuongeza	functional-proposal
 도구	Zana	functional-proposal
 도구글자	zana_kibambo	functional-proposal
 도구닫기	zana_funga	functional-proposal
@@ -241,14 +261,19 @@ original	localized	status
 되돌림변경	tendua_Mabadiliko	functional-proposal
 되돌림자료	tendua_data	functional-proposal
 되돌림저장	kituo_cha_ukaguzi	functional-proposal
+둘	wili	functional-proposal
+둘째	ya_pili	functional-proposal
 뒤	Nyuma_thamani	functional-proposal
 뒤길이	Nyuma_thamani_urefu	functional-proposal
+뒤로	Nyuma	functional-proposal
 뒤형	Nyuma_thamani_aina	functional-proposal
 들어가기	ingiza	functional-proposal
 들어온연결	Inayoingia_muunganisho	functional-proposal
 등록	sajili_ingizo	functional-proposal
+등록목록	somaOrodhaYaMashineZilizosajiliwa	functional-proposal
 라이브러리	maktaba	functional-proposal
 로그	batli_thamani	functional-proposal
+리눅스시작	KiingilioChaMchakatoWaLinux	functional-proposal
 마디	fundo_thamani	functional-proposal
 마디이름	fundo_jina	functional-proposal
 마련	tengea_thamani	functional-proposal
@@ -332,6 +357,7 @@ original	localized	status
 묶음도구	Hifadhi_zana	functional-proposal
 묶음수	Kikundi_panga_ukubwa	functional-proposal
 문맥	Muktadha_thamani	functional-proposal
+문서	Nyaraka	functional-proposal
 문서관리	warak_msimamizi	functional-proposal
 문자값	msimbo_wa_kibambo	functional-proposal
 문자부호	seti_kibambo	functional-proposal
@@ -348,6 +374,7 @@ original	localized	status
 문자자료	kibambo_bafa	functional-proposal
 문자화면	kibambo_onyesha	functional-proposal
 문장	kauli_thamani	functional-proposal
+밀리초	millisekunde	functional-proposal
 밀어올리기	biringiza	functional-proposal
 바꾸기	badilisha_thamani	functional-proposal
 바로가기	njia_ya_mkato_thamani	functional-proposal
@@ -448,6 +475,8 @@ original	localized	status
 빌드	jenga_mfumo	functional-proposal
 빌드경로	jenga_njia	functional-proposal
 빌드하기	jenga	functional-proposal
+빼기	kutoa	functional-proposal
+사각형	mstatili	functional-proposal
 사건	tukio	functional-proposal
 사건들	Matukio_Orodha	functional-proposal
 사건목록	tukio_Orodha	functional-proposal
@@ -514,6 +543,7 @@ original	localized	status
 상태예외	hali_vighairi	functional-proposal
 상태포트	hali_kituo	functional-proposal
 상호통신망등록	sajili_IP	functional-proposal
+색	rangi	functional-proposal
 서버	seva_thamani	functional-proposal
 서버연결접속번호	seva_Stream_kituo	functional-proposal
 서버원문	seva_chanzo	functional-proposal
@@ -524,6 +554,7 @@ original	localized	status
 선택	uteuzi_thamani	functional-proposal
 선택기	kiteuzi_a916db4e	functional-proposal
 선택사항	chaguo	functional-proposal
+설명	Maelezo	functional-proposal
 설정	Mipangilio	functional-proposal
 설정값	Mipangilio_thamani	functional-proposal
 설정경로	Mipangilio_njia	functional-proposal
@@ -535,9 +566,11 @@ original	localized	status
 설정확인	thibitisha_Mipangilio	functional-proposal
 설치	sakinisha_thamani	functional-proposal
 설치경로	usakinishaji_njia	functional-proposal
+성공	mafanikio	functional-proposal
 세로이동	Wima	functional-proposal
 세로좌표	Kitufe_cha_Y_kiratibu	functional-proposal
 셈통	kihesabu_thamani	functional-proposal
+셋째	ya_tatu	functional-proposal
 셸	sheli	functional-proposal
 셸도구	sheli_Zana	functional-proposal
 셸문법	sheli_sintaksi	functional-proposal
@@ -550,6 +583,7 @@ original	localized	status
 소유	mmiliki_thamani	functional-proposal
 소유자	mmiliki_kipengee	functional-proposal
 소유종	mmiliki	functional-proposal
+속도	haraka	functional-proposal
 속성	sifa_thamani	functional-proposal
 속성값	sifa_data	functional-proposal
 속성이름	sifa_jina	functional-proposal
@@ -587,6 +621,7 @@ original	localized	status
 시작클래스	ingizo_tabaka	functional-proposal
 시작하기	Anza_kazi	functional-proposal
 시피유권한	CPU_kibali_kiwango	functional-proposal
+시험	Majaribio	functional-proposal
 식	usemi_thamani	functional-proposal
 식별값	akaunti_thamani	functional-proposal
 식별자	kitambulishi_thamani	functional-proposal
@@ -682,9 +717,11 @@ original	localized	status
 예외종	vighairi_tabaka	functional-proposal
 예외참조	vighairi_Marejeleo	functional-proposal
 예외처리	kishiko_vighairi	functional-proposal
+예제	mifano	functional-proposal
 오류	kosa	functional-proposal
 오류값	msimbo_wa_kosa	functional-proposal
 오류참조	kosa_Marejeleo	functional-proposal
+오른쪽	a_kuume	functional-proposal
 오프라인	teknolojia_ya_maelezo_Nje_ya_mtandao	functional-proposal
 올리기	pakia_Faili	functional-proposal
 올릴이름	pakia_jina	functional-proposal
@@ -692,6 +729,7 @@ original	localized	status
 완충공간	bafa_Hifadhi	functional-proposal
 완충크기	bafa_panga_ukubwa	functional-proposal
 외부원문	mfululizo_wa_juu	functional-proposal
+왼쪽	kushoto	functional-proposal
 요소	elementi_thamani	functional-proposal
 요약	muhtasari_thamani	functional-proposal
 우편자료	kikasha_barua_data	functional-proposal
@@ -780,6 +818,7 @@ original	localized	status
 읽기작업	msomaji	functional-proposal
 읽기전용	soma_tu_thamani	functional-proposal
 읽기전용값	soma_tu_msimbo	functional-proposal
+읽은값	thamaniIliyosomwa	functional-proposal
 입력칸	SMS_uga	functional-proposal
 입출력	I_T	functional-proposal
 입출력예외	I_T_vighairi	functional-proposal
@@ -804,6 +843,7 @@ original	localized	status
 자르기	kata_thamani	functional-proposal
 자리값	kielezo_thamani	functional-proposal
 자릿값	dijiti	functional-proposal
+자바	Java	functional-proposal
 자식	mtoto_thamani	functional-proposal
 자식공간	mtoto_eneo	functional-proposal
 자식식별자	mtoto_kitambulishi	functional-proposal
@@ -864,6 +904,7 @@ original	localized	status
 접근	fikia_ingizo	functional-proposal
 접근값	fikia_thamani	functional-proposal
 접근권한	vibali	functional-proposal
+접두	kiambishi_awali	functional-proposal
 접속	muunganisho_e05f319b	functional-proposal
 접속번호	namba_ya_kituo	functional-proposal
 접속설정	Maelezo_mafupi	functional-proposal
@@ -1003,10 +1044,12 @@ original	localized	status
 처리	Mchakato_thamani_ingizo	functional-proposal
 처리방식	Mchakato_hali_tumizi	functional-proposal
 첨자	hati_chini_thamani	functional-proposal
+첫째	a_kwanza	functional-proposal
 체계	mfumo_endeshi_thamani	functional-proposal
 체계도구	mfumo_zana	functional-proposal
 체계이름	mfumo_jina	functional-proposal
 체계조회	uliza_mfumo	functional-proposal
+초	sekunde	functional-proposal
 초기화	anzilisha	functional-proposal
 초점	Mlengo	functional-proposal
 초점요소	Lengwa	functional-proposal
@@ -1099,6 +1142,7 @@ original	localized	status
 틀처리	Mchakato_fremu	functional-proposal
 틀초기화	anzilisha_fremu	functional-proposal
 틀함수	fremu_mbinu	functional-proposal
+파이썬	Python	functional-proposal
 파일	faili	functional-proposal
 파일객체열기	unda_faili_kipengee	functional-proposal
 파일기술자	faili_kishiko	functional-proposal
@@ -1143,6 +1187,7 @@ original	localized	status
 파일흐름호출	faili_Stream_ita	functional-proposal
 판	toleo_thamani	functional-proposal
 판매자식별자	mchuuzi_kitambulishi	functional-proposal
+판번호	Toleo	functional-proposal
 판이름	toleo_jina	functional-proposal
 패턴	ruwaza_thamani	functional-proposal
 편집	hariri_thamani	functional-proposal
@@ -1169,6 +1214,7 @@ original	localized	status
 폴더이름	Saraka_jina	functional-proposal
 폴더지우기	ondoa_Saraka	functional-proposal
 폴더찾기	gundua_Saraka	functional-proposal
+표	meza	functional-proposal
 표검사	hundi_jedwali	functional-proposal
 표기	nukuu_thamani	functional-proposal
 표시	onyesha_thamani	functional-proposal
@@ -1188,6 +1234,8 @@ original	localized	status
 필드	uga_thamani	functional-proposal
 필드상수	uga_kisobadilika	functional-proposal
 필드이름	jina_la_uga	functional-proposal
+하나	moja	functional-proposal
+하드웨어	maunzi_ngumu	functional-proposal
 한국	Burundi	functional-proposal
 할당	tengea_Hifadhi	functional-proposal
 할당마당	ugawaji_Uwanja_wa_mchezo	functional-proposal
@@ -1259,6 +1307,8 @@ original	localized	status
 활성	Amilifu	functional-proposal
 활성인가	teknolojia_ya_maelezo_Amilifu	functional-proposal
 활성화	washa	functional-proposal
+회전	mzunguko	functional-proposal
+후보	mwaniaji	functional-proposal
 흐름	Stream_thamani	functional-proposal
 흐름쓰기	andika_Stream	functional-proposal
 흐름쓰기객체	Stream_Writer_kipengee	functional-proposal

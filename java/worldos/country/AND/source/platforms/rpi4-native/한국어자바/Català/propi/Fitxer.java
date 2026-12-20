@@ -10,7 +10,7 @@ public final class Fitxer {
         FileInputStream flux_VALOR = new FileInputStream(Nom);
         try {
             byte[] 임시 = new byte[16384]; int 수 = 0, VALOR;
-            while ((VALOR = flux_VALOR.read()) != -1) { if (수 == 임시.length) throw new E_S_excepció("Fitxer Mida 제한"); 임시[수++] = (byte)VALOR; }
+            while ((VALOR = flux_VALOR.read()) != -1) { if (수 == 임시.length) throw new E_S_excepció("Fitxer Mida Límit"); 임시[수++] = (byte)VALOR; }
             byte[] RESULTAT = new byte[수]; System.arraycopy(임시, 0, RESULTAT, 0, 수); return RESULTAT;
         } finally { flux_VALOR.close(); }
         } catch (java.io.IOException s_ha_produït_un_error) { throw CONVERT_excepció.E_S(s_ha_produït_un_error); }

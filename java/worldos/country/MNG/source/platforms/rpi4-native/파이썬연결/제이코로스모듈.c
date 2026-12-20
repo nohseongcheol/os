@@ -4,7 +4,7 @@
 #include "py/mperrno.h"
 #include "호출.h"
 #include "통신규약.h"
-static intptr_t 결과검사(intptr_t 결과) { if (결과 < 0) mp_raise_OSError(-결과); return 결과; }
+static intptr_t 결과검사(intptr_t дүн) { if (дүн < 0) mp_raise_OSError(-дүн); return дүн; }
 static const char *зам_аргумент(mp_obj_t утга) {
     size_t 개수; const char *ЗАМ = mp_obj_str_get_data(утга, &개수);
     if (!개수 || 개수 > 63) mp_raise_OSError(36 /* ENAMETOOLONG */);
@@ -18,8 +18,8 @@ static mp_obj_t 파일읽기(mp_obj_t Нэр) {
     if (nlr_push(&비지역복귀) == 0) {
         size_t Хэмжээ = 결과검사(사용자호출(9, файл_барих, 0, 0, 0, 0, 0));
         vstr_t өгөгдөл; vstr_init_len(&өгөгдөл, Хэмжээ);
-        intptr_t 결과 = 사용자호출(2, файл_барих, (uintptr_t)өгөгдөл.buf, Хэмжээ, 0, 0, 0);
-        결과검사(결과); өгөгдөл.len = 결과;
+        intptr_t дүн = 사용자호출(2, файл_барих, (uintptr_t)өгөгдөл.buf, Хэмжээ, 0, 0, 0);
+        결과검사(дүн); өгөгдөл.len = дүн;
         mp_obj_t утга = mp_obj_new_bytes_from_vstr(&өгөгдөл);
         nlr_pop(); 사용자호출(4, файл_барих, 0, 0, 0, 0, 0); return утга;
     }
@@ -60,17 +60,17 @@ static mp_obj_t 화면입력기다리기(void) { return mp_obj_new_int(결과검
 static MP_DEFINE_CONST_FUN_OBJ_0(화면기다림객체, 화면입력기다리기);
 static mp_obj_t тактын_дохио_утга(void) { return mp_obj_new_int_from_uint(사용자호출(7, 0, 0, 0, 0, 0, 0)); }
 static MP_DEFINE_CONST_FUN_OBJ_0(тактын_дохио_объект, тактын_дохио_утга);
-static mp_obj_t 전문열기(mp_obj_t 접속번호) {
-    int 자료위치 = mp_obj_get_int(접속번호); if (자료위치 < 0 || 자료위치 > 65535) mp_raise_OSError(MP_EINVAL);
+static mp_obj_t 전문열기(mp_obj_t Портын_дугаар) {
+    int 자료위치 = mp_obj_get_int(Портын_дугаар); if (자료위치 < 0 || 자료위치 > 65535) mp_raise_OSError(MP_EINVAL);
     intptr_t файл_барих = 결과검사(사용자호출(32, AF_INET, SOCK_DGRAM, 0, 0, 0, 0));
     struct pk_sockaddr_in 첫째값 = {0}; 첫째값.sin_family = AF_INET; 첫째값.sin_port = pk_htons(자료위치); 첫째값.sin_addr.s_addr = 0;
-    intptr_t 결과 = 사용자호출(33, файл_барих, (uintptr_t)&첫째값, sizeof(첫째값), 0, 0, 0);
-    if (결과 < 0) { 사용자호출(4, файл_барих, 0, 0, 0, 0, 0); 결과검사(결과); }
+    intptr_t дүн = 사용자호출(33, файл_барих, (uintptr_t)&첫째값, sizeof(첫째값), 0, 0, 0);
+    if (дүн < 0) { 사용자호출(4, файл_барих, 0, 0, 0, 0, 0); 결과검사(дүн); }
     return mp_obj_new_int(файл_барих);
 }
 static MP_DEFINE_CONST_FUN_OBJ_1(전문열기객체, 전문열기);
-static mp_obj_t 전문전송(mp_obj_t файл_барих, mp_obj_t 접속번호, mp_obj_t Агуулга_утга) {
-    int 자료위치 = mp_obj_get_int(접속번호); if (자료위치 < 1 || 자료위치 > 65535) mp_raise_OSError(MP_EINVAL);
+static mp_obj_t 전문전송(mp_obj_t файл_барих, mp_obj_t Портын_дугаар, mp_obj_t Агуулга_утга) {
+    int 자료위치 = mp_obj_get_int(Портын_дугаар); if (자료위치 < 1 || 자료위치 > 65535) mp_raise_OSError(MP_EINVAL);
     mp_buffer_info_t өгөгдөл; mp_get_buffer_raise(Агуулга_утга, &өгөгдөл, MP_BUFFER_READ);
     struct pk_sockaddr_in 첫째값 = {0}; 첫째값.sin_family = AF_INET; 첫째값.sin_port = pk_htons(자료위치); 첫째값.sin_addr.s_addr = pk_htonl(0x7f000001);
     return mp_obj_new_int(결과검사(사용자호출(34, mp_obj_get_int(файл_барих), (uintptr_t)өгөгдөл.buf, өгөгдөл.len, 0, (uintptr_t)&첫째값, sizeof(첫째값))));
@@ -93,9 +93,9 @@ static uint32_t 인터넷주소읽기(mp_obj_t утга) {
 }
 static mp_obj_t 전문주소전송(size_t 항목수, const mp_obj_t *аргумент_олонлог) {
     (void)항목수; uint32_t хаяг=인터넷주소읽기(аргумент_олонлог[1]);
-    int 접속번호=mp_obj_get_int(аргумент_олонлог[2]);if(접속번호<1||접속번호>65535)mp_raise_OSError(MP_EINVAL);
+    int Портын_дугаар=mp_obj_get_int(аргумент_олонлог[2]);if(Портын_дугаар<1||Портын_дугаар>65535)mp_raise_OSError(MP_EINVAL);
     mp_buffer_info_t өгөгдөл;mp_get_buffer_raise(аргумент_олонлог[3],&өгөгдөл,MP_BUFFER_READ);
-    struct pk_sockaddr_in зорилго={0};зорилго.sin_family=AF_INET;зорилго.sin_port=pk_htons(접속번호);зорилго.sin_addr.s_addr=pk_htonl(хаяг);
+    struct pk_sockaddr_in зорилго={0};зорилго.sin_family=AF_INET;зорилго.sin_port=pk_htons(Портын_дугаар);зорилго.sin_addr.s_addr=pk_htonl(хаяг);
     return mp_obj_new_int(결과검사(사용자호출(34,mp_obj_get_int(аргумент_олонлог[0]),(uintptr_t)өгөгдөл.buf,өгөгдөл.len,0,(uintptr_t)&зорилго,sizeof(зорилго))));
 }
 static MP_DEFINE_CONST_FUN_OBJ_VAR_BETWEEN(전문주소전송객체,4,4,전문주소전송);
@@ -113,9 +113,9 @@ static mp_obj_t нээх_урсгал(void) {
 }
 static MP_DEFINE_CONST_FUN_OBJ_0(흐름열기객체,нээх_урсгал);
 static mp_obj_t холбох_урсгал(mp_obj_t 종단,mp_obj_t хаяг_Бичвэр,mp_obj_t индекс) {
-    int 접속번호=mp_obj_get_int(индекс); if(접속번호<1||접속번호>65535)mp_raise_OSError(MP_EINVAL);
+    int Портын_дугаар=mp_obj_get_int(индекс); if(Портын_дугаар<1||Портын_дугаар>65535)mp_raise_OSError(MP_EINVAL);
     struct 인터넷통신주소 хаяг={0}; хаяг.хаяг_Гэр_бүл=үүл_Гэр_бүл;
-    хаяг.접속번호=망차례짧은수(접속번호); хаяг.Интернет_хаяг.хаяг_утга=Сүлжээ_бүхэл_тоо(인터넷주소읽기(хаяг_Бичвэр));
+    хаяг.Портын_дугаар=망차례짧은수(Портын_дугаар); хаяг.Интернет_хаяг.хаяг_утга=Сүлжээ_бүхэл_тоо(인터넷주소읽기(хаяг_Бичвэр));
     결과검사(사용자호출(37,mp_obj_get_int(종단),(uintptr_t)&хаяг,sizeof(хаяг),0,0,0));
     return mp_const_none;
 }
@@ -132,8 +132,8 @@ static mp_obj_t бичих_урсгал(mp_obj_t 종단,mp_obj_t Агуулга_
     return mp_obj_new_int(결과검사(사용자호출(1,mp_obj_get_int(종단),(uintptr_t)өгөгдөл.buf,өгөгдөл.len,0,0,0)));
 }
 static MP_DEFINE_CONST_FUN_OBJ_2(урсгал_Зохиолч_объект,бичих_урсгал);
-static mp_obj_t 잠시기다리기(mp_obj_t 시간) {
-    결과검사(사용자호출(17,mp_obj_get_int(시간),0,0,0,0,0)); return mp_const_none;
+static mp_obj_t 잠시기다리기(mp_obj_t Цаг) {
+    결과검사(사용자호출(17,mp_obj_get_int(Цаг),0,0,0,0,0)); return mp_const_none;
 }
 static MP_DEFINE_CONST_FUN_OBJ_1(기다림객체,잠시기다리기);
 static mp_obj_t 항목종류(mp_obj_t Нэр) {

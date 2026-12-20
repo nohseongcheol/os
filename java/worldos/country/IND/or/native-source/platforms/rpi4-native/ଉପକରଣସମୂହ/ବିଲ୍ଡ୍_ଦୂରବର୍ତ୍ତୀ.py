@@ -19,14 +19,14 @@ def ସୃଷ୍ଟି_ଦୂରବର୍ତ୍ତୀ(ପ୍ରୋଜେକ୍�
     원본들 += [ସୁରକ୍ଷିତ_ଖୋଳ / (ନାମ + '.c') for ନାମ in (
         'ecc_weierstrass', 'cipher_builtin_aes', 'cipher_builtin_arc4', 'cipher_builtin_chachapoly',
         'mac_builtin', 'compress_none', 'cipher_none', 'mac_none', 'sign_none', 'key_none')]
-    인수 = ବିନ୍ଯାସ + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
+    ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ = ବିନ୍ଯାସ + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
                     '-I', ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍ / 'ଦୂରବର୍ତ୍ତୀ_ମୂଲ୍ୟ', '-I', ନିର୍ଗମ, '-I', ସୁରକ୍ଷିତ_ଖୋଳ,
                     '-I', ପାସ୍_ୱାର୍ଡ୍_ମୂଲ୍ୟ / 'inc', '-I', ପାସ୍_ୱାର୍ଡ୍_ମୂଲ୍ୟ / 'src', '-isystem', '/usr/include/newlib']
     def 묶기(ନାମ, ପଥ_ତାଲିକା, 접두):
         목적들 = []
         for ପଥ in ପଥ_ତାଲିକା:
             ଲକ୍ଷସ୍ଥଳ_ମୂଲ୍ୟ = ନିର୍ଗମ / (접두 + ପଥ.stem + '.o')
-            ନିର୍ବାହ_କରିବା_ନିର୍ଦ୍ଦେଶ([번역기] + 인수 + ['-c', ପଥ, '-o', ଲକ୍ଷସ୍ଥଳ_ମୂଲ୍ୟ])
+            ନିର୍ବାହ_କରିବା_ନିର୍ଦ୍ଦେଶ([번역기] + ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ + ['-c', ପଥ, '-o', ଲକ୍ଷସ୍ଥଳ_ମୂଲ୍ୟ])
             목적들.append(ଲକ୍ଷସ୍ଥଳ_ମୂଲ୍ୟ)
         with tempfile.TemporaryDirectory(dir=str(ନିର୍ଗମ)) as 임시:
             ଗୋଷ୍ଠୀ_ମୂଲ୍ୟ = Path(임시) / ନାମ

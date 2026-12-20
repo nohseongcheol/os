@@ -4,7 +4,7 @@ heap_used	동적기억사용량
 new_array	додели_низа
 checked	провери_низа_INDEX
 length	зема_низа_должина
-divide	나누기
+divide	делење
 remainder	나머지여부
 arithmetic_shift	부호유지옮기기
 count	ставка_COUNT

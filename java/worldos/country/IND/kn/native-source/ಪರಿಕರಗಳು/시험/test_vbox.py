@@ -17,37 +17,37 @@ class 가짜상자:
         self.가상기계들 = {}
         self.ವೈಫಲ್ಯ_ಮೌಲ್ಯ = None
 
-    def __call__(self, 인수):
-        인수 = list(map(str, 인수))
-        self.명령들.append(인수)
-        if self.ವೈಫಲ್ಯ_ಮೌಲ್ಯ == 인수[1] or (인수[0] == 'make' and self.ವೈಫಲ್ಯ_ಮೌಲ್ಯ == 'make'):
+    def __call__(self, ಆರ್ಗ್ಯುಮೆಂಟುಗಳು):
+        ಆರ್ಗ್ಯುಮೆಂಟುಗಳು = list(map(str, ಆರ್ಗ್ಯುಮೆಂಟುಗಳು))
+        self.명령들.append(ಆರ್ಗ್ಯುಮೆಂಟುಗಳು)
+        if self.ವೈಫಲ್ಯ_ಮೌಲ್ಯ == ಆರ್ಗ್ಯುಮೆಂಟುಗಳು[1] or (ಆರ್ಗ್ಯುಮೆಂಟುಗಳು[0] == 'make' and self.ವೈಫಲ್ಯ_ಮೌಲ್ಯ == 'make'):
             self.ವೈಫಲ್ಯ_ಮೌಲ್ಯ = None
             raise ಮಾಡ್ಯೂಲ್_ಮೌಲ್ಯ.실행오류('시험용 ವೈಫಲ್ಯ_ಮೌಲ್ಯ')
-        if 인수[0] == 'make':
+        if ಆರ್ಗ್ಯುಮೆಂಟುಗಳು[0] == 'make':
             ಮಾರ್ಗ = self.ಮೂಲ_ಮೌಲ್ಯ / 'os/build/kernel.iso'
             ಮಾರ್ಗ.parent.mkdir(parents=True, exist_ok=True)
             ಮಾರ್ಗ.write_bytes(b'fake-iso-for-launcher-test')
             return 'build complete\n'
-        ಹಕ್ರಿಯೆ = 인수[1]
+        ಹಕ್ರಿಯೆ = ಆರ್ಗ್ಯುಮೆಂಟುಗಳು[1]
         if ಹಕ್ರಿಯೆ == 'list':
             return '\n'.join('"{}" {{{}}}'.format(ಮೌಲ್ಯ['name'], ಪದಸೂಚಿ) for ಪದಸೂಚಿ, ಮೌಲ್ಯ in self.가상기계들.items())
         if ಹಕ್ರಿಯೆ == 'createvm':
-            ಪದಸೂಚಿ, ಹೆಸರು = 인수[인수.index('--uuid') + 1], 인수[인수.index('--name') + 1]
+            ಪದಸೂಚಿ, ಹೆಸರು = ಆರ್ಗ್ಯುಮೆಂಟುಗಳು[ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.index('--uuid') + 1], ಆರ್ಗ್ಯುಮೆಂಟುಗಳು[ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.index('--name') + 1]
             self.가상기계들[ಪದಸೂಚಿ] = {'UUID': ಪದಸೂಚಿ, 'name': ಹೆಸರು, 'VMState': 'poweroff',
                 'CfgFile': str(self.ಮೂಲ_ಮೌಲ್ಯ / '.vbox/machines' / ಹೆಸರು / (ಹೆಸರು + '.vbox')), 'owner': None}
             return ''
-        ಯಂತ್ರ = self.가상기계들[인수[2]]
+        ಯಂತ್ರ = self.가상기계들[ಆರ್ಗ್ಯುಮೆಂಟುಗಳು[2]]
         if ಹಕ್ರಿಯೆ == 'showvminfo':
             return '\n'.join('{}={}'.format(json.dumps(ಹೆಸರು), json.dumps(ಮೌಲ್ಯ)) for ಹೆಸರು, ಮೌಲ್ಯ in ಯಂತ್ರ.items() if ಹೆಸರು != 'owner')
         if ಹಕ್ರಿಯೆ == 'getextradata': return 'Value: ' + ಯಂತ್ರ['owner'] if ಯಂತ್ರ['owner'] else 'No value set!'
-        if ಹಕ್ರಿಯೆ == 'setextradata': ಯಂತ್ರ['owner'] = 인수[4]
+        if ಹಕ್ರಿಯೆ == 'setextradata': ಯಂತ್ರ['owner'] = ಆರ್ಗ್ಯುಮೆಂಟುಗಳು[4]
         elif ಹಕ್ರಿಯೆ == 'storagectl': ಯಂತ್ರ['storagecontrollername0'] = 'JKOROS IDE'
-        elif ಹಕ್ರಿಯೆ == 'storageattach': ಯಂತ್ರ['JKOROS IDE-0-0'] = 인수[인수.index('--medium') + 1]
+        elif ಹಕ್ರಿಯೆ == 'storageattach': ಯಂತ್ರ['JKOROS IDE-0-0'] = ಆರ್ಗ್ಯುಮೆಂಟುಗಳು[ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.index('--medium') + 1]
         elif ಹಕ್ರಿಯೆ == 'startvm': ಯಂತ್ರ['VMState'] = 'running'
         elif ಹಕ್ರಿಯೆ == 'controlvm':
-            assert 인수[3] == 'resume'
+            assert ಆರ್ಗ್ಯುಮೆಂಟುಗಳು[3] == 'resume'
             ಯಂತ್ರ['VMState'] = 'running'
-        elif ಹಕ್ರಿಯೆ != 'modifyvm': raise AssertionError(인수)
+        elif ಹಕ್ರಿಯೆ != 'modifyvm': raise AssertionError(ಆರ್ಗ್ಯುಮೆಂಟುಗಳು)
         return ''
 
 

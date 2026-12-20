@@ -17,13 +17,13 @@ extern "C" int buta_utilizator_program(int) {
     double mobil_p_VALUE = mobil_p_adăugare_sursă * 2.0 + 0.5;
     if (사용자호출(0, 0, 0, 0, 0, 0, 0) != 1 || mobil_p_VALUE != 3.0) return 16;
     static const char Conținut_VALUE[] = "EL0 C++ → posix-kor → Java Fișier · 안녕하세요 😀\n";
-    char 읽은값[sizeof(Conținut_VALUE)] = {};
+    char valoareCitită[sizeof(Conținut_VALUE)] = {};
     {
         automat_Fișier Fișier("utilizator.txt");
         int INDEX = Fișier.서술자();
         if (INDEX < 0 || scriere_Fișier_date(INDEX, Conținut_VALUE, sizeof(Conținut_VALUE)) != sizeof(Conținut_VALUE)) return 2;
-        if (căuta_Fișier(INDEX, 0, 처음기준) || 파일자료읽기(INDEX, 읽은값, sizeof(읽은값)) != sizeof(읽은값)) return 3;
-        for (unsigned 순번 = 0; 순번 < sizeof(Conținut_VALUE); 순번++) if (읽은값[순번] != Conținut_VALUE[순번]) return 4;
+        if (căuta_Fișier(INDEX, 0, 처음기준) || 파일자료읽기(INDEX, valoareCitită, sizeof(valoareCitită)) != sizeof(valoareCitită)) return 3;
+        for (unsigned 순번 = 0; 순번 < sizeof(Conținut_VALUE); 순번++) if (valoareCitită[순번] != Conținut_VALUE[순번]) return 4;
     }
     if (소멸횟수 != 1) return 5;
     if (scriere_Fișier_date(1, Conținut_VALUE, sizeof(Conținut_VALUE) - 1) != sizeof(Conținut_VALUE) - 1) return 6;

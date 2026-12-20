@@ -38,5 +38,136 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "تنظیمۀل",
+      "오류": "خطا",
+      "크기": "اندازۀ",
+      "파일": "فایل",
+      "도구": "ابزارەل",
+      "취소": "ئآهووسانن_لغو",
+      "파일명": "نام_پرونده",
+      "값": "ارزش",
+      "설명": "توضیحةل",
+      "암호": "رۀمز",
+      "언어": "زوون",
+      "접두": "پیشوند",
+      "판번호": "نسخه",
+      "단어": "وەچڕ",
+      "test_낱말": "test_وەچڕ",
+      "test_언어": "test_زوون",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "ارزش",
+      "mw/redirect-value"
+    ],
+    "단어": [
+      "وەچڕ",
+      "wikt-native/Laki"
+    ],
+    "도구": [
+      "ابزارەل",
+      "mw/toolbox"
+    ],
+    "설명": [
+      "توضیحةل",
+      "mw/listfiles_description"
+    ],
+    "암호": [
+      "رۀمز",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "زوون",
+      "mw/pagelang-language"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "접두": [
+      "پیشوند",
+      "mw/interwiki-prefix-label"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "نسخه",
+      "mw/version-software-version"
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Laki/وەچڕ": {
+      "url": "https://en.wiktionary.org/wiki/%D9%88%DB%95%DA%86%DA%95#Laki",
+      "language": "lki"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_وەچڕ",
+      "subject_role": "단어",
+      "attestation": [
+        "وەچڕ",
+        "wikt-native/Laki"
+      ],
+      "sources": {
+        "wikt-native/Laki/وەچڕ": {
+          "url": "https://en.wiktionary.org/wiki/%D9%88%DB%95%DA%86%DA%95#Laki",
+          "language": "lki"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_زوون",
+      "subject_role": "언어",
+      "attestation": [
+        "زوون",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

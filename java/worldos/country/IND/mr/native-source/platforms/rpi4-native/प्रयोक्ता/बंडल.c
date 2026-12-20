@@ -94,3 +94,7 @@ int जार_उघडा(const char *संचिका_प्रविष्�
     int मोजमाप=गुणधर्म_डेटा(तार्किक,वापरलेले_धारणक्षमता,&प्रविष्टी_गुण_अस्तित्वातआहे);if(मोजमाप)return मोजमाप;
     return प्रविष्टी_गुण_अस्तित्वातआहे?0:-8;
 }
+
+extern __typeof__(जार_उघडा) jar_open __attribute__((alias("जार_उघडा")));
+extern __typeof__(जार_मुख्य) jar_main __attribute__((alias("जार_मुख्य")));
+extern __typeof__(जार_वाचा) jar_read __attribute__((alias("जार_वाचा")));

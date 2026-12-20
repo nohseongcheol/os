@@ -6,7 +6,7 @@ heap_end:
 heap_cursor: .long 0
 
 .text
-# 내부 ABI: eax=ການຈັດຄ່າຮອບວຽນ_ຄ່າ, ecx=ຕົວ_ຫ້ອຍ_ຄ່າ. 성공 시 eax/ecx/edx를 보존한다.
+# 내부 ABI: eax=ການຈັດຄ່າຮອບວຽນ_ຄ່າ, ecx=ຕົວ_ຫ້ອຍ_ຄ່າ. ຄວາມສໍາເລັດ 시 eax/ecx/edx를 보존한다.
 .globl rt_array_check
 rt_array_check:
     testl %eax, %eax

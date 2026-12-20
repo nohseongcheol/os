@@ -15,9 +15,9 @@ public final class 단말 {
         for (int INDEX = 0; INDEX < Mäten.length(); INDEX++) {
             int VALUE = Mäten.charAt(INDEX);
             if (VALUE >= 0xd800 && VALUE <= 0xdbff && INDEX + 1 < Mäten.length()) {
-                int 아래 = Mäten.charAt(INDEX + 1);
-                if (아래 >= 0xdc00 && 아래 <= 0xdfff) {
-                    VALUE = 0x10000 + ((VALUE - 0xd800) << 10) + 아래 - 0xdc00; INDEX++;
+                int Аскы_кырый_буенча = Mäten.charAt(INDEX + 1);
+                if (Аскы_кырый_буенча >= 0xdc00 && Аскы_кырый_буенча <= 0xdfff) {
+                    VALUE = 0x10000 + ((VALUE - 0xd800) << 10) + Аскы_кырый_буенча - 0xdc00; INDEX++;
                 }
             }
             if (VALUE >= 0xd800 && VALUE <= 0xdfff) VALUE = 0xfffd;

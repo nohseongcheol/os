@@ -77,18 +77,18 @@ static mp_obj_t UDP_poslati(mp_obj_t Datoteka_ročica, mp_obj_t številka_vrat, 
 }
 static MP_DEFINE_CONST_FUN_OBJ_3(UDP_poslati_OBJ, UDP_poslati);
 static uint32_t 인터넷주소읽기(mp_obj_t VALUE) {
-    size_t 길이; const char *Besedilo=mp_obj_str_get_data(VALUE,&길이);
+    size_t dolžina; const char *Besedilo=mp_obj_str_get_data(VALUE,&dolžina);
     unsigned sprotno_položaj=0; uint32_t naslov=0;
     for(unsigned 부분=0;부분<4;부분++) {
         unsigned VALUE=0,številka_COUNT=0;
-        while(sprotno_položaj<길이&&Besedilo[sprotno_položaj]>='0'&&Besedilo[sprotno_položaj]<='9') {
+        while(sprotno_položaj<dolžina&&Besedilo[sprotno_položaj]>='0'&&Besedilo[sprotno_položaj]<='9') {
             VALUE=VALUE*10+Besedilo[sprotno_položaj++]-'0'; if(++številka_COUNT>3||VALUE>255)mp_raise_OSError(MP_EINVAL);
         }
         if(!številka_COUNT)mp_raise_OSError(MP_EINVAL);
         naslov=naslov<<8|VALUE;
-        if(부분<3&&(sprotno_položaj>=길이||Besedilo[sprotno_položaj++]!='.'))mp_raise_OSError(MP_EINVAL);
+        if(부분<3&&(sprotno_položaj>=dolžina||Besedilo[sprotno_položaj++]!='.'))mp_raise_OSError(MP_EINVAL);
     }
-    if(sprotno_položaj!=길이)mp_raise_OSError(MP_EINVAL);
+    if(sprotno_položaj!=dolžina)mp_raise_OSError(MP_EINVAL);
     return naslov;
 }
 static mp_obj_t 전문주소전송(size_t vnos_COUNT, const mp_obj_t *argument_ARRAY) {
@@ -121,9 +121,9 @@ static mp_obj_t POVEŽI_tok(mp_obj_t končna_točka,mp_obj_t naslov_SMS,mp_obj_t
 }
 static MP_DEFINE_CONST_FUN_OBJ_3(tok_priključek_predmet,POVEŽI_tok);
 static mp_obj_t 흐름읽기(mp_obj_t končna_točka,mp_obj_t 한도) {
-    int 길이=mp_obj_get_int(한도); if(길이<1||길이>512)mp_raise_OSError(MP_EINVAL);
+    int dolžina=mp_obj_get_int(한도); if(dolžina<1||dolžina>512)mp_raise_OSError(MP_EINVAL);
     unsigned char podatki[512];
-    intptr_t element_COUNT=결과검사(사용자호출(2,mp_obj_get_int(končna_točka),(uintptr_t)podatki,길이,0,0,0));
+    intptr_t element_COUNT=결과검사(사용자호출(2,mp_obj_get_int(končna_točka),(uintptr_t)podatki,dolžina,0,0,0));
     return mp_obj_new_bytes(podatki,element_COUNT);
 }
 static MP_DEFINE_CONST_FUN_OBJ_2(tok_bralec_predmet,흐름읽기);

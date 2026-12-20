@@ -5,7 +5,7 @@ This validates file structure and instruction boundaries, not JVM type safety.
 import struct
 import zipfile
 from pathlib import Path
-from محول_برمجي import 컴파일오류, يقرأ_بيانات, 수정유티에프해독
+from محول_برمجي import خطأ_الترجمة, يقرأ_بيانات, فك_ترميز_UTF8_المعدل
 
 
 NAMES = '''nop aconst_null iconst_m1 iconst_0 iconst_1 iconst_2 iconst_3 iconst_4 iconst_5
@@ -31,25 +31,25 @@ def descriptor(text, method=False):
     def one(at, void=False):
         start = at
         while at < len(text) and text[at] == '[': at += 1
-        if at - start > 255 or at >= len(text): raise 컴파일오류('Invalid descriptor: ' + text)
+        if at - start > 255 or at >= len(text): raise خطأ_الترجمة('Invalid descriptor: ' + text)
         if text[at] == 'L':
             end = text.find(';', at)
-            if end <= at + 1: raise 컴파일오류('Invalid descriptor: ' + text)
+            if end <= at + 1: raise خطأ_الترجمة('Invalid descriptor: ' + text)
             at = end + 1
         elif text[at] in 'ZBCSIJFD' or (void and at == start and text[at] == 'V'): at += 1
-        else: raise 컴파일오류('Invalid descriptor: ' + text)
+        else: raise خطأ_الترجمة('Invalid descriptor: ' + text)
         return text[start:at], at
     if not method:
         result, end = one(0)
-        if end != len(text): raise 컴파일오류('Invalid descriptor: ' + text)
+        if end != len(text): raise خطأ_الترجمة('Invalid descriptor: ' + text)
         return result
-    if not text.startswith('('): raise 컴파일오류('Invalid method descriptor: ' + text)
+    if not text.startswith('('): raise خطأ_الترجمة('Invalid method descriptor: ' + text)
     args, at = [], 1
     while at < len(text) and text[at] != ')':
         value, at = one(at); args.append(value)
-    if at >= len(text): raise 컴파일오류('Invalid method descriptor: ' + text)
+    if at >= len(text): raise خطأ_الترجمة('Invalid method descriptor: ' + text)
     result, at = one(at + 1, True)
-    if at != len(text) or sum(width(a) for a in args) > 255: raise 컴파일오류('Invalid method descriptor: ' + text)
+    if at != len(text) or sum(width(a) for a in args) > 255: raise خطأ_الترجمة('Invalid method descriptor: ' + text)
     return args, result
 
 
@@ -60,7 +60,7 @@ def instructions(data):
     r, out, branches = يقرأ_بيانات(data), [], []
     while r.موضع < len(data):
         pc, op = r.موضع, r.رقم('B')
-        if op >= len(NAMES): raise 컴파일오류('Reserved/invalid opcode 0x{:02x} at {}'.format(op, pc))
+        if op >= len(NAMES): raise خطأ_الترجمة('Reserved/invalid opcode 0x{:02x} at {}'.format(op, pc))
         args = []
         if op in (16, 17): args = [r.رقم('b' if op == 16 else 'h')]
         elif op in (18, 188) or 21 <= op <= 25 or 54 <= op <= 58 or op == 169: args = [r.رقم('B')]
@@ -70,37 +70,37 @@ def instructions(data):
             args = [pc + r.رقم('i' if op >= 200 else 'h')]; branches += args
         elif op in (170, 171):
             while r.موضع % 4:
-                if r.رقم('B'): raise 컴파일오류('Nonzero switch padding')
+                if r.رقم('B'): raise خطأ_الترجمة('Nonzero switch padding')
             default = pc + r.رقم('i')
             if op == 170:
                 low, high = r.رقم('i'), r.رقم('i')
                 count = high - low + 1
-                if count < 1 or count > (len(data) - r.موضع) // 4: raise 컴파일오류('Invalid tableswitch size')
+                if count < 1 or count > (len(data) - r.موضع) // 4: raise خطأ_الترجمة('Invalid tableswitch size')
                 pairs = [(v, pc + r.رقم('i')) for v in range(low, high + 1)]
             else:
                 count = r.رقم('i')
-                if count < 0 or count > (len(data) - r.موضع) // 8: raise 컴파일오류('Invalid lookupswitch size')
+                if count < 0 or count > (len(data) - r.موضع) // 8: raise خطأ_الترجمة('Invalid lookupswitch size')
                 pairs = [(r.رقم('i'), pc + r.رقم('i')) for _ in range(count)]
                 if any(pairs[i][0] >= pairs[i + 1][0] for i in range(count - 1)):
-                    raise 컴파일오류('Unsorted lookupswitch')
+                    raise خطأ_الترجمة('Unsorted lookupswitch')
             args = [default, pairs]; branches += [default] + [v for _, v in pairs]
         elif op in (185, 186):
             index, a, b = r.رقم('H'), r.رقم('B'), r.رقم('B')
-            if b or (op == 186 and a) or (op == 185 and not a): raise 컴파일오류('Invalid invoke operands')
+            if b or (op == 186 and a) or (op == 185 and not a): raise خطأ_الترجمة('Invalid invoke operands')
             args = [index, a]
         elif op == 196:
             sub, index = r.رقم('B'), r.رقم('H')
             if sub not in tuple(range(21, 26)) + tuple(range(54, 59)) + (132, 169):
-                raise 컴파일오류('Invalid wide opcode')
+                raise خطأ_الترجمة('Invalid wide opcode')
             args = [sub, index]
             if sub == 132: args.append(r.رقم('h'))
         elif op == 197:
             args = [r.رقم('H'), r.رقم('B')]
-            if not args[1]: raise 컴파일오류('Zero multianewarray dimensions')
-        if op == 188 and args[0] not in range(4, 12): raise 컴파일오류('Invalid newarray type')
+            if not args[1]: raise خطأ_الترجمة('Zero multianewarray dimensions')
+        if op == 188 and args[0] not in range(4, 12): raise خطأ_الترجمة('Invalid newarray type')
         out.append((pc, op, args))
     boundaries = {pc for pc, _, _ in out}
-    if any(pc not in boundaries for pc in branches): raise 컴파일오류('Branch is not an instruction boundary')
+    if any(pc not in boundaries for pc in branches): raise خطأ_الترجمة('Branch is not an instruction boundary')
     return out
 
 
@@ -108,33 +108,33 @@ class ClassFile:
     def __init__(self, data, origin='class'):
         self.origin = origin
         r = يقرأ_بيانات(data)
-        if r.رقم('I') != 0xcafebabe: raise 컴파일오류('Invalid class magic: ' + origin)
+        if r.رقم('I') != 0xcafebabe: raise خطأ_الترجمة('Invalid class magic: ' + origin)
         self.minor, self.major = r.رقم('H'), r.رقم('H')
         self.cp = [None] * r.رقم('H')
-        if not self.cp: raise 컴파일오류('Empty constant pool')
+        if not self.cp: raise خطأ_الترجمة('Empty constant pool')
         i = 1
         while i < len(self.cp):
             tag = r.رقم('B')
-            if tag == 1: value = 수정유티에프해독(r.قراءة(r.رقم('H')))
+            if tag == 1: value = فك_ترميز_UTF8_المعدل(r.قراءة(r.رقم('H')))
             elif tag in (3, 4): value = r.رقم('I')
             elif tag in (5, 6): value = r.رقم('Q')
             elif tag in (7, 8, 16, 19, 20): value = r.رقم('H')
             elif tag in (9, 10, 11, 12, 17, 18): value = (r.رقم('H'), r.رقم('H'))
             elif tag == 15: value = (r.رقم('B'), r.رقم('H'))
-            else: raise 컴파일오류('Unknown constant tag {}: {}'.format(tag, origin))
+            else: raise خطأ_الترجمة('Unknown constant tag {}: {}'.format(tag, origin))
             self.cp[i] = (tag, value)
             i += 2 if tag in (5, 6) else 1
-            if i > len(self.cp): raise 컴파일오류('Truncated category-2 constant')
+            if i > len(self.cp): raise خطأ_الترجمة('Truncated category-2 constant')
         self.access, name, parent = r.رقم('H'), r.رقم('H'), r.رقم('H')
         self.name, self.parent = self.classname(name), self.classname(parent) if parent else None
         self.interfaces = [self.classname(r.رقم('H')) for _ in range(r.رقم('H'))]
         self.fields, self.methods = self.members(r, False), self.members(r, True)
         self.attrs = self.attributes(r)
-        if r.موضع != len(data): raise 컴파일오류('Trailing bytes: ' + origin)
+        if r.موضع != len(data): raise خطأ_الترجمة('Trailing bytes: ' + origin)
 
     def constant(self, index, tags):
         if index < 1 or index >= len(self.cp) or self.cp[index] is None or self.cp[index][0] not in tags:
-            raise 컴파일오류('Invalid constant #{} in {}'.format(index, self.origin))
+            raise خطأ_الترجمة('Invalid constant #{} in {}'.format(index, self.origin))
         return self.cp[index][1]
 
     def utf(self, index): return self.constant(index, (1,))
@@ -150,7 +150,7 @@ class ClassFile:
             name = self.utf(r.رقم('H'))
             value = r.قراءة(r.رقم('I'))
             if name in attrs and name in ('Code', 'ConstantValue', 'BootstrapMethods'):
-                raise 컴파일오류('Duplicate attribute: ' + name)
+                raise خطأ_الترجمة('Duplicate attribute: ' + name)
             attrs[name] = value
         return attrs
 
@@ -159,7 +159,7 @@ class ClassFile:
         for _ in range(r.رقم('H')):
             access, name, desc = r.رقم('H'), self.utf(r.رقم('H')), self.utf(r.رقم('H'))
             descriptor(desc, method)
-            if (name, desc) in seen: raise 컴파일오류('Duplicate member: ' + name)
+            if (name, desc) in seen: raise خطأ_الترجمة('Duplicate member: ' + name)
             seen.add((name, desc))
             result.append((access, name, desc, self.attributes(r)))
         return result
@@ -168,16 +168,16 @@ class ClassFile:
         if 'Code' not in attrs: return None
         r = يقرأ_بيانات(attrs['Code'])
         stack, locals_, size = r.رقم('H'), r.رقم('H'), r.رقم('I')
-        if size < 1 or size > 65535: raise 컴파일오류('Invalid Code length')
+        if size < 1 or size > 65535: raise خطأ_الترجمة('Invalid Code length')
         code = instructions(r.قراءة(size))
         handlers = [tuple(r.رقم('H') for _ in range(4)) for _ in range(r.رقم('H'))]
         boundaries = {pc for pc, _, _ in code}
         for start, end, target, catch in handlers:
             if start not in boundaries or end not in boundaries | {size} or start >= end or target not in boundaries:
-                raise 컴파일오류('Invalid exception table')
+                raise خطأ_الترجمة('Invalid exception table')
             if catch: self.classname(catch)
         self.attributes(r)
-        if r.موضع != len(r.بيانات): raise 컴파일오류('Trailing Code attribute bytes')
+        if r.موضع != len(r.بيانات): raise خطأ_الترجمة('Trailing Code attribute bytes')
         return stack, locals_, code, handlers
 
 

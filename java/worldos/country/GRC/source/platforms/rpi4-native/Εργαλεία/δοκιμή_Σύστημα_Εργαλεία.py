@@ -54,8 +54,8 @@ def Εκτέλεση_2():
         with γέφυρα_Τύπος(αριθμός_θύρας,δεσμεύω=True,Επισκέπτης_διεύθυνση=ipTestText('10.0.2.20'),φιλοξενώ_διεύθυνση='127.0.0.2') as γέφυρα_τιμή:
             διεργασία_τιμή=subprocess.Popen(Εντολή()+['-display','none','-monitor','none','-serial','stdio','-qmp','unix:{},server=on,wait=off'.format(έλεγχος_διαδρομή)]+γέφυρα_τιμή.전달인수(),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0,start_new_session=True)
             επιλέγω_στοιχείο=selectors.DefaultSelector();επιλέγω_στοιχείο.register(διεργασία_τιμή.stdout,selectors.EVENT_READ)
-            def λαμβάνω(εμφανίζω_τιμή,Εκτέλεση_2=0,제한=45):
-                끝=time.monotonic()+제한
+            def λαμβάνω(εμφανίζω_τιμή,Εκτέλεση_2=0,Όριο=45):
+                끝=time.monotonic()+Όριο
                 while εμφανίζω_τιμή not in καταγράφω_ρεκόρ[Εκτέλεση_2:]:
                     if time.monotonic()>끝 or διεργασία_τιμή.poll() is not None:raise AssertionError('Missing '+repr(εμφανίζω_τιμή)+'\n'+καταγράφω_ρεκόρ[Εκτέλεση_2:].decode('utf-8','replace'))
                     for Κλειδί_τιμή,_ in επιλέγω_στοιχείο.select(.1):

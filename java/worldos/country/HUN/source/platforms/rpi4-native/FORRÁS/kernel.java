@@ -8,7 +8,7 @@ public final class kernel {
     static int véletlenszerű_beültet = 17;
 
     static void igazol(boolean állapot, int INDEX) {
-        if (!állapot) { 단말.Írás("FAIL "); 단말.szám(INDEX); fal.Leállítás(INDEX); }
+        if (!állapot) { terminál.Írás("FAIL "); terminál.szám(INDEX); fal.Leállítás(INDEX); }
     }
     static int ág(int ÉRTÉK) {
         switch (ÉRTÉK) { case -100: return 7; case 2: return 9; case 1000: return 11; default: return 3; }
@@ -33,7 +33,7 @@ public final class kernel {
         String Szöveg = "한글 😀";
         igazol(Szöveg.length() == 5 && Szöveg.charAt(0) == '한' && Szöveg.charAt(3) == 0xd83d, 8);
         igazol(fal.CPU_jog_szint() == 1, 9);
-        단말.Írás("JAVA AOT PASS int32/ref64/array/string/switch EL1\n");
+        terminál.Írás("JAVA AOT PASS int32/ref64/array/string/switch EL1\n");
     }
     public static void 작업(int INDEX) {
         // HOZAM_CPU 전후 helyi_hatókör 변수가 보존되는지 검사: 각 작업은 독립된 gép 스택을 쓴다.
@@ -59,66 +59,66 @@ public final class kernel {
         }
         igazol(작업횟수[1] == 10 && 작업횟수[2] == 10 && teendő_rendel == 20 && teendő_hiba == 0, 22);
         igazol(teendő_SUM[1] == 155 && teendő_SUM[2] == 265, 23);
-        단말.Írás("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
+        terminál.Írás("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void téglalap(int 가로, int szektor_pozíció, int 너비, int 높이, int 색) {
-        for (int Y_koordináta = szektor_pozíció; Y_koordináta < szektor_pozíció + 높이; Y_koordináta++)
-            for (int x_koordináta = 가로; x_koordináta < 가로 + 너비; x_koordináta++) fal.화면점(x_koordináta, Y_koordináta, 색);
+    static void téglalap(int 가로, int szektor_pozíció, int szélesség, int magasság, int szín) {
+        for (int Y_koordináta = szektor_pozíció; Y_koordináta < szektor_pozíció + magasság; Y_koordináta++)
+            for (int x_koordináta = 가로; x_koordináta < 가로 + szélesség; x_koordináta++) fal.화면점(x_koordináta, Y_koordináta, szín);
     }
-    static void 화면() {
-        if (fal.화면준비() == 0) { 단말.Írás("FRAMEBUFFER unavailable\n"); return; }
+    static void képernyő() {
+        if (fal.화면준비() == 0) { terminál.Írás("FRAMEBUFFER unavailable\n"); return; }
         téglalap(0, 0, fal.화면너비(), fal.화면높이(), 0x302018);
         téglalap(40, 40, 560, 400, 0xefe8e2);
         téglalap(40, 40, 560, 40, 0x905020);
         téglalap(60, 110, 240, 140, 0x90b050);
         téglalap(320, 110, 260, 140, 0xd0a040);
         téglalap(60, 290, 520, 120, 0xd8d0c8);
-        단말.Írás("FRAMEBUFFER PASS "); 단말.szám(fal.화면너비()); 단말.문자('x');
-        단말.szám(fal.화면높이()); 단말.Írás(" RGB32 (drawing only)\n");
+        terminál.Írás("FRAMEBUFFER PASS "); terminál.szám(fal.화면너비()); terminál.문자('x');
+        terminál.szám(fal.화면높이()); terminál.Írás(" RGB32 (drawing only)\n");
     }
     static void teszt_C() {
         int KR = fal.씨플러스시험();
         igazol(KR == 0, 100 + KR);
-        단말.Írás("C++ POSIX-KOR PASS direct Java RAM file API\n");
+        terminál.Írás("C++ POSIX-KOR PASS direct Java RAM file API\n");
     }
     static void 사용자시험() {
         igazol(fal.csekk_felhasználó_app() == 0, 200);
-        단말.Írás("ELF64 REJECT PASS malformed / ABI / bounds / W^X\n");
+        terminál.Írás("ELF64 REJECT PASS malformed / ABI / bounds / W^X\n");
         int 처음결과 = fal.futtat_felhasználó_app(0);
-        if (처음결과 != 0) { 단말.Írás("USER DEMO RESULT "); 단말.szám(처음결과); 단말.문자(10); }
+        if (처음결과 != 0) { terminál.Írás("USER DEMO RESULT "); terminál.szám(처음결과); terminál.문자(10); }
         igazol(처음결과 == 0, 201);
-        단말.Írás("EL0 C++ PASS constructors / RAII / file / heap / syscall pointers\n");
+        terminál.Írás("EL0 C++ PASS constructors / RAII / file / heap / syscall pointers\n");
         int[] 예상 = new int[]{-1001, -1001, -1002, -1001, -1003, -1004, -1001, -1002};
         for (int INDEX = 0; INDEX < 예상.length; INDEX++) {
-            단말.Írás("USER CHECK "); 단말.szám(INDEX); 단말.문자(10);
+            terminál.Írás("USER CHECK "); terminál.szám(INDEX); terminál.문자(10);
             int KR = fal.futtat_felhasználó_app(INDEX + 1);
-            if (KR != 예상[INDEX]) { 단말.Írás("USER RESULT "); 단말.szám(KR); 단말.문자(10); }
+            if (KR != 예상[INDEX]) { terminál.Írás("USER RESULT "); terminál.szám(KR); terminál.문자(10); }
             igazol(KR == 예상[INDEX], 210 + INDEX);
         }
         igazol(fal.futtat_felhasználó_app(0) == 0, 220);
-        단말.Írás("USER PROTECTION PASS kernel/text/MMIO/stack/NX/privilege/timer; kernel recovered\n");
+        terminál.Írás("USER PROTECTION PASS kernel/text/MMIO/stack/NX/privilege/timer; kernel recovered\n");
     }
     static void teszt_hálózat() {
         int KR = fal.futtat_felhasználó_app(9);
-        if (KR != 0) { 단말.Írás("UDP RESULT "); 단말.szám(KR); 단말.문자(10); }
+        if (KR != 0) { terminál.Írás("UDP RESULT "); terminál.szám(KR); terminál.문자(10); }
         igazol(KR == 0, 230);
     }
     static void msinfo32_exe() {
-        단말.Írás("Own Java AOT kernel / AArch64 EL1 / Raspberry Pi 4\n");
-        단말.Írás("No Linux kernel. Java subset + MicroPython; no full OpenJDK/CPython/Swing.\n");
-        단말.Írás("EL0 ELF64 / MMU / W^X / SVC ABI v1 / 2-second user deadline\n");
-        단말.Írás("IPv4 TCP/UDP: lwIP over auxiliary UART SLIP; guest FTP. No GENET/Wi-Fi/DNS/TLS yet.\n");
-        단말.Írás("Guest TinyCC and static-subset jaot. No SD filesystem or full OpenJDK/pthread.\n");
+        terminál.Írás("Own Java AOT kernel / AArch64 EL1 / Raspberry Pi 4\n");
+        terminál.Írás("No Linux kernel. Java subset + MicroPython; no full OpenJDK/CPython/Swing.\n");
+        terminál.Írás("EL0 ELF64 / MMU / W^X / SVC ABI v1 / 2-second user deadline\n");
+        terminál.Írás("IPv4 TCP/UDP: lwIP over auxiliary UART SLIP; guest FTP. No GENET/Wi-Fi/DNS/TLS yet.\n");
+        terminál.Írás("Guest TinyCC and static-subset jaot. No SD filesystem or full OpenJDK/pthread.\n");
     }
     public static void Futtatás() {
-        단말.Írás("WorldOS hu · magyar · 😀\n");
+        terminál.Írás("WorldOS hu · magyar · 😀\n");
         계산시험();
         teszt_C();
         teszt_Tasks();
-        화면();
+        képernyő();
         사용자시험();
         teszt_hálózat();
-        단말.Írás("NATIVE READY\n");
-        명령해석기.végrehajt_parancs();
+        terminál.Írás("NATIVE READY\n");
+        keretprogram.végrehajt_parancs();
     }
 }

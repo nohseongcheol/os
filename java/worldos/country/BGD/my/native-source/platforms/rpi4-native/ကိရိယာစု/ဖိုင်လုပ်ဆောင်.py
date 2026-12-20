@@ -31,9 +31,9 @@ def လုပ်ဆောင်():
         인수해석기.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(ပေးအချက်အခင်းအကျင်း.arguments) > 7 or any(len(အက္ခရာစဉ်ဒေတာ.encode('utf-8')) > 255 or '\n' in အက္ခရာစဉ်ဒေတာ or '\r' in အက္ခရာစဉ်ဒေတာ for အက္ခရာစဉ်ဒေတာ in ပေးအချက်အခင်းအကျင်း.arguments):
         인수해석기.error('인수는 အများဆုံးတန်ဖိုး 7개, 각각 UTF-8 255바이트 이하입니다.')
-    선택사항 = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
-    if ပေးအချက်အခင်းအကျင်း.vnc: 선택사항 += ['-vnc', ပေးအချက်အခင်းအကျင်း.vnc]
-    실행과정 = subprocess.Popen(အမိန့်() + 선택사항, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
+    ရွေးပိုင်ခွင့်များ = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
+    if ပေးအချက်အခင်းအကျင်း.vnc: ရွေးပိုင်ခွင့်များ += ['-vnc', ပေးအချက်အခင်းအကျင်း.vnc]
+    실행과정 = subprocess.Popen(အမိန့်() + ရွေးပိုင်ခွင့်များ, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
     준비선택기 = selectors.DefaultSelector(); 준비선택기.register(실행과정.stdout, selectors.EVENT_READ)
     def စာပို့ချက်လက်ခံရယူ(확인표시, လုပ်ဆောင်မှုအချိန်လွန်=45):
         출력결과 = bytearray(); အဆုံးအရွေ့ = time.monotonic() + လုပ်ဆောင်မှုအချိန်လွန်

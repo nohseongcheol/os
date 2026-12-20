@@ -65,35 +65,35 @@ def 시작():
                 인수=['ssh','-v']+list(추가)+['-p',str(셸포트),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
                     '-o','ConnectTimeout=20','user@127.0.0.5',명령어]
-                결과=subprocess.run(인수,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
+                xalu=subprocess.run(인수,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
                                     env=환경,start_new_session=True,timeout=50)
-                return 결과
-            결과=보안셸('!' + 설정['ssh_password'], 'echo SHOULD_NOT_RUN')
-            (출력/'ssh-rejected.log').write_bytes(결과.stderr)
-            assert 결과.returncode!=0 and b'Permission denied' in 결과.stderr and b'SHOULD_NOT_RUN' not in 기록, 결과.stderr
+                return xalu
+            xalu=보안셸('!' + 설정['ssh_password'], 'echo SHOULD_NOT_RUN')
+            (출력/'ssh-rejected.log').write_bytes(xalu.stderr)
+            assert xalu.returncode!=0 and b'Permission denied' in xalu.stderr and b'SHOULD_NOT_RUN' not in 기록, xalu.stderr
             보고['checks'].append('SSH incorrect password rejected')
             time.sleep(.5)
-            결과=보안셸(설정['ssh_password'], 'echo SSH_NATIVE_PASS')
-            (출력/'ssh.log').write_bytes(결과.stderr)
-            (출력/'ssh-output.txt').write_bytes(결과.stdout)
-            assert 결과.returncode==0 and b'SSH_NATIVE_PASS' in 결과.stdout, (결과.returncode,결과.stdout,결과.stderr)
+            xalu=보안셸(설정['ssh_password'], 'echo SSH_NATIVE_PASS')
+            (출력/'ssh.log').write_bytes(xalu.stderr)
+            (출력/'ssh-output.txt').write_bytes(xalu.stdout)
+            assert xalu.returncode==0 and b'SSH_NATIVE_PASS' in xalu.stdout, (xalu.returncode,xalu.stdout,xalu.stderr)
             보고['checks'].append('OpenSSH password authentication and native shell exec')
-            assert b'cipher: aes128-ctr MAC: hmac-sha2-256' in 결과.stderr, 결과.stderr
+            assert b'cipher: aes128-ctr MAC: hmac-sha2-256' in xalu.stderr, xalu.stderr
             보고['checks'].append('Negotiated allowlisted AES-CTR / HMAC-SHA256')
             print('SSH authentication / exec PASS',flush=True)
             time.sleep(.3)
-            결과=보안셸(설정['ssh_password'], 'cd /example/java; java 출력예제; cd /')
-            assert 결과.returncode==0 and 'JAVA 출력: 안녕하세요 😀'.encode() in 결과.stdout,결과.stdout
+            xalu=보안셸(설정['ssh_password'], 'cd /example/java; java 출력예제; cd /')
+            assert xalu.returncode==0 and 'JAVA 출력: 안녕하세요 😀'.encode() in xalu.stdout,xalu.stdout
             보고['checks'].append('SSH executes EL0 Java example with UTF-8 output')
             time.sleep(.3)
-            결과=보안셸(설정['ssh_password'], 'missing_remote_command')
-            assert 결과.returncode==127,결과.returncode
+            xalu=보안셸(설정['ssh_password'], 'missing_remote_command')
+            assert xalu.returncode==127,xalu.returncode
             보고['checks'].append('SSH nonzero command exit status')
             time.sleep(.3)
-            결과=보안셸(설정['ssh_password'], 'cat /example/java/창예제.java', ('-o', 'RekeyLimit=1K'))
-            (출력/'ssh-rekey.log').write_bytes(결과.stderr)
-            assert 결과.returncode==0 and 'class 창예제'.encode() in 결과.stdout, (결과.returncode,결과.stdout,결과.stderr)
-            assert 결과.stderr.count(b'SSH2_MSG_NEWKEYS received')>=2, 결과.stderr
+            xalu=보안셸(설정['ssh_password'], 'cat /example/java/창예제.java', ('-o', 'RekeyLimit=1K'))
+            (출력/'ssh-rekey.log').write_bytes(xalu.stderr)
+            assert xalu.returncode==0 and 'class 창예제'.encode() in xalu.stdout, (xalu.returncode,xalu.stdout,xalu.stderr)
+            assert xalu.stderr.count(b'SSH2_MSG_NEWKEYS received')>=2, xalu.stderr
             보고['checks'].append('OpenSSH rekey during native command output')
             time.sleep(.3)
             대화인수=['ssh','-tt','-p',str(셸포트),'-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
@@ -139,18 +139,18 @@ def 시작():
             보고['checks'].append('VNC incorrect password rejected')
             연결,상태=화면인증(설정['vnc_password']);assert 상태==0
             with 연결:
-                연결.sendall(b'\x01');초기=정확히(연결,24);너비,높이=struct.unpack('!HH',초기[:4]);이름=정확히(연결,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==이름
+                연결.sendall(b'\x01');초기=정확히(연결,24);너비,높이=struct.unpack('!HH',초기[:4]);migaq=정확히(연결,struct.unpack('!I',초기[20:24])[0])
+                assert (너비,높이)==(640,480) and b'jkoros native'==migaq
                 def 화면(증분=0):
                     연결.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(연결,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    그림=bytearray(너비*높이*4)
+                    weelisenta=bytearray(너비*높이*4)
                     for _ in range(수):
                         가로좌표,세로좌표,영역너비,영역높이,방식=struct.unpack('!HHHHi',정확히(연결,12));assert 방식==0 and 가로좌표+영역너비<=너비 and 세로좌표+영역높이<=높이
                         화소=정확히(연결,영역너비*영역높이*4);합계+=len(화소)
-                        for 줄 in range(영역높이):그림[((세로좌표+줄)*너비+가로좌표)*4:((세로좌표+줄)*너비+가로좌표+영역너비)*4]=화소[줄*영역너비*4:(줄+1)*영역너비*4]
+                        for 줄 in range(영역높이):weelisenta[((세로좌표+줄)*너비+가로좌표)*4:((세로좌표+줄)*너비+가로좌표+영역너비)*4]=화소[줄*영역너비*4:(줄+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(그림),'raw','BGRX').save(str(출력/'native-vnc.png'))
+                        Image.frombytes('RGB',(너비,높이),bytes(weelisenta),'raw','BGRX').save(str(출력/'native-vnc.png'))
                     return 수,합계
                 수,합계=화면();assert 수>0 and 합계==너비*높이*4
                 보고['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))

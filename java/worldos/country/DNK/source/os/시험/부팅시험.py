@@ -11,17 +11,17 @@ import time
 Placering = Path(__file__).resolve().parents[1]
 
 
-def 기다리기(검사, 설명, 제한=15):
-    끝 = time.monotonic() + 제한
+def 기다리기(검사, Beskrivelse, Begrænsning=15):
+    끝 = time.monotonic() + Begrænsning
     while time.monotonic() < 끝:
         KR = 검사()
         if KR:
             return KR
         time.sleep(0.05)
-    raise AssertionError('TID_VÆRDI 초과: ' + 설명)
+    raise AssertionError('TID_VÆRDI 초과: ' + Beskrivelse)
 
 
-def 시험(종류):
+def 시험(art):
     with tempfile.TemporaryDirectory(prefix='jkoros-boot-test-') as 임시:
         임시 = Path(임시)
         직렬경로 = 임시 / 'serial.sock'
@@ -29,7 +29,7 @@ def 시험(종류):
         Kommando = ['qemu-system-i386', '-m', '64M', '-display', 'none', '-no-reboot',
                 '-serial', 'unix:' + str(직렬경로) + ',server,nowait',
                 '-monitor', 'unix:' + str(monitor_sti) + ',server,nowait']
-        Kommando += ['-kernel', str(Placering / 'build/kernel.elf')] if 종류 == 'elf' else [
+        Kommando += ['-kernel', str(Placering / 'build/kernel.elf')] if art == 'elf' else [
             '-cdrom', str(Placering / 'build/kernel.iso'), '-boot', 'd']
         # 직렬 클라이언트가 연결되기 전에 출력이 유실되지 않도록 CPU를 일시 정지한다.
         Kommando += ['-S']
@@ -65,9 +65,9 @@ def 시험(종류):
                 기다리기(lambda: 포함(기대, Kør_2), 기대)
                 기다리기(lambda: 포함('jkoros> ', Kør_2), 'Kommando 후 프롬프트')
 
-            기다리기(lambda: 포함('READY'), 종류 + ' 부팅')
+            기다리기(lambda: 포함('READY'), art + ' 부팅')
             assert b'JAVA SELFTEST PASS' in LOG_post
-            assert '자바 기계어 kerne_VÆRDI Kør_2'.encode() in LOG_post
+            assert 'Java 기계어 kerne_VÆRDI Kør_2'.encode() in LOG_post
             명령시험('info\r\n', 'embedded subset JVM / polling kernel')
             명령시험('help\n', 'free N | echo TEXT')
             명령시험('mem\n', ' / 8 (각 4096바이트)')
@@ -94,7 +94,7 @@ def 시험(종류):
             직렬.sendall(b'halt\n')
             기다리기(lambda: 포함('HALTED'), '정지 Kommando')
             assert b'PANIC' not in LOG_post and b'SELFTEST FAIL' not in LOG_post
-            print('PASS: {} 부팅, Java eget 시험, 직렬 Kommando, PS/2 input_VÆRDI, tildel_Lager/returnere_KR, 정지'.format(종류))
+            print('PASS: {} 부팅, Java eget 시험, 직렬 Kommando, PS/2 input_VÆRDI, tildel_Lager/returnere_KR, 정지'.format(art))
             return LOG_post.decode('utf-8', 'replace')
         finally:
             직렬.close()
@@ -108,5 +108,5 @@ def 시험(종류):
 
 
 if __name__ == '__main__':
-    KR = {종류: 시험(종류) for 종류 in ('elf', 'iso')}
+    KR = {art: 시험(art) for art in ('elf', 'iso')}
     (Placering / 'build/부팅시험.json').write_text(json.dumps(KR, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

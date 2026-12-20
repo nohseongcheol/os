@@ -21,8 +21,8 @@ public final class پيوستون {
         } catch (java.io.IOException تېروتنه) { throw 예외변환.ننوتنی_وتنی(تېروتنه); }
         catch (RuntimeException تېروتنه) { throw 예외변환.실행(تېروتنه); }
     }
-    public void 대기시간(int 밀리초) throws 입출력예외 {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void 대기시간(int ملی_ثانیه) throws 입출력예외 {
+        try { 표준연결.setSoTimeout(ملی_ثانیه);
         } catch (java.io.IOException تېروتنه) { throw 예외변환.ننوتنی_وتنی(تېروتنه); }
         catch (RuntimeException تېروتنه) { throw 예외변환.실행(تېروتنه); }
     }

@@ -2,7 +2,7 @@
 package Euskara.자체;
 /** 자체 JVM과 커널의 Leihoa 관리 기능에 직접 연결되는 Leihoa. */
 public final class Leihoa extends 화면구성요소 {
-    public Leihoa(String leiho_Izenburua, int 폭, int 높이) {
+    public Leihoa(String leiho_Izenburua, int 폭, int altuera) {
         throw new Egoera_salbuespen("자체 JVM의 Euskara Leihoa sortu 기능이 필요합니다.");
     }
     public native void gehitu_elementu(화면구성요소 elementu_balio);

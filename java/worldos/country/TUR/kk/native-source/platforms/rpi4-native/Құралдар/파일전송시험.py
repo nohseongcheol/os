@@ -84,7 +84,7 @@ def Орындау_2():
             Мәтін = қоршам('./인사.jar 세상')
             assert 'JAR орындау_пәрмен: 세상' in Мәтін and 'exit 0' in Мәтін, Мәтін
             тексерім_есеп['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct деректер { int 수; double 비율; };\nint 합(int n) { return n ? n + 합(n-1) : 0; }\nint main(void) { struct деректер мән = {합(10), 1.25}; if (мән.수 != 55 || мән.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = ашу_файл("cc.txt", оқу_жазу | 없으면만들기 | қысқарту_Мазмұны, 0600); if (문서 < 0) return 1; жазу_файл_деректер(문서, 인사, sizeof(인사)-1); Жабу_файл(문서); жазу_файл_деректер(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct деректер { int 수; double 비율; };\nint Қосынды(int n) { return n ? n + Қосынды(n-1) : 0; }\nint main(void) { struct деректер мән = {Қосынды(10), 1.25}; if (мән.수 != 55 || мән.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int Құжаттама = ашу_файл("cc.txt", оқу_жазу | 없으면만들기 | қысқарту_Мазмұны, 0600); if (Құжаттама < 0) return 1; жазу_файл_деректер(Құжаттама, 인사, sizeof(인사)-1); Жабу_файл(Құжаттама); жазу_файл_деректер(1, 인사, sizeof(인사)-1); return 0; }\n'
             файл_тасымалдау_қосылым.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             Мәтін = қоршам('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in Мәтін and 'exit 0' in Мәтін, Мәтін
             Мәтін = қоршам('run 한글.elf'); assert 'CC NATIVE PASS' in Мәтін and 'exit 0' in Мәтін, Мәтін
@@ -103,8 +103,8 @@ def Орындау_2():
             Мәтін=қоршам('run --linux 리눅스인사 한글인수');assert 예상결과+'exit 0' in Мәтін,Мәтін
             assert 'LINUX ELF FILE IO' in қоршам('cat linux.txt')
             файл_тасымалдау_қосылым.delete('리눅스인사');файл_тасымалдау_қосылым.delete('linux.txt')
-            файл_тасымалдау_қосылым.storbinary('STOR 거짓.elf',io.BytesIO(b'plain text'))
-            assert '실행할 수 없습니다:' in қоршам('./거짓.elf');файл_тасымалдау_қосылым.delete('거짓.elf')
+            файл_тасымалдау_қосылым.storbinary('STOR Жалған.elf',io.BytesIO(b'plain text'))
+            assert '실행할 수 없습니다:' in қоршам('./Жалған.elf');файл_тасымалдау_қосылым.delete('Жалған.elf')
             тексерім_есеп['checks'].append('ELF header detection independent of suffix, extensionless and .txt native binaries; same extensionless Linux ARM64 ELF uploaded and run through explicit Linux ABI')
             with 되돌림시험서버() as экранға_шығару_сервер_енгізу:
                 통신원문 = өлшем_деректер/'바깥통신.java'
@@ -115,9 +115,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
  byte[] Неден = "TCP 한글\\n".getBytes("UTF-8");
  for (int i=0;i<Неден.length;i++) if (Байланысу.getInputStream().read() != (Неден[i]&255)) throw new RuntimeException("TCP mismatch");
  Байланысу.close();
- DatagramSocket қатысушы = 한국어.자체.통신.Ашу(0); 한국어.자체.통신.ТАЙМ_АУТ(қатысушы, 500);
- 한국어.자체.통신.жіберу(қатысушы, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
- if (!한국어.자체.통신.받기(қатысушы).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
+ DatagramSocket қатысушы = 한국어.자체.Байланыс.Ашу(0); 한국어.자체.Байланыс.ТАЙМ_АУТ(қатысушы, 500);
+ 한국어.자체.Байланыс.жіберу(қатысушы, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
+ if (!한국어.자체.Байланыс.받기(қатысушы).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
  қатысушы.close(); System.out.println(InetAddress.getByName("10.0.2.2").getHostAddress()); System.out.println("EXTERNAL TCP UDP PASS");
 } }''', encoding='utf-8')
                 subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(жоба_түбір/'build/java-library/classes'),'-d',str(өлшем_деректер),str(통신원문)])
@@ -148,7 +148,7 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             Мәтін=수신하기();assert 'INBOUND TCP UDP PASS' in Мәтін and 'exit 0' in Мәтін,Мәтін
             тексерім_есеп['checks'].append('host initiates TCP/UDP to guest ServerSocket/DatagramSocket through explicit port forwards')
             файл_тасымалдау_қосылым.delete('서버시험.class')
-            명령열 = 'public class 빛 { public static void main(String[] Аргументтер) throws Exception { int 합 = 0; int 수 = 1; while (수 <= 10) { 합 = 합 + 수; 수 = 수 + 1; } 한국어.자체.Шығысы.수쓰기(합); 한국어.자체.Файл.Жазу("aot.txt", "한글 AOT Файл 😀"); 한국어.자체.Шығысы.жазу_жол(한국어.자체.Файл.Оқу("aot.txt")); } }'
+            명령열 = 'public class 빛 { public static void main(String[] Аргументтер) throws Exception { int Қосынды = 0; int 수 = 1; while (수 <= 10) { Қосынды = Қосынды + 수; 수 = 수 + 1; } 한국어.자체.Шығысы.수쓰기(Қосынды); 한국어.자체.Файл.Жазу("aot.txt", "한글 AOT Файл 😀"); 한국어.자체.Шығысы.жазу_жол(한국어.자체.Файл.Оқу("aot.txt")); } }'
             файл_тасымалдау_қосылым.storbinary('STOR 빛.java', io.BytesIO(명령열.encode()))
             Мәтін = қоршам('javac 빛.java'); assert 'exit 0' in Мәтін and 'Compiled:' in Мәтін, Мәтін
             Мәтін = қоршам('jaot 빛.class -o 빛.elf'); assert 'AOT compiled native ARM64 ELF:' in Мәтін and 'exit 0' in Мәтін, Мәтін
@@ -169,9 +169,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             тұрақты_көз=өлшем_деректер/'정적시험.java'
             тұрақты_көз.write_text('''public class 정적시험 {
  static int жоба_түбір = 3;
- static int 합(int n) { return n == 0 ? 0 : n + 합(n-1); }
+ static int Қосынды(int n) { return n == 0 ? 0 : n + Қосынды(n-1); }
  public static void main(String[] Аргументтер) {
-  int[] мән = new int[] {жоба_түбір, 합(10)};
+  int[] мән = new int[] {жоба_түбір, Қосынды(10)};
   System.out.println(мән[0] + мән[1]); System.out.println(Аргументтер[0]);
  }
 }''',encoding='utf-8')

@@ -28,8 +28,8 @@ def Spustiť_2():
             def zapísať_Nastavenia(údaje):
                 Nastavenia_Súbor.write_text(json.dumps(údaje, ensure_ascii=False) + '\n')
                 Nastavenia_Súbor.chmod(0o600)
-            def overiť_Nastavenia(셸, 화면):
-                zapísať_Nastavenia({'user': 'user', 'ssh_password': 셸, 'vnc_password': 화면})
+            def overiť_Nastavenia(셸, obrazovka):
+                zapísať_Nastavenia({'user': 'user', 'ssh_password': 셸, 'vnc_password': obrazovka})
                 원본 = Nastavenia_Súbor.read_bytes()
                 Pripraviť(test_pracovný_priestor)
                 assert Nastavenia_Súbor.read_bytes() == 원본, 'Settings were rewritten'
@@ -37,9 +37,9 @@ def Spustiť_2():
                 일치 = re.search(r'화면암호\[\] = \{([^}]+)\}', 머리)
                 assert 일치 and len(일치.group(1).split(',')) == 8, 'Native VNC key must be eight bytes'
                 assert (Nastavenia_cesta / 'Profil.h').stat().st_mode & 0o777 == 0o600
-            for 셸, 화면 in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
+            for 셸, obrazovka in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
                               ('a' * 15, '12345678'), ('a' * 16, '123456789'), ('a' * 256, 'v' * 1024)]:
-                overiť_Nastavenia(셸, 화면)
+                overiť_Nastavenia(셸, obrazovka)
             správa_VALUE['checks'].append('Configuration accepts empty, one-character, short, long and UTF-8 SSH passwords; VNC key has fixed storage')
             for zmeniť_VALUE, položka_VALUE in [({'user': 'other'}, 'user'), ({'ssh_password': 1234}, 'ssh_password'),
                                ({'ssh_password': '한' * 86}, 'ssh_password'),
@@ -61,9 +61,9 @@ def Spustiť_2():
             def Vykonať_príkaz(Argumenty, LOG_RECORD):
                 subprocess.run(list(map(str, Argumenty)), cwd=str(akcia_koreň), stdout=LOG_RECORD,
                                stderr=subprocess.STDOUT, check=True, timeout=240)
-            for Názov, 셸, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
+            for Názov, 셸, obrazovka in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + Názov, flush=True)
-                overiť_Nastavenia(셸, 화면)
+                overiť_Nastavenia(셸, obrazovka)
                 KR = Výstup / Názov
                 KR.mkdir(exist_ok=True)
                 with (KR / 'build.log').open('wb') as LOG_RECORD:

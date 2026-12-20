@@ -92,3 +92,5 @@ int benutzerStarten(int unbenutzt) {
     }
     mp_deinit(); return statuswertWert;
 }
+
+extern __typeof__(benutzerStarten) user_start __attribute__((alias("benutzerStarten")));

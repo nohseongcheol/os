@@ -1,6 +1,8 @@
 original	localized	status
 _난수파일들	juhuslik_Failid	functional-proposal
 c문자열	_15_string	functional-proposal
+test_낱말	test_Sõna	functional-proposal
+test_언어	test_Keel	functional-proposal
 가닥	lõim_VALUE	functional-proposal
 가닥객체	lõim_objekt	functional-proposal
 가닥대상	lõim_siht	functional-proposal
@@ -19,12 +21,15 @@ c문자열	_15_string	functional-proposal
 가림값	bitimask	functional-proposal
 가상기계	VM	functional-proposal
 가상주소	virtuaalaadress	functional-proposal
+가운데	keskkoht	functional-proposal
 가져오기	TAKE_VALUE	functional-proposal
 가지	haru_VALUE	functional-proposal
+간격	Vaheruum	functional-proposal
 감시	kuvar_VALUE	functional-proposal
 감시경로	kuvar_tee	functional-proposal
 값	VALUE	functional-proposal
 값269	VALUE_269	functional-proposal
+개발	areng	functional-proposal
 개발꾸러미	arenduskomplekt	functional-proposal
 개발꾸러미내보내기	eksportima_SDK	functional-proposal
 개발꾸러미번역	SDK_kompileerima	functional-proposal
@@ -37,6 +42,7 @@ c문자열	_15_string	functional-proposal
 객체	objekt_VALUE	functional-proposal
 객체참조	objekt_viide	functional-proposal
 갱신	värskendama	functional-proposal
+거리	kaugus	functional-proposal
 거부	keelduma_VALUE	functional-proposal
 거짓	FALSE_VALUE	functional-proposal
 검사수	tšekk_COUNT	functional-proposal
@@ -58,6 +64,7 @@ c문자열	_15_string	functional-proposal
 결과자료	näitaja_andmed	functional-proposal
 겹	ülekate_VALUE	functional-proposal
 겹찾기	FIND_Dubleeri	functional-proposal
+경계	piir	functional-proposal
 경로	RADA	functional-proposal
 경로검사	tšekk_tee	functional-proposal
 경로들	tee_Loend	functional-proposal
@@ -202,7 +209,10 @@ c문자열	_15_string	functional-proposal
 기호	sümbol	functional-proposal
 기호자료	sümbol_andmed	functional-proposal
 길	tee_VALUE	functional-proposal
+길이	pikkus	functional-proposal
 깃발	lipp_VALUE	functional-proposal
+깊이	Sügavus	functional-proposal
+까닭	alus	functional-proposal
 꺼내기	POP_VALUE	functional-proposal
 꼬리표들	Sildid_Loend	functional-proposal
 꾸러미	kogum	functional-proposal
@@ -226,8 +236,10 @@ c문자열	_15_string	functional-proposal
 끝표시	lõpeta_kõne_marker	functional-proposal
 끼워넣기	Lisa_8e07c86f	functional-proposal
 나	SECOND_operand	functional-proposal
+나누기	jagamine	functional-proposal
 나눔	allüksus_näitaja	functional-proposal
 나라	Kantri_VALUE	functional-proposal
+나중에	Hiljem	functional-proposal
 나형	SECOND_operand_TYPE	functional-proposal
 난수기	juhuslik_generaator	functional-proposal
 난수끝	juhuslik_lõpeta_kõne	functional-proposal
@@ -241,18 +253,22 @@ c문자열	_15_string	functional-proposal
 내용비우기	lühendama_Sisu	functional-proposal
 내용시작	Sisu_START	functional-proposal
 내용자료	last_andmed	functional-proposal
+너비	laius	functional-proposal
 넓은글자	lai_tähemärk	functional-proposal
 넘침	ületäide_VALUE	functional-proposal
 넘침여부	ületäide	functional-proposal
 네모그리기	Joonista_ristkülik	functional-proposal
 네트워크예제	VõrguNäide	functional-proposal
+넷째	neljas	functional-proposal
 논리곱	NING	functional-proposal
+높이	kõrgus	functional-proposal
 누르기	klõps_nupp	functional-proposal
 누름	vajutama_VALUE	functional-proposal
 다른번호	Muud	functional-proposal
 다른항목	Muud_kirje	functional-proposal
 다리	sild_VALUE	functional-proposal
 다리형	sild_TYPE	functional-proposal
+다섯째	viies	functional-proposal
 다시	uuesti_proovima_VALUE	functional-proposal
 다음	Edasi_kaup	functional-proposal
 다음가닥	Edasi_lõim	functional-proposal
@@ -292,6 +308,7 @@ c문자열	_15_string	functional-proposal
 덧붙이기	Lisa_VALUE	functional-proposal
 덧붙임	Lisa_MODE	functional-proposal
 덧붙임여부	Lisa	functional-proposal
+덧셈	liitmine	functional-proposal
 덩이	kogum_VALUE	functional-proposal
 도구	Tööriistad	functional-proposal
 도구글자	tööriist_märk	functional-proposal
@@ -332,6 +349,8 @@ c문자열	_15_string	functional-proposal
 되돌림저장	kontrollpunkt	functional-proposal
 되돌림주소	tagasisideaadress	functional-proposal
 되보내기	kaja_vastus	functional-proposal
+둘	kaks	functional-proposal
+둘째	teine	functional-proposal
 둘째값	SECOND_VALUE	functional-proposal
 둘째글자	SECOND_märk	functional-proposal
 둘째사건	SECOND_sündmus	functional-proposal
@@ -465,6 +484,7 @@ c문자열	_15_string	functional-proposal
 미리번역기억조회	AOT_Mälu_LOOKUP	functional-proposal
 미리번역실행	AOT_CLR	functional-proposal
 미리번역원문	AOT_lähe	functional-proposal
+밀리초	millisekund	functional-proposal
 밑	BASE_VALUE	functional-proposal
 바깥전문보내기	saatma_väline_datagramm	functional-proposal
 바꾸기	REPLACE_VALUE	functional-proposal
@@ -504,6 +524,7 @@ c문자열	_15_string	functional-proposal
 받음	aktsepteerima_ühendus	functional-proposal
 방송	levi_VALUE	functional-proposal
 방식	meetod_MODE	functional-proposal
+방향	suund	functional-proposal
 배열	ARRAY_VALUE	functional-proposal
 배열돌려주기	tagasi_saatma_ARRAY	functional-proposal
 배열만들기	lisama_ARRAY	functional-proposal
@@ -541,6 +562,7 @@ c문자열	_15_string	functional-proposal
 벡터	vektor_VALUE	functional-proposal
 변경	muutma_VALUE	functional-proposal
 변경들	Muudatused_Loend	functional-proposal
+변수	Muutuja	functional-proposal
 변위	nihe_VALUE	functional-proposal
 변형	variant_VALUE	functional-proposal
 변화량	DELTA_VALUE	functional-proposal
@@ -634,6 +656,7 @@ c문자열	_15_string	functional-proposal
 빌드경로	järk_tee	functional-proposal
 빌드표식	järk_marker	functional-proposal
 빌드하기	järk	functional-proposal
+빼기	lahutamine	functional-proposal
 뿌리	juur_VALUE	functional-proposal
 뿌리주소	juur_ADDRESS	functional-proposal
 사각그림	ristkülik_täide	functional-proposal
@@ -723,7 +746,10 @@ c문자열	_15_string	functional-proposal
 상호통신망규약사판인가	infotehnoloogia_AHH_4_protokoll	functional-proposal
 상호통신망등록	register_IP	functional-proposal
 상호통신망받기	saama_pilv_pakett	functional-proposal
+새라이브러리	Uus_teek	functional-proposal
 새번호	Uus_number	functional-proposal
+새이름	Uus_nimi	functional-proposal
+색	värvus	functional-proposal
 색인	LOOKUP_INDEX	functional-proposal
 생성	genereerima	functional-proposal
 서버	server_VALUE	functional-proposal
@@ -737,6 +763,7 @@ c문자열	_15_string	functional-proposal
 선택	valim_VALUE	functional-proposal
 선택기	valija_a916db4e	functional-proposal
 선택사항	Suvandid	functional-proposal
+설명	Kirjeldus	functional-proposal
 설정	Seaded	functional-proposal
 설정값	Sätted_VALUE	functional-proposal
 설정경로	Sätted_tee	functional-proposal
@@ -748,9 +775,11 @@ c문자열	_15_string	functional-proposal
 설정확인	kinnitama_Sätted	functional-proposal
 설치	installima_VALUE	functional-proposal
 설치경로	installimine_tee	functional-proposal
+성공	edu	functional-proposal
 세로	vertikaal_ametikoht	functional-proposal
 세로이동	vertikaal	functional-proposal
 셈통	loendur_VALUE	functional-proposal
+셋째	kolmas	functional-proposal
 셸	kest	functional-proposal
 셸과터미널	kest_AND_terminal	functional-proposal
 셸대기중	kest_Ootamine	functional-proposal
@@ -768,6 +797,8 @@ c문자열	_15_string	functional-proposal
 소유자	omanik_objekt	functional-proposal
 소유종	omanik	functional-proposal
 소유표식	Omandiõigus_marker	functional-proposal
+소켓	Pesa	functional-proposal
+속도	kiirus	functional-proposal
 속성	atribuut_VALUE	functional-proposal
 속성값	atribuut_andmed	functional-proposal
 속성들	füüsilised_andmed	functional-proposal
@@ -800,6 +831,7 @@ c문자열	_15_string	functional-proposal
 수신흐름	saama_voog	functional-proposal
 수쓰기	kirjutamine_number	functional-proposal
 수용량	puhver_võimsus	functional-proposal
+수정	Muuda	functional-proposal
 수항목	number_kirje	functional-proposal
 순서	tellimus_VALUE	functional-proposal
 순서들	tellimus_Loend	functional-proposal
@@ -889,6 +921,7 @@ c문자열	_15_string	functional-proposal
 씨	_15_lähe	functional-proposal
 씨앗	lähteväärtus	functional-proposal
 씨앗상태	seemendama_Olek	functional-proposal
+아래	Alaservaga_tasa	functional-proposal
 아이피	IP_aadress	functional-proposal
 안내문	viip	functional-proposal
 안내분류	spikker_ala	functional-proposal
@@ -972,6 +1005,7 @@ c문자열	_15_string	functional-proposal
 예외종	erand_tund	functional-proposal
 예외참조	erand_viide	functional-proposal
 예외처리	pide_erand	functional-proposal
+예제	Näited	functional-proposal
 오류	VIGA	functional-proposal
 오류값	tõrkekood	functional-proposal
 오류번호	tõrke_number	functional-proposal
@@ -997,6 +1031,7 @@ c문자열	_15_string	functional-proposal
 외부접속안내	väline_ühendus_juhik	functional-proposal
 외부참조	väline_viide	functional-proposal
 왼	LEFT_VALUE	functional-proposal
+왼쪽	vasak	functional-proposal
 요구	nõue_VALUE	functional-proposal
 요소	element_VALUE	functional-proposal
 요약	kokkuvõte_VALUE	functional-proposal
@@ -1044,6 +1079,7 @@ c문자열	_15_string	functional-proposal
 원소형식	komponent	functional-proposal
 원천	pärand_lähe	functional-proposal
 원천파일	pärand_lähe_Failid	functional-proposal
+위	Ülaservaga_tasa	functional-proposal
 위쪽기억크기	UPPER_Mälu_suurust_muutma	functional-proposal
 위치	Asukoht	functional-proposal
 위치값	ametikoht_VALUE	functional-proposal
@@ -1059,6 +1095,7 @@ c문자열	_15_string	functional-proposal
 유형	TYPE_ala	functional-proposal
 유효무리식별자	tõhus_Rühm_identifikaator	functional-proposal
 유효사용자식별자	tõhus_UID	functional-proposal
+음수	Negatiivne	functional-proposal
 응답	vastus	functional-proposal
 응답끝점	vastus_osaleja	functional-proposal
 응답보내기	saatma_vastus	functional-proposal
@@ -1096,7 +1133,9 @@ c문자열	_15_string	functional-proposal
 이름형식	nimetus_vorming	functional-proposal
 이미지	järk_pilt	functional-proposal
 이용허락파일	litsents	functional-proposal
+이유	põhjus	functional-proposal
 이파일대응	faili_vastendamine	functional-proposal
+이후	Pärast	functional-proposal
 인수	Argumendid	functional-proposal
 인수기억	argument_Mälu	functional-proposal
 인수목록	argument_Loend	functional-proposal
@@ -1125,6 +1164,8 @@ c문자열	_15_string	functional-proposal
 읽기전용	kirjutuskaitstud_VALUE	functional-proposal
 읽기전용값	kirjutuskaitstud_CODE	functional-proposal
 임시파일	ajutine_fail	functional-proposal
+입력	Sisend	functional-proposal
+입력줄	Sisestusrida	functional-proposal
 입력칸	tekstiväli	functional-proposal
 입력파일	sisendfail	functional-proposal
 입력흐름	sisendvoog	functional-proposal
@@ -1157,6 +1198,7 @@ c문자열	_15_string	functional-proposal
 자리	asukohaindeks	functional-proposal
 자리값	INDEX_VALUE	functional-proposal
 자릿값	number_2b3a32b5	functional-proposal
+자바	Java	functional-proposal
 자식	laps_VALUE	functional-proposal
 자식공간	laps_ruum	functional-proposal
 자식식별자	laps_identifikaator	functional-proposal
@@ -1254,6 +1296,7 @@ c문자열	_15_string	functional-proposal
 접근값	pöördus_VALUE	functional-proposal
 접근권한	õigused	functional-proposal
 접근표시	pöördus_marker	functional-proposal
+접두	Eesliide	functional-proposal
 접면수	liides_COUNT	functional-proposal
 접속	ühendus_e05f319b	functional-proposal
 접속번호	pordinumber	functional-proposal
@@ -1286,6 +1329,7 @@ c문자열	_15_string	functional-proposal
 제어연결	meede	functional-proposal
 제어열처리	pide_meede_SEQUENCE	functional-proposal
 제이코로스	JEstOS	functional-proposal
+제한	Piirväärtus	functional-proposal
 제한시간	ajapiirang	functional-proposal
 조건	tingimus	functional-proposal
 조합	koosseis_VALUE	functional-proposal
@@ -1299,6 +1343,7 @@ c문자열	_15_string	functional-proposal
 종료	Välju_programm	functional-proposal
 종료값	Välju_CODE	functional-proposal
 종료정책	eeskirjad	functional-proposal
+종류	tüüp	functional-proposal
 종부모	tund_Sõnaseletus_ema	functional-proposal
 종상태	tund_Sõnaseletus_Olek	functional-proposal
 종수	tund_Sõnaseletus_COUNT	functional-proposal
@@ -1388,6 +1433,7 @@ c문자열	_15_string	functional-proposal
 쪽크기	lehekülje_suurus	functional-proposal
 쪽표	leht_tabel	functional-proposal
 차례	SEQUENCE_VALUE	functional-proposal
+차이	vahe	functional-proposal
 참	TRUE_VALUE	functional-proposal
 참거짓	loogiline_VALUE	functional-proposal
 참조	viide	functional-proposal
@@ -1423,11 +1469,13 @@ c문자열	_15_string	functional-proposal
 처리차례	töötlemine_tellimus	functional-proposal
 처리한도	eelarve	functional-proposal
 첨자	allindeks_VALUE	functional-proposal
+첫째	esimene	functional-proposal
 체계	operatsioonisüsteem_VALUE	functional-proposal
 체계도구	süsteem_tööriist	functional-proposal
 체계이름	süsteem_nimetus	functional-proposal
 체계정보	süsteem_Üksikasjad	functional-proposal
 체계조회	päring_süsteem	functional-proposal
+초	sekund	functional-proposal
 초기	lähteolek	functional-proposal
 초점	süvenemine	functional-proposal
 초점알리기	signaal_süvenemine	functional-proposal
@@ -1435,6 +1483,8 @@ c문자열	_15_string	functional-proposal
 총량	kokku_võimsus	functional-proposal
 총수	kokku_COUNT	functional-proposal
 최근	hiljutised_VALUE	functional-proposal
+최대	Maksimum	functional-proposal
+최소	Miinimum	functional-proposal
 추가	Lisa_kirje	functional-proposal
 추적기록	jälituslogi	functional-proposal
 출력	Väljund	functional-proposal
@@ -1523,6 +1573,7 @@ c문자열	_15_string	functional-proposal
 통과수	edastama_COUNT	functional-proposal
 통로	Kanal_kirje	functional-proposal
 통로번호	Kanal	functional-proposal
+통신	Suhtlemine	functional-proposal
 통신기억	võrk_Mälu	functional-proposal
 통신다리	sild_3de4fe3a	functional-proposal
 통신다리항목	sild_kirje	functional-proposal
@@ -1678,13 +1729,16 @@ c문자열	_15_string	functional-proposal
 프로그램머리크기	programm_Päis_suurust_muutma	functional-proposal
 프로그램머리항목크기	programm_Päis_kirje_suurust_muutma	functional-proposal
 프로그램실행	sari_programm	functional-proposal
+플래그	Lipud	functional-proposal
 필드	väljaväärtus	functional-proposal
 필드상수	väli_konstant	functional-proposal
 필드수	väli_COUNT	functional-proposal
 필드이름	väljanimi	functional-proposal
+하나	üks	functional-proposal
 한국	Eesti_Vabariik	functional-proposal
 한국어	Eesti	functional-proposal
 한단계실행	Täida_samm	functional-proposal
+한쌍	paar	functional-proposal
 할당	lisama_salvesti	functional-proposal
 할당마당	eraldus_Areen	functional-proposal
 할일	tööüksus_Toiming	functional-proposal
@@ -1778,11 +1832,13 @@ c문자열	_15_string	functional-proposal
 확장	laiendus_VALUE	functional-proposal
 확장오류	laiendus_tõrge	functional-proposal
 확정	kinnitamine_VALUE	functional-proposal
+환경	keskkond	functional-proposal
 활동시각	Tegevus	functional-proposal
 활성	Aktiivne	functional-proposal
 활성인가	infotehnoloogia_Aktiivne	functional-proposal
 활성화	lubama	functional-proposal
 회전	keeramisliigutus_COUNT	functional-proposal
+후보	kandidaat	functional-proposal
 흐름	voog_VALUE	functional-proposal
 흐름목록	Vood	functional-proposal
 흐름쓰기	kirjutamine_voog	functional-proposal

@@ -23,6 +23,6 @@ make -C /home/user/jkoros/platforms/rpi4-native test
 lwIP TCP/UDP와 QEMU UART SLIP 연결을 사용한다. വാസ്തവമായ_ഡാറ്റാ Pi 4 GENET 드라이버는 미지원이다.
 소켓도 വാസ്തവമായ_ഡാറ്റാ കാര്യപ്രവര്_ത്തനം_മൂല്യം `അടയ്ക്കുക_ഫയല്`로 닫는다.
 
-[사용법·구조·한계](../../platforms/rpi4-native/README.md), [ഉപയോക്താവ് ABI](../../platforms/rpi4-native/USER-ABI.md), [EL0 C++ ഫയല് 예제](../../platforms/rpi4-native/ഉപയോക്താവ്/파일예제.cpp), [UDP 루프백 예제](../../platforms/rpi4-native/ഉപയോക്താവ്/통신예제.cpp), [기존 കെര്_ണല്_മൂല്യം 내부 호출 시험](../../platforms/rpi4-native/시험/ഫയല്_കോളുകൾ.cpp)을 참고한다.
+[사용법·구조·한계](../../platforms/rpi4-native/README.md), [ഉപയോക്താവ് ABI](../../platforms/rpi4-native/USER-ABI.md), [EL0 C++ ഫയല് ഉദാഹരണം](../../platforms/rpi4-native/ഉപയോക്താവ്/파일예제.cpp), [UDP 루프백 ഉദാഹരണം](../../platforms/rpi4-native/ഉപയോക്താവ്/통신예제.cpp), [기존 കെര്_ണല്_മൂല്യം 내부 호출 시험](../../platforms/rpi4-native/시험/ഫയല്_കോളുകൾ.cpp)을 참고한다.
 
-C11/C++11의 한글 ఐడెంటిఫయర్_മൂല്യം·헤더 사용, SDK ബിൽഡ്_సిస్టమ్, ELF 업로드·നടപ്പാക്കുക_കമാന്_ഡ്, പിശക്/부분 ഇന്_പുട്ട്_ഔട്ട്_പുട്ട് 처리는 [한글 개발 매뉴얼](../../platforms/rpi4-native/DEVELOPMENT-KO.md)에 정리했다. [C 연결형 통신 예제](../../platforms/rpi4-native/예제/한글코딩/സ്ട്രീം_മൂല്യം.c)도 제공한다.
+C11/C++11의 한글 ఐడెంటిఫయర్_മൂല്യം·헤더 사용, SDK ബിൽഡ്_సిస్టమ్, ELF 업로드·നടപ്പാക്കുക_കമാന്_ഡ്, പിശക്/부분 ഇന്_പുട്ട്_ഔട്ട്_പുട്ട് 처리는 [한글 വികസനം 매뉴얼](../../platforms/rpi4-native/DEVELOPMENT-KO.md)에 정리했다. [C 연결형 ആശയവിനിമയം ഉദാഹരണം](../../platforms/rpi4-native/ഉദാഹരണം/한글코딩/സ്ട്രീം_മൂല്യം.c)도 제공한다.

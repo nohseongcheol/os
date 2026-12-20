@@ -1,7 +1,7 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 package 中國.JChnOS.통신망;
 
-/** Ethernet/ARP/IPv4/ICMP/UDP 계층이 공유하는 바이트 순서와 검사합 도구다. */
+/** Ethernet/ARP/IPv4/ICMP/UDP 계층이 공유하는 字節 순서와 검사합 도구다. */
 public final class 통신망도구 {
     private 통신망도구() {
     }
@@ -19,10 +19,10 @@ public final class 통신망도구 {
                 | (자료[위치 + 3] & 0xffL);
     }
 
-    public static int 인터넷검사합(byte[] 자료, int 시작, int 길이) {
-        범위확인(자료, 시작, 길이);
+    public static int 인터넷검사합(byte[] 자료, int 시작, int 長度) {
+        범위확인(자료, 시작, 長度);
         long 합 = 0;
-        int 끝 = 시작 + 길이;
+        int 끝 = 시작 + 長度;
         int 위치 = 시작;
         while (위치 + 1 < 끝) {
             합 += 큰순서짧은정수(자료, 위치);
@@ -57,8 +57,8 @@ public final class 통신망도구 {
         return 판 == 4 && 머리길이 >= 20 && 자료.length - 위치 >= 머리길이;
     }
 
-    private static void 범위확인(byte[] 자료, int 시작, int 길이) {
-        if (자료 == null || 시작 < 0 || 길이 < 0 || 시작 > 자료.length - 길이) {
+    private static void 범위확인(byte[] 자료, int 시작, int 長度) {
+        if (자료 == null || 시작 < 0 || 長度 < 0 || 시작 > 자료.length - 長度) {
             throw new IllegalArgumentException("통신망 자료 범위를 벗어났습니다.");
         }
     }

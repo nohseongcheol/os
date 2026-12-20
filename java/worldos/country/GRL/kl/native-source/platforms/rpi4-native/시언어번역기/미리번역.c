@@ -11,7 +11,7 @@
 static unsigned char 자료[16384];static unsigned 길이,현재위치;static int 잘못됨;
 static unsigned 꼬리표들[512],첫째값[512],둘째값[512],상수모음,현재클래스;
 static char 글[65536];static unsigned 글크기;
-typedef struct {unsigned 설정비트,이름,서술값,명령열,크기,지역변수들,쌓임공간;} 메소드;
+typedef struct {unsigned 설정비트,ateq,서술값,명령열,크기,지역변수들,쌓임공간;} 메소드;
 static 메소드 메소드목록[64];static unsigned 메소드개수;
 static unsigned 필드이름[64],필드서술[64],필드상수[64],필드개수;
 static unsigned 가져오기(unsigned 개수){if(현재위치>길이||개수>길이-현재위치){잘못됨=1;return 0;}unsigned 자료위치=현재위치;현재위치+=개수;return 자료위치;}
@@ -51,24 +51,24 @@ static int 해석하기(void){
         unsigned 설정비트=절반값();필드이름[순번]=절반값();필드서술[순번]=절반값();
         if(!(설정비트&8))return -1;
         unsigned 항목수=절반값();for(unsigned 안쪽순번=0;안쪽순번<항목수&&!잘못됨;안쪽순번++){
-            unsigned 이름=절반값(),크기=가득참();
-            if(유니코드(이름,"ConstantValue")){if(크기!=2)return -1;필드상수[순번]=절반값();}
+            unsigned ateq=절반값(),크기=가득참();
+            if(유니코드(ateq,"ConstantValue")){if(크기!=2)return -1;필드상수[순번]=절반값();}
             else 가져오기(크기);
         }
     }
     메소드개수=절반값();if(메소드개수>64)return -1;
     for(unsigned 순번=0;순번<메소드개수&&!잘못됨;순번++){
-        메소드*묶음수=메소드목록+순번;묶음수->설정비트=절반값();묶음수->이름=절반값();묶음수->서술값=절반값();unsigned 항목수=절반값();
+        메소드*묶음수=메소드목록+순번;묶음수->설정비트=절반값();묶음수->ateq=절반값();묶음수->서술값=절반값();unsigned 항목수=절반값();
         for(unsigned 안쪽순번=0;안쪽순번<항목수&&!잘못됨;안쪽순번++){
-            unsigned 이름=절반값(),크기=가득참(),시작=현재위치;
+            unsigned ateq=절반값(),크기=가득참(),시작=현재위치;
             if(크기>길이-현재위치)return -1;
-            if(유니코드(이름,"Code")){
+            if(유니코드(ateq,"Code")){
                 묶음수->쌓임공간=절반값();묶음수->지역변수들=절반값();묶음수->크기=가득참();묶음수->명령열=가져오기(묶음수->크기);
                 if(묶음수->쌓임공간>128||묶음수->지역변수들>128||묶음수->크기>8192||절반값())return -1;속성들();
             }else 가져오기(크기);
             if(현재위치!=시작+크기)return -1;
         }
-        if(!유니코드(묶음수->이름,"<init>")&&(!(묶음수->설정비트&8)||(묶음수->설정비트&(0x100|0x20))||!묶음수->크기))return -1;
+        if(!유니코드(묶음수->ateq,"<init>")&&(!(묶음수->설정비트&8)||(묶음수->설정비트&(0x100|0x20))||!묶음수->크기))return -1;
     }
     속성들();return 잘못됨||현재위치!=길이?-1:0;
 }
@@ -79,26 +79,26 @@ static void 상수(unsigned 식별자){
 }
 static void 호출(unsigned 식별자,int 가상호출){
     if(식별자<1||식별자>=상수모음||(꼬리표들[식별자]!=10&&꼬리표들[식별자]!=11)||첫째값[식별자]<1||첫째값[식별자]>=상수모음||꼬리표들[첫째값[식별자]]!=7||둘째값[식별자]<1||둘째값[식별자]>=상수모음||꼬리표들[둘째값[식별자]]!=12){잘못됨=1;return;}
-    unsigned 소유자=첫째값[첫째값[식별자]],이름=첫째값[둘째값[식별자]],서술값=둘째값[둘째값[식별자]];int 결과=0,개수=서술자(서술값,&결과);if(개수<0){잘못됨=1;return;}
+    unsigned 소유자=첫째값[첫째값[식별자]],ateq=첫째값[둘째값[식별자]],서술값=둘째값[둘째값[식별자]];int 결과=0,개수=서술자(서술값,&결과);if(개수<0){잘못됨=1;return;}
     for(int 순번=개수;순번>0;순번--)내보내기("x[%d]=Q();",순번-1);if(가상호출)내보내기("Q();");
     if(!가상호출&&같음(소유자,첫째값[현재클래스])){
-        unsigned 묶음수=0;for(;묶음수<메소드개수;묶음수++)if(같음(이름,메소드목록[묶음수].이름)&&같음(서술값,메소드목록[묶음수].서술값))break;
+        unsigned 묶음수=0;for(;묶음수<메소드개수;묶음수++)if(같음(ateq,메소드목록[묶음수].ateq)&&같음(서술값,메소드목록[묶음수].서술값))break;
         if(묶음수==메소드개수||!(메소드목록[묶음수].설정비트&8)){잘못됨=1;return;}
         if(결과)내보내기("P(");내보내기("m%u(",묶음수);for(int 순번=0;순번<개수;순번++)내보내기(순번?",x[%d]":"x[%d]",순번);내보내기(결과?"));":" );");return;
     }
-    if((가상호출&&유니코드(소유자,"java/io/PrintStream")&& (유니코드(이름,"print")||유니코드(이름,"println")))||(!가상호출&&유니코드(소유자,"한국어/자체/출력"))){
-        if(유니코드(서술값,"(I)V")&&(유니코드(이름,"print")||유니코드(이름,"println")||유니코드(이름,"수쓰기"))){내보내기("jprint(x[0],1,%d);",유니코드(이름,"print")?0:1);return;}
-        if(유니코드(서술값,"(Ljava/lang/String;)V")&&(유니코드(이름,"print")||유니코드(이름,"println")||유니코드(이름,"쓰기")||유니코드(이름,"줄쓰기"))){내보내기("jprint(x[0],0,%d);",유니코드(이름,"print")||유니코드(이름,"쓰기")?0:1);return;}
-        if(유니코드(서술값,"()V")&&유니코드(이름,"println")){내보내기("jprint((W)\"\",0,1);");return;}
+    if((가상호출&&유니코드(소유자,"java/io/PrintStream")&& (유니코드(ateq,"print")||유니코드(ateq,"println")))||(!가상호출&&유니코드(소유자,"한국어/자체/출력"))){
+        if(유니코드(서술값,"(I)V")&&(유니코드(ateq,"print")||유니코드(ateq,"println")||유니코드(ateq,"수쓰기"))){내보내기("jprint(x[0],1,%d);",유니코드(ateq,"print")?0:1);return;}
+        if(유니코드(서술값,"(Ljava/lang/String;)V")&&(유니코드(ateq,"print")||유니코드(ateq,"println")||유니코드(ateq,"쓰기")||유니코드(ateq,"줄쓰기"))){내보내기("jprint(x[0],0,%d);",유니코드(ateq,"print")||유니코드(ateq,"쓰기")?0:1);return;}
+        if(유니코드(서술값,"()V")&&유니코드(ateq,"println")){내보내기("jprint((W)\"\",0,1);");return;}
     }
-    if(!가상호출&&유니코드(소유자,"한국어/자체/파일")){
-        if(유니코드(이름,"쓰기")&&유니코드(서술값,"(Ljava/lang/String;Ljava/lang/String;)V")){내보내기("jfwrite(x[0],x[1]);");return;}
-        if(유니코드(이름,"읽기")&&유니코드(서술값,"(Ljava/lang/String;)Ljava/lang/String;")){내보내기("P(jfread(x[0]));");return;}
+    if(!가상호출&&유니코드(소유자,"한국어/자체/Assiliaq")){
+        if(유니코드(ateq,"쓰기")&&유니코드(서술값,"(Ljava/lang/String;Ljava/lang/String;)V")){내보내기("jfwrite(x[0],x[1]);");return;}
+        if(유니코드(ateq,"읽기")&&유니코드(서술값,"(Ljava/lang/String;)Ljava/lang/String;")){내보내기("P(jfread(x[0]));");return;}
     }
     잘못됨=1;
 }
 static void 메소드번역(unsigned 색인){
-    메소드*묶음수=메소드목록+색인;if(유니코드(묶음수->이름,"<init>"))return;int 결과,개수=서술자(묶음수->서술값,&결과);if(개수<0){잘못됨=1;return;}
+    메소드*묶음수=메소드목록+색인;if(유니코드(묶음수->ateq,"<init>"))return;int 결과,개수=서술자(묶음수->서술값,&결과);if(개수<0){잘못됨=1;return;}
     내보내기("static W m%u(",색인);for(int 순번=0;순번<개수;순번++)내보내기(순번?",W a%d":"W a%d",순번);if(!개수)내보내기("void");
     if((unsigned)개수>묶음수->지역변수들){잘못됨=1;return;}
     내보내기("){W v[%u]={0},s[128],x[16];int sp=0;W q,r;\n",묶음수->지역변수들?묶음수->지역변수들:1);for(int 순번=0;순번<개수;순번++)내보내기("v[%d]=a%d;",순번,순번);
@@ -107,8 +107,8 @@ static void 메소드번역(unsigned 색인){
         if(연산==0){}
         else if(연산==1)내보내기("P(0);");
         else if(연산>=2&&연산<=8)내보내기("P(%uU);",연산-3);
-        else if(연산==16){int 값=(int8_t)바이트값();내보내기("P(%uU);",(unsigned)값);}
-        else if(연산==17){int 값=(int16_t)절반값();내보내기("P(%uU);",(unsigned)값);}
+        else if(연산==16){int Nalinga=(int8_t)바이트값();내보내기("P(%uU);",(unsigned)Nalinga);}
+        else if(연산==17){int Nalinga=(int16_t)절반값();내보내기("P(%uU);",(unsigned)Nalinga);}
         else if(연산==18||연산==19)상수(연산==18?바이트값():절반값());
         else if(연산==21||연산==25){unsigned 순번=바이트값();if(순번>=묶음수->지역변수들)잘못됨=1;내보내기("P(v[%u]);",순번);}
         else if((연산>=26&&연산<=29)||(연산>=42&&연산<=45)){unsigned 순번=연산>=42?연산-42:연산-26;if(순번>=묶음수->지역변수들)잘못됨=1;내보내기("P(v[%u]);",순번);}
@@ -129,9 +129,9 @@ static void 메소드번역(unsigned 색인){
         else if(연산>=153&&연산<=166){int 대상=(int)명령위치+(int16_t)절반값();const char*비교값[]={"==","!=","<",">=",">","<="};if(대상<0||대상>=(int)묶음수->크기){잘못됨=1;break;}if(연산<159)내보내기("if((int)Q()%s0)goto L%d;",비교값[연산-153],대상);else if(연산<165)내보내기("q=Q();r=Q();if((int)r%s(int)q)goto L%d;",비교값[연산-159],대상);else 내보내기("q=Q();r=Q();if(r%sq)goto L%d;",연산==165?"==":"!=",대상);}
         else if(연산==167){int 대상=(int)명령위치+(int16_t)절반값();if(대상<0||대상>=(int)묶음수->크기)잘못됨=1;내보내기("goto L%d;",대상);}
         else if(연산==172||연산==176)내보내기("return Q();");else if(연산==177)내보내기("return 0;");
-        else if(연산==178||연산==179){unsigned 식별자=절반값();if(식별자<1||식별자>=상수모음||꼬리표들[식별자]!=9||첫째값[식별자]>=상수모음||둘째값[식별자]>=상수모음||꼬리표들[첫째값[식별자]]!=7||꼬리표들[둘째값[식별자]]!=12){잘못됨=1;break;}unsigned 소유자=첫째값[첫째값[식별자]],이름=첫째값[둘째값[식별자]],서술값=둘째값[둘째값[식별자]];
-            if(연산==178&&유니코드(소유자,"java/lang/System")&&유니코드(이름,"out")&&유니코드(서술값,"Ljava/io/PrintStream;"))내보내기("P(1);");
-            else {unsigned 파일항목=0;while(파일항목<필드개수&&(!같음(이름,필드이름[파일항목])||!같음(서술값,필드서술[파일항목])))파일항목++;if(!같음(소유자,첫째값[현재클래스])||파일항목==필드개수){잘못됨=1;break;}내보내기(연산==178?"P(fields[%u]);":"fields[%u]=Q();",파일항목);}}
+        else if(연산==178||연산==179){unsigned 식별자=절반값();if(식별자<1||식별자>=상수모음||꼬리표들[식별자]!=9||첫째값[식별자]>=상수모음||둘째값[식별자]>=상수모음||꼬리표들[첫째값[식별자]]!=7||꼬리표들[둘째값[식별자]]!=12){잘못됨=1;break;}unsigned 소유자=첫째값[첫째값[식별자]],ateq=첫째값[둘째값[식별자]],서술값=둘째값[둘째값[식별자]];
+            if(연산==178&&유니코드(소유자,"java/lang/System")&&유니코드(ateq,"out")&&유니코드(서술값,"Ljava/io/PrintStream;"))내보내기("P(1);");
+            else {unsigned 파일항목=0;while(파일항목<필드개수&&(!같음(ateq,필드이름[파일항목])||!같음(서술값,필드서술[파일항목])))파일항목++;if(!같음(소유자,첫째값[현재클래스])||파일항목==필드개수){잘못됨=1;break;}내보내기(연산==178?"P(fields[%u]);":"fields[%u]=Q();",파일항목);}}
         else if(연산==182||연산==184)호출(절반값(),연산==182);
         else if(연산==188){unsigned 유형=바이트값();if(유형!=4&&유형!=5&&유형!=8&&유형!=9&&유형!=10)잘못됨=1;내보내기("P(jarray((int)Q()));");}
         else if(연산==190)내보내기("P(jlength(Q()));");
@@ -146,9 +146,9 @@ static unsigned 문자열단위(unsigned *자료위치,unsigned 끝위치){
     if(*자료위치>=끝위치){잘못됨=1;return 0;}unsigned 문자값=자료[(*자료위치)++];
     if(문자값<128)return 문자값;
     unsigned 개수=문자값>=0xc0&&문자값<=0xdf?1:문자값>=0xe0&&문자값<=0xef?2:3;
-    if(개수==3||개수>끝위치-*자료위치){잘못됨=1;return 0;}unsigned 값=문자값&((1u<<(6-개수))-1);
-    for(unsigned 순번=0;순번<개수;순번++){unsigned 다음=자료[(*자료위치)++];if((다음&0xc0)!=0x80)잘못됨=1;값=값<<6|(다음&63);}
-    if((개수==1&&값<128&&값!=0)||(개수==2&&값<2048))잘못됨=1;return 값;
+    if(개수==3||개수>끝위치-*자료위치){잘못됨=1;return 0;}unsigned Nalinga=문자값&((1u<<(6-개수))-1);
+    for(unsigned 순번=0;순번<개수;순번++){unsigned 다음=자료[(*자료위치)++];if((다음&0xc0)!=0x80)잘못됨=1;Nalinga=Nalinga<<6|(다음&63);}
+    if((개수==1&&Nalinga<128&&Nalinga!=0)||(개수==2&&Nalinga<2048))잘못됨=1;return Nalinga;
 }
 static void 문자열상수(unsigned 식별자){
     unsigned 부호없는값=첫째값[식별자];if(부호없는값<1||부호없는값>=상수모음||꼬리표들[부호없는값]!=1){잘못됨=1;return;}내보내기("static const unsigned char k%u[]={",식별자);
@@ -161,21 +161,21 @@ static void 문자열상수(unsigned 식별자){
         else{unsigned 개수=문자값<2048?2:문자값<65536?3:4;내보내기("%u,",(개수==2?0xc0:개수==3?0xe0:0xf0)|(문자값>>(6*(개수-1))));for(unsigned 순번=개수-1;순번;순번--)내보내기("%u,",0x80|((문자값>>(6*(순번-1)))&63));}
     }내보내기("0};\n");
 }
-const char *자바미리번역원문(const char*이름){
-    size_t 개수=strlen(이름);
-    if(개수>4&&!strcmp(이름+개수-4,".jar")){
-        if(꾸러미열기(이름)<0){printf("jaot: invalid JAR/Main-Class\n");return 0;}char 경로[256];const char*진입함수=꾸러미진입클래스();개수=strlen(진입함수);if(개수+6>=sizeof(경로))return 0;
+const char *자바미리번역원문(const char*ateq){
+    size_t 개수=strlen(ateq);
+    if(개수>4&&!strcmp(ateq+개수-4,".jar")){
+        if(꾸러미열기(ateq)<0){printf("jaot: invalid JAR/Main-Class\n");return 0;}char 경로[256];const char*진입함수=꾸러미진입클래스();개수=strlen(진입함수);if(개수+6>=sizeof(경로))return 0;
         for(unsigned 순번=0;순번<개수;순번++)경로[순번]=진입함수[순번]=='.'?'/':진입함수[순번];strcpy(경로+개수,".class");int 항목수=꾸러미읽기(경로,자료,sizeof(자료));if(항목수<0)return 0;길이=항목수;
-    }else{intptr_t 파일기술자=사용자호출(3,(uintptr_t)이름,0,0,0,0,0);if(파일기술자<0)return 0;intptr_t 항목수=사용자호출(9,파일기술자,0,0,0,0,0);if(항목수<0||항목수>sizeof(자료)){사용자호출(4,파일기술자,0,0,0,0,0);return 0;}intptr_t 받은수=사용자호출(2,파일기술자,(uintptr_t)자료,항목수,0,0,0);사용자호출(4,파일기술자,0,0,0,0,0);if(받은수!=항목수)return 0;길이=항목수;}
+    }else{intptr_t 파일기술자=사용자호출(3,(uintptr_t)ateq,0,0,0,0,0);if(파일기술자<0)return 0;intptr_t 항목수=사용자호출(9,파일기술자,0,0,0,0,0);if(항목수<0||항목수>sizeof(자료)){사용자호출(4,파일기술자,0,0,0,0,0);return 0;}intptr_t 받은수=사용자호출(2,파일기술자,(uintptr_t)자료,항목수,0,0,0);사용자호출(4,파일기술자,0,0,0,0,0);if(받은수!=항목수)return 0;길이=항목수;}
     if(해석하기()<0){printf("jaot: requires static Java 8 int/reference subset without exceptions\n");return 0;}
     내보내기("typedef unsigned long W; extern void jfail(void);extern void jpush(W*,int*,W);extern W jpop(W*,int*);extern W jarray(int);extern W*jindex(W,int);extern int jlength(W),jdivide(int,int,int);extern void jprint(W,int,int);extern W jfread(W),jfwrite(W,W);static W fields[64];\n#define P(x) jpush(s,&sp,(W)(x))\n#define Q() jpop(s,&sp)\n");
     for(unsigned 순번=1;순번<상수모음&&!잘못됨;순번++)if(꼬리표들[순번]==8)문자열상수(순번);
     if(잘못됨)return 0;
     int 진입점=-1,초기값=-1;
-    for(unsigned 순번=0;순번<메소드개수;순번++)if(!유니코드(메소드목록[순번].이름,"<init>")){
+    for(unsigned 순번=0;순번<메소드개수;순번++)if(!유니코드(메소드목록[순번].ateq,"<init>")){
         int 결과,항목수=서술자(메소드목록[순번].서술값,&결과);if(항목수<0)return 0;내보내기("static W m%u(",순번);for(int 안쪽순번=0;안쪽순번<항목수;안쪽순번++)내보내기(안쪽순번?",W":"W");if(!항목수)내보내기("void");내보내기(");\n");
-        if(유니코드(메소드목록[순번].이름,"main")&&유니코드(메소드목록[순번].서술값,"([Ljava/lang/String;)V")&&(메소드목록[순번].설정비트&9)==9)진입점=순번;
-        if(유니코드(메소드목록[순번].이름,"<clinit>"))초기값=순번;
+        if(유니코드(메소드목록[순번].ateq,"main")&&유니코드(메소드목록[순번].서술값,"([Ljava/lang/String;)V")&&(메소드목록[순번].설정비트&9)==9)진입점=순번;
+        if(유니코드(메소드목록[순번].ateq,"<clinit>"))초기값=순번;
     }
     if(진입점<0)return 0;for(unsigned 순번=0;순번<메소드개수&&!잘못됨;순번++)메소드번역(순번);
     내보내기("int main(int argc,char**argv){W a[9]={0};a[0]=argc>0?argc-1:0;for(int i=1;i<argc&&i<9;i++)a[i]=(W)argv[i];");
@@ -186,3 +186,5 @@ const char *자바미리번역원문(const char*이름){
     if(초기값>=0)내보내기("m%d();",초기값);내보내기("m%d((W)a);return 0;}\n",진입점);
     return 잘못됨?0:글;
 }
+
+extern __typeof__(자바미리번역원문) jaot_source __attribute__((alias("자바미리번역원문")));

@@ -74,6 +74,16 @@
     "workspace": "Arbeitsplatz",
     "write": "schreiben"
   },
+  "posix_identifiers": {
+    "open": "öffnen",
+    "read": "lesen",
+    "write": "schreiben",
+    "close": "schließen",
+    "seek": "positionieren",
+    "sync": "abgleichen",
+    "remove": "entfernen",
+    "connect": "verbinden"
+  },
   "untranslated": [],
   "native_review": "pending",
   "independent_sources": true,

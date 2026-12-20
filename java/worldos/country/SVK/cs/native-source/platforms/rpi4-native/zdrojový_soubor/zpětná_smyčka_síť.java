@@ -22,9 +22,9 @@ public final class zpětná_smyčka_síť {
     }
     static int 임시창구() {
         for (int 시도 = 0; 시도 < 16; 시도++) {
-            int 후보 = Další_účastník++;
+            int kandidát = Další_účastník++;
             if (Další_účastník > 65535) Další_účastník = 49152;
-            if (!겹침(후보)) return 후보;
+            if (!겹침(kandidát)) return kandidát;
         }
         return -98;
     }
@@ -63,7 +63,7 @@ public final class zpětná_smyčka_síť {
             if (VÝSLEDEK < 0) return VÝSLEDEK;
         }
         int cíl_HODNOTA = -1;
-        for (int 후보 = 0; 후보 < 8; 후보++) if (použít_HODNOTA[후보] != 0 && port_HODNOTA[후보] == účastník_číslo_portu) cíl_HODNOTA = 후보;
+        for (int kandidát = 0; kandidát < 8; kandidát++) if (použít_HODNOTA[kandidát] != 0 && port_HODNOTA[kandidát] == účastník_číslo_portu) cíl_HODNOTA = kandidát;
         if (cíl_HODNOTA < 0) return -111;
         if (zboží_POČET[cíl_HODNOTA] == 4) return -11;
         int poziční_index = cíl_HODNOTA * 4 + (přední_fotoaparát_HODNOTA[cíl_HODNOTA] + zboží_POČET[cíl_HODNOTA]) % 4;

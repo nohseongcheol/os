@@ -13,7 +13,7 @@ def Palaist():
     ražojums = Project_sakne / 'build/verification/jvm'
     klase_ceļš = ražojums / 'classes'; klase_ceļš.mkdir(parents=True, exist_ok=True)
     자바꾸러미 = Project_sakne / 'dist/jkoros-native-korean.jar'
-    원문목록 = sorted((Project_sakne / '시험/자바').rglob('*.java'))
+    원문목록 = sorted((Project_sakne / '시험/Java').rglob('*.java'))
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(자바꾸러미), '-d', str(klase_ceļš)] + [str(virkne_dati) for virkne_dati in 원문목록])
     시험목록 = [('객체시험', ['Fons_VALUE', 'zars_VALUE', '계산가능']), ('예외시험', []), ('모음시험', []),
              ('가닥시험', ['skaitītājs_VALUE', 'uzdevums_darbība', 'saruna_VALUE']), ('한글시험', []), ('통신시험', []), ('한국어통신시험', []), ('한국어예외시험', []), ('한글소스', []), ('경계시험', []), ('validēt.꾸러미시험', []), ('진입호환시험', [])]
@@ -27,7 +27,7 @@ def Palaist():
             명령인수 = ['python3', str(Project_sakne / 'Rīki/Izpildīt_Fails.py'), str(klase_ceļš / (Nosaukums.replace('.', '/') + '.class'))]
             if '.' in Nosaukums: 명령인수 += ['--class-name', Nosaukums]
             for iekļaut in 포함인수: 명령인수 += ['--include', str(klase_ceļš / (iekļaut + '.class'))]
-            if Nosaukums == '한글소스': 명령인수[2] = str(Project_sakne / '시험/자바/한글소스.java')
+            if Nosaukums == '한글소스': 명령인수[2] = str(Project_sakne / '시험/Java/한글소스.java')
             Pabeigti_summa = subprocess.run(명령인수, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
             faktisks_mērs = Pabeigti_summa.stdout.decode('utf-8').replace('\r\n', '\n')
             (ražojums / (Nosaukums + '.log')).write_text(faktisks_mērs, encoding='utf-8')

@@ -15,7 +15,7 @@ public final class 관리명령 {
         if (መረጃ_ጠቆመ==10) return "አጥፋ";
         return "እገዛ";
     }
-    static String 설명(int መረጃ_ጠቆመ) {
+    static String ማጠቃለያ(int መረጃ_ጠቆመ) {
         if (መረጃ_ጠቆመ==0) return "IPv4 settings: address, netmask, gateway";
         if (መረጃ_ጠቆመ==1) return "IPv4 interface and route tools";
         if (መረጃ_ጠቆመ==2) return "ICMP echo and round-trip time";

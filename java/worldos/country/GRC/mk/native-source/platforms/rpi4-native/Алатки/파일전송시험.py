@@ -21,7 +21,7 @@ def Изврши_2():
               'kernel_sha256': hashlib.sha256((Project_корен / 'build/kernel8.img').read_bytes()).hexdigest()}
     대화기록 = bytearray()
     자바원문 = мерка_податоци / '꾸러미시험.java'
-    자바원문.write_text('public class 꾸러미시험 { public static void main(String[] Аргументи) throws Exception { Македонски.자체.출력.запиши_ред("JAR Изврши_наредба: " + Аргументи[0]); Македонски.자체.Датотека.Запиши("jar.txt", "자체 јадро_VALUE Датотека"); Македонски.자체.출력.запиши_ред(Македонски.자체.Датотека.Читај("jar.txt")); } }', encoding='utf-8')
+    자바원문.write_text('public class 꾸러미시험 { public static void main(String[] Аргументи) throws Exception { Македонски.자체.излезен_податок.запиши_ред("JAR Изврши_наредба: " + Аргументи[0]); Македонски.자체.Датотека.Запиши("jar.txt", "자체 јадро_VALUE Датотека"); Македонски.자체.излезен_податок.запиши_ред(Македонски.자체.Датотека.Читај("jar.txt")); } }', encoding='utf-8')
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(Project_корен/'build/java-library/classes'), '-d', str(мерка_податоци), str(자바원문)])
     Архива = io.BytesIO()
     with zipfile.ZipFile(Архива, 'w', zipfile.ZIP_DEFLATED) as 자바꾸러미:
@@ -43,8 +43,8 @@ def Изврши_2():
                 if time.monotonic() > крај_OFFSET or Процес.poll() is not None:
                     raise AssertionError('UART timeout/exit: ' + податоци.decode('utf-8', 'replace'))
                 for 누름값, _ in избирач.select(.1):
-                    조각 = 누름값.fileobj.read(4096)
-                    if 조각: податоци.extend(조각); 대화기록.extend(조각)
+                    одломка = 누름값.fileobj.read(4096)
+                    if одломка: податоци.extend(одломка); 대화기록.extend(одломка)
                 if b'PANIC:' in податоци or b'FAIL ' in податоци: raise AssertionError(податоци)
             return податоци.decode('utf-8', 'replace').replace('\r\n', '\n')
         def обвивка(ред):
@@ -84,7 +84,7 @@ def Изврши_2():
             Текст = обвивка('./인사.jar 세상')
             assert 'JAR Изврши_наредба: 세상' in Текст and 'exit 0' in Текст, Текст
             проверка_извештај['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct податоци { int 수; double 비율; };\nint SUM_VALUE(int n) { return n ? n + SUM_VALUE(n-1) : 0; }\nint main(void) { struct податоци VALUE = {SUM_VALUE(10), 1.25}; if (VALUE.수 != 55 || VALUE.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = отвори_датотека("cc.txt", чита_пишува | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; запиши_датотека_податоци(문서, 인사, sizeof(인사)-1); затвори_датотека(문서); запиши_датотека_податоци(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct податоци { int 수; double 비율; };\nint SUM_VALUE(int n) { return n ? n + SUM_VALUE(n-1) : 0; }\nint main(void) { struct податоци VALUE = {SUM_VALUE(10), 1.25}; if (VALUE.수 != 55 || VALUE.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int документација = отвори_датотека("cc.txt", чита_пишува | 없으면만들기 | 내용비우기, 0600); if (документација < 0) return 1; запиши_датотека_податоци(документација, 인사, sizeof(인사)-1); затвори_датотека(документација); запиши_датотека_податоци(1, 인사, sizeof(인사)-1); return 0; }\n'
             датотека_пренос_врска.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             Текст = обвивка('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in Текст and 'exit 0' in Текст, Текст
             Текст = обвивка('run 한글.elf'); assert 'CC NATIVE PASS' in Текст and 'exit 0' in Текст, Текст
@@ -115,9 +115,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
  byte[] ИЗВОР = "TCP 한글\\n".getBytes("UTF-8");
  for (int i=0;i<ИЗВОР.length;i++) if (Врзи_се.getInputStream().read() != (ИЗВОР[i]&255)) throw new RuntimeException("TCP mismatch");
  Врзи_се.close();
- DatagramSocket 종단 = Македонски.자체.통신.Отвори(0); Македонски.자체.통신.TIMEOUT(종단, 500);
- Македонски.자체.통신.испрати(종단, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
- if (!Македонски.자체.통신.받기(종단).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
+ DatagramSocket 종단 = Македонски.자체.комуникација.Отвори(0); Македонски.자체.комуникација.TIMEOUT(종단, 500);
+ Македонски.자체.комуникација.испрати(종단, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
+ if (!Македонски.자체.комуникација.받기(종단).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
  종단.close(); System.out.println(InetAddress.getByName("10.0.2.2").getHostAddress()); System.out.println("EXTERNAL TCP UDP PASS");
 } }''', encoding='utf-8')
                 subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(Project_корен/'build/java-library/classes'),'-d',str(мерка_податоци),str(통신원문)])
@@ -148,7 +148,7 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             Текст=수신하기();assert 'INBOUND TCP UDP PASS' in Текст and 'exit 0' in Текст,Текст
             проверка_извештај['checks'].append('host initiates TCP/UDP to guest ServerSocket/DatagramSocket through explicit port forwards')
             датотека_пренос_врска.delete('서버시험.class')
-            инструкција_SEQUENCE = 'public class 빛 { public static void main(String[] Аргументи) throws Exception { int SUM_VALUE = 0; int 수 = 1; while (수 <= 10) { SUM_VALUE = SUM_VALUE + 수; 수 = 수 + 1; } Македонски.자체.출력.수쓰기(SUM_VALUE); Македонски.자체.Датотека.Запиши("aot.txt", "한글 AOT Датотека 😀"); Македонски.자체.출력.запиши_ред(Македонски.자체.Датотека.Читај("aot.txt")); } }'
+            инструкција_SEQUENCE = 'public class 빛 { public static void main(String[] Аргументи) throws Exception { int SUM_VALUE = 0; int 수 = 1; while (수 <= 10) { SUM_VALUE = SUM_VALUE + 수; 수 = 수 + 1; } Македонски.자체.излезен_податок.수쓰기(SUM_VALUE); Македонски.자체.Датотека.Запиши("aot.txt", "한글 AOT Датотека 😀"); Македонски.자체.излезен_податок.запиши_ред(Македонски.자체.Датотека.Читај("aot.txt")); } }'
             датотека_пренос_врска.storbinary('STOR 빛.java', io.BytesIO(инструкција_SEQUENCE.encode()))
             Текст = обвивка('javac 빛.java'); assert 'exit 0' in Текст and 'Compiled:' in Текст, Текст
             Текст = обвивка('jaot 빛.class -o 빛.elf'); assert 'AOT compiled native ARM64 ELF:' in Текст and 'exit 0' in Текст, Текст
@@ -191,8 +191,8 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             print('PASS native ARM64 TCP/FTP upload, download, Unicode, failed overwrite preservation')
         finally:
             for 누름값,_ in избирач.select(0):
-                조각=누름값.fileobj.read(65536)
-                if 조각: 대화기록.extend(조각)
+                одломка=누름값.fileobj.read(65536)
+                if одломка: 대화기록.extend(одломка)
             мост.пауза_настан.set()
             Процес.terminate()
             try: Процес.wait(timeout=5)

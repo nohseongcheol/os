@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""jkoros 전용 VirtualBox 실행기. 기존 VM/디스크/저장 상태는 삭제하지 않는다."""
+"""jkoros 전용 VirtualBox 실행기. 기존 VM/디스크/Qeyd_ke 상태는 삭제하지 않는다."""
 import argparse
 import fcntl
 import hashlib
@@ -33,9 +33,9 @@ def 속성(내용):
     for 줄 in 내용.splitlines():
         if '=' not in 줄:
             continue
-        이름, 값 = 줄.split('=', 1)
-        if 이름.startswith('"'):
-            이름 = json.loads(이름)
+        name, 값 = 줄.split('=', 1)
+        if name.startswith('"'):
+            name = json.loads(name)
         if 값.startswith('"'):
             try:
                 읽은값, 끝 = json.JSONDecoder().raw_decode(값)
@@ -43,7 +43,7 @@ def 속성(내용):
                 if 끝 == len(값): 값 = 읽은값
             except ValueError:
                 raise 실행오류('VirtualBox 속성 형식 오류: ' + 줄)
-        결과[이름] = 값
+        결과[name] = 값
     return 결과
 
 
@@ -63,11 +63,11 @@ def 검사합(경로):
 
 
 class 실행기:
-    def __init__(self, 뿌리, 이름, 방식='gui', 명령=명령실행):
+    def __init__(self, 뿌리, name, 방식='gui', 명령=명령실행):
         self.뿌리 = Path(뿌리).resolve()
-        self.이름, self.방식, self.명령 = 이름, 방식, 명령
+        self.name, self.방식, self.명령 = name, 방식, 명령
         self.보관 = self.뿌리 / '.vbox'
-        if not re.fullmatch(r'[\w .()-]{1,80}', 이름) or 이름 in ('.', '..'):
+        if not re.fullmatch(r'[\w .()-]{1,80}', name) or name in ('.', '..'):
             raise 실행오류('VM 이름은 문자·숫자·공백·밑줄·괄호·마침표·하이픈만 사용할 수 있습니다.')
         if 방식 not in ('gui', 'headless'): raise 실행오류('VBOX_TYPE은 gui 또는 headless여야 합니다.')
 
@@ -85,13 +85,13 @@ class 실행기:
         경로 = self.경로('state.json')
         if not 경로.exists(): return None
         상태 = json.loads(경로.read_text(encoding='utf-8'))
-        if 상태.get('version') != 1 or 상태.get('name') != self.이름:
-            raise 실행오류('관리 상태의 VM 이름/버전이 다릅니다. 기존 .vbox 자료를 보존하고 원래 VBOX_NAME을 사용하세요.')
-        for 이름 in ('uuid', 'owner'):
-            if str(uuid.UUID(상태[이름])) != 상태[이름]: raise 실행오류('잘못된 VM 식별자')
+        if 상태.get('version') != 1 or 상태.get('name') != self.name:
+            raise 실행오류('관리 상태의 VM name/버전이 다릅니다. 기존 .vbox 자료를 보존하고 원래 VBOX_NAME을 사용하세요.')
+        for name in ('uuid', 'owner'):
+            if str(uuid.UUID(상태[name])) != 상태[name]: raise 실행오류('잘못된 VM 식별자')
         return 상태
 
-    def 저장(self, 상태):
+    def Qeyd_ke(self, 상태):
         목적 = self.경로('state.json')
         with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=str(self.보관), delete=False) as 파일:
             json.dump(상태, 파일, ensure_ascii=False, indent=2)
@@ -103,9 +103,9 @@ class 실행기:
         if 상태['uuid'] not in 등록됨:
             raise 실행오류('관리 VM이 등록되어 있지 않습니다. 기존 .vbox/machines 안의 VM 등록을 복구하세요. 새 VM으로 덮어쓰지 않습니다.')
         정보 = 속성(self.명령(['VBoxManage', 'showvminfo', 상태['uuid'], '--machinereadable']))
-        위치 = Path(정보.get('CfgFile', '')).resolve()
-        if self.경로('machines').resolve() not in 위치.parents or 정보.get('UUID') != 상태['uuid']:
-            raise 실행오류('이 프로젝트의 VM 설정 경로/UUID와 일치하지 않아 변경하지 않습니다.')
+        ca = Path(정보.get('CfgFile', '')).resolve()
+        if self.경로('machines').resolve() not in ca.parents or 정보.get('UUID') != 상태['uuid']:
+            raise 실행오류('이 프로젝트의 VM Eyarî 경로/UUID와 일치하지 않아 변경하지 않습니다.')
         표식 = self.명령(['VBoxManage', 'getextradata', 상태['uuid'], 'JKOROS/Owner']).strip()
         if 표식 != 'Value: ' + 상태['owner']:
             if 복구 and 상태.get('pending') and 표식 == 'No value set!':
@@ -115,16 +115,16 @@ class 실행기:
         return 정보
 
     def 매체검사(self, 상태, 정보):
-        제어기들 = [값 for 이름, 값 in 정보.items() if re.fullmatch(r'storagecontrollername\d+', 이름)]
+        제어기들 = [값 for name, 값 in 정보.items() if re.fullmatch(r'storagecontrollername\d+', name)]
         허용 = [str(self.경로(값)) for 값 in 상태.get('media', [])]
-        for 이름, 값 in 정보.items():
-            if any(re.fullmatch(re.escape(제어기) + r'-\d+-\d+', 이름) for 제어기 in 제어기들):
+        for name, 값 in 정보.items():
+            if any(re.fullmatch(re.escape(제어기) + r'-\d+-\d+', name) for 제어기 in 제어기들):
                 if 값 not in ('none', 'emptydrive') and 값 not in 허용:
                     raise 실행오류('사용자가 연결한 다른 매체를 보존합니다. 자동 교체하지 않습니다: ' + 값)
 
     def 상태보기(self):
         상태 = self.읽기()
-        if 상태 is None: return {'name': self.이름, 'state': 'not-created'}
+        if 상태 is None: return {'name': self.name, 'state': 'not-created'}
         정보 = self.정보(상태, 등록목록(self.명령(['VBoxManage', 'list', 'vms'])))
         return {'name': 정보.get('name', 상태['name']), 'uuid': 상태['uuid'], 'state': 정보.get('VMState'),
                 'iso': str(self.경로(상태['iso'])) if 상태.get('iso') else None,
@@ -143,7 +143,7 @@ class 실행기:
                 return self.상태보기()
             self.매체검사(상태, 정보)
             if 현재 in ('saved', 'paused'):
-                print('기존 {} 상태를 재개합니다. ISO를 재빌드하거나 저장 상태를 버리지 않습니다.'.format(현재))
+                print('기존 {} 상태를 재개합니다. ISO를 재빌드하거나 Qeyd_ke 상태를 버리지 않습니다.'.format(현재))
                 if 현재 == 'paused':
                     self.명령(['VBoxManage', 'controlvm', 상태['uuid'], 'resume'])
                 else:
@@ -158,10 +158,10 @@ class 실행기:
                 raise 실행오류('VM이 전환 중입니다 ({}). 작업이 끝난 뒤 다시 실행하세요.'.format(현재))
         elif 상태 is not None and not 상태.get('pending'):
             raise 실행오류('등록이 해제된 관리 VM을 자동 대체하지 않습니다. .vbox/machines의 VM을 다시 등록하세요.')
-        elif self.이름 in 등록됨.values():
+        elif self.name in 등록됨.values():
             raise 실행오류('같은 이름의 다른 VM이 있습니다. 변경하지 않습니다. 다른 VBOX_NAME을 지정하세요.')
 
-        # 저장/실행 중인 VM에 대해 make iso를 선행하지 않는다.
+        # Qeyd_ke/실행 중인 VM에 대해 make iso를 선행하지 않는다.
         print(self.명령(['make', '-C', str(self.뿌리 / 'os'), 'iso']), end='')
         원본 = self.뿌리 / 'os/build/kernel.iso'
         if not 원본.is_file() or 원본.stat().st_size == 0: raise 실행오류('부팅 ISO가 생성되지 않았습니다.')
@@ -176,8 +176,8 @@ class 실행기:
                 os.link(파일.name, str(목적))
 
         if 상태 is None:
-            상태 = {'version': 1, 'name': self.이름, 'uuid': str(uuid.uuid4()), 'owner': str(uuid.uuid4()), 'pending': True, 'media': []}
-            self.저장(상태)
+            상태 = {'version': 1, 'name': self.name, 'uuid': str(uuid.uuid4()), 'owner': str(uuid.uuid4()), 'pending': True, 'media': []}
+            self.Qeyd_ke(상태)
         if 정보 is None:
             self.명령(['VBoxManage', 'createvm', '--name', 상태['name'], '--uuid', 상태['uuid'],
                       '--ostype', 'Other', '--basefolder', str(self.경로('machines')), '--register'])
@@ -192,18 +192,18 @@ class 실행기:
         상태['serial_log'] = 'logs/serial-' + str(uuid.uuid4()) + '.log'
         로그 = self.경로(상태['serial_log'])
         로그.parent.mkdir(exist_ok=True)
-        self.저장(상태)
+        self.Qeyd_ke(상태)
         self.명령(['VBoxManage', 'modifyvm', 상태['uuid'], '--memory', '64', '--cpus', '1', '--vram', '16',
                   '--firmware', 'bios', '--chipset', 'piix3', '--ioapic', 'off',
                   '--boot1', 'dvd', '--boot2', 'none', '--boot3', 'none', '--boot4', 'none', '--nic1', 'none',
                   '--uart1', '0x3F8', '4', '--uartmode1', 'file', str(로그)])
-        제어기들 = [값 for 이름, 값 in 정보.items() if re.fullmatch(r'storagecontrollername\d+', 이름)]
+        제어기들 = [값 for name, 값 in 정보.items() if re.fullmatch(r'storagecontrollername\d+', name)]
         if 'JKOROS IDE' not in 제어기들:
             self.명령(['VBoxManage', 'storagectl', 상태['uuid'], '--name', 'JKOROS IDE', '--add', 'ide', '--controller', 'PIIX4'])
         self.명령(['VBoxManage', 'storageattach', 상태['uuid'], '--storagectl', 'JKOROS IDE', '--port', '0',
                   '--device', '0', '--type', 'dvddrive', '--medium', str(목적)])
         상태['pending'] = False
-        self.저장(상태)
+        self.Qeyd_ke(상태)
         self.명령(['VBoxManage', 'startvm', 상태['uuid'], '--type', self.방식])
         print('전용 VM을 실행했습니다. 가상 하드디스크는 생성하지 않았습니다.')
         return self.상태보기()

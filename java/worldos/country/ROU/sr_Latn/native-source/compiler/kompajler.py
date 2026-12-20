@@ -121,12 +121,12 @@ def 형식읽기(niska_VALUE):
 
 
 def 함수형식(서술):
-    인수, vratiti_KR = 서술[1:].split(')')
-    인수 = 형식읽기(인수)
+    Argumenti, vratiti_KR = 서술[1:].split(')')
+    Argumenti = 형식읽기(Argumenti)
     vratiti_tip = 형식읽기(vratiti_KR)
-    if 'V' in 인수 or len(vratiti_tip) != 1:
+    if 'V' in Argumenti or len(vratiti_tip) != 1:
         raise greška_u_kompajliranju('FUNCTION_VALUE 서술 format_VALUE greška: ' + 서술)
-    return 인수, vratiti_KR
+    return Argumenti, vratiti_KR
 
 
 def simbol(종류, *부분):
@@ -135,7 +135,7 @@ def simbol(종류, *부분):
 
 
 # CPU 경계는 이 클래스와 정확한 FUNCTION_VALUE 서술에 대해서만 허용한다.
-def Izvrši_komanda(인수=None):
+def Izvrši_komanda(Argumenti=None):
     analizator_48ee4b1b = argparse.ArgumentParser(description='자체 Java AOT, OpenJDK 앱 포장 또는 공식 OpenJDK izvor_stablo verzija_sistem')
     analizator_48ee4b1b.add_argument('--target', choices=['linux', 'kernel', 'user', 'openjdk', 'openjdk-build'], default='linux')
     analizator_48ee4b1b.add_argument('--classpath', action='append', default=[], help='openjdk 대상의 dodati_stavka JAR/Razred_VALUE 디렉터리')
@@ -149,9 +149,9 @@ def Izvrši_komanda(인수=None):
     analizator_48ee4b1b.add_argument('--configure-arg', action='append', default=[], help='공식 configure에 전달할 옵션; --configure-arg=--옵션 format_VALUE')
     analizator_48ee4b1b.add_argument('--export', action='append', default=[], help='외부기호=Razred_VALUE.FUNCTION_VALUE (자체 operand_stek ABI)')
     analizator_48ee4b1b.add_argument('--entry', help='예: 계산.koristiti (openjdk-build 이외 대상에서 필수)')
-    analizator_48ee4b1b.add_argument('-o', '--output', required=True, help='Izvrši_komanda ELF/.o 출력; openjdk-build는 전용 verzija_sistem 디렉터리')
+    analizator_48ee4b1b.add_argument('-o', '--output', required=True, help='Izvrši_komanda ELF/.o izlaz; openjdk-build는 전용 verzija_sistem 디렉터리')
     analizator_48ee4b1b.add_argument('sources', nargs='+')
-    parametar_argument = analizator_48ee4b1b.parse_args(인수)
+    parametar_argument = analizator_48ee4b1b.parse_args(Argumenti)
     if parametar_argument.target == 'openjdk-build':
         if len(parametar_argument.sources) != 1 or not parametar_argument.java_home or parametar_argument.entry or parametar_argument.export or parametar_argument.classpath or parametar_argument.bundle_runtime:
             raise greška_u_kompajliranju('openjdk-build: OpenJDK izvor_stablo 디렉터리 하나와 --java-home 부트 JDK, -o verzija_sistem 디렉터리를 지정하세요')

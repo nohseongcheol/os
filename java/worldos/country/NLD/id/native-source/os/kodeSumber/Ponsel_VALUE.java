@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** x86 명령과 물리 surel 접근만 담당하는 컴파일러의 제한된 native 경계. */
+/** x86 명령과 물리 surel 접근만 담당하는 컴파일러의 제한된 native batas. */
 public final class Ponsel_VALUE {
     public static native int file_Memori();
     public static native int 자바파일묶음();
@@ -21,7 +21,7 @@ public final class Ponsel_VALUE {
     public static native void Siapkan_pengguna_apl();
     public static native void pengguna_bersihkan_Isi();
     public static native int eksekusi_pengguna_apl(int entri_surel, int operand_tumpuk_surel);
-    public static native int 밀리초();
+    public static native int milidetik();
     public static native int 사용자남은밀리초();
     public static native int 실행묶음();
     public static native int 실행묶음크기();

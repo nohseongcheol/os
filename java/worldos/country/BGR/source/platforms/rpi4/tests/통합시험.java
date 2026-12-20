@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import Български.자바.*;
+import Български.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -31,23 +31,23 @@ public class 통합시험 {
         проверявам(Arrays.asList(1, 2, 3).stream().mapToInt(x -> x * x).sum() == 14, "LAMBDA_STREAM");
         try { throw new IOException("проверка"); }
         catch (IOException изключение) { проверявам(изключение.getMessage().equals("проверка"), "EXCEPTION"); }
-        AtomicInteger 합 = new AtomicInteger();
-        Thread нишка_стойност = 작업.Стартиране("한글 нишка_стойност", () -> 합.set(123));
+        AtomicInteger сума = new AtomicInteger();
+        Thread нишка_стойност = 작업.Стартиране("한글 нишка_стойност", () -> сума.set(123));
         작업.기다리기(нишка_стойност);
-        проверявам(합.get() == 123, "THREAD");
+        проверявам(сума.get() == 123, "THREAD");
         ExecutorService 일꾼 = Executors.newSingleThreadExecutor();
         try (ServerSocket сървър_стойност = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Future<?> отговор = 일꾼.submit(() -> {
-                try (Socket 소켓 = сървър_стойност.accept()) {
-                    BufferedReader Четене = new BufferedReader(new InputStreamReader(소켓.getInputStream()));
+                try (Socket сокет = сървър_стойност.accept()) {
+                    BufferedReader Четене = new BufferedReader(new InputStreamReader(сокет.getInputStream()));
                     String ред;
                     while ((ред = Четене.readLine()) != null && !ред.isEmpty()) {}
                     byte[] основен_текст = 문자.кодирам(Текст);
-                    소켓.getOutputStream().write(("HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: " + основен_текст.length + "\r\nConnection: close\r\n\r\n").getBytes("US-ASCII"));
-                    소켓.getOutputStream().write(основен_текст);
+                    сокет.getOutputStream().write(("HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: " + основен_текст.length + "\r\nConnection: close\r\n\r\n").getBytes("US-ASCII"));
+                    сокет.getOutputStream().write(основен_текст);
                 } catch (IOException ГРЕШКА) { throw new UncheckedIOException(ГРЕШКА); }
             });
-            проверявам(통신.가져오기(URI.create("http://127.0.0.1:" + сървър_стойност.getLocalPort()), Duration.ofSeconds(30)).body().equals(Текст), "HTTP_TCP");
+            проверявам(Връзка.가져오기(URI.create("http://127.0.0.1:" + сървър_стойност.getLocalPort()), Duration.ofSeconds(30)).body().equals(Текст), "HTTP_TCP");
             отговор.get(30, TimeUnit.SECONDS);
         } finally { 일꾼.shutdownNow(); }
         проверявам(new ProcessBuilder("/bin/echo", "Процес_стойност").start().waitFor() == 0, "PROCESS");
@@ -58,7 +58,7 @@ public class 통합시험 {
                 проверявам(шрифт_стойност.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
                 JTextArea поле_за_редактиране = new JTextArea(Текст);
                 поле_за_редактиране.setFont(шрифт_стойност);
-                JFrame Прозорец = 화면.Прозорец("그래픽 проверка", поле_за_редактиране, 800, 240);
+                JFrame Прозорец = екран.Прозорец("그래픽 проверка", поле_за_редактиране, 800, 240);
                 BufferedImage чертеж_стойност = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
                 Graphics2D 붓 = чертеж_стойност.createGraphics();
                 Прозорец.paint(붓); 붓.dispose();

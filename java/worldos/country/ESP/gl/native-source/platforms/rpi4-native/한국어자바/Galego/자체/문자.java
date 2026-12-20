@@ -37,10 +37,10 @@ public final class 문자 {
         for (int Loop_ÍNDICE = 0; Loop_ÍNDICE < byte_VALOR.length;) {
             int código_de_carácter = byte_VALOR[Loop_ÍNDICE++] & 255, 수 = código_de_carácter < 128 ? 0 : código_de_carácter >= 194 && código_de_carácter < 224 ? 1 : código_de_carácter >= 224 && código_de_carácter < 240 ? 2 : código_de_carácter >= 240 && código_de_carácter <= 244 ? 3 : -1;
             if (수 < 0 || byte_VALOR.length - Loop_ÍNDICE < 수) throw new non_válido_argumento_excepción("잘못된 UTF-8");
-            int 최소 = 수 == 1 ? 128 : 수 == 2 ? 2048 : 수 == 3 ? 65536 : 0;
+            int mínimo = 수 == 1 ? 128 : 수 == 2 ? 2048 : 수 == 3 ? 65536 : 0;
             if (수 > 0) código_de_carácter &= (1 << (6 - 수)) - 1;
             for (int interna_cargo = 0; interna_cargo < 수; interna_cargo++) { int ATRÁS_VALOR = byte_VALOR[Loop_ÍNDICE++] & 255; if ((ATRÁS_VALOR & 192) != 128) throw new non_válido_argumento_excepción("잘못된 UTF-8"); código_de_carácter = código_de_carácter << 6 | ATRÁS_VALOR & 63; }
-            if (código_de_carácter < 최소 || código_de_carácter > 0x10ffff || código_de_carácter >= 0xd800 && código_de_carácter <= 0xdfff) throw new non_válido_argumento_excepción("잘못된 UTF-8");
+            if (código_de_carácter < mínimo || código_de_carácter > 0x10ffff || código_de_carácter >= 0xd800 && código_de_carácter <= 0xdfff) throw new non_válido_argumento_excepción("잘못된 UTF-8");
             if (código_de_carácter < 65536) RESULTANTE.append((char)código_de_carácter);
             else { código_de_carácter -= 65536; RESULTANTE.append((char)(0xd800 | código_de_carácter >> 10)); RESULTANTE.append((char)(0xdc00 | código_de_carácter & 1023)); }
         }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""بومی 커널의 واسط, 프로세스 ورودی_خروجی, Unicode GUI 터미널을 واقعی_داده_ها raspi4b에서 시험."""
+"""بومی 커널의 واسط, 프로세스 ورودی_خروجی, Unicode GUI 터미널을 واقعی_داده_ها raspi4b에서 آزمونها."""
 import hashlib
 import json
 from pathlib import Path
@@ -72,11 +72,11 @@ def اجرا_2():
             واسط('echo recovered | wc -c','10\n')
             واسط("python -c 'import jkoros; print(jkoros.read("+'"/작업/برنامه_f5044b9b.txt"'+"))'",'456','exit 0')
             واسط('cd /; javac Hello.java','Compiled:','exit 0')
-            واسط('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in پرونده('/작업/자바.txt')
+            واسط('java Hello > /작업/جاوا.txt'); assert '안녕하세요'.encode() in پرونده('/작업/جاوا.txt')
             واسط('cd 작업; echo "echo script > 실행결과" > فرمان.sh; echo "false || echo recovered >> 실행결과" >> فرمان.sh; sh فرمان.sh')
             assert پرونده('실행결과')==b'script\nrecovered\n'
             واسط('rm 실행결과; echo "exit 7" > خروج_برنامه.sh; sh خروج_برنامه.sh; echo $?','7\n')
-            واسط('rm خروج_برنامه.sh فرمان.sh برنامه_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            واسط('rm خروج_برنامه.sh فرمان.sh برنامه_f5044b9b.txt جاوا.txt 인사.txt; cd /; rmdir 작업')
             اعتبارسنجی_گزارش['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             واسط('echo history-proof','history-proof')
             سنجش=ارسال(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert سنجش.count('history-proof')>=2, سنجش

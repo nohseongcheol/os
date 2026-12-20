@@ -6,7 +6,7 @@
 #include <stdint.h>
 extern const unsigned char *시언어출력(size_t *);
 extern const char *자바미리번역원문(const char *);
-typedef struct { unsigned char identifikator_VALUE[16];uint16_t TYPE_toifa,기계유형;uint32_t 판번호;uint64_t kiritish_nuqta,ilova_Sarlavha_OFFSET,bo_lim_Sarlavha_OFFSET;uint32_t tarkibiy_tuzilma_fonda_intellektual_uzatish_xizmati;uint16_t Hajmi,ilova_Sarlavha_o_lcham,ilova_Sarlavha_COUNT,bo_lim_Sarlavha_o_lcham,bo_lim_Sarlavha_COUNT,bo_lim_nom_jadval; } Sarlavha_VALUE;
+typedef struct { unsigned char identifikator_VALUE[16];uint16_t TYPE_toifa,기계유형;uint32_t Versiyasi;uint64_t kiritish_nuqta,ilova_Sarlavha_OFFSET,bo_lim_Sarlavha_OFFSET;uint32_t tarkibiy_tuzilma_fonda_intellektual_uzatish_xizmati;uint16_t Hajmi,ilova_Sarlavha_o_lcham,ilova_Sarlavha_COUNT,bo_lim_Sarlavha_o_lcham,bo_lim_Sarlavha_COUNT,bo_lim_nom_jadval; } Sarlavha_VALUE;
 typedef struct {uint32_t TYPE_toifa,tarkibiy_tuzilma_fonda_intellektual_uzatish_xizmati;uint64_t OFFSET_VALUE,manzil,물리주소,파일영역크기,기억영역크기,맞춤;} segment_VALUE;
 static unsigned char rasm[16384];
 static int joylash_kiritish(const char *Nomi){

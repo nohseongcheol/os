@@ -20,8 +20,8 @@ public final class dostat_port {
         catch (RuntimeException chyba) { throw CONVERT_výjimka.Provést_příkaz(chyba); }
     }
     public int číslo_portu() { return Standard_port.getLocalPort(); }
-    public void TIMEOUT(int 밀리초) throws vstup_a_výstup_výjimka {
-        try { Standard_port.setSoTimeout(밀리초);
+    public void TIMEOUT(int milisekunda) throws vstup_a_výstup_výjimka {
+        try { Standard_port.setSoTimeout(milisekunda);
         } catch (java.io.IOException chyba) { throw CONVERT_výjimka.vstup_a_výstup(chyba); }
         catch (RuntimeException chyba) { throw CONVERT_výjimka.Provést_příkaz(chyba); }
     }

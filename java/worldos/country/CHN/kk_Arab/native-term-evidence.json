@@ -38,5 +38,189 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "오류": "قاتە",
+      "창": "تەرەزە",
+      "크기": "مولشەرى",
+      "파일": "فايل_بەتى",
+      "도구": "قۇرالدار",
+      "취소": "بولدىرماۋ",
+      "파일명": "فايل_اتاۋى",
+      "글쇠판": "پەرنەتاقتا",
+      "바이트": "بايت",
+      "비트": "بيت",
+      "설명": "سىيپاتتاماسى",
+      "암호": "پارول",
+      "판번호": "نۇسقاسى",
+      "나누기": "ءبولۋ",
+      "단어": "ءسوز",
+      "더하기": "پليۋس",
+      "빼기": "مينۋس",
+      "수": "سان",
+      "시간": "ۋاقىت",
+      "언어": "ءتىل",
+      "이름": "ات",
+      "초": "سەكۋند",
+      "폴더": "فايل_قالتاسى",
+      "test_낱말": "test_ءسوز",
+      "test_언어": "test_ءتىل",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "글쇠판": [
+      "پەرنەتاقتا",
+      "cldr/keyboard"
+    ],
+    "나누기": [
+      "ءبولۋ",
+      "cldr/annotation-➗"
+    ],
+    "단어": [
+      "ءسوز",
+      "plm/37301475/kaz-001"
+    ],
+    "더하기": [
+      "پليۋس",
+      "cldr/annotation-➕"
+    ],
+    "도구": [
+      "قۇرالدار",
+      "mw/toolbox"
+    ],
+    "바이트": [
+      "بايت",
+      "cldr/digital-byte"
+    ],
+    "비트": [
+      "بيت",
+      "cldr/digital-bit"
+    ],
+    "빼기": [
+      "مينۋس",
+      "cldr/annotation-➖"
+    ],
+    "설명": [
+      "سىيپاتتاماسى",
+      "mw/listfiles_description"
+    ],
+    "수": [
+      "سان",
+      "plm/37301377/kaz-001"
+    ],
+    "시간": [
+      "ۋاقىت",
+      "plm/37301444/kaz-001"
+    ],
+    "암호": [
+      "پارول",
+      "wd/Q161157"
+    ],
+    "언어": [
+      "ءتىل",
+      "plm/37301348/kaz-001"
+    ],
+    "이름": [
+      "ات",
+      "plm/37301370/kaz-001"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "초": [
+      "سەكۋند",
+      "cldr/date-field-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "نۇسقاسى",
+      "mw/version-software-version"
+    ],
+    "폴더": [
+      "فايل قالتاسى",
+      "cldr/annotation-📁"
+    ]
+  },
+  "dictionary_sources": {
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wd/Q161157": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q161157.json",
+      "revision": 2559673531
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_ءسوز",
+      "subject_role": "단어",
+      "attestation": [
+        "ءسوز",
+        "plm/37301475/kaz-001"
+      ],
+      "sources": {
+        "plm": {
+          "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+          "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_ءتىل",
+      "subject_role": "언어",
+      "attestation": [
+        "ءتىل",
+        "plm/37301348/kaz-001"
+      ],
+      "sources": {
+        "plm": {
+          "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+          "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+        }
+      }
+    }
   }
 }

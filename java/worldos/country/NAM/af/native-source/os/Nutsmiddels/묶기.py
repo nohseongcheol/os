@@ -11,7 +11,7 @@ def 묶기():
     ontleed_VALUE.add_argument('files', nargs='+', help='Naam=ELF경로')
     인자 = ontleed_VALUE.parse_args()
     if len(인자.files) > 32:
-        ontleed_VALUE.error('program_f5044b9b 최대 32개')
+        ontleed_VALUE.error('program_f5044b9b Maksimum 32개')
     항목들 = []
     이름들 = set()
     for inskrywing_VALUE in 인자.files:

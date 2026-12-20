@@ -23,8 +23,8 @@ public final class 연결통신 {
         } catch (java.io.IOException ຂໍ້ຜິດພາດ) { throw 예외변환.ໄອ_ໂອ(ຂໍ້ຜິດພາດ); }
         catch (RuntimeException ຂໍ້ຜິດພາດ) { throw 예외변환.ປະ_ຕິ_ບັດ_ຄໍາສັ່ງ(ຂໍ້ຜິດພາດ); }
     }
-    public static Socket 받기(ServerSocket 서버) throws ໄອ_ໂອ_ຂໍ້ຍົກເວັ້ນ {
-        try { return 서버.accept();
+    public static Socket 받기(ServerSocket ເຊີຟເວີ) throws ໄອ_ໂອ_ຂໍ້ຍົກເວັ້ນ {
+        try { return ເຊີຟເວີ.accept();
         } catch (java.io.IOException ຂໍ້ຜິດພາດ) { throw 예외변환.ໄອ_ໂອ(ຂໍ້ຜິດພາດ); }
         catch (RuntimeException ຂໍ້ຜິດພາດ) { throw 예외변환.ປະ_ຕິ_ບັດ_ຄໍາສັ່ງ(ຂໍ້ຜິດພາດ); }
     }

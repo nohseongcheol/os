@@ -177,3 +177,6 @@ void inspecterTransfertFichier(void) {
     }
     if (envoyéRéponse == tailleRéponse) { tailleRéponse = envoyéRéponse = 0; if (programmeTerminerSession) déconnecter(); }
 }
+
+extern __typeof__(contrôleTransfertFichier) ftp_control __attribute__((alias("contrôleTransfertFichier")));
+extern __typeof__(inspecterTransfertFichier) ftp_poll __attribute__((alias("inspecterTransfertFichier")));

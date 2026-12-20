@@ -26,8 +26,8 @@ def зв_язувати_учасник(항목들):
         raise ValueError('RAM file limit: 8 files including the default Hello.java')
     результат = bytearray(struct.pack('<4sI', b'JKJF', len(파일들)))
     результат.extend(bytes(72 * len(파일들)))
-    for 수, (Назва, дані) in enumerate(파일들):
-        struct.pack_into('<64sII', результат, 8 + 수 * 72, Назва, len(результат), len(дані))
+    for числівник, (Назва, дані) in enumerate(파일들):
+        struct.pack_into('<64sII', результат, 8 + числівник * 72, Назва, len(результат), len(дані))
         результат.extend(дані)
     return bytes(результат)
 

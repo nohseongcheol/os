@@ -18,16 +18,16 @@ def CONVERT_VALUE(tùs):
 def gnìomhaich_àithne():
     해석기 = argparse.ArgumentParser()
     해석기.add_argument('원본', type=Path)
-    해석기.add_argument('출력', type=Path)
-    인수 = 해석기.parse_args()
-    for faidhle in sorted(인수.원본.rglob('*')):
+    해석기.add_argument('às_chur', type=Path)
+    Argamaidean = 해석기.parse_args()
+    for faidhle in sorted(Argamaidean.원본.rglob('*')):
         if faidhle.suffix not in ('.c', '.h'):
             continue
-        출력 = 인수.출력 / faidhle.relative_to(인수.원본)
-        출력.parent.mkdir(parents=True, exist_ok=True)
+        às_chur = Argamaidean.às_chur / faidhle.relative_to(Argamaidean.원본)
+        às_chur.parent.mkdir(parents=True, exist_ok=True)
         새원문 = CONVERT_VALUE(faidhle.read_text())
-        if not 출력.exists() or 출력.read_text() != 새원문:
-            출력.write_text(새원문)
+        if not às_chur.exists() or às_chur.read_text() != 새원문:
+            às_chur.write_text(새원문)
 
 if __name__ == '__main__':
     gnìomhaich_àithne()

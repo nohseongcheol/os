@@ -82,7 +82,7 @@ static struct {
     unsigned char 받기[고리개수][буфер_өлшемі];
     unsigned char жіберу[고리개수][буфер_өлшемі];
     uint16_t пайдалану_мән, 생산;
-    int 물리주소, Дайындау, 속도;
+    int 물리주소, Дайындау, жылдамдық;
     uint32_t 집계[5];
     uintptr_t тексеру_Келесі_элемент;
 } сымды_мән __attribute__((aligned(64)));
@@ -191,8 +191,8 @@ int 유선장치있음(void) {
 err_t Дайындау_сымды_желі(struct netif *құрылғы_мән) {
     unsigned char мекенжай[6];
     if (!유선장치있음() || !Тақта_нақпа_нақ_мекенжай(мекенжай) || (мекенжай[0] & 1)) return ERR_IF;
-    unsigned 합 = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) 합 |= мекенжай[순번];
-    if (!합) return ERR_IF;
+    unsigned Қосынды = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) Қосынды |= мекенжай[순번];
+    if (!Қосынды) return ERR_IF;
     memset(&сымды_мән, 0, sizeof(сымды_мән));
     유선저장기(GENET_INTRL2_CPU_SET_MASK) = UINT32_MAX;
     유선저장기(GENET_RX_DMA_CTRL) = 유선저장기(GENET_TX_DMA_CTRL) = 0;
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *құрылғы_мән) {
         물리읽기(BRGPHY_MII_BMSR);
         int күй_мән = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned әдіс_режим = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = әдіс_режим == 7 ? 1000 : әдіс_режим == 5 ? 100 : әдіс_режим == 2 ? 10 : 0;
-        сымды_мән.속도 = күй_мән >= 0 && (күй_мән & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (сымды_мән.속도) {
+        int жылдамдық = әдіс_режим == 7 ? 1000 : әдіс_режим == 5 ? 100 : әдіс_режим == 2 ? 10 : 0;
+        сымды_мән.жылдамдық = күй_мән >= 0 && (күй_мән & BRGPHY_BMSR_LINK) ? жылдамдық : 0;
+        if (сымды_мән.жылдамдық) {
             uint32_t Баптаулар = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             Баптаулар &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = Баптаулар | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             Баптаулар = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = Баптаулар | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = Баптаулар | (жылдамдық == 1000 ? GENET_UMAC_CMD_SPEED_1000 : жылдамдық == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(құрылғы_мән)) netif_set_link_up(құрылғы_мән);
         } else if (netif_is_link_up(құрылғы_мән)) netif_set_link_down(құрылғы_мән);
     }
@@ -268,5 +268,5 @@ void 유선망살피기(struct netif *құрылғы_мән) {
     }
 }
 uint32_t 유선망집계(unsigned енгізу_мән) {
-    return енгізу_мән < 5 ? сымды_мән.집계[енгізу_мән] : енгізу_мән == 5 ? сымды_мән.속도 : енгізу_мән == 6 ? сымды_мән.Дайындау : 0;
+    return енгізу_мән < 5 ? сымды_мән.집계[енгізу_мән] : енгізу_мән == 5 ? сымды_мән.жылдамдық : енгізу_мән == 6 ? сымды_мән.Дайындау : 0;
 }

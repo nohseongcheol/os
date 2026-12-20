@@ -2,14 +2,14 @@
 /** 네 터미널의 šele boemo_boleng. Faele 저장소는 공유하고 Tsejana/변수/pego_rei/입력은 분리한다. */
 public final class lefastere_nakotiragalo {
     static int[] 보관 = new int[4 * 30000], Lokišetša = new int[4];
-    static int 현재, 위치;
+    static int 현재, Boemo;
     static boolean 이어읽기;
     static void arei_boleng(int[] data, boolean lota_boleng) {
-        for (int ditaelopoeletšwa_lokela = 0; ditaelopoeletšwa_lokela < data.length; ditaelopoeletšwa_lokela++) { if (lota_boleng) 보관[위치++] = data[ditaelopoeletšwa_lokela]; else data[ditaelopoeletšwa_lokela] = 보관[위치++]; }
+        for (int ditaelopoeletšwa_lokela = 0; ditaelopoeletšwa_lokela < data.length; ditaelopoeletšwa_lokela++) { if (lota_boleng) 보관[Boemo++] = data[ditaelopoeletšwa_lokela]; else data[ditaelopoeletšwa_lokela] = 보관[Boemo++]; }
     }
-    static int boleng(int data_boleng, boolean 저장여부) { if (저장여부) { 보관[위치++] = data_boleng; return data_boleng; } return 보관[위치++]; }
+    static int boleng(int data_boleng, boolean 저장여부) { if (저장여부) { 보관[Boemo++] = data_boleng; return data_boleng; } return 보관[Boemo++]; }
     static void 옮기기(int 보관칸, boolean 저장여부) {
-        위치 = 보관칸 * 30000;
+        Boemo = 보관칸 * 30000;
         arei_boleng(memori_Difaele.현재, 저장여부); memori_Difaele.현재길이 = boleng(memori_Difaele.현재길이, 저장여부);
         arei_boleng(šele_tatelanyotlhaka_tirišong.변수이름, 저장여부); arei_boleng(šele_tatelanyotlhaka_tirišong.변수값, 저장여부); arei_boleng(šele_tatelanyotlhaka_tirišong.이름길이, 저장여부); arei_boleng(šele_tatelanyotlhaka_tirišong.boleng_botelele, 저장여부);
         šele_tatelanyotlhaka_tirišong.boemo_boleng = boleng(šele_tatelanyotlhaka_tirišong.boemo_boleng, 저장여부);

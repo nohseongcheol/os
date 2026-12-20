@@ -13,7 +13,7 @@ public final class memori_Difaele {
     static int[] 참조수 = new int[파일수];
     static int[] 사용 = new int[16];
     static int[] nepo = new int[16];
-    static int[] 위치 = new int[16];
+    static int[] Boemo = new int[16];
     static int[] mokgwa_mokgwa = new int[16];
     static int[] Tsejana = new int[64];
     static int tsela_botelele;
@@ -40,16 +40,16 @@ public final class memori_Difaele {
         for (int faele_lokela = 0; faele_lokela < 파일수; faele_lokela++) if (이름길이[faele_lokela] > 0 && 이름길이[faele_lokela] == 정규길이 && 접두(Leina, faele_lokela * 64, 이름길이[faele_lokela], 정규, 정규길이)) return faele_lokela;
         return -1;
     }
-    public static int Bula(int 플래그) {
-        if (tsela_botelele == 0 || (플래그 & ~0x6c3) != 0 || (플래그 & 3) == 3) return -22;
+    public static int Bula(int Difolaga) {
+        if (tsela_botelele == 0 || (Difolaga & ~0x6c3) != 0 || (Difolaga & 3) == 3) return -22;
         for (int ditaelopoeletšwa_lokela = 0; ditaelopoeletšwa_lokela < tsela_botelele; ditaelopoeletšwa_lokela++) if (Tsejana[ditaelopoeletšwa_lokela] == 0) return -22;
-        if ((플래그 & 0x200) != 0 && (플래그 & 3) == 0) return -22;
+        if ((Difolaga & 0x200) != 0 && (Difolaga & 3) == 0) return -22;
         int 결과 = fokotša_kopišo_boleng(); if (결과 < 0) return 결과;
         if (hwetša_lelokelelo(정규길이) >= 0) return -21;
         결과 = 부모확인(); if (결과 < 0) return 결과;
         int Faele = hwetša_go_tsenya_tshedimošo();
-        if (Faele >= 0 && (플래그 & 0xc0) == 0xc0) return -17;
-        if (Faele < 0 && (플래그 & 0x40) == 0) return -2;
+        if (Faele >= 0 && (Difolaga & 0xc0) == 0xc0) return -17;
+        if (Faele < 0 && (Difolaga & 0x40) == 0) return -2;
         int 서술자 = -1;
         for (int ditaelopoeletšwa_lokela = 0; ditaelopoeletšwa_lokela < 16; ditaelopoeletšwa_lokela++) if (사용[ditaelopoeletšwa_lokela] == 0) { 서술자 = ditaelopoeletšwa_lokela; break; }
         if (서술자 < 0) return -24;
@@ -60,8 +60,8 @@ public final class memori_Difaele {
             for (int ditaelopoeletšwa_lokela = 0; ditaelopoeletšwa_lokela < 정규길이; ditaelopoeletšwa_lokela++) Leina[Faele * 64 + ditaelopoeletšwa_lokela] = 정규[ditaelopoeletšwa_lokela];
             botelele_boleng[Faele] = 0;
         }
-        if ((플래그 & 0x200) != 0) botelele_boleng[Faele] = 0;
-        사용[서술자] = 1; nepo[서술자] = Faele; 위치[서술자] = 0; mokgwa_mokgwa[서술자] = 플래그;
+        if ((Difolaga & 0x200) != 0) botelele_boleng[Faele] = 0;
+        사용[서술자] = 1; nepo[서술자] = Faele; Boemo[서술자] = 0; mokgwa_mokgwa[서술자] = Difolaga;
         참조수[Faele]++;
         return 서술자 + 3;
     }
@@ -72,27 +72,27 @@ public final class memori_Difaele {
         int sekgobana_go_tsenya_tshedimošo = kgonthiša(서술자);
         if (sekgobana_go_tsenya_tshedimošo < 0 || (mokgwa_mokgwa[sekgobana_go_tsenya_tshedimošo] & 3) == 1) return -9;
         int Faele = nepo[sekgobana_go_tsenya_tshedimošo];
-        if (위치[sekgobana_go_tsenya_tshedimošo] >= botelele_boleng[Faele]) return 256; // EOF와 kgonthe_data 0x00..0xff 구별
-        return 자료읽기(Faele, 위치[sekgobana_go_tsenya_tshedimošo]++);
+        if (Boemo[sekgobana_go_tsenya_tshedimošo] >= botelele_boleng[Faele]) return 256; // EOF와 kgonthe_data 0x00..0xff 구별
+        return 자료읽기(Faele, Boemo[sekgobana_go_tsenya_tshedimošo]++);
     }
     public static int Ngwala(int 서술자, int boleng) {
         int sekgobana_go_tsenya_tshedimošo = kgonthiša(서술자);
         if (sekgobana_go_tsenya_tshedimošo < 0 || (mokgwa_mokgwa[sekgobana_go_tsenya_tshedimošo] & 3) == 0) return -9;
         int Faele = nepo[sekgobana_go_tsenya_tshedimošo];
-        if ((mokgwa_mokgwa[sekgobana_go_tsenya_tshedimošo] & 0x400) != 0) 위치[sekgobana_go_tsenya_tshedimošo] = botelele_boleng[Faele];
-        if (위치[sekgobana_go_tsenya_tshedimošo] >= 16384) return -28;
-        while (botelele_boleng[Faele] < 위치[sekgobana_go_tsenya_tshedimošo]) ngwala_data(Faele, botelele_boleng[Faele]++, 0);
-        ngwala_data(Faele, 위치[sekgobana_go_tsenya_tshedimošo]++, boleng);
-        if (botelele_boleng[Faele] < 위치[sekgobana_go_tsenya_tshedimošo]) botelele_boleng[Faele] = 위치[sekgobana_go_tsenya_tshedimošo];
+        if ((mokgwa_mokgwa[sekgobana_go_tsenya_tshedimošo] & 0x400) != 0) Boemo[sekgobana_go_tsenya_tshedimošo] = botelele_boleng[Faele];
+        if (Boemo[sekgobana_go_tsenya_tshedimošo] >= 16384) return -28;
+        while (botelele_boleng[Faele] < Boemo[sekgobana_go_tsenya_tshedimošo]) ngwala_data(Faele, botelele_boleng[Faele]++, 0);
+        ngwala_data(Faele, Boemo[sekgobana_go_tsenya_tshedimošo]++, boleng);
+        if (botelele_boleng[Faele] < Boemo[sekgobana_go_tsenya_tshedimošo]) botelele_boleng[Faele] = Boemo[sekgobana_go_tsenya_tshedimošo];
         return 1;
     }
     public static int 옮기기(int 서술자, int 거리, int 기준) {
         int sekgobana_go_tsenya_tshedimošo = kgonthiša(서술자);
         if (sekgobana_go_tsenya_tshedimošo < 0) return -9;
         if (기준 < 0 || 기준 > 2 || 거리 < -16384 || 거리 > 16384) return -22;
-        int 새위치 = 거리 + (기준 == 0 ? 0 : 기준 == 1 ? 위치[sekgobana_go_tsenya_tshedimošo] : botelele_boleng[nepo[sekgobana_go_tsenya_tshedimošo]]);
+        int 새위치 = 거리 + (기준 == 0 ? 0 : 기준 == 1 ? Boemo[sekgobana_go_tsenya_tshedimošo] : botelele_boleng[nepo[sekgobana_go_tsenya_tshedimošo]]);
         if (새위치 < 0 || 새위치 > 16384) return -22;
-        위치[sekgobana_go_tsenya_tshedimošo] = 새위치; return 새위치;
+        Boemo[sekgobana_go_tsenya_tshedimošo] = 새위치; return 새위치;
     }
     public static int Tswalela(int 서술자) {
         int sekgobana_go_tsenya_tshedimošo = kgonthiša(서술자);

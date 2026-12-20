@@ -20,8 +20,8 @@ public final class primiti_prebaciti {
         catch (RuntimeException GREŠKA) { throw CONVERT_iznimka.Izvrši_naredba(GREŠKA); }
     }
     public int broj_priključka() { return 표준창구.getLocalPort(); }
-    public void TIMEOUT(int 밀리초) throws U_I_iznimka {
-        try { 표준창구.setSoTimeout(밀리초);
+    public void TIMEOUT(int milisekunda) throws U_I_iznimka {
+        try { 표준창구.setSoTimeout(milisekunda);
         } catch (java.io.IOException GREŠKA) { throw CONVERT_iznimka.U_I(GREŠKA); }
         catch (RuntimeException GREŠKA) { throw CONVERT_iznimka.Izvrši_naredba(GREŠKA); }
     }

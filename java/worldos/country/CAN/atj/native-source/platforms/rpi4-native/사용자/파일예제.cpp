@@ -16,11 +16,11 @@ extern "C" int 사용자시작(int) {
     if (초기화값 != 73 || 사용자호출(0, 0, 0, 0, 0, 0, 0) != 1) return 1;
     double 실수 = 실수씨 * 2.0 + 0.5;
     if (사용자호출(0, 0, 0, 0, 0, 0, 0) != 1 || 실수 != 3.0) return 16;
-    static const char 내용[] = "EL0 C++ → posix-kor → Java 파일 · 안녕하세요 😀\n";
+    static const char 내용[] = "EL0 C++ → posix-kor → Java Masinahikan · 안녕하세요 😀\n";
     char 읽은값[sizeof(내용)] = {};
     {
-        자동파일 파일("사용자.txt");
-        int 번호 = 파일.서술자();
+        자동파일 Masinahikan("사용자.txt");
+        int 번호 = Masinahikan.서술자();
         if (번호 < 0 || 파일자료쓰기(번호, 내용, sizeof(내용)) != sizeof(내용)) return 2;
         if (파일위치옮기기(번호, 0, 처음기준) || 파일자료읽기(번호, 읽은값, sizeof(읽은값)) != sizeof(읽은값)) return 3;
         for (unsigned 순번 = 0; 순번 < sizeof(내용); 순번++) if (읽은값[순번] != 내용[순번]) return 4;

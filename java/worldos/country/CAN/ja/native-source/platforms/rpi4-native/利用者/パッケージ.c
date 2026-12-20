@@ -94,3 +94,7 @@ int JAR開放(const char *ファイル入口名前) {
     int 結果=属性データ(論理,使用済み容積,&入口点存在判定);if(結果)return 結果;
     return 入口点存在判定?0:-8;
 }
+
+extern __typeof__(JAR主処理) jar_main __attribute__((alias("JAR主処理")));
+extern __typeof__(JAR読取) jar_read __attribute__((alias("JAR読取")));
+extern __typeof__(JAR開放) jar_open __attribute__((alias("JAR開放")));

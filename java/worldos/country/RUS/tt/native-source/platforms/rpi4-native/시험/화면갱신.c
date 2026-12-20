@@ -6,7 +6,7 @@
 #include <string.h>
 #include <time.h>
 #include <stdlib.h>
-void 커널중단(const char *설명){fputs(설명,stderr);abort();}
+void 커널중단(const char *Тасвир){fputs(Тасвир,stderr);abort();}
 extern uintptr_t такта_Терминал(uintptr_t),такта_нокта(uintptr_t,uintptr_t,uintptr_t);
 extern void Терминал_күрсәткеч(unsigned,int,int),Терминал_байт(unsigned);
 extern int 화면호출(int,unsigned,int,int,int,int,int);
@@ -24,7 +24,7 @@ int main(void){
     такта_Терминал(300);язу_СМС("첫 창의 한글 мәгълүмат\n");
     for(int INDEX=1;INDEX<4;INDEX++){такта_Терминал(1);такта_Терминал(100+INDEX);язу_СМС("겹친 창의 한글 мәгълүмат\n\033[41m색칠한 빈칸     \033[0m\n");}
     전체와비교();
-    int 가로=60,Вертикаль_урнаштыру=102,폭=568,높이=360;
+    int 가로=60,Вертикаль_урнаштыру=102,폭=568,Биеклек=360;
     uint64_t күчерү_LOG=0;double 이동시간=0;
     for(int SEQUENCE_VALUE=0;SEQUENCE_VALUE<80;SEQUENCE_VALUE++){
         Терминал_күрсәткеч(1,가로+100,Вертикаль_урнаштыру+15);
@@ -34,7 +34,7 @@ int main(void){
         Терминал_күрсәткеч(1,새가로+100,새세로+15);
         이동시간+=(double)(clock()-эшләтү)/CLOCKS_PER_SEC;
         күчерү_LOG+=такта_сызым_COUNT()-이전;
-        assert(такта_сызым_COUNT()-이전<=2u*폭*높이);
+        assert(такта_сызым_COUNT()-이전<=2u*폭*Биеклек);
         assert(화면[1050][1900]==0x123456);
         такта_нокта(1900,1050,0x302018);
         Терминал_күрсәткеч(0,새가로+100,새세로+15);가로=새가로;Вертикаль_урнаштыру=새세로;
@@ -43,12 +43,12 @@ int main(void){
     for(int SEQUENCE_VALUE=0;SEQUENCE_VALUE<40;SEQUENCE_VALUE++){
         int 새폭=360+(SEQUENCE_VALUE*29)%700,새높이=216+(SEQUENCE_VALUE*17)%350;
         if(새폭>1920-가로)새폭=1920-가로;if(새높이>1080-Вертикаль_урнаштыру)새높이=1080-Вертикаль_урнаштыру;
-        Терминал_күрсәткеч(1,가로+폭-4,Вертикаль_урнаштыру+높이-4);
+        Терминал_күрсәткеч(1,가로+폭-4,Вертикаль_урнаштыру+Биеклек-4);
         Терминал_күрсәткеч(1,가로+새폭-4,Вертикаль_урнаштыру+새높이-4);
         uint64_t 이전=такта_сызым_COUNT();
         Терминал_күрсәткеч(1,가로+새폭-4,Вертикаль_урнаштыру+새높이-4);
         assert(такта_сызым_COUNT()==이전); /* 같은 좌표의 중복 вакыйга */
-        Терминал_күрсәткеч(0,가로+새폭-4,Вертикаль_урнаштыру+새높이-4);폭=새폭;높이=새높이;
+        Терминал_күрсәткеч(0,가로+새폭-4,Вертикаль_урнаштыру+새높이-4);폭=새폭;Биеклек=새높이;
         전체와비교();
     }
     /* 잘린 범위와 фактик_мәгълүмат юл 간격을 지킨다. */
@@ -57,3 +57,6 @@ int main(void){
     printf("PASS: 80 moves, 40 resizes, 4 overlapping windows; %.3f ms/move; %llu framebuffer writes/move\n",이동시간*1000/80,(unsigned long long)(күчерү_LOG/80));
     return 0;
 }
+
+extern __typeof__(보드화면기억공간) board_framebuffer __attribute__((alias("보드화면기억공간")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

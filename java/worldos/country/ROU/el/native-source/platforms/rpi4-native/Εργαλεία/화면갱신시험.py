@@ -9,7 +9,7 @@ import subprocess
 έργο_ρίζα = Path(__file__).resolve().parents[1]
 
 def Εκτέλεση_2():
-    προέλευση_Αρχεία = ['시험/화면갱신.c', 'υπολογιστής_5eb260fa/화면그림.c', 'υπολογιστής_5eb260fa/Τερματικό.c', 'υπολογιστής_5eb260fa/γραφικό_στοιχείο.c']
+    προέλευση_Αρχεία = ['Δοκιμές/화면갱신.c', 'υπολογιστής_5eb260fa/화면그림.c', 'υπολογιστής_5eb260fa/Τερματικό.c', 'υπολογιστής_5eb260fa/γραφικό_στοιχείο.c']
     검증원문들 = προέλευση_Αρχεία + ['ΠΗΓΗ/화면합성.java', 'ΠΗΓΗ/Πίνακας.java', '../../compiler/자바도구/기계어미리번역.java']
     προορισμός_τιμή = έργο_ρίζα/'build/verification/redraw'; προορισμός_τιμή.mkdir(parents=True, exist_ok=True)
     καταγράφω_ρεκόρ = {'passed': False, 'test_environment': 'host CPU, Java AOT framebuffer composition and native terminal/widgets with memory framebuffer',
@@ -22,7 +22,7 @@ def Εκτέλεση_2():
         εξάγω_πίνακας = {'jdraw_prepare': 'Προετοίμασε', 'jdraw_width': '너비얻기', 'jdraw_height': 'λαμβάνω_ύψος',
             'jdraw_count_low': '기록아래얻기', 'jdraw_count_high': '기록위얻기', 'jdraw_clip': 'απόσπασμα',
             'jdraw_clip_value': 'απόσπασμα_τιμή', 'jdraw_begin': 'Εκτέλεση_2', 'jdraw_end': 'Τέλος',
-            'jdraw_pixel': '화소', 'jdraw_rectangle': 'ορθογώνιο_γεμίζω', 'jdraw_pointer': 'δείκτης'}
+            'jdraw_pixel': 'εικονοστοιχείο', 'jdraw_rectangle': 'ορθογώνιο_γεμίζω', 'jdraw_pointer': 'δείκτης'}
         번역명령 = ['sh', str(έργο_ρίζα.parents[1]/'compiler/미리번역.sh'), '--entry', '화면합성.너비얻기', '-o', str(προορισμός_τιμή/'σχέδιο_τιμή.c')]
         for Σύνδεση, συνάρτηση_τιμή in εξάγω_πίνακας.items(): 번역명령.extend(['--export', Σύνδεση+'=화면합성.'+συνάρτηση_τιμή])
         subprocess.check_call(번역명령+[str(ΔΙΑΔΡΟΜΗ) for ΔΙΑΔΡΟΜΗ in sorted(Τάξη_διαδρομή.glob('*.class'))])

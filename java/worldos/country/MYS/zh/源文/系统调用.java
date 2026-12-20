@@ -14,7 +14,7 @@ public final class 系统调用 {
     public static RandomAccessFile 打开(String 路径, String 方式) throws IOException {
         return new RandomAccessFile(路径, 方式);
     }
-    public static int 读取(RandomAccessFile 文件, byte[] 数据) throws IOException {
+    public static int 读取字节(RandomAccessFile 文件, byte[] 数据) throws IOException {
         return 文件.read(数据);
     }
     public static void 写入(RandomAccessFile 文件, byte[] 数据) throws IOException {

@@ -38,8 +38,8 @@ static void 진단(const char *Söz_SMS,unsigned VALUE) {
     char rəqəm_VALUE[12];unsigned 수=0;do{rəqəm_VALUE[수++]='0'+VALUE%10;VALUE/=10;}while(VALUE);
     while(수)보드글자쓰기(rəqəm_VALUE[--수]);보드글자쓰기(10);
 }
-static assh_status_t Hazırla_Yaddaş(void *verilənlər,void **ünvan,size_t Böyüklük,enum assh_alloc_type_e 종류) {
-    (void)verilənlər;(void)종류;
+static assh_status_t Hazırla_Yaddaş(void *verilənlər,void **ünvan,size_t Böyüklük,enum assh_alloc_type_e tip) {
+    (void)verilənlər;(void)tip;
     if(!Böyüklük){burax_uzaq(*ünvan);*ünvan=0;return ASSH_OK;}
     void *새주소=원격재할당(*ünvan,Böyüklük);
     if(!새주소)return ASSH_ERR_MEM;*ünvan=새주소;return ASSH_OK;
@@ -48,8 +48,8 @@ static assh_status_t 난수준비(struct assh_context_s *verilənlər,const stru
     (void)verilənlər;(void)mənbə_VALUE;unsigned char 시험[32];int ölçü=원격난수(시험,sizeof(시험));memset(시험,0,sizeof(시험));
     return ölçü?ASSH_ERR_CRYPTO:ASSH_OK;
 }
-static assh_status_t 난수받기(struct assh_context_s *verilənlər,uint8_t *ölçü,size_t uzunluq_VALUE,uint_fast8_t 종류) {
-    (void)verilənlər;(void)종류;if(uzunluq_VALUE>65536)return ASSH_ERR_CRYPTO;
+static assh_status_t 난수받기(struct assh_context_s *verilənlər,uint8_t *ölçü,size_t uzunluq_VALUE,uint_fast8_t tip) {
+    (void)verilənlər;(void)tip;if(uzunluq_VALUE>65536)return ASSH_ERR_CRYPTO;
     return 원격난수(ölçü,uzunluq_VALUE)?ASSH_ERR_CRYPTO:ASSH_OK;
 }
 static void 난수끝(struct assh_context_s *verilənlər){(void)verilənlər;}
@@ -100,8 +100,8 @@ static int Hazırla_örtük(void) {
     int ölçü=망주소묶기(port_VALUE,0,22);if(!ölçü)ölçü=연결기다리기(port_VALUE);
     if(ölçü<0){bağlamaq_Şəbəkə(port_VALUE);return ölçü;}듣는곳=port_VALUE;return 0;
 }
-uintptr_t lövhə_kölgələmə(uintptr_t 종류,uintptr_t Gedişat) {
-    if(종류==1)return(uint32_t)nəzarət_uzaq_displey(Gedişat);
+uintptr_t lövhə_kölgələmə(uintptr_t tip,uintptr_t Gedişat) {
+    if(tip==1)return(uint32_t)nəzarət_uzaq_displey(Gedişat);
     if(Gedişat==0){bağlamaq_qoşulma();if(듣는곳>=0)bağlamaq_Şəbəkə(듣는곳);듣는곳=-1;return 0;}
     if(Gedişat==1){yükləmə_səhv=Hazırla_örtük();return(uint32_t)yükləmə_səhv;}
     return(uint32_t)(듣는곳>=0?1:yükləmə_səhv);
@@ -187,8 +187,8 @@ void 원격살피기(void) {
             struct assh_event_userauth_server_password_s *verilənlər=&hadisə.userauth_server.password;
             if(같은말(&verilənlər->username,"user")&&verilənlər->password.size<=256&&!verilənlər->new_password.size) {
                 unsigned char xülasə_VALUE[32];uzaq_xülasə(verilənlər->password.data,verilənlər->password.size,xülasə_VALUE);
-                unsigned 차이=0;for(unsigned 순번=0;순번<32;순번++)차이|=xülasə_VALUE[순번]^örtük_parol_xülasə[순번];memset(xülasə_VALUE,0,32);
-                if(!차이)verilənlər->result=ASSH_SERVER_PWSTATUS_SUCCESS;
+                unsigned fərq=0;for(unsigned 순번=0;순번<32;순번++)fərq|=xülasə_VALUE[순번]^örtük_parol_xülasə[순번];memset(xülasə_VALUE,0,32);
+                if(!fərq)verilənlər->result=ASSH_SERVER_PWSTATUS_SUCCESS;
             }break;
         }
         case ASSH_EVENT_USERAUTH_SERVER_SUCCESS: 인증됨=1;break;

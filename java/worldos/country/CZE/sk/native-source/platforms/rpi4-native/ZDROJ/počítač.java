@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 프레임버퍼 위의 작은 Vykonať_príkaz 화면. 입력은 UART의 TAB/ENTER/Q를 사용한다.
+/** 프레임버퍼 위의 작은 Vykonať_príkaz obrazovka. 입력은 UART의 TAB/ENTER/Q를 사용한다.
  * vlastné 5x7 영문 글꼴의 제한된 UI이며 Swing, USB HID, 한글 입력기는 아니다.
  */
 public final class počítač {
@@ -17,7 +17,7 @@ public final class počítač {
         "0E10101E11110E" + "1F010204080808" + "0E11110E11110E" + "0E11110F01010E" +
         "0004041F040400" + "0000001F000000" + "00000000000C0C" + "000C0C000C0C00";
     static int číslica_VALUE(int znak_VALUE) { return znak_VALUE <= '9' ? znak_VALUE - '0' : znak_VALUE - 'A' + 10; }
-    static void Spracovanie_textu(int 가로, int vertikála_pozícia, String obsah_VALUE, int 색) {
+    static void Spracovanie_textu(int 가로, int vertikála_pozícia, String obsah_VALUE, int farba) {
         for (int znak_VALUE = 0; znak_VALUE < obsah_VALUE.length(); znak_VALUE++) {
             int 찾음 = -1;
             for (int 후보 = 0; 후보 < 문자들.length(); 후보++) if (문자들.charAt(후보) == obsah_VALUE.charAt(znak_VALUE)) 찾음 = 후보;
@@ -26,7 +26,7 @@ public final class počítač {
                 int Pozícia = 찾음 * 14 + ROW_VALUE * 2;
                 int Bit_VALUE = číslica_VALUE(모양들.charAt(Pozícia)) * 16 + číslica_VALUE(모양들.charAt(Pozícia + 1));
                 for (int COLUMN_VALUE = 0; COLUMN_VALUE < 5; COLUMN_VALUE++) if ((Bit_VALUE & (16 >> COLUMN_VALUE)) != 0)
-                    jadro.obdĺžnik(가로 + znak_VALUE * 12 + COLUMN_VALUE * 2, vertikála_pozícia + ROW_VALUE * 2, 2, 2, 색);
+                    jadro.obdĺžnik(가로 + znak_VALUE * 12 + COLUMN_VALUE * 2, vertikála_pozícia + ROW_VALUE * 2, 2, 2, farba);
             }
         }
     }
@@ -58,7 +58,7 @@ public final class počítač {
             if (vstup_VALUE == 't' || vstup_VALUE == 'T') { 명령해석기.Terminál(false); return; }
             if (vstup_VALUE == 'q' || vstup_VALUE == 'Q' || vstup_VALUE == 27) break;
             if (vstup_VALUE == 9 || vstup_VALUE == 'j') {
-                výber_VALUE = (výber_VALUE + 1) % 5; 그리기(výber_VALUE, Stav_VALUE); 단말.Zápis("GUI FOCUS "); 단말.수(výber_VALUE); 단말.문자(10);
+                výber_VALUE = (výber_VALUE + 1) % 5; 그리기(výber_VALUE, Stav_VALUE); 단말.Zápis("GUI FOCUS "); 단말.číslo(výber_VALUE); 단말.문자(10);
             } else if (vstup_VALUE == 13 || vstup_VALUE == 10) {
                 if (výber_VALUE == 4) { 명령해석기.Terminál(false); return; }
                 int KR;
@@ -69,10 +69,10 @@ public final class počítač {
                 } else KR = 명령해석기.예제실행(12, "hello.py");
                 Stav_VALUE = KR != 0 ? "PROGRAM FAILED" : výber_VALUE == 0 ? "C++ FILE OK" : výber_VALUE == 1 ? "UDP LOOPBACK OK" : výber_VALUE == 2 ? "JAVA OK" : "MICROPYTHON OK";
                 그리기(výber_VALUE, Stav_VALUE);
-                단말.Zápis("GUI ACTION "); 단말.수(výber_VALUE); 단말.Zápis(" RESULT "); 단말.수(KR); 단말.문자(10);
+                단말.Zápis("GUI ACTION "); 단말.číslo(výber_VALUE); 단말.Zápis(" RESULT "); 단말.číslo(KR); 단말.문자(10);
             }
         }
-        jadro.화면();
+        jadro.obrazovka();
         단말.Zápis("GUI EXIT\n");
     }
 }

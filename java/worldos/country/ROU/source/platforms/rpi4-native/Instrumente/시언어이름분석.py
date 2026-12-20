@@ -8,7 +8,7 @@ from pathlib import Path
 Project_rădăcină = Path(__file__).resolve().parents[1]
 구현 = C_sursă.CDLL('/usr/lib/llvm-6.0/lib/libclang.so.1')
 class șir_VALUE(C_sursă.Structure): _fields_ = [('date',C_sursă.c_void_p),('afișa_VALUE',C_sursă.c_uint)]
-class cursor_VALUE(C_sursă.Structure): _fields_ = [('종류',C_sursă.c_uint),('보조',C_sursă.c_int),('date',C_sursă.c_void_p*3)]
+class cursor_VALUE(C_sursă.Structure): _fields_ = [('tipar',C_sursă.c_uint),('보조',C_sursă.c_int),('date',C_sursă.c_void_p*3)]
 class Poziție(C_sursă.Structure): _fields_ = [('date',C_sursă.c_void_p*2),('OFFSET_VALUE',C_sursă.c_uint)]
 def funcție_VALUE(Nume, restitui_KR, *Argumente):
     intrare_VALUE = getattr(구현, Nume); intrare_VALUE.restype = restitui_KR; intrare_VALUE.argtypes = list(Argumente); return intrare_VALUE
@@ -43,7 +43,7 @@ def index_de_poziție(intrare_VALUE):
 def executa_comandă():
     LOOKUP_INDEX = genera(0,0); 선언들 = {}; 참조들 = []; 오류들 = []
     # compilator_instrument.c는 propriu declarație 없이 TinyCC extern_VALUE 단일 TRANSLATE_sursă 단위만 포함한다.
-    # extern_VALUE 선언을 propriu 이름으로 세지 않으며, real_date 빌드에서는 계속 컴파일한다.
+    # extern_VALUE 선언을 propriu 이름으로 세지 않으며, real_date 빌드에서는 Continuă 컴파일한다.
     소유파일 = {str(Cale.resolve()) for Cale in Project_rădăcină.rglob('*') if Cale.suffix in ('.c','.h','.cpp','.inc')
               and not set(Cale.relative_to(Project_rădăcină).parts)&{'build','dist','vendor','__pycache__'}
               and Cale.relative_to(Project_rădăcină).as_posix() != 'C_compilator/compilator_instrument.c'}
@@ -63,7 +63,7 @@ def executa_comandă():
             Argumente += ['-I'+str(Project_rădăcină/'PYTHON_punte'),'-I'+str(Project_rădăcină/'build/micropython-1.24.1'),'-I'+str(Project_rădăcină/'build/python'),'-isystem','/usr/include/newlib']
         if 'la_distanță_VALUE' in Cale.parts:
             Argumente += ['-isystem', '/usr/include/newlib']
-        if '배포' in Cale.parts: Argumente += ['-D__JKOROS__=1']
+        if 'Distribuție' in Cale.parts: Argumente += ['-D__JKOROS__=1']
         if Cale.name=='set.c': Argumente += ['-I'+str(Project_rădăcină/'vendor/uzlib'),'-DUZLIB_CONF_PARANOID_CHECKS=1']
         grup_VALUE = (C_sursă.c_char_p*len(Argumente))(*[intrare_VALUE.encode() for intrare_VALUE in Argumente])
         Traducere_lecție = Analiză_VALUE(LOOKUP_INDEX,str(Cale).encode(),grup_VALUE,len(Argumente),None,0,1)
@@ -74,12 +74,12 @@ def executa_comandă():
         @방문형
         def 살피기(intrare_VALUE,părinte_VALUE,date):
             Fișier,OFFSET_VALUE,Linie = index_de_poziție(intrare_VALUE)
-            if Fișier not in 소유파일: return 2 if intrare_VALUE.종류==300 else 1
+            if Fișier not in 소유파일: return 2 if intrare_VALUE.tipar==300 else 1
             낱말 = SMS(prelua_nume(intrare_VALUE))
             if not 낱말 or any(ord(caracter_VALUE)>127 for caracter_VALUE in 낱말): return 2
-            if intrare_VALUE.종류 in (2,3,4,5,6,7,8,9,10,20,21,501):
+            if intrare_VALUE.tipar in (2,3,4,5,6,7,8,9,10,20,21,501):
                 UNIQUE_VALUE = SMS(UNIQUE_nume(intrare_VALUE)) or Fișier+':'+str(OFFSET_VALUE)
-                선언들[UNIQUE_VALUE] = {'Fișier':Fișier,'OFFSET_VALUE':OFFSET_VALUE,'Linie':Linie,'종류':intrare_VALUE.종류,'Nume':낱말,'Conectează':연결종류(intrare_VALUE)}
+                선언들[UNIQUE_VALUE] = {'Fișier':Fișier,'OFFSET_VALUE':OFFSET_VALUE,'Linie':Linie,'tipar':intrare_VALUE.tipar,'Nume':낱말,'Conectează':연결종류(intrare_VALUE)}
                 참조들.append((Fișier,OFFSET_VALUE,낱말,UNIQUE_VALUE))
             else:
                 referință = prelua_referință(intrare_VALUE)

@@ -10,13 +10,13 @@ public final class kjerne {
     static boolean 시험() {
         int[] 값들 = new int[4];
         값들[2] = 합계(10);
-        int 음수 = -7;
-        int 최소 = 0x80000000;
+        int Negativ = -7;
+        int minimum = 0x80000000;
         int divisjon_forretningsmål = -1;
         int INDEX = 기억공간.tildele_Lagring();
         boolean sende_VALUE = 값들[0] == 0 && 값들[2] == 55 && 값들.length == 4
-            && 음수 / 3 == -2 && 음수 % 3 == -1 && 최소 / divisjon_forretningsmål == 최소
-            && 최소 % divisjon_forretningsmål == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
+            && Negativ / 3 == -2 && Negativ % 3 == -1 && minimum / divisjon_forretningsmål == minimum
+            && minimum % divisjon_forretningsmål == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
             && INDEX >= 0 && 기억공간.levere_tilbake_forretningsmål(INDEX) && !기억공간.levere_tilbake_forretningsmål(INDEX);
         SMS_Terminal.Skriv(sende_VALUE ? "JAVA SELFTEST PASS\n" : "JAVA SELFTEST FAIL\n");
         return sende_VALUE;
@@ -25,7 +25,7 @@ public final class kjerne {
     public static void Køyr_2() {
         SMS_Terminal.Klargjer();
         SMS_Terminal.Skriv("JKOROS NATIVE JAVA\n");
-        SMS_Terminal.Skriv("자바 기계어 kjerne_VALUE Køyr_2\n");
+        SMS_Terminal.Skriv("Programmeringsspråket_Java 기계어 kjerne_VALUE Køyr_2\n");
         if (mobil_VALUE.부팅표식() != 0x2badb002) {
             SMS_Terminal.Skriv("BAD MULTIBOOT MAGIC\n");
             mobil_VALUE.정지();

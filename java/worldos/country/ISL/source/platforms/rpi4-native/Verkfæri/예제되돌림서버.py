@@ -20,7 +20,7 @@ class 되돌림서버:
                 수신됨.append(('tcp',bytes(gögn)));자신.request.sendall(gögn)
         class 전문요청처리(socketserver.BaseRequestHandler):
             def handle(자신):
-                gögn,소켓=자신.request;수신됨.append(('udp',gögn));소켓.sendto(gögn,자신.client_address)
+                gögn,Sökkull=자신.request;수신됨.append(('udp',gögn));Sökkull.sendto(gögn,자신.client_address)
         자신.tenging_stýring=socketserver.ThreadingTCPServer(('127.0.0.1',TCP_gátt),연결요청처리)
         try:자신.전문제어=socketserver.ThreadingUDPServer(('127.0.0.1',UDP_gátt),전문요청처리)
         except Exception:자신.tenging_stýring.server_close();raise

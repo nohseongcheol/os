@@ -13,7 +13,7 @@ def Laf():
     출력결과 = projezéieren_Racinn / 'build/verification/jvm'
     Klass_Wee = 출력결과 / 'classes'; Klass_Wee.mkdir(parents=True, exist_ok=True)
     자바꾸러미 = projezéieren_Racinn / 'dist/jkoros-native-korean.jar'
-    원문목록 = sorted((projezéieren_Racinn / '시험/자바').rglob('*.java'))
+    원문목록 = sorted((projezéieren_Racinn / '시험/Java').rglob('*.java'))
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(자바꾸러미), '-d', str(Klass_Wee)] + [str(Zeechefolleg_Daten) for Zeechefolleg_Daten in 원문목록])
     시험목록 = [('객체시험', ['Hannergrond_VALUE', 'Branche_VALUE', '계산가능']), ('예외시험', []), ('모음시험', []),
              ('가닥시험', ['Zieler_VALUE', 'To_do_Aktioun', 'Thread_VALUE']), ('한글시험', []), ('통신시험', []), ('한국어통신시험', []), ('한국어예외시험', []), ('한글소스', []), ('경계시험', []), ('validéieren.꾸러미시험', []), ('진입호환시험', [])]
@@ -27,7 +27,7 @@ def Laf():
             명령인수 = ['python3', str(projezéieren_Racinn / 'Tools/ausféieren_Fichier.py'), str(Klass_Wee / (Numm.replace('.', '/') + '.class'))]
             if '.' in Numm: 명령인수 += ['--class-name', Numm]
             for 포함항목 in 포함인수: 명령인수 += ['--include', str(Klass_Wee / (포함항목 + '.class'))]
-            if Numm == '한글소스': 명령인수[2] = str(projezéieren_Racinn / '시험/자바/한글소스.java')
+            if Numm == '한글소스': 명령인수[2] = str(projezéieren_Racinn / '시험/Java/한글소스.java')
             완료량 = subprocess.run(명령인수, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
             aktuell_Mooss = 완료량.stdout.decode('utf-8').replace('\r\n', '\n')
             (출력결과 / (Numm + '.log')).write_text(aktuell_Mooss, encoding='utf-8')

@@ -5,7 +5,7 @@
  */
 public final class 기억파일 {
     static final int 파일수 = 64;
-    static int[] 이름 = new int[파일수 * 64];
+    static int[] anülia = new int[파일수 * 64];
     static int[] 이름길이 = new int[파일수];
     // Pack four bytes in each Java int, preserving the old content heap budget.
     static int[] alu_ujatüü_ajutuu = new int[파일수 * 4096];
@@ -25,11 +25,11 @@ public final class 기억파일 {
         alu_ujatüü_ajutuu[칸] = (alu_ujatüü_ajutuu[칸] & ~(255 << 이동)) | ((ajutuu & 255) << 이동);
     }
 
-    public static int wopu_a_ttaaleemüin_achuwalaa(int 크기) {
+    public static int wopu_a_ttaaleemüin_achuwalaa(int Ajaꞌapüin) {
         wopu_a_ttaaleemüin_akaliaa = 0;
-        if (크기 < 1 || 크기 > 63) return -36;
-        wopu_a_ttaaleemüin_akaliaa = 크기;
-        for (int eitawaakualü_ee_iyatialujuna = 0; eitawaakualü_ee_iyatialujuna < 크기; eitawaakualü_ee_iyatialujuna++) wopu_a_ttaaleemüin[eitawaakualü_ee_iyatialujuna] = 0;
+        if (Ajaꞌapüin < 1 || Ajaꞌapüin > 63) return -36;
+        wopu_a_ttaaleemüin_akaliaa = Ajaꞌapüin;
+        for (int eitawaakualü_ee_iyatialujuna = 0; eitawaakualü_ee_iyatialujuna < Ajaꞌapüin; eitawaakualü_ee_iyatialujuna++) wopu_a_ttaaleemüin[eitawaakualü_ee_iyatialujuna] = 0;
         return 0;
     }
     public static int wopu_a_ttaaleemüin_waai(int ee_iyatialujuna, int ajutuu) {
@@ -37,7 +37,7 @@ public final class 기억파일 {
         wopu_a_ttaaleemüin[ee_iyatialujuna] = ajutuu; return 0;
     }
     static int 찾기() {
-        for (int anaajaalaa_ee_iyatialujuna = 0; anaajaalaa_ee_iyatialujuna < 파일수; anaajaalaa_ee_iyatialujuna++) if (이름길이[anaajaalaa_ee_iyatialujuna] > 0 && 이름길이[anaajaalaa_ee_iyatialujuna] == 정규길이 && 접두(이름, anaajaalaa_ee_iyatialujuna * 64, 이름길이[anaajaalaa_ee_iyatialujuna], 정규, 정규길이)) return anaajaalaa_ee_iyatialujuna;
+        for (int anaajaalaa_ee_iyatialujuna = 0; anaajaalaa_ee_iyatialujuna < 파일수; anaajaalaa_ee_iyatialujuna++) if (이름길이[anaajaalaa_ee_iyatialujuna] > 0 && 이름길이[anaajaalaa_ee_iyatialujuna] == 정규길이 && 접두(anülia, anaajaalaa_ee_iyatialujuna * 64, 이름길이[anaajaalaa_ee_iyatialujuna], 정규, 정규길이)) return anaajaalaa_ee_iyatialujuna;
         return -1;
     }
     public static int 열기(int 플래그) {
@@ -57,7 +57,7 @@ public final class 기억파일 {
             for (int eitawaakualü_ee_iyatialujuna = 0; eitawaakualü_ee_iyatialujuna < 파일수; eitawaakualü_ee_iyatialujuna++) if (이름길이[eitawaakualü_ee_iyatialujuna] == 0 && 참조수[eitawaakualü_ee_iyatialujuna] == 0) { anaajaalaa = eitawaakualü_ee_iyatialujuna; break; }
             if (anaajaalaa < 0) return -28;
             이름길이[anaajaalaa] = 정규길이;
-            for (int eitawaakualü_ee_iyatialujuna = 0; eitawaakualü_ee_iyatialujuna < 정규길이; eitawaakualü_ee_iyatialujuna++) 이름[anaajaalaa * 64 + eitawaakualü_ee_iyatialujuna] = 정규[eitawaakualü_ee_iyatialujuna];
+            for (int eitawaakualü_ee_iyatialujuna = 0; eitawaakualü_ee_iyatialujuna < 정규길이; eitawaakualü_ee_iyatialujuna++) anülia[anaajaalaa * 64 + eitawaakualü_ee_iyatialujuna] = 정규[eitawaakualü_ee_iyatialujuna];
             akaliaa_ajutuu[anaajaalaa] = 0;
         }
         if ((플래그 & 0x200) != 0) akaliaa_ajutuu[anaajaalaa] = 0;
@@ -99,16 +99,16 @@ public final class 기억파일 {
         if (칸 < 0) return -9;
         참조수[대상[칸]]--; 사용[칸] = 0; return 0;
     }
-    public static int 크기(int 서술자) {
+    public static int Ajaꞌapüin(int 서술자) {
         int 칸 = 확인(서술자); return 칸 < 0 ? -9 : akaliaa_ajutuu[대상[칸]];
     }
-    public static int 길이정하기(int 서술자, int 크기) {
+    public static int 길이정하기(int 서술자, int Ajaꞌapüin) {
         int 칸 = 확인(서술자);
         if (칸 < 0 || (방식[칸] & 3) == 0) return -9;
-        if (크기 < 0 || 크기 > 16384) return -22;
+        if (Ajaꞌapüin < 0 || Ajaꞌapüin > 16384) return -22;
         int anaajaalaa = 대상[칸];
-        while (akaliaa_ajutuu[anaajaalaa] < 크기) ashajaa_atijaaya(anaajaalaa, akaliaa_ajutuu[anaajaalaa]++, 0);
-        akaliaa_ajutuu[anaajaalaa] = 크기; return 0;
+        while (akaliaa_ajutuu[anaajaalaa] < Ajaꞌapüin) ashajaa_atijaaya(anaajaalaa, akaliaa_ajutuu[anaajaalaa]++, 0);
+        akaliaa_ajutuu[anaajaalaa] = Ajaꞌapüin; return 0;
     }
     public static int 지우기() {
         if (wopu_a_ttaaleemüin_akaliaa == 0) return -22;
@@ -124,11 +124,11 @@ public final class 기억파일 {
     }
     public static int 공개이름길이(int ee_iyatialujuna) {
         if (ee_iyatialujuna < 0 || ee_iyatialujuna >= 파일수 || 이름길이[ee_iyatialujuna] == 0) return 0;
-        for (int eitawaakualü_ee_iyatialujuna = 0; eitawaakualü_ee_iyatialujuna < 이름길이[ee_iyatialujuna]; eitawaakualü_ee_iyatialujuna++) if (이름[ee_iyatialujuna * 64 + eitawaakualü_ee_iyatialujuna] == '/') return 0;
+        for (int eitawaakualü_ee_iyatialujuna = 0; eitawaakualü_ee_iyatialujuna < 이름길이[ee_iyatialujuna]; eitawaakualü_ee_iyatialujuna++) if (anülia[ee_iyatialujuna * 64 + eitawaakualü_ee_iyatialujuna] == '/') return 0;
         return 이름길이[ee_iyatialujuna];
     }
     public static int 공개이름바이트(int ee_iyatialujuna, int 자리) {
-        return ee_iyatialujuna >= 0 && ee_iyatialujuna < 파일수 && 자리 >= 0 && 자리 < 이름길이[ee_iyatialujuna] ? 이름[ee_iyatialujuna * 64 + 자리] : -22;
+        return ee_iyatialujuna >= 0 && ee_iyatialujuna < 파일수 && 자리 >= 0 && 자리 < 이름길이[ee_iyatialujuna] ? anülia[ee_iyatialujuna * 64 + 자리] : -22;
     }
     public static int 공개파일크기(int ee_iyatialujuna) { return ee_iyatialujuna >= 0 && ee_iyatialujuna < 파일수 ? akaliaa_ajutuu[ee_iyatialujuna] : -22; }
     static int[] 정규 = new int[64], 현재 = new int[64], 폴더이름 = new int[16 * 64], anaajaalee_akaliaa = new int[16];
@@ -191,7 +191,7 @@ public final class 기억파일 {
         int 폴더번호 = 폴더찾기(정규길이); if (폴더번호 < 0) return -2; if (폴더번호 == 0) return -16;
         if (현재길이 == 정규길이 && 접두(현재, 0, 현재길이, 정규, 정규길이)) return -16;
         for (int eitawaakualü_ee_iyatialujuna = 0; eitawaakualü_ee_iyatialujuna < 파일수; eitawaakualü_ee_iyatialujuna++) {
-            if (이름길이[eitawaakualü_ee_iyatialujuna] > 정규길이 && 접두(이름, eitawaakualü_ee_iyatialujuna * 64, 이름길이[eitawaakualü_ee_iyatialujuna], 정규, 정규길이) && 이름[eitawaakualü_ee_iyatialujuna * 64 + 정규길이] == '/') return -39;
+            if (이름길이[eitawaakualü_ee_iyatialujuna] > 정규길이 && 접두(anülia, eitawaakualü_ee_iyatialujuna * 64, 이름길이[eitawaakualü_ee_iyatialujuna], 정규, 정규길이) && anülia[eitawaakualü_ee_iyatialujuna * 64 + 정규길이] == '/') return -39;
         }
         for (int eitawaakualü_ee_iyatialujuna = 0; eitawaakualü_ee_iyatialujuna < 16; eitawaakualü_ee_iyatialujuna++) {
             if (anaajaalee_akaliaa[eitawaakualü_ee_iyatialujuna] > 정규길이 && 접두(폴더이름, eitawaakualü_ee_iyatialujuna * 64, anaajaalee_akaliaa[eitawaakualü_ee_iyatialujuna], 정규, 정규길이) && 폴더이름[eitawaakualü_ee_iyatialujuna * 64 + 정규길이] == '/') return -39;
@@ -205,7 +205,7 @@ public final class 기억파일 {
         처리값 = 부모확인(); if (처리값 < 0) return 처리값;
         int 이전값 = 찾기(); if (이전값 == 원본번호) return 0;
         if (이전값 >= 0) 이름길이[이전값] = 0;
-        이름길이[원본번호] = 정규길이; for (int eitawaakualü_ee_iyatialujuna = 0; eitawaakualü_ee_iyatialujuna < 정규길이; eitawaakualü_ee_iyatialujuna++) 이름[원본번호 * 64 + eitawaakualü_ee_iyatialujuna] = 정규[eitawaakualü_ee_iyatialujuna]; return 0;
+        이름길이[원본번호] = 정규길이; for (int eitawaakualü_ee_iyatialujuna = 0; eitawaakualü_ee_iyatialujuna < 정규길이; eitawaakualü_ee_iyatialujuna++) anülia[원본번호 * 64 + eitawaakualü_ee_iyatialujuna] = 정규[eitawaakualü_ee_iyatialujuna]; return 0;
     }
     static int ekeroliaa_achuwalaa(int[] atijaaya_matüriisü, int 시작점, int 항목수) {
         if (!접두(atijaaya_matüriisü, 시작점, 항목수, 정규, 정규길이)) return -1;
@@ -226,8 +226,8 @@ public final class 기억파일 {
             for (int eitawaakualü_ee_iyatialujuna = 시작자리; eitawaakualü_ee_iyatialujuna < anaajaalee_akaliaa[뒷값]; eitawaakualü_ee_iyatialujuna++) 보드.직렬쓰기(폴더이름[뒷값 * 64 + eitawaakualü_ee_iyatialujuna]); 단말.ashajaa("/\n");
         }
         for (int anaajaalaa_ee_iyatialujuna = 0; anaajaalaa_ee_iyatialujuna < 파일수; anaajaalaa_ee_iyatialujuna++) if (이름길이[anaajaalaa_ee_iyatialujuna] > 0) {
-            int 시작자리 = ekeroliaa_achuwalaa(이름, anaajaalaa_ee_iyatialujuna * 64, 이름길이[anaajaalaa_ee_iyatialujuna]); if (시작자리 < 0) continue;
-            for (int eitawaakualü_ee_iyatialujuna = 시작자리; eitawaakualü_ee_iyatialujuna < 이름길이[anaajaalaa_ee_iyatialujuna]; eitawaakualü_ee_iyatialujuna++) 보드.직렬쓰기(이름[anaajaalaa_ee_iyatialujuna * 64 + eitawaakualü_ee_iyatialujuna]);
+            int 시작자리 = ekeroliaa_achuwalaa(anülia, anaajaalaa_ee_iyatialujuna * 64, 이름길이[anaajaalaa_ee_iyatialujuna]); if (시작자리 < 0) continue;
+            for (int eitawaakualü_ee_iyatialujuna = 시작자리; eitawaakualü_ee_iyatialujuna < 이름길이[anaajaalaa_ee_iyatialujuna]; eitawaakualü_ee_iyatialujuna++) 보드.직렬쓰기(anülia[anaajaalaa_ee_iyatialujuna * 64 + eitawaakualü_ee_iyatialujuna]);
             단말.ashajaa("  "); 단말.수(akaliaa_ajutuu[anaajaalaa_ee_iyatialujuna]); 단말.ashajaa("waai_ajutuu(주기억 anaajaalaa)\n");
         }
         return 0;

@@ -43,8 +43,8 @@ def Executar_2():
                 if time.monotonic() > finalizar_DESPRAZAMENTO or Proceso.poll() is not None:
                     raise AssertionError('UART timeout/exit: ' + datos.decode('utf-8', 'replace'))
                 for 누름값, _ in 준비선택기.select(.1):
-                    조각 = 누름값.fileobj.read(4096)
-                    if 조각: datos.extend(조각); 대화기록.extend(조각)
+                    fragmento = 누름값.fileobj.read(4096)
+                    if fragmento: datos.extend(fragmento); 대화기록.extend(fragmento)
                 if b'PANIC:' in datos or b'FAIL ' in datos: raise AssertionError(datos)
             return datos.decode('utf-8', 'replace').replace('\r\n', '\n')
         def shell(Liña):
@@ -84,7 +84,7 @@ def Executar_2():
             Texto = shell('./인사.jar 세상')
             assert 'JAR executar_comando: 세상' in Texto and 'exit 0' in Texto, Texto
             validación_informe['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct datos { int 수; double 비율; };\nint SUMA_VALOR(int n) { return n ? n + SUMA_VALOR(n-1) : 0; }\nint main(void) { struct datos VALOR = {SUMA_VALOR(10), 1.25}; if (VALOR.수 != 55 || VALOR.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = abrir_Ficheiro("cc.txt", de_lectura_e_escrita | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; escribir_Ficheiro_datos(문서, 인사, sizeof(인사)-1); peche_Ficheiro(문서); escribir_Ficheiro_datos(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct datos { int 수; double 비율; };\nint SUMA_VALOR(int n) { return n ? n + SUMA_VALOR(n-1) : 0; }\nint main(void) { struct datos VALOR = {SUMA_VALOR(10), 1.25}; if (VALOR.수 != 55 || VALOR.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int documentación = abrir_Ficheiro("cc.txt", de_lectura_e_escrita | 없으면만들기 | 내용비우기, 0600); if (documentación < 0) return 1; escribir_Ficheiro_datos(documentación, 인사, sizeof(인사)-1); peche_Ficheiro(documentación); escribir_Ficheiro_datos(1, 인사, sizeof(인사)-1); return 0; }\n'
             transferencia_de_ficheiros_conexión.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             Texto = shell('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in Texto and 'exit 0' in Texto, Texto
             Texto = shell('run 한글.elf'); assert 'CC NATIVE PASS' in Texto and 'exit 0' in Texto, Texto
@@ -115,9 +115,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
  byte[] FONTE = "TCP 한글\\n".getBytes("UTF-8");
  for (int i=0;i<FONTE.length;i++) if (Conectar.getInputStream().read() != (FONTE[i]&255)) throw new RuntimeException("TCP mismatch");
  Conectar.close();
- DatagramSocket extremo = Galego.자체.통신.Abrir(0); Galego.자체.통신.TIMEOUT(extremo, 500);
- Galego.자체.통신.enviar(extremo, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
- if (!Galego.자체.통신.받기(extremo).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
+ DatagramSocket extremo = Galego.자체.comunicación.Abrir(0); Galego.자체.comunicación.TIMEOUT(extremo, 500);
+ Galego.자체.comunicación.enviar(extremo, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
+ if (!Galego.자체.comunicación.받기(extremo).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
  extremo.close(); System.out.println(InetAddress.getByName("10.0.2.2").getHostAddress()); System.out.println("EXTERNAL TCP UDP PASS");
 } }''', encoding='utf-8')
                 subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(Project_raíz/'build/java-library/classes'),'-d',str(medida_datos),str(통신원문)])
@@ -191,8 +191,8 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             print('PASS native ARM64 TCP/FTP upload, download, Unicode, failed overwrite preservation')
         finally:
             for 누름값,_ in 준비선택기.select(0):
-                조각=누름값.fileobj.read(65536)
-                if 조각: 대화기록.extend(조각)
+                fragmento=누름값.fileobj.read(65536)
+                if fragmento: 대화기록.extend(fragmento)
             ponte.Pausa_evento.set()
             Proceso.terminate()
             try: Proceso.wait(timeout=5)

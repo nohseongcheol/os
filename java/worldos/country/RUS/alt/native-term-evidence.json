@@ -38,5 +38,546 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Эптештирӱ",
+      "오류": "Јастыра",
+      "이름": "Ады",
+      "크기": "Кеми",
+      "파일": "Файл",
+      "도구": "Јепселдер",
+      "취소": "Токтодыш",
+      "파일명": "Файлдыҥ_ады",
+      "가운데": "орто",
+      "값": "Учуры",
+      "기호": "символ",
+      "길이": "узуны",
+      "너비": "ээн",
+      "넷째": "тӧртинчи",
+      "높이": "бийик",
+      "다섯째": "бежинчи",
+      "덧셈": "кожор",
+      "둘": "эки",
+      "둘째": "экинчи",
+      "면적": "площадь",
+      "사각형": "тӱс_толукту_булуҥ",
+      "설명": "Јартамалы",
+      "성공": "једим",
+      "셋째": "ӱчинчи",
+      "소유자": "ээ",
+      "암호": "Јажыт_сӧс",
+      "언어": "Тил",
+      "예제": "ӱлгӱ",
+      "오른쪽": "оҥ",
+      "왼쪽": "сол",
+      "첫째": "биринчи",
+      "초": "секунд",
+      "판번호": "Версиязы",
+      "하나": "бир",
+      "한쌍": "кош",
+      "계층": "кат",
+      "나라": "эл",
+      "단어": "сӧс",
+      "목표": "амаду",
+      "색": "ӧҥ",
+      "수": "номер",
+      "시간": "ӧй",
+      "정보": "јетирӱ",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_낱말": "test_сӧс",
+      "test_언어": "test_Тил",
+      "계속": "Улалтар",
+      "닫기": "Јабар",
+      "도움말": "Болуш",
+      "지우기": "Јоголтор",
+      "찾기": "Бедреер"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "орто",
+      "wikt/middle",
+      {
+        "entry_language": "Southern Altai",
+        "form": "*or-",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "값": [
+      "Учуры",
+      "mw/redirect-value"
+    ],
+    "계속": [
+      "Улалтар",
+      "commonvoice/alt/pages/contribute/common.ftl#continue"
+    ],
+    "계층": [
+      "кат",
+      "wikt-native/Southern Altai",
+      {
+        "entry_language": "Southern Altai",
+        "form": "*kat",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "기호": [
+      "символ",
+      "wikt/symbol"
+    ],
+    "길이": [
+      "узуны",
+      "wd/P2043"
+    ],
+    "나라": [
+      "эл",
+      "wikt-native/Southern Altai",
+      {
+        "entry_language": "Southern Altai",
+        "form": "*ēl",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "너비": [
+      "ээн",
+      "wikt/width",
+      {
+        "entry_language": "Southern Altai",
+        "form": "*ēn",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "넷째": [
+      "тӧртинчи",
+      "wikt/fourth"
+    ],
+    "높이": [
+      "бийик",
+      "wikt/height",
+      {
+        "entry_language": "Southern Altai",
+        "form": "*bedük",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "다섯째": [
+      "бежинчи",
+      "wikt/fifth"
+    ],
+    "단어": [
+      "сӧс",
+      "wikt-native/Southern Altai",
+      {
+        "entry_language": "Southern Altai",
+        "form": "*söŕ",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "닫기": [
+      "Јабар",
+      "commonvoice/alt/pages/common.ftl#close"
+    ],
+    "덧셈": [
+      "кожор",
+      "wikt/addition"
+    ],
+    "도구": [
+      "Јепселдер",
+      "mw/toolbox"
+    ],
+    "도움말": [
+      "Болуш",
+      "commonvoice/alt/pages/common.ftl#help"
+    ],
+    "둘": [
+      "эки",
+      "wikt/two",
+      {
+        "entry_language": "Southern Altai",
+        "form": "*ẹk(k)i",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "экинчи",
+      "wikt/second",
+      {
+        "entry_language": "Southern Altai",
+        "form": "اكنج",
+        "language": "otk",
+        "relation": "derived"
+      }
+    ],
+    "면적": [
+      "площадь",
+      "wikt/area"
+    ],
+    "목표": [
+      "амаду",
+      "wikt-native/Southern Altai",
+      {
+        "entry_language": "Southern Altai",
+        "form": "*um-",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "사각형": [
+      "тӱс толукту булуҥ",
+      "wikt/rectangle"
+    ],
+    "색": [
+      "ӧҥ",
+      "wikt-native/Southern Altai",
+      {
+        "entry_language": "Southern Altai",
+        "form": "*öŋ",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "설명": [
+      "Јартамалы",
+      "mw/listfiles_description"
+    ],
+    "성공": [
+      "једим",
+      "wikt/success"
+    ],
+    "셋째": [
+      "ӱчинчи",
+      "wikt/third"
+    ],
+    "소유자": [
+      "ээ",
+      "wikt/owner",
+      {
+        "entry_language": "Southern Altai",
+        "form": "*idi",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "수": [
+      "номер",
+      "plm/37301377/alt-000"
+    ],
+    "시간": [
+      "ӧй",
+      "plm/28534963/alt-000"
+    ],
+    "암호": [
+      "Јажыт сӧс",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Тил",
+      "mw/pagelang-language",
+      {
+        "entry_language_code": "alt",
+        "form": "*til",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "예제": [
+      "ӱлгӱ",
+      "wikt/example",
+      {
+        "entry_language": "Southern Altai",
+        "form": "*ülgǖ",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "오른쪽": [
+      "оҥ",
+      "wikt/right",
+      {
+        "entry_language_code": "alt",
+        "form": "*oŋ",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "왼쪽": [
+      "сол",
+      "wikt/left",
+      {
+        "entry_language_code": "alt",
+        "form": "*sōl",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "정보": [
+      "јетирӱ",
+      "plm/27901406/alt-000"
+    ],
+    "지우기": [
+      "Јоголтор",
+      "commonvoice/alt/pages/common.ftl#delete"
+    ],
+    "찾기": [
+      "Бедреер",
+      "commonvoice/alt/pages/common.ftl#searchbox-default-aria-label"
+    ],
+    "첫째": [
+      "биринчи",
+      "wikt/first"
+    ],
+    "초": [
+      "секунд",
+      "wikt/second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "Файлдыҥ ады",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "판번호": [
+      "Версиязы",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "бир",
+      "wikt/one",
+      {
+        "entry_language": "Southern Altai",
+        "form": "*bīr",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "한쌍": [
+      "кош",
+      "wikt/pair",
+      {
+        "entry_language_code": "alt",
+        "form": "*koĺ-",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "commonvoice/alt/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/alt/pages/contribute/common.ftl"
+    },
+    "wikt-native/Southern Altai/кат": {
+      "url": "https://en.wiktionary.org/wiki/%D0%BA%D0%B0%D1%82#Southern_Altai",
+      "language": "alt"
+    },
+    "wikt/symbol": {
+      "url": "https://en.wiktionary.org/wiki/symbol#English"
+    },
+    "wd/P2043": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2043.json",
+      "revision": 2581058780
+    },
+    "wikt-native/Southern Altai/эл": {
+      "url": "https://en.wiktionary.org/wiki/%D1%8D%D0%BB#Southern_Altai",
+      "language": "alt"
+    },
+    "wikt/width": {
+      "url": "https://en.wiktionary.org/wiki/width#English"
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wikt/height": {
+      "url": "https://en.wiktionary.org/wiki/height#English"
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "wikt-native/Southern Altai/сӧс": {
+      "url": "https://en.wiktionary.org/wiki/%D1%81%D3%A7%D1%81#Southern_Altai",
+      "language": "alt"
+    },
+    "commonvoice/alt/pages/common.ftl#close": {
+      "key": "close",
+      "english": "Close",
+      "korean": "닫기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/alt/pages/common.ftl"
+    },
+    "wikt/addition": {
+      "url": "https://en.wiktionary.org/wiki/addition#English"
+    },
+    "commonvoice/alt/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/alt/pages/common.ftl"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "wikt/area": {
+      "url": "https://en.wiktionary.org/wiki/area#English"
+    },
+    "wikt-native/Southern Altai/амаду": {
+      "url": "https://en.wiktionary.org/wiki/%D0%B0%D0%BC%D0%B0%D0%B4%D1%83#Southern_Altai",
+      "language": "alt"
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "wikt-native/Southern Altai/ӧҥ": {
+      "url": "https://en.wiktionary.org/wiki/%D3%A7%D2%A5#Southern_Altai",
+      "language": "alt"
+    },
+    "wikt/success": {
+      "url": "https://en.wiktionary.org/wiki/success#English"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "wikt/owner": {
+      "url": "https://en.wiktionary.org/wiki/owner#English"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt/example": {
+      "url": "https://en.wiktionary.org/wiki/example#English"
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/alt/pages/common.ftl#delete": {
+      "key": "delete",
+      "english": "Delete",
+      "korean": "삭제",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/alt/pages/common.ftl"
+    },
+    "commonvoice/alt/pages/common.ftl#searchbox-default-aria-label": {
+      "key": "searchbox-default-aria-label",
+      "english": "Search",
+      "korean": "검색",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/alt/pages/common.ftl"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_сӧс",
+      "subject_role": "단어",
+      "attestation": [
+        "сӧс",
+        "wikt-native/Southern Altai",
+        {
+          "entry_language": "Southern Altai",
+          "form": "*söŕ",
+          "language": "trk-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Southern Altai/сӧс": {
+          "url": "https://en.wiktionary.org/wiki/%D1%81%D3%A7%D1%81#Southern_Altai",
+          "language": "alt"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Тил",
+      "subject_role": "언어",
+      "attestation": [
+        "Тил",
+        "mw/pagelang-language",
+        {
+          "entry_language_code": "alt",
+          "form": "*til",
+          "language": "trk-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

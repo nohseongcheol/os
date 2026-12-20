@@ -15,10 +15,10 @@ from iş_stoly_görkez import 정확한값
 from ýerine_ýetir_buýruk import 기준
 
 
-def 창크기시험(너비, 높이, 결과경로):
+def 창크기시험(너비, beýiklik, 결과경로):
     with socket.socket() as 임시:
         임시.bind(('127.0.0.1', 0)); 접속번호 = 임시.getsockname()[1]
-    ölçegi_üýtget_SMS = '{}x{}'.format(너비, 높이)
+    ölçegi_üýtget_SMS = '{}x{}'.format(너비, beýiklik)
     Proses_baha = subprocess.Popen(['python3', str(기준/'Gurallar/ýerine_ýetir_buýruk.py'), '--desktop', '--network', '--port', '0',
         '--ftp-port', str(접속번호), '--resolution', ölçegi_üýtget_SMS], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
     saýlaýjy_a916db4e = selectors.DefaultSelector(); saýlaýjy_a916db4e.register(Proses_baha.stdout, selectors.EVENT_READ)
@@ -51,8 +51,8 @@ def 창크기시험(너비, 높이, 결과경로):
 
     def nokatlardan_ýygnalan_şekil_surat():
         # 비증분 요청의 모든 사각형을 합친다. 각 화소의 stride도 hakyky_maglumat 너비를 쓴다.
-        uzakdan_baha.sendall(struct.pack('>BBHHHH', 3, 0, 0, 0, 너비, 높이))
-        çyzgy_baha = Image.new('RGB', (너비, 높이)); ýaýla_baha = 0
+        uzakdan_baha.sendall(struct.pack('>BBHHHH', 3, 0, 0, 0, 너비, beýiklik))
+        çyzgy_baha = Image.new('RGB', (너비, beýiklik)); ýaýla_baha = 0
         while True:
             종류 = 정확한값(uzakdan_baha, 1)[0]
             if 종류 == 2: continue
@@ -66,19 +66,19 @@ def 창크기시험(너비, 높이, 결과경로):
                     assert 폭==0 and dowamlylyk_baha==0, 'remote cursor must be hidden'
                     görkeziji_gizlin[0]=True
                     continue
-                assert kodlaşdyrma_baha == 0 and 가로+폭 <= 너비 and 세로+dowamlylyk_baha <= 높이
+                assert kodlaşdyrma_baha == 0 and 가로+폭 <= 너비 and 세로+dowamlylyk_baha <= beýiklik
                 çyzgy_baha.paste(Image.frombytes('RGB', (폭, dowamlylyk_baha), 정확한값(uzakdan_baha, 폭*dowamlylyk_baha*4), 'raw', 'BGRX'), (가로, 세로))
                 ýaýla_baha += 폭*dowamlylyk_baha
             if ýaýla_baha:
-                assert ýaýla_baha == 너비*높이, ýaýla_baha
+                assert ýaýla_baha == 너비*beýiklik, ýaýla_baha
                 return çyzgy_baha
 
-    def derňe_pel(koordinata_baha, 색):
+    def derňe_pel(koordinata_baha, reňk):
         마감 = time.monotonic()+10
         while True:
             çyzgy_baha = nokatlardan_ýygnalan_şekil_surat()
-            if çyzgy_baha.getpixel(koordinata_baha) == 색: return çyzgy_baha
-            if time.monotonic() > 마감: raise AssertionError((koordinata_baha, çyzgy_baha.getpixel(koordinata_baha), 색))
+            if çyzgy_baha.getpixel(koordinata_baha) == reňk: return çyzgy_baha
+            if time.monotonic() > 마감: raise AssertionError((koordinata_baha, çyzgy_baha.getpixel(koordinata_baha), reňk))
 
     def ýükle_Faýllar(Ad, maglumat): geçir_baha.storbinary('STOR '+Ad, io.BytesIO(maglumat))
 
@@ -91,13 +91,13 @@ def 창크기시험(너비, 높이, 결과경로):
         assert 정확한값(uzakdan_baha, 12) == b'RFB 003.008\n'; uzakdan_baha.sendall(b'RFB 003.008\n')
         assert 1 in 정확한값(uzakdan_baha, 정확한값(uzakdan_baha, 1)[0]); uzakdan_baha.sendall(b'\x01')
         assert 정확한값(uzakdan_baha, 4) == b'\0'*4; uzakdan_baha.sendall(b'\x01')
-        초기 = 정확한값(uzakdan_baha, 24); assert struct.unpack('>HH', 초기[:4]) == (너비, 높이)
+        초기 = 정확한값(uzakdan_baha, 24); assert struct.unpack('>HH', 초기[:4]) == (너비, beýiklik)
         정확한값(uzakdan_baha, struct.unpack('>I', 초기[20:])[0])
         uzakdan_baha.sendall(b'\0\0\0\0'+struct.pack('>BBBBHHHBBB3x', 32, 24, 0, 1, 255, 255, 255, 16, 8, 0))
         uzakdan_baha.sendall(struct.pack('>BBHii', 2, 0, 2, 0, -239))
-        derňe_pel((너비-1, 높이-1), (24, 32, 48))
-        def 숨고르기(초=.25):
-            끝=time.monotonic()+초
+        derňe_pel((너비-1, beýiklik-1), (24, 32, 48))
+        def 숨고르기(sekunt=.25):
+            끝=time.monotonic()+sekunt
             while time.monotonic()<끝:
                 for waka,_ in saýlaýjy_a916db4e.select(.02):
                     maglumat=waka.fileobj.read(65536)
@@ -120,35 +120,35 @@ def 창크기시험(너비, 높이, 결과경로):
             흰점=(가-7 if 방향 in (1,4) else 가+7,세-7)
             derňe_pel(흰점,(255,255,255))
             가리키기(가,세,düwme)
-            끝가=max(0,min(너비-1,가+차이[0]));tamamla_Dik=max(0,min(높이-1,세+차이[1]))
+            끝가=max(0,min(너비-1,가+차이[0]));tamamla_Dik=max(0,min(beýiklik-1,세+차이[1]))
             가리키기(끝가,tamamla_Dik,düwme);가리키기(끝가,tamamla_Dik,0);숨고르기()
             if düwme==1:
                 왼,위,폭,dowamlylyk_baha=penjire;오른,아래=왼+폭,위+dowamlylyk_baha
                 if 방향 in (1,3):왼=max(0,min(오른-360,왼+끝가-가))
                 else:오른=max(왼+360,min(너비,오른+끝가-가))
                 if 방향<=2:위=max(34,min(아래-216,위+tamamla_Dik-세))
-                else:아래=max(위+216,min(높이,아래+tamamla_Dik-세))
+                else:아래=max(위+216,min(beýiklik,아래+tamamla_Dik-세))
                 penjire[:]=[왼,위,오른-왼,아래-위]
         barla_ölçegi_üýtget();assert görkeziji_gizlin[0]
-        ölçegi_üýtget_süýşür(4,(-100,-60),4);barla_ölçegi_üýtget() # 오른쪽 버튼은 크기를 바꾸지 않는다.
+        ölçegi_üýtget_süýşür(4,(-100,-60),4);barla_ölçegi_üýtget() # sag 버튼은 크기를 바꾸지 않는다.
         for 방향,차이 in ((4,(-120,-80)),(1,(24,16)),(2,(40,16)),(3,(24,32))):
             ölçegi_üýtget_süýşür(방향,차이);barla_ölçegi_üýtget()
         # 입력 중인 긴 한글 명령은 줄바꿈/가로 스크롤과 무관하게 그대로 실행된다.
         긴글='크기가 바뀌어도 입력한 한글 명령이 그대로 남습니다 '*3
         SMS_iber("echo '"+긴글+"'");숨고르기()
         ölçegi_üýtget_süýşür(4,(-1000,-1000));assert penjire[2:]==[360,216]
-        ölçegi_üýtget_süýşür(4,(너비,높이))
+        ölçegi_üýtget_süýşür(4,(너비,beýiklik))
         Bitir=SMS_iber('\n');기다리기(('\r\n'+긴글+'\r\n').encode(),Bitir);barla_ölçegi_üýtget()
         # vi가 redaktirle_baha 중에 화면 크기를 다시 읽고, 저장하지 않은 한글도 유지한다.
         gabyjak('ftpd start')
         geçir_baha=ftplib.FTP();geçir_baha.encoding='utf-8';geçir_baha.connect('127.0.0.1',접속번호,timeout=20);geçir_baha.login()
         기다리기(b'NORMAL',SMS_iber('vi /크기자료.txt\n'))
         기다리기(b'INSERT',SMS_iber('i미저장 한글 maglumat\n'));숨고르기()
-        ölçegi_üýtget_süýşür(4,(-너비,-높이))
+        ölçegi_üýtget_süýşür(4,(-너비,-beýiklik))
         # ANSI setir_baha 이동에 새 setir_baha 수가 나타나는지, 한 글자도 입력하지 않고 확인한다.
         assert ('\x1b[{};1H'.format((penjire[3]-56)//16)).encode() in hasaba_alyş_setir[-4096:]
         SMS_iber('작은 창에서도 이어 Ýaz\n');숨고르기()
-        ölçegi_üýtget_süýşür(4,(너비,높이))
+        ölçegi_üýtget_süýşür(4,(너비,beýiklik))
         SMS_iber('큰 창에서도 이어 Ýaz\n');숨고르기()
         bas_düwme(0xff1b);bas_düwme(0xff1b,False);숨고르기()
         기다리기(b'jkoros-native> ',SMS_iber(':wq\n'))
@@ -159,8 +159,8 @@ def 창크기시험(너비, 높이, 결과경로):
         Bitir=len(hasaba_alyş_setir);bas_baha(70,16);기다리기(b'TERMINAL FOCUS 2',Bitir)
         assert 'TERMINAL SIZE 68x19' in gabyjak('terminal size')
         Bitir=len(hasaba_alyş_setir);bas_baha(180,16);기다리기(b'TERMINAL FOCUS 1',Bitir);barla_ölçegi_üýtget()
-        ölçegi_üýtget_süýşür(4,(-너비,-높이));barla_ölçegi_üýtget().save(str(결과경로/(ölçegi_üýtget_SMS+'-small.png')))
-        # Ululyk üýtget_baha Yza_baha X 닫기도 새로운 오른쪽 가장자리를 사용한다.
+        ölçegi_üýtget_süýşür(4,(-너비,-beýiklik));barla_ölçegi_üýtget().save(str(결과경로/(ölçegi_üýtget_SMS+'-small.png')))
+        # Ululyk üýtget_baha Yza_baha X 닫기도 새로운 sag 가장자리를 사용한다.
         Bitir=len(hasaba_alyş_setir);bas_baha(penjire[0]+penjire[2]-20,penjire[1]+15);기다리기(b'TERMINAL FOCUS 2',Bitir)
         assert 'RESIZE CLOSED' in gabyjak('echo RESIZE CLOSED')
         print('PASS:',ölçegi_üýtget_SMS,'four corners, left drag, cursor, limits, live shell/vi, independent windows',flush=True)
@@ -178,8 +178,8 @@ def Bitir():
     결과경로=기준/'build/verification/resize';결과경로.mkdir(parents=True,exist_ok=True)
     hasaba_alyş_setir={'passed':False,'kernel_sha256':hashlib.sha256((기준/'build/kernel8.img').read_bytes()).hexdigest(),'resolutions':[]}
     try:
-        for 너비,높이 in ((640,480),(1920,1080)):
-            창크기시험(너비,높이,결과경로);hasaba_alyş_setir['resolutions'].append([너비,높이])
+        for 너비,beýiklik in ((640,480),(1920,1080)):
+            창크기시험(너비,beýiklik,결과경로);hasaba_alyş_setir['resolutions'].append([너비,beýiklik])
         hasaba_alyş_setir.update(passed=True,checks=['native diagonal cursor pixels and hidden RFB cursor','all four corners use left drag; right drag ignored',
             'minimum/maximum geometry and current text rows/columns','long Korean shell input and unsaved vi text preserved',
             'vi redraws during idle resize','per-window geometry and resized X close'])

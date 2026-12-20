@@ -207,14 +207,14 @@ public final class 체계호출 {
         return Izvrši_komanda(aktuelno_Proces, 실행파일, new String[0], new String[0]);
     }
 
-    public int Izvrši_komanda(Proces_VALUE aktuelno_Proces, byte[] 실행파일, String[] parametar_argument, String[] 환경) {
+    public int Izvrši_komanda(Proces_VALUE aktuelno_Proces, byte[] 실행파일, String[] parametar_argument, String[] Okruženje) {
         실행파일적재기.IMAGE IMAGE_VALUE;
         try {
             IMAGE_VALUE = rutina_za_punjenje.검사(실행파일);
         } catch (IllegalArgumentException greška) {
             return -8;
         }
-        if (parametar_argument == null || 환경 == null || parametar_argument.length > 16 || 환경.length > 16) {
+        if (parametar_argument == null || Okruženje == null || parametar_argument.length > 16 || Okruženje.length > 16) {
             return -7;
         }
         for (실행파일적재기.odeljak_VALUE odeljak_VALUE : IMAGE_VALUE.구역들()) {
@@ -237,7 +237,7 @@ public final class 체계호출 {
                 쪽관리.바이트쓰기(aktuelno_Proces.adresa_prostor(), odeljak_VALUE.adresa() + INDEX, VALUE);
             }
         }
-        aktuelno_Proces.실행문맥설정(IMAGE_VALUE.START_adresa(), parametar_argument, 환경);
+        aktuelno_Proces.실행문맥설정(IMAGE_VALUE.START_adresa(), parametar_argument, Okruženje);
         aktuelno_Proces.파일서술자().실행시닫기();
         return 0;
     }

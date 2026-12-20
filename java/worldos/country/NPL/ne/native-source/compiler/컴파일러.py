@@ -149,7 +149,7 @@ def कार्यान्वयन_गर्नुहोस्_आदेश(�
     해석기.add_argument('--configure-arg', action='append', default=[], help='공식 configure에 전달할 옵션; --configure-arg=--옵션 ढाँचा_मान')
     해석기.add_argument('--export', action='append', default=[], help='외부기호=वर्ग_मान.प्रकार्य_मान (निज 스택 ABI)')
     해석기.add_argument('--entry', help='예: 계산.चलाउनुहोस् (openjdk-build 이외 대상에서 필수)')
-    해석기.add_argument('-o', '--output', required=True, help='कार्यान्वयन_गर्नुहोस्_आदेश ELF/.o 출력; openjdk-build는 전용 बनाउनुहोस्_प्रणाली 디렉터리')
+    해석기.add_argument('-o', '--output', required=True, help='कार्यान्वयन_गर्नुहोस्_आदेश ELF/.o आगत; openjdk-build는 전용 बनाउनुहोस्_प्रणाली 디렉터리')
     해석기.add_argument('sources', nargs='+')
     인자 = 해석기.parse_args(तर्क)
     if 인자.target == 'openjdk-build':

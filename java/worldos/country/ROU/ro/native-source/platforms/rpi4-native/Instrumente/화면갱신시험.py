@@ -9,7 +9,7 @@ import subprocess
 Project_rădăcină = Path(__file__).resolve().parents[1]
 
 def Pornește():
-    sursă_Fișiere = ['시험/화면갱신.c', 'mașină/화면그림.c', 'mașină/Terminal.c', 'mașină/widget.c']
+    sursă_Fișiere = ['Teste/화면갱신.c', 'mașină/화면그림.c', 'mașină/Terminal.c', 'mașină/widget.c']
     검증원문들 = sursă_Fișiere + ['SURSĂ/화면합성.java', 'SURSĂ/Avizier.java', '../../compiler/자바도구/기계어미리번역.java']
     destinație_VALUE = Project_rădăcină/'build/verification/redraw'; destinație_VALUE.mkdir(parents=True, exist_ok=True)
     LOG_RECORD = {'passed': False, 'test_environment': 'host CPU, Java AOT framebuffer composition and native terminal/widgets with memory framebuffer',

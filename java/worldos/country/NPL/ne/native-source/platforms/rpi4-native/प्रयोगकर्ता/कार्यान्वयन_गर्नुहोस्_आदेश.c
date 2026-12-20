@@ -11,3 +11,5 @@ int प्रयोगकर्ता_सुरु(int 전달값) {
 }
 void *memset(void *लगत_राख्नुहोस्, int मान, size_t 항목수) { unsigned char *गन्तव्य_लगत = लगत_राख्नुहोस्; while (항목수--) *गन्तव्य_लगत++ = मान; return लगत_राख्नुहोस्; }
 void *memcpy(void *गन्तव्य_लगत, const void *स्ट्रिङ_लगत, size_t 항목수) { unsigned char *첫째값 = गन्तव्य_लगत; const unsigned char *둘째값 = स्ट्रिङ_लगत; while (항목수--) *첫째값++ = *둘째값++; return गन्तव्य_लगत; }
+
+extern __typeof__(प्रयोगकर्ता_सुरु) user_start __attribute__((alias("प्रयोगकर्ता_सुरु")));

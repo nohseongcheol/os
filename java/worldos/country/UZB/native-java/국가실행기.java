@@ -53,7 +53,7 @@ public final class 국가실행기 {
     }
     static String tasodifiy_ma_lumot_fayl(Path yo_l) throws Exception {
         MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); byte[] ma_lumotlar = new byte[1024 * 1024];
-        try (InputStream 입력 = Files.newInputStream(yo_l)) { for (int uzunlik_VALUE; (uzunlik_VALUE = 입력.read(ma_lumotlar)) >= 0;) 계산.update(ma_lumotlar,0,uzunlik_VALUE); }
+        try (InputStream Kiritish = Files.newInputStream(yo_l)) { for (int uzunlik_VALUE; (uzunlik_VALUE = Kiritish.read(ma_lumotlar)) >= 0;) 계산.update(ma_lumotlar,0,uzunlik_VALUE); }
         return tasodifiy_ma_lumot_SMS(계산.digest());
     }
     static String tasodifiy_ma_lumot_SMS(byte[] ma_lumotlar) {
@@ -76,7 +76,7 @@ public final class 국가실행기 {
     static void chiqarib_olmoq(Path Arxiv_VALUE, Path ko_chirish_joyi_VALUE) throws Exception {
         for (String Nomi : 명령출력(Arrays.asList("tar","-tzf",Arxiv_VALUE.toString())).split("\n")) 내부경로(ko_chirish_joyi_VALUE, Nomi);
         for (String satr : 명령출력(Arrays.asList("tar","-tvzf",Arxiv_VALUE.toString())).split("\n"))
-            if (!satr.isEmpty() && satr.charAt(0) != '-' && satr.charAt(0) != 'd') throw new IOException("외부 링크 또는 특수 파일을 포함한 의존성");
+            if (!satr.isEmpty() && satr.charAt(0) != '-' && satr.charAt(0) != 'd') throw new IOException("외부 링크 또는 Maxsus 파일을 포함한 의존성");
         Files.createDirectories(ko_chirish_joyi_VALUE);
         int holat_VALUE_e10195a1 = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",Arxiv_VALUE.toString(),"-C",ko_chirish_joyi_VALUE.toString()).inheritIO().start().waitFor();
         if (holat_VALUE_e10195a1 != 0) throw new IOException("의존성 Arxiv_VALUE nashr_Xotira to_xtab_qolish_VALUE");

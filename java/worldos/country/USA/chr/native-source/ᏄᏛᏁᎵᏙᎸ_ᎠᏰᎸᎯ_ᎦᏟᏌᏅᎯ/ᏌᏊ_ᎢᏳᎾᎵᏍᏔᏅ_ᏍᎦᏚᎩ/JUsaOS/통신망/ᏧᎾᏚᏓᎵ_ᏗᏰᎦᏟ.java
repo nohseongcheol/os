@@ -16,8 +16,8 @@ public final class ᏧᎾᏚᏓᎵ_ᏗᏰᎦᏟ {
     private final Map<Integer, 자료처리기> 사용자자료단위처리기 = new HashMap<Integer, 자료처리기>();
     private final Map<Integer, 자료처리기> 전송제어처리기 = new HashMap<Integer, 자료처리기>();
 
-    public void 이더넷등록(int 종류, 자료처리기 처리기) {
-        이더넷처리기.put(Integer.valueOf(종류 & 0xffff), 처리기);
+    public void 이더넷등록(int ᎢᏳᏍᏗ, 자료처리기 처리기) {
+        이더넷처리기.put(Integer.valueOf(ᎢᏳᏍᏗ & 0xffff), 처리기);
     }
 
     public void 상호통신망등록(int ᎢᏳᎵᏍᏔᏅᎢ_ᏧᎬᏩᎶᏗᏯ, 자료처리기 처리기) {
@@ -36,13 +36,13 @@ public final class ᏧᎾᏚᏓᎵ_ᏗᏰᎦᏟ {
         if (!통신망도구.이더넷틀인가(ᎦᏘᏅᏛᏙᏗ_ᏂᎬᎿᏅ_ᎠᏓᏎᎮᎯ)) {
             return false;
         }
-        int 종류 = 통신망도구.이더넷상위규약(ᎦᏘᏅᏛᏙᏗ_ᏂᎬᎿᏅ_ᎠᏓᏎᎮᎯ);
-        자료처리기 직접처리기 = 이더넷처리기.get(Integer.valueOf(종류));
+        int ᎢᏳᏍᏗ = 통신망도구.이더넷상위규약(ᎦᏘᏅᏛᏙᏗ_ᏂᎬᎿᏅ_ᎠᏓᏎᎮᎯ);
+        자료처리기 직접처리기 = 이더넷처리기.get(Integer.valueOf(ᎢᏳᏍᏗ));
         if (직접처리기 != null) {
             직접처리기.ᎢᏯᏛᏁᎵᏓᏍᏗ_ᏧᎬᏩᎶᏗᏯ_Ꭵ_ᎧᏁᏉᎢᏍᏙᏗ(ᎦᏘᏅᏛᏙᏗ_ᏂᎬᎿᏅ_ᎠᏓᏎᎮᎯ, 14, ᎦᏘᏅᏛᏙᏗ_ᏂᎬᎿᏅ_ᎠᏓᏎᎮᎯ.length - 14);
             return true;
         }
-        return 종류 == 0x0800 && 상호통신망받기(ᎦᏘᏅᏛᏙᏗ_ᏂᎬᎿᏅ_ᎠᏓᏎᎮᎯ, 14);
+        return ᎢᏳᏍᏗ == 0x0800 && 상호통신망받기(ᎦᏘᏅᏛᏙᏗ_ᏂᎬᎿᏅ_ᎠᏓᏎᎮᎯ, 14);
     }
 
     private boolean 상호통신망받기(byte[] ᎦᏟᏌᏅᎯ, int ᎠᎢᏎᏍᏗ) {

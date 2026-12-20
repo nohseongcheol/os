@@ -7,8 +7,8 @@ public final class biltegi_gailu_konexio {
         for (int INDIZE = 0; INDIZE < 4; INDIZE++) gailu_balio.입출력바이트읽기(0x3f6);
     }
     static int 준비기다리기(boolean 자료필요) {
-        int Exekutatu_2 = gailu_balio.밀리초();
-        while (gailu_balio.밀리초() - Exekutatu_2 < 500) {
+        int Exekutatu_2 = gailu_balio.milisegundo();
+        while (gailu_balio.milisegundo() - Exekutatu_2 < 500) {
             int Egoera_balio = gailu_balio.입출력바이트읽기(0x1f7);
             if (Egoera_balio == 0 || Egoera_balio == 255) return -19;
             if ((Egoera_balio & 128) == 0) {

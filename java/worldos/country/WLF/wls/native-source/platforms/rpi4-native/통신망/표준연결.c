@@ -5,15 +5,15 @@ void *memmove(void *목적자료, const void *문자열값, size_t 개수) { uns
 int strncmp(const char *첫째값, const char *둘째값, size_t 개수) { while (개수--) { unsigned char 가로좌표 = *첫째값++, 세로좌표 = *둘째값++; if (가로좌표 != 세로좌표) return (int)가로좌표-세로좌표; if (!가로좌표) return 0; } return 0; }
 /* lwIP only uses this for small decimal interface numbers. */
 long strtol(const char *문자열값, char **끝위치, int 바탕) {
-    const char *시작위치 = 문자열값; unsigned long 값 = 0; int 부호 = 1, 하나라도 = 0;
+    const char *시작위치 = 문자열값; unsigned long Ma_uhiga = 0; int 부호 = 1, 하나라도 = 0;
     while (*문자열값 == ' ' || (*문자열값 >= 9 && *문자열값 <= 13)) 문자열값++;
     if (*문자열값 == '-' || *문자열값 == '+') { if (*문자열값 == '-') 부호 = -1; 문자열값++; }
     if (바탕 == 0) 바탕 = 10;
     while (*문자열값 >= '0' && *문자열값 <= '9' && *문자열값 - '0' < 바탕) {
         unsigned 숫자 = *문자열값++ - '0'; 하나라도 = 1;
-        if (값 > (0x7ffffffffffffffful - 숫자) / (unsigned)바탕) 값 = 0x7ffffffffffffffful;
-        else 값 = 값 * 바탕 + 숫자;
+        if (Ma_uhiga > (0x7ffffffffffffffful - 숫자) / (unsigned)바탕) Ma_uhiga = 0x7ffffffffffffffful;
+        else Ma_uhiga = Ma_uhiga * 바탕 + 숫자;
     }
-    if (끝위치) *끝위치 = (char *)(하나라도 ? 문자열값 : 시작위치); return 부호 > 0 ? (long)값 : -(long)값;
+    if (끝위치) *끝위치 = (char *)(하나라도 ? 문자열값 : 시작위치); return 부호 > 0 ? (long)Ma_uhiga : -(long)Ma_uhiga;
 }
 int atoi(const char *문자열값) { return (int)strtol(문자열값, 0, 10); }

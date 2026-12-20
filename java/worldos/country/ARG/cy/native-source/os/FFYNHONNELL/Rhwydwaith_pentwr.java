@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** statig_VALUE IPv4/ARP/UDP. 최대 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
+/** statig_VALUE IPv4/ARP/UDP. uchafswm 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
 public final class Rhwydwaith_pentwr {
     static final int 내주소 = 0xc0a80064; /* ip.conf:IP */
     static final int Rhwydwaith_masgio = 0xffffff00; /* ip.conf:NETMASK */
@@ -140,9 +140,9 @@ public final class Rhwydwaith_pentwr {
         int Nesaf_eitem = (ADDRESS & Rhwydwaith_masgio) == (내주소 & Rhwydwaith_masgio) ? ADDRESS : adwy_VALUE;
         if (Nesaf_eitem == 찾은주소) return 0;
         찾을주소 = Nesaf_eitem;
-        int Gweithredu_2 = dyfais_VALUE.밀리초(), Nesaf_cais_HTTP = Gweithredu_2;
-        while (dyfais_VALUE.밀리초() - Gweithredu_2 < 1000) {
-            if (dyfais_VALUE.밀리초() - Nesaf_cais_HTTP >= 0) { cais_HTTP_ADDRESS(Nesaf_eitem); Nesaf_cais_HTTP += 300; }
+        int Gweithredu_2 = dyfais_VALUE.milieiliad(), Nesaf_cais_HTTP = Gweithredu_2;
+        while (dyfais_VALUE.milieiliad() - Gweithredu_2 < 1000) {
+            if (dyfais_VALUE.milieiliad() - Nesaf_cais_HTTP >= 0) { cais_HTTP_ADDRESS(Nesaf_eitem); Nesaf_cais_HTTP += 300; }
             dilysu();
             if (찾은주소 == Nesaf_eitem) return 0;
             dyfais_VALUE.잠시양보();
@@ -170,10 +170,10 @@ public final class Rhwydwaith_pentwr {
         mesur = Rhwydwaith_gyrrwr.anfon(출력틀, hyd_VALUE + 42);
         return mesur < 0 ? mesur : hyd_VALUE;
     }
-    static int 받기(int dolen_VALUE, int[] data, int 용량, int 제한) {
+    static int 받기(int dolen_VALUE, int[] data, int 용량, int Terfyn) {
         int slot_cofnod = INDEX(dolen_VALUE);
         if (slot_cofnod < 0) return -9;
-        int Gweithredu_2 = dyfais_VALUE.밀리초();
+        int Gweithredu_2 = dyfais_VALUE.milieiliad();
         while (true) {
             dilysu();
             int hyd_VALUE = RECEIVED_hyd[slot_cofnod];
@@ -183,8 +183,8 @@ public final class Rhwydwaith_pentwr {
                 for (int INDEX = 0; INDEX < hyd_VALUE; INDEX++) data[INDEX] = RECEIVED_data[slot_cofnod * 1024 + INDEX];
                 return hyd_VALUE;
             }
-            if (제한 == 0) return -11;
-            if (dyfais_VALUE.밀리초() - Gweithredu_2 >= 제한) return -110;
+            if (Terfyn == 0) return -11;
+            if (dyfais_VALUE.milieiliad() - Gweithredu_2 >= Terfyn) return -110;
             dyfais_VALUE.잠시양보();
         }
     }

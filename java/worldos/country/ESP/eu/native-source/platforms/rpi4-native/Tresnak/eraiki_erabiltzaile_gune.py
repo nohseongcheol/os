@@ -29,12 +29,12 @@ def sortu_erabiltzaile_gune(erro_bide_izen, biltegi_bide_izen, 시언어번역�
         exekutatu_komando([연결편집기, '-T', 원본자료 / 'lotu_diseinu.ld', '-z', 'max-page-size=4096', '-o', 출력결과 / (Izena + '.elf'),
              출력결과 / 'start.o', 출력결과 / 'runtime.o', 출력결과 / (Izena + '.o'), eraiki_bide_izen / 'libposix-kor-user.a'])
     자바라이브러리만들기(erro_bide_izen, exekutatu_komando)
-    # 기존 자체 Java 컴파일러/JVM을 별도의 EL0 ELF로 재사용한다.
+    # 기존 자체 Java Konpilatzailea/JVM을 별도의 EL0 ELF로 재사용한다.
     with tempfile.TemporaryDirectory(prefix='java-tools-', dir=str(eraiki_bide_izen)) as 작업경로:
         Gela_bide_izen = Path(작업경로)
         exekutatu_komando(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', Gela_bide_izen, '-sourcepath', Gela_bide_izen, '-d', Gela_bide_izen] +
-            [datuak_kargu for datuak_kargu in sorted((biltegi_bide_izen / 'os/erabiltzaile/자바').glob('*.java')) if datuak_kargu.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [datuak_kargu for datuak_kargu in sorted((biltegi_bide_izen / 'os/erabiltzaile/Java').glob('*.java')) if datuak_kargu.name != '자바가상기계.java'] + sorted((원본자료 / 'Java').glob('*.java')))
         exekutatu_komando(['sh', biltegi_bide_izen / 'compiler/미리번역.sh', '--entry', 'tresna_sarrera.Exekutatu_2',
              '--profile', 'user', '--heap-words', '1048576', '-o', 출력결과 / 'java-tools.c'] + sorted(Gela_bide_izen.glob('*.class')))
     압축해제경로 = erro_bide_izen / 'vendor/uzlib'

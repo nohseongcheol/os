@@ -7,7 +7,7 @@ from Udfør_kommando import To_do_rod,Kommando
 def Kør_2():
     destination_VÆRDI_placere=To_do_rod/'build/verification/swing';destination_VÆRDI_placere.mkdir(parents=True,exist_ok=True)
     Hold_sti=To_do_rod/'build/verification/new-java';Hold_sti.mkdir(parents=True,exist_ok=True)
-    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(To_do_rod/'dist/jkoros-native-korean.jar'),'-d',str(Hold_sti),str(To_do_rod/'시험/자바/Swing_test.java'),str(To_do_rod/'시험/자바/한글창시험.java')])
+    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(To_do_rod/'dist/jkoros-native-korean.jar'),'-d',str(Hold_sti),str(To_do_rod/'시험/Java/Swing_test.java'),str(To_do_rod/'시험/Java/한글창시험.java')])
     validering_rapport={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((To_do_rod/'build/kernel8.img').read_bytes()).hexdigest()};LOG_post=bytearray()
     with tempfile.TemporaryDirectory(prefix='native-windows-') as 작업경로:
         모의제어접속=Path(작업경로)/'qmp.sock'

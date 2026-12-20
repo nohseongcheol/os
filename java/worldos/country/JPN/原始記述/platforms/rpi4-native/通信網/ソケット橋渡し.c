@@ -73,3 +73,24 @@ int32_t Java流ポート(int32_t ファイル取扱い){int 項目個数=外部�
 int32_t Java流通信相手(int32_t ファイル取扱い){int 項目個数=外部番号(ファイル取扱い);return 項目個数<0?Java折返し流通信相手(ファイル取扱い):(int32_t)通信相手ポート番号(項目個数);}
 int32_t Java流番地(int32_t ファイル取扱い){return 外部番号(ファイル取扱い)<0?0x7f000001:二重待受器[ファイル取扱い-32]?0:通信網状態読取(0,0);}
 int32_t Java流閉鎖(int32_t ファイル取扱い){int 項目個数=外部番号(ファイル取扱い);if(項目個数>=0){通信網閉鎖(項目個数);外部[ファイル取扱い-32]=0;}if(ファイル取扱い>=40&&ファイル取扱い<56)任意番地[ファイル取扱い-32]=二重待受器[ファイル取扱い-32]=0;return Java折返し流閉鎖(ファイル取扱い);}
+
+extern __typeof__(Java流ポート) jstream_port __attribute__((alias("Java流ポート")));
+extern __typeof__(Java流作成) jstream_create __attribute__((alias("Java流作成")));
+extern __typeof__(Java流受理) jstream_accept __attribute__((alias("Java流受理")));
+extern __typeof__(Java流接続) jstream_connect __attribute__((alias("Java流接続")));
+extern __typeof__(Java流接続待機) jstream_listen __attribute__((alias("Java流接続待機")));
+extern __typeof__(Java流書込) jstream_write __attribute__((alias("Java流書込")));
+extern __typeof__(Java流番地) jstream_address __attribute__((alias("Java流番地")));
+extern __typeof__(Java流結合) jstream_bind __attribute__((alias("Java流結合")));
+extern __typeof__(Java流読取) jstream_read __attribute__((alias("Java流読取")));
+extern __typeof__(Java流通信相手) jstream_peer __attribute__((alias("Java流通信相手")));
+extern __typeof__(Java流閉鎖) jstream_close __attribute__((alias("Java流閉鎖")));
+extern __typeof__(Java通信網ソケット) jnet_socket __attribute__((alias("Java通信網ソケット")));
+extern __typeof__(Java通信網ポート) jnet_port __attribute__((alias("Java通信網ポート")));
+extern __typeof__(Java通信網受信処理) jnet_recv __attribute__((alias("Java通信網受信処理")));
+extern __typeof__(Java通信網番地) jnet_address __attribute__((alias("Java通信網番地")));
+extern __typeof__(Java通信網結合) jnet_bind __attribute__((alias("Java通信網結合")));
+extern __typeof__(Java通信網送信) jnet_send __attribute__((alias("Java通信網送信")));
+extern __typeof__(Java通信網通信相手) jnet_peer __attribute__((alias("Java通信網通信相手")));
+extern __typeof__(Java通信網遠隔) jnet_remote __attribute__((alias("Java通信網遠隔")));
+extern __typeof__(Java通信網閉鎖) jnet_close __attribute__((alias("Java通信網閉鎖")));

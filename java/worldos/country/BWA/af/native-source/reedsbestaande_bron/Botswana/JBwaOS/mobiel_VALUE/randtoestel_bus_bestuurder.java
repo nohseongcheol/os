@@ -37,9 +37,9 @@ public final class randtoestel_bus_bestuurder {
     }
 
     public mobiel_VALUE FIND_inskrywing(int handelaar_waarde, int mobiel_waarde) {
-        for (mobiel_VALUE 후보 : Toestelle_Lys) {
-            if (후보.handelaar_waarde == handelaar_waarde && 후보.mobiel_waarde == mobiel_waarde) {
-                return 후보;
+        for (mobiel_VALUE kandidaat : Toestelle_Lys) {
+            if (kandidaat.handelaar_waarde == handelaar_waarde && kandidaat.mobiel_waarde == mobiel_waarde) {
+                return kandidaat;
             }
         }
         return null;

@@ -59,14 +59,14 @@ def اجرا_2():
             도우미 = Path(임시)/'askpass'
             도우미.write_text('#!/usr/bin/python3\nimport os\nprint(os.environ["JKOROS_TEST_PASSWORD"])\n')
             도우미.chmod(0o700)
-            환경 = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
+            محیط = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
             def ایمن_واسط(رمز_عبور_مقدار, دستورالعمل_مقدار, 추가=()):
-                환경['JKOROS_TEST_PASSWORD']=رمز_عبور_مقدار
+                محیط['JKOROS_TEST_PASSWORD']=رمز_عبور_مقدار
                 نشانوندها=['ssh','-v']+list(추가)+['-p',str(واسط_تبدیل),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
                     '-o','ConnectTimeout=20','user@127.0.0.5',دستورالعمل_مقدار]
                 سنجش=subprocess.run(نشانوندها,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
-                                    env=환경,start_new_session=True,timeout=50)
+                                    env=محیط,start_new_session=True,timeout=50)
                 return سنجش
             سنجش=ایمن_واسط('!' + تنظیمات['ssh_password'], 'echo SHOULD_NOT_RUN')
             (خروجی/'ssh-rejected.log').write_bytes(سنجش.stderr)
@@ -98,7 +98,7 @@ def اجرا_2():
             time.sleep(.3)
             대화인수=['ssh','-tt','-p',str(واسط_تبدیل),'-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                 '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1','user@127.0.0.5']
-            محاوره_ای_جلسه=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=환경,start_new_session=True,bufsize=0)
+            محاوره_ای_جلسه=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=محیط,start_new_session=True,bufsize=0)
             대화기록=bytearray();مورد_انتخابی_مقدار=selectors.DefaultSelector();مورد_انتخابی_مقدار.register(محاوره_ای_جلسه.stdout,selectors.EVENT_READ)
             def 대화읽기(نمایش_مقدار):
                 마감=time.monotonic()+30
@@ -139,22 +139,22 @@ def اجرا_2():
             گزارش_مقدار['checks'].append('VNC incorrect password rejected')
             اتصال,وضعیت_مقدار=화면인증(تنظیمات['vnc_password']);assert وضعیت_مقدار==0
             with اتصال:
-                اتصال.sendall(b'\x01');초기=정확히(اتصال,24);너비,높이=struct.unpack('!HH',초기[:4]);نام=정확히(اتصال,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==نام
-                def 화면(증분=0):
-                    اتصال.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(اتصال,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    نقاشی_مقدار=bytearray(너비*높이*4)
+                اتصال.sendall(b'\x01');초기=정확히(اتصال,24);عرض,بلندی=struct.unpack('!HH',초기[:4]);نام=정확히(اتصال,struct.unpack('!I',초기[20:24])[0])
+                assert (عرض,بلندی)==(640,480) and b'jkoros native'==نام
+                def اکران(증분=0):
+                    اتصال.sendall(struct.pack('!BBHHHH',3,증분,0,0,عرض,بلندی));머리=정확히(اتصال,4);수=struct.unpack('!H',머리[2:])[0];합계=0
+                    نقاشی_مقدار=bytearray(عرض*بلندی*4)
                     for _ in range(수):
-                        مختصات_x,دکمه_Y_مختصات,영역너비,영역높이,روش_حالت=struct.unpack('!HHHHi',정확히(اتصال,12));assert روش_حالت==0 and مختصات_x+영역너비<=너비 and دکمه_Y_مختصات+영역높이<=높이
+                        مختصات_x,دکمه_Y_مختصات,영역너비,영역높이,روش_حالت=struct.unpack('!HHHHi',정확히(اتصال,12));assert روش_حالت==0 and مختصات_x+영역너비<=عرض and دکمه_Y_مختصات+영역높이<=بلندی
                         پیکسل=정확히(اتصال,영역너비*영역높이*4);합계+=len(پیکسل)
-                        for خط in range(영역높이):نقاشی_مقدار[((دکمه_Y_مختصات+خط)*너비+مختصات_x)*4:((دکمه_Y_مختصات+خط)*너비+مختصات_x+영역너비)*4]=پیکسل[خط*영역너비*4:(خط+1)*영역너비*4]
+                        for خط in range(영역높이):نقاشی_مقدار[((دکمه_Y_مختصات+خط)*عرض+مختصات_x)*4:((دکمه_Y_مختصات+خط)*عرض+مختصات_x+영역너비)*4]=پیکسل[خط*영역너비*4:(خط+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(نقاشی_مقدار),'raw','BGRX').save(str(خروجی/'native-vnc.png'))
+                        Image.frombytes('RGB',(عرض,بلندی),bytes(نقاشی_مقدار),'raw','BGRX').save(str(خروجی/'native-vnc.png'))
                     return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                수,합계=اکران();assert 수>0 and 합계==عرض*بلندی*4
                 گزارش_مقدار['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                수,합계=اکران(1);assert 합계<عرض*بلندی*4
                 گزارش_مقدار['checks'].append('RFB incremental update')
                 처음=len(واقعه_نگار_ردیف)
                 for نویسه_مقدار in 'echo VNC_NATIVE_PASS\r':
@@ -162,12 +162,12 @@ def اجرا_2():
                     اتصال.sendall(struct.pack('!BBHI',4,1,0,نماد));اتصال.sendall(struct.pack('!BBHI',4,0,0,نماد))
                 منتظر_ماندن_وضعیت(b'VNC_NATIVE_PASS',처음)
                 گزارش_مقدار['checks'].append('Authenticated VNC keyboard executes guest shell command')
-                def 글쇠(نماد,فشار_دادن_مقدار=1):اتصال.sendall(struct.pack('!BBHI',4,فشار_دادن_مقدار,0,نماد))
+                def کِلید(نماد,فشار_دادن_مقدار=1):اتصال.sendall(struct.pack('!BBHI',4,فشار_دادن_مقدار,0,نماد))
                 처음=len(واقعه_نگار_ردیف)
-                for نویسه_مقدار in 'echo ':글쇠(ord(نویسه_مقدار))
-                글쇠(0xffc6)
-                for نویسه_مقدار in 'gksrmf':글쇠(ord(نویسه_مقدار))
-                글쇠(0xffc6);글쇠(0xff0d)
+                for نویسه_مقدار in 'echo ':کِلید(ord(نویسه_مقدار))
+                کِلید(0xffc6)
+                for نویسه_مقدار in 'gksrmf':کِلید(ord(نویسه_مقدار))
+                کِلید(0xffc6);کِلید(0xff0d)
                 منتظر_ماندن_وضعیت('\r\n한글\r\n'.encode(),처음)
                 گزارش_مقدار['checks'].append('Native VNC F9 two-set Hangul composition')
                 اتصال.sendall(struct.pack('!BBHH',5,0,120,100))

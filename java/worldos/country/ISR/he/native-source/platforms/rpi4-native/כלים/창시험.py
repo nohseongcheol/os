@@ -34,7 +34,7 @@ def הפעלה():
             기다리기(b'jkoros-native> ',0)
             מעטפת('terminal');נקודת_אחיזה_אירוע(.3)
             מעטפת('mkdir first; cd first; export NAME=one')
-            שלח('vi 첫째.py\n'.encode(),b'NORMAL')
+            שלח('vi רִאשׁוֹן.py\n'.encode(),b'NORMAL')
             שלח('i값 = 21\nprint(ערך * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             סיים_שיחה_היסט=time.monotonic()+3
@@ -42,22 +42,22 @@ def הפעלה():
             שלח(קיצור_דרך_ערך(1),b'TERMINAL FOCUS 2');נקודת_אחיזה_אירוע(.2)
             assert b'/\r\n' in מעטפת('pwd')
             מעטפת('export NAME=two')
-            שלח('vi 둘째.txt\n'.encode(),b'NORMAL')
+            שלח('vi שני.txt\n'.encode(),b'NORMAL')
             שלח('i두 번째 חלון\n'.encode(),b'INSERT')
             שלח(לחץ_מקש(180,12),b'TERMINAL FOCUS 1');נקודת_אחיזה_אירוע(.2)
             פקודה_מצב();שלח(b':wq\r')
             assert b'one:/first' in מעטפת('echo "$NAME:$PWD"')
-            assert 'ערך = 21\r\nprint(ערך * 2)'.encode() in מעטפת('cat 첫째.py')
-            תוצאה=מעטפת('python 첫째.py');assert b'42\r\n' in תוצאה,תוצאה
+            assert 'ערך = 21\r\nprint(ערך * 2)'.encode() in מעטפת('cat רִאשׁוֹן.py')
+            תוצאה=מעטפת('python רִאשׁוֹן.py');assert b'42\r\n' in תוצאה,תוצאה
             # Close the first shell with its actual title-bar X; second editor resumes.
             שלח(לחץ_מקש(560,63),b'TERMINAL FOCUS 2');נקודת_אחיזה_אירוע(.2)
             פקודה_מצב();שלח(b':wq\r')
             assert b'two:/' in מעטפת('echo "$NAME:$PWD"')
-            assert '두 번째 חלון'.encode() in מעטפת('cat 둘째.txt')
+            assert '두 번째 חלון'.encode() in מעטפת('cat שני.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            שלח('vi 둘째.txt\n'.encode(),b'NORMAL');שלח(b'xu',b'NORMAL')
+            שלח('vi שני.txt\n'.encode(),b'NORMAL');שלח(b'xu',b'NORMAL')
             שלח(b'iX',b'INSERT');פקודה_מצב();שלח(b':q\r',b'Unsaved')
-            שלח(b':q!\r');assert '두 번째 חלון'.encode() in מעטפת('cat 둘째.txt')
+            שלח(b':q!\r');assert '두 번째 חלון'.encode() in מעטפת('cat שני.txt')
             שלח(קיצור_דרך_ערך(1),b'TERMINAL FOCUS 1');נקודת_אחיזה_אירוע(.2)
             שלח(קיצור_דרך_ערך(1),b'TERMINAL FOCUS 3');נקודת_אחיזה_אירוע(.2)
             שלח(קיצור_דרך_ערך(1),b'TERMINAL FOCUS 4');נקודת_אחיזה_אירוע(.2)

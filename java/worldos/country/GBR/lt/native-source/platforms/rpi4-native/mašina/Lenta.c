@@ -16,8 +16,18 @@ static volatile uint32_t pašto_dėžutė_duomenys[64] __attribute__((aligned(16
 static unsigned 화면준비됨;
 static uint32_t 팔기억킬로바이트;
 
-void *memset(void *duomenys_padėtis, int simbolio_kodas, size_t prekė_COUNT) { unsigned char *toliau_OFFSET = duomenys_padėtis; while (prekė_COUNT--) *toliau_OFFSET++ = simbolio_kodas; return duomenys_padėtis; }
-void *memcpy(void *vieta_duomenys, const void *eilutė_duomenys, size_t prekė_COUNT) { unsigned char *첫째값 = vieta_duomenys; const unsigned char *SECOND_VALUE = eilutė_duomenys; while (prekė_COUNT--) *첫째값++ = *SECOND_VALUE++; return vieta_duomenys; }
+void *užpildytiAtmintiesBaitus(void *paskirtiesAdresas, int užpildoReikšmė, size_t baitųSkaičius) {
+    for (size_t baitoIndeksas = 0; baitoIndeksas < baitųSkaičius; ++baitoIndeksas) {
+        ((unsigned char *)paskirtiesAdresas)[baitoIndeksas] = (unsigned char)užpildoReikšmė;
+    }
+    return paskirtiesAdresas;
+}
+void *kopijuotiAtmintiesBaitus(void *paskirtiesAdresas, const void *šaltinioAdresas, size_t baitųSkaičius) {
+    for (size_t baitoIndeksas = 0; baitoIndeksas < baitųSkaičius; ++baitoIndeksas) {
+        ((unsigned char *)paskirtiesAdresas)[baitoIndeksas] = ((const unsigned char *)šaltinioAdresas)[baitoIndeksas];
+    }
+    return paskirtiesAdresas;
+}
 
 static int pašto_dėžutė(void) {
     uint32_t užklausa = (uint32_t)(uintptr_t)pašto_dėžutė_duomenys | 8;
@@ -66,7 +76,7 @@ mašina_Word 보드원시글자읽기(void) {
     return VALUE & 255;
 }
 mašina_Word 보드글자읽기(void) {
-    network_poll();
+    통신망살피기();
     static unsigned 꾸러미안쪽,사용량; static unsigned char paketas_duomenys[6];
     if(Terminalas_laukiama())return (uint32_t)-4096;
     if(srautai){int32_t simbolio_kodas=자바셸입력();if(simbolio_kodas!=-3)return (uint32_t)simbolio_kodas;}
@@ -88,8 +98,8 @@ mašina_Word Lenta_Stok(mašina_Word Būsena_VALUE) {
     직렬글출력("\r\nHALTED "); 직렬열여섯진출력(Būsena_VALUE); 직렬글출력("\r\n");
     for (;;) __asm__ volatile("wfe");
 }
-void 커널중단(const char *까닭) __attribute__((noreturn));
-void 커널중단(const char *까닭) { 직렬글출력("\r\nPANIC: "); 직렬글출력(까닭); Lenta_Stok(1); __builtin_unreachable(); }
+void 커널중단(const char *priežastis) __attribute__((noreturn));
+void 커널중단(const char *priežastis) { 직렬글출력("\r\nPANIC: "); 직렬글출력(priežastis); Lenta_Stok(1); __builtin_unreachable(); }
 void Lenta_išimtis(mašina_Word išimtis_Būsena, mašina_Word komanda_padėtis, mašina_Word neleistinas_ADDRESS) {
     직렬글출력("\r\nEXCEPTION ESR="); 직렬열여섯진출력(išimtis_Būsena);
     직렬글출력(" PC="); 직렬열여섯진출력(komanda_padėtis); 직렬글출력(" FAR="); 직렬열여섯진출력(neleistinas_ADDRESS);
@@ -118,11 +128,11 @@ void 보드준비(void) {
     pašto_dėžutė_duomenys[0] = 36; pašto_dėžutė_duomenys[1] = 0; pašto_dėžutė_duomenys[2] = 0x38002; pašto_dėžutė_duomenys[3] = 12;
     pašto_dėžutė_duomenys[4] = 0; pašto_dėžutė_duomenys[5] = 2; pašto_dėžutė_duomenys[6] = 48000000; pašto_dėžutė_duomenys[7] = 0; pašto_dėžutė_duomenys[8] = 0;
     int 시계정상 = pašto_dėžutė();
-    uint32_t 속도 = 시계정상 && pašto_dėžutė_duomenys[6] >= 1843200 ? pašto_dėžutė_duomenys[6] : 48000000;
+    uint32_t greitis = 시계정상 && pašto_dėžutė_duomenys[6] >= 1843200 ? pašto_dėžutė_duomenys[6] : 48000000;
     pašto_dėžutė_duomenys[0]=32; pašto_dėžutė_duomenys[1]=0; pašto_dėžutė_duomenys[2]=0x10005; pašto_dėžutė_duomenys[3]=8; pašto_dėžutė_duomenys[4]=0;
     pašto_dėžutė_duomenys[5]=pašto_dėžutė_duomenys[6]=pašto_dėžutė_duomenys[7]=0;
     if (pašto_dėžutė() && pašto_dėžutė_duomenys[4]==0x80000008u) 팔기억킬로바이트=pašto_dėžutė_duomenys[6]/1024;
-    uint32_t 육십사배나눔수 = (uint32_t)(((uint64_t)속도 * 4 + 57600) / 115200);
+    uint32_t 육십사배나눔수 = (uint32_t)(((uint64_t)greitis * 4 + 57600) / 115200);
     mašina_registras(직렬장치 + 0x44) = 0x7ff;
     mašina_registras(직렬장치 + 0x24) = 육십사배나눔수 / 64;
     mašina_registras(직렬장치 + 0x28) = 육십사배나눔수 % 64;
@@ -132,15 +142,15 @@ void 보드준비(void) {
     기억장벽();
     직렬글출력("JKOROS AARCH64 BARE METAL\r\n");
     사용자체계준비();
-    network_init();
+    Parengti_tinklas();
 }
-mašina_Word Lenta_FTP(mašina_Word Veiksmas) { return (uint32_t)ftp_control((int)Veiksmas); }
+mašina_Word Lenta_FTP(mašina_Word Veiksmas) { return (uint32_t)failo_perdavimas_valdymas((int)Veiksmas); }
 mašina_Word Lenta_tinklas_būsena(mašina_Word įrašas_VALUE, mašina_Word INDEX) { return 망상태읽기(įrašas_VALUE, INDEX); }
 mašina_Word Lenta_tinklas_Parametrai(mašina_Word Veiksmas, mašina_Word ADDRESS, mašina_Word šablonas_VALUE, mašina_Word šliuzas_VALUE) { return (uint32_t)konfigūruoti_tinklas(Veiksmas, ADDRESS, šablonas_VALUE, šliuzas_VALUE); }
 mašina_Word Lenta_siųsti_atsakas(mašina_Word ADDRESS, mašina_Word tvarka_VALUE) { return (uint32_t)응답시험시작(ADDRESS, tvarka_VALUE); }
 mašina_Word 보드응답읽기(mašina_Word įrašas_VALUE) { return (uint32_t)응답시험읽기(įrašas_VALUE); }
 mašina_Word 보드전원끄기(void) {
-    ftp_control(0);
+    failo_perdavimas_valdymas(0);
     for (unsigned INDEX=0; INDEX<32; INDEX++) Uždaryti_tinklas(INDEX);
     for (unsigned INDEX=0; INDEX<4; INDEX++) Lenta_vartotojo_valdiklis(32+INDEX);
     __asm__ volatile("msr daifset, #15; dsb sy" ::: "memory");
@@ -177,7 +187,7 @@ mašina_Word 보드화면기억공간(void) {
         0
     };
     for (size_t 순번 = 0; 순번 < sizeof(užklausa)/4; 순번++) pašto_dėžutė_duomenys[순번] = užklausa[순번];
-    // 위 메시지의 faktinis_duomenys 길이를 naudoti_VALUE: 태그 sujungti_įrašas 시 길이 불일치를 방지한다.
+    // Viršuje 메시지의 faktinis_duomenys 길이를 naudoti_VALUE: 태그 sujungti_įrašas 시 ilgis 불일치를 방지한다.
     pašto_dėžutė_duomenys[0] = sizeof(užklausa);
     if (!pašto_dėžutė()) return 0;
     const unsigned 응답들[] = {4, 9, 14, 18, 22, 27, 32};
@@ -207,7 +217,7 @@ static int dabartinis_užduotis;
 extern void konteksto_jungiklis(작업문맥 *, 작업문맥 *);
 extern void 자바작업(int32_t);
 mašina_Word Lenta_YIELD(void) {
-    network_poll();
+    통신망살피기();
     int 이전 = dabartinis_užduotis, toliau_prekė = (이전 + 1) % 3;
     while (toliau_prekė != 이전 && !informacinės_technologijos_Bėgimas[toliau_prekė]) toliau_prekė = (toliau_prekė + 1) % 3;
     if (toliau_prekė != 이전) {
@@ -227,7 +237,7 @@ static void užduotis_perkrovimas(void) {
 }
 mašina_Word Lenta_užduotis_kurti(mašina_Word identifikatorius_VALUE) {
     if (identifikatorius_VALUE < 1 || identifikatorius_VALUE > 2 || informacinės_technologijos_Bėgimas[identifikatorius_VALUE]) return (uint32_t)-1;
-    memset(&작업문맥들[identifikatorius_VALUE], 0, sizeof(작업문맥));
+    užpildytiAtmintiesBaitus(&작업문맥들[identifikatorius_VALUE], 0, sizeof(작업문맥));
     *(uint64_t *)쌓임공간들[identifikatorius_VALUE - 1] = 0x6b6f726f7373746bull;
     작업문맥들[identifikatorius_VALUE].저장값[11] = (uintptr_t)užduotis_perkrovimas;
     작업문맥들[identifikatorius_VALUE].저장값[12] = (uintptr_t)(쌓임공간들[identifikatorius_VALUE - 1] + sizeof(쌓임공간들[0]));
@@ -248,3 +258,22 @@ mašina_Word Lenta_užklausa_sistema(mašina_Word įrašas_VALUE, mašina_Word I
     return 0;
 }
 int *pk_errno_location(void) { static int 오류들[3]; return &오류들[dabartinis_užduotis]; }
+
+extern __typeof__(Lenta_FTP) board_ftp __attribute__((alias("Lenta_FTP")));
+extern __typeof__(Lenta_Stok) board_stop __attribute__((alias("Lenta_Stok")));
+extern __typeof__(Lenta_YIELD) board_yield __attribute__((alias("Lenta_YIELD")));
+extern __typeof__(Lenta_išimtis) board_exception __attribute__((alias("Lenta_išimtis")));
+extern __typeof__(Lenta_kanalas) board_channel __attribute__((alias("Lenta_kanalas")));
+extern __typeof__(Lenta_srautai) board_streams __attribute__((alias("Lenta_srautai")));
+extern __typeof__(Lenta_užduotis_Būsena) board_task_state __attribute__((alias("Lenta_užduotis_Būsena")));
+extern __typeof__(Lenta_užduotis_kurti) board_task_create __attribute__((alias("Lenta_užduotis_kurti")));
+extern __typeof__(보드글자쓰기) board_putc __attribute__((alias("보드글자쓰기")));
+extern __typeof__(보드글자읽기) board_getc __attribute__((alias("보드글자읽기")));
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));
+extern __typeof__(보드예외수준) board_el __attribute__((alias("보드예외수준")));
+extern __typeof__(보드원시글자읽기) board_raw_getc __attribute__((alias("보드원시글자읽기")));
+extern __typeof__(보드준비) board_init __attribute__((alias("보드준비")));
+extern __typeof__(보드화면기억공간) board_framebuffer __attribute__((alias("보드화면기억공간")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));
+extern __typeof__(užpildytiAtmintiesBaitus) memset __attribute__((alias("užpildytiAtmintiesBaitus")));
+extern __typeof__(kopijuotiAtmintiesBaitus) memcpy __attribute__((alias("kopijuotiAtmintiesBaitus")));

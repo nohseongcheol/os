@@ -36,10 +36,10 @@ if __name__ == '__main__':
     해석 = argparse.ArgumentParser(description=__doc__)
     해석.add_argument('-o', required=True)
     해석.add_argument('files', nargs='*', help='NAME=PATH')
-    인수 = 해석.parse_args()
+    Argamaidean = 해석.parse_args()
     try:
-        dàta = 묶기(인수.files)
-        ceann_uidhe_VALUE = Path(인수.o)
+        dàta = 묶기(Argamaidean.files)
+        ceann_uidhe_VALUE = Path(Argamaidean.o)
         if not ceann_uidhe_VALUE.exists() or ceann_uidhe_VALUE.read_bytes() != dàta:
             임시 = ceann_uidhe_VALUE.with_name(ceann_uidhe_VALUE.name + '.tmp')
             임시.write_bytes(dàta)

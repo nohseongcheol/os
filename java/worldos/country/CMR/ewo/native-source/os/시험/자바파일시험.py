@@ -40,7 +40,7 @@ public class FileDemo {
             기계.명령('run hello recovered', ['Exit: 0'])
             결과[종류] = 기계.기록.decode('utf-8', 'replace')
         finally:
-            기계.닫기()
+            기계.fɛ̄d()
         print('PASS:', 종류, '게스트 Java 파일 생성/이어쓰기/바이트/EOF/닫힘/실패/OpenJDK 교차 실행', flush=True)
     (위치 / 'build/자바파일시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))
 

@@ -19,7 +19,7 @@ def Wykonaj_polecenie(Word_SMS):
 def Uruchom_2():
     parser_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     parser_48ee4b1b.add_argument('--verify', action='store_true', help='원래 이미지와 동일한 SHA256인지 확인')
-    parser_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a używać_WARTOŚĆ')
+    parser_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 Modyfikuj·컴파일한 libassh.a używać_WARTOŚĆ')
     parser_48ee4b1b.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 다시 컴파일하고 커널에 탑재')
     parser_48ee4b1b.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
     argumenty = parser_48ee4b1b.parse_args()

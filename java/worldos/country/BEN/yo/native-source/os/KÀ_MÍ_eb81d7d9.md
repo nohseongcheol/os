@@ -47,7 +47,7 @@ jkoros> run udp 10.0.2.2 9000 hello
 
 ```text
 JKOROS NATIVE JAVA
-자바 기계어 kánẹ́ẹ̀lì_iye Rọ́ọ̀nù
+Java 기계어 kánẹ́ẹ̀lì_iye Rọ́ọ̀nù
 JAVA SELFTEST PASS
 USER ELF: ring 3 / paging / int 0x80
 help | info | mem | alloc | free N | echo TEXT | clear | test | halt
@@ -67,14 +67,14 @@ jkoros>
 - 4KiB 작업 abala_iye 8개의 pín_Ibi_ìpamọ́·반환·재사용과 중복 반환 방지.
 - Java ÀRÉÈ_iye 256KiB 영역의 Ìwọ̀n·òǹtẹ̀_ìsàlẹ̀_iye 검사와 런타임 àṣìṣe 중단.
 - Kàá 전용 JKAP ṣiṣẹ́_àṣẹ Àjọṣe_iye, ELF32 abala_iye/ìgbéwọlé_kókó ìfọwọ́síìwé, aṣàmúlò móòdù_iye·인수·jáde_àtòjọ_ètò 코드.
-- kánẹ́ẹ̀lì_iye/aṣàmúlò 페이지 Ìyànda_iye 분리, TSS, IDT, PIT 100Hz, aṣàmúlò CPU 예외 Ìlànà_iye_ìgbéwọlé 및 ṣiṣẹ́_àṣẹ 시간 상한.
+- kánẹ́ẹ̀lì_iye/aṣàmúlò 페이지 Ìyànda_iye 분리, TSS, IDT, PIT 100Hz, aṣàmúlò CPU 예외 Ìlànà_iye_ìgbéwọlé 및 ṣiṣẹ́_àṣẹ ìgbà 상한.
 - PCI RTL8139 폴링 드라이버, ARP, ìdágún_iye IPv4, UDP 검사합·송수신·대기 제한.
 
 `mem`의 Upper memory는 Multiboot의 1MiB 위쪽 연속 ibi_ìpamọ́_détà Ìwọ̀n(KiB)이며, 전체 ibi_ìpamọ́_détà 지도 분석이나 자유 물리 ibi_ìpamọ́_détà 수치가 아니다. `alloc`은 이미 확보한 nọ́ńbà_odindi ÀRÉÈ_iye 안의 작업 abala_iye 번호를 반환한다. 일반 물리 ojú_ìwé_iye pín_Ibi_ìpamọ́, àdírẹ́ẹ̀sì 공간 또는 aṣàmúlò Ìlànà_iye ibi_ìpamọ́_détà 관리가 아니다.
 
 ## 명시적인 한계
 
-이 커널은 **aṣàmúlò 프로그램을 한 번에 하나 실행하는 초기 kánẹ́ẹ̀lì_iye**이다. PIT IRQ0만 사용하며 키보드와 NIC는 폴링한다. aṣàmúlò CPU 예외는 해당 프로그램을 끝내고 셸로 복귀시키지만 kánẹ́ẹ̀lì_iye 예외는 중단한다. ṣiṣẹ́_àṣẹ 시간은 약 3초로 제한한다. 완전한 선점 다중 Ìlànà_iye 스케줄러, FAT/ext 등 일반 디스크 ìlànà_ètò_fáìlì, TCP·DNS·DHCP·IPv6·HTTP, 전체 POSIX, 일반 nǹkan_iye 모델/GC는 아직 없다. 전용 IDE Fáìlì 보존과 POSIX Fáìlì/UDP 일부 기능은 구현했다. JVM은 RAM 파일의 단일 클래스를 ṣiṣẹ́_àṣẹ 시 적재하며 일반 ClassLoader나 JAR 로딩은 지원하지 않는다. 네이티브 ṣiṣẹ́_àṣẹ 파일은 àtòpọ̀_ètò 시 Kàá 전용 묶음에 넣으며, 일반 Linux ELF를 실행하는 환경이 아니다. 기존 `../tàtijọ́_orísun/`의 JVM 관리 kánẹ́ẹ̀lì_iye 전체를 이식한 것도 아니다.
+이 커널은 **aṣàmúlò 프로그램을 한 번에 ọ̀kan 실행하는 초기 kánẹ́ẹ̀lì_iye**이다. PIT IRQ0만 사용하며 키보드와 NIC는 폴링한다. aṣàmúlò CPU 예외는 해당 프로그램을 끝내고 셸로 복귀시키지만 kánẹ́ẹ̀lì_iye 예외는 중단한다. ṣiṣẹ́_àṣẹ 시간은 약 3초로 제한한다. 완전한 선점 다중 Ìlànà_iye 스케줄러, FAT/ext 등 일반 디스크 ìlànà_ètò_fáìlì, TCP·DNS·DHCP·IPv6·HTTP, 전체 POSIX, 일반 nǹkan_iye 모델/GC는 아직 없다. 전용 IDE Fáìlì 보존과 POSIX Fáìlì/UDP 일부 기능은 구현했다. JVM은 RAM 파일의 단일 클래스를 ṣiṣẹ́_àṣẹ 시 적재하며 일반 ClassLoader나 JAR 로딩은 지원하지 않는다. 네이티브 ṣiṣẹ́_àṣẹ 파일은 àtòpọ̀_ètò 시 Kàá 전용 묶음에 넣으며, 일반 Linux ELF를 실행하는 환경이 아니다. 기존 `../tàtijọ́_orísun/`의 JVM 관리 kánẹ́ẹ̀lì_iye 전체를 이식한 것도 아니다.
 
 Java 식별자는 한국어다. 직렬 출력은 이 프로젝트의 한글(BMP 문자)을 UTF-8로 표시한다. VGA는 àdáwọ̀ ASCII 글꼴만 사용하므로 한글 자리에 `?`가 나온다. Àṣẹ 입력도 현재 ASCII만 지원하며 한글 ìrísí_lẹ́tà_iye·입력기 및 보조 평면 문자 출력은 후속 작업이다. `test`는 작은 배열을 새로 할당하고 GC가 없으므로 무한 반복하지 않는다.
 
@@ -89,9 +89,9 @@ Java 식별자는 한국어다. 직렬 출력은 이 프로젝트의 한글(BMP 
 - 직렬 줄바꿈·백스페이스·긴 입력 Ìlànà_iye_ìgbéwọlé.
 - QEMU PS/2 bọ́tìnnì_iye 입력으로 `info` ṣiṣẹ́_àṣẹ, `halt` 정지.
 
-성공 로그는 `build/부팅시험.json`에 남는다. 로컬 Unix 소켓을 금지하는 샌드박스에서는 시험 도구에 해당 권한이 필요하다. 시험 도중 새로 만든 QEMU만 종료하며 기존 VM과 gangan_détà 디스크는 건드리지 않는다.
+Àṣeyọrí 로그는 `build/부팅시험.json`에 남는다. 로컬 Unix 소켓을 금지하는 샌드박스에서는 시험 도구에 해당 권한이 필요하다. 시험 도중 새로 만든 QEMU만 종료하며 기존 VM과 gangan_détà 디스크는 건드리지 않는다.
 
-`시험/사용자통신시험.py`는 ELF/ISO 각각에서 aṣàmúlò ELF, gangan_détà ring 3, 인수, olùpèsè 루프백 UDP 왕복, 1,023/1,024바이트 24회 연속 왕복, 시간 초과, NIC 없음, ibi_ìpamọ́_détà/ohun_èlò_alárídìmú_ojú wáyè_sí_ìgbéwọlé 차단, CPU 예외, 무한 àṣetúnṣe_iye, 잘못된 ELF를 시험한다. `build/사용자통신시험.json`에 게스트 기록과 호스트가 받은 데이터의 gígùn_iye·해시를 저장한다. `시험/패킷시험.py`는 gangan_détà Java iṣẹ́_iye 처리기에 손상된 패킷을 넣어 2,201개 경계/검사합 조건을 검사한다. olùpèsè 루프백 외 외부 서버에는 시험 트래픽을 보내지 않는다.
+`시험/사용자통신시험.py`는 ELF/ISO 각각에서 aṣàmúlò ELF, gangan_détà ring 3, 인수, olùpèsè 루프백 UDP 왕복, 1,023/1,024바이트 24회 연속 왕복, ìgbà 초과, NIC 없음, ibi_ìpamọ́_détà/ohun_èlò_alárídìmú_ojú wáyè_sí_ìgbéwọlé 차단, CPU 예외, 무한 àṣetúnṣe_iye, 잘못된 ELF를 시험한다. `build/사용자통신시험.json`에 게스트 기록과 호스트가 받은 데이터의 gígùn_iye·해시를 저장한다. `시험/패킷시험.py`는 gangan_détà Java iṣẹ́_iye 처리기에 손상된 패킷을 넣어 2,201개 경계/검사합 조건을 검사한다. olùpèsè 루프백 외 외부 서버에는 시험 트래픽을 보내지 않는다.
 
 부트 경계는 GNU의 [Multiboot 명세](https://www.gnu.org/software/grub/manual/multiboot/multiboot.html)를 따른다.
 

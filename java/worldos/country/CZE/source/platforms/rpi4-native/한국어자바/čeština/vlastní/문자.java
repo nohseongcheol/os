@@ -37,10 +37,10 @@ public final class 문자 {
         for (int Loop_INDEX = 0; Loop_INDEX < bajt_HODNOTA.length;) {
             int bod_kódu = bajt_HODNOTA[Loop_INDEX++] & 255, číslo = bod_kódu < 128 ? 0 : bod_kódu >= 194 && bod_kódu < 224 ? 1 : bod_kódu >= 224 && bod_kódu < 240 ? 2 : bod_kódu >= 240 && bod_kódu <= 244 ? 3 : -1;
             if (číslo < 0 || bajt_HODNOTA.length - Loop_INDEX < číslo) throw new neplatný_argument_výjimka("잘못된 UTF-8");
-            int 최소 = číslo == 1 ? 128 : číslo == 2 ? 2048 : číslo == 3 ? 65536 : 0;
+            int minimum = číslo == 1 ? 128 : číslo == 2 ? 2048 : číslo == 3 ? 65536 : 0;
             if (číslo > 0) bod_kódu &= (1 << (6 - číslo)) - 1;
             for (int vnitřní_pozice = 0; vnitřní_pozice < číslo; vnitřní_pozice++) { int BACK_HODNOTA = bajt_HODNOTA[Loop_INDEX++] & 255; if ((BACK_HODNOTA & 192) != 128) throw new neplatný_argument_výjimka("잘못된 UTF-8"); bod_kódu = bod_kódu << 6 | BACK_HODNOTA & 63; }
-            if (bod_kódu < 최소 || bod_kódu > 0x10ffff || bod_kódu >= 0xd800 && bod_kódu <= 0xdfff) throw new neplatný_argument_výjimka("잘못된 UTF-8");
+            if (bod_kódu < minimum || bod_kódu > 0x10ffff || bod_kódu >= 0xd800 && bod_kódu <= 0xdfff) throw new neplatný_argument_výjimka("잘못된 UTF-8");
             if (bod_kódu < 65536) VÝSLEDEK.append((char)bod_kódu);
             else { bod_kódu -= 65536; VÝSLEDEK.append((char)(0xd800 | bod_kódu >> 10)); VÝSLEDEK.append((char)(0xdc00 | bod_kódu & 1023)); }
         }

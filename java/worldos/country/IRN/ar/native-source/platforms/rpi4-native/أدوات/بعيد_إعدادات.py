@@ -36,21 +36,21 @@ def إعداد(يعرض_جذر=يعرض_جذر):
     for اسم in ('ssh_password', 'vnc_password'):
         if not isinstance(بيانات.get(اسم), str):
             raise SystemExit('access.json: ' + اسم + '는 문자열이어야 합니다.')
-    셸암호 = بيانات['ssh_password'].encode('utf-8')
-    if len(셸암호) > 256:
+    كلمة_مرور_الصدفة = بيانات['ssh_password'].encode('utf-8')
+    if len(كلمة_مرور_الصدفة) > 256:
         raise SystemExit('access.json: ssh_password가 SSH 서버의 UTF-8 256바이트 상한을 넘습니다.')
     try:
-        화면암호 = بيانات['vnc_password'].encode('ascii')
+        كلمة_مرور_الشاشة = بيانات['vnc_password'].encode('ascii')
     except UnicodeEncodeError:
-        raise SystemExit('access.json: vnc_password는 VNC 클라이언트 호환을 위해 ASCII 문자로 작성하세요. 길이 제한은 없습니다.')
+        raise SystemExit('access.json: vnc_password는 VNC 클라이언트 호환을 위해 ASCII 문자로 작성하세요. الطُّول 제한은 없습니다.')
     # RFB 3.8 VNC Authentication (RFC 6143, 7.2.2): truncate or zero-pad.
     # The native DES code must always receive exactly eight bytes, even for "".
-    화면열쇠 = 화면암호[:8].ljust(8, b'\0')
+    مفتاح_الشاشة = كلمة_مرور_الشاشة[:8].ljust(8, b'\0')
     def صفيف_قيمة(اسم, قيمة):
         return 'static const unsigned char '+اسم+'[] = {'+','.join(str(رقم) for رقم in قيمة)+'};\n'
     رأس_قيمة = صفيف_قيمة('جهاز_مفتاح', مفتاح_قيمة.read_bytes())
-    رأس_قيمة += صفيف_قيمة('셸암호요약', hashlib.sha256(셸암호).digest())
-    رأس_قيمة += صفيف_قيمة('화면암호', 화면열쇠)
+    رأس_قيمة += صفيف_قيمة('بصمة_كلمة_مرور_الصدفة', hashlib.sha256(كلمة_مرور_الصدفة).digest())
+    رأس_قيمة += صفيف_قيمة('كلمة_مرور_الشاشة', مفتاح_الشاشة)
     إنشاء = مسار / 'يحلل.h'
     إنشاء.write_text(رأس_قيمة)
     os.chmod(str(إنشاء), 0o600)
@@ -65,4 +65,4 @@ if __name__ == '__main__':
     if وسائط.إجراء == 'show':
         print(json.dumps(بيانات, ensure_ascii=False, indent=2))
     else:
-        print('장치별 بعيد_قيمة صديق_e05f319b إعدادات 준비됨. رمز_الوصول_قيمة يتحقق: python3 أدوات/بعيد_إعدادات.py show')
+        print('장치별 بعيد_قيمة صديق_e05f319b إعدادات تم_الإعداد. رمز_الوصول_قيمة يتحقق: python3 أدوات/بعيد_إعدادات.py show')

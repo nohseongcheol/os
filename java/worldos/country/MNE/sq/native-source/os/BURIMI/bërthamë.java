@@ -11,12 +11,12 @@ public final class bërthamë {
         int[] 값들 = new int[4];
         값들[2] = 합계(10);
         int 음수 = -7;
-        int 최소 = 0x80000000;
+        int Minimum = 0x80000000;
         int pjesëtim_llogaritje = -1;
         int INDEX = 기억공간.caktoj_hapësira_ruajtëse();
         boolean kaloj_VALUE = 값들[0] == 0 && 값들[2] == 55 && 값들.length == 4
-            && 음수 / 3 == -2 && 음수 % 3 == -1 && 최소 / pjesëtim_llogaritje == 최소
-            && 최소 % pjesëtim_llogaritje == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
+            && 음수 / 3 == -2 && 음수 % 3 == -1 && Minimum / pjesëtim_llogaritje == Minimum
+            && Minimum % pjesëtim_llogaritje == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
             && INDEX >= 0 && 기억공간.Kthe_llogaritje(INDEX) && !기억공간.Kthe_llogaritje(INDEX);
         SMS_Terminali.Shkrimi(kaloj_VALUE ? "JAVA SELFTEST PASS\n" : "JAVA SELFTEST FAIL\n");
         return kaloj_VALUE;
@@ -25,7 +25,7 @@ public final class bërthamë {
     public static void Ekzekuto() {
         SMS_Terminali.Përgatit();
         SMS_Terminali.Shkrimi("JKOROS NATIVE JAVA\n");
-        SMS_Terminali.Shkrimi("자바 기계어 bërthamë_VALUE Ekzekuto\n");
+        SMS_Terminali.Shkrimi("Java 기계어 bërthamë_VALUE Ekzekuto\n");
         if (pajisje_VALUE.부팅표식() != 0x2badb002) {
             SMS_Terminali.Shkrimi("BAD MULTIBOOT MAGIC\n");
             pajisje_VALUE.정지();

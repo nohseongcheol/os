@@ -29,7 +29,7 @@ public final class sauka_kayan_haɗi_na_kwamfuta implements kayan_haɗi_na_kwamf
 
     @Override
     public void 중앙처리장치멈춤() {
-        // sauka 시험에서는 다음 사건을 기다리지 않고 즉시 반환한다.
+        // sauka 시험에서는 Na_gaba 사건을 기다리지 않고 즉시 반환한다.
     }
 
     public String 직렬기록() {

@@ -30,8 +30,8 @@ static int 한글넣기(unsigned 글쇠){
         else{unsigned sovrapożizzjoni_VALUE=겹찾기(겹끝소리,11,조합.끝,자모);if(조합.끝&&sovrapożizzjoni_VALUE)조합.끝=sovrapożizzjoni_VALUE;
             else{확정=이전;원격글쇠확정();조합.첫=자모;LOG_COUNT=1;memset(LOG_RECORD,0,sizeof(조합상태));}}
     }else if(조합.끝){
-        unsigned 왼쪽=0,RIGHT=조합.끝;for(unsigned 순번=0;순번<11;순번++)if(겹끝소리[순번][2]==조합.끝){왼쪽=겹끝소리[순번][0];RIGHT=겹끝소리[순번][1];break;}
-        조합.끝=왼쪽;확정=조합글();원격글쇠확정();조합.첫=RIGHT;조합.가운데=자모;LOG_COUNT=2;
+        unsigned xellug=0,RIGHT=조합.끝;for(unsigned 순번=0;순번<11;순번++)if(겹끝소리[순번][2]==조합.끝){xellug=겹끝소리[순번][0];RIGHT=겹끝소리[순번][1];break;}
+        조합.끝=xellug;확정=조합글();원격글쇠확정();조합.첫=RIGHT;조합.가운데=자모;LOG_COUNT=2;
         memset(LOG_RECORD,0,2*sizeof(조합상태));LOG_RECORD[1].첫=RIGHT;
     }else if(조합.가운데){unsigned sovrapożizzjoni_VALUE=겹찾기(겹가운뎃소리,7,조합.가운데,자모);
         if(sovrapożizzjoni_VALUE)조합.가운데=sovrapożizzjoni_VALUE;else{확정=이전;원격글쇠확정();조합.가운데=자모;LOG_COUNT=1;memset(LOG_RECORD,0,sizeof(조합상태));}

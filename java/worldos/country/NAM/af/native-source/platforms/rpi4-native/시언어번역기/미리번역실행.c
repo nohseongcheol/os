@@ -5,8 +5,8 @@
 typedef unsigned long masjien_Word;
 static masjien_Word 동적기억공간[8192];static unsigned 사용량;
 void 자바실패(void){const char Teks[]="AOT runtime error\n";skryf_lêer_data(2,Teks,sizeof(Teks)-1);사용자호출(6,1,0,0,0,0,0);for(;;){}}
-void 자바쌓기(masjien_Word *Stapel_Berging,int *깊이,masjien_Word VALUE){if(*깊이<0||*깊이>=128)자바실패();Stapel_Berging[(*깊이)++]=VALUE;}
-masjien_Word 자바꺼내기(masjien_Word *Stapel_Berging,int *깊이){if(*깊이<=0||*깊이>128)자바실패();return Stapel_Berging[--*깊이];}
+void 자바쌓기(masjien_Word *Stapel_Berging,int *Diepte,masjien_Word VALUE){if(*Diepte<0||*Diepte>=128)자바실패();Stapel_Berging[(*Diepte)++]=VALUE;}
+masjien_Word 자바꺼내기(masjien_Word *Stapel_Berging,int *Diepte){if(*Diepte<=0||*Diepte>128)자바실패();return Stapel_Berging[--*Diepte];}
 masjien_Word 자바배열(int item_COUNT){if(item_COUNT<0||(unsigned)item_COUNT+1>8192-사용량)자바실패();masjien_Word*data_plaas=동적기억공간+사용량;사용량+=item_COUNT+1;data_plaas[0]=item_COUNT;return (masjien_Word)data_plaas;}
 masjien_Word *자바색인(masjien_Word objek_Naslaan,int item_COUNT){masjien_Word*data_plaas=(masjien_Word*)objek_Naslaan;if(!data_plaas||item_COUNT<0||(masjien_Word)item_COUNT>=data_plaas[0])자바실패();return data_plaas+item_COUNT+1;}
 int 자바길이(masjien_Word objek_Naslaan){if(!objek_Naslaan)자바실패();return *(masjien_Word*)objek_Naslaan;}
@@ -18,3 +18,14 @@ void 자바출력(masjien_Word data_plaas,int 수치,int 줄바꿈){
 }
 masjien_Word 자바파일쓰기(masjien_Word Pad,masjien_Word VALUE){const char*string_data=(const char*)VALUE;unsigned item_COUNT=lengte_VALUE(string_data);int lêer_handvatsel=skep_lêer((const char*)Pad,쓰기전용|없으면만들기|내용비우기,0600);if(lêer_handvatsel<0)자바실패();int 반환값=skryf_lêer_data(lêer_handvatsel,string_data,item_COUNT);sluit_lêer(lêer_handvatsel);if(반환값!=(int)item_COUNT)자바실패();return 0;}
 masjien_Word 자바파일읽기(masjien_Word Pad){int lêer_handvatsel=skep_lêer((const char*)Pad,leesalleen_VALUE,0);if(lêer_handvatsel<0)자바실패();int item_COUNT=lêer_verstel(lêer_handvatsel);if(item_COUNT<0||item_COUNT>16384||(unsigned)(item_COUNT+8)/8>8192-사용량)자바실패();char*data_plaas=(char*)(동적기억공간+사용량);사용량+=(item_COUNT+8)/8;int 반환값=파일자료읽기(lêer_handvatsel,data_plaas,item_COUNT);sluit_lêer(lêer_handvatsel);if(반환값!=item_COUNT)자바실패();data_plaas[item_COUNT]=0;return (masjien_Word)data_plaas;}
+
+extern __typeof__(자바길이) jlength __attribute__((alias("자바길이")));
+extern __typeof__(자바꺼내기) jpop __attribute__((alias("자바꺼내기")));
+extern __typeof__(자바나누기) jdivide __attribute__((alias("자바나누기")));
+extern __typeof__(자바배열) jarray __attribute__((alias("자바배열")));
+extern __typeof__(자바색인) jindex __attribute__((alias("자바색인")));
+extern __typeof__(자바실패) jfail __attribute__((alias("자바실패")));
+extern __typeof__(자바쌓기) jpush __attribute__((alias("자바쌓기")));
+extern __typeof__(자바출력) jprint __attribute__((alias("자바출력")));
+extern __typeof__(자바파일쓰기) jfwrite __attribute__((alias("자바파일쓰기")));
+extern __typeof__(자바파일읽기) jfread __attribute__((alias("자바파일읽기")));

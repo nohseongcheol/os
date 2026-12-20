@@ -43,8 +43,8 @@ def Suorita_2():
                 if time.monotonic() > lopettaa_puhelu_SIIRTYMÄ or Prosessi.poll() is not None:
                     raise AssertionError('UART timeout/exit: ' + data.decode('utf-8', 'replace'))
                 for 누름값, _ in valitsin.select(.1):
-                    조각 = 누름값.fileobj.read(4096)
-                    if 조각: data.extend(조각); transkriptio.extend(조각)
+                    fragmentti = 누름값.fileobj.read(4096)
+                    if fragmentti: data.extend(fragmentti); transkriptio.extend(fragmentti)
                 if b'PANIC:' in data or b'FAIL ' in data: raise AssertionError(data)
             return data.decode('utf-8', 'replace').replace('\r\n', '\n')
         def liittymä(syöterivi):
@@ -84,7 +84,7 @@ def Suorita_2():
             teksti = liittymä('./인사.jar 세상')
             assert 'JAR Suorita_komento: 세상' in teksti and 'exit 0' in teksti, teksti
             vahvistus_raportti['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct data { int numero; double 비율; };\nint SUM_ARVO(int n) { return n ? n + SUM_ARVO(n-1) : 0; }\nint main(void) { struct data ARVO = {SUM_ARVO(10), 1.25}; if (ARVO.numero != 55 || ARVO.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = avata_Tiedosto("cc.txt", luku_ja_kirjoitus | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; kirjoitus_Tiedosto_data(문서, 인사, sizeof(인사)-1); Sulje_Tiedosto(문서); kirjoitus_Tiedosto_data(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct data { int numero; double 비율; };\nint SUM_ARVO(int n) { return n ? n + SUM_ARVO(n-1) : 0; }\nint main(void) { struct data ARVO = {SUM_ARVO(10), 1.25}; if (ARVO.numero != 55 || ARVO.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int Ohjeet = avata_Tiedosto("cc.txt", luku_ja_kirjoitus | 없으면만들기 | 내용비우기, 0600); if (Ohjeet < 0) return 1; kirjoitus_Tiedosto_data(Ohjeet, 인사, sizeof(인사)-1); Sulje_Tiedosto(Ohjeet); kirjoitus_Tiedosto_data(1, 인사, sizeof(인사)-1); return 0; }\n'
             tiedostonsiirto_yhteys.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             teksti = liittymä('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in teksti and 'exit 0' in teksti, teksti
             teksti = liittymä('run 한글.elf'); assert 'CC NATIVE PASS' in teksti and 'exit 0' in teksti, teksti
@@ -115,9 +115,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
  byte[] lähdetiedosto = "TCP 한글\\n".getBytes("UTF-8");
  for (int i=0;i<lähdetiedosto.length;i++) if (Yhdistä.getInputStream().read() != (lähdetiedosto[i]&255)) throw new RuntimeException("TCP mismatch");
  Yhdistä.close();
- DatagramSocket päätepiste = suomi.oma.통신.Avaa(0); suomi.oma.통신.AIKAKATKAISU(päätepiste, 500);
- suomi.oma.통신.lähettää(päätepiste, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
- if (!suomi.oma.통신.saada(päätepiste).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
+ DatagramSocket päätepiste = suomi.oma.kommunikaatio.Avaa(0); suomi.oma.kommunikaatio.AIKAKATKAISU(päätepiste, 500);
+ suomi.oma.kommunikaatio.lähettää(päätepiste, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
+ if (!suomi.oma.kommunikaatio.saada(päätepiste).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
  päätepiste.close(); System.out.println(InetAddress.getByName("10.0.2.2").getHostAddress()); System.out.println("EXTERNAL TCP UDP PASS");
 } }''', encoding='utf-8')
                 subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(aloite_juuri/'build/java-library/classes'),'-d',str(KR_data),str(NET_lähde)])
@@ -191,8 +191,8 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             print('PASS native ARM64 TCP/FTP upload, download, Unicode, failed overwrite preservation')
         finally:
             for 누름값,_ in valitsin.select(0):
-                조각=누름값.fileobj.read(65536)
-                if 조각: transkriptio.extend(조각)
+                fragmentti=누름값.fileobj.read(65536)
+                if fragmentti: transkriptio.extend(fragmentti)
             silta.Keskeytä_tapahtuma.set()
             Prosessi.terminate()
             try: Prosessi.wait(timeout=5)

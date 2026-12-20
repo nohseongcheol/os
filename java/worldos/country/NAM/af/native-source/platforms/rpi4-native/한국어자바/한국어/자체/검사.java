@@ -4,7 +4,7 @@ package 한국어.자체;
 /** 검사(檢査): uitvoer_bevel 예제와 시험에서 기대한 조건을 확인한다. */
 public final class 검사 {
     private 검사() {}
-    public static void 참인지(boolean toestand, String 까닭) {
-        if (!toestand) throw new ongeldig_argument_uitsondering(까닭);
+    public static void 참인지(boolean toestand, String oorsaak) {
+        if (!toestand) throw new ongeldig_argument_uitsondering(oorsaak);
     }
 }

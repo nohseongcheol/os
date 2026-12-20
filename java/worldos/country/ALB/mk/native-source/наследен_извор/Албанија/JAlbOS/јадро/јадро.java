@@ -3,7 +3,7 @@ package Албанија.JAlbOS.јадро;
 
 import Албанија.JAlbOS.기억공간.Меморија_управник;
 import Албанија.JAlbOS.기억공간.страница_управник;
-import Албанија.JAlbOS.입력.입력관리자;
+import Албанија.JAlbOS.внос.입력관리자;
 import Албанија.JAlbOS.작업.Процес_VALUE;
 import Албанија.JAlbOS.작업.Распоредувач;
 import Албанија.JAlbOS.체계호출.체계호출;

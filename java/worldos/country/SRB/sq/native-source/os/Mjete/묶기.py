@@ -11,7 +11,7 @@ def 묶기():
     analizoj_VALUE.add_argument('files', nargs='+', help='Emër=ELF경로')
     parametër_argument = analizoj_VALUE.parse_args()
     if len(parametër_argument.files) > 32:
-        analizoj_VALUE.error('program_f5044b9b 최대 32개')
+        analizoj_VALUE.error('program_f5044b9b Maksimum 32개')
     항목들 = []
     이름들 = set()
     for futje_VALUE in parametër_argument.files:

@@ -11,3 +11,5 @@ int корисник_почети(int 전달값) {
 }
 void *memset(void *자료위치, int вриједност, size_t 항목수) { unsigned char *одредиште_подаци = 자료위치; while (항목수--) *одредиште_подаци++ = вриједност; return 자료위치; }
 void *memcpy(void *одредиште_подаци, const void *стринг_подаци, size_t 항목수) { unsigned char *첫째값 = одредиште_подаци; const unsigned char *둘째값 = стринг_подаци; while (항목수--) *첫째값++ = *둘째값++; return одредиште_подаци; }
+
+extern __typeof__(корисник_почети) user_start __attribute__((alias("корисник_почети")));

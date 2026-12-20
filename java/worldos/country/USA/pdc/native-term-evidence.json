@@ -38,5 +38,275 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "오류": "Mischteek",
+      "크기": "Grees",
+      "파일": "daadei",
+      "도구": "Gscharr",
+      "취소": "Zerick",
+      "파일명": "Feilnaame",
+      "넷째": "viert",
+      "다섯째": "fimft",
+      "둘": "zwee",
+      "둘째": "zwett",
+      "색": "Farb",
+      "셋째": "dritt",
+      "암호": "Paesswatt",
+      "언어": "Schprooch",
+      "첫째": "erscht",
+      "판번호": "Version",
+      "하나": "eens",
+      "나라": "Busch",
+      "높이": "Greess",
+      "단어": "Watt",
+      "대상": "Scheib",
+      "방향": "Weg",
+      "이름": "Naame",
+      "이유": "Grund",
+      "test_낱말": "test_Watt",
+      "test_언어": "test_Schprooch",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "나라": [
+      "Busch",
+      "wikt-native/Pennsylvania German",
+      {
+        "entry_language": "Pennsylvania German",
+        "form": "busch",
+        "language": "gmh",
+        "relation": "inherited"
+      }
+    ],
+    "넷째": [
+      "viert",
+      "wikt/fourth"
+    ],
+    "높이": [
+      "Greess",
+      "wikt-native/Pennsylvania German"
+    ],
+    "다섯째": [
+      "fimft",
+      "wikt/fifth"
+    ],
+    "단어": [
+      "Watt",
+      "wikt-native/Pennsylvania German"
+    ],
+    "대상": [
+      "Scheib",
+      "wikt-native/Pennsylvania German",
+      {
+        "entry_language": "Pennsylvania German",
+        "form": "schībe",
+        "language": "gmh",
+        "relation": "inherited"
+      }
+    ],
+    "도구": [
+      "Gscharr",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "zwee",
+      "wikt/two",
+      {
+        "entry_language": "Pennsylvania German",
+        "form": "zwei",
+        "language": "gmh",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "zwett",
+      "wikt/second"
+    ],
+    "방향": [
+      "Weg",
+      "wikt-native/Pennsylvania German",
+      {
+        "entry_language": "Pennsylvania German",
+        "form": "wëc",
+        "language": "gmh",
+        "relation": "inherited"
+      }
+    ],
+    "색": [
+      "Farb",
+      "wd/Q1075"
+    ],
+    "셋째": [
+      "dritt",
+      "wikt/third"
+    ],
+    "암호": [
+      "Paesswatt",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Schprooch",
+      "wikt/language"
+    ],
+    "이름": [
+      "Naame",
+      "wikt-native/Pennsylvania German"
+    ],
+    "이유": [
+      "Grund",
+      "wikt-native/Pennsylvania German",
+      {
+        "entry_language": "Pennsylvania German",
+        "form": "-",
+        "language": "gmh",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "erscht",
+      "wikt/first"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Version",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "eens",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Pennsylvania German/Busch": {
+      "url": "https://en.wiktionary.org/wiki/Busch#Pennsylvania_German",
+      "language": "pdc"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wikt-native/Pennsylvania German/Greess": {
+      "url": "https://en.wiktionary.org/wiki/Greess#Pennsylvania_German",
+      "language": "pdc"
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "wikt-native/Pennsylvania German/Watt": {
+      "url": "https://en.wiktionary.org/wiki/Watt#Pennsylvania_German",
+      "language": "pdc"
+    },
+    "wikt-native/Pennsylvania German/Scheib": {
+      "url": "https://en.wiktionary.org/wiki/Scheib#Pennsylvania_German",
+      "language": "pdc"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "wikt-native/Pennsylvania German/Weg": {
+      "url": "https://en.wiktionary.org/wiki/Weg#Pennsylvania_German",
+      "language": "pdc"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "wikt-native/Pennsylvania German/Naame": {
+      "url": "https://en.wiktionary.org/wiki/Naame#Pennsylvania_German",
+      "language": "pdc"
+    },
+    "wikt-native/Pennsylvania German/Grund": {
+      "url": "https://en.wiktionary.org/wiki/Grund#Pennsylvania_German",
+      "language": "pdc"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_Watt",
+      "subject_role": "단어",
+      "attestation": [
+        "Watt",
+        "wikt-native/Pennsylvania German"
+      ],
+      "sources": {
+        "wikt-native/Pennsylvania German/Watt": {
+          "url": "https://en.wiktionary.org/wiki/Watt#Pennsylvania_German",
+          "language": "pdc"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Schprooch",
+      "subject_role": "언어",
+      "attestation": [
+        "Schprooch",
+        "wikt/language"
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        }
+      }
+    }
   }
 }

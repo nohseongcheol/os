@@ -77,7 +77,7 @@ def build(source, output, boot_jdk, jobs=2, target=None, sysroot=None, cc=None, 
         report['error'] = str(exc); raise
     finally:
         record()
-    print('OpenJDK image: {} (자체 커널 이식은 별도)'.format(image), flush=True)
+    print('OpenJDK image: {} (자체 агәаҭа 이식은 별도)'.format(image), flush=True)
     return report
 
 

@@ -37,10 +37,10 @@ public final class 문자 {
         for (int ditaelopoeletšwa_lokela = 0; ditaelopoeletšwa_lokela < paete_boleng.length;) {
             int khouto_ya_tlhaka = paete_boleng[ditaelopoeletšwa_lokela++] & 255, 수 = khouto_ya_tlhaka < 128 ? 0 : khouto_ya_tlhaka >= 194 && khouto_ya_tlhaka < 224 ? 1 : khouto_ya_tlhaka >= 224 && khouto_ya_tlhaka < 240 ? 2 : khouto_ya_tlhaka >= 240 && khouto_ya_tlhaka <= 244 ? 3 : -1;
             if (수 < 0 || paete_boleng.length - ditaelopoeletšwa_lokela < 수) throw new 잘못된인수예외("잘못된 UTF-8");
-            int 최소 = 수 == 1 ? 128 : 수 == 2 ? 2048 : 수 == 3 ? 65536 : 0;
+            int Bonyenyane = 수 == 1 ? 128 : 수 == 2 ? 2048 : 수 == 3 ? 65536 : 0;
             if (수 > 0) khouto_ya_tlhaka &= (1 << (6 - 수)) - 1;
             for (int 안쪽자리 = 0; 안쪽자리 < 수; 안쪽자리++) { int Morago_boleng = paete_boleng[ditaelopoeletšwa_lokela++] & 255; if ((Morago_boleng & 192) != 128) throw new 잘못된인수예외("잘못된 UTF-8"); khouto_ya_tlhaka = khouto_ya_tlhaka << 6 | Morago_boleng & 63; }
-            if (khouto_ya_tlhaka < 최소 || khouto_ya_tlhaka > 0x10ffff || khouto_ya_tlhaka >= 0xd800 && khouto_ya_tlhaka <= 0xdfff) throw new 잘못된인수예외("잘못된 UTF-8");
+            if (khouto_ya_tlhaka < Bonyenyane || khouto_ya_tlhaka > 0x10ffff || khouto_ya_tlhaka >= 0xd800 && khouto_ya_tlhaka <= 0xdfff) throw new 잘못된인수예외("잘못된 UTF-8");
             if (khouto_ya_tlhaka < 65536) 결과.append((char)khouto_ya_tlhaka);
             else { khouto_ya_tlhaka -= 65536; 결과.append((char)(0xd800 | khouto_ya_tlhaka >> 10)); 결과.append((char)(0xdc00 | khouto_ya_tlhaka & 1023)); }
         }

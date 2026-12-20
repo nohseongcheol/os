@@ -6,8 +6,8 @@ from jauh_Seting import Sediakan
 
 
 def cipta_jauh(projek_akar, 번역기, Arkib_alat, Tetapan, laksanakan_perintah):
-    출력 = projek_akar / 'build/remote'
-    출력.mkdir(exist_ok=True)
+    output = projek_akar / 'build/remote'
+    output.mkdir(exist_ok=True)
     Sediakan(projek_akar)
     selamat_cangkerang = projek_akar / 'vendor/libassh/src'
     kata_laluan_VALUE = projek_akar / 'vendor/bearssl'
@@ -19,22 +19,22 @@ def cipta_jauh(projek_akar, 번역기, Arkib_alat, Tetapan, laksanakan_perintah)
     원본들 += [selamat_cangkerang / (Nama + '.c') for Nama in (
         'ecc_weierstrass', 'cipher_builtin_aes', 'cipher_builtin_arc4', 'cipher_builtin_chachapoly',
         'mac_builtin', 'compress_none', 'cipher_none', 'mac_none', 'sign_none', 'key_none')]
-    인수 = Tetapan + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
-                    '-I', projek_akar / 'jauh_VALUE', '-I', 출력, '-I', selamat_cangkerang,
+    Argumen = Tetapan + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
+                    '-I', projek_akar / 'jauh_VALUE', '-I', output, '-I', selamat_cangkerang,
                     '-I', kata_laluan_VALUE / 'inc', '-I', kata_laluan_VALUE / 'src', '-isystem', '/usr/include/newlib']
-    def ikat_peserta(Nama, laluan_Senarai, 접두):
+    def ikat_peserta(Nama, laluan_Senarai, Awalan):
         목적들 = []
         for LALUAN in laluan_Senarai:
-            destinasi_VALUE = 출력 / (접두 + LALUAN.stem + '.o')
-            laksanakan_perintah([번역기] + 인수 + ['-c', LALUAN, '-o', destinasi_VALUE])
+            destinasi_VALUE = output / (Awalan + LALUAN.stem + '.o')
+            laksanakan_perintah([번역기] + Argumen + ['-c', LALUAN, '-o', destinasi_VALUE])
             목적들.append(destinasi_VALUE)
-        with tempfile.TemporaryDirectory(dir=str(출력)) as 임시:
+        with tempfile.TemporaryDirectory(dir=str(output)) as 임시:
             Kumpulan_VALUE = Path(임시) / Nama
             laksanakan_perintah([Arkib_alat, 'rcs', Kumpulan_VALUE] + 목적들)
-            Kumpulan_VALUE.replace(출력 / Nama)
-        return 출력 / Nama
+            Kumpulan_VALUE.replace(output / Nama)
+        return output / Nama
     ikat_peserta('libassh.a', 원본들, 'assh-')
-    (출력 / 'libassh-build.json').write_text(json.dumps({
+    (output / 'libassh-build.json').write_text(json.dumps({
         'sources': [str(LALUAN.relative_to(projek_akar)) for LALUAN in 원본들],
         'flags': list(map(str, Tetapan)), 'license': 'LGPL-2.1-or-later',
     }, ensure_ascii=False, indent=2) + '\n')

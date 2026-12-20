@@ -46,14 +46,14 @@ int CONNECT_Network(int 종단, const struct 통신주소 *email, 통신주소�
 int 통신연결기다리기(int 종단, int Naghihintay_COUNT);
 int tanggapin_koneksyon_sa_network(int 종단, struct 통신주소 *email, 통신주소길이형 *haba_VALUE);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_connect(int fd, const struct pk_sockaddr *email, pk_socklen_t haba_VALUE);
+int pk_listen(int fd, int Naghihintay_COUNT);
+int pk_accept(int fd, struct pk_sockaddr *email, pk_socklen_t *haba_VALUE);
+int pk_socket(int email_Pamilya, int type, int lipat_protokol);
+int pk_bind(int fd, const struct pk_sockaddr *email, pk_socklen_t haba_VALUE);
+intptr_t pk_sendto(int fd, const void *data, size_t byte_COUNT, int Mga_Setting, const struct pk_sockaddr *email, pk_socklen_t haba_VALUE);
+intptr_t pk_recvfrom(int fd, void *data, size_t byte_COUNT, int Mga_Setting, struct pk_sockaddr *email, pk_socklen_t *haba_VALUE);
+int pk_getsockname(int fd, struct pk_sockaddr *email, pk_socklen_t *haba_VALUE);
 #ifdef __cplusplus
 }
 #endif

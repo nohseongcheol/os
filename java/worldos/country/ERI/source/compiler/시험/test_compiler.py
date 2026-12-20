@@ -14,7 +14,7 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.ሓባሪ_ማህደር_ዋጋ = Path(self.임시.name)
 
-    def ህነጽ_ምንጪ(self, ምንጪ, 추가=None, 성공=True, ዕላማ='linux', 내보냄=None):
+    def ህነጽ_ምንጪ(self, ምንጪ, 추가=None, ዕዉት=True, ዕላማ='linux', 내보냄=None):
         መገዲ_ዝርዝር = []
         for ሽም, ትሕዝቶ_ዋጋ in dict({'시험': ምንጪ}, **(추가 or {})).items():
             መገዲ = self.ሓባሪ_ማህደር_ዋጋ / (ሽም + '.java')
@@ -24,7 +24,7 @@ class 네이티브시험(unittest.TestCase):
         if 내보냄 is not None: ትእዛዝ += ['--export', 내보냄]
         결과 = subprocess.run(ትእዛዝ + መገዲ_ዝርዝር,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if ዕዉት:
             self.assertEqual(결과.returncode, 0, 결과.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(결과.returncode, 0)
@@ -133,7 +133,7 @@ class 네이티브시험(unittest.TestCase):
         선언 = '\n'.join('int ዋጋ{} = {};'.format(መሐበሪ, መሐበሪ) for መሐበሪ in range(270))
         덧셈 = '+'.join('ዋጋ{}'.format(መሐበሪ) for መሐበሪ in range(270))
         self.자바대조('public class 시험 { public static int ኣኺድ() {' + 선언 +
-                    'ዋጋ_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'ዋጋ269 += 300; return (' + 덧셈 + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,12 +163,12 @@ class 네이티브시험(unittest.TestCase):
         ]
         for 몸체 in 경우들:
             with self.subTest(몸체=몸체):
-                self.ህነጽ_ምንጪ('public class 시험 { ' + 몸체 + ' }', 성공=False)
+                self.ህነጽ_ምንጪ('public class 시험 { ' + 몸체 + ' }', ዕዉት=False)
 
     def test_실패시기존출력보존(self):
         출력 = self.ሓባሪ_ማህደር_ዋጋ / 'native'
         출력.write_bytes(b'original-output')
-        self.ህነጽ_ምንጪ('public class 시험 { public static int ኣኺድ() { return missing; } }', 성공=False)
+        self.ህነጽ_ምንጪ('public class 시험 { public static int ኣኺድ() { return missing; } }', ዕዉት=False)
         self.assertEqual(출력.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.ሓባሪ_ማህደር_ዋጋ / 'native')]))
         # ተጠቃሚ ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.ህነጽ_ምንጪ('public class 시험 { public static int ኣኺድ() { return መሳርሒ_ዋጋ.포트읽기(1); } }',
-                    {'መሳርሒ_ዋጋ': 'public class መሳርሒ_ዋጋ { public static native int 포트읽기(int ዋጋ); }'}, 성공=False, ዕላማ='user')
+                    {'መሳርሒ_ዋጋ': 'public class መሳርሒ_ዋጋ { public static native int 포트읽기(int ዋጋ); }'}, ዕዉት=False, ዕላማ='user')
 
     def test_내보내기검증(self):
         ምንጪ = 'public class 시험 { public static int ኣኺድ() { return 0; } static int 호출(int ዋጋ) { return ዋጋ; } }'
         self.ህነጽ_ምንጪ(ምንጪ, ዕላማ='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.ሓባሪ_ማህደር_ዋጋ / 'native')]))
-        self.ህነጽ_ምንጪ(ምንጪ, 성공=False, 내보냄='bad;name=시험.호출')
-        self.ህነጽ_ምንጪ(ምንጪ, 성공=False, 내보냄='missing=시험.없음')
+        self.ህነጽ_ምንጪ(ምንጪ, ዕዉት=False, 내보냄='bad;name=시험.호출')
+        self.ህነጽ_ምንጪ(ምንጪ, ዕዉት=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

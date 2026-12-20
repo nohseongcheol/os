@@ -20,8 +20,8 @@ public final class 수신창구 {
         catch (RuntimeException XƏTA) { throw CONVERT_istisna.icra_etmək_əmr(XƏTA); }
     }
     public int 접속번호() { return 표준창구.getLocalPort(); }
-    public void FASİLƏ(int 밀리초) throws giriş_çıxış_istisna {
-        try { 표준창구.setSoTimeout(밀리초);
+    public void FASİLƏ(int millisaniyə) throws giriş_çıxış_istisna {
+        try { 표준창구.setSoTimeout(millisaniyə);
         } catch (java.io.IOException XƏTA) { throw CONVERT_istisna.giriş_çıxış(XƏTA); }
         catch (RuntimeException XƏTA) { throw CONVERT_istisna.icra_etmək_əmr(XƏTA); }
     }

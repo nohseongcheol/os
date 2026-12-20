@@ -84,7 +84,7 @@ def Spustiť_2():
             Spracovanie_textu = 셸('./인사.jar 세상')
             assert 'JAR Vykonať_príkaz: 세상' in Spracovanie_textu and 'exit 0' in Spracovanie_textu, Spracovanie_textu
             overenie_správa['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct údaje { int 수; double 비율; };\nint SUM_VALUE(int n) { return n ? n + SUM_VALUE(n-1) : 0; }\nint main(void) { struct údaje VALUE = {SUM_VALUE(10), 1.25}; if (VALUE.수 != 55 || VALUE.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = otvoriť_Súbor("cc.txt", na_čítanie_a_zapisovanie | 없으면만들기 | skrátiť_Obsah, 0600); if (문서 < 0) return 1; zapísať_Súbor_údaje(문서, 인사, sizeof(인사)-1); Zavrieť_Súbor(문서); zapísať_Súbor_údaje(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct údaje { int číslo; double 비율; };\nint SUM_VALUE(int n) { return n ? n + SUM_VALUE(n-1) : 0; }\nint main(void) { struct údaje VALUE = {SUM_VALUE(10), 1.25}; if (VALUE.číslo != 55 || VALUE.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int dokumentácia = otvoriť_Súbor("cc.txt", na_čítanie_a_zapisovanie | 없으면만들기 | skrátiť_Obsah, 0600); if (dokumentácia < 0) return 1; zapísať_Súbor_údaje(dokumentácia, 인사, sizeof(인사)-1); Zavrieť_Súbor(dokumentácia); zapísať_Súbor_údaje(1, 인사, sizeof(인사)-1); return 0; }\n'
             prenos_súborov_kontakt.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             Spracovanie_textu = 셸('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in Spracovanie_textu and 'exit 0' in Spracovanie_textu, Spracovanie_textu
             Spracovanie_textu = 셸('run 한글.elf'); assert 'CC NATIVE PASS' in Spracovanie_textu and 'exit 0' in Spracovanie_textu, Spracovanie_textu
@@ -104,7 +104,7 @@ def Spustiť_2():
             assert 'LINUX ELF FILE IO' in 셸('cat linux.txt')
             prenos_súborov_kontakt.delete('리눅스인사');prenos_súborov_kontakt.delete('linux.txt')
             prenos_súborov_kontakt.storbinary('STOR FALSE_VALUE.elf',io.BytesIO(b'plain text'))
-            assert '실행할 수 없습니다:' in 셸('./FALSE_VALUE.elf');prenos_súborov_kontakt.delete('FALSE_VALUE.elf')
+            assert '실행할 číslo 없습니다:' in 셸('./FALSE_VALUE.elf');prenos_súborov_kontakt.delete('FALSE_VALUE.elf')
             overenie_správa['checks'].append('ELF header detection independent of suffix, extensionless and .txt native binaries; same extensionless Linux ARM64 ELF uploaded and run through explicit Linux ABI')
             with 되돌림시험서버() as ozvena_server_položka:
                 NET_zdroj = KR_údaje/'바깥통신.java'
@@ -115,9 +115,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
  byte[] ZDROJ = "TCP 한글\\n".getBytes("UTF-8");
  for (int i=0;i<ZDROJ.length;i++) if (Pripojiť.getInputStream().read() != (ZDROJ[i]&255)) throw new RuntimeException("TCP mismatch");
  Pripojiť.close();
- DatagramSocket účastník = Slovenský.vlastné.통신.Otvoriť(0); Slovenský.vlastné.통신.TIMEOUT(účastník, 500);
- Slovenský.vlastné.통신.odoslať(účastník, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
- if (!Slovenský.vlastné.통신.dostať(účastník).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
+ DatagramSocket účastník = Slovenský.vlastné.Komunikácia.Otvoriť(0); Slovenský.vlastné.Komunikácia.TIMEOUT(účastník, 500);
+ Slovenský.vlastné.Komunikácia.odoslať(účastník, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
+ if (!Slovenský.vlastné.Komunikácia.dostať(účastník).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
  účastník.close(); System.out.println(InetAddress.getByName("10.0.2.2").getHostAddress()); System.out.println("EXTERNAL TCP UDP PASS");
 } }''', encoding='utf-8')
                 subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(akcia_koreň/'build/java-library/classes'),'-d',str(KR_údaje),str(NET_zdroj)])
@@ -148,7 +148,7 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             Spracovanie_textu=dostať_e_mail();assert 'INBOUND TCP UDP PASS' in Spracovanie_textu and 'exit 0' in Spracovanie_textu,Spracovanie_textu
             overenie_správa['checks'].append('host initiates TCP/UDP to guest ServerSocket/DatagramSocket through explicit port forwards')
             prenos_súborov_kontakt.delete('server_test.class')
-            inštrukcia_SEQUENCE = 'public class 빛 { public static void main(String[] Argumenty) throws Exception { int SUM_VALUE = 0; int 수 = 1; while (수 <= 10) { SUM_VALUE = SUM_VALUE + 수; 수 = 수 + 1; } Slovenský.vlastné.Výstup.수쓰기(SUM_VALUE); Slovenský.vlastné.Súbor.Zápis("aot.txt", "한글 AOT Súbor 😀"); Slovenský.vlastné.Výstup.zapísať_linka(Slovenský.vlastné.Súbor.Čítanie("aot.txt")); } }'
+            inštrukcia_SEQUENCE = 'public class 빛 { public static void main(String[] Argumenty) throws Exception { int SUM_VALUE = 0; int číslo = 1; while (číslo <= 10) { SUM_VALUE = SUM_VALUE + číslo; číslo = číslo + 1; } Slovenský.vlastné.Výstup.수쓰기(SUM_VALUE); Slovenský.vlastné.Súbor.Zápis("aot.txt", "한글 AOT Súbor 😀"); Slovenský.vlastné.Výstup.zapísať_linka(Slovenský.vlastné.Súbor.Čítanie("aot.txt")); } }'
             prenos_súborov_kontakt.storbinary('STOR 빛.java', io.BytesIO(inštrukcia_SEQUENCE.encode()))
             Spracovanie_textu = 셸('javac 빛.java'); assert 'exit 0' in Spracovanie_textu and 'Compiled:' in Spracovanie_textu, Spracovanie_textu
             Spracovanie_textu = 셸('jaot 빛.class -o 빛.elf'); assert 'AOT compiled native ARM64 ELF:' in Spracovanie_textu and 'exit 0' in Spracovanie_textu, Spracovanie_textu

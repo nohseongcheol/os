@@ -56,13 +56,13 @@ public final class Minni_skrárkerfi {
             : "임시 Skrá 8칸, 파일당 16384바이트; 다시 시작하면 사라짐\n");
     }
 
-    static void Skipun(int[] 입력, int Keyra_2, int lengd_VALUE, int Aðgerð) {
-        while (Keyra_2 < lengd_VALUE && 입력[Keyra_2] == ' ') Keyra_2++;
+    static void Skipun(int[] Inntak, int Keyra_2, int lengd_VALUE, int Aðgerð) {
+        while (Keyra_2 < lengd_VALUE && Inntak[Keyra_2] == ' ') Keyra_2++;
         int 끝 = lengd_VALUE;
-        while (끝 > Keyra_2 && 입력[끝 - 1] == ' ') 끝--;
+        while (끝 > Keyra_2 && Inntak[끝 - 1] == ' ') 끝--;
         int númer = 끝 - Keyra_2;
         if (númer < 1 || númer > 63) { SMS_Endastöð.Skrift("올바르지 않은 Skrá Heiti\n"); return; }
-        for (int rauf_færsla = 0; rauf_færsla < 64; rauf_færsla++) Heiti[rauf_færsla] = rauf_færsla < númer ? 입력[Keyra_2 + rauf_færsla] : 0;
+        for (int rauf_færsla = 0; rauf_færsla < 64; rauf_færsla++) Heiti[rauf_færsla] = rauf_færsla < númer ? Inntak[Keyra_2 + rauf_færsla] : 0;
         int INDEX = FIND_færsla(Heiti, númer);
         if (INDEX == -22) { SMS_Endastöð.Skrift("올바르지 않은 Skrá Heiti\n"); return; }
         if (Aðgerð == 0) {
@@ -76,16 +76,16 @@ public final class Minni_skrárkerfi {
         } else { 이름들[INDEX * 64] = 0; breyta_stærð_Listi[INDEX] = 0; SMS_Endastöð.Skrift("파일을 지웠습니다\n"); }
     }
 
-    static boolean upplýsingatækni_EXACT(int[] 입력, int lengd_VALUE, String 문구) {
+    static boolean upplýsingatækni_EXACT(int[] Inntak, int lengd_VALUE, String 문구) {
         if (lengd_VALUE != 문구.length()) return false;
-        for (int rauf_færsla = 0; rauf_færsla < lengd_VALUE; rauf_færsla++) if (입력[rauf_færsla] != 문구.charAt(rauf_færsla)) return false;
+        for (int rauf_færsla = 0; rauf_færsla < lengd_VALUE; rauf_færsla++) if (Inntak[rauf_færsla] != 문구.charAt(rauf_færsla)) return false;
         return true;
     }
 
-    static void 편집줄(int[] 입력, int lengd_VALUE, boolean lína_yfirflæði) {
-        if (upplýsingatækni_EXACT(입력, lengd_VALUE, ".cancel")) {
+    static void 편집줄(int[] Inntak, int lengd_VALUE, boolean lína_yfirflæði) {
+        if (upplýsingatækni_EXACT(Inntak, lengd_VALUE, ".cancel")) {
             편집중 = false; SMS_Endastöð.Skrift("취소했습니다. 원래 파일은 그대로입니다\n");
-        } else if (upplýsingatækni_EXACT(입력, lengd_VALUE, ".save")) {
+        } else if (upplýsingatækni_EXACT(Inntak, lengd_VALUE, ".save")) {
             편집중 = false;
             if (yfirflæði_VALUE) { SMS_Endastöð.Skrift("입력이 너무 깁니다. 원래 파일은 그대로입니다\n"); return; }
             int númer = 0;
@@ -95,19 +95,19 @@ public final class Minni_skrárkerfi {
             SMS_Endastöð.skrifa_númer(NIÐURSTAÐA); SMS_Endastöð.문자(10);
         } else if (lína_yfirflæði || lengd_VALUE + 1 > 최대크기 - breyta_breyta_stærð) yfirflæði_VALUE = true;
         else {
-            for (int númer = 0; númer < lengd_VALUE; númer++) breyta_VALUE[breyta_breyta_stærð++] = 입력[númer];
+            for (int númer = 0; númer < lengd_VALUE; númer++) breyta_VALUE[breyta_breyta_stærð++] = Inntak[númer];
             breyta_VALUE[breyta_breyta_stærð++] = 10;
         }
     }
 
-    static void 예제(String Skrá, String Efni_VALUE) {
+    static void Dæmi(String Skrá, String Efni_VALUE) {
         for (int númer = 0; númer < 64; númer++) Heiti[númer] = númer < Skrá.length() ? Skrá.charAt(númer) : 0;
         for (int númer = 0; númer < Efni_VALUE.length(); númer++) breyta_VALUE[númer] = Efni_VALUE.charAt(númer);
         Store_VALUE(Heiti, Skrá.length(), breyta_VALUE, Efni_VALUE.length());
     }
 
     static void Undirbúa() {
-        예제("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
+        Dæmi("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
         int Hópur_VALUE = tæki_VALUE.자바파일묶음(), Stærð = tæki_VALUE.자바파일묶음크기();
         if (Stærð < 8 || 실행관리.númer(Hópur_VALUE) != 0x464a4b4a) { SMS_Endastöð.Skrift("올바르지 않은 Java Skrá Hópur_VALUE\n"); return; }
         int vara_COUNT = 실행관리.númer(Hópur_VALUE + 4);

@@ -1,19 +1,19 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** ARM64 മെഷീൻ 경계. 포인터를 Java int로 잘라 넘기지 않는다. */
+/** ARM64 മെഷീൻ അതിർത്തി. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class ബോർഡ് {
     public static native int 표시화소읽기(int 가로, int ലംബം_പദവി);
-    public static native void റൈറ്റ്_ചെയ്യുക_പ്രദര്_ശനം_പെല്(int 가로, int ലംബം_പദവി, int 색);
-    public static native int ഷാഡോയിംഗ്(int 종류, int നടപടി);
+    public static native void റൈറ്റ്_ചെയ്യുക_പ്രദര്_ശനം_പെല്(int 가로, int ലംബം_പദവി, int നിറം);
+    public static native int ഷാഡോയിംഗ്(int ഗണം, int നടപടി);
     public static native void അവസാനിപ്പിക്കുക_വിദൂര_കമാന്_ഡ്(int അവസ്ഥ_മൂല്യം);
     public static native void വിദൂര_കാക്കുക(int അവസ്ഥ_മൂല്യം);
     public static native void 직렬쓰기(int മൂല്യം);
     public static native int 직렬읽기();
-    public static native int 밀리초();
+    public static native int മില്ലിസെക്കൻഡ്();
     public static native int പ്രോസസ്സര്_അനുമതി_നില();
     public static native int 화면준비();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native void 화면점(int 가로, int ലംബം_പദവി, int 색);
+    public static native void 화면점(int 가로, int ലംബം_പദവി, int നിറം);
     public static native void താല്_ക്കാലികമായി_നിര്_ത്തുക_പ്രോസസ്സര്();
     public static native int സൃഷ്_ടിക്കുക_ചുമതല(int സൂചിക);
     public static native int ചുമതല_അവസ്ഥ(int സൂചിക);

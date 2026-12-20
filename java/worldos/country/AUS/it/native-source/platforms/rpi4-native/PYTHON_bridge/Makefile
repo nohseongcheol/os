@@ -18,9 +18,9 @@ INC = -I. -I$(TOP) -I$(BUILD) -I../spazio_utente -I../../../posix-kor/arm64-nati
 CFLAGS = --target=aarch64-none-elf -mcpu=cortex-a72 -mgeneral-regs-only -std=gnu11 -Os -g \
     -ffreestanding -fno-builtin -fno-stack-protector -fno-pic -fno-unwind-tables \
     -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -DNDEBUG $(INC)
-SRC_C = avvia.c 제이코로스모듈.c shared/libc/string0.c shared/libc/printf.c shared/runtime/gchelper_native.c extmod/modhashlib.c extmod/modjson.c
-SRC_QSTR += avvia.c 제이코로스모듈.c extmod/modhashlib.c extmod/modjson.c
-OBJ = $(PY_CORE_O) $(addprefix $(BUILD)/,$(SRC_C:.c=.o)) $(BUILD)/수거저장기.o
+SRC_C = avvia.c ModuloJKorOS.c shared/libc/string0.c shared/libc/printf.c shared/runtime/gchelper_native.c extmod/modhashlib.c extmod/modjson.c
+SRC_QSTR += avvia.c ModuloJKorOS.c extmod/modhashlib.c extmod/modjson.c
+OBJ = $(PY_CORE_O) $(addprefix $(BUILD)/,$(SRC_C:.c=.o)) $(BUILD)/RegistriDelRaccoglitore.o
 all: ../build/user/python.elf
 ../build/user/python.elf: $(OBJ) ../build/user/start.o ../spazio_utente/disposizione_di_collegamento.ld
 	$(ECHO) "LINK $@"

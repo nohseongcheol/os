@@ -3,13 +3,13 @@ package 한국어.자체;
 import java.net.*;
 public final class 연결통신 {
     private 연결통신() {}
-    public static կապ_d584d28a Բաց(String հասցե, int 접속번호) throws 입출력예외 {
-        try { return կապ_d584d28a.Բաց(հասցե, 접속번호);
+    public static կապ_d584d28a Բաց(String հասցե, int Հանգույցի_թիվը) throws 입출력예외 {
+        try { return կապ_d584d28a.Բաց(հասցե, Հանգույցի_թիվը);
         } catch (java.io.IOException Սխալ) { throw 예외변환.ներածում_արտածում(Սխալ); }
         catch (RuntimeException Սխալ) { throw 예외변환.կատարել_հրաման(Սխալ); }
     }
-    public static 수신창구 수신열기(int 접속번호) throws 입출력예외 {
-        try { return 수신창구.Բաց(접속번호);
+    public static 수신창구 수신열기(int Հանգույցի_թիվը) throws 입출력예외 {
+        try { return 수신창구.Բաց(Հանգույցի_թիվը);
         } catch (java.io.IOException Սխալ) { throw 예외변환.ներածում_արտածում(Սխալ); }
         catch (RuntimeException Սխալ) { throw 예외변환.կատարել_հրաման(Սխալ); }
     }

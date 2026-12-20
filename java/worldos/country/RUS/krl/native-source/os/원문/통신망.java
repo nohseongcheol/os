@@ -9,10 +9,10 @@ public final class 통신망 {
     static int[] 받은자료 = new int[4096], 찾은장치 = new int[6];
     static int 찾을주소 = 0, 찾은주소 = 0, 식별자 = 0, 폐기수 = 0;
 
-    static int 수16(int[] 틀, int 위치) { return (틀[위치] << 8) | 틀[위치 + 1]; }
-    static int 수32(int[] 틀, int 위치) { return (수16(틀, 위치) << 16) | 수16(틀, 위치 + 2); }
-    static void 넣기16(int[] 틀, int 위치, int 값) { 틀[위치] = (값 >>> 8) & 255; 틀[위치 + 1] = 값 & 255; }
-    static void 넣기32(int[] 틀, int 위치, int 값) { 넣기16(틀, 위치, 값 >>> 16); 넣기16(틀, 위치 + 2, 값); }
+    static int 수16(int[] 틀, int kohtu) { return (틀[kohtu] << 8) | 틀[kohtu + 1]; }
+    static int 수32(int[] 틀, int kohtu) { return (수16(틀, kohtu) << 16) | 수16(틀, kohtu + 2); }
+    static void 넣기16(int[] 틀, int kohtu, int 값) { 틀[kohtu] = (값 >>> 8) & 255; 틀[kohtu + 1] = 값 & 255; }
+    static void 넣기32(int[] 틀, int kohtu, int 값) { 넣기16(틀, kohtu, 값 >>> 16); 넣기16(틀, kohtu + 2, 값); }
     static int 합(int[] 틀, int 시작, int 길이, int 값) {
         for (int 번호 = 0; 번호 < 길이; 번호 += 2)
             값 += (틀[시작 + 번호] << 8) | (번호 + 1 < 길이 ? 틀[시작 + 번호 + 1] : 0);

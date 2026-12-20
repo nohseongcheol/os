@@ -139,22 +139,22 @@ def Diriša():
             pego_boleng['checks'].append('VNC incorrect password rejected')
             Ikgokaganye,boemo_boleng=화면인증(Dipeakanyo['vnc_password']);assert boemo_boleng==0
             with Ikgokaganye:
-                Ikgokaganye.sendall(b'\x01');초기=정확히(Ikgokaganye,24);너비,높이=struct.unpack('!HH',초기[:4]);Leina=정확히(Ikgokaganye,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==Leina
-                def 화면(증분=0):
-                    Ikgokaganye.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(Ikgokaganye,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    sethalwa_boleng=bytearray(너비*높이*4)
+                Ikgokaganye.sendall(b'\x01');초기=정확히(Ikgokaganye,24);Bophara,Bophagamo=struct.unpack('!HH',초기[:4]);Leina=정확히(Ikgokaganye,struct.unpack('!I',초기[20:24])[0])
+                assert (Bophara,Bophagamo)==(640,480) and b'jkoros native'==Leina
+                def Sekirini(증분=0):
+                    Ikgokaganye.sendall(struct.pack('!BBHHHH',3,증분,0,0,Bophara,Bophagamo));머리=정확히(Ikgokaganye,4);수=struct.unpack('!H',머리[2:])[0];합계=0
+                    sethalwa_boleng=bytearray(Bophara*Bophagamo*4)
                     for _ in range(수):
-                        kamano_ya_x,세로좌표,영역너비,영역높이,mokgwa_mokgwa=struct.unpack('!HHHHi',정확히(Ikgokaganye,12));assert mokgwa_mokgwa==0 and kamano_ya_x+영역너비<=너비 and 세로좌표+영역높이<=높이
+                        kamano_ya_x,세로좌표,영역너비,영역높이,mokgwa_mokgwa=struct.unpack('!HHHHi',정확히(Ikgokaganye,12));assert mokgwa_mokgwa==0 and kamano_ya_x+영역너비<=Bophara and 세로좌표+영역높이<=Bophagamo
                         phele=정확히(Ikgokaganye,영역너비*영역높이*4);합계+=len(phele)
-                        for mothaladi in range(영역높이):sethalwa_boleng[((세로좌표+mothaladi)*너비+kamano_ya_x)*4:((세로좌표+mothaladi)*너비+kamano_ya_x+영역너비)*4]=phele[mothaladi*영역너비*4:(mothaladi+1)*영역너비*4]
+                        for mothaladi in range(영역높이):sethalwa_boleng[((세로좌표+mothaladi)*Bophara+kamano_ya_x)*4:((세로좌표+mothaladi)*Bophara+kamano_ya_x+영역너비)*4]=phele[mothaladi*영역너비*4:(mothaladi+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(sethalwa_boleng),'raw','BGRX').save(str(출력/'native-vnc.png'))
+                        Image.frombytes('RGB',(Bophara,Bophagamo),bytes(sethalwa_boleng),'raw','BGRX').save(str(출력/'native-vnc.png'))
                     return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                수,합계=Sekirini();assert 수>0 and 합계==Bophara*Bophagamo*4
                 pego_boleng['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                수,합계=Sekirini(1);assert 합계<Bophara*Bophagamo*4
                 pego_boleng['checks'].append('RFB incremental update')
                 처음=len(pego_rei)
                 for tlhaka_boleng in 'echo VNC_NATIVE_PASS\r':

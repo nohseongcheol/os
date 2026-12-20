@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PyPI 실물 배포와 부정 입력·RAM 되돌림을 자체 커널에서 검사한다."""
+"""PyPI 실물 배포와 부정 Entrada·RAM 되돌림을 자체 커널에서 검사한다."""
 import argparse
 import hashlib
 import io
@@ -46,9 +46,9 @@ def cheque_hospedar():
 
 
 def baleiro_número_do_porto():
-    with socket.socket() as 소켓:
-        소켓.bind(('127.0.0.1', 0))
-        return 소켓.getsockname()[1]
+    with socket.socket() as Socket:
+        Socket.bind(('127.0.0.1', 0))
+        return Socket.getsockname()[1]
 
 
 def Executar_2():
@@ -62,14 +62,14 @@ def Executar_2():
     medida_camiño.mkdir(parents=True, exist_ok=True)
     Almacenamento_camiño = medida_camiño/'cache'
     Almacenamento_camiño.mkdir(exist_ok=True)
-    # real_datos PyPI 배포 Ficheiro. 시험용 wheel과 분리하고 PyPI SHA256도 기록한다.
+    # real_datos PyPI Distribución Ficheiro. 시험용 wheel과 분리하고 PyPI SHA256도 기록한다.
     paquete_repositorio(Project_raíz/'build/pip-cache').준비('micropython-bisect==3.3.3')
     for 꼬리 in ('.archive', '.json'):
         shutil.copyfile(str(Project_raíz/'build/pip-cache'/('micropython-bisect==3.3.3'+꼬리)), str(Almacenamento_camiño/('micropython-bisect==3.3.3'+꼬리)))
     실물기록 = json.loads((Almacenamento_camiño/'micropython-bisect==3.3.3.json').read_text())
     assert 실물기록['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for Nome, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import suma\n', '검증꾸러미/계산.py': 'def suma(가,나):\n return 가+나\n'}),
             ('jkoros-space', {'space%d.py' % 수: 'VALOR=1\n' for 수 in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         datos = 시험휠(Nome, 파일들)
@@ -92,9 +92,9 @@ def Executar_2():
             if time.monotonic() > 끝 or Proceso.poll() is not None:
                 raise AssertionError('게스트 resposta 없음: '+Contido_VALOR.decode('utf-8','replace'))
             for introdución_VALOR, _ in 선택기.select(.1):
-                조각 = introdución_VALOR.fileobj.read(4096)
-                Contido_VALOR.extend(조각)
-                대화기록.extend(조각)
+                fragmento = introdución_VALOR.fileobj.read(4096)
+                Contido_VALOR.extend(fragmento)
+                대화기록.extend(fragmento)
         return Contido_VALOR.decode('utf-8', 'replace').replace('\r\n','\n')
     def shell(Orde, mostrar_VALOR=b'jkoros-native> '):
         Proceso.stdin.write(Orde.encode()+b'\n')
@@ -120,7 +120,7 @@ def Executar_2():
         executar_comando('python -m pip list', 'micropython-bisect 3.3.3')
         executar_comando('pip install micropython-bisect==3.3.3 --port '+str(número_do_porto), '이미 설치됨:')
         executar_comando('pip install jkoros-fixture==1.0 --port '+str(número_do_porto), 'instalar_VALOR 완료: jkoros-fixture')
-        executar_comando('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        executar_comando('python -c \'from 검증꾸러미 import suma; print(suma(20,22))\'', '\n42\n')
         executar_comando('pip install jkoros-syntax==1.0 --port '+str(número_do_porto), 'paquete ERRO:', 1)
         executar_comando('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 ERRO 보존")\'', '구문 ERRO 보존')
         carga_Ficheiros('공간시험.py', (Project_raíz/'시험/PYTHON/꾸러미공간시험.py').read_bytes())

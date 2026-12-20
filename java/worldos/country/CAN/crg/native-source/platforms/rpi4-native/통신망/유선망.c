@@ -148,7 +148,7 @@ static int 물리준비(void) {
 static void 고리준비(unsigned 바탕) {
     /* Default queue layout from FreeBSD gen_init_{rx,tx}ring. */
     unsigned 고리 = 바탕 + 0xc00 + GENET_DMA_RING_SIZE * 고리번호;
-    for (unsigned 위치 = 0; 위치 <= 0x30; 위치 += 4) 유선저장기(고리 + 위치) = 0;
+    for (unsigned pozisyoon = 0; pozisyoon <= 0x30; pozisyoon += 4) 유선저장기(고리 + pozisyoon) = 0;
     유선저장기(고리 + 0x10) = (고리개수 << 16) | 완충크기;
     유선저장기(고리 + 0x1c) = 고리개수 * GENET_DMA_DESC_SIZE / 4 - 1;
     if (바탕 == GENET_RX_BASE) 유선저장기(고리 + 0x28) = (5 << 16) | (고리개수 >> 4);

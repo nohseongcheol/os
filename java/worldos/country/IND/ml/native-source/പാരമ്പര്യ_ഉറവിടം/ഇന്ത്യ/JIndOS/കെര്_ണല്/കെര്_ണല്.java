@@ -3,7 +3,7 @@ package ഇന്ത്യ.JIndOS.കെര്_ണല്;
 
 import ഇന്ത്യ.JIndOS.기억공간.മെമ്മറി_മാനേജര്;
 import ഇന്ത്യ.JIndOS.기억공간.പേജ്_മാനേജര്;
-import ഇന്ത്യ.JIndOS.입력.입력관리자;
+import ഇന്ത്യ.JIndOS.ഇന്പുട്ട്.입력관리자;
 import ഇന്ത്യ.JIndOS.작업.പ്രോസസ്_മൂല്യം;
 import ഇന്ത്യ.JIndOS.작업.ഷെഡ്യൂളർ;
 import ഇന്ത്യ.JIndOS.체계호출.체계호출;

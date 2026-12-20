@@ -5,7 +5,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import Itàlia.JItaOS.기억공간.Memòria_administrador;
 import Itàlia.JItaOS.기억공간.pàgina_administrador;
-import Itàlia.JItaOS.입력.입력사건;
+import Itàlia.JItaOS.Entrada.입력사건;
 import Itàlia.JItaOS.작업.Procés_VALOR;
 import Itàlia.JItaOS.체계호출.체계호출;
 import Itàlia.JItaOS.sistema_d_arxius.실행파일적재기;
@@ -98,7 +98,7 @@ public final class 전체시험 {
         verificar(호출.접근가능("시험", 1) == -13, "Executa_ordre permís_VALOR rebutjar_VALOR");
         verificar(호출.ID_de_l_usuari() == 0 && 호출.Grup_identificador() == 0, "사용자와 무리 identificador_VALOR");
         verificar("/".equals(호출.현재작업목록(2)) && 호출.canvi_tasca_Llista("/") == 0, "현재 작업 introducció_Llista");
-        verificar(호출.tecnologies_de_la_informació_Terminal(부모, 1), "표준 Sortida 단말");
+        verificar(호출.tecnologies_de_la_informació_Terminal(부모, 1), "표준 Sortida terminal");
         verificar("JItaOS".equals(호출.sistema_Detalls().sistema_nom()), "sistema_operatiu_VALOR msinfo32_exe");
     }
 
@@ -142,7 +142,7 @@ public final class 전체시험 {
 
     private static void 하드웨어시험(호스트하드웨어 dispositiu_VALOR) {
         dispositiu_VALOR.escriure_port_byte(0x3f8, 0xab);
-        verificar(dispositiu_VALOR.tancar_port_byte(0x3f8) == 0xab, "포트 E_S 경계");
+        verificar(dispositiu_VALOR.tancar_port_byte(0x3f8) == 0xab, "포트 E_S frontera");
         verificar(dispositiu_VALOR.직렬기록().contains("JItaOS"), "직렬 LOG_fila");
     }
 

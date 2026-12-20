@@ -8,22 +8,22 @@ import java.util.List;
 /** ELF32 little-endian ukwenza_umyalelo 파일의 머리부와 적재 구역을 검증한다. */
 public final class 실행파일적재기 {
     public static final class icandelo_ixabiso {
-        private final int 종류;
+        private final int udidi;
         private final int iflegi_ixabiso;
         private final int idilesi;
         private final int 파일위치;
         private final int Ubukhulu;
 
-        icandelo_ixabiso(int 종류, int iflegi_ixabiso, int idilesi, int 파일위치, int Ubukhulu) {
-            this.종류 = 종류;
+        icandelo_ixabiso(int udidi, int iflegi_ixabiso, int idilesi, int 파일위치, int Ubukhulu) {
+            this.udidi = udidi;
             this.iflegi_ixabiso = iflegi_ixabiso;
             this.idilesi = idilesi;
             this.파일위치 = 파일위치;
             this.Ubukhulu = Ubukhulu;
         }
 
-        public int 종류() {
-            return 종류;
+        public int udidi() {
+            return udidi;
         }
 
         public int iflegi_ixabiso() {
@@ -79,34 +79,34 @@ public final class 실행파일적재기 {
         }
         List<icandelo_ixabiso> 구역들 = new ArrayList<icandelo_ixabiso>();
         for (int indeksa = 0; indeksa < 구역수; indeksa++) {
-            int 위치 = 구역표위치 + indeksa * icandelo_ufako_nkcukacha_isayizi;
-            int 종류 = ingcaciso_yegama_inani_elipheleleyo(iingcombolo, 위치 + 4);
-            int iflegi_ixabiso = ingcaciso_yegama_inani_elipheleleyo(iingcombolo, 위치 + 8);
-            int idilesi = ingcaciso_yegama_inani_elipheleleyo(iingcombolo, 위치 + 12);
-            int 파일위치 = ingcaciso_yegama_inani_elipheleleyo(iingcombolo, 위치 + 16);
-            int Ubukhulu = ingcaciso_yegama_inani_elipheleleyo(iingcombolo, 위치 + 20);
-            if (Ubukhulu < 0 || (종류 != 8 && ((long) 파일위치 + Ubukhulu > iingcombolo.length || 파일위치 < 0))) {
+            int Indawo = 구역표위치 + indeksa * icandelo_ufako_nkcukacha_isayizi;
+            int udidi = ingcaciso_yegama_inani_elipheleleyo(iingcombolo, Indawo + 4);
+            int iflegi_ixabiso = ingcaciso_yegama_inani_elipheleleyo(iingcombolo, Indawo + 8);
+            int idilesi = ingcaciso_yegama_inani_elipheleleyo(iingcombolo, Indawo + 12);
+            int 파일위치 = ingcaciso_yegama_inani_elipheleleyo(iingcombolo, Indawo + 16);
+            int Ubukhulu = ingcaciso_yegama_inani_elipheleleyo(iingcombolo, Indawo + 20);
+            if (Ubukhulu < 0 || (udidi != 8 && ((long) 파일위치 + Ubukhulu > iingcombolo.length || 파일위치 < 0))) {
                 throw new IllegalArgumentException("ELF icandelo_ixabiso iingcombolo 범위가 올바르지 않습니다.");
             }
-            구역들.add(new icandelo_ixabiso(종류, iflegi_ixabiso, idilesi, 파일위치, Ubukhulu));
+            구역들.add(new icandelo_ixabiso(udidi, iflegi_ixabiso, idilesi, 파일위치, Ubukhulu));
         }
         return new umfanekiso(qala_idilesi, 구역들);
     }
 
-    private int ingcaciso_yegama_inani_elipheleleyo(byte[] iingcombolo, int 위치) {
-        if (위치 < 0 || 위치 > iingcombolo.length - 4) {
+    private int ingcaciso_yegama_inani_elipheleleyo(byte[] iingcombolo, int Indawo) {
+        if (Indawo < 0 || Indawo > iingcombolo.length - 4) {
             throw new IllegalArgumentException("ELF inani_elipheleleyo 범위를 벗어났습니다.");
         }
-        return (iingcombolo[위치] & 0xff)
-                | ((iingcombolo[위치 + 1] & 0xff) << 8)
-                | ((iingcombolo[위치 + 2] & 0xff) << 16)
-                | ((iingcombolo[위치 + 3] & 0xff) << 24);
+        return (iingcombolo[Indawo] & 0xff)
+                | ((iingcombolo[Indawo + 1] & 0xff) << 8)
+                | ((iingcombolo[Indawo + 2] & 0xff) << 16)
+                | ((iingcombolo[Indawo + 3] & 0xff) << 24);
     }
 
-    private int 짧은정수읽기(byte[] iingcombolo, int 위치) {
-        if (위치 < 0 || 위치 > iingcombolo.length - 2) {
+    private int 짧은정수읽기(byte[] iingcombolo, int Indawo) {
+        if (Indawo < 0 || Indawo > iingcombolo.length - 2) {
             throw new IllegalArgumentException("ELF 짧은 inani_elipheleleyo 범위를 벗어났습니다.");
         }
-        return (iingcombolo[위치] & 0xff) | ((iingcombolo[위치 + 1] & 0xff) << 8);
+        return (iingcombolo[Indawo] & 0xff) | ((iingcombolo[Indawo + 1] & 0xff) << 8);
     }
 }

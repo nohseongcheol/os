@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ਅਸਲ_ਸਮੱਗਰੀ ring 3 ELF/ਹੋਸਟ UDP 왕복/ਰੱਖਿਆ_ਕਰਨੀ_ਕੀਮਤ ਗਲਤੀ/시간 제한/잘못된 ELF를 검증한다."""
+"""ਅਸਲ_ਸਮੱਗਰੀ ring 3 ELF/ਹੋਸਟ UDP 왕복/ਰੱਖਿਆ_ਕਰਨੀ_ਕੀਮਤ ਗਲਤੀ/ਵਕ਼ਤ 제한/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -36,7 +36,7 @@ class ਵਰਚੁਅਲ_ਮਸ਼ੀਨ:
             while not (직렬경로.exists() and ਮੌਨੀਟਰ_ਰਸਤਾ.exists()):
                 if self.ਕਾਰਵਾਈ_ਕੀਮਤ.poll() is not None:
                     raise AssertionError(self.ਕਾਰਵਾਈ_ਕੀਮਤ.stderr.read().decode())
-                if time.monotonic() > 끝: raise AssertionError('QEMU ਚਲਾਓ_2 시간 초과')
+                if time.monotonic() > 끝: raise AssertionError('QEMU ਚਲਾਓ_2 ਵਕ਼ਤ 초과')
                 time.sleep(0.03)
             self.직렬.connect(str(직렬경로))
             self.ਮੌਨੀਟਰ_ਕੀਮਤ.connect(str(ਮੌਨੀਟਰ_ਰਸਤਾ))
@@ -199,7 +199,7 @@ def ਅਮਲ_ਕਰੋ_ਆਦੇਸ਼():
                 ਮਸ਼ੀਨ.ਕਮਾਂਡ('run udp 10.0.2.2 {} drop-me'.format(ਪੋਰਟ_ਕੀਮਤ), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
                 ਮਸ਼ੀਨ.ਕਮਾਂਡ('run hello recovered', ['arg: recovered', 'Exit: 0'])
                 ਮਾਪ[종류] = ਮਸ਼ੀਨ.ਲੌਗ_ਕਤਾਰ.decode('utf-8', 'replace')
-                print('PASS: {} ਉਪਭੋਗਤਾ ELF/ring 3/ਆਰਗੂਮੈਂਟ/UDP ਹੋਸਟ 왕복/시간 초과/ਸ਼ੈਲ 복귀'.format(종류), flush=True)
+                print('PASS: {} ਉਪਭੋਗਤਾ ELF/ring 3/ਆਰਗੂਮੈਂਟ/UDP ਹੋਸਟ 왕복/ਵਕ਼ਤ 초과/ਸ਼ੈਲ 복귀'.format(종류), flush=True)
             finally:
                 try: ਮਸ਼ੀਨ.ਕਮਾਂਡ('net', [])
                 except Exception: pass

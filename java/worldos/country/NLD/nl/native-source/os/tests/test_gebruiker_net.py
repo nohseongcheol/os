@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""werkelijk_gegevens ring 3 ELF/host UDP 왕복/beschermen_WAARDE fout/TIJD_WAARDE 제한/잘못된 ELF를 검증한다."""
+"""werkelijk_gegevens ring 3 ELF/host UDP 왕복/beschermen_WAARDE fout/TIJD_WAARDE limietwaarde/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -17,14 +17,14 @@ positie = Path(__file__).resolve().parents[1]
 
 class VM:
     def __init__(self, pad, soort_WAARDE='elf', net_WAARDE=True, Opslag_medium=None):
-        self.임시 = tempfile.TemporaryDirectory(prefix='jkoros-user-test-')
-        map_WAARDE = Path(self.임시.name)
+        self.tijdelijkeWaarde = tempfile.TemporaryDirectory(prefix='jkoros-user-test-')
+        map_WAARDE = Path(self.tijdelijkeWaarde.name)
         self.LOG_RECORD = bytearray()
-        self.직렬 = socket.socket(socket.AF_UNIX)
+        self.seriëleWaarde = socket.socket(socket.AF_UNIX)
         self.monitor_WAARDE = socket.socket(socket.AF_UNIX)
-        직렬경로, monitor_pad = map_WAARDE / 'serial.sock', map_WAARDE / 'monitor.sock'
+        serieelApparaatpad, monitor_pad = map_WAARDE / 'serial.sock', map_WAARDE / 'monitor.sock'
         opdracht = ['qemu-system-i386', '-m', '64M', '-display', 'none', '-no-reboot', '-S',
-                '-serial', 'unix:' + str(직렬경로) + ',server,nowait',
+                '-serial', 'unix:' + str(serieelApparaatpad) + ',server,nowait',
                 '-monitor', 'unix:' + str(monitor_pad) + ',server,nowait']
         opdracht += ['-netdev', 'user,id=net0', '-device', 'rtl8139,netdev=net0'] if net_WAARDE else ['-net', 'none']
         opdracht += ['-kernel', str(pad)] if soort_WAARDE == 'elf' else ['-cdrom', str(pad), '-boot', 'd']
@@ -32,45 +32,45 @@ class VM:
             opdracht += ['-drive', 'file=' + str(Opslag_medium) + ',format=raw,if=ide,index=0']
         self.Proces_WAARDE = subprocess.Popen(opdracht, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         try:
-            끝 = time.monotonic() + 10
-            while not (직렬경로.exists() and monitor_pad.exists()):
+            einde = time.monotonic() + 10
+            while not (serieelApparaatpad.exists() and monitor_pad.exists()):
                 if self.Proces_WAARDE.poll() is not None:
                     raise AssertionError(self.Proces_WAARDE.stderr.read().decode())
-                if time.monotonic() > 끝: raise AssertionError('QEMU starten TIJD_WAARDE 초과')
+                if time.monotonic() > einde: raise AssertionError('QEMU starten TIJD_WAARDE 초과')
                 time.sleep(0.03)
-            self.직렬.connect(str(직렬경로))
+            self.seriëleWaarde.connect(str(serieelApparaatpad))
             self.monitor_WAARDE.connect(str(monitor_pad))
-            self.직렬.setblocking(False)
+            self.seriëleWaarde.setblocking(False)
             self.monitor_WAARDE.sendall(b'cont\n')
             self.wachtstatus('jkoros> ')
         except BaseException:
             self.Sluiten()
             raise
 
-    def wachtstatus(self, 문구, starten=0, 제한=15):
-        끝 = time.monotonic() + 제한
-        while time.monotonic() < 끝:
-            if 문구.encode() in self.LOG_RECORD[starten:]:
+    def wachtstatus(self, uitdrukkingswaarde, starten=0, limietwaarde=15):
+        einde = time.monotonic() + limietwaarde
+        while time.monotonic() < einde:
+            if uitdrukkingswaarde.encode() in self.LOG_RECORD[starten:]:
                 return self.LOG_RECORD[starten:].decode('utf-8', 'replace')
-            Lezen, _, _ = select.select([self.직렬], [], [], 0.1)
+            Lezen, _, _ = select.select([self.seriëleWaarde], [], [], 0.1)
             if Lezen:
-                gegevens = self.직렬.recv(65536)
+                gegevens = self.seriëleWaarde.recv(65536)
                 if not gegevens: break
                 self.LOG_RECORD.extend(gegevens)
             if self.Proces_WAARDE.poll() is not None: break
-        raise AssertionError('wachten_WAARDE fout_WAARDE: ' + 문구 + '\n' + self.LOG_RECORD.decode('utf-8', 'replace'))
+        raise AssertionError('wachten_WAARDE fout_WAARDE: ' + uitdrukkingswaarde + '\n' + self.LOG_RECORD.decode('utf-8', 'replace'))
 
-    def opdracht(self, tekenreeks_WAARDE, 기대):
+    def opdracht(self, tekenreeks_WAARDE, verwachting):
         starten = len(self.LOG_RECORD)
-        self.직렬.sendall((tekenreeks_WAARDE + '\n').encode())
+        self.seriëleWaarde.sendall((tekenreeks_WAARDE + '\n').encode())
         resultaat = self.wachtstatus('jkoros> ', starten)
-        for 문구 in 기대:
-            assert 문구 in resultaat, (tekenreeks_WAARDE, 문구, resultaat)
+        for uitdrukkingswaarde in verwachting:
+            assert uitdrukkingswaarde in resultaat, (tekenreeks_WAARDE, uitdrukkingswaarde, resultaat)
         assert 'PANIC' not in resultaat, resultaat
         return resultaat
 
     def Sluiten(self):
-        self.직렬.close()
+        self.seriëleWaarde.close()
         self.monitor_WAARDE.close()
         if self.Proces_WAARDE.poll() is None:
             self.Proces_WAARDE.terminate()
@@ -79,11 +79,11 @@ class VM:
                 self.Proces_WAARDE.kill()
                 self.Proces_WAARDE.wait()
         self.Proces_WAARDE.communicate()
-        self.임시.cleanup()
+        self.tijdelijkeWaarde.cleanup()
 
 
-def 보호커널(map_WAARDE):
-    사례들 = {
+def beschermdeKernel(map_WAARDE):
+    gevallenoverzicht = {
         'badmem': 'movl $7, 0x00100000',
         'badport': 'movw $0x3f8, %dx\noutb %al, %dx',
         'spin': '1: jmp 1b',
@@ -137,26 +137,26 @@ def 보호커널(map_WAARDE):
         negative: .long -1
         ''',
     }
-    항목들 = ['hello=' + str(positie / 'build/apps/hello.elf')]
-    for Naam, Inhoud_WAARDE in 사례들.items():
+    vermeldingenlijst = ['hello=' + str(positie / 'build/apps/hello.elf')]
+    for Naam, Inhoud_WAARDE in gevallenoverzicht.items():
         broncode = map_WAARDE / (Naam + '.s')
         broncode.write_text('.code32\n.text\n.globl _start\n_start:\n' + Inhoud_WAARDE +
                        '\nmovl $99,%ebx\nxorl %eax,%eax\nint $0x80\n.section .note.GNU-stack,"",@progbits\n')
         subprocess.run(['as', '--32', '-o', str(map_WAARDE / (Naam + '.o')), str(broncode)], check=True)
         subprocess.run(['ld', '-m', 'elf_i386', '-T', str(positie.parent / 'compiler/gebruiker_link_Indeling.ld'),
                         '-o', str(map_WAARDE / (Naam + '.elf')), str(map_WAARDE / (Naam + '.o'))], check=True)
-        항목들.append(Naam + '=' + str(map_WAARDE / (Naam + '.elf')))
+        vermeldingenlijst.append(Naam + '=' + str(map_WAARDE / (Naam + '.elf')))
     informatie_normaal = bytearray((positie / 'build/apps/hello.elf').read_bytes())
-    변형들 = {}
-    nietig_HR = bytearray(informatie_normaal); nietig_HR[0] = 0; 변형들['badelf'] = nietig_HR
-    nietig_HR = bytearray(informatie_normaal); struct.pack_into('<I', nietig_HR, 24, 0x00100000); 변형들['badentry'] = nietig_HR
-    nietig_HR = bytearray(informatie_normaal); struct.pack_into('<I', nietig_HR, 28, 0x7fffffff); 변형들['badtable'] = nietig_HR
+    variantenlijst = {}
+    nietig_HR = bytearray(informatie_normaal); nietig_HR[0] = 0; variantenlijst['badelf'] = nietig_HR
+    nietig_HR = bytearray(informatie_normaal); struct.pack_into('<I', nietig_HR, 24, 0x00100000); variantenlijst['badentry'] = nietig_HR
+    nietig_HR = bytearray(informatie_normaal); struct.pack_into('<I', nietig_HR, 28, 0x7fffffff); variantenlijst['badtable'] = nietig_HR
     nietig_HR = bytearray(informatie_normaal); opzoektabel = struct.unpack_from('<I', nietig_HR, 28)[0]
-    struct.pack_into('<I', nietig_HR, opzoektabel + 20, 0x7fffffff); 변형들['badsize'] = nietig_HR
-    for Naam, gegevens in 변형들.items():
+    struct.pack_into('<I', nietig_HR, opzoektabel + 20, 0x7fffffff); variantenlijst['badsize'] = nietig_HR
+    for Naam, gegevens in variantenlijst.items():
         bestand = map_WAARDE / (Naam + '.elf'); bestand.write_bytes(gegevens)
-        항목들.append(Naam + '=' + str(bestand))
-    subprocess.run([sys.executable, str(positie / 'hulpmiddelen/BIND_eindpunt.py'), '-o', str(map_WAARDE / 'apps.bin')] + 항목들, check=True)
+        vermeldingenlijst.append(Naam + '=' + str(bestand))
+    subprocess.run([sys.executable, str(positie / 'hulpmiddelen/BIND_eindpunt.py'), '-o', str(map_WAARDE / 'apps.bin')] + vermeldingenlijst, check=True)
     broncode = map_WAARDE / 'apps.s'
     broncode.write_text('.section .rodata.apps,"a"\n.globl app_blob_start,app_blob_end\napp_blob_start:\n.incbin "' +
                    str(map_WAARDE / 'apps.bin') + '"\napp_blob_end:\n.section .note.GNU-stack,"",@progbits\n')
@@ -212,15 +212,15 @@ def Uitvoeren_opdracht():
             machine.opdracht('run hello', ['USER MODE ring 3', 'Exit: 0'])
             resultaat['no_nic'] = machine.LOG_RECORD.decode()
         finally: machine.Sluiten()
-        with tempfile.TemporaryDirectory(prefix='jkoros-protection-test-') as 임시:
-            machine = VM(보호커널(Path(임시)), net_WAARDE=False)
+        with tempfile.TemporaryDirectory(prefix='jkoros-protection-test-') as tijdelijkeWaarde:
+            machine = VM(beschermdeKernel(Path(tijdelijkeWaarde)), net_WAARDE=False)
             try:
                 for Naam, Status_WAARDE in [('badmem', 142), ('badport', 141), ('badptr', 0), ('badfile', 0), ('fault', 134),
                                    ('spin', 124), ('badelf', -8), ('badentry', -8), ('badtable', -8), ('badsize', -8)]:
                     machine.opdracht('run ' + Naam, ['Exit: ' + str(Status_WAARDE)])
                     machine.opdracht('run hello', ['USER MODE ring 3', 'Exit: 0'])
                 resultaat['protection'] = machine.LOG_RECORD.decode()
-                print('PASS: gebruikersruimte Geheugen_gegevens/hardware_poort 격리, 잘못된 wijzer/ELF, CPU uitzondering, 무한 sprint_WAARDE 제한', flush=True)
+                print('PASS: gebruikersruimte Geheugen_gegevens/hardware_poort 격리, 잘못된 wijzer/ELF, CPU uitzondering, 무한 sprint_WAARDE limietwaarde', flush=True)
             finally:
                 (positie / 'build/Beveiliging_test-last.log').write_bytes(machine.LOG_RECORD)
                 machine.Sluiten()

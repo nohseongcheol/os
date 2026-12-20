@@ -25,8 +25,8 @@ def გაშვება():
             while 확인표시 not in მონაცემები:
                 if time.monotonic()>დასასრული_ოფსეტი or პროცესი.poll() is not None: raise AssertionError('UART timeout/exit: '+მონაცემები.decode('utf-8','replace'))
                 for 누름값,_ in 준비살피미.select(.1):
-                    조각=누름값.fileobj.read(4096)
-                    if 조각: მონაცემები.extend(조각); 대화기록.extend(조각)
+                    ფარჩა=누름값.fileobj.read(4096)
+                    if ფარჩა: მონაცემები.extend(ფარჩა); 대화기록.extend(ფარჩა)
                 if b'PANIC:' in მონაცემები or b'FAIL ' in მონაცემები: raise AssertionError(მონაცემები)
             return მონაცემები.decode('utf-8','replace').replace('\r\n','\n')
         def გაგზავნა(მონაცემები, 확인표시=b'jkoros-native> '):
@@ -72,11 +72,11 @@ def გაშვება():
             გარემო('echo recovered | wc -c','10\n')
             გარემო("python -c 'import jkoros; print(jkoros.read("+'"/작업/აპი_f5044b9b.txt"'+"))'",'456','exit 0')
             გარემო('cd /; javac Hello.java','Compiled:','exit 0')
-            გარემო('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in ფაილი('/작업/자바.txt')
+            გარემო('java Hello > /작업/ჯავა.txt'); assert '안녕하세요'.encode() in ფაილი('/작업/ჯავა.txt')
             გარემო('cd 작업; echo "echo script > 실행결과" > ბრძანება.sh; echo "false || echo recovered >> 실행결과" >> ბრძანება.sh; sh ბრძანება.sh')
             assert ფაილი('실행결과')==b'script\nrecovered\n'
             გარემო('rm 실행결과; echo "exit 7" > გასვლა_აპი.sh; sh გასვლა_აპი.sh; echo $?','7\n')
-            გარემო('rm გასვლა_აპი.sh ბრძანება.sh აპი_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            გარემო('rm გასვლა_აპი.sh ბრძანება.sh აპი_f5044b9b.txt ჯავა.txt 인사.txt; cd /; rmdir 작업')
             გადამოწმება_ანგარიში['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             გარემო('echo history-proof','history-proof')
             გაზომვა=გაგზავნა(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert გაზომვა.count('history-proof')>=2, გაზომვა

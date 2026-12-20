@@ -27,7 +27,7 @@ class 자료읽기:
         자신.Poziție += lungime_VALUE
         return KR
 
-    def 수(자신, format_VALUE):
+    def număr(자신, format_VALUE):
         return struct.unpack('>' + format_VALUE, 자신.Citire(struct.calcsize('>' + format_VALUE)))[0]
 
 
@@ -41,36 +41,36 @@ class Clasă_VALUE:
     def __init__(자신, Cale):
         자신.Cale = Cale
         Reader_VALUE = 자료읽기(Cale.read_bytes())
-        if Reader_VALUE.수('I') != 0xcafebabe:
+        if Reader_VALUE.număr('I') != 0xcafebabe:
             raise eroare_la_compilare('Java Clasă_VALUE 표식이 아님')
         Reader_VALUE.Citire(4)
-        element_COUNT = Reader_VALUE.수('H')
+        element_COUNT = Reader_VALUE.număr('H')
         자신.constantă_VALUE = [None] * element_COUNT
         INDEX = 1
         while INDEX < element_COUNT:
-            종류 = Reader_VALUE.수('B')
-            if 종류 == 1:
-                VALUE = 수정유티에프해독(Reader_VALUE.Citire(Reader_VALUE.수('H')))
-            elif 종류 == 3:
-                VALUE = Reader_VALUE.수('i')
-            elif 종류 == 4:
+            tipar = Reader_VALUE.număr('B')
+            if tipar == 1:
+                VALUE = 수정유티에프해독(Reader_VALUE.Citire(Reader_VALUE.număr('H')))
+            elif tipar == 3:
+                VALUE = Reader_VALUE.număr('i')
+            elif tipar == 4:
                 VALUE = Reader_VALUE.Citire(4)
-            elif 종류 in (5, 6):
+            elif tipar in (5, 6):
                 VALUE = Reader_VALUE.Citire(8)
-            elif 종류 in (7, 8, 16):
-                VALUE = Reader_VALUE.수('H')
-            elif 종류 in (9, 10, 11, 12, 18):
-                VALUE = (Reader_VALUE.수('H'), Reader_VALUE.수('H'))
-            elif 종류 == 15:
-                VALUE = (Reader_VALUE.수('B'), Reader_VALUE.수('H'))
+            elif tipar in (7, 8, 16):
+                VALUE = Reader_VALUE.număr('H')
+            elif tipar in (9, 10, 11, 12, 18):
+                VALUE = (Reader_VALUE.număr('H'), Reader_VALUE.număr('H'))
+            elif tipar == 15:
+                VALUE = (Reader_VALUE.număr('B'), Reader_VALUE.număr('H'))
             else:
-                raise eroare_la_compilare('지원하지 않는 constantă_VALUE 종류: {}'.format(종류))
-            자신.constantă_VALUE[INDEX] = (종류, VALUE)
-            INDEX += 2 if 종류 in (5, 6) else 1
-        자신.acces_intrare = Reader_VALUE.수('H')
-        자신.Nume = 자신.nume_de_clasă(Reader_VALUE.수('H'))
-        părinte_VALUE = Reader_VALUE.수('H')
-        if 자신.nume_de_clasă(părinte_VALUE) != 'java/lang/Object' or Reader_VALUE.수('H') != 0:
+                raise eroare_la_compilare('지원하지 않는 constantă_VALUE tipar: {}'.format(tipar))
+            자신.constantă_VALUE[INDEX] = (tipar, VALUE)
+            INDEX += 2 if tipar in (5, 6) else 1
+        자신.acces_intrare = Reader_VALUE.număr('H')
+        자신.Nume = 자신.nume_de_clasă(Reader_VALUE.număr('H'))
+        părinte_VALUE = Reader_VALUE.număr('H')
+        if 자신.nume_de_clasă(părinte_VALUE) != 'java/lang/Object' or Reader_VALUE.număr('H') != 0:
             raise eroare_la_compilare(자신.Nume + ': 상속 및 인터페이스는 아직 지원하지 않음')
         자신.valoare_câmp = 자신.멤버읽기(Reader_VALUE)
         자신.funcție_VALUE = 자신.멤버읽기(Reader_VALUE)
@@ -91,17 +91,17 @@ class Clasă_VALUE:
 
     def 속성읽기(자신, Reader_VALUE):
         KR = {}
-        for _ in range(Reader_VALUE.수('H')):
-            Nume = 자신.문자(Reader_VALUE.수('H'))
-            KR[Nume] = Reader_VALUE.Citire(Reader_VALUE.수('I'))
+        for _ in range(Reader_VALUE.număr('H')):
+            Nume = 자신.문자(Reader_VALUE.număr('H'))
+            KR[Nume] = Reader_VALUE.Citire(Reader_VALUE.număr('I'))
         return KR
 
     def 멤버읽기(자신, Reader_VALUE):
         KR = []
-        for _ in range(Reader_VALUE.수('H')):
-            acces_intrare = Reader_VALUE.수('H')
-            Nume = 자신.문자(Reader_VALUE.수('H'))
-            format_VALUE = 자신.문자(Reader_VALUE.수('H'))
+        for _ in range(Reader_VALUE.număr('H')):
+            acces_intrare = Reader_VALUE.număr('H')
+            Nume = 자신.문자(Reader_VALUE.număr('H'))
+            format_VALUE = 자신.문자(Reader_VALUE.număr('H'))
             KR.append((acces_intrare, Nume, format_VALUE, 자신.속성읽기(Reader_VALUE)))
         return KR
 
@@ -129,9 +129,9 @@ def 함수형식(서술):
     return Argumente, restitui_KR
 
 
-def simbol(종류, *부분):
+def simbol(tipar, *부분):
     SURSĂ = '\x00'.join(부분).encode('utf-8')
-    return 'j_{}_{}'.format(종류, hashlib.sha256(SURSĂ).hexdigest()[:24])
+    return 'j_{}_{}'.format(tipar, hashlib.sha256(SURSĂ).hexdigest()[:24])
 
 
 # CPU 경계는 이 클래스와 정확한 funcție_VALUE 서술에 대해서만 허용한다.
@@ -143,12 +143,12 @@ def executa_comandă(Argumente=None):
     parser_48ee4b1b.add_argument('--bundle-runtime', help='executa_comandă 파일과 함께 제공할 같은 CPU/OS용 JDK/JRE 디렉터리')
     parser_48ee4b1b.add_argument('--cc', default='cc', help='OpenJDK program_ecrane_de_lansare/sursă_arborescență 빌드의 C compilator')
     parser_48ee4b1b.add_argument('--cxx', help='openjdk-build의 C++ compilator')
-    parser_48ee4b1b.add_argument('--jobs', type=int, default=2, help='openjdk-build의 generare_sistem 작업 수')
+    parser_48ee4b1b.add_argument('--jobs', type=int, default=2, help='openjdk-build의 generare_sistem 작업 număr')
     parser_48ee4b1b.add_argument('--openjdk-target', help='공식 OpenJDK 교차 generare_sistem țintă (예: aarch64-linux-gnu)')
     parser_48ee4b1b.add_argument('--sysroot', help='교차 generare_sistem 대상의 libc/헤더/bibliotecă 루트')
     parser_48ee4b1b.add_argument('--configure-arg', action='append', default=[], help='공식 configure에 전달할 옵션; --configure-arg=--옵션 format_VALUE')
     parser_48ee4b1b.add_argument('--export', action='append', default=[], help='외부기호=Clasă_VALUE.funcție_VALUE (propriu operand_Teanc ABI)')
-    parser_48ee4b1b.add_argument('--entry', help='예: 계산.Pornește (openjdk-build 이외 대상에서 필수)')
+    parser_48ee4b1b.add_argument('--entry', help='예: sămădaș.Pornește (openjdk-build 이외 대상에서 필수)')
     parser_48ee4b1b.add_argument('-o', '--output', required=True, help='executa_comandă ELF/.o Rezultat; openjdk-build는 전용 generare_sistem 디렉터리')
     parser_48ee4b1b.add_argument('sources', nargs='+')
     parametru_argument = parser_48ee4b1b.parse_args(Argumente)

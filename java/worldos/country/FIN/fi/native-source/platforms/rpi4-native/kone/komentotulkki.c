@@ -11,7 +11,7 @@ extern const unsigned char Pääte_fontti[];
 #define Historia_rivi_LASKE 160
 typedef struct {
     uint32_t 글자칸들[Historia_rivi_LASKE][최대열수]; uint8_t 모양들[Historia_rivi_LASKE][최대열수];
-    unsigned 너비,높이,SARAKKEET,RIVI_LASKE,크기바뀜;
+    unsigned leveys,korkeus,SARAKKEET,RIVI_LASKE,크기바뀜;
     unsigned 살아있음,x_koordinaatti,Y_koordinaatti,RIVI_toimi,SARAKE_toimi,맨위,vierittää,전경색,배경색,탈출상태,parametri_ARVO[4],parametri_INDEKSI,저장행,저장열;
     unsigned 부호없는결과,긴부호없는값,PIENI_ARVO,대체화면,가리개보임;
 } Pääte;
@@ -27,13 +27,13 @@ static void 사각영역(unsigned x_koordinaatti,unsigned Y_koordinaatti,unsigne
     Taulu_suorakulmio_täyttö(x_koordinaatti,Y_koordinaatti,너비값,높이값,색상);
 }
 void Pääte_merkki(unsigned x_koordinaatti,unsigned Y_koordinaatti,unsigned merkkikoodi,unsigned 전경색,unsigned 배경색){
-    unsigned 너비=leveä_merkki(merkkikoodi)*8;if(merkkikoodi==0xffffffffu)return;
-    int 왼쪽=x_koordinaatti,위쪽=Y_koordinaatti,폭=너비,kesto_ARVO=16;
-    if(!보드그림범위(&왼쪽,&위쪽,&폭,&kesto_ARVO))return;
-    if(merkkikoodi==' '){Taulu_suorakulmio_täyttö(왼쪽,위쪽,폭,kesto_ARVO,배경색);return;}
+    unsigned leveys=leveä_merkki(merkkikoodi)*8;if(merkkikoodi==0xffffffffu)return;
+    int vasen=x_koordinaatti,위쪽=Y_koordinaatti,폭=leveys,kesto_ARVO=16;
+    if(!보드그림범위(&vasen,&위쪽,&폭,&kesto_ARVO))return;
+    if(merkkikoodi==' '){Taulu_suorakulmio_täyttö(vasen,위쪽,폭,kesto_ARVO,배경색);return;}
     unsigned HAKU_INDEKSI=merkkikoodi<65536?merkkikoodi:merkkikoodi>=0x1f600&&merkkikoodi<0x1f650?65536+merkkikoodi-0x1f600:0xfffd;
     const unsigned char *fontti_ARVO=Pääte_fontti+HAKU_INDEKSI*32;
-    for(int syöterivi=위쪽;syöterivi<위쪽+kesto_ARVO;syöterivi++){unsigned Background_Intelligent_Transfer_Service_luettelo=fontti_ARVO[(syöterivi-Y_koordinaatti)*2]*256+fontti_ARVO[(syöterivi-Y_koordinaatti)*2+1];for(int paikka_merkintä=왼쪽;paikka_merkintä<왼쪽+폭;paikka_merkintä++)Taulu_kuvapiste(paikka_merkintä,syöterivi,(Background_Intelligent_Transfer_Service_luettelo&(0x8000>>(paikka_merkintä-x_koordinaatti)))?전경색:배경색);}
+    for(int syöterivi=위쪽;syöterivi<위쪽+kesto_ARVO;syöterivi++){unsigned Background_Intelligent_Transfer_Service_luettelo=fontti_ARVO[(syöterivi-Y_koordinaatti)*2]*256+fontti_ARVO[(syöterivi-Y_koordinaatti)*2+1];for(int paikka_merkintä=vasen;paikka_merkintä<vasen+폭;paikka_merkintä++)Taulu_kuvapiste(paikka_merkintä,syöterivi,(Background_Intelligent_Transfer_Service_luettelo&(0x8000>>(paikka_merkintä-x_koordinaatti)))?전경색:배경색);}
 }
 static void nimi_taulukko(unsigned x_koordinaatti,unsigned Y_koordinaatti,const char *merkkijono_data,unsigned 전경색,unsigned 배경색){while(*merkkijono_data){unsigned merkkikoodi=(unsigned char)*merkkijono_data++, 남은수=0;if(merkkikoodi>=0xc0){남은수=merkkikoodi<0xe0?1:merkkikoodi<0xf0?2:3;merkkikoodi&=(1u<<(6-남은수))-1;while(남은수--&&*merkkijono_data)merkkikoodi=(merkkikoodi<<6)|((unsigned char)*merkkijono_data++&63);}Pääte_merkki(x_koordinaatti,Y_koordinaatti,merkkikoodi,전경색,배경색);x_koordinaatti+=leveä_merkki(merkkikoodi)*8;}}
 static unsigned 첫항목(void){return Pääte_merkintä->맨위;}
@@ -59,18 +59,18 @@ static void Sisältö_ARVO(void){
         if((merkki_ARVO==0||merkki_ARVO==' ')&&(merkkijono_data>>4)==0)continue;
         Pääte_merkki(Pääte_merkintä->x_koordinaatti+12+merkkikoodi*8,Pääte_merkintä->Y_koordinaatti+36+반환값*16,merkki_ARVO?merkki_ARVO:' ',색상들[merkkijono_data&15],색상들[merkkijono_data>>4]);
     }}
-    nimi_taulukko(Pääte_merkintä->x_koordinaatti+12,Pääte_merkintä->Y_koordinaatti+Pääte_merkintä->높이-18,Pääte_merkintä->vierittää?"PgDn: recent output":Pääte_merkintä->너비>=500?"F6: next | Corner + left drag: resize":"Corner + left drag: resize",0xece8e2,0x403127);sirkumfleksi_ARVO(1);
+    nimi_taulukko(Pääte_merkintä->x_koordinaatti+12,Pääte_merkintä->Y_koordinaatti+Pääte_merkintä->korkeus-18,Pääte_merkintä->vierittää?"PgDn: recent output":Pääte_merkintä->leveys>=500?"F6: next | Corner + left drag: resize":"Corner + left drag: resize",0xece8e2,0x403127);sirkumfleksi_ARVO(1);
 }
 static void suoritus_kuva(int tunniste_ARVO){
     Pääte_merkintä=&Windows_luettelo[tunniste_ARVO];
-    int 가로=Pääte_merkintä->x_koordinaatti,toimiala_toimi=Pääte_merkintä->Y_koordinaatti,폭=Pääte_merkintä->너비,kesto_ARVO=Pääte_merkintä->높이;
+    int 가로=Pääte_merkintä->x_koordinaatti,toimiala_toimi=Pääte_merkintä->Y_koordinaatti,폭=Pääte_merkintä->leveys,kesto_ARVO=Pääte_merkintä->korkeus;
     if(!보드그림범위(&가로,&toimiala_toimi,&폭,&kesto_ARVO))return;
-    사각영역(Pääte_merkintä->x_koordinaatti,Pääte_merkintä->Y_koordinaatti,Pääte_merkintä->너비,Pääte_merkintä->높이,0x403127);
-    unsigned 색상=tunniste_ARVO==Aihe?0x905020:0x604438;사각영역(Pääte_merkintä->x_koordinaatti,Pääte_merkintä->Y_koordinaatti,Pääte_merkintä->너비,30,색상);
+    사각영역(Pääte_merkintä->x_koordinaatti,Pääte_merkintä->Y_koordinaatti,Pääte_merkintä->leveys,Pääte_merkintä->korkeus,0x403127);
+    unsigned 색상=tunniste_ARVO==Aihe?0x905020:0x604438;사각영역(Pääte_merkintä->x_koordinaatti,Pääte_merkintä->Y_koordinaatti,Pääte_merkintä->leveys,30,색상);
     nimi_taulukko(Pääte_merkintä->x_koordinaatti+12,Pääte_merkintä->Y_koordinaatti+7,"JKOROS Terminal",0xffffff,색상);
     char 수치[2]={(char)('1'+tunniste_ARVO),0};nimi_taulukko(Pääte_merkintä->x_koordinaatti+148,Pääte_merkintä->Y_koordinaatti+7,수치,0xffffff,색상);
-    nimi_taulukko(Pääte_merkintä->x_koordinaatti+240,Pääte_merkintä->Y_koordinaatti+7,Pääte_merkintä->너비>=500?(한글입력?"[FI] F9 / Shift+Space":"[EN] F9 / Shift+Space"):(한글입력?"[FI]":"[EN]"),0xffffff,색상);
-    사각영역(Pääte_merkintä->x_koordinaatti+Pääte_merkintä->너비-32,Pääte_merkintä->Y_koordinaatti+4,26,22,0x5555b8);nimi_taulukko(Pääte_merkintä->x_koordinaatti+Pääte_merkintä->너비-24,Pääte_merkintä->Y_koordinaatti+7,"X",0xffffff,0x5555b8);
+    nimi_taulukko(Pääte_merkintä->x_koordinaatti+240,Pääte_merkintä->Y_koordinaatti+7,Pääte_merkintä->leveys>=500?(한글입력?"[FI] F9 / Shift+Space":"[EN] F9 / Shift+Space"):(한글입력?"[FI]":"[EN]"),0xffffff,색상);
+    사각영역(Pääte_merkintä->x_koordinaatti+Pääte_merkintä->leveys-32,Pääte_merkintä->Y_koordinaatti+4,26,22,0x5555b8);nimi_taulukko(Pääte_merkintä->x_koordinaatti+Pääte_merkintä->leveys-24,Pääte_merkintä->Y_koordinaatti+7,"X",0xffffff,0x5555b8);
     Sisältö_ARVO();
 }
 static void Piirrä_taustanäkymä(void){
@@ -90,15 +90,15 @@ static void Paint_alue(int 가로,int toimiala_toimi,int 폭,int kesto_ARVO){
 static void 다시그리기(void){Paint_alue(0,0,보드화면너비(),보드화면높이());}
 /* 서로 겹치지 않는 새 Ikkuna 영역과 Edellinen_kohde 자리의 네 띠를 복구한다. */
 static void 창자리그리기(int 가로,int toimiala_toimi,int 폭,int kesto_ARVO,Pääte *Ikkuna){
-    int 왼쪽=가로>(int)Ikkuna->x_koordinaatti?가로:(int)Ikkuna->x_koordinaatti;
+    int vasen=가로>(int)Ikkuna->x_koordinaatti?가로:(int)Ikkuna->x_koordinaatti;
     int 위쪽=toimiala_toimi>(int)Ikkuna->Y_koordinaatti?toimiala_toimi:(int)Ikkuna->Y_koordinaatti;
-    int OIKEA=가로+폭<(int)(Ikkuna->x_koordinaatti+Ikkuna->너비)?가로+폭:(int)(Ikkuna->x_koordinaatti+Ikkuna->너비);
-    int 아래쪽=toimiala_toimi+kesto_ARVO<(int)(Ikkuna->Y_koordinaatti+Ikkuna->높이)?toimiala_toimi+kesto_ARVO:(int)(Ikkuna->Y_koordinaatti+Ikkuna->높이);
-    Paint_alue(Ikkuna->x_koordinaatti,Ikkuna->Y_koordinaatti,Ikkuna->너비,Ikkuna->높이);
-    if(왼쪽>=OIKEA||위쪽>=아래쪽){Paint_alue(가로,toimiala_toimi,폭,kesto_ARVO);return;}
+    int OIKEA=가로+폭<(int)(Ikkuna->x_koordinaatti+Ikkuna->leveys)?가로+폭:(int)(Ikkuna->x_koordinaatti+Ikkuna->leveys);
+    int 아래쪽=toimiala_toimi+kesto_ARVO<(int)(Ikkuna->Y_koordinaatti+Ikkuna->korkeus)?toimiala_toimi+kesto_ARVO:(int)(Ikkuna->Y_koordinaatti+Ikkuna->korkeus);
+    Paint_alue(Ikkuna->x_koordinaatti,Ikkuna->Y_koordinaatti,Ikkuna->leveys,Ikkuna->korkeus);
+    if(vasen>=OIKEA||위쪽>=아래쪽){Paint_alue(가로,toimiala_toimi,폭,kesto_ARVO);return;}
     Paint_alue(가로,toimiala_toimi,폭,위쪽-toimiala_toimi);
     Paint_alue(가로,아래쪽,폭,toimiala_toimi+kesto_ARVO-아래쪽);
-    Paint_alue(가로,위쪽,왼쪽-가로,아래쪽-위쪽);
+    Paint_alue(가로,위쪽,vasen-가로,아래쪽-위쪽);
     Paint_alue(OIKEA,위쪽,가로+폭-OIKEA,아래쪽-위쪽);
 }
 static void ilmoitus_Aihe(void){tietojärjestelmät_Odottaa=(tietojärjestelmät_Odottaa&~15u)|(unsigned)(Aihe+1)|0x10000;}
@@ -107,7 +107,7 @@ void Pääte_syöte_tila(unsigned 한글여부){
     /* Update title bars only: a mode switch must not erase an EL0 drawing. */
     if(Aihe>=0){
         Pääte *ikkuna_merkintä=&Windows_luettelo[Aihe];
-        nimi_taulukko(ikkuna_merkintä->x_koordinaatti+240,ikkuna_merkintä->Y_koordinaatti+7,ikkuna_merkintä->너비>=500?(한글입력?"[FI] F9 / Shift+Space":"[EN] F9 / Shift+Space"):(한글입력?"[FI]":"[EN]"),0xffffff,0x905020);
+        nimi_taulukko(ikkuna_merkintä->x_koordinaatti+240,ikkuna_merkintä->Y_koordinaatti+7,ikkuna_merkintä->leveys>=500?(한글입력?"[FI] F9 / Shift+Space":"[EN] F9 / Shift+Space"):(한글입력?"[FI]":"[EN]"),0xffffff,0x905020);
     }
 }
 static void 앞으로올리기(int tunniste_ARVO){if(tunniste_ARVO<0||tunniste_ARVO>=4||!Windows_luettelo[tunniste_ARVO].살아있음)return;int nykyinen_toimi=0;while(nykyinen_toimi<merkintä_LASKE&&tilata_ARVO[nykyinen_toimi]!=tunniste_ARVO)nykyinen_toimi++;for(;nykyinen_toimi+1<merkintä_LASKE;nykyinen_toimi++)tilata_ARVO[nykyinen_toimi]=tilata_ARVO[nykyinen_toimi+1];tilata_ARVO[merkintä_LASKE-1]=tunniste_ARVO;Aihe=tunniste_ARVO;ilmoitus_Aihe();다시그리기();}
@@ -115,7 +115,7 @@ static void 빈칸채우기(unsigned RIVI_toimi){for(unsigned merkkikoodi=0;merk
 static void selvittää_Sisällys(void){Pääte_merkintä->RIVI_toimi=Pääte_merkintä->SARAKE_toimi=Pääte_merkintä->맨위=Pääte_merkintä->vierittää=0;for(unsigned 반환값=0;반환값<Historia_rivi_LASKE;반환값++)빈칸채우기(반환값);if(보이는지())Sisältö_ARVO();}
 static int Luo_merkintä(void){
     if(!보드화면기억공간())return -19;int tunniste_ARVO=0;while(tunniste_ARVO<4&&Windows_luettelo[tunniste_ARVO].살아있음)tunniste_ARVO++;if(tunniste_ARVO==4)return -28;
-    työpöytä_Näkymä=1;Pääte_merkintä=&Windows_luettelo[tunniste_ARVO];memset(Pääte_merkintä,0,sizeof(*Pääte_merkintä));Pääte_merkintä->살아있음=1;Pääte_merkintä->너비=568;Pääte_merkintä->높이=360;Pääte_merkintä->SARAKKEET=68;Pääte_merkintä->RIVI_LASKE=19;Pääte_merkintä->x_koordinaatti=12+tunniste_ARVO*16;Pääte_merkintä->Y_koordinaatti=48+tunniste_ARVO*18;Pääte_merkintä->전경색=7;Pääte_merkintä->가리개보임=1;
+    työpöytä_Näkymä=1;Pääte_merkintä=&Windows_luettelo[tunniste_ARVO];memset(Pääte_merkintä,0,sizeof(*Pääte_merkintä));Pääte_merkintä->살아있음=1;Pääte_merkintä->leveys=568;Pääte_merkintä->korkeus=360;Pääte_merkintä->SARAKKEET=68;Pääte_merkintä->RIVI_LASKE=19;Pääte_merkintä->x_koordinaatti=12+tunniste_ARVO*16;Pääte_merkintä->Y_koordinaatti=48+tunniste_ARVO*18;Pääte_merkintä->전경색=7;Pääte_merkintä->가리개보임=1;
     for(unsigned 반환값=0;반환값<Historia_rivi_LASKE;반환값++)빈칸채우기(반환값);tilata_ARVO[merkintä_LASKE++]=tunniste_ARVO;Aihe=tunniste_ARVO;tietojärjestelmät_Odottaa|=1u<<(4+tunniste_ARVO);ilmoitus_Aihe();다시그리기();return tunniste_ARVO+1;
 }
 static void Sulje_ikkuna(int tunniste_ARVO){
@@ -169,23 +169,23 @@ static int 가리킨창(int 가로,int toimiala_toimi) {
     for(int JONO_ARVO=merkintä_LASKE-1;JONO_ARVO>=0;JONO_ARVO--){
         int tunniste_ARVO=tilata_ARVO[JONO_ARVO];Pääte *Ikkuna=&Windows_luettelo[tunniste_ARVO];
         if(가로>=(int)Ikkuna->x_koordinaatti&&toimiala_toimi>=(int)Ikkuna->Y_koordinaatti&&
-           가로<(int)(Ikkuna->x_koordinaatti+Ikkuna->너비)&&toimiala_toimi<(int)(Ikkuna->Y_koordinaatti+Ikkuna->높이))return tunniste_ARVO;
+           가로<(int)(Ikkuna->x_koordinaatti+Ikkuna->leveys)&&toimiala_toimi<(int)(Ikkuna->Y_koordinaatti+Ikkuna->korkeus))return tunniste_ARVO;
     }return -1;
 }
 static int 모서리찾기(int tunniste_ARVO,int 가로,int toimiala_toimi) {
     if(tunniste_ARVO<0)return 0;Pääte *Ikkuna=&Windows_luettelo[tunniste_ARVO];
-    int 왼쪽=가로<(int)Ikkuna->x_koordinaatti+8,OIKEA=가로>=(int)(Ikkuna->x_koordinaatti+Ikkuna->너비)-8;
-    int 위쪽=toimiala_toimi<(int)Ikkuna->Y_koordinaatti+8,아래쪽=toimiala_toimi>=(int)(Ikkuna->Y_koordinaatti+Ikkuna->높이)-8;
-    return (왼쪽||OIKEA)&&(위쪽||아래쪽)?1+OIKEA+아래쪽*2:0;
+    int vasen=가로<(int)Ikkuna->x_koordinaatti+8,OIKEA=가로>=(int)(Ikkuna->x_koordinaatti+Ikkuna->leveys)-8;
+    int 위쪽=toimiala_toimi<(int)Ikkuna->Y_koordinaatti+8,아래쪽=toimiala_toimi>=(int)(Ikkuna->Y_koordinaatti+Ikkuna->korkeus)-8;
+    return (vasen||OIKEA)&&(위쪽||아래쪽)?1+OIKEA+아래쪽*2:0;
 }
-static int erotin_ARVO(int ARVO,int 최소,int 최대){return ARVO<최소?최소:ARVO>최대?최대:ARVO;}
+static int erotin_ARVO(int ARVO,int minimi,int maksimi){return ARVO<minimi?minimi:ARVO>maksimi?maksimi:ARVO;}
 static void siirrä_muuttaa_kokoa(int 가로,int toimiala_toimi) {
-    Pääte *Ikkuna=&Windows_luettelo[muuttaa_kokoa_vetää];int 왼쪽=처음가로,위쪽=처음세로,OIKEA=처음가로+처음너비,아래쪽=처음세로+처음높이;
-    if(잡은모서리==1||잡은모서리==3)왼쪽=erotin_ARVO(처음가로+가로-잡은가로,0,OIKEA-360);
-    else OIKEA=erotin_ARVO(처음가로+처음너비+가로-잡은가로,왼쪽+360,보드화면너비());
+    Pääte *Ikkuna=&Windows_luettelo[muuttaa_kokoa_vetää];int vasen=처음가로,위쪽=처음세로,OIKEA=처음가로+처음너비,아래쪽=처음세로+처음높이;
+    if(잡은모서리==1||잡은모서리==3)vasen=erotin_ARVO(처음가로+가로-잡은가로,0,OIKEA-360);
+    else OIKEA=erotin_ARVO(처음가로+처음너비+가로-잡은가로,vasen+360,보드화면너비());
     if(잡은모서리<=2)위쪽=erotin_ARVO(처음세로+toimiala_toimi-잡은세로,34,아래쪽-216);
     else 아래쪽=erotin_ARVO(처음세로+처음높이+toimiala_toimi-잡은세로,위쪽+216,보드화면높이());
-    unsigned SARAKKEET=(OIKEA-왼쪽-24)/8,RIVI_LASKE=(아래쪽-위쪽-56)/16;
+    unsigned SARAKKEET=(OIKEA-vasen-24)/8,RIVI_LASKE=(아래쪽-위쪽-56)/16;
     if(Ikkuna->SARAKKEET!=SARAKKEET||Ikkuna->RIVI_LASKE!=RIVI_LASKE){
         Ikkuna->크기바뀜=1;Ikkuna->SARAKKEET=SARAKKEET;Ikkuna->RIVI_LASKE=RIVI_LASKE;
         if(Ikkuna->SARAKE_toimi>=SARAKKEET)Ikkuna->SARAKE_toimi=SARAKKEET-1;
@@ -193,9 +193,9 @@ static void siirrä_muuttaa_kokoa(int 가로,int toimiala_toimi) {
         unsigned 한도=Ikkuna->맨위;if(한도>Historia_rivi_LASKE-RIVI_LASKE)한도=Historia_rivi_LASKE-RIVI_LASKE;
         if(Ikkuna->vierittää>한도)Ikkuna->vierittää=한도;
     }
-    int 옛가로=Ikkuna->x_koordinaatti,옛세로=Ikkuna->Y_koordinaatti,옛폭=Ikkuna->너비,옛길이=Ikkuna->높이;
-    if(옛가로==왼쪽&&옛세로==위쪽&&옛폭==OIKEA-왼쪽&&옛길이==아래쪽-위쪽)return;
-    Ikkuna->x_koordinaatti=왼쪽;Ikkuna->Y_koordinaatti=위쪽;Ikkuna->너비=OIKEA-왼쪽;Ikkuna->높이=아래쪽-위쪽;
+    int 옛가로=Ikkuna->x_koordinaatti,옛세로=Ikkuna->Y_koordinaatti,옛폭=Ikkuna->leveys,옛길이=Ikkuna->korkeus;
+    if(옛가로==vasen&&옛세로==위쪽&&옛폭==OIKEA-vasen&&옛길이==아래쪽-위쪽)return;
+    Ikkuna->x_koordinaatti=vasen;Ikkuna->Y_koordinaatti=위쪽;Ikkuna->leveys=OIKEA-vasen;Ikkuna->korkeus=아래쪽-위쪽;
     창자리그리기(옛가로,옛세로,옛폭,옛길이,Ikkuna);
 }
 void Pääte_osoitin(unsigned Seuraava_kohde,int x_koordinaatti,int Y_koordinaatti){
@@ -211,9 +211,9 @@ void Pääte_osoitin(unsigned Seuraava_kohde,int x_koordinaatti,int Y_koordinaat
     if(vetää_ARVO>=0){
         Pääte *Ikkuna=&Windows_luettelo[vetää_ARVO];
         int 옛가로=Ikkuna->x_koordinaatti,옛세로=Ikkuna->Y_koordinaatti;
-        Ikkuna->x_koordinaatti=erotin_ARVO(x_koordinaatti-vetää_X,0,보드화면너비()-Ikkuna->너비);
-        Ikkuna->Y_koordinaatti=erotin_ARVO(Y_koordinaatti-vetää_Y,34,보드화면높이()-Ikkuna->높이);
-        if(옛가로!=(int)Ikkuna->x_koordinaatti||옛세로!=(int)Ikkuna->Y_koordinaatti)창자리그리기(옛가로,옛세로,Ikkuna->너비,Ikkuna->높이,Ikkuna);
+        Ikkuna->x_koordinaatti=erotin_ARVO(x_koordinaatti-vetää_X,0,보드화면너비()-Ikkuna->leveys);
+        Ikkuna->Y_koordinaatti=erotin_ARVO(Y_koordinaatti-vetää_Y,34,보드화면높이()-Ikkuna->korkeus);
+        if(옛가로!=(int)Ikkuna->x_koordinaatti||옛세로!=(int)Ikkuna->Y_koordinaatti)창자리그리기(옛가로,옛세로,Ikkuna->leveys,Ikkuna->korkeus,Ikkuna);
         return;
     }
     extern int 화면덮음(int,int,int);
@@ -223,14 +223,14 @@ void Pääte_osoitin(unsigned Seuraava_kohde,int x_koordinaatti,int Y_koordinaat
     if(눌림&1){
         if(모서리){
             Pääte *Ikkuna=&Windows_luettelo[tunniste_ARVO];muuttaa_kokoa_vetää=tunniste_ARVO;잡은모서리=모서리;잡은가로=x_koordinaatti;잡은세로=Y_koordinaatti;
-            처음가로=Ikkuna->x_koordinaatti;처음세로=Ikkuna->Y_koordinaatti;처음너비=Ikkuna->너비;처음높이=Ikkuna->높이;
+            처음가로=Ikkuna->x_koordinaatti;처음세로=Ikkuna->Y_koordinaatti;처음너비=Ikkuna->leveys;처음높이=Ikkuna->korkeus;
             if(tunniste_ARVO!=Aihe)앞으로올리기(tunniste_ARVO);return;
         }
         if(Y_koordinaatti<32&&x_koordinaatti>=6&&x_koordinaatti<142){Luo_merkintä();return;}
         if(Y_koordinaatti<32&&x_koordinaatti>=154&&x_koordinaatti<602){앞으로올리기((x_koordinaatti-154)/112);return;}
         if(tunniste_ARVO>=0){
             Pääte *Ikkuna=&Windows_luettelo[tunniste_ARVO];
-            if(Y_koordinaatti<(int)Ikkuna->Y_koordinaatti+30&&x_koordinaatti>=(int)(Ikkuna->x_koordinaatti+Ikkuna->너비)-32){Sulje_ikkuna(tunniste_ARVO);return;}
+            if(Y_koordinaatti<(int)Ikkuna->Y_koordinaatti+30&&x_koordinaatti>=(int)(Ikkuna->x_koordinaatti+Ikkuna->leveys)-32){Sulje_ikkuna(tunniste_ARVO);return;}
             if(tunniste_ARVO!=Aihe)앞으로올리기(tunniste_ARVO);
             if(Y_koordinaatti<(int)Ikkuna->Y_koordinaatti+30){vetää_ARVO=tunniste_ARVO;vetää_X=x_koordinaatti-Ikkuna->x_koordinaatti;vetää_Y=Y_koordinaatti-Ikkuna->Y_koordinaatti;}return;
         }
@@ -251,3 +251,11 @@ kone_Word Taulu_Pääte(kone_Word Toiminto){
     if(Toiminto==3){다시그리기();return 0;}Pääte_merkintä=&Windows_luettelo[tulos];if(!Pääte_merkintä->살아있음)return 0;
     if(Toiminto==4)selvittää_Sisällys();if(Toiminto==5||Toiminto==6){unsigned Edellinen_kohde=단추들;Pääte_osoitin(Toiminto==5?8:16,0,0);단추들=Edellinen_kohde;}return 1;
 }
+
+extern __typeof__(Pääte_Odottaa) terminal_pending __attribute__((alias("Pääte_Odottaa")));
+extern __typeof__(Pääte_merkki) terminal_glyph __attribute__((alias("Pääte_merkki")));
+extern __typeof__(Pääte_osoitin) terminal_pointer __attribute__((alias("Pääte_osoitin")));
+extern __typeof__(Pääte_syöte_tila) terminal_input_mode __attribute__((alias("Pääte_syöte_tila")));
+extern __typeof__(Pääte_tavu) terminal_byte __attribute__((alias("Pääte_tavu")));
+extern __typeof__(Taulu_Pääte) board_terminal __attribute__((alias("Taulu_Pääte")));
+extern __typeof__(터미널바로가기키) terminal_hotkey __attribute__((alias("터미널바로가기키")));

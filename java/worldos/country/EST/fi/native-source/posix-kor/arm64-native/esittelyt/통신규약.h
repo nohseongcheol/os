@@ -14,7 +14,7 @@ struct pk_in_addr { uint32_t s_addr; };
 struct pk_sockaddr_in { uint16_t sin_family, sin_port; struct pk_in_addr sin_addr; unsigned char sin_zero[8]; };
 
 /* suomi 자료형은 makro_ARVO 별칭이 아닌 독립된 구조체다.
- * OSOITE(住所)는 도착할 곳, 갈래는 OSOITE käyttöjärjestelmä_ARVO, datagrammi(電文)은 rajattu_alue_ARVO 있는 통신 자료다. */
+ * OSOITE(住所)는 도착할 곳, 갈래는 OSOITE käyttöjärjestelmä_ARVO, datagrammi(電文)은 rajattu_alue_ARVO 있는 kommunikaatio 자료다. */
 enum verkko_vakio {
     pilvi_Perhe = 2, virta_verkko = 1, datagrammivastake = 2,
     virta_kuljetusprotokolla = 6, datagrammi_protokolla = 17,
@@ -46,14 +46,14 @@ int YHDISTÄ_verkko(int päätepiste, const struct vastake_OSOITE *OSOITE, vasta
 int 통신연결기다리기(int päätepiste, int Odotetaan_LASKE);
 int hyväksyä_verkkoyhteys(int päätepiste, struct vastake_OSOITE *OSOITE, vastake_OSOITE_kesto_TYYPPI *kesto_ARVO);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_connect(int fd, const struct pk_sockaddr *OSOITE, pk_socklen_t kesto_ARVO);
+int pk_listen(int fd, int Odotetaan_LASKE);
+int pk_accept(int fd, struct pk_sockaddr *OSOITE, pk_socklen_t *kesto_ARVO);
+int pk_socket(int OSOITE_Perhe, int type, int Siirrä_protokolla);
+int pk_bind(int fd, const struct pk_sockaddr *OSOITE, pk_socklen_t kesto_ARVO);
+intptr_t pk_sendto(int fd, const void *data, size_t tavu_LASKE, int Asetukset, const struct pk_sockaddr *OSOITE, pk_socklen_t kesto_ARVO);
+intptr_t pk_recvfrom(int fd, void *data, size_t tavu_LASKE, int Asetukset, struct pk_sockaddr *OSOITE, pk_socklen_t *kesto_ARVO);
+int pk_getsockname(int fd, struct pk_sockaddr *OSOITE, pk_socklen_t *kesto_ARVO);
 #ifdef __cplusplus
 }
 #endif

@@ -187,8 +187,8 @@ void 원격살피기(void) {
             struct assh_event_userauth_server_password_s *ទិន្នន័យ=&ព្រឹត្តិការណ៍.userauth_server.password;
             if(같은말(&ទិន្នន័យ->username,"user")&&ទិន្នន័យ->password.size<=256&&!ទិន្នន័យ->new_password.size) {
                 unsigned char ការសង្ខេប_តំលៃ[32];ពីចម្ងាយ_ការសង្ខេប(ទិន្នន័យ->password.data,ទិន្នន័យ->password.size,ការសង្ខេប_តំលៃ);
-                unsigned 차이=0;for(unsigned 순번=0;순번<32;순번++)차이|=ការសង្ខេប_តំលៃ[순번]^셸암호요약[순번];memset(ការសង្ខេប_តំលៃ,0,32);
-                if(!차이)ទិន្នន័យ->result=ASSH_SERVER_PWSTATUS_SUCCESS;
+                unsigned នានត្ត=0;for(unsigned 순번=0;순번<32;순번++)នានត្ត|=ការសង្ខេប_តំលៃ[순번]^셸암호요약[순번];memset(ការសង្ខេប_តំលៃ,0,32);
+                if(!នានត្ត)ទិន្នន័យ->result=ASSH_SERVER_PWSTATUS_SUCCESS;
             }break;
         }
         case ASSH_EVENT_USERAUTH_SERVER_SUCCESS: 인증됨=1;break;

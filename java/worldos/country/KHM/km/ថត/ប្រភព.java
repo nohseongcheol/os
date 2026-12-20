@@ -9,15 +9,15 @@ public class ប្រភព {
         Files.writeString(ឯកសារ, "Hello from WorldOS!\n");
         System.out.print(Files.readString(ឯកសារ));
         SwingUtilities.invokeLater(() -> {
-            JFrame window = new JFrame("WorldOS · OpenJDK · Swing");
-            JButton button = new JButton("Hello / 안녕하세요 / こんにちは / مرحباً");
-            button.setFont(new Font("Dialog", Font.PLAIN, 24));
-            button.addActionListener(event -> JOptionPane.showMessageDialog(window, "Swing is running inside Linux."));
-            window.add(button);
-            window.setSize(720, 200);
-            window.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
-            window.setLocationRelativeTo(null);
-            window.setVisible(true);
+            JFrame វីនដូ = new JFrame("WorldOS · OpenJDK · Swing");
+            JButton ប៊ូតុង = new JButton("Hello / 안녕하세요 / こんにちは / مرحباً");
+            ប៊ូតុង.setFont(new Font("Dialog", Font.PLAIN, 24));
+            ប៊ូតុង.addActionListener(ព្រឹត្តិការណ៍ -> JOptionPane.showMessageDialog(វីនដូ, "Swing is running inside Linux."));
+            វីនដូ.add(ប៊ូតុង);
+            វីនដូ.setSize(720, 200);
+            វីនដូ.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+            វីនដូ.setLocationRelativeTo(null);
+            វីនដូ.setVisible(true);
         });
     }
 }

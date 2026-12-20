@@ -23,6 +23,6 @@ Latviešu·표준 구조체는 16바이트 ABI 배치를 공유하지만 서로 
 lwIP TCP/UDP와 QEMU UART SLIP 연결을 사용한다. faktisks_dati Pi 4 GENET 드라이버는 미지원이다.
 소켓도 faktisks_dati FUNCTION_VALUE `Aizvērt_Fails`로 닫는다.
 
-[사용법·구조·한계](../../platforms/rpi4-native/README.md), [lietotājs ABI](../../platforms/rpi4-native/USER-ABI.md), [EL0 C++ Fails 예제](../../platforms/rpi4-native/lietotājs/DatnesPiemērs.cpp), [UDP 루프백 예제](../../platforms/rpi4-native/lietotājs/통신예제.cpp), [기존 kodols_VALUE 내부 호출 시험](../../platforms/rpi4-native/시험/Fails_Zvani.cpp)을 참고한다.
+[사용법·구조·한계](../../platforms/rpi4-native/README.md), [lietotājs ABI](../../platforms/rpi4-native/USER-ABI.md), [EL0 C++ Fails piemērs](../../platforms/rpi4-native/lietotājs/DatnesPiemērs.cpp), [UDP 루프백 piemērs](../../platforms/rpi4-native/lietotājs/통신예제.cpp), [기존 kodols_VALUE 내부 호출 시험](../../platforms/rpi4-native/시험/Fails_Zvani.cpp)을 참고한다.
 
-C11/C++11의 한글 identifikators_VALUE·헤더 lietot_VALUE, SDK būvējums_sistēma, ELF 업로드·Izpildīt_komanda, Kļūda/부분 ievadizvade 처리는 [한글 개발 매뉴얼](../../platforms/rpi4-native/DEVELOPMENT-KO.md)에 정리했다. [C 연결형 통신 예제](../../platforms/rpi4-native/예제/한글코딩/Stream_VALUE.c)도 제공한다.
+C11/C++11의 한글 identifikators_VALUE·헤더 lietot_VALUE, SDK būvējums_sistēma, ELF 업로드·Izpildīt_komanda, Kļūda/부분 ievadizvade 처리는 [한글 attīstība 매뉴얼](../../platforms/rpi4-native/DEVELOPMENT-KO.md)에 정리했다. [C 연결형 sakars piemērs](../../platforms/rpi4-native/piemērs/한글코딩/Stream_VALUE.c)도 제공한다.

@@ -24,8 +24,8 @@ public class 자체빌드시험 {
         try (ServerSocket 서버 = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Throwable[] Kiremya = new Throwable[1];
             Thread 작업 = new Thread(() -> {
-                try (Socket 연결 = new Socket(InetAddress.getLoopbackAddress(), 서버.getLocalPort())) {
-                    new DataOutputStream(연결.getOutputStream()).writeUTF("한글 소켓");
+                try (Socket Weyungeko = new Socket(InetAddress.getLoopbackAddress(), 서버.getLocalPort())) {
+                    new DataOutputStream(Weyungeko.getOutputStream()).writeUTF("한글 소켓");
                 } catch (Throwable e) { Kiremya[0] = e; }
             });
             서버.setSoTimeout(10000); 작업.start();

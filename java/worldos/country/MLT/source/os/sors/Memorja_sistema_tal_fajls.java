@@ -100,14 +100,14 @@ public final class Memorja_sistema_tal_fajls {
         }
     }
 
-    static void 예제(String fajl, String Kontenut_VALUE) {
+    static void eżempju(String fajl, String Kontenut_VALUE) {
         for (int 수 = 0; 수 < 64; 수++) isem[수] = 수 < fajl.length() ? fajl.charAt(수) : 0;
         for (int 수 = 0; 수 < Kontenut_VALUE.length(); 수++) editja_VALUE[수] = Kontenut_VALUE.charAt(수);
         Store_VALUE(isem, fajl.length(), editja_VALUE, Kontenut_VALUE.length());
     }
 
     static void Ħejji() {
-        예제("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
+        eżempju("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
         int grupp_VALUE = mowbajl_VALUE.자바파일묶음(), daqqas = mowbajl_VALUE.자바파일묶음크기();
         if (daqqas < 8 || 실행관리.수(grupp_VALUE) != 0x464a4b4a) { SMS_Terminal.kiteb("올바르지 않은 Java fajl grupp_VALUE\n"); return; }
         int element_COUNT = 실행관리.수(grupp_VALUE + 4);

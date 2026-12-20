@@ -92,3 +92,5 @@ int प्रयोक्ता_प्रारंभ(int नवापरले�
     }
     mp_deinit(); return राज्य_मूल्य;
 }
+
+extern __typeof__(प्रयोक्ता_प्रारंभ) user_start __attribute__((alias("प्रयोक्ता_प्रारंभ")));

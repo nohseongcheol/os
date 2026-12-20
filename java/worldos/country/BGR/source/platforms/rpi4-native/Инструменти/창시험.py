@@ -34,7 +34,7 @@ def Стартиране():
             기다리기(b'jkoros-native> ',0)
             обвивка('terminal');манипулатор_събитие(.3)
             обвивка('mkdir first; cd first; export NAME=one')
-            изпращам('vi 첫째.py\n'.encode(),b'NORMAL')
+            изпращам('vi първи.py\n'.encode(),b'NORMAL')
             изпращам('i값 = 21\nprint(стойност * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             прекратяване_на_повикването_Изместване=time.monotonic()+3
@@ -42,22 +42,22 @@ def Стартиране():
             изпращам(пряк_път_стойност(1),b'TERMINAL FOCUS 2');манипулатор_събитие(.2)
             assert b'/\r\n' in обвивка('pwd')
             обвивка('export NAME=two')
-            изпращам('vi 둘째.txt\n'.encode(),b'NORMAL')
+            изпращам('vi втори.txt\n'.encode(),b'NORMAL')
             изпращам('i두 번째 Прозорец\n'.encode(),b'INSERT')
             изпращам(кликвам_бутон(180,12),b'TERMINAL FOCUS 1');манипулатор_събитие(.2)
             команда_режим();изпращам(b':wq\r')
             assert b'one:/first' in обвивка('echo "$NAME:$PWD"')
-            assert 'стойност = 21\r\nprint(стойност * 2)'.encode() in обвивка('cat 첫째.py')
-            РЕЗУЛТАТ=обвивка('python 첫째.py');assert b'42\r\n' in РЕЗУЛТАТ,РЕЗУЛТАТ
+            assert 'стойност = 21\r\nprint(стойност * 2)'.encode() in обвивка('cat първи.py')
+            РЕЗУЛТАТ=обвивка('python първи.py');assert b'42\r\n' in РЕЗУЛТАТ,РЕЗУЛТАТ
             # Close the first shell with its actual title-bar X; second editor resumes.
             изпращам(кликвам_бутон(560,63),b'TERMINAL FOCUS 2');манипулатор_събитие(.2)
             команда_режим();изпращам(b':wq\r')
             assert b'two:/' in обвивка('echo "$NAME:$PWD"')
-            assert '두 번째 Прозорец'.encode() in обвивка('cat 둘째.txt')
+            assert '두 번째 Прозорец'.encode() in обвивка('cat втори.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            изпращам('vi 둘째.txt\n'.encode(),b'NORMAL');изпращам(b'xu',b'NORMAL')
+            изпращам('vi втори.txt\n'.encode(),b'NORMAL');изпращам(b'xu',b'NORMAL')
             изпращам(b'iX',b'INSERT');команда_режим();изпращам(b':q\r',b'Unsaved')
-            изпращам(b':q!\r');assert '두 번째 Прозорец'.encode() in обвивка('cat 둘째.txt')
+            изпращам(b':q!\r');assert '두 번째 Прозорец'.encode() in обвивка('cat втори.txt')
             изпращам(пряк_път_стойност(1),b'TERMINAL FOCUS 1');манипулатор_събитие(.2)
             изпращам(пряк_път_стойност(1),b'TERMINAL FOCUS 3');манипулатор_събитие(.2)
             изпращам(пряк_път_стойност(1),b'TERMINAL FOCUS 4');манипулатор_събитие(.2)

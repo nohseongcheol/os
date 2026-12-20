@@ -31,7 +31,7 @@ def bekræfte_sti(Navn, installation_sti=True):
     if '\\' in Navn or any(ord(tegn_VÆRDI) < 32 or ord(tegn_VÆRDI) == 127 for tegn_VÆRDI in Navn):
         raise ValueError('잘못된 bundt Sti 문자')
     if installation_sti and (len(('/lib/' + Navn).encode()) > 63 or Navn in ('Dansk.py', 'bundt.py')):
-        raise ValueError('bundt Sti 제한 또는 standardværdi bibliotek 충돌: ' + Navn)
+        raise ValueError('bundt Sti Begrænsning 또는 standardværdi bibliotek 충돌: ' + Navn)
     return Navn
 
 
@@ -43,7 +43,7 @@ def dekomprimere(fil_post_navn, data, Navn, version_VÆRDI):
         if Sti in 파일들:
             raise ValueError('중복 bundt Sti: ' + Sti)
         if len(Indhold_VÆRDI) > 16384:
-            raise ValueError('파일당 16 KiB 제한 초과: ' + Sti)
+            raise ValueError('파일당 16 KiB Begrænsning 초과: ' + Sti)
         Indhold_VÆRDI.decode('utf-8')
         파일들[Sti] = Indhold_VÆRDI
         if len(파일들) > 16 or sum(map(len, 파일들.values())) > 65536:
@@ -52,7 +52,7 @@ def dekomprimere(fil_post_navn, data, Navn, version_VÆRDI):
         with zipfile.ZipFile(io.BytesIO(data)) as bundt:
             항목들 = bundt.infolist()
             if len(항목들) > 256 or sum(post_VÆRDI_962f286b.file_size for post_VÆRDI_962f286b in 항목들) > 1048576:
-                raise ValueError('Arkiv_VÆRDI udgive_Lager Størrelse 제한 초과')
+                raise ValueError('Arkiv_VÆRDI udgive_Lager Størrelse Begrænsning 초과')
             job_Liste = [post_VÆRDI_962f286b for post_VÆRDI_962f286b in 항목들 if post_VÆRDI_962f286b.filename.endswith('.dist-info/WHEEL')]
             if len(job_Liste) != 1:
                 raise ValueError('wheel kontraktværdi 명세가 필요합니다.')
@@ -83,7 +83,7 @@ def dekomprimere(fil_post_navn, data, Navn, version_VÆRDI):
                 post_TÆL_8f7753a1 += 1
                 i_alt_tilpasse_størrelse += post_VÆRDI_962f286b.size
                 if post_TÆL_8f7753a1 > 256 or i_alt_tilpasse_størrelse > 1048576:
-                    raise ValueError('Arkiv_VÆRDI udgive_Lager Størrelse 제한 초과')
+                    raise ValueError('Arkiv_VÆRDI udgive_Lager Størrelse Begrænsning 초과')
                 bekræfte_sti(post_VÆRDI_962f286b.name, False)
                 부분들 = post_VÆRDI_962f286b.name.split('/')
                 뿌리들.add(부분들[0])
@@ -121,7 +121,7 @@ def 웹읽기(mail, 한도):
             raise ValueError('예상하지 않은 distribution_VÆRDI mail flytte_VÆRDI_83b651b8')
         data = svar.read(한도 + 1)
     if len(data) > 한도:
-        raise ValueError('distribution_VÆRDI Fil Størrelse 제한 초과')
+        raise ValueError('distribution_VÆRDI Fil Størrelse Begrænsning 초과')
     return data
 
 
@@ -158,12 +158,12 @@ class bundt_lager:
             msinfo32_exe = json.loads(웹읽기(mail, 4194304).decode())
             if msinfo32_exe['info'].get('requires_dist'):
                 raise ValueError('자동 의존성 해결은 아직 지원하지 않습니다.')
-            후보 = [post_VÆRDI_962f286b for post_VÆRDI_962f286b in msinfo32_exe['urls'] if not post_VÆRDI_962f286b.get('yanked') and post_VÆRDI_962f286b['filename'].endswith('-none-any.whl')]
-            if not 후보 and Navn.startswith('micropython-'):
-                후보 = [post_VÆRDI_962f286b for post_VÆRDI_962f286b in msinfo32_exe['urls'] if not post_VÆRDI_962f286b.get('yanked') and post_VÆRDI_962f286b['filename'].endswith('.tar.gz')]
-            if not 후보:
+            emne = [post_VÆRDI_962f286b for post_VÆRDI_962f286b in msinfo32_exe['urls'] if not post_VÆRDI_962f286b.get('yanked') and post_VÆRDI_962f286b['filename'].endswith('-none-any.whl')]
+            if not emne and Navn.startswith('micropython-'):
+                emne = [post_VÆRDI_962f286b for post_VÆRDI_962f286b in msinfo32_exe['urls'] if not post_VÆRDI_962f286b.get('yanked') and post_VÆRDI_962f286b['filename'].endswith('.tar.gz')]
+            if not emne:
                 raise ValueError('지원되는 순수 Python distribution_VÆRDI 파일이 없습니다.')
-            markering_VÆRDI = 후보[0]
+            markering_VÆRDI = emne[0]
             data = 웹읽기(markering_VÆRDI['url'], 4194304)
             if hashlib.sha256(data).hexdigest() != markering_VÆRDI['digests']['sha256']:
                 raise ValueError('PyPI distribution_VÆRDI Fil SHA-256 불일치')

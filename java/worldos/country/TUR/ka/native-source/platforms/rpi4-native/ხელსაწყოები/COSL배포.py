@@ -23,16 +23,16 @@ def ჰეში_ფაილი(გეზი):
 def 점검():
     for სახელი in ('vendor/wolfssh', 'vendor/wolfssl', 'დისტანციური_მნიშვნელობა/user_settings.h'):
         if (პროეცირება_ფესვი / სახელი).exists():
-            raise SystemExit('COSL 배포 შეჩერება: 이전 GPL დისტანციური_მნიშვნელობა 구현이 წყარო_ხე 트리에 남아 있습니다: ' + სახელი)
+            raise SystemExit('COSL განაწილება შეჩერება: 이전 GPL დისტანციური_მნიშვნელობა 구현이 წყარო_ხე 트리에 남아 있습니다: ' + სახელი)
     სადენიანი_მნიშვნელობა = (პროეცირება_ფესვი / 'ქსელი_დასტა/სადენიანი_ქსელი.c').read_text()
     if 'BSD-2-Clause AND BSD-4-Clause' not in სადენიანი_მნიშვნელობა or 'SPDX-License-Identifier: GPL' in სადენიანი_მნიშვნელობა:
-        raise SystemExit('COSL 배포 შეჩერება: BSD GENET 구현·고지 გადამოწმება 필요')
+        raise SystemExit('COSL განაწილება შეჩერება: BSD GENET 구현·고지 გადამოწმება 필요')
     for სახელი in ('LICENSE', 'THIRD_PARTY_NOTICES.md'):
         if not (저장소 / სახელი).is_file():
-            raise SystemExit('COSL 배포 고지 없음: ' + სახელი)
+            raise SystemExit('COSL განაწილება 고지 없음: ' + სახელი)
     სიმბოლო_მნიშვნელობა = subprocess.check_output(['aarch64-linux-gnu-nm', str(პროეცირება_ფესვი / 'build/kernel.elf')]).decode()
     if re.search(r'\b(?:wolfSSH_|wolfSSL_|wc_[A-Z])\w*', სიმბოლო_მნიშვნელობა):
-        raise SystemExit('COSL 배포 შეჩერება: 커널에 이전 GPL პაროლი_მნიშვნელობა/SSH 심볼이 남아 있습니다. 다시 빌드하세요.')
+        raise SystemExit('COSL განაწილება შეჩერება: 커널에 이전 GPL პაროლი_მნიშვნელობა/SSH 심볼이 남아 있습니다. 다시 빌드하세요.')
     for სახელი in ('assh_context_create', 'br_des_ct_cbcenc_run', 'br_sha256_init'):
         if not re.search(r'\b' + სახელი + r'$', სიმბოლო_მნიშვნელობა, re.M):
             raise SystemExit('COSL 대체 구현 누락: ' + სახელი)
@@ -53,8 +53,8 @@ def 점검():
 
 def 묶기():
     ანგარიში_მნიშვნელობა = 점검()
-    배포 = პროეცირება_ფესვი / 'dist'
-    배포.mkdir(exist_ok=True)
+    განაწილება = პროეცირება_ფესვი / 'dist'
+    განაწილება.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='cosl-', dir=str(პროეცირება_ფესვი / 'build')) as 임시:
         ჯგუფი_მნიშვნელობა = Path(임시) / 'jkoros-native-relink'
         ჯგუფი_მნიშვნელობა.mkdir()
@@ -129,13 +129,13 @@ This is a relink kit for one device image. Objects contain the same embedded dev
 key as that image. Keep personal development images and build/remote credentials
 out of public source uploads; provision appropriate images for recipients.
 ''')
-        მიზანი = 배포 / 'jkoros-native-relink.tar.gz'
+        მიზანი = განაწილება / 'jkoros-native-relink.tar.gz'
         임시압축 = Path(임시) / მიზანი.name
         with tarfile.open(str(임시압축), 'w:gz') as არქივი_მნიშვნელობა:
             არქივი_მნიშვნელობა.add(str(ჯგუფი_მნიშვნელობა), arcname=ჯგუფი_მნიშვნელობა.name)
         임시압축.replace(მიზანი)
     ანგარიში_მნიშვნელობა['relink_archive_sha256'] = ჰეში_ფაილი(მიზანი)
-    (배포 / 'cosl-distribution.json').write_text(json.dumps(ანგარიში_მნიშვნელობა, ensure_ascii=False, indent=2) + '\n')
+    (განაწილება / 'cosl-distribution.json').write_text(json.dumps(ანგარიში_მნიშვნელობა, ensure_ascii=False, indent=2) + '\n')
     return მიზანი
 
 

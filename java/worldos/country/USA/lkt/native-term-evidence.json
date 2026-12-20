@@ -38,5 +38,194 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "둘": "núŋpa",
+      "둘째": "icinuŋpa",
+      "언어": "iyapi",
+      "오른쪽": "isloyatan",
+      "왼쪽": "catkayata",
+      "첫째": "t_oka",
+      "하나": "waŋží",
+      "넷째": "itópa",
+      "다섯째": "izáptaŋ",
+      "단어": "wičhóiye",
+      "색": "oówa",
+      "셋째": "iyámni",
+      "수": "wóiyawa",
+      "이름": "čhažé",
+      "초": "Okpí",
+      "test_낱말": "test_wičhóiye",
+      "test_언어": "test_iyapi",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "넷째": [
+      "itópa",
+      "number-tables/lakota.htm"
+    ],
+    "다섯째": [
+      "izáptaŋ",
+      "number-tables/lakota.htm"
+    ],
+    "단어": [
+      "wičhóiye",
+      "plm/37301475/lkt-000"
+    ],
+    "둘": [
+      "núŋpa",
+      "wikt/two"
+    ],
+    "둘째": [
+      "icinuŋpa",
+      "wikt/second"
+    ],
+    "색": [
+      "oówa",
+      "wikt-native/Lakota"
+    ],
+    "셋째": [
+      "iyámni",
+      "number-tables/lakota.htm"
+    ],
+    "수": [
+      "wóiyawa",
+      "plm/37301377/lkt-000"
+    ],
+    "언어": [
+      "iyapi",
+      "wikt/language"
+    ],
+    "오른쪽": [
+      "isloyatan",
+      "wikt/right"
+    ],
+    "왼쪽": [
+      "catkayata",
+      "wikt/left"
+    ],
+    "이름": [
+      "čhažé",
+      "plm/19702153/lkt-000"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "t’oka",
+      "wikt/first"
+    ],
+    "초": [
+      "Okpí",
+      "cldr/date-field-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "waŋží",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "number-tables/lakota.htm": {
+      "language": "Lakota",
+      "sha256": "b9fea83742513e900dad6fcdaa8fdfe114e7d9516df00d612e2da6c613b0ab15",
+      "url": "https://www.omniglot.com/language/numbers/lakota.htm"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "wikt-native/Lakota/oówa": {
+      "url": "https://en.wiktionary.org/wiki/o%C3%B3wa#Lakota",
+      "language": "lkt"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_wičhóiye",
+      "subject_role": "단어",
+      "attestation": [
+        "wičhóiye",
+        "plm/37301475/lkt-000"
+      ],
+      "sources": {
+        "plm": {
+          "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+          "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_iyapi",
+      "subject_role": "언어",
+      "attestation": [
+        "iyapi",
+        "wikt/language"
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        }
+      }
+    }
   }
 }

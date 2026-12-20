@@ -6,7 +6,7 @@ public final class 목록 {
     private final ArrayList<String> 항목 = new ArrayList<String>();
     public void 더하기(String 값) { 항목.add(값); }
     public String 읽기(int 순서) { return 항목.get(순서); }
-    public String 바꾸기(int 순서, String 값) { return 항목.set(순서, 값); }
+    public String Esangidwawo_eggyibwewo(int 순서, String 값) { return 항목.set(순서, 값); }
     public String 지우기(int 순서) { return 항목.remove(순서); }
     public int Bunene() { return 항목.size(); }
     public boolean 비었는가() { return 항목.isEmpty(); }

@@ -20,12 +20,12 @@ def Udfør_kommando():
     바꿀선언 = {ENTYDIGE_VÆRDI:navn_tabel[post_VÆRDI_962f286b['Navn']] for ENTYDIGE_VÆRDI,post_VÆRDI_962f286b in erklæring_tabel.items()
                 if post_VÆRDI_962f286b['Navn'] in navn_tabel and post_VÆRDI_962f286b['Navn'] not in SD}
     forbindelse_tabel = {post_VÆRDI_962f286b['Navn']:navn_tabel[post_VÆRDI_962f286b['Navn']] for post_VÆRDI_962f286b in erklæring_tabel.values()
-              if post_VÆRDI_962f286b.get('Tilslut')==4 and post_VÆRDI_962f286b['종류'] in (8,9)
+              if post_VÆRDI_962f286b.get('Tilslut')==4 and post_VÆRDI_962f286b['art'] in (8,9)
               and post_VÆRDI_962f286b['Navn'] in navn_tabel and post_VÆRDI_962f286b['Navn'] not in SD}
     # generere AOT C·어셈블리·공개 SDK가 공유하는 바이너리 Tilslut 이름만 유지한다.
     머리 = ['/* Dansk kilde_træ 이름과 기존 maskine Tilslut kontraktværdi. 자동 generere: 명명/시언어이름.json */',
            '#ifndef 자체기계연결이름머리', '#define 자체기계연결이름머리']
-    머리 += ['#define '+새이름+' '+옛이름 for 옛이름,새이름 in sorted(forbindelse_tabel.items())]
+    머리 += ['#define '+Nyt_navn+' '+옛이름 for 옛이름,Nyt_navn in sorted(forbindelse_tabel.items())]
     머리 += ['#endif','']
     (To_do_rod/'명명/기계연결이름.h').write_text('\n'.join(머리))
     Ændringer_Liste = defaultdict(dict)
@@ -36,17 +36,17 @@ def Udfør_kommando():
     ignorer_VÆRDI = []
     for Fil,ændre_VÆRDI in Ændringer_Liste.items():
         Sti = Path(Fil); 원본 = Sti.read_bytes(); data = 원본
-        for FORSKYDNING_VÆRDI,(옛이름,새이름) in sorted(ændre_VÆRDI.items(),reverse=True):
+        for FORSKYDNING_VÆRDI,(옛이름,Nyt_navn) in sorted(ændre_VÆRDI.items(),reverse=True):
             끝 = FORSKYDNING_VÆRDI+len(옛이름.encode())
             if 원본[FORSKYDNING_VÆRDI:끝] != 옛이름.encode():
                 ignorer_VÆRDI.append((str(Sti.relative_to(To_do_rod)),FORSKYDNING_VÆRDI,옛이름));continue
-            data = data[:FORSKYDNING_VÆRDI]+새이름.encode()+data[끝:]
-            LOG_post.append('{}\t{}\t{}\t{}'.format(Sti.relative_to(To_do_rod),FORSKYDNING_VÆRDI,옛이름,새이름))
+            data = data[:FORSKYDNING_VÆRDI]+Nyt_navn.encode()+data[끝:]
+            LOG_post.append('{}\t{}\t{}\t{}'.format(Sti.relative_to(To_do_rod),FORSKYDNING_VÆRDI,옛이름,Nyt_navn))
         Sti.write_bytes(data)
     # 전처리 매개변수는 AST의 선언으로 나타나지 않는다. 전처리 줄만 보완한다.
     낱말 = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/|\b[A-Za-z_]\w*\b')
     makro_VÆRDI = {post_VÆRDI_962f286b['Navn']:navn_tabel[post_VÆRDI_962f286b['Navn']] for post_VÆRDI_962f286b in erklæring_tabel.values()
-              if post_VÆRDI_962f286b['종류']==501 and post_VÆRDI_962f286b['Navn'] in navn_tabel and post_VÆRDI_962f286b['Navn'] not in SD}
+              if post_VÆRDI_962f286b['art']==501 and post_VÆRDI_962f286b['Navn'] in navn_tabel and post_VÆRDI_962f286b['Navn'] not in SD}
     for Sti in sorted({Path(post_VÆRDI_962f286b['Fil']) for post_VÆRDI_962f286b in erklæring_tabel.values()}):
         linje_Liste = Sti.read_text().splitlines(True); 이어짐 = False
         for INDEKS,Linje in enumerate(linje_Liste):

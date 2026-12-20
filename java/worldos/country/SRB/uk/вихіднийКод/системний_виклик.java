@@ -20,10 +20,10 @@ public final class системний_виклик {
     public static void Запис(RandomAccessFile файл, byte[] дані) throws IOException {
         файл.write(дані);
     }
-    public static void seek(RandomAccessFile файл, long позиція) throws IOException {
+    public static void встановитиПозиціюФайлу(RandomAccessFile файл, long позиція) throws IOException {
         файл.seek(позиція);
     }
-    public static void sync(RandomAccessFile файл) throws IOException {
+    public static void синхронізуватиФайл(RandomAccessFile файл) throws IOException {
         файл.getFD().sync();
     }
     public static void Закрити(RandomAccessFile файл) throws IOException {
@@ -38,7 +38,7 @@ public final class системний_виклик {
     public static Socket З_єднання(String Адреса, int номерПорту) throws IOException {
         return new Socket(Адреса, номерПорту);
     }
-    public static DatagramSocket datagram(int номерПорту) throws SocketException {
+    public static DatagramSocket відкритиСокетДатаграм(int номерПорту) throws SocketException {
         return new DatagramSocket(номерПорту);
     }
     public static Thread потікВиконання(Runnable Дія) {

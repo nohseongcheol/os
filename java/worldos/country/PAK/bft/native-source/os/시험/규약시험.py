@@ -45,7 +45,7 @@ def 실행():
                 결과[종류] = 기계.기록.decode('utf-8', 'replace')
                 print('PASS:', 종류, 'POSIX 파일/공유 위치/삭제 수명/주소 보호/UDP/표준 입력/기존 Java', flush=True)
             finally:
-                기계.닫기()
+                기계.بند_تونگ()
         assert b'posix-udp' in 받은자료 and b'truncate' in 받은자료 and b'' in 받은자료
     finally:
         끝냄.set(); 일꾼.join(timeout=2); 서버.close()

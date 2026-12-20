@@ -19,8 +19,8 @@ static mp_obj_t เปิด_แฟ้ม_วัตถุ(size_t 개수, const m
 }
 MP_DEFINE_CONST_FUN_OBJ_KW(mp_builtin_open_obj, 1, เปิด_แฟ้ม_วัตถุ);
 
-mp_uint_t mp_hal_stdout_tx_strn(const char *ข้อความ, size_t 길이) {
-    intptr_t ผลลัพธ์ = 사용자호출(1, 1, (uintptr_t)ข้อความ, 길이, 0, 0, 0);
+mp_uint_t mp_hal_stdout_tx_strn(const char *ข้อความ, size_t ความยาว) {
+    intptr_t ผลลัพธ์ = 사용자호출(1, 1, (uintptr_t)ข้อความ, ความยาว, 0, 0, 0);
     return ผลลัพธ์ < 0 ? 0 : ผลลัพธ์;
 }
 void mp_hal_stdout_tx_str(const char *สตริง_ข้อมูล) { mp_hal_stdout_tx_strn(สตริง_ข้อมูล, strlen(สตริง_ข้อมูล)); }
@@ -92,3 +92,5 @@ int ผู้ใช้_เริ่ม(int 미사용값) {
     }
     mp_deinit(); return สถานะ_ค่า;
 }
+
+extern __typeof__(ผู้ใช้_เริ่ม) user_start __attribute__((alias("ผู้ใช้_เริ่ม")));

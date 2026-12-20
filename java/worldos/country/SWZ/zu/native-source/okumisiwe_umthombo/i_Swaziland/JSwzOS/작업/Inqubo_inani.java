@@ -67,10 +67,10 @@ public final class Inqubo_inani {
         프로그램끝 = 새끝;
     }
 
-    public void 실행문맥설정(int qala_ikheli, String[] 인자, String[] 환경) {
+    public void 실행문맥설정(int qala_ikheli, String[] 인자, String[] inhlalo) {
         실행시작주소 = qala_ikheli;
         실행인자 = 인자.clone();
-        환경값 = 환경.clone();
+        환경값 = inhlalo.clone();
     }
 
     public int 실행시작주소() { return 실행시작주소; }

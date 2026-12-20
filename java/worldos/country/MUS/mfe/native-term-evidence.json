@@ -38,5 +38,333 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "높이": "oter",
+      "다섯째": "sinkiem",
+      "둘": "de",
+      "둘째": "deziem",
+      "셋째": "trwaziem",
+      "언어": "langaz",
+      "예제": "lexanp",
+      "이름": "non",
+      "첫째": "premie",
+      "초": "segonn",
+      "하나": "enn",
+      "한쌍": "per",
+      "넷째": "katriem",
+      "단어": "mo",
+      "색": "kouler",
+      "속도": "vites",
+      "이유": "fakter",
+      "test_낱말": "test_mo",
+      "test_언어": "test_langaz",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "넷째": [
+      "katriem",
+      "wikt-native/Mauritian Creole",
+      {
+        "entry_language": "Mauritian Creole",
+        "form": "quatrième",
+        "language": "fr",
+        "relation": "inherited"
+      }
+    ],
+    "높이": [
+      "oter",
+      "wikt/height",
+      {
+        "entry_language": "Mauritian Creole",
+        "form": "hauteur",
+        "language": "fr",
+        "relation": "inherited"
+      }
+    ],
+    "다섯째": [
+      "sinkiem",
+      "wikt/fifth",
+      {
+        "entry_language": "Mauritian Creole",
+        "form": "cinquième",
+        "language": "fr",
+        "relation": "inherited"
+      }
+    ],
+    "단어": [
+      "mo",
+      "wikt-native/Mauritian Creole",
+      {
+        "entry_language": "Mauritian Creole",
+        "form": "mot",
+        "language": "fr",
+        "relation": "inherited"
+      }
+    ],
+    "둘": [
+      "de",
+      "wikt/two",
+      {
+        "entry_language": "Mauritian Creole",
+        "form": "deux",
+        "language": "fr",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "deziem",
+      "wikt/second",
+      {
+        "entry_language": "Mauritian Creole",
+        "form": "deuxième",
+        "language": "fr",
+        "relation": "inherited"
+      }
+    ],
+    "색": [
+      "kouler",
+      "wikt-native/Mauritian Creole",
+      {
+        "entry_language": "Mauritian Creole",
+        "form": "couleur",
+        "language": "fr",
+        "relation": "inherited"
+      }
+    ],
+    "셋째": [
+      "trwaziem",
+      "wikt/third",
+      {
+        "entry_language": "Mauritian Creole",
+        "form": "troisième",
+        "language": "fr",
+        "relation": "inherited"
+      }
+    ],
+    "속도": [
+      "vites",
+      "wikt-native/Mauritian Creole",
+      {
+        "entry_language": "Mauritian Creole",
+        "form": "vitesse",
+        "language": "fr",
+        "relation": "inherited"
+      }
+    ],
+    "언어": [
+      "langaz",
+      "wikt/language",
+      {
+        "entry_language_code": "mfe",
+        "form": "langage",
+        "language": "fr",
+        "relation": "inherited"
+      }
+    ],
+    "예제": [
+      "lexanp",
+      "wikt/example",
+      {
+        "entry_language": "Mauritian Creole",
+        "form": "exemple",
+        "language": "fr",
+        "relation": "inherited"
+      }
+    ],
+    "이름": [
+      "non",
+      "wikt/name"
+    ],
+    "이유": [
+      "fakter",
+      "wikt-native/Mauritian Creole",
+      {
+        "entry_language": "Mauritian Creole",
+        "form": "facteur",
+        "language": "fr",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "premie",
+      "wikt/first",
+      {
+        "entry_language": "Mauritian Creole",
+        "form": "premier",
+        "language": "fr",
+        "relation": "inherited"
+      }
+    ],
+    "초": [
+      "segonn",
+      "wikt/second",
+      {
+        "entry_language_code": "mfe",
+        "form": "seconde",
+        "language": "fr",
+        "relation": "inherited"
+      }
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "enn",
+      "wikt/one",
+      {
+        "entry_language": "Mauritian Creole",
+        "form": "un",
+        "language": "fr",
+        "relation": "inherited"
+      }
+    ],
+    "한쌍": [
+      "per",
+      "wikt/pair"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Mauritian Creole/katriem": {
+      "url": "https://en.wiktionary.org/wiki/katriem#Mauritian_Creole",
+      "language": "mfe"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt/height": {
+      "url": "https://en.wiktionary.org/wiki/height#English"
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "wikt-native/Mauritian Creole/mo": {
+      "url": "https://en.wiktionary.org/wiki/mo#Mauritian_Creole",
+      "language": "mfe"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "wikt-native/Mauritian Creole/kouler": {
+      "url": "https://en.wiktionary.org/wiki/kouler#Mauritian_Creole",
+      "language": "mfe"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "wikt-native/Mauritian Creole/vites": {
+      "url": "https://en.wiktionary.org/wiki/vites#Mauritian_Creole",
+      "language": "mfe"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "wikt/example": {
+      "url": "https://en.wiktionary.org/wiki/example#English"
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "wikt-native/Mauritian Creole/fakter": {
+      "url": "https://en.wiktionary.org/wiki/fakter#Mauritian_Creole",
+      "language": "mfe"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_mo",
+      "subject_role": "단어",
+      "attestation": [
+        "mo",
+        "wikt-native/Mauritian Creole",
+        {
+          "entry_language": "Mauritian Creole",
+          "form": "mot",
+          "language": "fr",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Mauritian Creole/mo": {
+          "url": "https://en.wiktionary.org/wiki/mo#Mauritian_Creole",
+          "language": "mfe"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_langaz",
+      "subject_role": "언어",
+      "attestation": [
+        "langaz",
+        "wikt/language",
+        {
+          "entry_language_code": "mfe",
+          "form": "langage",
+          "language": "fr",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

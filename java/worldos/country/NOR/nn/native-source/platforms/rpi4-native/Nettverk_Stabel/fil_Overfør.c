@@ -177,3 +177,6 @@ void 파일전송살피기(void) {
     }
     if (응답전송량 == svare_endre_storleik) { svare_endre_storleik = 응답전송량 = 0; if (avslutt_app) kople_frå(); }
 }
+
+extern __typeof__(fil_Overfør_styring) ftp_control __attribute__((alias("fil_Overfør_styring")));
+extern __typeof__(파일전송살피기) ftp_poll __attribute__((alias("파일전송살피기")));

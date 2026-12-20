@@ -1,14 +1,14 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 /** 제한된 대화형 shell 문법. 파이프는 순차 executa_comandă, 환경은 같은 셸에서 공유한다. */
 public final class shell_sintaxă {
-    static int[] SURSĂ = new int[4 * 4096], 종류 = new int[4 * 128], Pornește = new int[4 * 128], 끝 = new int[4 * 128];
+    static int[] SURSĂ = new int[4 * 4096], tipar = new int[4 * 128], Pornește = new int[4 * 128], 끝 = new int[4 * 128];
     static int[] variabilă_nume = new int[16 * 32], variabilă_date = new int[16 * 256], 이름길이 = new int[16], VALUE_lungime = new int[16];
     static int[] script_VALUE = new int[4 * 16384];
-    static int Stare_VALUE, 깊이, 쓴수;
+    static int Stare_VALUE, Adâncime, 쓴수;
     static boolean 연결중, script_termina_un_apel, extensie_eroare;
     static boolean nume_caracter(int cod_caracter) { return cod_caracter >= 'a' && cod_caracter <= 'z' || cod_caracter >= 'A' && cod_caracter <= 'Z' || cod_caracter == '_' || cod_caracter >= 128; }
     static boolean 이름뒤(int cod_caracter) { return nume_caracter(cod_caracter) || cod_caracter >= '0' && cod_caracter <= '9'; }
-    static void eroare(String SMS) { Avizier.입출력전환(0); 단말.Scriere("Comandă analiza_VALUE: "); 단말.Scriere(SMS); 단말.문자(10); Stare_VALUE = 2; }
+    static void eroare(String SMS) { Avizier.입출력전환(0); terminal.Scriere("Comandă analiza_VALUE: "); terminal.Scriere(SMS); terminal.문자(10); Stare_VALUE = 2; }
     static int Citire(int intrare_COUNT, int 중첩깊이) {
         int curent_INDEX = 0, total_COUNT = 0, BASE_poziție = 중첩깊이 * 4096, caracter_special = 중첩깊이 * 128;
         while (curent_INDEX < intrare_COUNT) {
@@ -39,16 +39,16 @@ public final class shell_sintaxă {
                     if (수치) { eroare("번호를 지정한 Fișier 서술자 I_O 전환은 지원하지 않습니다"); return -1; }
                 }
             }
-            종류[caracter_special + total_COUNT] = 자료종류; Pornește[caracter_special + total_COUNT] = buta_poziție; 끝[caracter_special + total_COUNT] = curent_INDEX; total_COUNT++;
+            tipar[caracter_special + total_COUNT] = 자료종류; Pornește[caracter_special + total_COUNT] = buta_poziție; 끝[caracter_special + total_COUNT] = curent_INDEX; total_COUNT++;
         }
         boolean 낱말 = false;
         for (int Loop_INDEX = 0; Loop_INDEX < total_COUNT; Loop_INDEX++) {
-            int 임시값 = 종류[caracter_special + Loop_INDEX];
+            int 임시값 = tipar[caracter_special + Loop_INDEX];
             if (임시값 == 0) 낱말 = true;
-            else if (임시값 >= 5) { if (++Loop_INDEX == total_COUNT || 종류[caracter_special + Loop_INDEX] != 0) { eroare("I_O 전환에 Fișier 이름이 필요합니다"); return -1; } }
+            else if (임시값 >= 5) { if (++Loop_INDEX == total_COUNT || tipar[caracter_special + Loop_INDEX] != 0) { eroare("I_O 전환에 Fișier 이름이 필요합니다"); return -1; } }
             else { if (!낱말 || Loop_INDEX == total_COUNT - 1 && 임시값 != 1) { eroare("명령이 빠졌습니다"); return -1; } 낱말 = false; }
         }
-        if (total_COUNT > 0 && !낱말 && 종류[caracter_special + total_COUNT - 1] != 1) { eroare("명령이 빠졌습니다"); return -1; }
+        if (total_COUNT > 0 && !낱말 && tipar[caracter_special + total_COUNT - 1] != 1) { eroare("명령이 빠졌습니다"); return -1; }
         return total_COUNT;
     }
     static boolean zonă_SMS(int[] date_ARRAY, int local_buta, int intrare_COUNT, String caracter_poziție) {
@@ -113,10 +113,10 @@ public final class shell_sintaxă {
         return 0;
     }
     static void 환경보기() {
-        단말.Scriere("HOME=/\nPWD="); Memorie_Fișiere.curent_scriere(); 단말.문자(10);
+        terminal.Scriere("HOME=/\nPWD="); Memorie_Fișiere.curent_scriere(); terminal.문자(10);
         for (int Loop_INDEX = 0; Loop_INDEX < 16; Loop_INDEX++) if (이름길이[Loop_INDEX] > 0) {
-            for (int internă_poziție = 0; internă_poziție < 이름길이[Loop_INDEX]; internă_poziție++) Avizier.직렬쓰기(variabilă_nume[Loop_INDEX * 32 + internă_poziție]); 단말.문자('=');
-            for (int internă_poziție = 0; internă_poziție < VALUE_lungime[Loop_INDEX]; internă_poziție++) Avizier.직렬쓰기(variabilă_date[Loop_INDEX * 256 + internă_poziție]); 단말.문자(10);
+            for (int internă_poziție = 0; internă_poziție < 이름길이[Loop_INDEX]; internă_poziție++) Avizier.직렬쓰기(variabilă_nume[Loop_INDEX * 32 + internă_poziție]); terminal.문자('=');
+            for (int internă_poziție = 0; internă_poziție < VALUE_lungime[Loop_INDEX]; internă_poziție++) Avizier.직렬쓰기(variabilă_date[Loop_INDEX * 256 + internă_poziție]); terminal.문자(10);
         }
     }
     static void executa_comandă(int[] date_ARRAY, int 시작변위, int intrare_COUNT, int 중첩깊이) {
@@ -126,24 +126,24 @@ public final class shell_sintaxă {
         int 읽는자리 = 0, 조건성립 = 1;
         while (읽는자리 < total_COUNT) {
             int grup_termina_un_apel = 읽는자리;
-            while (grup_termina_un_apel < total_COUNT && (종류[중첩깊이 * 128 + grup_termina_un_apel] == 0 || 종류[중첩깊이 * 128 + grup_termina_un_apel] >= 4)) grup_termina_un_apel++;
+            while (grup_termina_un_apel < total_COUNT && (tipar[중첩깊이 * 128 + grup_termina_un_apel] == 0 || tipar[중첩깊이 * 128 + grup_termina_un_apel] >= 4)) grup_termina_un_apel++;
             boolean executa = 조건성립 == 1 || 조건성립 == 2 && Stare_VALUE == 0 || 조건성립 == 3 && Stare_VALUE != 0;
             if (executa) {
                 boolean Anteriorul_element_INDEX = false;
                 while (읽는자리 < grup_termina_un_apel) {
-                    int Următorul_poziție = 읽는자리; while (Următorul_poziție < grup_termina_un_apel && 종류[중첩깊이 * 128 + Următorul_poziție] != 4) Următorul_poziție++;
+                    int Următorul_poziție = 읽는자리; while (Următorul_poziție < grup_termina_un_apel && tipar[중첩깊이 * 128 + Următorul_poziție] != 4) Următorul_poziție++;
                     boolean conecta_flux = Următorul_poziție < grup_termina_un_apel; int 입력쪽 = -1, 출력쪽 = -1, 출력방식 = 0;
                     명령해석기.token_COUNT = 0; 쓴수 = 0; extensie_eroare = false;
                     for (int Loop_INDEX = 읽는자리; Loop_INDEX < Următorul_poziție; Loop_INDEX++) {
-                        int 자료종류 = 종류[중첩깊이 * 128 + Loop_INDEX];
-                        if (자료종류 >= 5) { if (자료종류 == 7) { if (입력쪽 >= 0) { eroare("입력 전환이 겹쳤습니다"); return; } 입력쪽 = ++Loop_INDEX; } else { if (출력쪽 >= 0) { eroare("Rezultat 전환이 겹쳤습니다"); return; } 출력쪽 = ++Loop_INDEX; 출력방식 = 자료종류; } continue; }
+                        int 자료종류 = tipar[중첩깊이 * 128 + Loop_INDEX];
+                        if (자료종류 >= 5) { if (자료종류 == 7) { if (입력쪽 >= 0) { eroare("intrare 전환이 겹쳤습니다"); return; } 입력쪽 = ++Loop_INDEX; } else { if (출력쪽 >= 0) { eroare("Rezultat 전환이 겹쳤습니다"); return; } 출력쪽 = ++Loop_INDEX; 출력방식 = 자료종류; } continue; }
                         if (명령해석기.token_COUNT == 32) { eroare("인수가 너무 많습니다"); return; }
                         int argument_INDEX = 명령해석기.token_COUNT++; 명령해석기.시작점[argument_INDEX] = 쓴수;
                         if (!Word_VALUE(Loop_INDEX, 중첩깊이)) return;
                         명령해석기.lungime_VALUE[argument_INDEX] = 쓴수 - 명령해석기.시작점[argument_INDEX];
                     }
                     연결중 = Anteriorul_element_INDEX || conecta_flux || 입력쪽 >= 0 || 출력쪽 >= 0;
-                    if (연결중 && (명령해석기.같음(0, "vi") || 명령해석기.같음(0, "edit") || 명령해석기.같음(0, "load") || 명령해석기.같음(0, "gui") || 명령해석기.같음(0, "terminal") || 명령해석기.같음(0, "sh") || 명령해석기.같음(0, "source"))) { eroare("대화형 명령과 Comandă 파일은 I_O 전환이나 flux_VALUE 연결에 쓸 수 없습니다"); return; }
+                    if (연결중 && (명령해석기.같음(0, "vi") || 명령해석기.같음(0, "edit") || 명령해석기.같음(0, "load") || 명령해석기.같음(0, "gui") || 명령해석기.같음(0, "terminal") || 명령해석기.같음(0, "sh") || 명령해석기.같음(0, "source"))) { eroare("대화형 명령과 Comandă 파일은 I_O 전환이나 flux_VALUE 연결에 쓸 număr 없습니다"); return; }
                     셸입출력.Pornește(Anteriorul_element_INDEX, conecta_flux);
                     for (int 입출력바꿈 = 0; 입출력바꿈 < 2; 입출력바꿈++) {
                         int intrare_poziție = 입출력바꿈 == 0 ? 입력쪽 : 출력쪽; if (intrare_poziție < 0) continue;
@@ -155,7 +155,7 @@ public final class shell_sintaxă {
                         if (입출력바꿈 == 0) 셸입출력.fișier_de_intrare = 처리값; else 셸입출력.fișier_de_ieșire = 처리값;
                     }
                     셸입출력.대화허용 = 중첩깊이 == 0 && 읽는자리 == 0 && Următorul_poziție == total_COUNT;
-                    깊이 = 중첩깊이; 명령해석기.KR = 0; Avizier.입출력전환(1);
+                    Adâncime = 중첩깊이; 명령해석기.KR = 0; Avizier.입출력전환(1);
                     명령해석기.Comandă();
                     Avizier.Terminal(3);
                     int 반환값 = 명령해석기.KR, flux_eroare = 셸입출력.eroare_VALUE;
@@ -166,13 +166,13 @@ public final class shell_sintaxă {
                     Anteriorul_element_INDEX = true; 읽는자리 = Următorul_poziție + 1;
                 }
             }
-            if (grup_termina_un_apel < total_COUNT) 조건성립 = 종류[중첩깊이 * 128 + grup_termina_un_apel];
+            if (grup_termina_un_apel < total_COUNT) 조건성립 = tipar[중첩깊이 * 128 + grup_termina_un_apel];
             읽는자리 = grup_termina_un_apel + 1;
         }
     }
     static void executa_Fișier() {
-        if (명령해석기.token_COUNT != 2 || 깊이 >= 3) { 명령해석기.KR = 2; 단말.Scriere("사용법: sh Fișier (imbricare_VALUE 깊이 <= 3)\n"); return; }
-        int 중첩깊이 = 깊이 + 1, 처리값 = 명령해석기.Cale(1); if (처리값 >= 0) 처리값 = Memorie_Fișiere.Deschide(0);
+        if (명령해석기.token_COUNT != 2 || Adâncime >= 3) { 명령해석기.KR = 2; terminal.Scriere("사용법: sh Fișier (imbricare_VALUE Adâncime <= 3)\n"); return; }
+        int 중첩깊이 = Adâncime + 1, 처리값 = 명령해석기.Cale(1); if (처리값 >= 0) 처리값 = Memorie_Fișiere.Deschide(0);
         if (처리값 < 0) { 명령해석기.eroare(처리값); return; }
         int intrare_COUNT = 0, byte_date;
         while ((byte_date = Memorie_Fișiere.Citire(처리값)) != 256 && byte_date >= 0 && intrare_COUNT < 16384) script_VALUE[중첩깊이 * 16384 + intrare_COUNT++] = byte_date;
@@ -182,6 +182,6 @@ public final class shell_sintaxă {
             int 유효길이 = termina_un_apel_poziție - 읽는자리; if (유효길이 > 0 && script_VALUE[중첩깊이 * 16384 + termina_un_apel_poziție - 1] == 13) 유효길이--;
             executa_comandă(script_VALUE, 중첩깊이 * 16384 + 읽는자리, 유효길이, 중첩깊이); 읽는자리 = termina_un_apel_poziție + 1;
         }
-        명령해석기.KR = Stare_VALUE; script_termina_un_apel = false; 깊이 = 중첩깊이 - 1;
+        명령해석기.KR = Stare_VALUE; script_termina_un_apel = false; Adâncime = 중첩깊이 - 1;
     }
 }

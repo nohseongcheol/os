@@ -19,10 +19,10 @@ public final class mreža_Alati {
                 | (podaci[Položaj + 3] & 0xffL);
     }
 
-    public static int oblak_kontrolni_zbroj(byte[] podaci, int Pokreni, int 길이) {
-        범위확인(podaci, Pokreni, 길이);
+    public static int oblak_kontrolni_zbroj(byte[] podaci, int Pokreni, int duljina) {
+        범위확인(podaci, Pokreni, duljina);
         long SUM_VALUE = 0;
-        int 끝 = Pokreni + 길이;
+        int 끝 = Pokreni + duljina;
         int Položaj = Pokreni;
         while (Položaj + 1 < 끝) {
             SUM_VALUE += 큰순서짧은정수(podaci, Položaj);
@@ -57,8 +57,8 @@ public final class mreža_Alati {
         return verzija_VALUE == 4 && 머리길이 >= 20 && podaci.length - Položaj >= 머리길이;
     }
 
-    private static void 범위확인(byte[] podaci, int Pokreni, int 길이) {
-        if (podaci == null || Pokreni < 0 || 길이 < 0 || Pokreni > podaci.length - 길이) {
+    private static void 범위확인(byte[] podaci, int Pokreni, int duljina) {
+        if (podaci == null || Pokreni < 0 || duljina < 0 || Pokreni > podaci.length - duljina) {
             throw new IllegalArgumentException("mreža_hrpa podaci 범위를 벗어났습니다.");
         }
     }

@@ -72,11 +72,11 @@ def Gweithredu_2():
             cragen('echo recovered | wc -c','10\n')
             cragen("python -c 'import jkoros; print(jkoros.read("+'"/작업/Rhaglen_f5044b9b.txt"'+"))'",'456','exit 0')
             cragen('cd /; javac Hello.java','Compiled:','exit 0')
-            cragen('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in Ffeil('/작업/자바.txt')
+            cragen('java Hello > /작업/Java.txt'); assert '안녕하세요'.encode() in Ffeil('/작업/Java.txt')
             cragen('cd 작업; echo "echo script > 실행결과" > Gorchymyn.sh; echo "false || echo recovered >> 실행결과" >> Gorchymyn.sh; sh Gorchymyn.sh')
             assert Ffeil('실행결과')==b'script\nrecovered\n'
             cragen('rm 실행결과; echo "exit 7" > gadael_Rhaglen.sh; sh gadael_Rhaglen.sh; echo $?','7\n')
-            cragen('rm gadael_Rhaglen.sh Gorchymyn.sh Rhaglen_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            cragen('rm gadael_Rhaglen.sh Gorchymyn.sh Rhaglen_f5044b9b.txt Java.txt 인사.txt; cd /; rmdir 작업')
             dilysu_adrodd['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             cragen('echo history-proof','history-proof')
             mesur=anfon(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert mesur.count('history-proof')>=2, mesur

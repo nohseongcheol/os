@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import 한국어.자바.*;
+import 한국어.جاوا.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -31,10 +31,10 @@ public class 통합시험 {
         تصديق_ڪريو(Arrays.asList(1, 2, 3).stream().mapToInt(x -> x * x).sum() == 14, "LAMBDA_STREAM");
         try { throw new IOException("ڪارگر_ڪريو"); }
         catch (IOException 예외) { تصديق_ڪريو(예외.getMessage().equals("ڪارگر_ڪريو"), "EXCEPTION"); }
-        AtomicInteger 합 = new AtomicInteger();
-        Thread لڙي_قدر = 작업.هلائڻ("한글 لڙي_قدر", () -> 합.set(123));
+        AtomicInteger جوڙ = new AtomicInteger();
+        Thread لڙي_قدر = 작업.هلائڻ("한글 لڙي_قدر", () -> جوڙ.set(123));
         작업.기다리기(لڙي_قدر);
-        تصديق_ڪريو(합.get() == 123, "THREAD");
+        تصديق_ڪريو(جوڙ.get() == 123, "THREAD");
         ExecutorService 일꾼 = Executors.newSingleThreadExecutor();
         try (ServerSocket سرور_قدر = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Future<?> جواب_ڏيو = 일꾼.submit(() -> {
@@ -47,7 +47,7 @@ public class 통합시험 {
                     소켓.getOutputStream().write(باڊي_متن);
                 } catch (IOException نقص) { throw new UncheckedIOException(نقص); }
             });
-            تصديق_ڪريو(통신.가져오기(URI.create("http://127.0.0.1:" + سرور_قدر.getLocalPort()), Duration.ofSeconds(30)).body().equals(متن), "HTTP_TCP");
+            تصديق_ڪريو(سنچار.가져오기(URI.create("http://127.0.0.1:" + سرور_قدر.getLocalPort()), Duration.ofSeconds(30)).body().equals(متن), "HTTP_TCP");
             جواب_ڏيو.get(30, TimeUnit.SECONDS);
         } finally { 일꾼.shutdownNow(); }
         تصديق_ڪريو(new ProcessBuilder("/bin/echo", "عمل_قدر").start().waitFor() == 0, "PROCESS");

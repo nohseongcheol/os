@@ -14,7 +14,7 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.lelokelelo_boleng = Path(self.임시.name)
 
-    def aga_mohlodi(self, mohlodi, 추가=None, 성공=True, nepo='linux', 내보냄=None):
+    def aga_mohlodi(self, mohlodi, 추가=None, Katlego=True, nepo='linux', 내보냄=None):
         tsela_Lenaneo = []
         for Leina, Diteng_boleng in dict({'시험': mohlodi}, **(추가 or {})).items():
             Tsejana = self.lelokelelo_boleng / (Leina + '.java')
@@ -24,7 +24,7 @@ class 네이티브시험(unittest.TestCase):
         if 내보냄 is not None: Taelo += ['--export', 내보냄]
         결과 = subprocess.run(Taelo + tsela_Lenaneo,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if Katlego:
             self.assertEqual(결과.returncode, 0, 결과.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(결과.returncode, 0)
@@ -52,14 +52,14 @@ class 네이티브시험(unittest.TestCase):
                     + (가 << 나) + (가 >> 나) + (가 >>> 나);
             }
             public static int Diriša() {
-                int 합 = 7;
+                int Palomoka = 7;
                 int boleng = 12345;
                 for (int lokela = -65; lokela <= 65; lokela++) {
                     boleng = boleng * 1664525 + 1013904223;
-                    합 = 합 * 31 + 섞기(boleng, lokela);
-                    합 += (byte)boleng + (short)boleng + (char)boleng;
+                    Palomoka = Palomoka * 31 + 섞기(boleng, lokela);
+                    Palomoka += (byte)boleng + (short)boleng + (char)boleng;
                 }
-                return (합 & 0x7fffffff) % 251;
+                return (Palomoka & 0x7fffffff) % 251;
             }
         }''')
 
@@ -67,11 +67,11 @@ class 네이티브시험(unittest.TestCase):
         self.자바대조('''public class 시험 {
             static int[] boleng = {0, 1, -1, 7, -7, 2147483647, -2147483648};
             public static int Diriša() {
-                int 합 = 13;
+                int Palomoka = 13;
                 for (int 가 = 0; 가 < boleng.length; 가++)
                     for (int 나 = 1; 나 < boleng.length; 나++)
-                        합 = 합 * 31 + boleng[가] / boleng[나] + boleng[가] % boleng[나];
-                return (합 & 0x7fffffff) % 251;
+                        Palomoka = Palomoka * 31 + boleng[가] / boleng[나] + boleng[가] % boleng[나];
+                return (Palomoka & 0x7fffffff) % 251;
             }
         }''')
 
@@ -133,7 +133,7 @@ class 네이티브시험(unittest.TestCase):
         선언 = '\n'.join('int boleng{} = {};'.format(lokela, lokela) for lokela in range(270))
         덧셈 = '+'.join('boleng{}'.format(lokela) for lokela in range(270))
         self.자바대조('public class 시험 { public static int Diriša() {' + 선언 +
-                    'boleng_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'boleng269 += 300; return (' + 덧셈 + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,19 +163,19 @@ class 네이티브시험(unittest.TestCase):
         ]
         for 몸체 in 경우들:
             with self.subTest(몸체=몸체):
-                self.aga_mohlodi('public class 시험 { ' + 몸체 + ' }', 성공=False)
+                self.aga_mohlodi('public class 시험 { ' + 몸체 + ' }', Katlego=False)
 
     def test_실패시기존출력보존(self):
         출력 = self.lelokelelo_boleng / 'native'
         출력.write_bytes(b'original-output')
-        self.aga_mohlodi('public class 시험 { public static int Diriša() { return missing; } }', 성공=False)
+        self.aga_mohlodi('public class 시험 { public static int Diriša() { return missing; } }', Katlego=False)
         self.assertEqual(출력.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
         self.aga_mohlodi('public class 시험 { public static int Diriša() { return 37; } }')
         self.assertEqual((self.lelokelelo_boleng / 'native').read_bytes()[:5], b'\x7fELF\x01')
-        표 = subprocess.check_output(['readelf', '-l', str(self.lelokelelo_boleng / 'native')])
-        self.assertNotIn(b'INTERP', 표)
+        Lenaneo = subprocess.check_output(['readelf', '-l', str(self.lelokelelo_boleng / 'native')])
+        self.assertNotIn(b'INTERP', Lenaneo)
         self.assertEqual(self.실행결과(), 37)
 
     def test_사용자ELF와ABI분리(self):
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.lelokelelo_boleng / 'native')]))
         # mošomiši ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.aga_mohlodi('public class 시험 { public static int Diriša() { return sedirišwa_boleng.포트읽기(1); } }',
-                    {'sedirišwa_boleng': 'public class sedirišwa_boleng { public static native int 포트읽기(int boleng); }'}, 성공=False, nepo='user')
+                    {'sedirišwa_boleng': 'public class sedirišwa_boleng { public static native int 포트읽기(int boleng); }'}, Katlego=False, nepo='user')
 
     def test_내보내기검증(self):
         mohlodi = 'public class 시험 { public static int Diriša() { return 0; } static int 호출(int boleng) { return boleng; } }'
         self.aga_mohlodi(mohlodi, nepo='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.lelokelelo_boleng / 'native')]))
-        self.aga_mohlodi(mohlodi, 성공=False, 내보냄='bad;name=시험.호출')
-        self.aga_mohlodi(mohlodi, 성공=False, 내보냄='missing=시험.없음')
+        self.aga_mohlodi(mohlodi, Katlego=False, 내보냄='bad;name=시험.호출')
+        self.aga_mohlodi(mohlodi, Katlego=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

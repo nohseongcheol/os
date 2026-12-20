@@ -13,7 +13,7 @@ public final class esecuzione_manager {
     }
 
     static int numero(int e_mail) { return Memoria_area.analizzare_intero(e_mail); }
-    static int 짧은수(int e_mail) { return cellulare_VALORE.기억읽기(e_mail) | cellulare_VALORE.기억읽기(e_mail + 1) << 8; }
+    static int valoreInteroCorto(int e_mail) { return cellulare_VALORE.leggiMemoria(e_mail) | cellulare_VALORE.leggiMemoria(e_mail + 1) << 8; }
     static void scrivere_numero(int e_mail, int VALORE) {
         for (int INDICE = 0; INDICE < 4; INDICE++) cellulare_VALORE.scrivere_Memoria(e_mail + INDICE, VALORE >>> (INDICE * 8));
     }
@@ -29,8 +29,8 @@ public final class esecuzione_manager {
     static void voce_elenco() {
         for (int INDICE = 0; INDICE < gruppo_CONTA_NUMERI(); INDICE++) {
             int voce_VALORE = cellulare_VALORE.eseguibile_aggregare() + 8 + INDICE * 24;
-            for (int carattere_VALORE = 0; carattere_VALORE < 16 && cellulare_VALORE.기억읽기(voce_VALORE + carattere_VALORE) != 0; carattere_VALORE++)
-                SMS_Terminale.문자(cellulare_VALORE.기억읽기(voce_VALORE + carattere_VALORE));
+            for (int carattere_VALORE = 0; carattere_VALORE < 16 && cellulare_VALORE.leggiMemoria(voce_VALORE + carattere_VALORE) != 0; carattere_VALORE++)
+                SMS_Terminale.Caratteri(cellulare_VALORE.leggiMemoria(voce_VALORE + carattere_VALORE));
             SMS_Terminale.Scrittura("\n");
         }
     }
@@ -39,28 +39,28 @@ public final class esecuzione_manager {
         if (durata_VALORE <= 0 || durata_VALORE >= 16) return 0;
         for (int INDICE = 0; INDICE < gruppo_CONTA_NUMERI(); INDICE++) {
             int voce_VALORE = cellulare_VALORE.eseguibile_aggregare() + 8 + INDICE * 24;
-            boolean 같음 = cellulare_VALORE.기억읽기(voce_VALORE + durata_VALORE) == 0;
+            boolean testoDiUguaglianza = cellulare_VALORE.leggiMemoria(voce_VALORE + durata_VALORE) == 0;
             for (int carattere_VALORE = 0; carattere_VALORE < durata_VALORE; carattere_VALORE++)
-                if (input_VALORE[avvia + carattere_VALORE] != cellulare_VALORE.기억읽기(voce_VALORE + carattere_VALORE)) 같음 = false;
-            if (같음) return voce_VALORE;
+                if (input_VALORE[avvia + carattere_VALORE] != cellulare_VALORE.leggiMemoria(voce_VALORE + carattere_VALORE)) testoDiUguaglianza = false;
+            if (testoDiUguaglianza) return voce_VALORE;
         }
         return 0;
     }
 
     static int convalidare(int file, int durata_VALORE) {
-        if (durata_VALORE < 52 || numero(file) != 0x464c457f || cellulare_VALORE.기억읽기(file + 4) != 1
-            || cellulare_VALORE.기억읽기(file + 5) != 1 || cellulare_VALORE.기억읽기(file + 6) != 1
-            || 짧은수(file + 16) != 2 || 짧은수(file + 18) != 3 || numero(file + 20) != 1
-            || 짧은수(file + 40) != 52 || 짧은수(file + 42) != 32) return -8;
+        if (durata_VALORE < 52 || numero(file) != 0x464c457f || cellulare_VALORE.leggiMemoria(file + 4) != 1
+            || cellulare_VALORE.leggiMemoria(file + 5) != 1 || cellulare_VALORE.leggiMemoria(file + 6) != 1
+            || valoreInteroCorto(file + 16) != 2 || valoreInteroCorto(file + 18) != 3 || numero(file + 20) != 1
+            || valoreInteroCorto(file + 40) != 52 || valoreInteroCorto(file + 42) != 32) return -8;
         int punto_di_ingresso_VALORE = numero(file + 24);
         int tabella_funzione = numero(file + 28);
-        int articolo_CONTA_NUMERI = 짧은수(file + 44);
+        int articolo_CONTA_NUMERI = valoreInteroCorto(file + 44);
         if (articolo_CONTA_NUMERI == 0 || articolo_CONTA_NUMERI > 16 || tabella_funzione < 52 || tabella_funzione > durata_VALORE - articolo_CONTA_NUMERI * 32) return -8;
         boolean reparto_IT_eseguibile = false;
         for (int INDICE = 0; INDICE < articolo_CONTA_NUMERI; INDICE++) {
             int tabella_di_ricerca = file + tabella_funzione + INDICE * 32;
             int Kind_VALORE = numero(tabella_di_ricerca);
-            if (Kind_VALORE == 2 || Kind_VALORE == 3) return -8; // 동적 Connetti/parser_48ee4b1b 미지원
+            if (Kind_VALORE == 2 || Kind_VALORE == 3) return -8; // 동적 Connetti/parser_48ee4b1b nonSupportato
             if (Kind_VALORE != 1) continue;
             int posizione = numero(tabella_di_ricerca + 4), e_mail = numero(tabella_di_ricerca + 8), dimensioni_del_file = numero(tabella_di_ricerca + 16), Memoria_ridimensionare = numero(tabella_di_ricerca + 20);
             int allineare_VALORE = numero(tabella_di_ricerca + 28);
@@ -80,9 +80,9 @@ public final class esecuzione_manager {
 
     static int Esegui_comando(int[] input_VALORE, int avvia, int durata_VALORE) {
         while (avvia < durata_VALORE && input_VALORE[avvia] == ' ') avvia++;
-        int 끝 = avvia;
-        while (끝 < durata_VALORE && input_VALORE[끝] != ' ') 끝++;
-        int voce_VALORE = TROVA_voce(input_VALORE, avvia, 끝 - avvia);
+        int estremoFinale = avvia;
+        while (estremoFinale < durata_VALORE && input_VALORE[estremoFinale] != ' ') estremoFinale++;
+        int voce_VALORE = TROVA_voce(input_VALORE, avvia, estremoFinale - avvia);
         if (voce_VALORE == 0) return -2;
         int posizione = numero(voce_VALORE + 16), Dimensione = numero(voce_VALORE + 20);
         if (posizione < 8 + gruppo_CONTA_NUMERI() * 24 || Dimensione < 52 || posizione > cellulare_VALORE.eseguibile_aggregare_ridimensionare() - Dimensione) return -8;
@@ -90,25 +90,25 @@ public final class esecuzione_manager {
         int punto_di_ingresso_VALORE = convalidare(file, Dimensione);
         if (punto_di_ingresso_VALORE < 0) return punto_di_ingresso_VALORE;
         cellulare_VALORE.USER_liquidare_Sommario();
-        int tabella_funzione = numero(file + 28), articolo_CONTA_NUMERI = 짧은수(file + 44);
+        int tabella_funzione = numero(file + 28), articolo_CONTA_NUMERI = valoreInteroCorto(file + 44);
         for (int INDICE = 0; INDICE < articolo_CONTA_NUMERI; INDICE++) {
             int tabella_di_ricerca = file + tabella_funzione + INDICE * 32;
             if (numero(tabella_di_ricerca) != 1) continue;
-            int 원본 = file + numero(tabella_di_ricerca + 4), meta_VALORE = numero(tabella_di_ricerca + 8), dimensioni_del_file = numero(tabella_di_ricerca + 16);
-            for (int byte_VALORE = 0; byte_VALORE < dimensioni_del_file; byte_VALORE++) cellulare_VALORE.scrivere_Memoria(meta_VALORE + byte_VALORE, cellulare_VALORE.기억읽기(원본 + byte_VALORE));
+            int originale = file + numero(tabella_di_ricerca + 4), meta_VALORE = numero(tabella_di_ricerca + 8), dimensioni_del_file = numero(tabella_di_ricerca + 16);
+            for (int byte_VALORE = 0; byte_VALORE < dimensioni_del_file; byte_VALORE++) cellulare_VALORE.scrivere_Memoria(meta_VALORE + byte_VALORE, cellulare_VALORE.leggiMemoria(originale + byte_VALORE));
         }
         argomento_CONTA_NUMERI = 0;
         int Store_VALORE = argomento_START;
-        while (끝 < durata_VALORE) {
-            while (끝 < durata_VALORE && input_VALORE[끝] == ' ') 끝++;
-            if (끝 == durata_VALORE) break;
+        while (estremoFinale < durata_VALORE) {
+            while (estremoFinale < durata_VALORE && input_VALORE[estremoFinale] == ' ') estremoFinale++;
+            if (estremoFinale == durata_VALORE) break;
             if (argomento_CONTA_NUMERI == argomento_e_mail.length) return -22;
-            avvia = 끝;
-            while (끝 < durata_VALORE && input_VALORE[끝] != ' ') 끝++;
+            avvia = estremoFinale;
+            while (estremoFinale < durata_VALORE && input_VALORE[estremoFinale] != ' ') estremoFinale++;
             argomento_e_mail[argomento_CONTA_NUMERI++] = Store_VALORE;
-            scrivere_numero(Store_VALORE, 끝 - avvia);
-            for (int carattere_VALORE = avvia; carattere_VALORE < 끝; carattere_VALORE++) scrivere_numero(Store_VALORE + 4 + (carattere_VALORE - avvia) * 4, input_VALORE[carattere_VALORE]);
-            Store_VALORE += 4 + (끝 - avvia) * 4;
+            scrivere_numero(Store_VALORE, estremoFinale - avvia);
+            for (int carattere_VALORE = avvia; carattere_VALORE < estremoFinale; carattere_VALORE++) scrivere_numero(Store_VALORE + 4 + (carattere_VALORE - avvia) * 4, input_VALORE[carattere_VALORE]);
+            Store_VALORE += 4 + (estremoFinale - avvia) * 4;
         }
         rete_Pila.LIBERA_Processi();
         File_descrittore_manager.START_Processi();

@@ -1,3 +1,3 @@
-from 한국어 import 출력
-출력("PYTHON 출력: ab 😀")
-출력(6 * 7)
+from 한국어 import Аҭыгара
+Аҭыгара("PYTHON Аҭыгара: ab 😀")
+Аҭыгара(6 * 7)

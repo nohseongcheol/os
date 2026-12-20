@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 Täida_käsk, tõrge_VALUE/ressurss_VALUE 경계 시험."""
+"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 Täida_käsk, tõrge_VALUE/ressurss_VALUE piir 시험."""
 import argparse
 import hashlib
 import json
@@ -48,8 +48,8 @@ def külaline_Fail(arvuti, 슬롯, Suurus, RADA):
     raise AssertionError('guest file export failed')
 
 
-def 실행시험(종류):
-    arvuti = VM(Asukoht / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, võrk_VALUE=False)
+def 실행시험(tüüp):
+    arvuti = VM(Asukoht / ('build/kernel.elf' if tüüp == 'elf' else 'build/kernel.iso'), tüüp, võrk_VALUE=False)
     TULEMUS = {}
     try:
         arvuti.Käsk('javac -version', ['subset compiler; not OpenJDK', 'Exit: 0'])
@@ -157,7 +157,7 @@ def 실행시험(종류):
         arvuti.Käsk('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         assert 'PANIC' not in arvuti.LOG_kirje.decode('utf-8', 'replace')
         TULEMUS['serial'] = arvuti.LOG_kirje.decode('utf-8', 'replace')
-        print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(종류))
+        print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(tüüp))
         return TULEMUS
     finally:
         arvuti.Suletud()
@@ -178,15 +178,15 @@ def 주코드(andmed):
         return VALUE
     문자들 = {}
     for number in range(1, 짧()):
-        종류 = andmed[ametikoht_VALUE]
+        tüüp = andmed[ametikoht_VALUE]
         ametikoht_VALUE += 1
-        if 종류 == 1:
-            길이 = 짧()
-            문자들[number] = andmed[ametikoht_VALUE:ametikoht_VALUE + 길이]
-            ametikoht_VALUE += 길이
-        elif 종류 in (7, 8): ametikoht_VALUE += 2
-        elif 종류 in (3, 9, 10, 12): ametikoht_VALUE += 4
-        else: raise AssertionError(종류)
+        if tüüp == 1:
+            pikkus = 짧()
+            문자들[number] = andmed[ametikoht_VALUE:ametikoht_VALUE + pikkus]
+            ametikoht_VALUE += pikkus
+        elif tüüp in (7, 8): ametikoht_VALUE += 2
+        elif tüüp in (3, 9, 10, 12): ametikoht_VALUE += 4
+        else: raise AssertionError(tüüp)
     ametikoht_VALUE += 6
     kaup_COUNT = 짧()
     ametikoht_VALUE += kaup_COUNT * 2
@@ -220,15 +220,15 @@ def 적재시험():
 }''')
         subprocess.run(['javac', '--release', '8', '-encoding', 'UTF-8', str(ALLIKAS)], check=True)
         원본 = (kaust_VALUE / 'Imported.class').read_bytes()
-        CODE_VALUE, 길이 = 주코드(원본)
+        CODE_VALUE, pikkus = 주코드(원본)
         variant_VALUE = {}
         andmed = bytearray(원본); andmed[0] = 0; variant_VALUE['BadMagic'] = andmed
         andmed = bytearray(원본); andmed[7] = 61; variant_VALUE['BadVer'] = andmed
         andmed = bytearray(원본); andmed[8:10] = b'\xff\xff'; variant_VALUE['BadPool'] = andmed
-        andmed = bytearray(원본); andmed[CODE_VALUE:CODE_VALUE + 길이] = bytes(길이)
-        andmed[CODE_VALUE:CODE_VALUE + 3] = b'\xa7\x00\x01'; andmed[CODE_VALUE + 길이 - 1] = 177; variant_VALUE['BadJump'] = andmed
-        andmed = bytearray(원본); andmed[CODE_VALUE:CODE_VALUE + 길이] = bytes(길이)
-        andmed[CODE_VALUE] = 87; andmed[CODE_VALUE + 길이 - 1] = 177; variant_VALUE['BadStack'] = andmed
+        andmed = bytearray(원본); andmed[CODE_VALUE:CODE_VALUE + pikkus] = bytes(pikkus)
+        andmed[CODE_VALUE:CODE_VALUE + 3] = b'\xa7\x00\x01'; andmed[CODE_VALUE + pikkus - 1] = 177; variant_VALUE['BadJump'] = andmed
+        andmed = bytearray(원본); andmed[CODE_VALUE:CODE_VALUE + pikkus] = bytes(pikkus)
+        andmed[CODE_VALUE] = 87; andmed[CODE_VALUE + pikkus - 1] = 177; variant_VALUE['BadStack'] = andmed
         # Nimi_2 검사를 통과시켜 tegelik_andmed Täida_käsk 중의 operand_Virn 오류까지 검사한다.
         variant_VALUE['BadStack'] = variant_VALUE['BadStack'].replace(b'Imported', b'BadStack')
         kirje_VALUE = ['Imported.class=' + str(kaust_VALUE / 'Imported.class'), 'Imported.java=' + str(ALLIKAS)]
@@ -259,6 +259,6 @@ if __name__ == '__main__':
     sõeluma_VALUE = argparse.ArgumentParser()
     sõeluma_VALUE.add_argument('--boot', choices=('elf', 'iso', 'both'), default='both')
     Argumendid = sõeluma_VALUE.parse_args()
-    TULEMUS = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if Argumendid.boot == 'both' else (Argumendid.boot,))}
+    TULEMUS = {tüüp: 실행시험(tüüp) for tüüp in (('elf', 'iso') if Argumendid.boot == 'both' else (Argumendid.boot,))}
     TULEMUS['import'] = 적재시험()
     (Asukoht / 'build/자바시험.json').write_text(json.dumps(TULEMUS, ensure_ascii=False, indent=2) + '\n')

@@ -6,10 +6,10 @@ final class Түрлендіру_ерекшелік {
     private Түрлендіру_ерекшелік() {}
     public static енгізу_шығару_ерекшелік енгізу_шығару(java.io.IOException Қате) {
         if (Қате instanceof енгізу_шығару_ерекшелік) return (енгізу_шығару_ерекшелік)Қате;
-        if (Қате instanceof java.net.SocketTimeoutException) return new күте_тұрыңыз_ТАЙМ_АУТ_ерекшелік("통신 대기시간을 넘었습니다.");
+        if (Қате instanceof java.net.SocketTimeoutException) return new күте_тұрыңыз_ТАЙМ_АУТ_ерекшелік("Байланыс 대기시간을 넘었습니다.");
         if (Қате instanceof java.net.UnknownHostException) return new мекенжай_Іздеу_ерекшелік("주소를 확인할 수 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
         if (Қате instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 баған_мән 수 없습니다.");
-        if (Қате instanceof java.net.SocketException) return new 통신예외("통신 Байланысу 작업 қате_мән: " + Қате.getMessage());
+        if (Қате instanceof java.net.SocketException) return new 통신예외("Байланыс Байланысу 작업 қате_мән: " + Қате.getMessage());
         return new енгізу_шығару_ерекшелік("енгізу_шығару 작업 қате_мән: " + Қате.getMessage());
     }
     public static RuntimeException орындау_пәрмен(RuntimeException Қате) {

@@ -1,7 +1,7 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 package नेपाली.निज;
 
-/** 출력(出力)과 प्रवाह_मान: 순서를 보존해 내보내는 바이트의 च्यानल_प्रविष्टि. */
+/** आगत(出力)과 प्रवाह_मान: 순서를 보존해 내보내는 바이트의 च्यानल_प्रविष्टि. */
 public final class 출력흐름 {
     private final java.io.OutputStream 표준흐름;
     출력흐름(java.io.OutputStream 표준흐름) { this.표준흐름 = 표준흐름; }

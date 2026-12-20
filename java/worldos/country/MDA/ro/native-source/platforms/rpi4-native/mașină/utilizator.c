@@ -36,7 +36,7 @@ extern int utilizator_introduce(uintptr_t intrare_p, uintptr_t Teanc_Stocare, ui
 extern void utilizator_restitui(void);
 extern void 커널중단(const char *) __attribute__((noreturn));
 static uint64_t rădăcină_adresa[512] __attribute__((aligned(4096)));
-static uint64_t 가운데[4][512] __attribute__((aligned(4096)));
+static uint64_t mijloc[4][512] __attribute__((aligned(4096)));
 static uint64_t pagina_Listă[utilizator_pagina_COUNT] __attribute__((aligned(4096)));
 static uint8_t Permisiuni_Listă[utilizator_pagina_COUNT];
 static int Activ, Fișier_Listă[16], 리눅스규약;
@@ -101,22 +101,22 @@ static void Stop_TIMEOUT(void) {
     __asm__ volatile("dsb sy" ::: "memory");
 }
 static void buta_TIMEOUT(void) {
-    uint64_t 간격 = FREQUENCY * 2, activa = 1;
-    dată_limită_oră = Ceas_VALUE() + 간격;
-    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(간격), "r"(activa) : "memory");
+    uint64_t Spațiere = FREQUENCY * 2, activa = 1;
+    dată_limită_oră = Ceas_VALUE() + Spațiere;
+    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(Spațiere), "r"(activa) : "memory");
 }
 void 사용자체계준비(void) {
     for (unsigned bloc_de_date = 0; bloc_de_date < 4; bloc_de_date++) {
-        rădăcină_adresa[bloc_de_date] = (uintptr_t)가운데[bloc_de_date] | 3;
+        rădăcină_adresa[bloc_de_date] = (uintptr_t)mijloc[bloc_de_date] | 3;
         for (unsigned 순번 = 0; 순번 < 512; 순번++) {
             uintptr_t adresa = ((uintptr_t)bloc_de_date << 30) | ((uintptr_t)순번 << 21);
-            가운데[bloc_de_date][순번] = adresa | 1 | acces_marcaj | 사용자실행금지;
-            if (adresa >= 0xfc000000ul) 가운데[bloc_de_date][순번] |= 권한실행금지; // Device-nGnRnE
-            else 가운데[bloc_de_date][순번] |= 보통기억; // Normal, non-cacheable
+            mijloc[bloc_de_date][순번] = adresa | 1 | acces_marcaj | 사용자실행금지;
+            if (adresa >= 0xfc000000ul) mijloc[bloc_de_date][순번] |= 권한실행금지; // Device-nGnRnE
+            else mijloc[bloc_de_date][순번] |= 보통기억; // Normal, non-cacheable
         }
     }
     for (unsigned SECOND_VALUE = 0; SECOND_VALUE < utilizator_pagina_COUNT / 512; SECOND_VALUE++)
-        가운데[0][(utilizator_BASE >> 21) + SECOND_VALUE] = (uintptr_t)(pagina_Listă + SECOND_VALUE * 512) | 3;
+        mijloc[0][(utilizator_BASE >> 21) + SECOND_VALUE] = (uintptr_t)(pagina_Listă + SECOND_VALUE * 512) | 3;
     for (unsigned 순번 = 0; 순번 < utilizator_pagina_COUNT; 순번++) pagina_Listă[순번] = (utilizator_BASE + 순번 * dimensiune_pagină) | nucleu_pagina;
     uint64_t Memorie_atribut_registru = 0x4400, adresa_Traducere_control = 32 | (3ul << 12) | (1ul << 23), 체계제어저장값;
     __asm__ volatile("dsb sy; msr mair_el1, %0; msr tcr_el1, %1; msr ttbr0_el1, %2; msr ttbr1_el1, xzr; isb"
@@ -139,7 +139,7 @@ void 사용자체계준비(void) {
     mașină_registru(IRQ_CPU_interfață + 4) = 0xff;
     mașină_registru(IRQ_CPU_interfață + 8) = 0;
     // Security 확장이 없는 GICv2는 Secure 뷰로 보인다. Group1 enable과
-    // AckCtl을 함께 설정해야 IRQ 30을 IAR에서 정상 확인할 수 있다.
+    // AckCtl을 함께 설정해야 IRQ 30을 IAR에서 정상 확인할 număr 있다.
     int Securitate = (mașină_registru(IRQ_distribuitor + 4) & (1u << 10)) != 0;
     mașină_registru(IRQ_distribuitor) = Securitate ? 1 : 3;
     mașină_registru(IRQ_CPU_interfață) = Securitate ? 1 : 7;
@@ -267,7 +267,7 @@ static intptr_t 자체체계호출(utilizator_cadru *Fișier_intrare) {
         if (첫째값 == 1 || 첫째값 == 2) {
             uint64_t 출력시작=Ceas_VALUE();
             for (size_t 순번 = 0; 순번 < cod_caracter; 순번++) Avizier_Canal(첫째값, ((const unsigned char *)SECOND_VALUE)[순번]);
-            /* 큰 tty를 그린 nucleu_VALUE 시간만 돌려준다. EL0 계산 기한은 늘리지 않는다. */
+            /* 큰 tty를 그린 nucleu_VALUE 시간만 돌려준다. EL0 sămădaș 기한은 늘리지 않는다. */
             if(대화형){
                 dată_limită_oră+=Ceas_VALUE()-출력시작;
                 __asm__ volatile("msr cntp_cval_el0, %0; isb" :: "r"(dată_limită_oră) : "memory");
@@ -363,7 +363,7 @@ static intptr_t 자체체계호출(utilizator_cadru *Fișier_intrare) {
         KR=(int32_t)보드글자읽기();
         if(KR==-4096)return KR;
         buta_TIMEOUT();return KR<0?-11:KR;
-    case 17: { // 유한한 협력 대기: 통신 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
+    case 17: { // 유한한 협력 대기: chinologhie 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
         if (첫째값 > 100) return -22;
         uint64_t termina_un_apel_oră = Ceas_VALUE() + FREQUENCY * 첫째값 / 1000;
         do { 통신망살피기(); 파일전송살피기(); __asm__ volatile("yield"); } while (Ceas_VALUE() < termina_un_apel_oră);
@@ -384,7 +384,7 @@ static intptr_t 자체체계호출(utilizator_cadru *Fișier_intrare) {
     case 21:
         if(cod_caracter>127)return -22;if(!utilizator_zonă(SECOND_VALUE,cod_caracter*sizeof(uint32_t),0))return -14;
         return 화면글(proprietar_obiect,첫째값,(const uint32_t *)SECOND_VALUE,cod_caracter);
-    case 22: // 화면 Mărime interoga_VALUE: 0=너비, 1=높이. 사용자에게 주소를 노출하지 않는다.
+    case 22: // ecran Mărime interoga_VALUE: 0=lățime, 1=înălțime. 사용자에게 주소를 노출하지 않는다.
         if (첫째값 > 1) return -22;
         if (!보드화면기억공간()) return -19;
         return 첫째값 == 0 ? 보드화면너비() : 보드화면높이();
@@ -446,7 +446,7 @@ static intptr_t 자체체계호출(utilizator_cadru *Fișier_intrare) {
 }
 #include "리눅스호환.inc"
 static intptr_t 체계호출(utilizator_cadru *Fișier_intrare) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(Fișier_intrare) : 자체체계호출(Fișier_intrare);
 }
 static void restitui_nucleu(utilizator_cadru *Fișier_intrare, int KR) {
@@ -581,3 +581,14 @@ uintptr_t Avizier_utilizator_valida(void) {
         if (사용자실행파일검사(잘못된실행항목들[순번].date, 잘못된실행항목들[순번].Mărime) != 사용자실행파일오류) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(Avizier_control_utilizator) board_user_control __attribute__((alias("Avizier_control_utilizator")));
+extern __typeof__(Avizier_utilizator_Fișier) board_user_file __attribute__((alias("Avizier_utilizator_Fișier")));
+extern __typeof__(Avizier_utilizator_rula) board_user_run __attribute__((alias("Avizier_utilizator_rula")));
+extern __typeof__(Avizier_utilizator_valida) board_user_validate __attribute__((alias("Avizier_utilizator_valida")));
+extern __typeof__(excepție_utilizator) user_exception __attribute__((alias("excepție_utilizator")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

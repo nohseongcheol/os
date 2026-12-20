@@ -11,8 +11,8 @@ from 자바시험 import ସଂପାଦନା_ମୂଲ୍ୟ, ଅତିଥି_
 def ନିର୍ବାହ_କରିବା_ନିର୍ଦ୍ଦେଶ():
     ମାପ = {}
     ଉତ୍ସ = (ଅବସ୍ଥାନ.parent / 'posix-kor/자바예제/FileDemo.java').read_text()
-    for 종류 in ('elf', 'iso'):
-        ମେସିନ୍ = ବାସ୍ତବ_ମେସିନ୍(ଅବସ୍ଥାନ / ('build/kernel.' + 종류), 종류, ନେଟ୍_ୱାର୍କ୍_ମୂଲ୍ୟ=False)
+    for ଲେଖ in ('elf', 'iso'):
+        ମେସିନ୍ = ବାସ୍ତବ_ମେସିନ୍(ଅବସ୍ଥାନ / ('build/kernel.' + ଲେଖ), ଲେଖ, ନେଟ୍_ୱାର୍କ୍_ମୂଲ୍ୟ=False)
         try:
             ସଂପାଦନା_ମୂଲ୍ୟ(ମେସିନ୍, 'FileDemo.java', ଉତ୍ସ)
             ମେସିନ୍.ନିର୍ଦ୍ଦେଶ('javac FileDemo.java', ['Compiled: FileDemo.class', 'Exit: 0'])
@@ -38,10 +38,10 @@ public class FileDemo {
             ମେସିନ୍.ନିର୍ଦ୍ଦେଶ('javac FileDemo.java', ['Exit: 0'])
             ମେସିନ୍.ନିର୍ଦ୍ଦେଶ('java FileDemo', ['FileNotFoundException', 'Exit: 1'])
             ମେସିନ୍.ନିର୍ଦ୍ଦେଶ('run hello recovered', ['Exit: 0'])
-            ମାପ[종류] = ମେସିନ୍.ଲଗ୍_ଧାଡ଼ି.decode('utf-8', 'replace')
+            ମାପ[ଲେଖ] = ମେସିନ୍.ଲଗ୍_ଧାଡ଼ି.decode('utf-8', 'replace')
         finally:
             ମେସିନ୍.ବନ୍ଦ_କରନ୍ତୁ()
-        print('PASS:', 종류, '게스트 Java ଫାଇଲ ସୃଷ୍ଟି_କରିବା/이어쓰기/ବାଇଟ୍_ମୂଲ୍ୟ/EOF/닫힘/ବିଫଳତା_ମୂଲ୍ୟ/OpenJDK 교차 ନିର୍ବାହ_କରିବା_ନିର୍ଦ୍ଦେଶ', flush=True)
+        print('PASS:', ଲେଖ, '게스트 Java ଫାଇଲ ସୃଷ୍ଟି_କରିବା/이어쓰기/ବାଇଟ୍_ମୂଲ୍ୟ/EOF/닫힘/ବିଫଳତା_ମୂଲ୍ୟ/OpenJDK 교차 ନିର୍ବାହ_କରିବା_ନିର୍ଦ୍ଦେଶ', flush=True)
     (ଅବସ୍ଥାନ / 'build/자바파일시험.json').write_text(json.dumps(ମାପ, ensure_ascii=False, indent=2))
 
 if __name__ == '__main__':

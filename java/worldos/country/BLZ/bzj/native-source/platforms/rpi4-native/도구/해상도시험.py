@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""실제 QEMU/VNC에서 화면 크기·경계·창 이동·Swing·언어별 그리기를 검사한다."""
+"""실제 QEMU/VNC에서 화면 saiz·경계·창 이동·Swing·언어별 그리기를 검사한다."""
 import ftplib
 import hashlib
 import io
@@ -141,7 +141,7 @@ except 운영체제오류 as 오류:
 public class 해상도시험 {
     public static void main(String[] 인수) {
         int 너비=화면.너비(), 높이=화면.높이();
-        if (너비!=WIDTH || 높이!=HEIGHT) throw new 상태예외("크기");
+        if (너비!=WIDTH || 높이!=HEIGHT) throw new 상태예외("saiz");
         try { 화면.사각형(너비,높이-1,1,1,0); throw new 상태예외("범위"); }
         catch (잘못된인수예외 오류) { }
         화면.지우기(0x302018);
@@ -159,7 +159,7 @@ public class 해상도시험 {
         기다리기(b'JAVA RESOLUTION PASS', 글보내기('java 해상도경계시험\n'))
         화소확인((너비-1, 높이-1), (119, 136, 153))
         기다리기(b'jkoros-native> ', 글보내기('q'))
-        # 게스트 javac의 지원 문법으로 크기 조회·지우기·다섯 인수 그리기를 컴파일한다.
+        # 게스트 javac의 지원 문법으로 saiz 조회·지우기·다섯 인수 그리기를 컴파일한다.
         원문 = '''public class 해상도시험 {
     public static void main(String[] 인수) {
         int 너비=한국어.자체.화면.너비();
@@ -205,7 +205,7 @@ def 시작():
         for 잘못된값 in ('0x0', '639x480', '1920x1081', '1921x1080', '1920*1080'):
             결과 = subprocess.run(['python3', str(기준/'도구/실행.py'), '--resolution', 잘못된값], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
             assert 결과.returncode == 2 and b'--resolution' in 결과.stderr
-        subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(결과경로), str(기준/'시험/자바/스윙시험.java')])
+        subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(결과경로), str(기준/'시험/Java/스윙시험.java')])
         for 너비, 높이 in ((1920,1080), (1280,720), (640,480)):
             해상도시험(너비, 높이, 결과경로); 기록['resolutions'].append([너비, 높이])
         기록.update(passed=True, linux_loaded=False, physical_board_tested=False,

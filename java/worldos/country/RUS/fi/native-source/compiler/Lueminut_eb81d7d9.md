@@ -14,16 +14,16 @@ Java lähdetiedosto → javac의 문법·TYYPPI_ARVO 검사 → 임시 .class
 
 ## 준비와 Suorita_komento
 
-kääntää_Järjestelmä isäntä: Linux, Python 3.6 이상, JDK 11 이상(`javac --release 8`), GNU binutils(`as`, `ld`), Make. nykyinen_kohde 환경의 OpenJDK 11, Python 3.6, binutils 2.30으로 검증했다. ulkoinen_ARVO Python 패키지와 네트워크 다운로드는 사용하지 않는다.
+kääntää_Järjestelmä isäntä: Linux, Python 3.6 이상, JDK 11 이상(`javac --release 8`), GNU binutils(`as`, `ld`), Make. nykyinen_kohde 환경의 OpenJDK 11, Python 3.6, binutils 2.30으로 검증했다. ulkoinen_ARVO Python 패키지와 netti 다운로드는 사용하지 않는다.
 
 ```sh
 cd /home/user/jkoros/compiler
 make
 ./build/계산
-echo $?                  # 0이면 예제 testit 성공
+echo $?                  # 0이면 esimerkki testit menestys
 
 python3 kääntäjä.py --target linux --entry 계산.Suorita_2 \
-    -o build/계산 예제/계산.java
+    -o build/계산 esimerkki/계산.java
 
 make test
 ```
@@ -50,21 +50,21 @@ Java 파일은 필요한 클래스들을 한꺼번에 전달한다. tulostuspaik
 - `int`, `boolean`, `byte`, `short`, `char`의 32비트 계산 및 TYYPPI_ARVO MUUNNA_ARVO.
 - staattinen_ARVO 필드와 staattinen_ARVO funktio_ARVO, 매개변수·반환값, 재귀, 클래스별 지연 초기화와 alustaa kehä_ARVO.
 - 조건문, 반복문, 단락 평가, 삼항식, kokonaisluku `switch`, 넓은 paikallinen_laajuus muuttuja_ARVO 인덱스.
-- 덧셈·뺄셈·곱셈·나눗셈·나머지·bitti_ARVO 연산과 siirrä_ARVO_83b651b8. Java의 오버플로 및 `MIN_VALUE / -1` 동작을 유지한다.
+- yhteenlasku·뺄셈·곱셈·jakolasku·나머지·bitti_ARVO 연산과 siirrä_ARVO_83b651b8. Java의 오버플로 및 `MIN_VALUE / -1` 동작을 유지한다.
 - `int[]` generoida·초기값 0·kesto_ARVO·Luku·Kirjoitus·viite 비교. 256KiB 고정 MATRIISI_ARVO alue_ARVO_0e9a97ab, 널/alaindeksi_ARVO/Koko/OSOITE_alue 검사.
 - merkkijono_ARVO 리터럴과 `String` viite, `length()` 및 `charAt()`. 문자열은 UTF-16 KOODI_ARVO 단위로 저장하고 같은 리터럴은 공유한다. NUL 및 대리쌍도 시험한다.
 - suomi Luokka_ARVO·funktio_ARVO·muuttuja_ARVO·tiedoston_nimi Nimi.
 
 `new Object`, 인스턴스 kentän_arvo/funktio_ARVO, 상속/인터페이스, `long/float/double` Suorita_komento leikkaus_ARVO, `int[]` 이외 MATRIISI_ARVO, merkkijono_ARVO 동적 결합, Java 표준 kirjasto, poikkeus prosessi_ARVO_merkintä, 스레드·synkronoi·GC는 미지원이다. 실행에 필요한 미지원 바이트코드나 ulkoinen_ARVO 호출을 발견하면 실패한다. 사용되지 않는 oletusarvo 생성자는 Suorita_komento 코드로 만들지 않는다. Java 8 문법이어도 모든 프로그램을 컴파일할 numero 있다는 뜻은 아니다.
 
-poikkeus objekti_ARVO 대신 런타임 VIRHE 번호로 중단한다. Linux와 jkoros käyttäjätila 대상에서는 `100 + INDEKSI`로 종료하고 ydin_ARVO 대상에서는 `JKOROS PANIC INDEKSI`를 출력하고 정지한다. käyttäjätila 프로그램만 종료한 경우 셸은 계속 실행된다.
+poikkeus objekti_ARVO 대신 런타임 VIRHE 번호로 중단한다. Linux와 jkoros käyttäjätila 대상에서는 `100 + INDEKSI`로 종료하고 ydin_ARVO 대상에서는 `JKOROS PANIC INDEKSI`를 출력하고 정지한다. käyttäjätila 프로그램만 종료한 경우 셸은 Jatka 실행된다.
 
 | INDEKSI | 원인 |
 | --- | --- |
 | 1 | 0으로 jako_KR |
 | 2 | 널 viite |
 | 3 | MATRIISI_ARVO/merkkijono_ARVO alaindeksi_ARVO leikata 초과 |
-| 4 | 음수 MATRIISI_ARVO Koko |
+| 4 | Negatiivinen MATRIISI_ARVO Koko |
 | 5 | MATRIISI_ARVO alue_ARVO_0e9a97ab 부족 |
 
 MATRIISI_ARVO 영역은 증가식 할당이며 회수하지 않는다. 재귀 스택의 rajattu_alue_ARVO 검사도 아직 없으므로 무제한 재귀를 안전하게 처리하는 런타임은 아니다. 특권 ydin_ARVO 및 신뢰할 numero 있는 작은 프로그램용 alkutila 구현이다.

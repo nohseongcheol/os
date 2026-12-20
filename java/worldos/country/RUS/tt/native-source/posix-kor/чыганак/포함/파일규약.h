@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define ачу_файл open
-#define Төзү_файл creat
-#define 파일자료읽기 read
-#define язу_файл_мәгълүмат write
-#define чик_файл close
-#define эзләү_файл lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define бетерү_файл_кертү_исем unlink
-#define җыелма_файл_озынлык ftruncate
-#define 파일저장확정 fsync
-#define 파일상태읽기 fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int ачу_файл(const char *файл_кертү_исем, int ачу_Параметрлар, ...);
+int Төзү_файл(const char *файл_кертү_исем, mode_t 허가);
+ssize_t 파일자료읽기(int 파일서술자, void *мәгълүмат, size_t байт_COUNT);
+ssize_t язу_файл_мәгълүмат(int 파일서술자, const void *мәгълүмат, size_t байт_COUNT);
+int чик_файл(int 파일서술자);
+off_t эзләү_файл(int 파일서술자, off_t OFFSET_VALUE, int экранга_җибәрү_тамыр);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int бетерү_файл_кертү_исем(const char *файл_кертү_исем);
+int җыелма_файл_озынлык(int 파일서술자, off_t байт_COUNT);
+int 파일저장확정(int 파일서술자);
+int 파일상태읽기(int 파일서술자, struct stat *халәт_VALUE);
+int 파일서술자제어(int 파일서술자, int команда, ...);
+#ifdef __cplusplus
+}
+#endif
 #define укымалы_гына_VALUE O_RDONLY
 #define 쓰기전용 O_WRONLY
 #define укымалы_язмалы O_RDWR

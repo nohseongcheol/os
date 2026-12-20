@@ -7,8 +7,8 @@ public final class Storage_device_koneksyon {
         for (int INDEX = 0; INDEX < 4; INDEX++) device_VALUE.입출력바이트읽기(0x3f6);
     }
     static int 준비기다리기(boolean 자료필요) {
-        int run = device_VALUE.밀리초();
-        while (device_VALUE.밀리초() - run < 500) {
+        int run = device_VALUE.milisegundo();
+        while (device_VALUE.milisegundo() - run < 500) {
             int katayuan_VALUE = device_VALUE.입출력바이트읽기(0x1f7);
             if (katayuan_VALUE == 0 || katayuan_VALUE == 255) return -19;
             if ((katayuan_VALUE & 128) == 0) {

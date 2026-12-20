@@ -11,3 +11,5 @@ int ผู้ใช้_เริ่ม(int 전달값) {
 }
 void *memset(void *ข้อมูล_ตําแหน่ง, int ค่า, size_t 항목수) { unsigned char *ปลายทาง_ข้อมูล = ข้อมูล_ตําแหน่ง; while (항목수--) *ปลายทาง_ข้อมูล++ = ค่า; return ข้อมูล_ตําแหน่ง; }
 void *memcpy(void *ปลายทาง_ข้อมูล, const void *สตริง_ข้อมูล, size_t 항목수) { unsigned char *첫째값 = ปลายทาง_ข้อมูล; const unsigned char *둘째값 = สตริง_ข้อมูล; while (항목수--) *첫째값++ = *둘째값++; return ปลายทาง_ข้อมูล; }
+
+extern __typeof__(ผู้ใช้_เริ่ม) user_start __attribute__((alias("ผู้ใช้_เริ่ม")));

@@ -34,7 +34,7 @@ def Executar_2():
             기다리기(b'jkoros-native> ',0)
             shell('terminal');agarradoira_evento(.3)
             shell('mkdir first; cd first; export NAME=one')
-            enviar('vi 첫째.py\n'.encode(),b'NORMAL')
+            enviar('vi primeiro.py\n'.encode(),b'NORMAL')
             enviar('i값 = 21\nprint(VALOR * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             finalizar_DESPRAZAMENTO=time.monotonic()+3
@@ -42,22 +42,22 @@ def Executar_2():
             enviar(atallo_VALOR(1),b'TERMINAL FOCUS 2');agarradoira_evento(.2)
             assert b'/\r\n' in shell('pwd')
             shell('export NAME=two')
-            enviar('vi 둘째.txt\n'.encode(),b'NORMAL')
+            enviar('vi segundo.txt\n'.encode(),b'NORMAL')
             enviar('i두 번째 Xanela\n'.encode(),b'INSERT')
             enviar(clic_botón(180,12),b'TERMINAL FOCUS 1');agarradoira_evento(.2)
             comando_MODO();enviar(b':wq\r')
             assert b'one:/first' in shell('echo "$NAME:$PWD"')
-            assert 'VALOR = 21\r\nprint(VALOR * 2)'.encode() in shell('cat 첫째.py')
-            RESULTANTE=shell('python 첫째.py');assert b'42\r\n' in RESULTANTE,RESULTANTE
+            assert 'VALOR = 21\r\nprint(VALOR * 2)'.encode() in shell('cat primeiro.py')
+            RESULTANTE=shell('python primeiro.py');assert b'42\r\n' in RESULTANTE,RESULTANTE
             # Close the first shell with its actual title-bar X; second editor resumes.
             enviar(clic_botón(560,63),b'TERMINAL FOCUS 2');agarradoira_evento(.2)
             comando_MODO();enviar(b':wq\r')
             assert b'two:/' in shell('echo "$NAME:$PWD"')
-            assert '두 번째 Xanela'.encode() in shell('cat 둘째.txt')
+            assert '두 번째 Xanela'.encode() in shell('cat segundo.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            enviar('vi 둘째.txt\n'.encode(),b'NORMAL');enviar(b'xu',b'NORMAL')
+            enviar('vi segundo.txt\n'.encode(),b'NORMAL');enviar(b'xu',b'NORMAL')
             enviar(b'iX',b'INSERT');comando_MODO();enviar(b':q\r',b'Unsaved')
-            enviar(b':q!\r');assert '두 번째 Xanela'.encode() in shell('cat 둘째.txt')
+            enviar(b':q!\r');assert '두 번째 Xanela'.encode() in shell('cat segundo.txt')
             enviar(atallo_VALOR(1),b'TERMINAL FOCUS 1');agarradoira_evento(.2)
             enviar(atallo_VALOR(1),b'TERMINAL FOCUS 3');agarradoira_evento(.2)
             enviar(atallo_VALOR(1),b'TERMINAL FOCUS 4');agarradoira_evento(.2)

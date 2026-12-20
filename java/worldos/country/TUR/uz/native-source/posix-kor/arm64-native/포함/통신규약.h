@@ -14,7 +14,7 @@ struct pk_in_addr { uint32_t s_addr; };
 struct pk_sockaddr_in { uint16_t sin_family, sin_port; struct pk_in_addr sin_addr; unsigned char sin_zero[8]; };
 
 /* 한국어 자료형은 makro_VALUE 별칭이 아닌 독립된 구조체다.
- * manzil(住所)는 도착할 곳, 갈래는 manzil operatsion_tizim_VALUE, 전문(電文)은 경계 있는 통신 자료다. */
+ * manzil(住所)는 도착할 곳, 갈래는 manzil operatsion_tizim_VALUE, 전문(電文)은 경계 있는 Aloqa 자료다. */
 enum Tarmoq_konstanta {
     bulut_Oila = 2, oqim_Tarmoq = 1, 전문통신 = 2,
     흐름전송규약 = 6, 전문전송규약 = 17,
@@ -46,14 +46,14 @@ int ulash_Tarmoq(int 종단, const struct 통신주소 *manzil, 통신주소길�
 int 통신연결기다리기(int 종단, int Kutish_COUNT);
 int qabul_qilish_tarmoq_ulanishi(int 종단, struct 통신주소 *manzil, 통신주소길이형 *uzunlik_VALUE);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_connect(int fd, const struct pk_sockaddr *manzil, pk_socklen_t uzunlik_VALUE);
+int pk_listen(int fd, int Kutish_COUNT);
+int pk_accept(int fd, struct pk_sockaddr *manzil, pk_socklen_t *uzunlik_VALUE);
+int pk_socket(int manzil_Oila, int type, int uzatish_bayonnoma);
+int pk_bind(int fd, const struct pk_sockaddr *manzil, pk_socklen_t uzunlik_VALUE);
+intptr_t pk_sendto(int fd, const void *ma_lumotlar, size_t bayt_COUNT, int Moslamalar, const struct pk_sockaddr *manzil, pk_socklen_t uzunlik_VALUE);
+intptr_t pk_recvfrom(int fd, void *ma_lumotlar, size_t bayt_COUNT, int Moslamalar, struct pk_sockaddr *manzil, pk_socklen_t *uzunlik_VALUE);
+int pk_getsockname(int fd, struct pk_sockaddr *manzil, pk_socklen_t *uzunlik_VALUE);
 #ifdef __cplusplus
 }
 #endif

@@ -14,7 +14,7 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.Verzeechnes_VALUE = Path(self.임시.name)
 
-    def erstellen_Quell(self, Quell, 추가=None, 성공=True, Zil='linux', 내보냄=None):
+    def erstellen_Quell(self, Quell, 추가=None, Erfolleg=True, Zil='linux', 내보냄=None):
         Wee_Lëscht = []
         for Numm, Inhalt_VALUE in dict({'시험': Quell}, **(추가 or {})).items():
             Wee = self.Verzeechnes_VALUE / (Numm + '.java')
@@ -24,7 +24,7 @@ class 네이티브시험(unittest.TestCase):
         if 내보냄 is not None: Befeel += ['--export', 내보냄]
         Mooss = subprocess.run(Befeel + Wee_Lëscht,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if Erfolleg:
             self.assertEqual(Mooss.returncode, 0, Mooss.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(Mooss.returncode, 0)
@@ -131,9 +131,9 @@ class 네이티브시험(unittest.TestCase):
 
     def test_wide지역변수(self):
         선언 = '\n'.join('int VALUE{} = {};'.format(INDEX, INDEX) for INDEX in range(270))
-        덧셈 = '+'.join('VALUE{}'.format(INDEX) for INDEX in range(270))
+        Additioun = '+'.join('VALUE{}'.format(INDEX) for INDEX in range(270))
         self.자바대조('public class 시험 { public static int Laf() {' + 선언 +
-                    'VALUE_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'VALUE269 += 300; return (' + Additioun + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,12 +163,12 @@ class 네이티브시험(unittest.TestCase):
         ]
         for 몸체 in 경우들:
             with self.subTest(몸체=몸체):
-                self.erstellen_Quell('public class 시험 { ' + 몸체 + ' }', 성공=False)
+                self.erstellen_Quell('public class 시험 { ' + 몸체 + ' }', Erfolleg=False)
 
     def test_실패시기존출력보존(self):
         출력 = self.Verzeechnes_VALUE / 'native'
         출력.write_bytes(b'original-output')
-        self.erstellen_Quell('public class 시험 { public static int Laf() { return missing; } }', 성공=False)
+        self.erstellen_Quell('public class 시험 { public static int Laf() { return missing; } }', Erfolleg=False)
         self.assertEqual(출력.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.Verzeechnes_VALUE / 'native')]))
         # Benotzer ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.erstellen_Quell('public class 시험 { public static int Laf() { return Mobil_VALUE.포트읽기(1); } }',
-                    {'Mobil_VALUE': 'public class Mobil_VALUE { public static native int 포트읽기(int VALUE); }'}, 성공=False, Zil='user')
+                    {'Mobil_VALUE': 'public class Mobil_VALUE { public static native int 포트읽기(int VALUE); }'}, Erfolleg=False, Zil='user')
 
     def test_내보내기검증(self):
         Quell = 'public class 시험 { public static int Laf() { return 0; } static int 호출(int VALUE) { return VALUE; } }'
         self.erstellen_Quell(Quell, Zil='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.Verzeechnes_VALUE / 'native')]))
-        self.erstellen_Quell(Quell, 성공=False, 내보냄='bad;name=시험.호출')
-        self.erstellen_Quell(Quell, 성공=False, 내보냄='missing=시험.없음')
+        self.erstellen_Quell(Quell, Erfolleg=False, 내보냄='bad;name=시험.호출')
+        self.erstellen_Quell(Quell, Erfolleg=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

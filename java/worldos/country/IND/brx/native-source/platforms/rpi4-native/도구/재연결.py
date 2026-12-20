@@ -19,7 +19,7 @@ def 실행(말):
 def 시작():
     해석기 = argparse.ArgumentParser(description=__doc__)
     해석기.add_argument('--verify', action='store_true', help='원래 이미지와 동일한 SHA256인지 확인')
-    해석기.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a 사용')
+    해석기.add_argument('--libassh-archive', type=Path, help='별도로 सोलाय_हो·컴파일한 libassh.a 사용')
     해석기.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 다시 컴파일하고 커널에 탑재')
     해석기.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
     인수 = 해석기.parse_args()
@@ -31,7 +31,7 @@ def 시작():
     연결기 = os.environ.get('ARM64_LD', 'aarch64-linux-gnu-ld')
     묶음도구 = os.environ.get('ARM64_AR', 'aarch64-linux-gnu-ar')
     원격설정 = json.loads((빌드 / 'remote/libassh-build.json').read_text())
-    설정 = 원격설정['flags']
+    फज_नाय = 원격설정['flags']
     if 인수.libassh_archive:
         보안묶음 = 인수.libassh_archive.resolve()
     else:
@@ -39,7 +39,7 @@ def 시작():
         포함 = ['-I', 기준 / '원격', '-I', 기준 / 'vendor/libassh/src', '-isystem', '/usr/include/newlib']
         for मुं in 원격설정['sources']:
             목적 = 새묶음 / (Path(मुं).stem + '.o')
-            실행([번역기] + 설정 + ['-std=c11', '-DNDEBUG', '-ffunction-sections', '-fdata-sections'] + 포함 +
+            실행([번역기] + फज_नाय + ['-std=c11', '-DNDEBUG', '-ffunction-sections', '-fdata-sections'] + 포함 +
                  ['-c', 기준 / मुं, '-o', 목적])
             목적들.append(목적)
         보안묶음 = 새묶음 / 'libassh.a'
@@ -54,7 +54,7 @@ def 시작():
         산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
         if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
             해석기.error('SDK must contain ARM64 musl headers and libgcc.a')
-        설정시 = [선택 for 선택 in 설정 if 선택 != '-mgeneral-regs-only']
+        설정시 = [सायखनाय for सायखनाय in फज_नाय if सायखनाय != '-mgeneral-regs-only']
         목적 = 새묶음 / '번역기.o'
         실행([번역기] + 설정시 + ['-ffunction-sections', '-fdata-sections',
              '-I', 기준 / '시언어번역기', '-I', 기준 / 'vendor/tinycc', '-I', 기준 / '사용자',
@@ -65,8 +65,8 @@ def 시작():
              [빌드 / 'user' / (मुं + '.o') for मुं in ('jar', 'tinflate', 'crc32', 'adler32')] + [산술[-1]])
         머리 = 빌드 / 'programs.h'
         머리.write_text(re.sub(r'(\{user_blob_cc, )\d+', lambda 일치: 일치.group(1) + str((빌드 / 'user/cc.elf').stat().st_size), 머리.read_text()))
-        실행([번역기] + 설정 + ['-c', 빌드 / 'programs.S', '-o', 기준 / 'objects/programs.o'])
-        실행([번역기] + 설정 + ['-std=c11', '-I', 기준 / 'posix-kor/arm64-native/포함', '-I', 빌드,
+        실행([번역기] + फज_नाय + ['-c', 빌드 / 'programs.S', '-o', 기준 / 'objects/programs.o'])
+        실행([번역기] + फज_नाय + ['-std=c11', '-I', 기준 / 'posix-kor/arm64-native/포함', '-I', 빌드,
              '-c', 기준 / '기계/사용자.c', '-o', 기준 / 'objects/user.o'])
     실행([연결기, '--gc-sections', '-T', 기준 / '부팅/배치.ld', '-o', 새묶음 / 'kernel.elf'] +
          [기준 / 경로 for 경로 in 명세['objects']] + ['--start-group'] +

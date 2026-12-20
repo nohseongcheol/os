@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import ಕನ್ನಡ.자바.*;
+import ಕನ್ನಡ.ಜಾವಾ.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -19,7 +19,7 @@ public class 통합시험 {
         if (!ಸ್ಥಿತಿ) throw new AssertionError(ಹೆಸರು);
         System.out.println("PASS " + ಹೆಸರು);
     }
-    public static void main(String[] 인수) throws Exception {
+    public static void main(String[] ಆರ್ಗ್ಯುಮೆಂಟುಗಳು) throws Exception {
         String ಪಠ್ಯ = "한글 日本語 العربية हिन्दी 😀";
         Path ಸ್ಟೋರ್_ಮೌಲ್ಯ = Path.of(System.getProperty("user.home"), "ದೃಢೀಕರಣ_ಡೇಟಾ.txt");
         ಕಡತ.ಬರೆ(ಸ್ಟೋರ್_ಮೌಲ್ಯ, ಪಠ್ಯ);
@@ -31,10 +31,10 @@ public class 통합시험 {
         ಖಚಿತಪಡಿಸಿಕೊಳ್ಳು(Arrays.asList(1, 2, 3).stream().mapToInt(x -> x * x).sum() == 14, "LAMBDA_STREAM");
         try { throw new IOException("ಸಕ್ರಮೀಕರಿಸು"); }
         catch (IOException ವಿನಾಯಿತಿ) { ಖಚಿತಪಡಿಸಿಕೊಳ್ಳು(ವಿನಾಯಿತಿ.getMessage().equals("ಸಕ್ರಮೀಕರಿಸು"), "EXCEPTION"); }
-        AtomicInteger 합 = new AtomicInteger();
-        Thread ಎಳೆ_ಮೌಲ್ಯ = 작업.ಚಲಾಯಿಸು_2("한글 ಎಳೆ_ಮೌಲ್ಯ", () -> 합.set(123));
+        AtomicInteger ಮೊತ್ತ = new AtomicInteger();
+        Thread ಎಳೆ_ಮೌಲ್ಯ = 작업.ಚಲಾಯಿಸು_2("한글 ಎಳೆ_ಮೌಲ್ಯ", () -> ಮೊತ್ತ.set(123));
         작업.기다리기(ಎಳೆ_ಮೌಲ್ಯ);
-        ಖಚಿತಪಡಿಸಿಕೊಳ್ಳು(합.get() == 123, "THREAD");
+        ಖಚಿತಪಡಿಸಿಕೊಳ್ಳು(ಮೊತ್ತ.get() == 123, "THREAD");
         ExecutorService 일꾼 = Executors.newSingleThreadExecutor();
         try (ServerSocket ಸರ್ವರ್_ಮೌಲ್ಯ = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Future<?> ಪ್ರತ್ಯುತ್ತರ = 일꾼.submit(() -> {
@@ -51,7 +51,7 @@ public class 통합시험 {
             ಪ್ರತ್ಯುತ್ತರ.get(30, TimeUnit.SECONDS);
         } finally { 일꾼.shutdownNow(); }
         ಖಚಿತಪಡಿಸಿಕೊಳ್ಳು(new ProcessBuilder("/bin/echo", "ಪ್ರಕ್ರಿಯೆ_ಮೌಲ್ಯ").start().waitFor() == 0, "PROCESS");
-        if (인수.length > 0 && 인수[0].equals("gui")) {
+        if (ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.length > 0 && ಆರ್ಗ್ಯುಮೆಂಟುಗಳು[0].equals("gui")) {
             SwingUtilities.invokeAndWait(() -> {
                 Font ಫಾಂಟ್_ಮೌಲ್ಯ = new Font("Dialog", Font.PLAIN, 18);
                 ಖಚಿತಪಡಿಸಿಕೊಳ್ಳು(ಫಾಂಟ್_ಮೌಲ್ಯ.canDisplayUpTo("한글日本語") == -1, "CJK_FONT");
